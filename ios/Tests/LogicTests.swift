@@ -1603,5 +1603,9 @@ final class LogicTests: XCTestCase {
         XCTAssertEqual(KoRecipe.sec(3.05), "3,05")
         XCTAssertEqual(KoRecipe.pad(1), "."); XCTAssertEqual(KoRecipe.pad(3), "ENTER"); XCTAssertEqual(KoRecipe.pad(12), "9")
         XCTAssertTrue(t.contains("Pad .: X"))
+        XCTAssertEqual(p.pieces.map { $0.beats }, [1, 1, 2, 2]); XCTAssertEqual(p.sequence.count, 6)
+        let beat = 60 / bpm
+        for c in p.pieces { XCTAssertEqual(c.end - c.start, Double(c.beats) * beat, accuracy: 0.03) }
+        XCTAssertTrue(t.contains("Reordenar") && t.contains("BPM equivale"))
     }
 }

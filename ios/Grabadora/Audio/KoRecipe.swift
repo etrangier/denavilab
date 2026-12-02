@@ -12,12 +12,15 @@ import Foundation
 enum KoRecipe {
     enum Mode: String { case equal, attack, none }
     struct Slice: Equatable { let n: Int; let start: Double; let end: Double; let beats: Double? }
+    /// Trozo de tiempos para reordenar (idea de «High Life»: 1 + 1 + 2 tiempos por compás, sacados de puntos distintos).
+    struct Piece: Equatable { let name: String; let start: Double; let end: Double; let beats: Int }
     struct Plan {
         var duration = 0.0, bpm: Double?, bpmHalf: Double?, bpmDouble: Double?, meter: Int?, confidence = 0.0
         var regionStart = 0.0, regionEnd = 0.0, bars: Int?
         var mode = Mode.none, sliceOptions: [Int] = [], slices: [Slice] = []
         var live: [Double] = [], fx: [String] = [], notes: [String] = []
         var rhythmic = false
+        var pieces: [Piece] = [], sequence: [String] = [], liftBpm: Double?
         var regionLength: Double { regionEnd - regionStart }
     }
 
@@ -83,12 +86,42 @@ enum KoRecipe {
                 p.slices = (0..<n).map { i in Slice(n: i + 1, start: r2(audibleStart + Double(i) * len), end: r2(audibleStart + Double(i + 1) * len), beats: nil) }
             }
         }
+        if p.rhythmic, let a = an { remix(&p, x, rate: rate, an: a) }
         // efectos: solo los que la guía nombra (reverb, delay, chorus, beat repeat)
         if p.rhythmic { p.fx = ["Beat repeat (FX + 1) para variar el loop en vivo", "Delay con envío bajo, solo en los golpes sueltos"] }
         else if f.decayMs > 600 || f.onsetsPerSec < 0.8 { p.fx = ["Reverb con envío medio: alarga la cola de la textura", "Chorus suave si es tonal"] }
         else { p.fx = ["Delay o reverb con envío bajo (perilla Y en MAIN)"] }
         if p.bpm != nil && !p.rhythmic { p.notes.append("El tempo es poco fiable porque no hay golpes claros: tómalo como orientación.") }
         return p
+    }
+
+    /// Reordenar: dos compases armados con trozos de 1 + 1 + 2 tiempos tomados de puntos distintos (técnica de «High Life», Daft Punk, según Loopcloud).
+    /// Los trozos se eligen por energía y posición: es una sugerencia para probar, no una receta comprobada.
+    nonisolated static func remix(_ p: inout Plan, _ x: [Float], rate: Int, an: Beat.Analysis) {
+        guard an.meter == 4 else { return }
+        var bt = an.beatTimes.filter { $0 >= p.regionStart - 0.01 && $0 < p.regionEnd - 0.01 }
+        guard bt.count >= 8 else { return }
+        bt.append(p.regionEnd)
+        let nb = bt.count - 1
+        func energy(_ i: Int, _ n: Int) -> Double {
+            let a = max(0, Int(bt[i] * Double(rate))), b = min(x.count, Int(bt[min(i + n, nb)] * Double(rate)))
+            guard b > a else { return 0 }
+            var e = 0.0; for k in a..<b { e += Double(x[k] * x[k]) }
+            return (e / Double(b - a)).squareRoot()
+        }
+        func best(_ idx: [Int], _ n: Int, avoid: [Int]) -> Int? {
+            idx.filter { i in i + n <= nb && avoid.allSatisfy { abs($0 - i) >= 2 } }.max { energy($0, n) < energy($1, n) }
+        }
+        let all = Array(0..<nb)
+        guard let s1 = best(all.filter { $0 % 4 == 0 }, 1, avoid: []),
+              let s2 = best(all.filter { $0 % 4 == 2 }, 1, avoid: [s1]) else { return }
+        let half = nb / 2
+        guard let s3 = best(all.filter { $0 % 4 == 0 && $0 < half }, 2, avoid: [s1, s2]),
+              let s4 = best(all.filter { $0 % 4 == 0 && $0 >= half }, 2, avoid: [s1, s2, s3]) else { return }
+        func piece(_ name: String, _ i: Int, _ n: Int) -> Piece { Piece(name: name, start: r2(bt[i]), end: r2(bt[i + n]), beats: n) }
+        p.pieces = [piece("A", s1, 1), piece("B", s2, 1), piece("C", s3, 2), piece("D", s4, 2)]
+        p.sequence = ["A", "B", "C", "A", "B", "D"]
+        if let b = p.bpm { p.liftBpm = (b * pow(2, 3.0 / 12) * 10).rounded() / 10 }
     }
 
     /// La ficha como texto (para copiar o guardar en el comentario del sample).
@@ -113,6 +146,12 @@ enum KoRecipe {
         if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
         if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
         if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }
+        if !p.pieces.isEmpty {
+            l.append("Reordenar (idea de «High Life»): arma 2 compases con trozos de puntos distintos. Asigna el mismo sample a pads de otro grupo y fija X (inicio) e Y (fin) en cada uno:")
+            for (i, c) in p.pieces.enumerated() { l.append("  Trozo \(c.name) (\(c.beats) \(c.beats == 1 ? "tiempo" : "tiempos")) en el pad \(pad(i + 1)): X \(sec(c.start)) · Y \(sec(c.end))") }
+            l.append("  Compás 1: " + p.sequence.prefix(3).joined(separator: " – ") + " · Compás 2: " + p.sequence.suffix(3).joined(separator: " – ") + " (un tiempo, un tiempo, dos tiempos). Prueba otros órdenes: es ensayo y error.")
+            if let b = p.liftBpm { l.append("  Subir el tempo a \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) BPM equivale a unos +3 semitonos si el tono sube con la velocidad (da un timbre más brillante, sobre todo en voces). Por confirmar si tu aparato conserva el tono al estirar.") }
+        }
         if !p.live.isEmpty { l.append("Live chop (toca los pads en estos segundos): " + p.live.map { sec($0) }.joined(separator: " · ")) }
         if !p.fx.isEmpty { l.append("Efectos: " + p.fx.joined(separator: " · ")) }
         l.append(contentsOf: p.notes.map { "Nota: " + $0 })
