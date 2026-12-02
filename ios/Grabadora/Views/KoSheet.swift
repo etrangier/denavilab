@@ -32,7 +32,7 @@ struct KoSheet: View {
                             Button("Guardar copia en compases exactos") { saveTrimmed(p) }.buttonStyle(OutlineButton())
                         }
                         Button("Guardar la ficha en el comentario") { saveNote(p) }.buttonStyle(OutlineButton())
-                        Text("Calculado con el audio de esta app; con música real puede equivocarse de tempo o compás. Los números de X e Y dependen de cómo tu aparato los muestre: revísalos al oído.").font(Theme.font(11)).foregroundColor(Theme.muted)
+                        Text("Calculado con el audio de esta app; con música real puede equivocarse de tempo o compás. En cada corte, X es el inicio e Y el fin; revisa los valores al oído y afina con SHIFT.").font(Theme.font(11)).foregroundColor(Theme.muted)
                     } else {
                         ProgressView("Analizando…").tint(Theme.amber)
                     }

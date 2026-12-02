@@ -3,7 +3,8 @@ import Foundation
 /// Ficha para el EP-133 K.O. II: cómo trabajar un sample en bruto dentro del aparato (recorte, auto-chop, tiempo, tempo, efectos).
 /// Los pasos y rangos salen de la guía oficial (secciones Sample, Chop, Sound edit, Time y Tempo) y de las notas de OS 2.5:
 ///  · Auto-chop: modos Igual largo (EQU) y Ataque; − y + eligen cuántas tajadas; se reparten del pad de abajo a la izquierda al de arriba a la derecha.
-///  · Trim (SHIFT + SOUND): X = punto de inicio; Y = largo (en el chop, X e Y fijan inicio y fin). Con SHIFT las perillas afinan en una ventana de 1 s.
+///  · Chop: eliges el pad y las perillas fijan los puntos de ese corte: X = inicio, Y = fin (confirmado por el usuario con el aparato). Cada pad guarda su propio inicio y fin.
+///  · Trim del sonido entero (SHIFT + SOUND): X = inicio; Y = largo según la guía. Con SHIFT las perillas afinan más fino.
 ///  · Time: X elige BPM, BAR o reversa; Y fija el tempo del sample (BPM) o su largo en compases (BAR).
 ///  · Tempo: perilla 60–180; escribiendo, 40–399 (con «.» se agregan decimales). Compás por patrón con MAIN + TEMPO.
 ///  · Grabar: hasta 20 s en estéreo y 40 s en mono. Frecuencia de grabación en ajustes: lo 26 250, mid 32 000, hi 46 875 Hz.
@@ -104,14 +105,15 @@ enum KoRecipe {
         case .attack: l.append("Auto-chop: SHIFT + SAMPLE, mantén un pad de grupo y elige ATK (ataque); − / + para \(p.slices.count) tajadas.")
         case .none: break
         }
-        for s in p.slices { l.append("  Tajada \(s.n): \(sec(s.start)) → \(sec(s.end)) s" + (s.beats.map { " (\(sec($0)) tiempos)" } ?? "")) }
+        if !p.slices.isEmpty { l.append("Puntos de cada corte (elige el pad y gira X para el inicio, Y para el fin; SHIFT + perilla para afinar). Los pads se llenan de abajo a la izquierda hacia arriba a la derecha:") }
+        for s in p.slices { l.append("  Corte \(s.n): X \(sec(s.start)) · Y \(sec(s.end))" + (s.beats.map { " (\(sec($0)) tiempos)" } ?? "")) }
         if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
         if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
         if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }
         if !p.live.isEmpty { l.append("Live chop (toca los pads en estos segundos): " + p.live.map { sec($0) }.joined(separator: " · ")) }
         if !p.fx.isEmpty { l.append("Efectos: " + p.fx.joined(separator: " · ")) }
         l.append(contentsOf: p.notes.map { "Nota: " + $0 })
-        l.append("Por confirmar: cómo muestra tu aparato X e Y al afinar (la guía habla de segundos al sostener un pad en Trim).")
+        l.append("Por confirmar: que X e Y se muestren en segundos del sample original, como en tus ejemplos (0,50 y 0,95).")
         return l.joined(separator: "\n")
     }
 
