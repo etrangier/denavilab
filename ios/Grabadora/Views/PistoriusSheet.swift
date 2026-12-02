@@ -6,6 +6,7 @@ struct PistoriusAskSheet: View {
     let seconds: Double
     let onConventional: () -> Void
     let onAssistant: () -> Void
+    let onKo: () -> Void
     let onTurnOff: () -> Void
     @Environment(\.dismiss) private var dismiss
     private let memory = PistoriusMemory.summary(PistoriusMemory.load())
@@ -17,6 +18,7 @@ struct PistoriusAskSheet: View {
                 ScreenTitle(title: "¿Cómo seguimos?", subtitle: "Acabas de grabar \(stamp(seconds)) · \(memory)")
                 tile("scissors", "Edición convencional", "Nombre, carpeta y recorte, como siempre") { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onConventional() } }
                 tile("star", "Asistente Pistorius", "Te pregunto qué grabaste y qué quieres hacer") { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onAssistant() } }
+                tile("square.grid.3x3", "Para el K.O. II", "Sonido en bruto con ficha de chop, tempo y efectos") { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onKo() } }
                 TextLink(title: "Apagar el asistente") { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onTurnOff() } }
                 Spacer()
             }.padding(16)

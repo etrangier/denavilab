@@ -29,6 +29,7 @@ struct RecordView: View {
     @AppStorage("pistorius") private var pistorius = true          // asistente Pistorius: pregunta después de grabar (encendido de fábrica)
     @State private var askTake: Take?
     @State private var assistTake: Take?
+    @State private var koTake: Take?
     @AppStorage("tuner") private var tuner = true                 // afinador en vivo
     @AppStorage("koPrep") private var koPrep = true               // listo para el K.O. II: 46 875 Hz y volumen nivelado
     @AppStorage("firstTakeDismissed") private var firstTakeDismissed = false
@@ -106,11 +107,14 @@ struct RecordView: View {
         }
         .sheet(item: $take) { t in SaveSheet(take: t) }
         .sheet(item: $askTake) { t in
-            PistoriusAskSheet(seconds: Double(t.audio.count) / Double(t.rate), onConventional: { proceed(t.audio, t.rate) }, onAssistant: { assistTake = t },
-                              onTurnOff: { pistorius = false; proceed(t.audio, t.rate) }).presentationDetents([.medium])
+            PistoriusAskSheet(seconds: Double(t.audio.count) / Double(t.rate), onConventional: { proceed(t.audio, t.rate) }, onAssistant: { assistTake = t }, onKo: { koTake = t },
+                              onTurnOff: { pistorius = false; proceed(t.audio, t.rate) }).presentationDetents([.medium, .large])
         }
         .sheet(item: $assistTake) { t in
             PistoriusSheet(audio: t.audio, rate: t.rate, base: QuickSave.autoName(count: lib.samples.count, prefix: kind.prefix)).presentationDetents([.large])
+        }
+        .sheet(item: $koTake) { t in
+            KoSheet(audio: t.audio, rate: t.rate, base: QuickSave.autoName(count: lib.samples.count, prefix: kind.prefix)).presentationDetents([.large])
         }
         .sheet(item: $materiaTake) { t in
             MateriaSheet(take: t) { note in

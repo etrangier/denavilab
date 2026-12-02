@@ -1,0 +1,124 @@
+import Foundation
+
+/// Ficha para el EP-133 K.O. II: cómo trabajar un sample en bruto dentro del aparato (recorte, auto-chop, tiempo, tempo, efectos).
+/// Los pasos y rangos salen de la guía oficial (secciones Sample, Chop, Sound edit, Time y Tempo) y de las notas de OS 2.5:
+///  · Auto-chop: modos Igual largo (EQU) y Ataque; − y + eligen cuántas tajadas; se reparten del pad de abajo a la izquierda al de arriba a la derecha.
+///  · Trim (SHIFT + SOUND): X = punto de inicio; Y = largo (en el chop, X e Y fijan inicio y fin). Con SHIFT las perillas afinan en una ventana de 1 s.
+///  · Time: X elige BPM, BAR o reversa; Y fija el tempo del sample (BPM) o su largo en compases (BAR).
+///  · Tempo: perilla 60–180; escribiendo, 40–399 (con «.» se agregan decimales). Compás por patrón con MAIN + TEMPO.
+///  · Grabar: hasta 20 s en estéreo y 40 s en mono. Frecuencia de grabación en ajustes: lo 26 250, mid 32 000, hi 46 875 Hz.
+/// Lo que la guía no dice (unidades exactas de X/Y al afinar, lista completa de efectos) se marca como «por confirmar».
+enum KoRecipe {
+    enum Mode: String { case equal, attack, none }
+    struct Slice: Equatable { let n: Int; let start: Double; let end: Double; let beats: Double? }
+    struct Plan {
+        var duration = 0.0, bpm: Double?, bpmHalf: Double?, bpmDouble: Double?, meter: Int?, confidence = 0.0
+        var regionStart = 0.0, regionEnd = 0.0, bars: Int?
+        var mode = Mode.none, sliceOptions: [Int] = [], slices: [Slice] = []
+        var live: [Double] = [], fx: [String] = [], notes: [String] = []
+        var rhythmic = false
+        var regionLength: Double { regionEnd - regionStart }
+    }
+
+    nonisolated private static func r2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
+    nonisolated static func sec(_ v: Double) -> String { String(format: "%.2f", v).replacingOccurrences(of: ".", with: ",") }
+
+    /// Número de tajadas por defecto: el divisor más grande (hasta 12, un grupo de pads) de los tiempos de la región.
+    nonisolated static func defaultSlices(totalBeats: Int) -> Int {
+        guard totalBeats > 0 else { return 8 }
+        for n in stride(from: 12, through: 2, by: -1) where totalBeats % n == 0 { return n }
+        return min(12, max(2, totalBeats))
+    }
+
+    nonisolated static func plan(_ x: [Float], rate: Int, slices wanted: Int? = nil) -> Plan {
+        var p = Plan()
+        let dur = Double(x.count) / Double(rate)
+        p.duration = dur
+        guard let f = StyleMemory.features(x, rate: rate) else { p.notes.append("No oigo un sonido claro: acerca el micrófono o sube el nivel."); p.regionEnd = dur; return p }
+        let audibleStart = f.onsetMs / 1000, audibleEnd = max(audibleStart + 0.2, min(dur, f.endMs / 1000))
+        p.regionStart = audibleStart; p.regionEnd = audibleEnd
+        if dur > 20 { p.notes.append("Dura más de 20 s: en el K.O. II solo cabe en estéreo hasta 20 s; en mono llega a 40 s. Mejor grábalo en mono o recórtalo.") }
+        let an = x.count > rate * 3 ? Beat.analyze(x, rate: rate) : nil
+        let tempo = Beat.estimateTempo(x, rate: rate)
+        if let t = tempo { p.bpm = t.bpm; p.bpmHalf = t.half; p.bpmDouble = t.double; p.meter = t.meter; p.confidence = t.confidence }
+        if let a = an, a.confidence >= 0.5, a.kurt >= 40 {
+            p.rhythmic = true
+            let cands = Beat.barLoops(a, startSec: audibleStart, endSec: audibleEnd)
+            if let c = cands.first {
+                p.regionStart = c.a; p.regionEnd = c.b; p.bars = c.bars
+                let totalBeats = c.bars * a.meter
+                let n = wanted ?? defaultSlices(totalBeats: totalBeats)
+                p.sliceOptions = [4, 6, 8, 12].filter { $0 != n } + [n]
+                p.sliceOptions = Array(Set(p.sliceOptions)).sorted()
+                p.mode = .equal
+                let len = (c.b - c.a) / Double(n), beatsEach = Double(totalBeats) / Double(n)
+                p.slices = (0..<n).map { i in Slice(n: i + 1, start: r2(c.a + Double(i) * len), end: r2(c.a + Double(i + 1) * len), beats: beatsEach) }
+                p.live = a.beatTimes.filter { $0 >= c.a - 0.01 && $0 < c.b }.map { r2($0 - c.a) }
+                p.notes.append("Recórtalo a \(c.bars) \(c.bars == 1 ? "compás" : "compases") exactos antes de chopear: así el modo «Igual largo» parte en tiempos justos (\(sec(beatsEach)) tiempos por tajada).")
+            }
+        }
+        if p.mode == .none {
+            // sin compás claro: ¿hay golpes sueltos? → modo Ataque
+            let minGap = max(1, rate * 12 / 100)
+            let on = Editing.transients(x, sensitivity: 0.5, minGapSamples: minGap, maxCount: 12).sorted()
+            let times = on.map { Double($0) / Double(rate) }.filter { $0 >= audibleStart - 0.05 && $0 < audibleEnd }
+            if times.count >= 3 && f.onsetsPerSec >= 0.8 {
+                p.mode = .attack
+                let n = min(12, wanted ?? times.count)
+                p.sliceOptions = [4, 6, 8, 12].filter { $0 <= times.count }
+                let use = Array(times.prefix(n))
+                p.slices = use.enumerated().map { i, t in Slice(n: i + 1, start: r2(t), end: r2(i + 1 < use.count ? use[i + 1] : audibleEnd), beats: nil) }
+                p.live = use.map { r2($0 - (use.first ?? 0)) }
+                p.notes.append("Golpes sueltos sin compás claro: usa el modo «Ataque», que corta donde empieza cada golpe fuerte.")
+            } else {
+                p.notes.append("Suena más a textura o nota sostenida que a ritmo: casi no hace falta chopear. Recorta el inicio y el final y, si quieres pad, usa Envelope (X ataque largo, Y release largo).")
+                let n = wanted ?? 4
+                p.sliceOptions = [2, 4, 6, 8]
+                let len = (audibleEnd - audibleStart) / Double(n)
+                p.mode = .equal
+                p.slices = (0..<n).map { i in Slice(n: i + 1, start: r2(audibleStart + Double(i) * len), end: r2(audibleStart + Double(i + 1) * len), beats: nil) }
+            }
+        }
+        // efectos: solo los que la guía nombra (reverb, delay, chorus, beat repeat)
+        if p.rhythmic { p.fx = ["Beat repeat (FX + 1) para variar el loop en vivo", "Delay con envío bajo, solo en los golpes sueltos"] }
+        else if f.decayMs > 600 || f.onsetsPerSec < 0.8 { p.fx = ["Reverb con envío medio: alarga la cola de la textura", "Chorus suave si es tonal"] }
+        else { p.fx = ["Delay o reverb con envío bajo (perilla Y en MAIN)"] }
+        if p.bpm != nil && !p.rhythmic { p.notes.append("El tempo es poco fiable porque no hay golpes claros: tómalo como orientación.") }
+        return p
+    }
+
+    /// La ficha como texto (para copiar o guardar en el comentario del sample).
+    nonisolated static func text(_ p: Plan) -> String {
+        var l: [String] = ["FICHA PARA EL K.O. II", "Duración: \(sec(p.duration)) s"]
+        if let b = p.bpm {
+            var t = "Tempo: \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) BPM"
+            if let m = p.meter { t += " · compás de \(m)" }
+            if let h = p.bpmHalf { t += " (o \(Int(h.rounded())) si se siente más lento)" }
+            l.append(t)
+        }
+        if p.bars != nil || p.regionLength > 0 {
+            l.append("Recorte (SHIFT + SOUND → Trim): X inicio \(sec(p.regionStart)) s · Y largo \(sec(p.regionLength)) s (fin \(sec(p.regionEnd)) s)")
+        }
+        switch p.mode {
+        case .equal: l.append("Auto-chop: SHIFT + SAMPLE, mantén un pad de grupo y elige EQU; − / + para \(p.slices.count) tajadas. Usa un grupo vacío: se reasignan los pads.")
+        case .attack: l.append("Auto-chop: SHIFT + SAMPLE, mantén un pad de grupo y elige ATK (ataque); − / + para \(p.slices.count) tajadas.")
+        case .none: break
+        }
+        for s in p.slices { l.append("  Tajada \(s.n): \(sec(s.start)) → \(sec(s.end)) s" + (s.beats.map { " (\(sec($0)) tiempos)" } ?? "")) }
+        if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
+        if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
+        if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }
+        if !p.live.isEmpty { l.append("Live chop (toca los pads en estos segundos): " + p.live.map { sec($0) }.joined(separator: " · ")) }
+        if !p.fx.isEmpty { l.append("Efectos: " + p.fx.joined(separator: " · ")) }
+        l.append(contentsOf: p.notes.map { "Nota: " + $0 })
+        l.append("Por confirmar: cómo muestra tu aparato X e Y al afinar (la guía habla de segundos al sostener un pad en Trim).")
+        return l.joined(separator: "\n")
+    }
+
+    /// El audio recortado a la región (compases exactos), con fundidos cortos.
+    nonisolated static func trimmed(_ x: [Float], rate: Int, plan p: Plan) -> [Float] {
+        let a = max(0, Int(p.regionStart * Double(rate))), b = min(x.count, Int(p.regionEnd * Double(rate)))
+        guard b - a > rate / 10 else { return x }
+        return Harmonize.cosFade(Array(x[a..<b]), inSamples: rate * 3 / 1000, outSamples: rate * 8 / 1000)
+    }
+}

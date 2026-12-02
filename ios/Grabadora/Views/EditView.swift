@@ -67,6 +67,7 @@ struct EditorBody: View {
     @State private var showLab = false
     @State private var showFx = false
     @State private var showPistorius = false
+    @State private var showKo = false
     @State private var chopMode: Int?
     @State private var showRecipe = false
     @State private var recipeSource: [Float] = []
@@ -130,6 +131,7 @@ struct EditorBody: View {
                 }
                 SectionLabel("Pistorius")
                 Button("Asistente Pistorius") { showPistorius = true }.buttonStyle(OutlineButton())
+                Button("Ficha para el K.O. II") { showKo = true }.buttonStyle(OutlineButton())
                 DisclosureGroup(isExpanded: $showMore) {
                     VStack(alignment: .leading, spacing: 10) {
                     Button("Efectos") { showEffects = true }.buttonStyle(OutlineButton(selected: !sample.effects.isNeutral))
@@ -192,6 +194,7 @@ struct EditorBody: View {
             }.presentationDetents([.large])
         }
         .sheet(isPresented: $showChop, onDismiss: { chopMode = nil }) { ChopSheet(sample: sample, audio: audio, initialMode: chopMode).presentationDetents([.large]) }
+        .sheet(isPresented: $showKo) { KoSheet(audio: audio, rate: sample.sampleRate, base: sample.name, sample: sample, origin: sample.origin).presentationDetents([.large]) }
         .sheet(isPresented: $showPistorius) { PistoriusSheet(audio: audio, rate: sample.sampleRate, base: sample.name, origin: sample.origin, folder: sample.folder, sub: sample.subfolder, fromSample: true).presentationDetents([.large]) }
         .sheet(isPresented: $showFx) {
             FxRackSheet(audio: audio, rate: sample.sampleRate, bpm: sample.bpm, name: sample.name,

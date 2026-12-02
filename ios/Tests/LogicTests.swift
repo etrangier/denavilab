@@ -1583,4 +1583,23 @@ final class LogicTests: XCTestCase {
         let d = Diagnostic.build(x, rate: rate, kind: "bateria", status: "crudo", bpmSaved: nil, selection: (a: 0, b: x.count))
         XCTAssertTrue(d.contains("\"compas\"") && d.contains("\"golpes\""))
     }
+
+    func testKoRecipeSlicesWholeBarsAndFormatsTheCard() throws {
+        let rate = 46_875, bpm = 100.0
+        let x = drumLoop(bpm: bpm, bars: 5, pickup: 0.37)
+        let p = KoRecipe.plan(x, rate: rate)
+        XCTAssertTrue(p.rhythmic); XCTAssertEqual(p.mode, .equal)
+        let bar = 4 * 60 / bpm, bars = p.regionLength / bar
+        XCTAssertLessThan(abs(bars - bars.rounded()), 0.02)
+        XCTAssertEqual(p.slices.count, KoRecipe.defaultSlices(totalBeats: (p.bars ?? 0) * 4))
+        XCTAssertEqual(p.slices.first?.start ?? -1, p.regionStart, accuracy: 0.011)
+        XCTAssertEqual(p.slices.last?.end ?? -1, p.regionEnd, accuracy: 0.011)
+        XCTAssertEqual(KoRecipe.plan(x, rate: rate, slices: 6).slices.count, 6)
+        let t = KoRecipe.text(p)
+        XCTAssertTrue(t.contains("EQU") && t.contains("Trim") && t.contains("BAR"))
+        let out = KoRecipe.trimmed(x, rate: rate, plan: p)
+        XCTAssertEqual(Double(out.count) / Double(rate), p.regionLength, accuracy: 0.01)
+        XCTAssertEqual(KoRecipe.defaultSlices(totalBeats: 16), 8)
+        XCTAssertEqual(KoRecipe.sec(3.05), "3,05")
+    }
 }
