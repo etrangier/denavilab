@@ -22,6 +22,9 @@ enum KoRecipe {
     }
 
     nonisolated private static func r2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
+    /// Pads en el orden en que el auto-chop los llena (abajo-izquierda → arriba-derecha), según los diagramas de la guía.
+    nonisolated static let padOrder = [".", "0", "ENTER", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    nonisolated static func pad(_ n: Int) -> String { n >= 1 && n <= padOrder.count ? padOrder[n - 1] : "\(n)" }
     nonisolated static func sec(_ v: Double) -> String { String(format: "%.2f", v).replacingOccurrences(of: ".", with: ",") }
 
     /// Número de tajadas por defecto: el divisor más grande (hasta 12, un grupo de pads) de los tiempos de la región.
@@ -105,8 +108,8 @@ enum KoRecipe {
         case .attack: l.append("Auto-chop: SHIFT + SAMPLE, mantén un pad de grupo y elige ATK (ataque); − / + para \(p.slices.count) tajadas.")
         case .none: break
         }
-        if !p.slices.isEmpty { l.append("Puntos de cada corte (elige el pad y gira X para el inicio, Y para el fin; SHIFT + perilla para afinar). Los pads se llenan de abajo a la izquierda hacia arriba a la derecha:") }
-        for s in p.slices { l.append("  Corte \(s.n): X \(sec(s.start)) · Y \(sec(s.end))" + (s.beats.map { " (\(sec($0)) tiempos)" } ?? "")) }
+        if !p.slices.isEmpty { l.append("Puntos de cada corte (elige el pad y gira X para el inicio (IN) e Y para el fin (OUT); SHIFT + perilla para afinar). Los pads se llenan de abajo a la izquierda hacia arriba a la derecha (. · 0 · ENTER · 1 … 9):") }
+        for s in p.slices { l.append("  Pad \(pad(s.n)): X \(sec(s.start)) · Y \(sec(s.end))" + (s.beats.map { " (\(sec($0)) tiempos)" } ?? "")) }
         if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
         if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
         if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }

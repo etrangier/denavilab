@@ -1601,5 +1601,7 @@ final class LogicTests: XCTestCase {
         XCTAssertEqual(Double(out.count) / Double(rate), p.regionLength, accuracy: 0.01)
         XCTAssertEqual(KoRecipe.defaultSlices(totalBeats: 16), 8)
         XCTAssertEqual(KoRecipe.sec(3.05), "3,05")
+        XCTAssertEqual(KoRecipe.pad(1), "."); XCTAssertEqual(KoRecipe.pad(3), "ENTER"); XCTAssertEqual(KoRecipe.pad(12), "9")
+        XCTAssertTrue(t.contains("Pad .: X"))
     }
 }
