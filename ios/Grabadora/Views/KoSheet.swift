@@ -27,6 +27,7 @@ struct KoSheet: View {
                         if !p.slices.isEmpty { chopCard(p) }
                         if p.bars != nil || p.bpm != nil { timeCard(p) }
                         if !p.pieces.isEmpty { remixCard(p) }
+                        if !p.stabs.isEmpty { stabsCard(p) }
                         if !p.live.isEmpty { liveCard(p) }
                         if !p.fx.isEmpty { fxCard(p) }
                         if !p.notes.isEmpty { notesCard(p) }
@@ -101,6 +102,16 @@ struct KoSheet: View {
             if let b = p.liftBpm {
                 Text("Subir el tempo a \(KoRecipe.sec1(b)) BPM equivale a unos +3 semitonos si el tono sube con la velocidad. Por confirmar si tu aparato conserva el tono al estirar.").font(Theme.font(11)).foregroundColor(Theme.muted)
             }
+        }
+    }
+
+    private func stabsCard(_ p: KoRecipe.Plan) -> some View {
+        card(.spark, "Trozos sostenidos", hint: "idea de «One More Time»") {
+            tableHeader(["Trozo", "Pad", "X inicio", "Y fin", "Tiempos"])
+            ForEach(Array(p.stabs.enumerated()), id: \.offset) { i, c in
+                tableRow([c.name, KoRecipe.pad(i + 1), KoRecipe.sec(c.start), KoRecipe.sec(c.end), "\(c.beats)"], badge: false)
+            }
+            Text("Tres fragmentos cortos de las zonas más densas y sostenidas, de puntos distintos, que se tocan en otro orden. Es una lectura de un gráfico del desglose, no una receta confirmada.").font(Theme.font(11)).foregroundColor(Theme.muted)
         }
     }
 

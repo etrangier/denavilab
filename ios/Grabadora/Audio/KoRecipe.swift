@@ -20,7 +20,7 @@ enum KoRecipe {
         var mode = Mode.none, sliceOptions: [Int] = [], slices: [Slice] = []
         var live: [Double] = [], fx: [String] = [], notes: [String] = []
         var rhythmic = false
-        var pieces: [Piece] = [], sequence: [String] = [], liftBpm: Double?
+        var stabs: [Piece] = [], pieces: [Piece] = [], sequence: [String] = [], liftBpm: Double?
         var regionLength: Double { regionEnd - regionStart }
     }
 
@@ -114,6 +114,14 @@ enum KoRecipe {
             idx.filter { i in i + n <= nb && avoid.allSatisfy { abs($0 - i) >= 2 } }.max { energy($0, n) < energy($1, n) }
         }
         let all = Array(0..<nb)
+        // trozos sostenidos (idea de «One More Time»): 3 fragmentos cortos de 2 + 2 + 1 tiempos, de las zonas más densas y separados ≥ 4 tiempos
+        func far(_ n: Int, _ taken: [Int]) -> Int? {
+            all.filter { i in i + n <= nb && taken.allSatisfy { abs($0 - i) >= 4 } }.max { energy($0, n) < energy($1, n) }
+        }
+        if let a1 = far(2, []), let a2 = far(2, [a1]), let a3 = far(1, [a1, a2]) {
+            let ordered = [(a1, 2), (a2, 2), (a3, 1)].sorted { $0.0 < $1.0 }
+            p.stabs = ordered.enumerated().map { k, t in Piece(name: String(UnicodeScalar(UInt8(65 + k))), start: r2(bt[t.0]), end: r2(bt[t.0 + t.1]), beats: t.1) }
+        }
         guard let s1 = best(all.filter { $0 % 4 == 0 }, 1, avoid: []),
               let s2 = best(all.filter { $0 % 4 == 2 }, 1, avoid: [s1]) else { return }
         let half = nb / 2
@@ -147,6 +155,10 @@ enum KoRecipe {
         if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
         if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
         if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }
+        if !p.stabs.isEmpty {
+            l.append("Trozos sostenidos (idea de «One More Time»): 3 fragmentos cortos de las zonas más densas, de puntos distintos. Fija X e Y en cada pad y toca en otro orden:")
+            for (i, c) in p.stabs.enumerated() { l.append("  Trozo \(c.name) (\(c.beats) \(c.beats == 1 ? "tiempo" : "tiempos")) en el pad \(pad(i + 1)): X \(sec(c.start)) · Y \(sec(c.end))") }
+        }
         if !p.pieces.isEmpty {
             l.append("Reordenar (idea de «High Life»): arma 2 compases con trozos de puntos distintos. Asigna el mismo sample a pads de otro grupo y fija X (inicio) e Y (fin) en cada uno:")
             for (i, c) in p.pieces.enumerated() { l.append("  Trozo \(c.name) (\(c.beats) \(c.beats == 1 ? "tiempo" : "tiempos")) en el pad \(pad(i + 1)): X \(sec(c.start)) · Y \(sec(c.end))") }
