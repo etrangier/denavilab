@@ -20,7 +20,7 @@ enum KoRecipe {
         var mode = Mode.none, sliceOptions: [Int] = [], slices: [Slice] = []
         var live: [Double] = [], fx: [String] = [], notes: [String] = []
         var rhythmic = false
-        var stabs: [Piece] = [], pieces: [Piece] = [], sequence: [String] = [], liftBpm: Double?
+        var phrase: Piece?, hits: [Double] = [], stabs: [Piece] = [], pieces: [Piece] = [], sequence: [String] = [], liftBpm: Double?
         var regionLength: Double { regionEnd - regionStart }
     }
 
@@ -87,7 +87,11 @@ enum KoRecipe {
                 p.slices = (0..<n).map { i in Slice(n: i + 1, start: r2(audibleStart + Double(i) * len), end: r2(audibleStart + Double(i + 1) * len), beats: nil) }
             }
         }
-        if p.rhythmic, let a = an { remix(&p, x, rate: rate, an: a) }
+        if p.rhythmic, let a = an {
+            remix(&p, x, rate: rate, an: a)
+            let on = Editing.transients(x, sensitivity: 0.5, minGapSamples: max(1, rate * 12 / 100), maxCount: 12).sorted().map { Double($0) / Double(rate) }
+            p.hits = on.filter { $0 >= p.regionStart - 0.02 && $0 < p.regionEnd }.map { r2($0) }
+        }
         // efectos: solo los que la guía nombra (reverb, delay, chorus, beat repeat)
         if p.rhythmic { p.fx = ["Beat repeat (FX + 1) para variar el loop en vivo", "Delay con envío bajo, solo en los golpes sueltos"] }
         else if f.decayMs > 600 || f.onsetsPerSec < 0.8 { p.fx = ["Reverb con envío medio: alarga la cola de la textura", "Chorus suave si es tonal"] }
@@ -117,6 +121,11 @@ enum KoRecipe {
         // trozos sostenidos (idea de «One More Time»): 3 fragmentos cortos de 2 + 2 + 1 tiempos, de las zonas más densas y separados ≥ 4 tiempos
         func far(_ n: Int, _ taken: [Int]) -> Int? {
             all.filter { i in i + n <= nb && taken.allSatisfy { abs($0 - i) >= 4 } }.max { energy($0, n) < energy($1, n) }
+        }
+        // frase larga (idea de «If You Leave Me Now»): un solo bloque continuo de 2 compases (o 1), en la zona más densa y desde un primer tiempo
+        let pn = nb >= 16 ? 8 : 4
+        if let f0 = all.filter({ $0 % 4 == 0 && $0 + pn <= nb }).max(by: { energy($0, pn) < energy($1, pn) }) {
+            p.phrase = Piece(name: "F", start: r2(bt[f0]), end: r2(bt[f0 + pn]), beats: pn)
         }
         if let a1 = far(2, []), let a2 = far(2, [a1]), let a3 = far(1, [a1, a2]) {
             let ordered = [(a1, 2), (a2, 2), (a3, 1)].sorted { $0.0 < $1.0 }
@@ -155,6 +164,12 @@ enum KoRecipe {
         if let b = p.bars { l.append("Time (SHIFT + SOUND → Time): BAR con Y = \(b) \(b == 1 ? "compás" : "compases"), o BPM con Y = \(Int((p.bpm ?? 0).rounded())).") }
         if let b = p.bpm { l.append("Tempo del proyecto: mantén TEMPO y escribe \(String(format: "%.1f", b).replacingOccurrences(of: ".", with: ",")) (con «.» para decimales).") }
         if let m = p.meter, m != 4 { l.append("Compás del patrón: \(m)/4 (MAIN + TEMPO).") }
+        if let f = p.phrase {
+            l.append("Frase larga (idea de «If You Leave Me Now»): un bloque continuo de \(f.beats) tiempos (\(f.beats / 4) \(f.beats == 4 ? "compás" : "compases")) de la zona más densa, para tocarlo de corrido en un pad. Pad \(pad(1)): X \(sec(f.start)) · Y \(sec(f.end))")
+        }
+        if !p.hits.isEmpty {
+            l.append("Golpes sueltos (modo ataque, ATK en el auto-chop; idea de «Just The Way You Are»): ataques detectados en " + p.hits.map { sec($0) }.joined(separator: " · ") + " s")
+        }
         if !p.stabs.isEmpty {
             l.append("Trozos sostenidos (idea de «One More Time»): 3 fragmentos cortos de las zonas más densas, de puntos distintos. Fija X e Y en cada pad y toca en otro orden:")
             for (i, c) in p.stabs.enumerated() { l.append("  Trozo \(c.name) (\(c.beats) \(c.beats == 1 ? "tiempo" : "tiempos")) en el pad \(pad(i + 1)): X \(sec(c.start)) · Y \(sec(c.end))") }

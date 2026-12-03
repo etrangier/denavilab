@@ -1607,6 +1607,9 @@ final class LogicTests: XCTestCase {
         let beat = 60 / bpm
         for c in p.pieces { XCTAssertEqual(c.end - c.start, Double(c.beats) * beat, accuracy: 0.03) }
         XCTAssertTrue(t.contains("Reordenar") && t.contains("BPM equivale"))
+        let ph = try XCTUnwrap(p.phrase); XCTAssertTrue([4, 8].contains(ph.beats))
+        XCTAssertEqual(ph.end - ph.start, Double(ph.beats) * beat, accuracy: 0.03)
+        XCTAssertGreaterThanOrEqual(p.hits.count, 3); XCTAssertTrue(t.contains("Frase larga") && t.contains("Golpes sueltos"))
         XCTAssertEqual(p.stabs.map { $0.beats }.sorted(), [1, 2, 2]); XCTAssertTrue(t.contains("Trozos sostenidos"))
         let st = p.stabs.sorted { $0.start < $1.start }
         for i in 1..<st.count { XCTAssertGreaterThanOrEqual(st[i].start - st[i - 1].start, 4 * beat - 0.05) }

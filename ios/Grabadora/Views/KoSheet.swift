@@ -28,6 +28,8 @@ struct KoSheet: View {
                         if p.bars != nil || p.bpm != nil { timeCard(p) }
                         if !p.pieces.isEmpty { remixCard(p) }
                         if !p.stabs.isEmpty { stabsCard(p) }
+                        if p.phrase != nil { phraseCard(p) }
+                        if !p.hits.isEmpty { hitsCard(p) }
                         if !p.live.isEmpty { liveCard(p) }
                         if !p.fx.isEmpty { fxCard(p) }
                         if !p.notes.isEmpty { notesCard(p) }
@@ -112,6 +114,23 @@ struct KoSheet: View {
                 tableRow([c.name, KoRecipe.pad(i + 1), KoRecipe.sec(c.start), KoRecipe.sec(c.end), "\(c.beats)"], badge: false)
             }
             Text("Tres fragmentos cortos de las zonas más densas y sostenidas, de puntos distintos, que se tocan en otro orden. Es una lectura de un gráfico del desglose, no una receta confirmada.").font(Theme.font(11)).foregroundColor(Theme.muted)
+        }
+    }
+
+    private func phraseCard(_ p: KoRecipe.Plan) -> some View {
+        card(.wave, "Frase larga", hint: "idea de «If You Leave Me Now»") {
+            if let f = p.phrase {
+                tableHeader(["Pad", "X inicio", "Y fin", "Tiempos"])
+                tableRow([KoRecipe.pad(1), KoRecipe.sec(f.start), KoRecipe.sec(f.end), "\(f.beats)"], badge: true)
+                Text("Un solo bloque continuo de la zona más densa, empezando en un primer tiempo, para tocarlo de corrido en un pad. El largo (\(f.beats / 4) \(f.beats == 4 ? "compás" : "compases")) es una elección mía, no confirmada.").font(Theme.font(11)).foregroundColor(Theme.muted)
+            }
+        }
+    }
+
+    private func hitsCard(_ p: KoRecipe.Plan) -> some View {
+        card(.knob, "Golpes sueltos", hint: "modo ataque (ATK) · idea de «Just The Way You Are»") {
+            Text(p.hits.map { KoRecipe.sec($0) }.joined(separator: " · ") + " s").font(Theme.font(13)).foregroundColor(Theme.text)
+            Text("Ataques detectados, por si prefieres cortar golpe a golpe en vez de por tiempos. Compáralos con los cortes que arma el aparato.").font(Theme.font(11)).foregroundColor(Theme.muted)
         }
     }
 
