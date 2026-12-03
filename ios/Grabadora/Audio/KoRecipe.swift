@@ -25,6 +25,7 @@ enum KoRecipe {
     }
 
     nonisolated private static func r2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
+    nonisolated static func sec1(_ v: Double) -> String { String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",") }
     /// Pads en el orden en que el auto-chop los llena (abajo-izquierda → arriba-derecha), según los diagramas de la guía.
     nonisolated static let padOrder = [".", "0", "ENTER", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
     nonisolated static func pad(_ n: Int) -> String { n >= 1 && n <= padOrder.count ? padOrder[n - 1] : "\(n)" }

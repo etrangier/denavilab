@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Ficha para el K.O. II: qué hacer con un sonido en bruto dentro del sampler (recorte, auto-chop, tiempo, tempo, efectos).
+/// Ficha para el K.O. II: qué hacer con un sonido en bruto dentro del sampler, en tarjetas con tablas.
 struct KoSheet: View {
     let audio: [Float]
     let rate: Int
@@ -22,17 +22,15 @@ struct KoSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     ScreenTitle(title: "Para el K.O. II", subtitle: "Cómo trabajar este sonido en el sampler")
                     if let p = plan {
-                        if !p.sliceOptions.isEmpty {
-                            SectionLabel("Tajadas")
-                            HStack { ForEach(p.sliceOptions, id: \.self) { n in Chip(title: "\(n)", selected: n == p.slices.count) { wanted = n; recompute() } } }
-                        }
-                        Text(KoRecipe.text(p)).font(Theme.font(13)).foregroundColor(Theme.text).textSelection(.enabled).card()
-                        Button("Copiar ficha") { UIPasteboard.general.string = KoRecipe.text(p); message = "Ficha copiada" }.buttonStyle(AmberButton())
-                        if p.bars != nil {
-                            Button("Guardar copia en compases exactos") { saveTrimmed(p) }.buttonStyle(OutlineButton())
-                        }
-                        Button("Guardar la ficha en el comentario") { saveNote(p) }.buttonStyle(OutlineButton())
-                        Text("Calculado con el audio de esta app; con música real puede equivocarse de tempo o compás. En cada corte, X es el inicio e Y el fin; revisa los valores al oído y afina con SHIFT.").font(Theme.font(11)).foregroundColor(Theme.muted)
+                        summary(p)
+                        if p.regionLength > 0 { trimCard(p) }
+                        if !p.slices.isEmpty { chopCard(p) }
+                        if p.bars != nil || p.bpm != nil { timeCard(p) }
+                        if !p.pieces.isEmpty { remixCard(p) }
+                        if !p.live.isEmpty { liveCard(p) }
+                        if !p.fx.isEmpty { fxCard(p) }
+                        if !p.notes.isEmpty { notesCard(p) }
+                        actions(p)
                     } else {
                         ProgressView("Analizando…").tint(Theme.amber)
                     }
@@ -43,6 +41,134 @@ struct KoSheet: View {
         }
         .onAppear { recompute() }
     }
+
+    // MARK: tarjetas
+
+    private func summary(_ p: KoRecipe.Plan) -> some View {
+        card(.wave, "El sonido") {
+            row([("Duración", true), ("\(KoRecipe.sec(p.duration)) s", false)])
+            if let b = p.bpm {
+                row([("Tempo", true), ("\(KoRecipe.sec1(b)) BPM" + (p.bpmHalf.map { " · o \(Int($0.rounded()))" } ?? ""), false)])
+                if let m = p.meter { row([("Compás", true), ("\(m)/4", false)]) }
+            }
+        }
+    }
+
+    private func trimCard(_ p: KoRecipe.Plan) -> some View {
+        card(.scissors, "Recorte", hint: "SHIFT + SOUND → Trim") {
+            row([("X inicio", true), ("\(KoRecipe.sec(p.regionStart)) s", false)])
+            row([("Y largo", true), ("\(KoRecipe.sec(p.regionLength)) s (fin \(KoRecipe.sec(p.regionEnd)))", false)])
+        }
+    }
+
+    private func chopCard(_ p: KoRecipe.Plan) -> some View {
+        card(.pads, p.mode == .attack ? "Auto-chop · ataque" : "Auto-chop · igual largo", hint: "SHIFT + SAMPLE → grupo → − / +") {
+            if !p.sliceOptions.isEmpty {
+                HStack { ForEach(p.sliceOptions, id: \.self) { n in Chip(title: "\(n)", selected: n == p.slices.count) { wanted = n; recompute() } } }
+            }
+            tableHeader(["Pad", "X inicio", "Y fin", "Tiempos"])
+            ForEach(p.slices, id: \.n) { s in
+                tableRow([KoRecipe.pad(s.n), KoRecipe.sec(s.start), KoRecipe.sec(s.end), s.beats.map { KoRecipe.sec($0) } ?? "–"], badge: true)
+            }
+            Text("Los pads se llenan de abajo a la izquierda hacia arriba a la derecha. Usa un grupo vacío: se reasignan los pads. En cada pad, X es el inicio (IN) e Y el fin (OUT); con SHIFT las perillas afinan.").font(Theme.font(11)).foregroundColor(Theme.muted)
+        }
+    }
+
+    private func timeCard(_ p: KoRecipe.Plan) -> some View {
+        card(.clock, "Tiempo y tempo", hint: "SHIFT + SOUND → Time") {
+            if let b = p.bars { row([("Time · BAR", true), ("Y = \(b) \(b == 1 ? "compás" : "compases")", false)]) }
+            if let b = p.bpm {
+                row([("Time · BPM", true), ("Y = \(Int(b.rounded()))", false)])
+                row([("Proyecto", true), ("TEMPO → \(KoRecipe.sec1(b))", false)])
+            }
+            if let m = p.meter, m != 4 { row([("Compás del patrón", true), ("\(m)/4", false)]) }
+        }
+    }
+
+    private func remixCard(_ p: KoRecipe.Plan) -> some View {
+        card(.shuffle, "Reordenar", hint: "idea de «High Life»") {
+            tableHeader(["Trozo", "Pad", "X inicio", "Y fin", "Tiempos"])
+            ForEach(Array(p.pieces.enumerated()), id: \.offset) { i, c in
+                tableRow([c.name, KoRecipe.pad(i + 1), KoRecipe.sec(c.start), KoRecipe.sec(c.end), "\(c.beats)"], badge: false)
+            }
+            HStack(spacing: 6) {
+                ForEach(Array(p.sequence.enumerated()), id: \.offset) { i, n in
+                    if i == 3 { Text("|").foregroundColor(Theme.muted) }
+                    Text(n).font(Theme.font(15, weight: .bold)).foregroundColor(Theme.ink).frame(width: 30, height: 30).background(Theme.amber).clipShape(Circle())
+                }
+            }
+            Text("Compás 1 y compás 2: un tiempo, un tiempo, dos tiempos. Asigna el mismo sample a pads de otro grupo y fija X e Y en cada uno; prueba otros órdenes.").font(Theme.font(11)).foregroundColor(Theme.muted)
+            if let b = p.liftBpm {
+                Text("Subir el tempo a \(KoRecipe.sec1(b)) BPM equivale a unos +3 semitonos si el tono sube con la velocidad. Por confirmar si tu aparato conserva el tono al estirar.").font(Theme.font(11)).foregroundColor(Theme.muted)
+            }
+        }
+    }
+
+    private func liveCard(_ p: KoRecipe.Plan) -> some View {
+        card(.knob, "Live chop", hint: "toca los pads en estos segundos") {
+            Text(p.live.map { KoRecipe.sec($0) }.joined(separator: " · ")).font(Theme.font(13)).foregroundColor(Theme.text)
+        }
+    }
+
+    private func fxCard(_ p: KoRecipe.Plan) -> some View {
+        card(.spark, "Efectos") { ForEach(p.fx, id: \.self) { Text("• " + $0).font(Theme.font(13)).foregroundColor(Theme.text) } }
+    }
+
+    private func notesCard(_ p: KoRecipe.Plan) -> some View {
+        card(.pencil, "Notas") { ForEach(p.notes, id: \.self) { Text($0).font(Theme.font(13)).foregroundColor(Theme.text) } }
+    }
+
+    private func actions(_ p: KoRecipe.Plan) -> some View {
+        VStack(spacing: 8) {
+            Button("Copiar ficha") { UIPasteboard.general.string = KoRecipe.text(p); message = "Ficha copiada" }.buttonStyle(AmberButton())
+            if p.bars != nil { Button("Guardar copia en compases exactos") { saveTrimmed(p) }.buttonStyle(OutlineButton()) }
+            Button("Guardar la ficha en el comentario") { saveNote(p) }.buttonStyle(OutlineButton())
+            Text("Calculado con el audio de esta app; con música real puede equivocarse de tempo o compás. Revisa los valores al oído.").font(Theme.font(11)).foregroundColor(Theme.muted)
+        }
+    }
+
+    // MARK: piezas de diseño
+
+    private func card<C: View>(_ icon: DoodleKind, _ title: String, hint: String? = nil, @ViewBuilder _ content: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                DoodleIcon(kind: icon)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(Theme.font(17, weight: .bold)).foregroundColor(Theme.text)
+                    if let h = hint { Text(h).font(Theme.font(11)).foregroundColor(Theme.muted) }
+                }
+            }
+            content()
+        }.card()
+    }
+
+    private func row(_ cells: [(String, Bool)]) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            ForEach(Array(cells.enumerated()), id: \.offset) { _, c in
+                Text(c.0).font(Theme.font(14, weight: c.1 ? .medium : .regular)).foregroundColor(c.1 ? Theme.muted : Theme.text)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private func tableHeader(_ cols: [String]) -> some View {
+        HStack { ForEach(Array(cols.enumerated()), id: \.offset) { _, c in
+            Text(c.uppercased()).font(Theme.font(10, weight: .medium)).foregroundColor(Theme.muted).tracking(0.6).frame(maxWidth: .infinity, alignment: .leading)
+        } }
+    }
+
+    private func tableRow(_ cols: [String], badge: Bool) -> some View {
+        HStack {
+            ForEach(Array(cols.enumerated()), id: \.offset) { i, c in
+                Group {
+                    if i == 0 && badge { Text(c).font(Theme.font(13, weight: .bold)).foregroundColor(Theme.amber).padding(.horizontal, 8).frame(minWidth: 30, minHeight: 26).overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.amber, lineWidth: 1.3)) }
+                    else { Text(c).font(Theme.font(14, weight: i == 0 ? .bold : .regular)).foregroundColor(Theme.text).monospacedDigit() }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }.padding(.vertical, 3).overlay(Rectangle().fill(Theme.line).frame(height: 0.5), alignment: .bottom)
+    }
+
+    // MARK: lógica
 
     private func recompute() {
         let a = audio, r = rate, w = wanted
