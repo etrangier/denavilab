@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "persona": {
+    "alias": "Tú",
+    "edad": 38,
+    "ciudad": "Ciudad de ejemplo",
+    "region": "Magallanes y de la Antártica Chilena",
+    "hijos": 0,
+    "pareja": false
+  },
+  "trabajo": {
+    "profesion": "Docente",
+    "cargo": "Trabajo administrativo en un instituto",
+    "tipoContrato": "plazo_fijo_anual",
+    "ingresoMensual": 1000000,
+    "ingresoEs": "liquido"
+  },
+  "finanzas": {
+    "deuda": 5000000,
+    "cuotaMensual": 200000,
+    "ahorros": 0,
+    "vivienda": "arriendo",
+    "otrosGastosMensuales": 400000
+  },
+  "tiempo": { "horasMusicaSemana": 2 },
+  "salud": { "energia": 5 },
+  "musica": {
+    "conocimiento": {
+      "produccion": 6,
+      "teclado": 2,
+      "teoria": 3,
+      "mezcla": 4,
+      "canto": 0,
+      "letras": 0,
+      "difusion": 2,
+      "directo": 1
+    },
+    "estilos": ["Electrónica", "Synth pop", "Indie", "Ambient"],
+    "referentes": ["Pet Shop Boys", "Depeche Mode", "Radiohead"],
+    "instrumentos": [
+      { "nombre": "Sampler de bolsillo", "tipo": "sampler" },
+      { "nombre": "Sintetizador de bajo", "tipo": "sintetizador" },
+      { "nombre": "Teclado controlador de 25 teclas", "tipo": "controlador" }
+    ],
+    "publicaciones": [
+      {
+        "proyecto": "Proyecto de ejemplo",
+        "canciones": 4,
+        "oyentesMensuales": 2,
+        "plataformas": [],
+        "colaboradores": [{ "rol": "voz y letras", "interesEnFormalizar": "bajo" }]
+      }
+    ]
+  },
+  "motivacionInicial": 7,
+  "vinculosIniciales": 5,
+  "meta": { "creado": "2026-12-03", "fuente": "jugador" }
+}

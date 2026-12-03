@@ -1,0 +1,24 @@
+{
+  "name": "entrar-a-la-musica",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulador: entrar a la industria de la música desde Porvenir, Magallanes",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "tipos": "tsc --noEmit",
+    "motor": "node consola/motor.ts",
+    "sim": "node sim/cli.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

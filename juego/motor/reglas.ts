@@ -1,0 +1,136 @@
+// Las reglas del motor como funciones pequeñas y puras, para probarlas una por una.
+import { esCritica, VARIABLES, type Efectos, type Reglas, type VarId } from '../config/reglas.ts';
+import type { Estado, Modificador, Resultado } from './tipos.ts';
+
+export function reglasDeDificultad(r: Reglas) {
+  return r.dificultades[r.dificultad];
+}
+
+// ── Dado ────────────────────────────────────────────────────────────────────
+
+/** Umbral efectivo: base + modificadores, limitado al rango en que el dado decide de verdad. */
+export function calcularUmbral(base: number, mods: readonly Modificador[], r: Reglas): number {
+  const suma = base + mods.reduce((s, m) => s + m.valor, 0);
+  return Math.min(r.dado.umbralMax, Math.max(r.dado.umbralMin, suma));
+}
+
+/** 1–10 siempre es éxito grande; 91–100 siempre es fracaso grande; entremedio decide el umbral. */
+export function clasificarTirada(dado: number, umbral: number, r: Reglas): Resultado {
+  if (dado <= r.dado.exitoGrandeHasta) return 'exito_grande';
+  if (dado >= r.dado.fracasoGrandeDesde) return 'fracaso_grande';
+  return dado <= umbral ? 'exito' : 'fracaso';
+}
+
+export function esExito(res: Resultado): boolean {
+  return res === 'exito' || res === 'exito_grande';
+}
+
+// ── Modificadores ───────────────────────────────────────────────────────────
+
+export function rachaActiva(fracasosSeguidos: number, r: Reglas): boolean {
+  return fracasosSeguidos >= r.racha.fracasosParaActivar;
+}
+
+export function modificadorHabilidad(nivel: number, r: Reglas): number {
+  return Math.round((nivel - r.habilidad.nivelMedio) * r.habilidad.porNivel);
+}
+
+export function modificadorInversion(puntos: number, r: Reglas): number {
+  return puntos * r.inversion.porPunto;
+}
+
+/**
+ * Cuántos puntos se pueden invertir sin dejar la variable bajo el piso,
+ * contando lo que la opción ya cobra de esa misma variable.
+ */
+export function inversionMaxima(vars: Record<VarId, number>, r: Reglas, costo: Efectos = {}): number {
+  const disponible = vars[r.inversion.variable] + Math.min(0, costo[r.inversion.variable] ?? 0) - r.inversion.piso;
+  return Math.max(0, Math.min(r.inversion.maximo, disponible));
+}
+
+// ── Motivación tras un fracaso (compromiso total) ──────────────────────────
+
+/**
+ * Cuánto baja la motivación por el fracaso, según el motor.
+ * `seguidos` es el número de fracasos seguidos contando este.
+ */
+export function motivacionPorFracaso(res: Resultado, seguidos: number, r: Reglas): number {
+  if (res === 'fracaso_grande') return 0; // el fracaso grande trae su propio −2 y no suma el −1
+  if (res === 'fracaso' && seguidos >= r.compromiso.desdeFracasoSeguido) {
+    return r.compromiso.motivacionPorFracasoSeguido;
+  }
+  return 0;
+}
+
+// ── Alertas y riesgo ────────────────────────────────────────────────────────
+
+export type Alerta = 'roja' | 'amarilla' | null;
+
+export function alerta(valor: number, r: Reglas): Alerta {
+  if (valor <= r.alertas.roja) return 'roja';
+  if (valor <= r.alertas.amarilla) return 'amarilla';
+  return null;
+}
+
+export function criticasEnRojo(vars: Record<VarId, number>, r: Reglas): VarId[] {
+  return VARIABLES.filter((v) => esCritica(r, v) && alerta(vars[v], r) === 'roja');
+}
+
+export function probabilidadRiesgo(vars: Record<VarId, number>, r: Reglas): number {
+  return Math.min(r.riesgo.tope, r.riesgo.base + r.riesgo.porCriticaRoja * criticasEnRojo(vars, r).length);
+}
+
+// ── Recurso de apoyo ────────────────────────────────────────────────────────
+
+export function apoyoDisponible(e: Pick<Estado, 'vars' | 'cuerda' | 'fracasosSeguidos' | 'apoyo' | 'ronda'>, r: Reglas): boolean {
+  const motivo =
+    criticasEnRojo(e.vars, r).length >= r.apoyo.minCriticasRojas ||
+    e.cuerda.activas.length > 0 ||
+    e.fracasosSeguidos >= r.apoyo.fracasosSeguidos;
+  if (!motivo) return false;
+  const cada = reglasDeDificultad(r).apoyoCadaRondas;
+  return e.apoyo.ultimaRonda === null || e.ronda - e.apoyo.ultimaRonda >= cada;
+}
+
+// ── Aplicar cambios con la red de seguridad ("en la cuerda") ────────────────
+
+/**
+ * Aplica efectos sobre una copia de trabajo del estado (`b`, ya clonada por el
+ * llamador). Registra cada cambio con su causa y aplica la regla de la cuerda.
+ */
+export function aplicarEfectos(b: Estado, efectos: Efectos, causa: string, r: Reglas): void {
+  for (const v of VARIABLES) {
+    const delta = efectos[v];
+    if (delta === undefined || delta === 0) continue;
+    aplicarCambio(b, v, delta, causa, r);
+  }
+}
+
+export function aplicarCambio(b: Estado, v: VarId, delta: number, causa: string, r: Reglas): void {
+  const antes = b.vars[v];
+  let despues = Math.min(r.escala.max, Math.max(r.escala.min, antes + delta));
+  let causaFinal = causa;
+  let rescatada = false;
+  const usosMax = reglasDeDificultad(r).usosCuerda;
+  const usos = b.cuerda.usos[v] ?? 0;
+  if (
+    esCritica(r, v) && delta < 0 && despues <= r.escala.min &&
+    antes <= r.cuerda.umbralPrevio && usos < usosMax
+  ) {
+    despues = r.cuerda.quedaEn;
+    b.cuerda.usos[v] = usos + 1;
+    if (!b.cuerda.activas.includes(v)) b.cuerda.activas.push(v);
+    if (!b.cuerda.recuperacionPendiente.includes(v)) b.cuerda.recuperacionPendiente.push(v);
+    causaFinal = `${causa} · en la cuerda (uso ${usos + 1} de ${usosMax})`;
+    rescatada = true;
+  }
+  if (despues >= r.cuerda.salidaEn) b.cuerda.activas = b.cuerda.activas.filter((x) => x !== v);
+  if (despues === antes && !rescatada) return;
+  b.vars[v] = despues;
+  b.registro.cambios.push({ ronda: b.ronda, variable: v, antes, despues, causa: causaFinal });
+}
+
+/** La primera variable crítica en 0, si la hay. */
+export function variableEnCero(vars: Record<VarId, number>, r: Reglas): VarId | null {
+  return VARIABLES.find((v) => esCritica(r, v) && vars[v] <= r.escala.min) ?? null;
+}

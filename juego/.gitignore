@@ -1,0 +1,6 @@
+node_modules/
+*.sqlite
+partidas/
+.DS_Store
+# Perfiles reales de personas: quedan solo en el computador de cada uno.
+config/perfiles/*.local.json

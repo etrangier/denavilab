@@ -1,0 +1,14 @@
+{
+  "ficticio": true,
+  "recuperacion": [
+    { "variable": "caja", "texto": "Vendes equipo que no usas y ajustas gastos por un trimestre", "prob": 60, "exito": { "caja": 2 }, "fracaso": { "caja": 1 } },
+    { "variable": "trabajo", "texto": "Pides una reunión con tu jefatura y te pones al día con todo", "prob": 60, "costo": { "salud": -1 }, "exito": { "trabajo": 2 }, "fracaso": {} },
+    { "variable": "salud", "texto": "Paras: duermes, comes bien y no tocas el computador de noche", "prob": 65, "exito": { "salud": 2 }, "fracaso": { "salud": 1 } },
+    { "variable": "motivacion", "texto": "Vuelves a escuchar los discos que te hicieron querer hacer música", "prob": 60, "exito": { "motivacion": 2 }, "fracaso": {} }
+  ],
+  "apoyo": [
+    { "id": "prestamo_familia", "texto": "Le pides plata prestada a tu familia", "prob": 70, "costo": { "vinculos": -1 }, "exito": { "caja": 2 }, "fracaso": { "vinculos": -1 } },
+    { "id": "licencia", "texto": "Pides una licencia médica corta para recuperarte", "prob": 65, "costo": { "trabajo": -1 }, "exito": { "salud": 2 }, "fracaso": {} },
+    { "id": "hablar_amigo", "texto": "Viajas a Concepción a ver a tu amigo y hablar de lo que te pasa", "prob": 75, "costo": { "caja": -1 }, "exito": { "motivacion": 2, "vinculos": 1 }, "fracaso": {} }
+  ]
+}

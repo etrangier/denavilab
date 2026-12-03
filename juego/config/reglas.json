@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "dificultad": "suave",
+  "escala": {
+    "min": 0,
+    "max": 10
+  },
+  "variables": {
+    "caja": {
+      "nombre": "Caja",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Tu liquidez, contando la deuda.",
+      "siLlegaACero": "No alcanzas a pagar arriendo ni cuotas."
+    },
+    "trabajo": {
+      "nombre": "Trabajo",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Estabilidad laboral y relación con la jefatura.",
+      "siLlegaACero": "Pierdes el trabajo sin un ingreso que lo reemplace."
+    },
+    "salud": {
+      "nombre": "Salud",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Energía, sueño, condición física y hábitos.",
+      "siLlegaACero": "Una crisis de salud te obliga a parar."
+    },
+    "motivacion": {
+      "nombre": "Motivación",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Ganas de seguir con la música.",
+      "siLlegaACero": "Dejas la música."
+    },
+    "vinculos": {
+      "nombre": "Vínculos",
+      "grupo": "vida",
+      "critica": false,
+      "explicacion": "Amistades, familia, pareja."
+    },
+    "reputacion": {
+      "nombre": "Reputación",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Cuánto te conoce la escena. Sube con hitos."
+    },
+    "credibilidad": {
+      "nombre": "Credibilidad",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Si te toman en serio quienes deciden."
+    },
+    "contactos": {
+      "nombre": "Contactos",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Tu red en la escena."
+    }
+  },
+  "alertas": {
+    "amarilla": 3,
+    "roja": 2
+  },
+  "dado": {
+    "exitoGrandeHasta": 10,
+    "fracasoGrandeDesde": 91,
+    "umbralMin": 10,
+    "umbralMax": 90
+  },
+  "fracasoGrande": {
+    "motivacion": -2,
+    "credibilidad": -1
+  },
+  "exitoGrandeExtra": {
+    "motivacion": 2
+  },
+  "racha": {
+    "fracasosParaActivar": 2
+  },
+  "compromiso": {
+    "desdeFracasoSeguido": 2,
+    "motivacionPorFracasoSeguido": -1
+  },
+  "riesgo": {
+    "base": 10,
+    "porCriticaRoja": 5,
+    "tope": 25,
+    "magnitud": -1,
+    "blancos": [
+      {
+        "variable": "caja",
+        "peso": 50,
+        "causa": "Un gasto imprevisto (arreglo, médico, cuenta atrasada)"
+      },
+      {
+        "variable": "salud",
+        "peso": 50,
+        "causa": "Una gripe fuerte o una mala racha de sueño"
+      }
+    ]
+  },
+  "cuerda": {
+    "umbralPrevio": 2,
+    "quedaEn": 1,
+    "salidaEn": 3,
+    "probRecuperacionMin": 55
+  },
+  "apoyo": {
+    "minCriticasRojas": 2,
+    "fracasosSeguidos": 3
+  },
+  "inversion": {
+    "variable": "caja",
+    "porPunto": 10,
+    "maximo": 3,
+    "piso": 1
+  },
+  "habilidad": {
+    "nivelMedio": 5,
+    "porNivel": 2
+  },
+  "pausa": {
+    "efectos": {
+      "motivacion": 1
+    }
+  },
+  "meta": {
+    "rondasSeguidas": 4
+  },
+  "derivacion": {
+    "cajaPorColchon": [
+      {
+        "hastaMeses": -12,
+        "caja": 1
+      },
+      {
+        "hastaMeses": -6,
+        "caja": 2
+      },
+      {
+        "hastaMeses": -3,
+        "caja": 3
+      },
+      {
+        "hastaMeses": 0,
+        "caja": 4
+      },
+      {
+        "hastaMeses": 3,
+        "caja": 5
+      },
+      {
+        "hastaMeses": 6,
+        "caja": 6
+      },
+      {
+        "hastaMeses": 12,
+        "caja": 7
+      }
+    ],
+    "cajaSobreTramos": 8,
+    "cajaSinIngreso": 2,
+    "trabajoPorContrato": {
+      "indefinido": 7,
+      "plazo_fijo_anual": 6,
+      "honorarios": 4,
+      "sin_trabajo": 2
+    },
+    "credibilidadBase": 1,
+    "credibilidadSiPublico": 1,
+    "credibilidadSiDomina": 1,
+    "nivelDominio": 6,
+    "contactosBase": 1,
+    "contactosMaxPorColaboradores": 3
+  },
+  "dificultades": {
+    "suave": {
+      "penalizacionRacha": -3,
+      "usosCuerda": 2,
+      "apoyoCadaRondas": 2
+    },
+    "realista": {
+      "penalizacionRacha": -5,
+      "usosCuerda": 1,
+      "apoyoCadaRondas": 3
+    },
+    "extrema": {
+      "penalizacionRacha": -7,
+      "usosCuerda": 0,
+      "apoyoCadaRondas": 4
+    }
+  }
+}

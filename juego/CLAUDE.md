@@ -1,0 +1,53 @@
+# CLAUDE.md — contexto para retomar el juego
+
+Lee esto antes de tocar `juego/`. Resume lo decidido con el dueño del repo en la conversación donde nació el proyecto (2026-12-03), que no viaja con el repo. El diseño completo está en `DISENO.md`; su §14 dice dónde quedó el H1.
+
+## Qué es
+
+Un simulador por rondas (un trimestre por ronda) de una persona real que intenta **vivir de la música**. El jugador se define a sí mismo al empezar (`npm run motor -- --nueva`). El caso de diseño es el dueño del repo: docente en Magallanes, con trabajo estable, arriendo y deuda, productor aficionado (sampler EP-133, sintes, teclado controlador), con el proyecto Denavi junto a un amigo de Concepción.
+
+Para qué sirve, en sus palabras: 1) aprender música, 2) motivarse a aprender, 3) fantasear con entrar a la música con enfoque realista, 4) crecer personalmente. Aprender estadística jugando es secundario.
+
+## Decisiones tomadas (no volver a preguntar)
+
+- **El protagonista es el jugador mismo**, no un analista de sello. Un prompt intermedio proponía lo del analista y se descartó. De ese prompt solo se tomó la arquitectura: datos auditables, real y ficticio separados, escritorio semanal, estimaciones con error, crónica y simulador.
+- **Lo más realista posible.** Toda decisión tiene consecuencias inmediatas o diferidas, y salud y hábitos influyen.
+- **Escenarios modestos al inicio** (micrófono abierto, mostrar un tema, subir una maqueta). Las ofertas grandes piden reputación (`condiciones` en el catálogo).
+- **Dificultad suave**, sin fin fijo, con Game Over posible.
+- **Meta "vivir de la música":** los ingresos musicales netos cubren el costo de vida durante 4 rondas seguidas. Se registra como hito y la partida sigue. La cobertura la calculará `finanzas/` (H4).
+- **Por ahora nada gráfico ni visual:** solo consola. La PWA con Capacitor viene mucho después.
+- **Stack:** TypeScript ejecutado directo con Node ≥ 23.6 (sin compilar: nada de `enum` ni propiedades de parámetro; importar con extensión `.ts`), zod, vitest, `node:sqlite` (H2). Descargas de datos en Python (H3).
+- **Forma de trabajo:** cada mecánica nueva parte como una propuesta corta `DISENO_<TEMA>.md` que el dueño aprueba antes de implementarla. Un test por regla. Calibrar con `npm run sim` y reportar los números. Código y textos en español de Chile.
+
+## Reglas que no se rompen
+
+1. **Privacidad: el repo es público.** Los perfiles reales van en `config/perfiles/*.local.json`, que está ignorado por git. Nunca se suben sueldos, deudas, edad ni datos de salud de una persona real. `config/perfiles/ejemplo.json` lleva cifras inventadas.
+2. **Personas ficticias.** Todas las personas del juego son ficticias, incluidos los colaboradores reales del jugador: el perfil los guarda solo por su rol y el juego les da otro nombre.
+3. **No inventar datos reales.** Lo que no tenga fuente se marca `sin_verificar`. Cada dato real lleva fuente, URL, fecha de consulta y estado.
+4. **El motor es puro:** sin DOM, red ni reloj. Recibe un estado y devuelve uno nuevo. El azar sale de la semilla, y cada tirada y cada cambio quedan registrados con su causa. Misma semilla + mismas jugadas = misma partida (hay un test).
+5. **Todos los números van en `config/reglas.json`**, validado con zod. Un test exige que coincida con los valores por defecto de `config/reglas.ts`; si cambias un valor por defecto, regenera el JSON.
+
+## Origen de las reglas: la partida a mano "Denavi: Life"
+
+El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con estas reglas, que el motor ya sigue: d100; éxito si el dado ≤ umbral; 1–10 éxito grande (motivación +2); 91–100 fracaso grande (motivación −2, credibilidad −1); racha −3 tras dos fracasos seguidos, que la pausa no rompe; pausa = motivación +1; riesgo 10% + 5% por crítica en rojo, con tope de 25%, y blanco 50/50 entre caja y salud; inversión 1 punto = +10%, sin dejar la caja en 0; "en la cuerda" con 2 usos por variable en suave y una recuperación de 55% o más la ronda siguiente; recurso de apoyo cada 2 rondas como máximo.
+
+**Pendiente de esa partida (DISENO §14):** renovación anual del contrato con su propio dado; habilidades por horas (del nivel n al n+1 cuestan ~30×n horas; −30% con profesor; el doble sin método; ~20 h por trimestre); convocatorias con ventana de fechas (Fondo de la Música); decidir si la reputación es crítica (en la partida a mano lo era); variables que faltan (sonido, voz y letra, catálogo, audiencia); importar la partida para seguir desde la ronda 16.
+
+## Dónde quedó y qué sigue
+
+- **H1 hecho:** motor, simulador, consola, 57 tests. El catálogo de situaciones es **provisional**. Hallazgo del simulador: se sobrevive jugando con cuidado, pero la carrera casi no avanza (reputación 0–3 tras 10 años). Falta una escalera de oportunidades.
+- **H2:** `datos/` con SQLite, carga por CSV, importador de la base de sonidos del EP-133 y lista de nombres excluidos. La base vive en el computador del dueño (`~/Desktop/133 en denavilab`, solo lectura; 581 sonidos: 313 de fábrica y 268 propios, 9 géneros, 29 roles). Si no está disponible, pídela.
+- **H3:** descarga responsable en Python (leer términos y robots.txt antes de escribir nada).
+- **H4:** finanzas en pesos, habilidades por horas y salud.
+- **H5:** mundo (lanzamientos y conciertos calibrados) y escritorio.
+
+## Comandos
+
+```bash
+cd juego
+npm install
+npm test
+npm run tipos
+npm run motor            # jugar (pregunta perfil y semilla)
+npm run sim              # ~1 minuto con 2.000 partidas por política
+```

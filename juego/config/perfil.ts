@@ -1,0 +1,127 @@
+// La persona: se define antes de jugar. Todo lo que dice el perfil es dato real
+// del jugador (lo declara él); el motor deriva de aquí los valores iniciales.
+import { readFileSync } from 'node:fs';
+import { z } from 'zod';
+import { HABILIDADES, zDerivacion, zHabilidadId, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
+
+const zPesos = z.number().int().min(0);
+const zNivel = z.number().int().min(0).max(10);
+
+export const TIPOS_CONTRATO = ['indefinido', 'plazo_fijo_anual', 'honorarios', 'sin_trabajo'] as const;
+
+export const zPublicacion = z.object({
+  proyecto: z.string().min(1),
+  canciones: z.number().int().min(0),
+  oyentesMensuales: z.number().int().min(0),
+  plataformas: z.array(z.string()).default([]),
+  // Las personas reales que colaboran entran solo con su rol; en el juego
+  // reciben un nombre ficticio.
+  colaboradores: z.array(z.object({
+    rol: z.string(),
+    interesEnFormalizar: z.enum(['alto', 'medio', 'bajo']).default('medio'),
+  })).default([]),
+});
+
+export const zPerfil = z.object({
+  version: z.literal(1).default(1),
+  persona: z.object({
+    alias: z.string().default('Tú'),
+    edad: z.number().int().min(15).max(99),
+    ciudad: z.string(),
+    region: z.string(),
+    hijos: z.number().int().min(0).default(0),
+    pareja: z.boolean().default(false),
+  }),
+  trabajo: z.object({
+    profesion: z.string(),
+    cargo: z.string().optional(),
+    tipoContrato: z.enum(TIPOS_CONTRATO),
+    ingresoMensual: zPesos,
+    ingresoEs: z.enum(['liquido', 'bruto', 'sin_definir']).default('sin_definir'),
+  }),
+  finanzas: z.object({
+    deuda: zPesos.default(0),
+    cuotaMensual: zPesos.optional(),
+    ahorros: zPesos.default(0),
+    vivienda: z.enum(['arriendo', 'propia', 'familia', 'otra']),
+    arriendo: zPesos.optional(),
+    otrosGastosMensuales: zPesos.optional(),
+  }),
+  tiempo: z.object({
+    horasMusicaSemana: z.number().min(0).max(80),
+  }),
+  salud: z.object({
+    // Cómo se siente la persona hoy: energía, sueño, hábitos. 0–10.
+    energia: zNivel.default(5),
+  }).prefault({}),
+  musica: z.object({
+    conocimiento: z.partialRecord(zHabilidadId, zNivel).default({}),
+    estilos: z.array(z.string()).min(1),
+    referentes: z.array(z.string()).default([]),
+    instrumentos: z.array(z.object({
+      nombre: z.string(),
+      tipo: z.enum(['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'bateria', 'voz', 'software', 'otro']),
+    })).default([]),
+    publicaciones: z.array(zPublicacion).default([]),
+  }),
+  motivacionInicial: zNivel.default(7),
+  vinculosIniciales: zNivel.default(5),
+  meta: z.object({
+    creado: z.string(),
+    fuente: z.literal('jugador').default('jugador'),
+  }),
+});
+
+export type Perfil = z.infer<typeof zPerfil>;
+
+export function cargarPerfil(ruta: string | URL): Perfil {
+  return zPerfil.parse(JSON.parse(readFileSync(ruta, 'utf8')));
+}
+
+// ── Derivación de los valores iniciales ─────────────────────────────────────
+// Provisional: estos cortes se revisan con datos en H4 (finanzas).
+
+
+/** Meses de ingreso que tienes (o debes) si sumas ahorros y restas deuda. */
+export function mesesDeColchon(p: Perfil): number | null {
+  if (p.trabajo.ingresoMensual <= 0) return null;
+  return (p.finanzas.ahorros - p.finanzas.deuda) / p.trabajo.ingresoMensual;
+}
+
+export function oyentesTotales(p: Perfil): number {
+  return p.musica.publicaciones.reduce((s, x) => s + x.oyentesMensuales, 0);
+}
+
+export function derivarValoresIniciales(p: Perfil, d: Derivacion = zDerivacion.parse(undefined)): Record<VarId, number> {
+  const colchon = mesesDeColchon(p);
+  let caja = d.cajaSinIngreso;
+  if (colchon !== null) {
+    caja = d.cajaSobreTramos;
+    for (const t of d.cajaPorColchon) {
+      if (colchon <= t.hastaMeses) { caja = t.caja; break; }
+    }
+  }
+  const oyentes = oyentesTotales(p);
+  // Reputación en escala logarítmica: 10 oyentes = 1, 100 = 2, 1.000 = 3…
+  const reputacion = Math.min(10, Math.floor(Math.log10(oyentes + 1)));
+  const niveles = Object.values(p.musica.conocimiento);
+  const domina = niveles.some((n) => n >= d.nivelDominio);
+  const publico = p.musica.publicaciones.some((x) => x.canciones > 0);
+  const colaboradores = p.musica.publicaciones.reduce((s, x) => s + x.colaboradores.length, 0);
+  return {
+    caja,
+    trabajo: d.trabajoPorContrato[p.trabajo.tipoContrato],
+    salud: p.salud.energia,
+    motivacion: p.motivacionInicial,
+    vinculos: p.vinculosIniciales,
+    reputacion,
+    credibilidad: Math.min(10, d.credibilidadBase + (publico ? d.credibilidadSiPublico : 0) + (domina ? d.credibilidadSiDomina : 0)),
+    contactos: Math.min(10, d.contactosBase + Math.min(colaboradores, d.contactosMaxPorColaboradores)),
+  };
+}
+
+export function habilidadesIniciales(p: Perfil): Record<HabilidadId, number> {
+  const h = {} as Record<HabilidadId, number>;
+  for (const id of HABILIDADES) h[id] = p.musica.conocimiento[id] ?? 0;
+  return h;
+}

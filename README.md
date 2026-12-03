@@ -87,3 +87,7 @@ Capturador de sonidos para sampling: graba con el micrófono, guarda por carpeta
 ## Licencia
 
 DenaviLab: Sounds es de uso libre y gratuito (también para publicar música propia), pero el código, el nombre y el diseño son de Rolando Chaparro Gehren y no se pueden copiar, vender ni redistribuir sin permiso. El texto completo está en [LICENSE](LICENSE) y dentro de la app, en Inicio → Licencia de uso.
+
+## `juego/`: simulador "entrar a la música"
+
+Un juego de consola, separado del sitio: no está en `site/`, así que no se publica. Ver `juego/README.md`, el diseño en `juego/DISENO.md` y el contexto para retomarlo en `juego/CLAUDE.md`.
