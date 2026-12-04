@@ -350,3 +350,32 @@ Implementa `DISENO_DIRECCION_MUSICAL.md` (aprobado). 139 tests.
 - **"Explorar"** (producir y escuchar un estilo nuevo) cambia de estilo principal en el 97,5% de las partidas.
 - **Ser versátil cuesta un esfuerzo deliberado**, que es lo que se buscaba. Si se siente muy duro, el olvido (−0,25) es el parámetro a ajustar.
 - El catálogo provisional todavía no tiene opciones con estilo: el bono de identidad recién va a pesar con la escalera de situaciones.
+
+## 18. Escalera (2026-12-03)
+
+Implementa `DISENO_ESCALERA.md` (aprobado). 161 tests.
+
+- **Mecánicas** (`motor/carrera.ts`): publicar desde el plan, sin dado; oyentes que bajan tras 2 rondas sin publicar; fuentes de ingreso con pesos, horas y duración, que se pierden si no das abasto o con un imprevisto; resultados diferidos con la probabilidad congelada; el Fondo de la Música con fórmula, ventana mayo–junio, convenio con hitos, prórroga y penalización; la playlist "Sur Sintético" con su fórmula.
+- **Catálogo:** `datos/situaciones/escalera.json` (17 situaciones de las etapas 0 a 4, más una para 50 años o más) se une con el provisional. El Fondo del provisional pasó a la ventana y la fórmula. El id `pausa` queda reservado.
+- **Consola:** fuentes, pendientes con fecha, convenio, aviso de oyentes que bajan y qué abre cada opción. En `h`: cuántas canciones publicas y qué fuentes sueltas.
+- **Simulador:** todas las políticas publican lo que terminan; el valor esperado cuenta los pesos (una fuente vale hasta un año de pago si te alcanzan las horas); la cuidadosa cumple los hitos del convenio.
+- **Calibración:** Escena local pide 4 de sus 5 hitos (antes 3), porque publicar 5 canciones y llegar a 100 oyentes ya salían solos.
+
+**Simulación (500 partidas por política, 10 años, perfil de ejemplo):**
+
+| Política | Game Over | ≥ Escena local al año 3 | ≥ Circuito al año 10 | Fondo ganado | Música / gasto, último año | Neto música, 10 años |
+|---|---|---|---|---|---|---|
+| cuidadosa | 15,0% | 61,2% | 42,0% | 21,8% | 8,3% | $2,8 M |
+| diez_horas | 19,4% | 62,8% | 42,8% | 29,0% | 10,0% | $3,5 M |
+| media_jornada | 96,2% | 42,4% | 3,6% | 4,6% | 0,6% | $0,05 M |
+| explorar | 16,6% | 55,6% | 43,6% | 32,8% | 8,9% | $3,1 M |
+
+**Frente a las metas de §1 de la propuesta:**
+- ✅ "Vivir de la música" es raro: 0% en todas las políticas (meta < 5%).
+- ✅ La media jornada al año 2 quiebra si la música no paga (96%).
+- ✅ Diez horas llega a Escena local en 3 años en el 63% de los casos (meta ~50%).
+- ❌ **Circuito emergente a 10 años:** 43% con diez horas (meta ~20%), y la cuidadosa llega casi igual (42%), cuando debía quedarse en Escena local. Causa: los hitos de etapa salen de las opciones del catálogo, y la cuidadosa los persigue; las horas casi no los mueven. Ver la pregunta abierta abajo.
+- La música ya paga algo: ~$3 M netos en 10 años, entre 8% y 10% del gasto en el último año.
+- El Game Over alto de "segura" (73%) viene de antes: es igual con y sin la escalera.
+
+**Pregunta abierta para el dueño:** cómo hacer que las horas pesen en la carrera. Opciones: que los hitos de Escena local y Circuito pidan cantidades que dependen de las horas (oyentes, canciones), o que las situaciones grandes pidan habilidad mínima en sus condiciones.
