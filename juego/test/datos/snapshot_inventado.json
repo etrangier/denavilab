@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "nombre": "Partida inventada para tests",
+  "ronda": 20,
+  "origen": "test inventado",
+  "ficticio": true,
+  "vars": { "trabajo": 7, "salud": 6, "motivacion": 8, "reputacion": 5, "credibilidad": 6, "contactos": 7 },
+  "pesos": 3000000,
+  "deudas": [{ "nombre": "Crédito inventado", "saldo": 500000, "cuota": 50000 }],
+  "finanzas": { "sueldo": 900000 },
+  "habilidades": { "produccion": 5.5, "mezcla": 4, "teclado": 3.2 },
+  "cantidades": { "oyentes": 1500, "cancionesPublicadas": 8, "cancionesTerminadas": 2 },
+  "hitos": [{ "id": "primer_tema_publicado", "ronda": 3 }, { "id": "primera_vez_en_vivo", "ronda": 5 }, { "id": "colaborador" }, { "id": "nota_en_medio", "ronda": 15 }, { "id": "postular_fondo", "ronda": 18 }],
+  "cuerdaUsos": { "reputacion": 1 },
+  "carrera": { "fuentes": [{ "id": "taller_inventado", "nombre": "Taller inventado", "pesosMes": 0, "horasSemana": 1, "rondas": 2 }] },
+  "estilos": [{ "nombre": "Ambient", "afinidad": 8 }, { "nombre": "Pop", "afinidad": 4 }, { "nombre": "Ambient con voz", "afinidad": 2, "tuyo": false }],
+  "rumbo": "Ambient con voces",
+  "personas": [
+    { "id": "ana", "nombre": "Ana Inventada", "rol": "amiga", "desde": 2010, "vinculo": 9, "confianza": 8 },
+    { "id": "beto", "nombre": "Beto Inventado", "rol": "colaborador", "desde": 2028, "vinculo": 5, "nota": "Una cena pendiente" },
+    { "id": "cata", "nombre": "Cata Inventada", "rol": "colaboradora", "desde": 2027, "vinculo": 5, "estado": "cerrado", "origen": "test, sin verificar" }
+  ],
+  "notas": [{ "texto": "Un hilo abierto inventado", "origen": "test" }],
+  "historial": {
+    "desconocidas": [[1, 5]],
+    "tiradas": [{ "ronda": 6, "texto": "Tocar en un bar", "dado": 40, "umbral": 55, "resultado": "exito" }],
+    "renovaciones": [{ "anio": 2027, "dado": 33 }, { "anio": 2028, "dado": 86 }],
+    "eventos": [{ "ronda": 12, "texto": "Una pelea inventada" }]
+  },
+  "sinVerificar": ["cantidades.cancionesPublicadas", "vars.trabajo"]
+}

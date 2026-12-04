@@ -1,5 +1,5 @@
 // Consola del motor: primero se define la persona, después se juega ronda a ronda.
-// npm run motor -- [--perfil ruta.json] [--semilla texto] [--nueva]
+// npm run motor -- [--perfil ruta.json] [--semilla texto] [--nueva] [--importar partidas/x.snapshot.local.json]
 // También acepta las órdenes por la entrada estándar (útil para pruebas):
 //   printf 'ejemplo\nsemilla-1\n1\np\ns\n' | npm run -s motor
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,12 +16,13 @@ import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
+import { cargarSnapshot, importarPartida } from '../motor/importar.ts';
 import { alerta, probabilidadRiesgo } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Mundo, Plan } from '../motor/tipos.ts';
 
 const { values } = parseArgs({
-  options: { perfil: { type: 'string' }, semilla: { type: 'string' }, nueva: { type: 'boolean', default: false } },
+  options: { perfil: { type: 'string' }, semilla: { type: 'string' }, nueva: { type: 'boolean', default: false }, importar: { type: 'string' } },
 });
 
 // ── Entrada línea a línea (funciona con teclado y con tuberías) ────────────
@@ -339,6 +340,23 @@ function mostrarUltimaTirada(e: Estado): void {
   }
 }
 
+function mostrarImportada(e: Estado, nombre: string, m: Mundo): void {
+  const im = e.importado!;
+  console.log(`\nPartida importada: ${nombre}`);
+  console.log(`Sigues en la ronda ${e.ronda} (${periodoDeRonda(e.ronda, m.reglas).texto}), después de ${im.ronda} rondas jugadas a mano.`);
+  console.log(`Etapa: ${m.reglas.etapas[e.etapa]!.nombre}.`);
+  if (im.sinVerificar.length) {
+    console.log('\n⚠ Sin verificar (reconstruido o supuesto; corrígelo en el snapshot si sabes el valor):');
+    for (const x of im.sinVerificar) console.log(`  · ${x}`);
+  }
+  const conMarca = e.personas.filter((p) => p.origen && /sin verificar/i.test(p.origen));
+  if (conMarca.length) console.log(`  · vínculos de ${conMarca.map((p) => p.nombre).join(', ')}`);
+  if (im.notas.length) {
+    console.log('\nHilos abiertos (notas, todavía sin mecánica):');
+    for (const n of im.notas) console.log(`  · ${n.texto}`);
+  }
+}
+
 // ── Partida ─────────────────────────────────────────────────────────────────
 async function principal(): Promise<void> {
   const m = mundoPorDefecto();
@@ -351,14 +369,16 @@ async function principal(): Promise<void> {
     perfil = r === 'nueva' ? await crearPersona() : cargarPerfil(r === 'ejemplo' ? RUTA_PERFIL_EJEMPLO : r);
   }
   const semilla = values.semilla ?? await preguntar('Semilla de la partida', `partida-${Date.now().toString(36)}`);
-  let e = nuevaPartida(perfil, semilla, m);
+  const snap = values.importar ? cargarSnapshot(values.importar) : null;
+  let e = snap ? importarPartida(perfil, snap, semilla, m) : nuevaPartida(perfil, semilla, m);
+  if (snap) mostrarImportada(e, snap.nombre, m);
   console.log(`\nPartida con semilla "${semilla}". Con la misma semilla y las mismas jugadas, la partida se repite igual.`);
 
   const guardar = () => {
     const dir = new URL('../partidas/', import.meta.url);
     mkdirSync(dir, { recursive: true });
     writeFileSync(new URL(`${semilla.replace(/[^\w-]+/g, '_')}.json`, dir),
-      JSON.stringify({ semilla, perfil, jugadas: e.jugadas }, null, 2) + '\n');
+      JSON.stringify({ semilla, perfil, ...(values.importar ? { importar: values.importar } : {}), jugadas: e.jugadas }, null, 2) + '\n');
   };
 
   let planNuevo: Plan | undefined;

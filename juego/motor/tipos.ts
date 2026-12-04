@@ -210,6 +210,14 @@ export type Crecimiento = {
   sinCercanas: number;
 };
 
+export type Importado = {
+  /** Ronda de cierre del snapshot: la partida sigue en la siguiente. */
+  ronda: number;
+  origen: string;
+  notas: { texto: string; origen: string }[];
+  sinVerificar: string[];
+};
+
 export type Jugada = {
   /** Id de la opción elegida, o 'pausa'. */
   opcion: string;
@@ -291,7 +299,7 @@ export type Fin =
 /** Hechos de la historia (hitos, etapas, renovaciones, finales): la semilla de la crónica. */
 export type Evento = {
   ronda: number;
-  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica' | 'carrera' | 'aviso' | 'vinculo' | 'vida';
+  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica' | 'carrera' | 'aviso' | 'vinculo' | 'vida' | 'historia';
   id: string;
   texto: string;
 };
@@ -330,5 +338,7 @@ export type Estado = {
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];
   crecimiento: Crecimiento;
+  /** Si la partida sigue una partida a mano importada (DISENO_IMPORTADOR.md). */
+  importado?: Importado;
   registro: { tiradas: Tirada[]; cambios: Cambio[]; eventos: Evento[]; pesos: Asiento[] };
 };

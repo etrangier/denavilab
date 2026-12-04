@@ -1,6 +1,6 @@
 # DISENO_IMPORTADOR.md — Propuesta
 
-Versión 0.2 · 2026-12-03 · **Para aprobar.** Permite **seguir tu partida a mano** desde donde va, en vez de empezar en diciembre de 2026.
+Versión 0.2 · 2026-12-03 · **Aprobada el 2026-12-03** (las 7 decisiones de §7). Permite **seguir tu partida a mano** desde donde va, en vez de empezar en diciembre de 2026.
 
 - **v0.1** importaba la R49.
 - **v0.2** importa la **R85**: la adenda v3 trae el estado al cierre de la R85 (verano de 2048 en la ficción).
