@@ -73,6 +73,10 @@ describe('importador de una partida a mano', () => {
     expect(e.cuerda.usos.reputacion).toBe(1);
   });
 
+  it('las ventanas de convocatorias que dejaste cerrar (para "avisar a tiempo")', () => {
+    expect(importada().carrera.ventanasPerdidas).toBe(2);
+  });
+
   it('la historia entra como eventos: tramos desconocidos, tiradas y renovaciones en su ronda', () => {
     const e = importada();
     const ev = e.registro.eventos;

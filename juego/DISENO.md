@@ -460,3 +460,22 @@ Propuesta aprobada: `DISENO_PERSONAS_INICIATIVA.md` (las 6 decisiones, más la c
 - **Gente nueva:** quien aparece en una situación y te va bien entra a tu red (vínculo 3, tope 20). El catálogo marca las instituciones (`institucion: true`), que no entran.
 - **Calibración (confirmada por el dueño):** con vínculo bajo 5, un gran fracaso enfría la relación en vez de ser pelea (sin esto, las peleas se multiplicaban por seis).
 - 238 tests (`test/iniciativa.test.ts`).
+
+## 24. Convocatorias con requisitos (2026-12-04)
+
+Propuesta aprobada: `DISENO_CONVOCATORIAS.md` (las 5 decisiones, más la calibración de su §9). Es el punto 4 del orden de la adenda v3.
+
+- **El Fondo de la Música y el concurso de talleres del instituto ya no salen en el sorteo.** Son convocatorias con calendario: el anuncio llega un trimestre antes, después viene la ventana y al final el cierre. Reemplazan a `fondo_musica` y `taller_instituto`.
+- **La carta de respaldo:**
+  - Es obligatoria. Se la pides a alguien con vínculo 3 o más: 50% + 5% por punto de vínculo + su confianza.
+  - Si cuidas en tu semana a alguien que puede dártela, llega sola al cierre, con el mismo dado.
+  - Si sale mal, no hay pelea.
+  - Postular sin la carta es inadmisible: gastas las horas y no hay dado.
+- **La ventana complementaria:** si la ventana se cierra sin postular, hay 30% de que se abra una más, de un solo trimestre.
+- **La fórmula del instituto:** 50% + 3% por punto de reputación sobre 6 + 5% si la carta es de un aliado (vínculo 7 o más). El taller empieza en marzo.
+- **Postular con margen suma +5.** Tus patrones con las convocatorias (empezar por lo incómodo, dejar la ventana a medio camino, avisar a tiempo) aparecen en "Tu año en la vida", en el diario y en el epílogo.
+- **Lo que dejaste pasar:** ventanas cerradas y ofertas de personas, con su probabilidad y su valor esperado. Las ofertas de personas no vuelven en 4 trimestres.
+- **Calibración:**
+  - La cuidadosa llega a Circuito 44,4% de las veces (antes 39,8%), y su Game Over pasa de 14,4% a 15,4%.
+  - Postula al Fondo 2,7 veces en 10 años (antes 0,6). La meta era 3, pero ese es el techo con los requisitos de entrada.
+- 262 tests (`test/convocatorias.test.ts`).

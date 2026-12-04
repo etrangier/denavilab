@@ -147,7 +147,7 @@ export function vinculoPorEfecto(b: Estado, delta: number, causa: string, r: Reg
 // ── Modificadores y condiciones ─────────────────────────────────────────────
 
 /** Una opción con alguien de tu red: (vínculo − 5) × 1; el apoyo, × 2. Las de cuidado, por la confianza. */
-export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<OpcionPreparada, 'persona' | 'cuidado' | 'origen' | 'postura'>, r: Reglas): Modificador[] {
+export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<OpcionPreparada, 'persona' | 'cuidado' | 'origen' | 'postura' | 'convocatoria'>, r: Reglas): Modificador[] {
   const p = buscarPersona(e, o.persona);
   if (!p) return [];
   const v = r.vinculos;
@@ -159,7 +159,7 @@ export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<Opci
     if (o.cuidado === 'responder') mods.push({ causa: `${p.nombre} te buscó primero`, valor: v.iniciativa.modificador });
     if (o.postura === 'sin_justificar') mods.push({ causa: 'Sin justificarte', valor: v.postura.sinJustificar });
     if (o.postura === 'razones') mods.push({ causa: 'Explicas tus razones', valor: v.postura.razones });
-  } else {
+  } else if (o.convocatoria?.paso !== 'carta') { // la carta tiene su propio modificador de vínculo (convocatorias.ts)
     const por = o.origen === 'apoyo' ? v.apoyo.porPunto : v.porNivel;
     const valor = Math.round((Math.floor(p.vinculo) - v.nivelMedio) * por);
     if (valor) mods.push({ causa: `Tu vínculo con ${p.nombre} (${Math.floor(p.vinculo)})`, valor });
@@ -197,6 +197,8 @@ export function trasOpcionConPersona(b: Estado, o: OpcionPreparada, resultado: '
   if (!p || o.cuidado || o.origen === 'apoyo') return;
   const v = r.vinculos;
   contacto(b, p);
+  // Pedir una carta (DISENO_CONVOCATORIAS.md): si sale mal, no alcanzó a mandártela; no es pelea.
+  if (o.convocatoria) return;
   if (resultado === 'fracaso_grande') {
     // Parte D: algo salió muy mal con alguien que quieres.
     if (p.vinculo >= v.patrones.controlarVinculo) {
@@ -552,9 +554,14 @@ export function factorAfinidad(e: Pick<Estado, 'crecimiento' | 'ronda'>, r: Regl
 }
 
 /** Cada diciembre, "Tu año en la vida". */
-export function cerrarAnioVida(b: Estado, r: Reglas): void {
-  if (!conRed(b) || !tocaRenovacion(b.ronda, r)) return;
+export function cerrarAnioVida(b: Estado, r: Reglas, extra: (desde: number) => string[] = () => []): void {
+  if (!tocaRenovacion(b.ronda, r)) return;
   const desde = b.ronda - 3;
+  if (!conRed(b)) {
+    const solo = extra(desde);
+    if (solo.length) anotar(b, 'vida', 'anio_vida', `Tu año en la vida (${periodoDeRonda(b.ronda, r).anio}): ${solo.join(' ')}`);
+    return;
+  }
   const entradas = b.crecimiento.diario.filter((x) => x.ronda >= desde);
   const ev = b.registro.eventos.filter((x) => x.ronda >= desde && x.tipo === 'vinculo');
   const cuenta = (id: string) => ev.filter((x) => x.id === id).length;
@@ -565,6 +572,7 @@ export function cerrarAnioVida(b: Estado, r: Reglas): void {
   if (cuenta('ruptura')) partes.push('Algo se rompió.');
   if (cuenta('reparacion')) partes.push('Algo se reparó.');
   partes.push(...patronesDelAnio(b, desde, r));
+  partes.push(...extra(desde));
   partes.push(entradas.length === 0 ? 'Tu diario quedó en blanco.' : `Tu diario suma ${entradas.length} ${entradas.length === 1 ? 'entrada' : 'entradas'} este año.`);
   anotar(b, 'vida', 'anio_vida', `Tu año en la vida (${periodoDeRonda(b.ronda, r).anio}): ${partes.join(' ')}`);
 }

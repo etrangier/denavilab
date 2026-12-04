@@ -63,7 +63,7 @@ export type Tirada =
       elegido: string;
     };
 
-export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado';
+export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado' | 'convocatoria';
 
 export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena' | 'responder' | 'invitacion';
 
@@ -92,7 +92,7 @@ export type OpcionPreparada = {
   /** El dado no se tira ahora: se resuelve estas rondas después, con la probabilidad de hoy. */
   diferido?: { rondas: number };
   /** Probabilidad con la fórmula de la partida a mano. */
-  formula?: 'fondo' | 'playlist';
+  formula?: 'fondo' | 'playlist' | 'instituto';
   /** Si sale bien, multiplica los oyentes de tu próxima publicación. */
   multiplicaOyentes?: number;
   /** Estilo de la opción: tu afinidad la modifica. */
@@ -105,6 +105,8 @@ export type OpcionPreparada = {
   cuidado?: TipoCuidado;
   /** En una conversación o reparación: pedir perdón sin justificarte, o explicar tus razones. */
   postura?: 'sin_justificar' | 'razones';
+  /** Un paso de una convocatoria: pedir la carta o postular (DISENO_CONVOCATORIAS.md). */
+  convocatoria?: { id: string; paso: 'carta' | 'postular' };
   origen: OrigenOpcion;
 };
 
@@ -138,8 +140,27 @@ export type Plan = {
   cuidar: string[];
 };
 
-export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number };
-export type Fuente = DefFuente & { desde: number; restantes: number | null };
+export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number; mesInicio?: number };
+/** `inicio`: ronda desde la que paga y ocupa horas (un taller que parte en marzo). */
+export type Fuente = DefFuente & { desde: number; restantes: number | null; inicio?: number };
+
+/** Una convocatoria en curso: anuncio, ventana y requisitos (DISENO_CONVOCATORIAS.md). */
+export type ConvocatoriaEnCurso = {
+  id: string;
+  anio: number;
+  anuncio: number;
+  /** Primera y última ronda de la ventana. */
+  abre: number;
+  cierra: number;
+  carta: { persona?: string; nombre: string; aliado: boolean; ronda: number } | null;
+  /** Ronda en que postulaste (válida o inadmisible). */
+  postulacion: number | null;
+  inadmisible: boolean;
+  complementaria: boolean;
+};
+
+/** Algo que dejaste pasar, con su probabilidad y su valor (en pesos). */
+export type Dejada = { ronda: number; texto: string; prob: number; valor: number; elegiste: string };
 
 export type Pendiente = {
   /** Ronda en que se resuelve. */
@@ -173,6 +194,13 @@ export type Carrera = {
   penalizacionFondo: number;
   /** Rondas en que postulaste al Fondo. */
   postulaciones: number[];
+  convocatorias: ConvocatoriaEnCurso[];
+  /** Lo que dejaste pasar (convocatorias cerradas, ofertas de personas). */
+  dejadas: Dejada[];
+  /** Ventanas que se cerraron sin una postulación válida. */
+  ventanasPerdidas: number;
+  /** Situaciones (ofertas de personas) que no vuelven hasta esa ronda. */
+  ofertasEnPausa: Record<string, number>;
 };
 
 export type Persona = {
@@ -208,7 +236,7 @@ export type Persona = {
   historia: { ronda: number; texto: string }[];
 };
 
-export type EntradaDiario = { ronda: number; tipo: 'procesar' | 'ayuda' | 'habitos' | 'calma' | 'gratitud'; texto: string };
+export type EntradaDiario = { ronda: number; tipo: 'procesar' | 'ayuda' | 'habitos' | 'calma' | 'gratitud' | 'a_tiempo'; texto: string };
 
 export type Crecimiento = {
   diario: EntradaDiario[];

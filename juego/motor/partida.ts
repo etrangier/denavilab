@@ -20,7 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import {
-  abrirFuente, avisoDeVentana, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
+  abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
   resolverPendientes, revisarConvenio, riesgoParaFuentes, soltarFuentes,
 } from './carrera.ts';
@@ -30,6 +30,10 @@ import {
   alElegirConPersona, genteNueva, revisarPostergaciones, teEscriben,
   personaDeSituacion, personasIniciales, resolverCuidado, trasOpcionConPersona, usarApoyo, vinculosDerivados,
 } from './vinculos.ts';
+import {
+  abrirConvocatorias, alPostular, cartaAlCuidar, cartaObtenida, cerrarConvocatorias, modificadoresDeConvocatoria, oportunidadesDelAnio,
+  opcionesDeConvocatorias, revisarOfertas,
+} from './convocatorias.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
@@ -99,6 +103,8 @@ function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   if ((s.edadMin !== undefined && edad < s.edadMin) || (s.edadMax !== undefined && edad > s.edadMax)) return false;
   if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
+  // Una oferta que dejaste pasar no vuelve en unos trimestres (DISENO_CONVOCATORIAS.md, parte D).
+  if ((e.carrera.ofertasEnPausa[s.id] ?? 0) > e.ronda) return false;
   // Una persona con quien rompiste no vuelve a aparecer hasta que reparen.
   if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
   return s.condiciones.every((c) => c.variable === undefined
@@ -135,6 +141,8 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
 
   const conv = opcionDeConvenio(b, r);
   if (conv) opciones.push(conv);
+  abrirConvocatorias(b, r);
+  opciones.push(...opcionesDeConvocatorias(b, r));
   teEscriben(b, r);
   opciones.push(...opcionesDeCuidado(b, r));
 
@@ -184,6 +192,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
     if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${Math.floor(nivel)})`, valor: v });
   }
   mods.push(...modificadoresDeFormula(e, o, r));
+  mods.push(...modificadoresDeConvocatoria(e, o, r));
   mods.push(...modificadoresDeEstilo(e, o, r));
   mods.push(...modificadoresDePersona(e, o, r));
   mods.push(...modificadoresDeRed(e, o, r));
@@ -207,6 +216,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   b.jugadas.push(structuredClone(jugada));
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
   revisarPostergaciones(b, jugada.opcion, r);
+  revisarOfertas(b, jugada.opcion, (o) => probabilidadMostrada(b, o, 0, m), r);
 
   if (jugada.opcion === PAUSA) {
     if (jugada.inversion !== 0) throw new JugadaInvalida('En la pausa no se invierte.');
@@ -261,6 +271,8 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     b.finanzas.trimestre.horasOpcion += o.horas;
     if (o.habilidad) b.finanzas.trimestre.habilidadOpcion = o.habilidad;
   }
+  // Postular sin la carta: inadmisible, sin dado.
+  if (o.convocatoria?.paso === 'postular' && !alPostular(b, o, r)) return;
   if (o.diferido) {
     // No se tira ahora: queda pendiente con la probabilidad de hoy.
     for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
@@ -284,6 +296,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     b.fracasosSeguidos = 0;
     aplicarExito(b, o, res === 'exito_grande', r);
     if (o.origen === 'situacion' && b.situacion) genteNueva(b, b.situacion, r);
+    if (o.convocatoria?.paso === 'carta') cartaObtenida(b, o, r);
   } else {
     b.fracasosSeguidos += 1;
     aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r, o.persona);
@@ -310,7 +323,7 @@ function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas)
   }
   for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
   ingresarDeMusica(b, o.ingreso ?? 0, `Ingreso: ${o.texto}`, r);
-  if (o.fuente) abrirFuente(b, o.fuente);
+  if (o.fuente) abrirFuente(b, o.fuente, r);
   if (o.multiplicaOyentes) b.carrera.multiplicador = Math.max(b.carrera.multiplicador, o.multiplicaOyentes);
   if (o.especial === 'buscar_trabajo') {
     b.finanzas.empleo = 'empleado';
@@ -409,7 +422,10 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   efectosDelTiempo(b, r);
   efectosDeHabitos(b, r);
   if (conRed(b)) diarioDelCierre(b, descanso(b, r), r);
-  cerrarAnioVida(b, r);
+  const ultima = b.jugadas[b.jugadas.length - 1]?.opcion;
+  cartaAlCuidar(b, r);
+  cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
+  cerrarAnioVida(b, r, (desde) => oportunidadesDelAnio(b, desde));
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
   ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);
@@ -424,7 +440,6 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     trasOpcionConPersona(bb, o, ok ? (grande ? 'exito_grande' : 'exito') : grande ? 'fracaso_grande' : 'fracaso', r);
   });
   revisarConvenio(b, r);
-  avisoDeVentana(b, r);
   for (const d of liquidarTrimestre(b, r)) {
     anotar(b, 'deuda', d.id, `Pagaste la última cuota: ${d.nombre}.`);
   }

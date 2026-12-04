@@ -54,17 +54,17 @@ El dueño siguió su partida a mano hasta la **R85 (verano de 2048 en la ficció
 | §6.1 Escalas topadas | Pesos, oyentes, reputación con rendimientos decrecientes | ✅ Pesos y oyentes reales; la motivación sobre 10 se guarda como impulso y la reputación baja si dejas de publicar (DISENO §22) |
 | §6.2 Patrimonio en pesos | Gastos, ingresos y eventos en pesos | ✅ H4 |
 | §6.3 Horas | Presupuesto de horas por trimestre; el taller suma horas fijas | ✅ Plan semanal, horas por opción y fuentes con horas fijas |
-| §6.4 Costo de oportunidad | Renunciar a otras opciones con consecuencias visibles | 🟡 Una opción por trimestre. **Falta:** que lo que dejas pasar tenga consecuencia |
+| §6.4 Costo de oportunidad | Renunciar a otras opciones con consecuencias visibles | ✅ DISENO §24: cada paso de una convocatoria ocupa el trimestre; "Lo que dejaste pasar" con su valor esperado en "Tu año en la vida"; las ofertas de personas no vuelven en 4 trimestres |
 | §6.5 Probabilidades contextuales | ±5–10 según contexto, como modificadores explícitos | 🟡 Modificadores visibles por habilidad, estilo, vínculo, confianza y fórmula. La iniciativa de la otra persona (+10) y la demora (postergaciones) están en DISENO §23 |
-| §6.6 Oportunidades con caducidad | Fecha límite y requisitos (carta, anexo) | 🟡 Ventana del Fondo con aviso. **Faltan** los requisitos |
-| §6.7 Adjudicación del CFT | 50% + 3% por punto de reputación sobre 6 + 5% por carta de aliado | ⏳ Fórmula nueva, como las del Fondo y la playlist |
+| §6.6 Oportunidades con caducidad | Fecha límite y requisitos (carta, anexo) | ✅ DISENO §24: convocatorias con anuncio, ventana y cierre, carta obligatoria (sin ella, inadmisible) y ventana complementaria. El anexo va dentro de la postulación |
+| §6.7 Adjudicación del CFT | 50% + 3% por punto de reputación sobre 6 + 5% por carta de aliado | ✅ DISENO §24: concurso de talleres del instituto con tu fórmula |
 | §6.8 Dado de evento | ≤10 evento; 1–50 dinero, 51–100 energía | ✅ Igual (10% base, 50/50 caja y salud) |
 | §6.9 Personas con iniciativa y memoria | Escriben y dejan de insistir; contador de postergaciones; reparar solo sin justificarse | ✅ DISENO §23 |
 | §6.10 Oído | Variable ligada a la edad y a la dirección musical | ⏳ Entra en "cuerpo y edad" (punto 4 de este mapa) |
 | §6.11 Consentimiento de archivo | No publicar voces de terceros sin permiso | ⏳ Falta |
 | §6b Reglas | Gran éxito con recompensa extra; gran fracaso con reputación −1 | ✅ DISENO §22 (el gran fracaso mantiene además la credibilidad −1, por calibración) |
 | §4 Eje musical | Niveles por eje, evolución hacia el ambient cálido | ✅ Son los estilos con afinidad. "Pedagogía/taller" no es un estilo: en el motor es la identidad versátil |
-| §5 Patrones del jugador | Evitación productiva, corregir y controlar, avisar a tiempo, devueltos como relato | 🟡 DISENO §23: evitación y corregir o controlar. **Falta** "avisar a tiempo", que llega con las convocatorias |
+| §5 Patrones del jugador | Evitación productiva, corregir y controlar, avisar a tiempo, devueltos como relato | ✅ DISENO §23 y §24: evitación, corregir o controlar, empezar por lo incómodo (la carta antes que el texto) y avisar a tiempo (postular con margen) |
 
 **Orden propuesto desde aquí:**
 1. **Importador de la R85**, para seguir tu partida (`DISENO_IMPORTADOR.md` v0.2).

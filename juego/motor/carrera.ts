@@ -2,16 +2,17 @@
 // ingreso que se repiten, resultados diferidos, el Fondo con su convenio y la playlist.
 import type { Reglas } from '../config/reglas.ts';
 import { d100 } from './azar.ts';
-import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
+import { inicioDeRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
 import { nivelDe } from './horas.ts';
 import { aplicarCambio, calcularUmbral, clasificarTirada, esExito } from './reglas.ts';
-import type { Carrera, DefFuente, Estado, Modificador, Mundo, OpcionPreparada } from './tipos.ts';
+import type { Carrera, DefFuente, Estado, Fuente, Modificador, Mundo, OpcionPreparada } from './tipos.ts';
 
 export function carreraInicial(oyentes: number): Carrera {
   return {
     ultimaPublicacion: 0, oyentesMax: oyentes, multiplicador: 1, fuentes: [], pendientes: [],
     convenio: null, penalizacionFondo: 0, postulaciones: [],
+    convocatorias: [], dejadas: [], ventanasPerdidas: 0, ofertasEnPausa: {},
   };
 }
 
@@ -33,7 +34,7 @@ export function puntosCatalogo(publicadas: number, r: Reglas): number {
 }
 
 /** Modificadores de las fórmulas (Fondo y playlist), visibles como cualquier otro. */
-export function modificadoresDeFormula(e: Pick<Estado, 'cantidades' | 'vars' | 'carrera'>, o: { formula?: 'fondo' | 'playlist' }, r: Reglas): Modificador[] {
+export function modificadoresDeFormula(e: Pick<Estado, 'cantidades' | 'vars' | 'carrera'>, o: { formula?: 'fondo' | 'playlist' | 'instituto' }, r: Reglas): Modificador[] {
   const mods: Modificador[] = [];
   const cat = puntosCatalogo(e.cantidades.cancionesPublicadas, r);
   const add = (causa: string, valor: number) => { if (valor !== 0) mods.push({ causa, valor: Math.round(valor) }); };
@@ -42,6 +43,10 @@ export function modificadoresDeFormula(e: Pick<Estado, 'cantidades' | 'vars' | '
     add(`Tu catálogo (${cat} puntos, sobre ${f.sobreCatalogo})`, (cat - f.sobreCatalogo) * f.porCatalogo);
     add(`Tus contactos (${e.vars.contactos}, sobre ${f.sobreContactos})`, (e.vars.contactos - f.sobreContactos) * f.porContactos);
     add('Incumpliste un convenio anterior', e.carrera.penalizacionFondo);
+  } else if (o.formula === 'instituto') {
+    // Tu partida (adenda v3 §6.7): 50% + 3% por punto de reputación sobre 6 (la carta de aliado va en convocatorias.ts).
+    const i = r.convocatorias.instituto;
+    add(`Tu reputación (${e.vars.reputacion}, sobre ${i.sobreReputacion})`, (e.vars.reputacion - i.sobreReputacion) * i.porReputacion);
   } else if (o.formula === 'playlist') {
     const p = r.carrera.playlist;
     const aud = puntosAudiencia(e.cantidades.oyentes, r);
@@ -94,18 +99,26 @@ export function cobrarDistribucion(b: Estado, r: Reglas): void {
 
 // ── Fuentes de ingreso ──────────────────────────────────────────────────────
 
-export function abrirFuente(b: Estado, def: DefFuente): void {
+export function abrirFuente(b: Estado, def: DefFuente, r: Reglas): void {
   const c = b.carrera;
   const ya = c.fuentes.find((f) => f.id === def.id);
   const restantes = def.rondas ?? null;
-  if (ya) { ya.restantes = restantes; return; }
-  c.fuentes.push({ ...def, desde: b.ronda, restantes });
-  anotar(b, 'fuente', `Nueva fuente de ingreso: ${def.nombre} (${def.horasSemana} h a la semana).`);
+  const inicio = def.mesInicio ? rondaDelMes(b.ronda + 1, def.mesInicio, r) : undefined;
+  if (ya) { ya.restantes = restantes; if (inicio) ya.inicio = inicio; return; }
+  c.fuentes.push({ ...def, desde: b.ronda, restantes, ...(inicio ? { inicio } : {}) });
+  const desde = inicio ? `, desde ${periodoDeRonda(inicio, r).texto}` : '';
+  anotar(b, 'fuente', `Nueva fuente de ingreso: ${def.nombre} (${def.horasSemana} h a la semana${desde}).`);
 }
 
-export function horasDeFuentes(e: Pick<Estado, 'carrera'>): number {
-  return e.carrera.fuentes.reduce((s, f) => s + f.horasSemana, 0);
+/** La primera ronda, desde `desde`, que empieza en ese mes. */
+function rondaDelMes(desde: number, mes: number, r: Reglas): number {
+  let n = desde;
+  while (inicioDeRonda(n, r).mes !== mes && n < desde + 12) n++;
+  return n;
 }
+
+const activa = (f: Fuente, ronda: number) => f.inicio === undefined || ronda >= f.inicio;
+
 
 export function perderFuente(b: Estado, motivo: string): void {
   const f = b.carrera.fuentes.pop();
@@ -116,6 +129,7 @@ export function perderFuente(b: Estado, motivo: string): void {
 export function cobrarFuentes(b: Estado, r: Reglas): void {
   const c = b.carrera;
   for (const f of c.fuentes) {
+    if (!activa(f, b.ronda)) continue;
     ingresarDeMusica(b, f.pesosMes * r.calendario.mesesPorRonda, f.nombre, r);
     if (f.restantes !== null) f.restantes -= 1;
   }
@@ -216,17 +230,6 @@ export function revisarConvenio(b: Estado, r: Reglas): void {
   aplicarCambio(b, 'reputacion', -1, 'Venció un hito del convenio del Fondo', r);
   aplicarCambio(b, 'credibilidad', -1, 'Incumpliste el convenio del Fondo', r);
   anotar(b, 'convenio_incumplido', `Se cerró el convenio con incumplimiento: no recibes los honorarios que faltaban y tus próximas postulaciones tienen ${f.penalizacionIncumplir}%.`);
-}
-
-/** Si se cierra la ventana del Fondo sin que postularas (estando en edad de carrera), el juego te avisa. */
-export function avisoDeVentana(b: Estado, r: Reglas): void {
-  const f = r.carrera.fondo;
-  if (b.etapa < 1) return;
-  const meses = periodoDeRonda(b.ronda, r).meses;
-  const ultimo = Math.max(...f.ventana);
-  if (!meses.includes(ultimo)) return;
-  const postulo = b.carrera.postulaciones.some((x) => b.ronda - x < 4);
-  if (!postulo && !b.carrera.convenio) anotar(b, 'ventana_fondo', 'Se cerró la convocatoria del Fondo de este año y no postulaste.', 'aviso');
 }
 
 /** Con un evento de riesgo, a veces se pierde una fuente de ingreso. */

@@ -66,7 +66,9 @@ export function horasHabitos(plan: Plan, r: Reglas): number {
 /** Horas por semana que usa el plan, tus fuentes de ingreso, lo que publicas y lo que pidió la opción del trimestre. */
 export function cargaSemanal(e: Pick<Estado, 'plan' | 'finanzas' | 'carrera'>, r: Reglas): number {
   const sem = r.horas.semanasPorRonda;
-  const fuentes = e.carrera.fuentes.reduce((s, f) => s + f.horasSemana, 0);
+  // Una fuente que todavía no parte (un taller desde marzo) no ocupa horas.
+  const ronda = (e as { ronda?: number }).ronda ?? Infinity;
+  const fuentes = e.carrera.fuentes.filter((f) => f.inicio === undefined || ronda >= f.inicio).reduce((s, f) => s + f.horasSemana, 0);
   const publicar = (e.plan.publicar * r.carrera.publicar.horasPorCancion) / sem;
   return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + fuentes + publicar + e.finanzas.trimestre.horasOpcion / sem;
 }

@@ -179,12 +179,6 @@ describe('Fondo de la Música', () => {
     expect(b.carrera.penalizacionFondo).toBe(-10);
   });
 
-  it('si se cierra la ventana del Fondo sin postular, el juego avisa', () => {
-    const m = con([SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a' })], { ronda: 3, etapa: 1 }); // jun–ago 2027
-    const d = jugar(e, pausa, m);
-    expect(d.registro.eventos.some((x) => x.id === 'ventana_fondo')).toBe(true);
-  });
 });
 
 describe('playlist "Sur Sintético"', () => {

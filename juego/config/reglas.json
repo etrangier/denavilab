@@ -522,10 +522,6 @@
       "porContactos": 2,
       "sobreContactos": 4,
       "penalizacionIncumplir": -10,
-      "ventana": [
-        5,
-        6
-      ],
       "monto": 6000000,
       "fraccionHonorarios": 0.15,
       "hitos": 2,
@@ -533,7 +529,6 @@
       "probHito": 60,
       "horasHito": 30,
       "sinVerificar": [
-        "ventana",
         "monto",
         "fraccionHonorarios"
       ]
@@ -735,6 +730,111 @@
       "visita.costoPesos",
       "cena.costoPesos",
       "invitacion.costoPesos"
+    ]
+  },
+  "convocatorias": {
+    "carta": {
+      "vinculoMin": 3,
+      "base": 50,
+      "porVinculo": 5,
+      "porConfianza": 1,
+      "horas": 2,
+      "aliadoMin": 7,
+      "sinRed": 40,
+      "alCuidar": true
+    },
+    "complementaria": 30,
+    "instituto": {
+      "porReputacion": 3,
+      "sobreReputacion": 6,
+      "cartaAliado": 5
+    },
+    "margen": 5,
+    "ofertaNoVuelve": 4,
+    "lista": [
+      {
+        "id": "fondo",
+        "nombre": "el Fondo de la Música",
+        "ventana": [
+          5,
+          6
+        ],
+        "etapaMin": 1,
+        "credibilidadMin": 3,
+        "requiereEmpleo": false,
+        "resultadoEn": 2,
+        "formula": "fondo",
+        "postular": {
+          "texto": "Postulas al Fondo: formulas el proyecto y el anexo, de noche, durante tres semanas",
+          "prob": 30,
+          "horas": 30,
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "credibilidad": 1
+          }
+        },
+        "ayuda": {
+          "texto": "Postulas al Fondo con Daniela, que formula contigo el proyecto y el anexo ($150.000)",
+          "prob": 35,
+          "horas": 12,
+          "costoPesos": 150000,
+          "exito": {
+            "credibilidad": 1,
+            "contactos": 1
+          }
+        },
+        "convenio": true,
+        "hitos": {
+          "alElegir": [
+            "postular_fondo"
+          ],
+          "exito": [
+            "fondo_ganado"
+          ]
+        }
+      },
+      {
+        "id": "instituto",
+        "nombre": "el concurso de talleres del instituto",
+        "ventana": [
+          8,
+          9
+        ],
+        "etapaMin": 2,
+        "requiereEmpleo": true,
+        "resultadoEn": 1,
+        "formula": "instituto",
+        "postular": {
+          "texto": "Postulas al concurso de talleres con el programa del taller (el anexo)",
+          "prob": 50,
+          "horas": 10,
+          "costo": {},
+          "exito": {
+            "credibilidad": 1
+          }
+        },
+        "convenio": false,
+        "fuente": {
+          "id": "taller_instituto",
+          "nombre": "Taller en el instituto",
+          "pesosMes": 250000,
+          "horasSemana": 4,
+          "rondas": 2,
+          "mesInicio": 3
+        },
+        "hitos": {
+          "alElegir": [],
+          "exito": []
+        }
+      }
+    ],
+    "sinVerificar": [
+      "lista.fondo.ventana",
+      "lista.instituto.ventana",
+      "lista.instituto.fuente.pesosMes",
+      "lista.fondo.ayuda.costoPesos"
     ]
   },
   "dificultades": {

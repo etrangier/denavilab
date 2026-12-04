@@ -66,7 +66,8 @@
         "horasSemana": 1,
         "rondas": 2
       }
-    ]
+    ],
+    "ventanasPerdidas": 2
   },
   "estilos": [
     {

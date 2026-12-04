@@ -33,6 +33,8 @@ export const zSnapshot = z.object({
   cuerdaUsos: z.partialRecord(zVarId, z.number().int().min(0)).default({}),
   carrera: z.object({
     penalizacionFondo: z.number().default(0),
+    // Ventanas de convocatorias que se cerraron sin postular (DISENO_CONVOCATORIAS.md, parte C).
+    ventanasPerdidas: z.number().int().min(0).default(0),
     ultimaPublicacion: z.number().int().optional(),
     fuentes: z.array(z.object({
       id: z.string(), nombre: z.string(), pesosMes: z.number().min(0), horasSemana: z.number().min(0), rondas: z.number().int().min(1).optional(),
@@ -125,6 +127,7 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   c.oyentesMax = b.cantidades.oyentes;
   c.ultimaPublicacion = snap.carrera.ultimaPublicacion ?? ronda;
   c.penalizacionFondo = snap.carrera.penalizacionFondo;
+  c.ventanasPerdidas = snap.carrera.ventanasPerdidas;
   c.fuentes = snap.carrera.fuentes.map((x) => ({ ...x, desde: ronda, restantes: x.rondas ?? null }));
 
   // Dirección musical: la foto del inicio (tu perfil) queda en el historial, y se agrega la de hoy.

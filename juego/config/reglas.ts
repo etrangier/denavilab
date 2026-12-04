@@ -421,7 +421,6 @@ export const zReglas = z.object({
       porContactos: z.number().default(2),
       sobreContactos: z.number().default(4),
       penalizacionIncumplir: z.number().int().default(-10),
-      ventana: z.array(z.number().int().min(1).max(12)).default([5, 6]),
       // Monto de juego (sin_verificar; la partida a mano usó 6 M). Tus honorarios son una parte, pagada por hito cumplido.
       monto: z.number().int().default(6_000_000),
       fraccionHonorarios: z.number().default(0.15),
@@ -429,7 +428,7 @@ export const zReglas = z.object({
       rondasPorHito: z.number().int().default(2),
       probHito: z.number().int().default(60),
       horasHito: z.number().int().default(30),
-      sinVerificar: z.array(z.string()).default(['ventana', 'monto', 'fraccionHonorarios']),
+      sinVerificar: z.array(z.string()).default(['monto', 'fraccionHonorarios']),
     }).prefault({}),
     playlist: z.object({
       // Prompt "Denavi: Life" §5: 40% + 3% por punto de audiencia sobre 4 + 3% por punto de catálogo sobre 6.
@@ -584,6 +583,70 @@ export const zReglas = z.object({
     // E: gente nueva en tu red.
     genteNueva: z.object({ vinculo: z.number().default(3), confianza: z.number().default(3), tope: z.number().int().default(20) }).prefault({}),
     sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos', 'invitacion.costoPesos']),
+  }).prefault({}),
+  // ── Convocatorias con requisitos (DISENO_CONVOCATORIAS.md) ──────────────────
+  convocatorias: z.object({
+    // A: la carta de respaldo. La pides a alguien de tu red con vínculo 3 o más (si no hay nadie, a una institución que te conoce).
+    carta: z.object({
+      vinculoMin: z.number().default(3),
+      base: z.number().int().default(50),
+      porVinculo: z.number().default(5),
+      porConfianza: z.number().default(1),
+      horas: z.number().int().default(2),
+      // Con vínculo 7 o más, es la carta de un aliado.
+      aliadoMin: z.number().default(7),
+      sinRed: z.number().int().default(40),
+      // Si cuidas en tu semana a alguien de tu red con vínculo 3 o más, la carta llega sola (con su dado), sin ocupar el trimestre.
+      alCuidar: z.boolean().default(true),
+    }).prefault({}),
+    // A: si la ventana se cierra sin una postulación válida, puede abrirse una complementaria de un trimestre.
+    complementaria: z.number().int().default(30),
+    // B: fórmula del instituto (tu partida, adenda v3 §6.7): 50% + 3% por punto de reputación sobre 6 + 5% por carta de aliado.
+    instituto: z.object({
+      porReputacion: z.number().default(3),
+      sobreReputacion: z.number().default(6),
+      cartaAliado: z.number().int().default(5),
+    }).prefault({}),
+    // C: postular antes del último trimestre de la ventana.
+    margen: z.number().int().default(5),
+    // D: una oferta de una persona que dejas pasar no vuelve en estos trimestres.
+    ofertaNoVuelve: z.number().int().default(4),
+    lista: z.array(z.object({
+      id: z.string(),
+      nombre: z.string(),
+      // Meses (1–12) en que se puede postular; el anuncio es el trimestre anterior.
+      ventana: z.array(z.number().int().min(1).max(12)),
+      etapaMin: z.number().int().default(0),
+      credibilidadMin: z.number().optional(),
+      requiereEmpleo: z.boolean().default(false),
+      // Trimestres hasta el resultado.
+      resultadoEn: z.number().int().min(1),
+      formula: z.enum(['fondo', 'instituto']),
+      postular: z.object({ texto: z.string(), prob: z.number().int(), horas: z.number().int(), costo: zEfectos.default({}), exito: zEfectos.default({}) }),
+      // Una segunda forma de postular, con ayuda (aparece cuando ya tienes la carta).
+      ayuda: z.object({ texto: z.string(), prob: z.number().int(), horas: z.number().int(), costoPesos: z.number().int(), exito: zEfectos.default({}) }).optional(),
+      // Si ganas: un convenio con hitos (el Fondo) o una fuente de ingreso.
+      convenio: z.boolean().default(false),
+      fuente: z.object({
+        id: z.string(), nombre: z.string(), pesosMes: z.number().int(), horasSemana: z.number(),
+        rondas: z.number().int().optional(), mesInicio: z.number().int().min(1).max(12).optional(),
+      }).optional(),
+      hitos: z.object({ alElegir: z.array(z.string()).default([]), exito: z.array(z.string()).default([]) }).prefault({}),
+    })).prefault([
+      {
+        id: 'fondo', nombre: 'el Fondo de la Música', ventana: [5, 6], etapaMin: 1, credibilidadMin: 3, resultadoEn: 2, formula: 'fondo',
+        postular: { texto: 'Postulas al Fondo: formulas el proyecto y el anexo, de noche, durante tres semanas', prob: 30, horas: 30, costo: { salud: -1 }, exito: { credibilidad: 1 } },
+        ayuda: { texto: 'Postulas al Fondo con Daniela, que formula contigo el proyecto y el anexo ($150.000)', prob: 35, horas: 12, costoPesos: 150_000, exito: { credibilidad: 1, contactos: 1 } },
+        convenio: true,
+        hitos: { alElegir: ['postular_fondo'], exito: ['fondo_ganado'] },
+      },
+      {
+        id: 'instituto', nombre: 'el concurso de talleres del instituto', ventana: [8, 9], etapaMin: 2, requiereEmpleo: true, resultadoEn: 1, formula: 'instituto',
+        postular: { texto: 'Postulas al concurso de talleres con el programa del taller (el anexo)', prob: 50, horas: 10, exito: { credibilidad: 1 } },
+        fuente: { id: 'taller_instituto', nombre: 'Taller en el instituto', pesosMes: 250_000, horasSemana: 4, rondas: 2, mesInicio: 3 },
+      },
+    ]),
+    sinVerificar: z.array(z.string()).default(['lista.fondo.ventana', 'lista.instituto.ventana', 'lista.instituto.fuente.pesosMes', 'lista.fondo.ayuda.costoPesos']),
   }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),

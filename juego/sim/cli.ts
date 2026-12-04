@@ -71,6 +71,11 @@ if (values.json) {
     console.log(r.politica.padEnd(15), Math.round(r.oyentesFinal).toLocaleString('es-CL').padStart(7), r.publicadasFinal.toFixed(1).padStart(11),
       r.fuentesFinal.toFixed(2).padStart(8), pct(r.tasaFondo).padStart(13), pct(r.coberturaUltimoAnio).padStart(24));
   }
+  console.log('\nConvocatorias (promedios por partida):');
+  console.log('Política        Postulaciones al Fondo  Ventanas perdidas  Inadmisibles  Lo que dejaste pasar');
+  for (const r of resumenes) {
+    console.log(r.politica.padEnd(15), r.postulacionesFondo.toFixed(2).padStart(22), r.ventanasPerdidas.toFixed(2).padStart(18), r.inadmisibles.toFixed(2).padStart(13), r.dejadas.toFixed(1).padStart(21));
+  }
   console.log('\nTu gente y tu crecimiento (promedios por partida):');
   console.log('Política        GO motivación o salud  Peleas  Rupturas  Diario  Cercanas al final');
   for (const r of resumenes) {

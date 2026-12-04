@@ -1,6 +1,6 @@
 # DISENO_CONVOCATORIAS.md — Propuesta
 
-Versión 0.1 · 2026-12-04 · **Para aprobar.** Es el punto 4 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`):
+Versión 0.2 · 2026-12-04 · **Aprobada e implementada** (DISENO §24; calibración en §9). Es el punto 4 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`):
 - oportunidades con caducidad y requisitos (§6.6);
 - la fórmula de adjudicación del CFT (§6.7);
 - el costo de lo que dejas pasar (§6.4);
@@ -119,3 +119,48 @@ Con 200 partidas de 10 años por política:
    *Recomiendo sí.* Si no se cumple, ajusto los números y te los reporto antes de hacer commit.
 
 **Implementación:** un commit por parte, un test por regla y la tabla del simulador antes y después. Tu partida importada se vuelve a probar.
+
+---
+
+## 9. Implementación y calibración (2026-12-04)
+
+Las cinco decisiones quedaron aprobadas tal cual. Hubo dos ajustes de calibración que no estaban en la propuesta: el primero lo hice yo y el segundo lo decidió el dueño.
+
+- **Si pedir la carta sale mal, no hay pelea.** Antes, un gran fracaso al pedirla era pelea, y las peleas de la cuidadosa subían de 0,19 a 0,53. Ahora simplemente no alcanzó a mandártela: el vínculo no baja y puedes volver a pedirla.
+- **La carta llega sola si cuidas a esa persona** (decisión del dueño). Si en tu semana cuidas a alguien con vínculo 3 o más, al cierre de cada ronda se tira el mismo dado de pedirla, desde el anuncio hasta el cierre. Es la persona que cuidas con más vínculo, y el dado es 50% + 5% por punto de vínculo + su confianza. Si sale, la carta llega sin ocupar el trimestre. Si no cuidas a nadie que pueda dártela, pedirla sigue ocupando el trimestre ("carta antes que texto"). Va en `convocatorias.carta.alCuidar` y la consola lo avisa: "puede llegarte sola si sigues cuidando a X".
+  - **Por qué:** pedir la carta ocupaba el 22% de los trimestres y bajaba Circuito 4 a 7 puntos, porque había menos conciertos y notas.
+
+**Simulador**, 500 partidas por política, 10 años, mismas semillas:
+
+| Política | Game Over | Circuito o más | Postulaciones al Fondo | Ganan el Fondo | Peleas |
+|---|---|---|---|---|---|
+| cuidadosa, antes | 14,4% | 39,8% | 0,6 | 18% | 0,19 |
+| cuidadosa, con convocatorias | 15,4% | 44,4% | 2,7 | 51% | 0,14 |
+| diez horas, antes | 13,2% | 44,8% | 0,7 | 32% | — |
+| diez horas, con convocatorias | 13,2% | 45,4% | 3,0 | 60% | 0,16 |
+| no cuida, antes | 19,8% | 38,2% | — | 20% | — |
+| no cuida, con convocatorias | 17,0% | 19,0% | 0 | 0% | 0,24 |
+
+- **Metas:**
+  - Game Over: +1 punto. ✅
+  - Circuito o más: no baja, sube 4,6 puntos (postular deja de depender de la suerte). ✅
+  - Postular al Fondo 3 veces o más: queda en 2,7. ❌ Es el techo: la cuidadosa postula a casi todos los Fondos en que puede. En 10 años, el Fondo no se le abre 3,8 años porque sigue en Maquetas, 1,8 porque su credibilidad está bajo 3 y 0,9 porque ya tiene un convenio. Subirlo pediría bajar esos requisitos, que no estaban en la propuesta.
+- **"No cuida" no pide cartas en el simulador**, así que nunca postula al Fondo, y llega mucho menos a Circuito.
+- **Tu partida importada** (R85, la cuidadosa, 5 años, 200 partidas):
+
+  | Resultado | Valor |
+  |---|---|
+  | Game Over | 0% |
+  | Postulaciones resueltas | 7,3 |
+  | Cartas | 9,4 |
+  | Talleres del instituto ganados | 2,7 |
+  | Convenios del Fondo | 1,7 |
+  | Ventanas nuevas perdidas | 1,4 |
+
+**Notas de implementación:**
+- Sin nadie con vínculo 3 o más, la carta se pide a una institución que te conoce, con 40%.
+- La confianza suma 1 por punto a la carta.
+- El importador trae solo las ventanas perdidas (`carrera.ventanasPerdidas`), no convocatorias en curso.
+- El taller ganado empieza en marzo (`fuente.mesInicio`): antes no paga ni ocupa horas.
+- Las fechas, el pago del taller y el costo de la ayuda de Daniela quedan en `convocatorias.sinVerificar`.
+- 262 tests (`test/convocatorias.test.ts`).

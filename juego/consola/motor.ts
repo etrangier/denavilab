@@ -16,6 +16,7 @@ import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
+import { defDe, quienLaManda } from '../motor/convocatorias.ts';
 import { cargarSnapshot, importarPartida } from '../motor/importar.ts';
 import { alerta, probabilidadRiesgo } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
@@ -228,13 +229,25 @@ function mostrarCarrera(e: Estado, m: Mundo): void {
     lineas.push(`Si no publicas este trimestre, tus oyentes bajan ${Math.round(r.carrera.oyentes.caida * 100)}% (con piso de ${Math.floor(c.oyentesMax * r.carrera.oyentes.piso)}). Publica desde tu semana (h).`);
   }
   for (const f of c.fuentes) {
-    lineas.push(`Fuente: ${f.nombre} · ${clp(f.pesosMes)} al mes · ${f.horasSemana} h a la semana · ${f.restantes === null ? 'sin fecha de término' : `${f.restantes} trimestre(s) más`} (valor de juego, sin verificar)`);
+    const parte = f.inicio !== undefined && e.ronda < f.inicio ? ` · parte en ${periodoDeRonda(f.inicio, r).texto}` : '';
+    lineas.push(`Fuente: ${f.nombre} · ${clp(f.pesosMes)} al mes · ${f.horasSemana} h a la semana · ${f.restantes === null ? 'sin fecha de término' : `${f.restantes} trimestre(s) más`}${parte} (valor de juego, sin verificar)`);
   }
   for (const p of c.pendientes) lineas.push(`Pendiente: "${p.opcion.texto}" se resuelve en ${periodoDeRonda(p.ronda, r).texto} (${p.umbral}%).`);
   if (c.convenio) {
     const cv = c.convenio;
     lineas.push(`Convenio del Fondo: hito ${cv.cumplidos + 1} de ${cv.hitos}, vence en ${periodoDeRonda(cv.plazo, r).texto}${cv.prorroga ? ' (ya usaste la prórroga)' : ''}.`);
   }
+  // Convocatorias (DISENO_CONVOCATORIAS.md): cuándo cierra, la carta y lo que falta.
+  for (const cv of c.convocatorias) {
+    const d = defDe(cv.id, r);
+    if (!d) continue;
+    const nombre = d.nombre.charAt(0).toUpperCase() + d.nombre.slice(1);
+    const cuando = e.ronda < cv.abre ? `abre en ${periodoDeRonda(cv.abre, r).texto}` : e.ronda < cv.cierra ? `cierra en ${periodoDeRonda(cv.cierra, r).texto}` : 'cierra este trimestre';
+    const carta = cv.carta ? `carta ✓ (${cv.carta.nombre}${cv.carta.aliado ? ', aliado' : ''})` : (() => { const q = quienLaManda(e, r); return q ? `falta la carta (puede llegarte sola si sigues cuidando a ${q.nombre})` : 'falta la carta'; })();
+    const falta = cv.postulacion !== null ? (cv.inadmisible ? 'inadmisible' : 'postulaste') : 'falta postular';
+    lineas.push(`Convocatoria: ${nombre}${cv.complementaria ? ' (ventana complementaria)' : ''} · ${cuando} · ${carta} · ${falta}`);
+  }
+  if (c.ventanasPerdidas > 0) lineas.push(`Ventanas que dejaste cerrar: ${c.ventanasPerdidas}.`);
   if (c.penalizacionFondo < 0) lineas.push(`Por un convenio incumplido, tus postulaciones al Fondo llevan ${c.penalizacionFondo}%.`);
   for (const l of lineas) console.log('         ' + l);
 }
@@ -308,7 +321,7 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
   s.opciones.forEach((o, i) => {
     const p = probabilidadMostrada(e, o, 0, m);
     const mods = modificadoresDe(e, o, 0, m).map((x) => `${x.valor > 0 ? '+' : ''}${x.valor} ${x.causa}`).join('; ');
-    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : o.origen === 'cuidado' ? ' [tu gente]' : '';
+    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : o.origen === 'cuidado' ? ' [tu gente]' : o.origen === 'convocatoria' ? ' [convocatoria]' : '';
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
     const pesos = costoEnPesos(e, o, m.reglas);

@@ -73,6 +73,22 @@ export function epilogo(e: Estado, m: Mundo): string[] {
     ? 'Lo que aprendiste: ' + aprendiste.map((h) => `${h} ${dec(e.inicio.habilidades[h])} → ${dec(e.habilidades[h])}`).join(', ')
     : 'Lo que aprendiste: tus habilidades quedaron donde estaban.');
 
+  // Convocatorias (DISENO_CONVOCATORIAS.md, partes C y D).
+  const cartas = e.registro.eventos.filter((x) => x.id === 'carta').length;
+  const cartasCuidado = e.registro.eventos.filter((x) => x.id === 'carta_cuidado').length;
+  const inadmisibles = e.registro.eventos.filter((x) => x.id === 'inadmisible').length;
+  const perdidas = e.carrera.ventanasPerdidas;
+  const dejadas = e.carrera.dejadas.length;
+  if (cartas || cartasCuidado || inadmisibles || perdidas || dejadas) {
+    const partes: string[] = [];
+    if (cartas) partes.push(`${cartas} ${cartas === 1 ? 'vez' : 'veces'} empezaste por la carta`);
+    if (cartasCuidado) partes.push(`${cartasCuidado} ${cartasCuidado === 1 ? 'carta te llegó' : 'cartas te llegaron'} de alguien que cuidabas`);
+    if (inadmisibles) partes.push(`${inadmisibles} ${inadmisibles === 1 ? 'postulación quedó inadmisible' : 'postulaciones quedaron inadmisibles'}`);
+    if (perdidas) partes.push(`${perdidas} ${perdidas === 1 ? 'ventana se cerró' : 'ventanas se cerraron'} sin postular`);
+    if (dejadas) partes.push(`dejaste pasar ${dejadas} ${dejadas === 1 ? 'oportunidad' : 'oportunidades'}`);
+    lineas.push(`Tus convocatorias: ${partes.join('; ')}.`);
+  }
+
   if (e.personas.length) {
     const anioFin = periodoDeRonda(e.ronda, r).anio;
     lineas.push('');

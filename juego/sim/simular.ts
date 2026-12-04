@@ -11,6 +11,7 @@ import type { Estado, Jugada, Mundo, OpcionPreparada, Plan } from '../motor/tipo
 import { deudaTotal } from '../motor/finanzas.ts';
 import { identidad, principal } from '../motor/direccion.ts';
 import { HABILIDADES } from '../config/reglas.ts';
+import { quienLaManda } from '../motor/convocatorias.ts';
 
 export type Politica = { nombre: string; descripcion: string; elegir: (e: Estado, m: Mundo) => Jugada };
 
@@ -102,7 +103,12 @@ export const POLITICAS: Politica[] = [
         return !!p && (p.postergaciones >= 2 || (o.cuidado === 'responder' && p.sinResponder >= m.reglas.vinculos.iniciativa.mensajesMax - 1));
       });
       if (espera) return { opcion: espera.id, inversion: 0 };
-      return POLITICAS[2]!.elegir(e, m);
+      // Convocatorias: pide la carta apenas se anuncia y postula con la carta (nunca sin ella).
+      const paso = pasoDeConvocatoria(e, m);
+      if (paso) return { opcion: paso.id, inversion: 0 };
+      // Si espera la carta (llega sola al cuidar), no postula sin ella ni gasta el trimestre en pedirla.
+      const sinPasos = e.situacion!.opciones.filter((o) => o.origen !== 'convocatoria');
+      return POLITICAS[2]!.elegir(sinPasos.length ? { ...e, situacion: { ...e.situacion!, opciones: sinPasos } } : e, m);
     },
   },
   // Políticas por plan de horas (DISENO §6): eligen como "cuidadosa" y cambian la semana.
@@ -133,7 +139,8 @@ export const POLITICAS: Politica[] = [
     nombre: 'no_cuida',
     descripcion: 'Como cuidadosa, pero sin horas para su gente y sin elegir nunca las opciones de cuidado',
     elegir: (e, m) => {
-      const ops = e.situacion!.opciones.filter((o) => o.origen !== 'cuidado');
+      // Sin cuidado y sin pedir cartas: tampoco puede postular a las convocatorias.
+      const ops = e.situacion!.opciones.filter((o) => o.origen !== 'cuidado' && o.convocatoria?.paso !== 'carta');
       const sin = { ...e, situacion: { ...e.situacion!, opciones: ops } };
       const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(sin, m);
       return e.ronda === 1 ? { ...j, plan: { ...e.plan, vinculos: 0, cuidar: [] } } : j;
@@ -149,6 +156,21 @@ export const POLITICAS: Politica[] = [
     },
   },
 ];
+
+/** El paso de convocatoria que tomaría una política prudente: la carta, o postular si ya la tiene. */
+function pasoDeConvocatoria(e: Estado, m: Mundo): OpcionPreparada | undefined {
+  const pasos = e.situacion!.opciones.filter((o) => o.origen === 'convocatoria');
+  const conv = (o: OpcionPreparada) => e.carrera.convocatorias.find((c) => c.id === o.convocatoria!.id);
+  const listas = pasos.filter((o) => o.convocatoria!.paso === 'postular' && conv(o)?.carta);
+  const mejorDe = (xs: OpcionPreparada[]) => xs.reduce((a, b) => (valorEsperado(e, b, 0, m) > valorEsperado(e, a, 0, m) ? b : a), xs[0]!);
+  // Primero lo que cierra este trimestre; después la carta; después postular con margen.
+  const cierran = listas.filter((o) => conv(o)!.cierra === e.ronda);
+  if (cierran.length) return mejorDe(cierran);
+  // La carta: si cuidas a alguien que puede mandarla, se espera mientras quede tiempo.
+  const carta = pasos.find((o) => o.convocatoria!.paso === 'carta' && !(quienLaManda(e, m.reglas) && e.ronda < conv(o)!.cierra));
+  if (carta) return carta;
+  return listas.length ? mejorDe(listas) : undefined;
+}
 
 function diezHoras(e: Estado): Plan {
   return {
@@ -200,6 +222,12 @@ export type Resumen = {
   publicadasFinal: number;
   fuentesFinal: number;
   tasaFondo: number;
+  /** Postulaciones válidas al Fondo, ventanas perdidas e inadmisibles por partida. */
+  postulacionesFondo: number;
+  ventanasPerdidas: number;
+  inadmisibles: number;
+  /** Lo que dejaste pasar, por partida. */
+  dejadas: number;
   /** Ingreso musical del último año sobre el gasto de ese año. */
   coberturaUltimoAnio: number;
   /** Game Over por motivación o salud. */
@@ -225,6 +253,7 @@ export function simular(opts: {
   const etapa3: number[] = [];
   let oyentes = 0, publicadas = 0, fuentes = 0, fondos = 0, cobertura = 0;
   let goMS = 0, diario = 0, rupturas = 0, peleas = 0, cercanas = 0;
+  let postFondo = 0, perdidas = 0, inadm = 0, dejadas = 0;
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
@@ -243,6 +272,10 @@ export function simular(opts: {
     publicadas += e.cantidades.cancionesPublicadas;
     fuentes += e.carrera.fuentes.length;
     if ('fondo_ganado' in e.hitos) fondos++;
+    postFondo += e.carrera.postulaciones.length;
+    perdidas += e.carrera.ventanasPerdidas;
+    inadm += e.registro.eventos.filter((x) => x.id === 'inadmisible').length;
+    dejadas += e.carrera.dejadas.length;
     const ultimoAnio = e.finanzas.historial.slice(-4);
     if (ultimoAnio.length > 0) {
       const ing = ultimoAnio.reduce((s, h) => s + h.ingresoMusical, 0);
@@ -304,6 +337,10 @@ export function simular(opts: {
     publicadasFinal: publicadas / partidas,
     fuentesFinal: fuentes / partidas,
     tasaFondo: fondos / partidas,
+    postulacionesFondo: postFondo / partidas,
+    ventanasPerdidas: perdidas / partidas,
+    inadmisibles: inadm / partidas,
+    dejadas: dejadas / partidas,
     coberturaUltimoAnio: cobertura / partidas,
     tasaGOMotivacionSalud: goMS / partidas,
     diarioFinal: diario / partidas,

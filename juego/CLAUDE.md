@@ -36,6 +36,13 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **Convocatorias hechas** (DISENO §24, `DISENO_CONVOCATORIAS.md`):
+  - El Fondo y el concurso del instituto tienen anuncio, ventana y cierre, con carta obligatoria y ventana complementaria.
+  - La carta llega sola si cuidas en tu semana a quien puede dártela (decisión del dueño).
+  - Hay fórmula del instituto, margen +5 y "Lo que dejaste pasar".
+  - 262 tests.
+  - Hallazgo: postular al Fondo topa en 2,7 veces en 10 años; lo limitan la etapa y la credibilidad mínima.
+  - Sigue: cuerpo, edad, oído y consentimiento de archivo (MAPA, punto 5).
 - **Personas con iniciativa hechas** (DISENO §23, `DISENO_PERSONAS_INICIATIVA.md`): te escriben primero, postergaciones cuando alguien te esperaba, invitación pendiente (la cena con Lorena), posturas al reparar, patrones como relato y gente nueva en tu red. 238 tests. Ajuste de calibración confirmado por el dueño: con vínculo bajo 5, un gran fracaso enfría en vez de ser pelea. Sigue: convocatorias con requisitos (MAPA, punto 4).
 - **Ajustes de reglas hechos** (DISENO §22, `DISENO_AJUSTES_REGLAS.md`): gran éxito con recompensa extra (el doble de lo bueno; reputación +2 en opciones de carrera), gran fracaso con reputación −1 y credibilidad −1, impulso sobre el tope de la motivación y olvido de la escena si no publicas. 215 tests. Hallazgo: la credibilidad −1 del gran fracaso es el freno de la carrera; quitarla sube Circuito ~20 puntos. Sigue: personas con iniciativa (MAPA, punto 3).
 - **Importador hecho** (DISENO §21, `DISENO_IMPORTADOR.md`): `npm run motor -- --importar partidas/<nombre>.snapshot.local.json` sigue la partida a mano desde la ronda siguiente al snapshot. El del dueño (R85, adenda v3) está en `partidas/denavi-life.snapshot.local.json`, ignorado por git: **nunca lo subas**. 204 tests. Lo siguiente, según `MAPA_PROMPT_DENAVI_LIFE.md` (adenda v3): ajustes de reglas (§6b, el tope), personas con iniciativa, convocatorias con requisitos, cuerpo/edad/oído y consentimiento de archivo.
