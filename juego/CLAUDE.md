@@ -15,6 +15,7 @@ Para qué sirve, en sus palabras: 1) aprender música, 2) motivarse a aprender, 
 - **Escenarios modestos al inicio** (micrófono abierto, mostrar un tema, subir una maqueta). Las ofertas grandes piden reputación (`condiciones` en el catálogo).
 - **Dificultad suave**, sin fin fijo, con Game Over posible.
 - **Meta "vivir de la música":** los ingresos musicales netos cubren el costo de vida durante 4 rondas seguidas. Se registra como hito y la partida sigue. La cobertura la calculará `finanzas/` (H4).
+- **Variables y narrativa aprobadas** (`DISENO_VARIABLES_Y_NARRATIVA.md`): cantidades reales, estados de 0 a 10 y ocultas; etapas por hitos (Maquetas → Escena local → Circuito emergente → Media jornada → Vivir de la música); la reputación no es crítica y sube solo con hitos; calendario real desde diciembre de 2026; cierre voluntario con epílogo; nombre de trabajo "Denavi: Life".
 - **Por ahora nada gráfico ni visual:** solo consola. La PWA con Capacitor viene mucho después.
 - **Stack:** TypeScript ejecutado directo con Node ≥ 23.6 (sin compilar: nada de `enum` ni propiedades de parámetro; importar con extensión `.ts`), zod, vitest, `node:sqlite` (H2). Descargas de datos en Python (H3).
 - **Forma de trabajo:** cada mecánica nueva parte como una propuesta corta `DISENO_<TEMA>.md` que el dueño aprueba antes de implementarla. Un test por regla. Calibrar con `npm run sim` y reportar los números. Código y textos en español de Chile.
@@ -35,6 +36,7 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **Narrativa hecha** (DISENO §15): calendario, renovación anual, hitos, etapas, reputación por hitos, finales, cierre voluntario y epílogo. 76 tests. Hallazgo: las políticas prudentes no salen de Maquetas (falta balance).
 - **H1 hecho:** motor, simulador, consola, 57 tests. El catálogo de situaciones es **provisional**. Hallazgo del simulador: se sobrevive jugando con cuidado, pero la carrera casi no avanza (reputación 0–3 tras 10 años). Falta una escalera de oportunidades.
 - **H2:** `datos/` con SQLite, carga por CSV, importador de la base de sonidos del EP-133 y lista de nombres excluidos. La base vive en el computador del dueño (`~/Desktop/133 en denavilab`, solo lectura; 581 sonidos: 313 de fábrica y 268 propios, 9 géneros, 29 roles). Si no está disponible, pídela.
 - **H3:** descarga responsable en Python (leer términos y robots.txt antes de escribir nada).

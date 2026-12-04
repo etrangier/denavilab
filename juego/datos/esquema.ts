@@ -3,7 +3,7 @@
 // aparte, en datos_reales.sqlite (H2).
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { zHabilidadId, zVarId } from '../config/reglas.ts';
+import { zCantidadId, zHabilidadId, zVarId } from '../config/reglas.ts';
 
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
@@ -18,6 +18,13 @@ export const zOpcion = z.object({
   exitoGrande: zEfectos.optional(),
   habilidad: zHabilidadId.optional(),
   consecuencia: z.string().optional(),
+  // Hitos que marca: al elegirla (pase lo que pase) o solo si sale bien.
+  hitos: z.object({
+    alElegir: z.array(z.string()).default([]),
+    exito: z.array(z.string()).default([]),
+  }).prefault({}),
+  // Cantidades reales que suma si sale bien (oyentes, canciones).
+  cantidades: z.partialRecord(zCantidadId, z.number().int()).default({}),
 }).refine((o) => o.fracaso.motivacion === undefined, {
   // Compromiso total: la motivación solo la mueven las reglas de fracaso del motor.
   message: 'El fracaso de una opción no puede tocar la motivación (lo hace el motor).',
@@ -38,6 +45,11 @@ export const zSituacion = z.object({
   peso: z.number().positive().default(1),
   repetible: z.boolean().default(false),
   condiciones: z.array(zCondicion).default([]),
+  // Etapas de la carrera en que puede aparecer (0 = Maquetas).
+  etapaMin: z.number().int().min(0).default(0),
+  etapaMax: z.number().int().min(0).default(99),
+  // Meses (1–12) en que puede aparecer; vacío = todo el año. Para convocatorias con fecha.
+  meses: z.array(z.number().int().min(1).max(12)).default([]),
   opciones: z.array(zOpcion).length(4),
 });
 export type Situacion = z.infer<typeof zSituacion>;

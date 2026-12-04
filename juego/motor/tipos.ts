@@ -1,5 +1,5 @@
 import type { EstadoAzar } from './azar.ts';
-import type { Efectos, HabilidadId, Reglas, VarId } from '../config/reglas.ts';
+import type { CantidadId, Efectos, HabilidadId, Reglas, VarId } from '../config/reglas.ts';
 import type { Perfil } from '../config/perfil.ts';
 import type { Catalogo, Redes } from '../datos/esquema.ts';
 
@@ -48,6 +48,16 @@ export type Tirada =
     }
   | {
       ronda: number;
+      tipo: 'renovacion';
+      etiqueta: string;
+      umbralBase: number;
+      modificadores: Modificador[];
+      umbral: number;
+      dado: number;
+      resultado: Resultado;
+    }
+  | {
+      ronda: number;
       tipo: 'eleccion';
       etiqueta: string;
       elegido: string;
@@ -65,6 +75,8 @@ export type OpcionPreparada = {
   exitoGrande?: Efectos;
   habilidad?: HabilidadId;
   consecuencia?: string;
+  hitos?: { alElegir: string[]; exito: string[] };
+  cantidades?: Partial<Record<CantidadId, number>>;
   origen: OrigenOpcion;
 };
 
@@ -82,10 +94,15 @@ export type Jugada = {
   inversion: number;
 };
 
-export type Fin = {
-  tipo: 'game_over';
+export type Fin =
+  | { tipo: 'game_over'; ronda: number; variable: VarId; final: string; texto: string }
+  | { tipo: 'cierre'; ronda: number; final: string; texto: string };
+
+/** Hechos de la historia (hitos, etapas, renovaciones, finales): la semilla de la crónica. */
+export type Evento = {
   ronda: number;
-  variable: VarId;
+  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final';
+  id: string;
   texto: string;
 };
 
@@ -96,6 +113,13 @@ export type Estado = {
   ronda: number;
   vars: Record<VarId, number>;
   habilidades: Record<HabilidadId, number>;
+  cantidades: Record<CantidadId, number>;
+  /** Etapa de la carrera (0 = Maquetas). */
+  etapa: number;
+  /** Hito → ronda en que se logró (0 = ya lo traías al empezar). */
+  hitos: Record<string, number>;
+  /** Cómo partiste, para el epílogo. */
+  inicio: { vars: Record<VarId, number>; habilidades: Record<HabilidadId, number>; cantidades: Record<CantidadId, number> };
   azar: EstadoAzar;
   fracasosSeguidos: number;
   cuerda: { usos: Partial<Record<VarId, number>>; activas: VarId[]; recuperacionPendiente: VarId[] };
@@ -105,5 +129,5 @@ export type Estado = {
   situacion: SituacionPreparada | null;
   fin: Fin | null;
   jugadas: Jugada[];
-  registro: { tiradas: Tirada[]; cambios: Cambio[] };
+  registro: { tiradas: Tirada[]; cambios: Cambio[]; eventos: Evento[] };
 };

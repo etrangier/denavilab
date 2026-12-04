@@ -154,14 +154,15 @@ describe('red de seguridad y Game Over', () => {
     });
     const d = jugar(e, elegir('a'), m);
     expect(d.fin?.tipo).toBe('game_over');
-    expect(d.fin?.variable).toBe('salud');
+    expect(d.fin?.tipo === 'game_over' && d.fin.variable).toBe('salud');
     expect(() => jugar(d, elegir('a'), m)).toThrow(JugadaInvalida);
   });
 });
 
 describe('meta: vivir de la música', () => {
   it('se logra tras 4 rondas seguidas cubriendo el costo de vida, y la partida sigue', () => {
-    const m: Mundo = { ...mundo(), metaCubre: () => true, d100: dadosFijos(Array(5).fill(SIN_RIESGO)) };
+    // La ronda 4 (sep–nov 2027) cierra con la renovación de diciembre: un dado más (50 = renovado).
+    const m: Mundo = { ...mundo(), metaCubre: () => true, d100: dadosFijos([SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, 50, SIN_RIESGO]) };
     let e = nuevaPartida(perfilEjemplo(), 'meta', m);
     for (let i = 0; i < 4; i++) e = jugar(e, elegir(PAUSA), m);
     expect(e.fin).toBeNull();

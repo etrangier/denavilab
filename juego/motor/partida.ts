@@ -1,25 +1,42 @@
 // La partida: crear, preparar cada ronda y jugarla. Cada función recibe un estado
 // y devuelve uno nuevo; el anterior no se toca.
-import { derivarValoresIniciales, habilidadesIniciales, type Perfil } from '../config/perfil.ts';
+import { derivarValoresIniciales, habilidadesIniciales, oyentesTotales, type Perfil } from '../config/perfil.ts';
+import type { CantidadId, Reglas } from '../config/reglas.ts';
+import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
   aplicarCambio, aplicarEfectos, apoyoDisponible, calcularUmbral, clasificarTirada, esExito,
   inversionMaxima, modificadorHabilidad, modificadorInversion, motivacionPorFracaso,
   probabilidadRiesgo, rachaActiva, reglasDeDificultad, variableEnCero, criticasEnRojo,
 } from './reglas.ts';
-import type { Estado, Jugada, Modificador, Mundo, OpcionPreparada, SituacionPreparada } from './tipos.ts';
+import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
 export const PAUSA = 'pausa';
 
+function cantidadesIniciales(p: Perfil): Record<CantidadId, number> {
+  return {
+    oyentes: oyentesTotales(p),
+    cancionesPublicadas: p.musica.publicaciones.reduce((s, x) => s + x.canciones, 0),
+    cancionesTerminadas: 0,
+  };
+}
+
 export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado {
+  const vars = derivarValoresIniciales(perfil, m.reglas.derivacion);
+  const habilidades = habilidadesIniciales(perfil);
+  const cantidades = cantidadesIniciales(perfil);
   const e: Estado = {
     version: 1,
     semilla,
     perfil,
     ronda: 1,
-    vars: derivarValoresIniciales(perfil, m.reglas.derivacion),
-    habilidades: habilidadesIniciales(perfil),
+    vars,
+    habilidades,
+    cantidades,
+    etapa: 0,
+    hitos: {},
+    inicio: structuredClone({ vars, habilidades, cantidades }),
     azar: semillaDesdeTexto(semilla),
     fracasosSeguidos: 0,
     cuerda: { usos: {}, activas: [], recuperacionPendiente: [] },
@@ -29,12 +46,19 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     situacion: null,
     fin: null,
     jugadas: [],
-    registro: { tiradas: [], cambios: [] },
+    registro: { tiradas: [], cambios: [], eventos: [] },
   };
+  // Lo que ya traías antes de empezar cuenta como hito, pero sin sumar reputación:
+  // la reputación inicial ya sale de tus oyentes.
+  if (cantidades.cancionesPublicadas > 0) marcarHito(e, 'primer_tema_publicado', m.reglas, false);
+  revisarUmbrales(e, m.reglas, false);
+  avanzarEtapas(e, m.reglas);
   return prepararRonda(e, m);
 }
 
-function cumpleCondiciones(s: Situacion, e: Estado): boolean {
+function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
+  if (e.etapa < s.etapaMin || e.etapa > s.etapaMax) return false;
+  if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
   return s.condiciones.every((c) =>
     (c.min === undefined || e.vars[c.variable] >= c.min) &&
     (c.max === undefined || e.vars[c.variable] <= c.max));
@@ -44,7 +68,7 @@ function cumpleCondiciones(s: Situacion, e: Estado): boolean {
 export function prepararRonda(estado: Estado, m: Mundo): Estado {
   const b = structuredClone(estado);
   const r = m.reglas;
-  const validas = m.catalogo.situaciones.filter((s) => cumpleCondiciones(s, b));
+  const validas = m.catalogo.situaciones.filter((s) => cumpleCondiciones(s, b, r));
   let candidatas = validas.filter((s) => s.repetible || !b.usadas.includes(s.id));
   if (candidatas.length === 0) candidatas = validas.length > 0 ? validas : m.catalogo.situaciones;
   const eleccion = elegirPonderado(b.azar, candidatas.map((s) => s.peso));
@@ -145,9 +169,14 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     modificadores: mods, umbral, dado: tirada.valor, resultado: res,
   });
 
+  for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
     aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r);
+    for (const [k, v] of Object.entries(o.cantidades ?? {})) {
+      b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
+    }
+    for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
     if (res === 'exito_grande') aplicarEfectos(b, o.exitoGrande ?? r.exitoGrandeExtra, 'Éxito grande', r);
   } else {
     b.fracasosSeguidos += 1;
@@ -186,19 +215,111 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
 
 function cerrarRonda(b: Estado, m: Mundo): void {
   const r = m.reglas;
+  revisarUmbrales(b, r);
+  if (tocaRenovacion(b.ronda, r) && r.renovacion.aplicaA.includes(b.perfil.trabajo.tipoContrato)) {
+    renovarContrato(b, m);
+  }
   const cubre = m.metaCubre?.(b) ?? false;
   b.meta.rondasCubiertas = cubre ? b.meta.rondasCubiertas + 1 : 0;
   if (!b.meta.lograda && b.meta.rondasCubiertas >= r.meta.rondasSeguidas) {
     b.meta.lograda = true;
     b.meta.rondaLograda = b.ronda;
+    anotar(b, 'meta', 'vivir_de_la_musica', 'Tus ingresos musicales cubrieron tu costo de vida durante un año.');
+    b.etapa = r.etapas.length - 1;
   }
+  avanzarEtapas(b, r);
   const cero = variableEnCero(b.vars, r);
   if (cero) {
-    b.fin = { tipo: 'game_over', ronda: b.ronda, variable: cero, texto: r.variables[cero].siLlegaACero ?? `${cero} llegó a 0.` };
+    const final = r.finales.game_over[cero] ?? 'Game Over';
+    const texto = r.variables[cero].siLlegaACero ?? `${cero} llegó a 0.`;
+    b.fin = { tipo: 'game_over', ronda: b.ronda, variable: cero, final, texto };
+    anotar(b, 'final', final, texto);
     b.situacion = null;
     return;
   }
   b.ronda += 1;
+}
+
+function anotar(b: Estado, tipo: Evento['tipo'], id: string, texto: string): void {
+  b.registro.eventos.push({ ronda: b.ronda, tipo, id, texto });
+}
+
+/** Marca un hito (una sola vez). Por defecto suma reputación: la reputación sube solo con hitos. */
+export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = true): void {
+  if (id in b.hitos) return;
+  const def = r.hitos.find((h) => h.id === id);
+  if (!def) throw new Error(`Hito desconocido: ${id}`);
+  b.hitos[id] = b.ronda === 1 && !sumaReputacion ? 0 : b.ronda;
+  anotar(b, 'hito', id, def.nombre);
+  if (sumaReputacion && r.reputacionPorHito !== 0) {
+    aplicarCambio(b, 'reputacion', r.reputacionPorHito, `Hito: ${def.nombre}`, r);
+  }
+}
+
+/** Hitos de umbral: se cumplen solos al llegar a la cantidad. */
+export function revisarUmbrales(b: Estado, r: Reglas, sumaReputacion = true): void {
+  for (const h of r.hitos) {
+    if (h.tipo !== 'umbral' || !h.cantidad || h.min === undefined) continue;
+    if (b.cantidades[h.cantidad] >= h.min) marcarHito(b, h.id, r, sumaReputacion);
+  }
+}
+
+/** Pasa de etapa mientras se cumplan los hitos requeridos de la etapa actual. */
+export function avanzarEtapas(b: Estado, r: Reglas): void {
+  while (b.etapa < r.etapas.length - 2) {
+    const et = r.etapas[b.etapa]!;
+    const logrados = et.hitos.filter((h) => h in b.hitos).length;
+    if (logrados < et.requeridos) return;
+    b.etapa += 1;
+    anotar(b, 'etapa', String(b.etapa), `Nueva etapa: ${r.etapas[b.etapa]!.nombre}`);
+  }
+}
+
+/** Renovación anual del contrato: un d100 propio, modificado por trabajo y salud. */
+function renovarContrato(b: Estado, m: Mundo): void {
+  const r = m.reglas;
+  const rn = r.renovacion;
+  const mods: Modificador[] = [];
+  const mt = Math.round((b.vars.trabajo - 5) * rn.porNivelTrabajo);
+  const ms = Math.round((b.vars.salud - 5) * rn.porNivelSalud);
+  if (mt !== 0) mods.push({ causa: `Tu trabajo (${b.vars.trabajo})`, valor: mt });
+  if (ms !== 0) mods.push({ causa: `Tu salud (${b.vars.salud})`, valor: ms });
+  const umbral = calcularUmbral(rn.base, mods, r);
+  const t = (m.d100 ?? d100)(b.azar);
+  b.azar = t.estado;
+  const res = clasificarTirada(t.valor, umbral, r);
+  b.registro.tiradas.push({
+    ronda: b.ronda, tipo: 'renovacion', etiqueta: 'renovación de contrato', umbralBase: rn.base,
+    modificadores: mods, umbral, dado: t.valor, resultado: res,
+  });
+  const anio = periodoDeRonda(b.ronda + 1, r).anio;
+  if (esExito(res)) {
+    aplicarEfectos(b, rn.exito, `Te renovaron el contrato (${anio})`, r);
+    anotar(b, 'renovacion', 'renovado', `Te renovaron el contrato para ${anio}.`);
+  } else {
+    aplicarEfectos(b, rn.fracaso, `No te renovaron el contrato (${anio})`, r);
+    anotar(b, 'renovacion', 'no_renovado', `No te renovaron el contrato para ${anio}. Quedas buscando trabajo.`);
+    // La ronda siguiente trae la opción de buscar trabajo (recuperación de 55% o más).
+    if (!b.cuerda.recuperacionPendiente.includes('trabajo')) b.cuerda.recuperacionPendiente.push('trabajo');
+  }
+}
+
+/** Cerrar la partida por decisión propia. No es una derrota. */
+export function cerrarPartida(estado: Estado, m: Mundo): Estado {
+  if (estado.fin) throw new JugadaInvalida('La partida ya terminó.');
+  const r = m.reglas;
+  const b = structuredClone(estado);
+  const sana = b.vars.motivacion >= r.finales.umbralSano && b.vars.salud >= r.finales.umbralSano;
+  const final = b.meta.lograda ? r.finales.metaLograda : sana ? r.finales.cierreSano : r.finales.cierre;
+  const texto = b.meta.lograda
+    ? 'Cerraste la partida después de vivir de la música.'
+    : sana
+      ? 'Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota.'
+      : 'Te bajaste antes de que el costo fuera mayor.';
+  b.fin = { tipo: 'cierre', ronda: b.ronda, final, texto };
+  b.situacion = null;
+  anotar(b, 'final', final, texto);
+  return b;
 }
 
 /** Reconstruye una partida desde la semilla y las jugadas. Debe dar el mismo estado. */

@@ -47,6 +47,10 @@ if (values.json) {
   console.log('\nSigue en juego al final de cada año:');
   console.log('Política        ' + resumenes[0]!.supervivenciaPorAnio.map((_, i) => `Año ${i + 1}`.padStart(7)).join(''));
   for (const r of resumenes) console.log(r.politica.padEnd(15) + r.supervivenciaPorAnio.map((x) => pct(x).padStart(7)).join(''));
+  console.log('\nEtapa de la carrera al final (o al Game Over):');
+  console.log('Política       ' + mundo.reglas.etapas.map((e) => e.nombre.slice(0, 12).padStart(14)).join(''));
+  for (const r of resumenes) console.log(r.politica.padEnd(15) + r.etapaFinal.map((x) => pct(x).padStart(14)).join(''));
+  console.log('\nContratos renovados: ' + resumenes.map((r) => `${r.politica} ${pct(r.tasaRenovacion).trim()}`).join(' · '));
   console.log('\nPromedio de las variables al final:');
   const vars = Object.keys(resumenes[0]!.promedioFinal);
   console.log('Política       ' + vars.map((v) => v.slice(0, 6).padStart(8)).join(''));

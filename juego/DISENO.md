@@ -292,3 +292,18 @@ Lectura: jugar con cuidado sobrevive y apostar todo quiebra, como debería ser. 
 6. **Anclas reales que usaste** (86,8% de los artistas chilenos gana bajo el sueldo mínimo; música grabada en Chile 2025: US$119,8 M; umbral de 1.000 streams en Spotify; US$0,003–0,005 por stream): entran como `sin_verificar` hasta tener la fuente.
 7. **Libro de pesos:** ingreso, gastos básicos, cuota y arriendo vienen del perfil de cada jugador (el perfil real no se sube al repo).
 8. **Retomar "Denavi: Life" desde la ronda 16** importando el snapshot, con las rondas 1–14 marcadas como "desconocido".
+
+---
+
+## 15. Narrativa implementada (2026-12-03)
+
+Implementa lo aprobado en `DISENO_VARIABLES_Y_NARRATIVA.md`, salvo la parte económica y las horas (H4). Hay 76 tests en verde.
+
+- **Calendario real:** la ronda 1 es dic 2026 – feb 2027 y la ronda 16 es sep–nov 2030, como en la partida a mano.
+- **Renovación anual** al cierre de la ronda que termina en noviembre, solo con contrato a plazo fijo. Es un d100 propio: base 90, más 2 por cada nivel de trabajo sobre 5 y 1 por cada nivel de salud sobre 5. Si no te renuevan: trabajo −5, caja −2, y la ronda siguiente trae la opción de buscar trabajo.
+- **Hitos:** 16 en total. Unos los marca una opción (al elegirla o solo si sale bien) y otros se cumplen solos al llegar a una cantidad (10, 100 o 1.000 oyentes; 5 canciones publicadas). **La reputación sube solo con hitos**, +1 cada uno, una sola vez; el catálogo ya no da reputación directa. Lo que el perfil trae al empezar cuenta como hito, pero no suma reputación.
+- **Etapas:** se pasa con 3 hitos de la etapa actual. Las situaciones piden etapa mínima y máxima, y pueden tener una ventana de meses (para convocatorias).
+- **Cantidades:** oyentes, canciones publicadas y canciones terminadas sin publicar.
+- **Finales:** Game Over con nombre (Quiebre, El cuerpo dijo basta, Quemado, Sin red) y cierre voluntario ("Músico de fin de semana" si la motivación y la salud son 5 o más). El epílogo sale solo del registro, sin inventar nada.
+
+**Simulación** (1.000 partidas por política, 10 años): las políticas prudentes **nunca salen de Maquetas**. Para ellas, las opciones de carrera cuestan salud y no compensan; las partidas al azar llegan a "Escena local" en un 48%. Además, la renovación anual (~10% de no renovar) volvió al trabajo la causa principal del Game Over en las políticas prudentes (≈26–29% en 10 años). Las dos cosas son tareas de balance del catálogo y de las finanzas (H4 y H5), no del motor.

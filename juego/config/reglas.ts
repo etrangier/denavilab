@@ -17,6 +17,8 @@ export const HABILIDADES = [
 export type HabilidadId = (typeof HABILIDADES)[number];
 export const zHabilidadId = z.enum(HABILIDADES);
 
+export const TIPOS_CONTRATO_RENOVABLE = ['indefinido', 'plazo_fijo_anual', 'honorarios', 'sin_trabajo'] as const;
+
 export const DIFICULTADES = ['suave', 'realista', 'extrema'] as const;
 export type Dificultad = (typeof DIFICULTADES)[number];
 
@@ -78,6 +80,62 @@ const defVariables = {
   credibilidad: { nombre: 'Credibilidad', grupo: 'carrera', critica: false, explicacion: 'Si te toman en serio quienes deciden.' },
   contactos: { nombre: 'Contactos', grupo: 'carrera', critica: false, explicacion: 'Tu red en la escena.' },
 } as const;
+
+
+// ── Narrativa: hitos, etapas, calendario y finales ─────────────────────────
+
+export const CANTIDADES = ['oyentes', 'cancionesPublicadas', 'cancionesTerminadas'] as const;
+export type CantidadId = (typeof CANTIDADES)[number];
+export const zCantidadId = z.enum(CANTIDADES);
+
+const zHito = z.object({
+  id: z.string(),
+  nombre: z.string(),
+  // 'evento': lo marca una opción del catálogo. 'umbral': se cumple solo al llegar a una cantidad.
+  // 'ingreso': lo calculará finanzas (H4).
+  tipo: z.enum(['evento', 'umbral', 'ingreso']),
+  cantidad: zCantidadId.optional(),
+  min: z.number().optional(),
+});
+export type Hito = z.infer<typeof zHito>;
+
+const zEtapa = z.object({
+  nombre: z.string(),
+  descripcion: z.string(),
+  // Hitos que cuentan para pasar a la etapa siguiente, y cuántos se necesitan.
+  hitos: z.array(z.string()),
+  requeridos: z.number().int().min(1),
+});
+
+const defHitos: Hito[] = [
+  { id: 'primer_tema_publicado', nombre: 'Primer tema publicado', tipo: 'evento' },
+  { id: 'primera_vez_en_vivo', nombre: 'Primera vez en vivo', tipo: 'evento' },
+  { id: 'oyentes_10', nombre: '10 oyentes mensuales', tipo: 'umbral', cantidad: 'oyentes', min: 10 },
+  { id: 'critica_externa', nombre: 'Una opinión de alguien que no es tu amigo', tipo: 'evento' },
+  { id: 'colaborador', nombre: 'Un colaborador comprometido', tipo: 'evento' },
+  { id: 'primer_concierto_pagado', nombre: 'Primer concierto con pago', tipo: 'evento' },
+  { id: 'oyentes_100', nombre: '100 oyentes mensuales', tipo: 'umbral', cantidad: 'oyentes', min: 100 },
+  { id: 'canciones_publicadas_5', nombre: '5 canciones publicadas', tipo: 'umbral', cantidad: 'cancionesPublicadas', min: 5 },
+  { id: 'nota_en_medio', nombre: 'Una nota o entrevista en un medio', tipo: 'evento' },
+  { id: 'postular_fondo', nombre: 'Postular a un fondo', tipo: 'evento' },
+  { id: 'fondo_ganado', nombre: 'Ganar un fondo', tipo: 'evento' },
+  { id: 'oyentes_1000', nombre: '1.000 oyentes mensuales', tipo: 'umbral', cantidad: 'oyentes', min: 1000 },
+  { id: 'fecha_fuera_region', nombre: 'Una fecha fuera de la región', tipo: 'evento' },
+  { id: 'lanzamiento_con_sello', nombre: 'Un lanzamiento con sello', tipo: 'evento' },
+  { id: 'ingreso_25', nombre: 'Ingreso musical del 25% de tu gasto', tipo: 'ingreso' },
+  { id: 'ingreso_75_dos_rondas', nombre: 'Ingreso musical del 75% de tu gasto, dos rondas seguidas', tipo: 'ingreso' },
+];
+
+const defEtapas = [
+  { nombre: 'Maquetas', descripcion: 'Terminar temas, mostrarlos, micrófonos abiertos, aprender.', hitos: ['primer_tema_publicado', 'primera_vez_en_vivo', 'oyentes_10', 'critica_externa', 'colaborador'], requeridos: 3 },
+  { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 3 },
+  { nombre: 'Circuito emergente', descripcion: 'Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.', hitos: ['fondo_ganado', 'oyentes_1000', 'fecha_fuera_region', 'lanzamiento_con_sello', 'ingreso_25'], requeridos: 3 },
+  { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_dos_rondas'], requeridos: 1 },
+  { nombre: 'Vivir de la música', descripcion: 'Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.', hitos: [], requeridos: 1 },
+];
+
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
+export { MESES_CORTOS };
 
 export const zReglas = z.object({
   version: z.literal(1).default(1),
@@ -155,6 +213,44 @@ export const zReglas = z.object({
     rondasSeguidas: z.number().int().default(4),
   }).prefault({}),
   derivacion: zDerivacion,
+  calendario: z.object({
+    // Mes (1–12) y año en que empieza la ronda 1. Cada ronda dura `mesesPorRonda`.
+    anioInicio: z.number().int().default(2026),
+    mesInicio: z.number().int().min(1).max(12).default(12),
+    mesesPorRonda: z.number().int().default(3),
+  }).prefault({}),
+  renovacion: z.object({
+    // Al cierre de la ronda que termina antes de este mes se tira la renovación del contrato.
+    mes: z.number().int().min(1).max(12).default(12),
+    // Como en la partida a mano: base ~90%, modificada por trabajo y salud.
+    base: z.number().int().default(90),
+    porNivelTrabajo: z.number().default(2),
+    porNivelSalud: z.number().default(1),
+    exito: zEfectos.default({ trabajo: 1 }),
+    // No te renuevan: quedas buscando trabajo, no fuera del juego de inmediato.
+    fracaso: zEfectos.default({ trabajo: -5, caja: -2 }),
+    aplicaA: z.array(z.enum(TIPOS_CONTRATO_RENOVABLE)).default(['plazo_fijo_anual']),
+  }).prefault({}),
+  reputacionPorHito: z.number().int().default(1),
+  hitos: z.array(zHito).default(defHitos),
+  etapas: z.array(zEtapa).default(defEtapas),
+  finales: z.object({
+    game_over: z.record(zVarId, z.string()).default({
+      caja: 'Quiebre', salud: 'El cuerpo dijo basta', motivacion: 'Quemado', trabajo: 'Sin red',
+      vinculos: 'Solo', reputacion: 'Olvidado', credibilidad: 'Sin crédito', contactos: 'Aislado',
+    } as never),
+    cierreSano: z.string().default('Músico de fin de semana'),
+    cierre: z.string().default('Te bajaste a tiempo'),
+    metaLograda: z.string().default('Vivir de la música'),
+    // Umbral de motivación y salud para que el cierre cuente como "sano".
+    umbralSano: z.number().int().default(5),
+    preguntas: z.array(z.string()).default([
+      '¿Qué te dio la música en este tiempo que no te dio otra cosa?',
+      '¿Qué harías distinto si partieras mañana?',
+      '¿A quién le debes un agradecimiento?',
+      '¿Qué aprendiste que te sirva fuera de la música?',
+    ]),
+  }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),
     realista: zDificultad.default({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaRondas: 3 }),

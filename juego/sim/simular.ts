@@ -19,7 +19,10 @@ function suma(ef: Partial<Record<VarId, number>>, m: Mundo, pesoCritica: number)
 /** Valor esperado simple de una opción (las variables críticas pesan el doble). */
 function valorEsperado(e: Estado, o: OpcionPreparada, inv: number, m: Mundo): number {
   const p = probabilidadMostrada(e, o, inv, m) / 100;
-  return suma(o.costo, m, 2) - inv * 2 + p * suma(o.exito, m, 2) + (1 - p) * suma(o.fracaso, m, 2);
+  // Un hito nuevo vale como 1,5 puntos: abre etapas y suma reputación.
+  const nuevos = (ids: string[] = []) => ids.filter((h) => !(h in e.hitos)).length * 1.5;
+  return suma(o.costo, m, 2) - inv * 2 + nuevos(o.hitos?.alElegir) +
+    p * (suma(o.exito, m, 2) + nuevos(o.hitos?.exito)) + (1 - p) * suma(o.fracaso, m, 2);
 }
 
 function mejor(e: Estado, m: Mundo, puntaje: (o: OpcionPreparada) => number): OpcionPreparada {
@@ -87,6 +90,9 @@ export type Resumen = {
   usosCuerdaPromedio: number;
   eventosRiesgoPorRonda: number;
   tasaExito: number;
+  /** Proporción de partidas que terminan (o llegan al tope) en cada etapa. */
+  etapaFinal: number[];
+  tasaRenovacion: number;
 };
 
 export function simular(opts: {
@@ -96,12 +102,15 @@ export function simular(opts: {
   const rondasGO: number[] = [];
   const causas: Partial<Record<VarId, number>> = {};
   const sumaFinal = Object.fromEntries(VARIABLES.map((v) => [v, 0])) as Record<VarId, number>;
-  let usosCuerda = 0, eventos = 0, rondasTotales = 0, tiradas = 0, exitos = 0;
+  let usosCuerda = 0, eventos = 0, rondasTotales = 0, tiradas = 0, exitos = 0, renovaciones = 0, renovados = 0;
+  const etapas: number[] = [];
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
     while (!e.fin && e.ronda <= maxRondas) e = jugar(e, politica.elegir(e, m), m);
-    if (e.fin) {
+    etapas[e.etapa] = (etapas[e.etapa] ?? 0) + 1;
+    for (const t of e.registro.tiradas) if (t.tipo === 'renovacion') { renovaciones++; if (t.resultado === 'exito' || t.resultado === 'exito_grande') renovados++; }
+    if (e.fin?.tipo === 'game_over') {
       rondasGO.push(e.fin.ronda);
       causas[e.fin.variable] = (causas[e.fin.variable] ?? 0) + 1;
     }
@@ -130,5 +139,7 @@ export function simular(opts: {
     usosCuerdaPromedio: usosCuerda / partidas,
     eventosRiesgoPorRonda: eventos / rondasTotales,
     tasaExito: tiradas ? exitos / tiradas : 0,
+    etapaFinal: Array.from({ length: m.reglas.etapas.length }, (_, k) => (etapas[k] ?? 0) / partidas),
+    tasaRenovacion: renovaciones ? renovados / renovaciones : 0,
   };
 }

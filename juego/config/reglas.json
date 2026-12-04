@@ -175,6 +175,192 @@
     "contactosBase": 1,
     "contactosMaxPorColaboradores": 3
   },
+  "calendario": {
+    "anioInicio": 2026,
+    "mesInicio": 12,
+    "mesesPorRonda": 3
+  },
+  "renovacion": {
+    "mes": 12,
+    "base": 90,
+    "porNivelTrabajo": 2,
+    "porNivelSalud": 1,
+    "exito": {
+      "trabajo": 1
+    },
+    "fracaso": {
+      "trabajo": -5,
+      "caja": -2
+    },
+    "aplicaA": [
+      "plazo_fijo_anual"
+    ]
+  },
+  "reputacionPorHito": 1,
+  "hitos": [
+    {
+      "id": "primer_tema_publicado",
+      "nombre": "Primer tema publicado",
+      "tipo": "evento"
+    },
+    {
+      "id": "primera_vez_en_vivo",
+      "nombre": "Primera vez en vivo",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_10",
+      "nombre": "10 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 10
+    },
+    {
+      "id": "critica_externa",
+      "nombre": "Una opinión de alguien que no es tu amigo",
+      "tipo": "evento"
+    },
+    {
+      "id": "colaborador",
+      "nombre": "Un colaborador comprometido",
+      "tipo": "evento"
+    },
+    {
+      "id": "primer_concierto_pagado",
+      "nombre": "Primer concierto con pago",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_100",
+      "nombre": "100 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 100
+    },
+    {
+      "id": "canciones_publicadas_5",
+      "nombre": "5 canciones publicadas",
+      "tipo": "umbral",
+      "cantidad": "cancionesPublicadas",
+      "min": 5
+    },
+    {
+      "id": "nota_en_medio",
+      "nombre": "Una nota o entrevista en un medio",
+      "tipo": "evento"
+    },
+    {
+      "id": "postular_fondo",
+      "nombre": "Postular a un fondo",
+      "tipo": "evento"
+    },
+    {
+      "id": "fondo_ganado",
+      "nombre": "Ganar un fondo",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_1000",
+      "nombre": "1.000 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 1000
+    },
+    {
+      "id": "fecha_fuera_region",
+      "nombre": "Una fecha fuera de la región",
+      "tipo": "evento"
+    },
+    {
+      "id": "lanzamiento_con_sello",
+      "nombre": "Un lanzamiento con sello",
+      "tipo": "evento"
+    },
+    {
+      "id": "ingreso_25",
+      "nombre": "Ingreso musical del 25% de tu gasto",
+      "tipo": "ingreso"
+    },
+    {
+      "id": "ingreso_75_dos_rondas",
+      "nombre": "Ingreso musical del 75% de tu gasto, dos rondas seguidas",
+      "tipo": "ingreso"
+    }
+  ],
+  "etapas": [
+    {
+      "nombre": "Maquetas",
+      "descripcion": "Terminar temas, mostrarlos, micrófonos abiertos, aprender.",
+      "hitos": [
+        "primer_tema_publicado",
+        "primera_vez_en_vivo",
+        "oyentes_10",
+        "critica_externa",
+        "colaborador"
+      ],
+      "requeridos": 3
+    },
+    {
+      "nombre": "Escena local",
+      "descripcion": "Bares de la región, radio comunitaria, ciclos, primeros colaboradores.",
+      "hitos": [
+        "primer_concierto_pagado",
+        "oyentes_100",
+        "canciones_publicadas_5",
+        "nota_en_medio",
+        "postular_fondo"
+      ],
+      "requeridos": 3
+    },
+    {
+      "nombre": "Circuito emergente",
+      "descripcion": "Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.",
+      "hitos": [
+        "fondo_ganado",
+        "oyentes_1000",
+        "fecha_fuera_region",
+        "lanzamiento_con_sello",
+        "ingreso_25"
+      ],
+      "requeridos": 3
+    },
+    {
+      "nombre": "Media jornada",
+      "descripcion": "Reducir el trabajo, giras cortas, clases, encargos.",
+      "hitos": [
+        "ingreso_75_dos_rondas"
+      ],
+      "requeridos": 1
+    },
+    {
+      "nombre": "Vivir de la música",
+      "descripcion": "Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.",
+      "hitos": [],
+      "requeridos": 1
+    }
+  ],
+  "finales": {
+    "game_over": {
+      "caja": "Quiebre",
+      "salud": "El cuerpo dijo basta",
+      "motivacion": "Quemado",
+      "trabajo": "Sin red",
+      "vinculos": "Solo",
+      "reputacion": "Olvidado",
+      "credibilidad": "Sin crédito",
+      "contactos": "Aislado"
+    },
+    "cierreSano": "Músico de fin de semana",
+    "cierre": "Te bajaste a tiempo",
+    "metaLograda": "Vivir de la música",
+    "umbralSano": 5,
+    "preguntas": [
+      "¿Qué te dio la música en este tiempo que no te dio otra cosa?",
+      "¿Qué harías distinto si partieras mañana?",
+      "¿A quién le debes un agradecimiento?",
+      "¿Qué aprendiste que te sirva fuera de la música?"
+    ]
+  },
   "dificultades": {
     "suave": {
       "penalizacionRacha": -3,

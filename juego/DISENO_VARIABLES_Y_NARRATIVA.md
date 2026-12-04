@@ -1,6 +1,6 @@
 # DISENO_VARIABLES_Y_NARRATIVA.md — Propuesta
 
-Versión 0.1 · 2026-12-03 · **Para aprobar antes de implementar.** Junta las variables del motor actual (H1) con las de la partida a mano "Denavi: Life" y propone la narrativa general. Las marcas **[DECIDIR]** están reunidas al final.
+Versión 0.2 · 2026-12-03 · **Aprobada el 2026-12-03** (todas las propuestas de §7). Junta las variables del motor actual (H1) con las de la partida a mano "Denavi: Life" y propone la narrativa general. Las marcas **[DECIDIR]** están reunidas al final.
 
 ---
 
@@ -160,12 +160,14 @@ Cada final cierra con un **epílogo**: qué decidiste, qué aprendiste (habilida
 
 ---
 
-## 7. Resumen de decisiones [DECIDIR]
+## 7. Decisiones (aprobadas el 2026-12-03)
 
-1. **¿La reputación es crítica?** Propuesta: no (en tu partida a mano sí lo era).
-2. **¿Se puede cerrar la partida por decisión propia** con el final "Músico de fin de semana"? Propuesta: sí; es clave para el propósito de crecimiento personal.
-3. **¿Fecha real desde diciembre de 2026**, con calendario y eventos fijos? Propuesta: sí, como en tu partida.
-4. **Etapas por hitos (§6.2):** ¿te parecen bien los hitos y los cortes de 25% y 75% de tu gasto?
-5. **Hábitos:** ¿sueño, movimiento, alimentación, alcohol y pantallas, o quitas o agregas alguno?
-6. **`sonido` y `voz` como derivadas** en vez de variables propias: ¿de acuerdo?
-7. **Nombre del juego:** ¿"Denavi: Life" (como tu partida) u otro?
+1. La reputación **no** es crítica.
+2. Se puede **cerrar la partida por decisión propia**; con motivación y salud sanas, el final es "Músico de fin de semana".
+3. **Fecha real desde diciembre de 2026**, con calendario y eventos fijos.
+4. Etapas por hitos tal como están en §6.2, con cortes de 25% y 75% del gasto.
+5. Hábitos: sueño, movimiento, alimentación, alcohol y pantallas.
+6. `sonido` y `voz` son derivadas.
+7. Nombre de trabajo: **"Denavi: Life"** (no hubo recomendación; se puede cambiar).
+
+**Orden de implementación:** primero la parte narrativa (calendario, renovación anual, etapas e hitos, reputación por hitos, finales y cierre). Pesos, horas, habilidades por horas, hábitos y derivadas van en H4.

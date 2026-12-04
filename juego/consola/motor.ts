@@ -8,7 +8,9 @@ import { parseArgs } from 'node:util';
 import { cargarPerfil, TIPOS_CONTRATO, zPerfil, type Perfil } from '../config/perfil.ts';
 import { HABILIDADES, VARIABLES } from '../config/reglas.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
-import { JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
+import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
+import { periodoDeRonda } from '../motor/calendario.ts';
+import { epilogo } from '../motor/epilogo.ts';
 import { alerta, inversionMaxima, probabilidadRiesgo } from '../motor/reglas.ts';
 import type { Estado, Mundo } from '../motor/tipos.ts';
 
@@ -99,9 +101,16 @@ function marca(e: Estado, m: Mundo, v: (typeof VARIABLES)[number]): string {
 }
 
 function mostrarEstado(e: Estado, m: Mundo): void {
-  const anio = Math.floor((e.ronda - 1) / 4) + 1;
-  const trimestre = ((e.ronda - 1) % 4) + 1;
-  console.log(`\n══ Ronda ${e.ronda} · año ${anio}, trimestre ${trimestre} ══`);
+  const r = m.reglas;
+  console.log(`\n══ Ronda ${e.ronda} · ${periodoDeRonda(e.ronda, r).texto} ══`);
+  for (const ev of e.registro.eventos.filter((x) => x.ronda === e.ronda - 1 && x.tipo !== 'final')) {
+    const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : '◆';
+    console.log(`${icono} ${ev.texto}`);
+  }
+  const et = r.etapas[e.etapa]!;
+  const pend = et.hitos.map((h) => `${h in e.hitos ? '✓' : '·'} ${r.hitos.find((x) => x.id === h)?.nombre ?? h}`);
+  console.log(`Etapa ${e.etapa}: ${et.nombre}` + (pend.length ? ` — para avanzar, ${et.requeridos} de: ${pend.join('  ')}` : ''));
+  console.log(`Oyentes ${e.cantidades.oyentes} · canciones publicadas ${e.cantidades.cancionesPublicadas} · terminadas sin publicar ${e.cantidades.cancionesTerminadas}`);
   const ultimos = e.registro.cambios.filter((c) => c.ronda === e.ronda - 1);
   if (ultimos.length) {
     console.log('Lo que pasó el trimestre anterior:');
@@ -143,6 +152,9 @@ function mostrarUltimaTirada(e: Estado): void {
     if (t.tipo === 'opcion') {
       const nombres = { exito_grande: 'ÉXITO GRANDE', exito: 'éxito', fracaso: 'fracaso', fracaso_grande: 'FRACASO GRANDE' } as const;
       console.log(`  Dado ${t.dado} contra ${t.umbral}: ${nombres[t.resultado]}`);
+    } else if (t.tipo === 'renovacion') {
+      const ok = t.resultado === 'exito' || t.resultado === 'exito_grande';
+      console.log(`  Renovación de contrato: dado ${t.dado} contra ${t.umbral}: ${ok ? 'renovado' : 'NO renovado'}`);
     } else if (t.tipo === 'riesgo') {
       console.log(`  Riesgo: dado ${t.dado} contra ${t.umbral}%: ${t.resultado === 'evento' ? 'hubo un imprevisto' : 'sin imprevistos'}`);
     }
@@ -174,8 +186,13 @@ async function principal(): Promise<void> {
   while (!e.fin) {
     mostrarEstado(e, m);
     mostrarSituacion(e, m);
-    const r = (await preguntar('\nTu decisión (número, p, r = registro, s = salir)')).toLowerCase();
+    const r = (await preguntar('\nTu decisión (número, p, r = registro, c = cerrar la partida, s = salir y guardar)')).toLowerCase();
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
+    if (r === 'c') {
+      const ok = (await preguntar('¿Cerrar la partida por decisión propia? No se puede deshacer (si/no)', 'no')).toLowerCase();
+      if (ok === 'si' || ok === 'sí') { e = cerrarPartida(e, m); guardar(); }
+      continue;
+    }
     if (r === 'r') {
       for (const c of e.registro.cambios.slice(-15)) console.log(`  R${c.ronda} ${c.variable}: ${c.antes} → ${c.despues} (${c.causa})`);
       continue;
@@ -193,8 +210,9 @@ async function principal(): Promise<void> {
     }
   }
   if (e.fin) {
-    mostrarEstado(e, m);
-    console.log(`\nGAME OVER en la ronda ${e.fin.ronda}: ${e.fin.texto}`);
+    console.log('\n' + '═'.repeat(60));
+    for (const l of epilogo(e, m)) console.log(l);
+    console.log('═'.repeat(60));
   }
   rl.close();
 }

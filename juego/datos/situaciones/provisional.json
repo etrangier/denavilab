@@ -1,5 +1,5 @@
 {
-  "nombre": "Catálogo provisional H1",
+  "nombre": "Catálogo provisional (H1 + etapas)",
   "ficticio": true,
   "provisional": true,
   "situaciones": [
@@ -87,7 +87,10 @@
             "vinculos": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
         },
         {
           "id": "plan",
@@ -95,11 +98,18 @@
           "prob": 30,
           "exito": {
             "credibilidad": 1,
-            "reputacion": 1,
             "motivacion": 1
           },
           "fracaso": {
             "vinculos": -1
+          },
+          "hitos": {
+            "exito": [
+              "colaborador"
+            ]
+          },
+          "cantidades": {
+            "cancionesTerminadas": 1
           }
         },
         {
@@ -123,10 +133,12 @@
           "prob": 60,
           "habilidad": "produccion",
           "exito": {
-            "reputacion": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
         }
       ]
     },
@@ -166,10 +178,11 @@
           "texto": "Lo ignoras y postulas tu tema a playlists editoriales, que son gratis",
           "prob": 35,
           "habilidad": "difusion",
-          "exito": {
-            "reputacion": 1
-          },
-          "fracaso": {}
+          "exito": {},
+          "fracaso": {},
+          "cantidades": {
+            "oyentes": 5
+          }
         },
         {
           "id": "preguntar",
@@ -191,10 +204,6 @@
       "texto": "Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.",
       "condiciones": [
         {
-          "variable": "reputacion",
-          "min": 2
-        },
-        {
           "variable": "contactos",
           "min": 2
         }
@@ -210,11 +219,18 @@
             "salud": -1
           },
           "exito": {
-            "reputacion": 1,
             "contactos": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 5
           }
         },
         {
@@ -227,12 +243,19 @@
             "salud": -1
           },
           "exito": {
-            "reputacion": 2,
             "contactos": 1,
             "credibilidad": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 8
           }
         },
         {
@@ -255,7 +278,8 @@
             "contactos": -1
           }
         }
-      ]
+      ],
+      "etapaMin": 1
     },
     {
       "id": "deuda_banco",
@@ -396,10 +420,17 @@
           },
           "exito": {
             "caja": 2,
-            "credibilidad": 2,
-            "reputacion": 1
+            "credibilidad": 2
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "alElegir": [
+              "postular_fondo"
+            ],
+            "exito": [
+              "fondo_ganado"
+            ]
+          }
         },
         {
           "id": "con_ayuda",
@@ -411,10 +442,17 @@
           "exito": {
             "caja": 2,
             "credibilidad": 2,
-            "reputacion": 1,
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "alElegir": [
+              "postular_fondo"
+            ],
+            "exito": [
+              "fondo_ganado"
+            ]
+          }
         },
         {
           "id": "estudiar",
@@ -430,13 +468,20 @@
           "texto": "Postulas con un proyecto inflado para que suene mejor",
           "prob": 30,
           "exito": {
-            "caja": 2,
-            "reputacion": 1
+            "caja": 2
           },
           "fracaso": {
             "credibilidad": -2
           },
-          "consecuencia": "Si ganas, tendrás que rendir lo que prometiste."
+          "consecuencia": "Si ganas, tendrás que rendir lo que prometiste.",
+          "hitos": {
+            "alElegir": [
+              "postular_fondo"
+            ],
+            "exito": [
+              "fondo_ganado"
+            ]
+          }
         }
       ],
       "condiciones": [
@@ -444,7 +489,8 @@
           "variable": "credibilidad",
           "min": 3
         }
-      ]
+      ],
+      "etapaMin": 1
     },
     {
       "id": "clases_teclado",
@@ -569,10 +615,17 @@
           "prob": 45,
           "habilidad": "mezcla",
           "exito": {
-            "reputacion": 1,
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 5
+          }
         },
         {
           "id": "entrevista",
@@ -583,12 +636,19 @@
           },
           "habilidad": "directo",
           "exito": {
-            "reputacion": 1,
             "contactos": 1,
             "credibilidad": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 8
           }
         },
         {
@@ -610,12 +670,8 @@
           }
         }
       ],
-      "condiciones": [
-        {
-          "variable": "reputacion",
-          "min": 1
-        }
-      ]
+      "condiciones": [],
+      "etapaMin": 1
     },
     {
       "id": "microfono_abierto",
@@ -626,12 +682,7 @@
       "texto": "Una vez al mes hay micrófono abierto en el centro cultural: cinco minutos por persona, unas veinte personas mirando, casi todos conocidos.",
       "peso": 3,
       "repetible": true,
-      "condiciones": [
-        {
-          "variable": "reputacion",
-          "max": 3
-        }
-      ],
+      "condiciones": [],
       "opciones": [
         {
           "id": "tocar_pista",
@@ -642,11 +693,18 @@
             "salud": -1
           },
           "exito": {
-            "reputacion": 1,
             "contactos": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
           }
         },
         {
@@ -655,11 +713,18 @@
           "prob": 45,
           "habilidad": "teclado",
           "exito": {
-            "reputacion": 1,
             "credibilidad": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
           }
         },
         {
@@ -680,7 +745,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "etapaMax": 1
     },
     {
       "id": "mostrar_tema",
@@ -690,12 +756,7 @@
       },
       "texto": "Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.",
       "repetible": true,
-      "condiciones": [
-        {
-          "variable": "reputacion",
-          "max": 2
-        }
-      ],
+      "condiciones": [],
       "opciones": [
         {
           "id": "mostrarlo",
@@ -712,10 +773,17 @@
           "texto": "Se lo muestras y le pides que lo comparta con conocidos",
           "prob": 40,
           "exito": {
-            "contactos": 1,
-            "reputacion": 1
+            "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "critica_externa"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
+          }
         },
         {
           "id": "guardarlo",
@@ -732,9 +800,15 @@
           "exito": {
             "credibilidad": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "critica_externa"
+            ]
+          }
         }
-      ]
+      ],
+      "etapaMax": 0
     },
     {
       "id": "subir_tema",
@@ -744,24 +818,26 @@
       },
       "texto": "Tienes maquetas que nadie ha escuchado. Subir algo cuesta poco, pero cuesta decidir qué está terminado.",
       "repetible": true,
-      "condiciones": [
-        {
-          "variable": "reputacion",
-          "max": 4
-        }
-      ],
+      "condiciones": [],
       "opciones": [
         {
           "id": "bandcamp",
           "texto": "Subes una maqueta a Bandcamp o SoundCloud tal cual está",
           "prob": 75,
-          "exito": {
-            "reputacion": 1
-          },
+          "exito": {},
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Lo que subes queda ahí; una maqueta floja también habla de ti."
+          "consecuencia": "Lo que subes queda ahí; una maqueta floja también habla de ti.",
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 3
+          }
         },
         {
           "id": "terminar_uno",
@@ -775,7 +851,10 @@
             "credibilidad": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
         },
         {
           "id": "distribuidora",
@@ -785,10 +864,18 @@
             "caja": -1
           },
           "exito": {
-            "reputacion": 1,
             "credibilidad": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 5
+          }
         },
         {
           "id": "seguir_guardando",
@@ -797,7 +884,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "etapaMax": 1
     },
     {
       "id": "aniversario_instituto",
@@ -806,12 +894,7 @@
         "rol": "colega del instituto, organiza el aniversario"
       },
       "texto": "Para el aniversario del instituto buscan a alguien que ponga música o toque algo en el acto. Sin pago.",
-      "condiciones": [
-        {
-          "variable": "reputacion",
-          "max": 3
-        }
-      ],
+      "condiciones": [],
       "opciones": [
         {
           "id": "dj_set",
@@ -823,11 +906,18 @@
           },
           "exito": {
             "trabajo": 1,
-            "reputacion": 1,
             "vinculos": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 3
           }
         },
         {
@@ -836,11 +926,18 @@
           "prob": 55,
           "habilidad": "directo",
           "exito": {
-            "trabajo": 1,
-            "reputacion": 1
+            "trabajo": 1
           },
           "fracaso": {
             "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 3
           }
         },
         {
@@ -860,7 +957,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "etapaMax": 1
     }
   ]
 }

@@ -2,12 +2,12 @@
 // del jugador (lo declara él); el motor deriva de aquí los valores iniciales.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { HABILIDADES, zDerivacion, zHabilidadId, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
+import { HABILIDADES, TIPOS_CONTRATO_RENOVABLE, zDerivacion, zHabilidadId, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
 
 const zPesos = z.number().int().min(0);
 const zNivel = z.number().int().min(0).max(10);
 
-export const TIPOS_CONTRATO = ['indefinido', 'plazo_fijo_anual', 'honorarios', 'sin_trabajo'] as const;
+export const TIPOS_CONTRATO = TIPOS_CONTRATO_RENOVABLE;
 
 export const zPublicacion = z.object({
   proyecto: z.string().min(1),
