@@ -1,6 +1,6 @@
 # DISENO_AJUSTES_REGLAS.md — Propuesta
 
-Versión 0.1 · 2026-12-03 · **Para aprobar.** Es el punto 2 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`): sus reglas vigentes (§6b) y la primera falla de diseño (§6.1, escalas topadas). Las marcas **[DECIDIR]** están en §6.
+Versión 0.1 · 2026-12-03 · **Aprobada el 2026-12-03** (las 5 decisiones de §6). Es el punto 2 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`): sus reglas vigentes (§6b) y la primera falla de diseño (§6.1, escalas topadas). Las marcas **[DECIDIR]** están en §6.
 
 ---
 
@@ -79,3 +79,26 @@ Versión 0.1 · 2026-12-03 · **Para aprobar.** Es el punto 2 del orden de la ad
    *Recomiendo sí.* Si no se cumple, ajusto los números y te los reporto antes de hacer commit.
 
 **Implementación:** un commit por parte, un test por regla, y la tabla del simulador antes y después. Tu partida importada se vuelve a probar con las reglas nuevas.
+
+---
+
+## 7. Calibración (2026-12-03)
+
+Con las cuatro partes tal como se aprobaron, la meta de reputación no se cumplía. El simulador, quitando una parte a la vez, mostró que la causa era la parte B: sin la credibilidad −1, llegar a Circuito subía 19 puntos (la credibilidad era el freno escondido de la carrera), y con la reputación −1, la reputación final caía unos 2 puntos. **El dueño eligió:**
+
+- **Gran fracaso: motivación −2, reputación −1 y credibilidad −1** (la credibilidad se mantiene).
+- **Gran éxito en una opción de carrera: reputación +2** (no +1).
+
+Resultado (500 partidas por política, 10 años; mismas semillas):
+
+| Política | Game Over antes → ahora | Circuito o más antes → ahora | Reputación final antes → ahora | Motivación final antes → ahora |
+|---|---|---|---|---|
+| cuidadosa | 16,0% → 14,6% | 36,8% → 38,6% | 5,6 → 4,2 | 7,0 → 8,0 |
+| diez horas | 14,0% → 12,8% | 45,0% → 46,4% | 6,1 → 4,8 | 7,3 → 8,2 |
+| no cuida | 25,8% → 22,0% | 35,6% → 38,6% | 5,3 → 4,2 | 4,3 → 5,2 |
+| ambiciosa | 86,2% → 84,8% | 43,0% → 43,6% | 6,6 → 7,0 | 6,7 → 7,2 |
+
+- ✅ El Game Over baja en todas las políticas.
+- ✅ La carrera queda igual de difícil (dentro del ruido de ~4 puntos).
+- ❌, aceptado: la reputación queda ~1,3 puntos más baja, porque ahora puede bajar.
+- **Tu partida importada (R85),** jugando con cuidado 5 años (200 partidas): Game Over 1%, reputación 8,9, motivación 8,4 con 1,1 de impulso guardado.

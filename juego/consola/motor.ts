@@ -286,7 +286,7 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   for (const grupo of ['vida', 'carrera'] as const) {
     const vars = VARIABLES.filter((v) => m.reglas.variables[v].grupo === grupo);
     console.log((grupo === 'vida' ? 'Vida     ' : 'Carrera  ') +
-      vars.map((v) => `${m.reglas.variables[v].nombre} ${e.vars[v]}${marca(e, m, v)}`).join('  '));
+      vars.map((v) => `${m.reglas.variables[v].nombre} ${e.vars[v]}${e.impulso[v] ? ` (+${e.impulso[v]} de impulso)` : ''}${marca(e, m, v)}`).join('  '));
   }
   const notas: string[] = [];
   if (e.fracasosSeguidos >= m.reglas.racha.fracasosParaActivar) notas.push(`racha de ${e.fracasosSeguidos} fracasos`);

@@ -435,3 +435,15 @@ Propuesta aprobada: `DISENO_IMPORTADOR.md` (v0.2, las 7 decisiones). Código: `m
 - **Tests:** 9, con un snapshot inventado (`test/datos/snapshot_inventado.json`).
 
 **Hallazgo al cargar la R85:** la partida entra en **Media jornada** (los hitos de la partida a mano cumplen Maquetas, Escena local y Circuito). Lo único que falta para la última etapa es el ingreso musical, que la partida a mano nunca modeló: con 15.000 oyentes y sin fuentes pagadas, la música no cubre el gasto. Es coherente con la adenda v3 (§6.2: el dinero estaba topado mientras el colchón bajaba).
+
+## 22. Ajustes de reglas: gran éxito, gran fracaso y tope (2026-12-03)
+
+Propuesta aprobada: `DISENO_AJUSTES_REGLAS.md` (las 5 decisiones, más la calibración de su §7). Es el punto 2 del orden de la adenda v3.
+
+- **Gran éxito:** lo bueno del éxito se duplica (efectos positivos e ingreso, no los costos), motivación +2 y, en una opción de carrera, reputación +2 (`esDeCarrera`). Si la opción trae su propio éxito grande, manda ese.
+- **Gran fracaso:** motivación −2, reputación −1 y credibilidad −1, más los efectos de la opción.
+- **Impulso:** lo que la motivación sube sobre 10 se guarda (tope 3) y se gasta primero cuando baja. La consola lo muestra junto a la motivación.
+- **Olvido de la escena:** 8 trimestres sin publicar, reputación −1, y otra cada 4; piso 3; aviso un trimestre antes.
+- 215 tests (11 nuevos en `test/ajustes.test.ts`).
+
+**Hallazgo:** la credibilidad −1 del gran fracaso era el freno escondido de la carrera. Sin ella, la cuidadosa llegaba a Circuito en 57% (contra 37%). La tabla está en `DISENO_AJUSTES_REGLAS.md` §7.

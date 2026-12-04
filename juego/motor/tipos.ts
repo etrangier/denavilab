@@ -320,6 +320,8 @@ export type Estado = {
   inicio: { vars: Record<VarId, number>; habilidades: Record<HabilidadId, number>; cantidades: Record<CantidadId, number>; pesos: number; deuda: number };
   azar: EstadoAzar;
   fracasosSeguidos: number;
+  /** Lo que la motivación subió sobre el tope, guardado para el próximo golpe (DISENO_AJUSTES_REGLAS.md, parte C). */
+  impulso: Partial<Record<VarId, number>>;
   cuerda: { usos: Partial<Record<VarId, number>>; activas: VarId[]; recuperacionPendiente: VarId[] };
   apoyo: { ultimaRonda: number | null };
   meta: { rondasCubiertas: number; lograda: boolean; rondaLograda: number | null };

@@ -29,11 +29,11 @@ describe('resolver una opción', () => {
     expect(d.fracasosSeguidos).toBe(0);
   });
 
-  it('éxito grande: suma los efectos extra', () => {
+  it('éxito grande: duplica lo bueno del éxito y suma los efectos extra', () => {
     const m = con([5, SIN_RIESGO]);
     const e = conOpciones(m, [opcion({ id: 'a', exito: { reputacion: 1 } })], { reputacion: 0, motivacion: 5 });
     const d = jugar(e, elegir('a'), m);
-    expect(d.vars.reputacion).toBe(1);
+    expect(d.vars.reputacion).toBe(2);
     expect(d.vars.motivacion).toBe(5 + (m.reglas.exitoGrandeExtra.motivacion ?? 0));
   });
 
@@ -60,11 +60,12 @@ describe('resolver una opción', () => {
     expect(jugar(e, elegir('a'), m).vars.motivacion).toBe(4);
   });
 
-  it('fracaso grande: motivación −2 y credibilidad −1, sin sumar el −1 de la racha', () => {
+  it('fracaso grande: motivación −2, reputación −1 y credibilidad −1, sin sumar el −1 de la racha', () => {
     const m = con([95, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a' })], { motivacion: 5, credibilidad: 5 }, { fracasosSeguidos: 1 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], { motivacion: 5, credibilidad: 5, reputacion: 5 }, { fracasosSeguidos: 1 });
     const d = jugar(e, elegir('a'), m);
     expect(d.vars.motivacion).toBe(3);
+    expect(d.vars.reputacion).toBe(4);
     expect(d.vars.credibilidad).toBe(4);
   });
 

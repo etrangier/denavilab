@@ -106,8 +106,21 @@ export function aplicarEfectos(b: Estado, efectos: Efectos, causa: string, r: Re
 
 export function aplicarCambio(b: Estado, v: VarId, delta: number, causa: string, r: Reglas): void {
   const antes = b.vars[v];
-  let despues = Math.min(r.escala.max, Math.max(r.escala.min, antes + delta));
   let causaFinal = causa;
+  // Impulso (DISENO_AJUSTES_REGLAS.md, parte C): lo que sube sobre el tope se guarda; se gasta primero al bajar.
+  if (r.impulso.variables.includes(v)) {
+    const imp = b.impulso[v] ?? 0;
+    if (delta > 0 && antes + delta > r.escala.max) {
+      const nuevo = Math.min(r.impulso.tope, imp + (antes + delta - Math.max(antes, r.escala.max)));
+      if (nuevo > imp) { b.impulso[v] = nuevo; causaFinal = `${causa} · +${nuevo - imp} de impulso (${nuevo})`; }
+    } else if (delta < 0 && imp > 0) {
+      const usa = Math.min(imp, -delta);
+      b.impulso[v] = imp - usa;
+      delta += usa;
+      causaFinal = `${causa} · el impulso absorbió ${usa} (queda ${imp - usa})`;
+    }
+  }
+  let despues = Math.min(r.escala.max, Math.max(r.escala.min, antes + delta));
   let rescatada = false;
   const usosMax = reglasDeDificultad(r).usosCuerda;
   const usos = b.cuerda.usos[v] ?? 0;
@@ -123,7 +136,7 @@ export function aplicarCambio(b: Estado, v: VarId, delta: number, causa: string,
     rescatada = true;
   }
   if (despues >= r.cuerda.salidaEn) b.cuerda.activas = b.cuerda.activas.filter((x) => x !== v);
-  if (despues === antes && !rescatada) return;
+  if (despues === antes && !rescatada && causaFinal === causa) return;
   b.vars[v] = despues;
   b.registro.cambios.push({ ronda: b.ronda, variable: v, antes, despues, causa: causaFinal });
 }

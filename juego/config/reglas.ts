@@ -161,9 +161,31 @@ export const zReglas = z.object({
     umbralMin: z.number().int().default(10),
     umbralMax: z.number().int().default(90),
   }).prefault({}),
-  fracasoGrande: zEfectos.default({ motivacion: -2, credibilidad: -1 }),
+  // Como en la partida a mano (adenda v3 §6b): motivación −2 y reputación −1 (DISENO_AJUSTES_REGLAS.md, parte B).
+  // La credibilidad −1 se mantiene tras calibrar: sin ella, la carrera quedaba demasiado fácil.
+  fracasoGrande: zEfectos.default({ motivacion: -2, reputacion: -1, credibilidad: -1 }),
   // Como en la partida jugada a mano: el éxito grande da motivación +2.
   exitoGrandeExtra: zEfectos.default({ motivacion: 2 }),
+  // La recompensa extra del éxito grande (parte A): lo bueno del éxito se duplica,
+  // y en una opción de carrera suma reputación. Si la opción trae su propio éxito grande, manda ese.
+  exitoGrande: z.object({
+    duplicaPositivos: z.boolean().default(true),
+    duplicaIngreso: z.boolean().default(true),
+    // +2 tras calibrar: con +1, la reputación caía ~1,2 puntos a 10 años.
+    reputacionCarrera: z.number().int().default(2),
+  }).prefault({}),
+  // Lo que una variable sube sobre el tope se guarda como impulso y se gasta primero cuando baja (parte C).
+  impulso: z.object({
+    variables: z.array(zVarId).default(['motivacion']),
+    tope: z.number().int().min(0).default(3),
+  }).prefault({}),
+  // La escena te olvida si dejas de publicar (parte D).
+  olvidoReputacion: z.object({
+    rondasSinPublicar: z.number().int().default(8),
+    cadaRondas: z.number().int().default(4),
+    baja: z.number().int().max(0).default(-1),
+    piso: z.number().int().default(3),
+  }).prefault({}),
   racha: z.object({
     fracasosParaActivar: z.number().int().default(2),
   }).prefault({}),

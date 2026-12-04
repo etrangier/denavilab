@@ -51,7 +51,7 @@ El dueño siguió su partida a mano hasta la **R85 (verano de 2048 en la ficció
 
 | Adenda v3 | Pide | Estado en `juego/` |
 |---|---|---|
-| §6.1 Escalas topadas | Pesos, oyentes, reputación con rendimientos decrecientes | 🟡 Pesos y oyentes reales (H4, escalera). **Falta:** reputación y motivación siguen de 0 a 10, y la pausa se pierde con motivación 10 |
+| §6.1 Escalas topadas | Pesos, oyentes, reputación con rendimientos decrecientes | ✅ Pesos y oyentes reales; la motivación sobre 10 se guarda como impulso y la reputación baja si dejas de publicar (DISENO §22) |
 | §6.2 Patrimonio en pesos | Gastos, ingresos y eventos en pesos | ✅ H4 |
 | §6.3 Horas | Presupuesto de horas por trimestre; el taller suma horas fijas | ✅ Plan semanal, horas por opción y fuentes con horas fijas |
 | §6.4 Costo de oportunidad | Renunciar a otras opciones con consecuencias visibles | 🟡 Una opción por trimestre. **Falta:** que lo que dejas pasar tenga consecuencia |
@@ -62,7 +62,7 @@ El dueño siguió su partida a mano hasta la **R85 (verano de 2048 en la ficció
 | §6.9 Personas con iniciativa y memoria | Escriben y dejan de insistir; contador de postergaciones; reparar solo sin justificarse | 🟡 Memoria (historia) y reparación sí. **Faltan** la iniciativa, las postergaciones y la reparación "sin justificarse" |
 | §6.10 Oído | Variable ligada a la edad y a la dirección musical | ⏳ Entra en "cuerpo y edad" (punto 4 de este mapa) |
 | §6.11 Consentimiento de archivo | No publicar voces de terceros sin permiso | ⏳ Falta |
-| §6b Reglas | Gran éxito con recompensa extra; gran fracaso con reputación −1 | 🟡 Es el punto 2 de este mapa (ajustes de reglas) |
+| §6b Reglas | Gran éxito con recompensa extra; gran fracaso con reputación −1 | ✅ DISENO §22 (el gran fracaso mantiene además la credibilidad −1, por calibración) |
 | §4 Eje musical | Niveles por eje, evolución hacia el ambient cálido | ✅ Son los estilos con afinidad. "Pedagogía/taller" no es un estilo: en el motor es la identidad versátil |
 | §5 Patrones del jugador | Evitación productiva, corregir y controlar, avisar a tiempo, devueltos como relato | ⏳ Falta: el motor ya registra todo; falta leerlo como patrón |
 

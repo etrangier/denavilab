@@ -71,10 +71,28 @@
   },
   "fracasoGrande": {
     "motivacion": -2,
+    "reputacion": -1,
     "credibilidad": -1
   },
   "exitoGrandeExtra": {
     "motivacion": 2
+  },
+  "exitoGrande": {
+    "duplicaPositivos": true,
+    "duplicaIngreso": true,
+    "reputacionCarrera": 2
+  },
+  "impulso": {
+    "variables": [
+      "motivacion"
+    ],
+    "tope": 3
+  },
+  "olvidoReputacion": {
+    "rondasSinPublicar": 8,
+    "cadaRondas": 4,
+    "baja": -1,
+    "piso": 3
   },
   "racha": {
     "fracasosParaActivar": 2

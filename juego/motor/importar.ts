@@ -112,6 +112,7 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
 
   b.cuerda = { usos: { ...snap.cuerdaUsos }, activas: [], recuperacionPendiente: [] };
   b.fracasosSeguidos = 0;
+  b.impulso = {};
 
   // Carrera.
   const c = b.carrera;

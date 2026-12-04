@@ -238,3 +238,15 @@ export function riesgoParaFuentes(b: Estado, m: Mundo): void {
   if (t.valor <= m.reglas.carrera.fuentes.perderConRiesgo) perderFuente(b, 'Un imprevisto');
 }
 
+
+/** La escena te olvida si dejas de publicar (DISENO_AJUSTES_REGLAS.md, parte D). */
+export function olvidoDeReputacion(b: Estado, r: Reglas): void {
+  const o = r.olvidoReputacion;
+  const sin = b.ronda - b.carrera.ultimaPublicacion;
+  if (b.vars.reputacion <= o.piso) return;
+  if (sin === o.rondasSinPublicar - 1) {
+    anotar(b, 'olvido_cerca', `Llevas ${sin} trimestres sin publicar: si no publicas el próximo, la escena empieza a olvidarte.`, 'aviso');
+  }
+  if (sin < o.rondasSinPublicar || (sin - o.rondasSinPublicar) % o.cadaRondas !== 0) return;
+  aplicarCambio(b, 'reputacion', Math.max(o.baja, o.piso - b.vars.reputacion), `Llevas ${sin} trimestres sin publicar: la escena te olvida`, r);
+}

@@ -21,7 +21,7 @@ import {
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import {
   abrirFuente, avisoDeVentana, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
-  firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, opcionDeConvenio, perderFuente, publicar,
+  firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
   resolverPendientes, revisarConvenio, riesgoParaFuentes, soltarFuentes,
 } from './carrera.ts';
 import {
@@ -67,6 +67,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     inicio: structuredClone({ vars, habilidades, cantidades, pesos: finanzas.pesos, deuda: deudaTotal(finanzas) }),
     azar: semillaDesdeTexto(semilla),
     fracasosSeguidos: 0,
+    impulso: {},
     cuerda: { usos: {}, activas: [], recuperacionPendiente: [] },
     apoyo: { ultimaRonda: null },
     meta: { rondasCubiertas: 0, lograda: false, rondaLograda: null },
@@ -315,7 +316,30 @@ function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas)
   }
   if (o.especial === 'fondo') firmarConvenio(b, r);
   if (o.especial === 'convenio_hito') cumplirHitoConvenio(b, r);
-  if (grande) aplicarEfectos(b, o.exitoGrande ?? r.exitoGrandeExtra, 'Éxito grande', r);
+  if (grande) recompensaDeExitoGrande(b, o, r);
+}
+
+/** ¿Es una opción de carrera? Abre una fuente, publica, usa una fórmula o te da contactos o credibilidad. */
+export function esDeCarrera(o: OpcionPreparada): boolean {
+  return Boolean(
+    o.fuente || o.formula || o.multiplicaOyentes || o.especial === 'fondo' || o.especial === 'convenio_hito' ||
+    (o.cantidades?.cancionesPublicadas ?? 0) > 0 || (o.exito.contactos ?? 0) > 0 || (o.exito.credibilidad ?? 0) > 0,
+  );
+}
+
+/** La recompensa extra del éxito grande (DISENO_AJUSTES_REGLAS.md, parte A). */
+function recompensaDeExitoGrande(b: Estado, o: OpcionPreparada, r: Reglas): void {
+  if (o.exitoGrande) { aplicarEfectos(b, o.exitoGrande, 'Éxito grande', r); return; }
+  const eg = r.exitoGrande;
+  if (eg.duplicaPositivos) {
+    const buenos = Object.fromEntries(Object.entries(o.exito).filter(([, v]) => (v ?? 0) > 0));
+    if (Object.keys(buenos).length > 0) aplicarEfectos(b, buenos, `Éxito grande, el doble: ${o.texto}`, r, o.persona);
+  }
+  if (eg.duplicaIngreso && (o.ingreso ?? 0) > 0) ingresarDeMusica(b, o.ingreso!, `Éxito grande, el doble: ${o.texto}`, r);
+  aplicarEfectos(b, r.exitoGrandeExtra, 'Éxito grande', r);
+  if (eg.reputacionCarrera !== 0 && esDeCarrera(o)) {
+    aplicarCambio(b, 'reputacion', eg.reputacionCarrera, `Éxito grande en tu carrera: ${o.texto}`, r);
+  }
 }
 
 function eventoDeRiesgo(b: Estado, m: Mundo): void {
@@ -375,6 +399,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   evolucionar(b, frutosDelTrimestre(b, r), r, factorAfinidad(b, r));
   publicar(b, r);
   olvidoDeOyentes(b, r);
+  olvidoDeReputacion(b, r);
   // Si no diste abasto con tus horas, una fuente de ingreso se cae.
   if (descanso(b, r) < 0 && b.carrera.fuentes.length > 0) perderFuente(b, 'No diste abasto');
   efectosDelTiempo(b, r);
