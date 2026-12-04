@@ -37,7 +37,7 @@ function valorEsperado(e: Estado, o: OpcionPreparada, inv: number, m: Mundo): nu
 function valorEnPesos(e: Estado, o: OpcionPreparada, p: number, m: Mundo): number {
   const r = m.reglas;
   const punto = Math.max(1, pesosPorPuntoCaja(e.finanzas, r));
-  const cuidado = o.cuidado === 'visita' ? r.vinculos.visita.costoPesos : o.cuidado === 'cena' ? r.vinculos.cena.costoPesos : 0;
+  const cuidado = o.cuidado === 'visita' ? r.vinculos.visita.costoPesos : o.cuidado === 'cena' ? r.vinculos.cena.costoPesos : o.cuidado === 'invitacion' ? r.vinculos.invitacion.costoPesos : 0;
   let pesos = p * (o.ingreso ?? 0) - (o.costoPesos ?? 0) - cuidado;
   if (o.fuente) {
     const yaLaTienes = e.carrera.fuentes.some((f) => f.id === o.fuente!.id);
@@ -84,7 +84,7 @@ export const POLITICAS: Politica[] = [
   },
   {
     nombre: 'cuidadosa',
-    descripcion: 'Si hay una crítica en rojo, se recupera o pausa; si no, valor esperado',
+    descripcion: 'Si hay una crítica en rojo, se recupera o pausa; responde a quien postergó 2 veces o le escribe por última vez; si no, valor esperado',
     elegir: (e, m) => {
       const r = m.reglas;
       const enRojo = VARIABLES.filter((v) => esCritica(r, v) && alerta(e.vars[v], r) === 'roja');
@@ -95,6 +95,13 @@ export const POLITICAS: Politica[] = [
         if (red) return { opcion: red.id, inversion: 0 };
         if (enRojo.includes('motivacion')) return { opcion: PAUSA, inversion: 0 };
       }
+      // Personas con iniciativa: responde a quien la espera si ya la postergó 2 veces, o si es su último mensaje.
+      const espera = e.situacion!.opciones.find((o) => {
+        if (o.origen !== 'cuidado' || !(o.cuidado === 'responder' || o.cuidado === 'invitacion' || o.cuidado === 'conversacion')) return false;
+        const p = e.personas.find((x) => x.id === o.persona);
+        return !!p && (p.postergaciones >= 2 || (o.cuidado === 'responder' && p.sinResponder >= m.reglas.vinculos.iniciativa.mensajesMax - 1));
+      });
+      if (espera) return { opcion: espera.id, inversion: 0 };
       return POLITICAS[2]!.elegir(e, m);
     },
   },
@@ -110,12 +117,13 @@ export const POLITICAS: Politica[] = [
   // Relaciones (DISENO_RELACIONES.md §9.6): igual que la cuidadosa, cambiando solo cómo trata a su gente.
   {
     nombre: 'cuida_su_gente',
-    descripcion: 'Como cuidadosa; 6 h para 3 personas; conversa, repara, retoma y agradece cuando aparece',
+    descripcion: 'Como cuidadosa; 6 h para 3 personas; responde, conversa, repara y agradece cuando aparece',
     elegir: (e, m) => {
       const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(e, m);
       const enRojo = VARIABLES.some((v) => esCritica(m.reglas, v) && alerta(e.vars[v], m.reglas) === 'roja');
-      // Conversa, repara, retoma y agradece; las visitas a quien no está en su semana, no.
-      const cuidado = e.situacion!.opciones.find((o) => o.origen === 'cuidado' && o.cuidado !== 'visita');
+      // Responde, conversa, repara y agradece; retomar y visitar a quien no está en su semana, no
+      // (con personas que escriben, elegir todo dejaría sin carrera).
+      const cuidado = e.situacion!.opciones.find((o) => o.origen === 'cuidado' && o.cuidado !== 'visita' && o.cuidado !== 'retomar');
       const plan = e.ronda === 1 ? { ...e.plan, vinculos: Math.max(6, e.plan.vinculos) } : undefined;
       const base = cuidado && !enRojo ? { opcion: cuidado.id, inversion: 0 } : j;
       return plan ? { ...base, plan } : base;

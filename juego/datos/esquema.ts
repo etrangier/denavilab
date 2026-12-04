@@ -66,7 +66,8 @@ const zCondicion = z.object({
 export const zSituacion = z.object({
   id: z.string().min(1),
   // `id`: si la persona es de tu red (perfil), su vínculo modifica las opciones.
-  persona: z.object({ nombre: z.string(), rol: z.string(), id: z.string().optional() }),
+  // institucion: no es una persona (un sello, una agencia, tu cuerpo): no entra a tu red.
+  persona: z.object({ nombre: z.string(), rol: z.string(), id: z.string().optional(), institucion: z.boolean().optional() }),
   texto: z.string().min(1),
   peso: z.number().positive().default(1),
   repetible: z.boolean().default(false),

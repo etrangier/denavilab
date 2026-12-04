@@ -26,7 +26,8 @@ import {
 } from './carrera.ts';
 import {
   apoyoConPersona, cercanas, cerrarAnioVida, modificadoresDeRed, probRedTeCuida, cierreDeVinculos, conRed, crecimientoInicial, cumpleCondicionPersona, diarioDelCierre,
-  factorAfinidad, fracasoGrandeCon, modificadoresDePersona, opcionDeCuidado, pagarCuidado, personaDeApoyo,
+  factorAfinidad, fracasoGrandeCon, modificadoresDePersona, opcionesDeCuidado, pagarCuidado, personaDeApoyo,
+  alElegirConPersona, genteNueva, revisarPostergaciones, teEscriben,
   personaDeSituacion, personasIniciales, resolverCuidado, trasOpcionConPersona, usarApoyo, vinculosDerivados,
 } from './vinculos.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
@@ -134,8 +135,8 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
 
   const conv = opcionDeConvenio(b, r);
   if (conv) opciones.push(conv);
-  const cuidado = opcionDeCuidado(b, r);
-  if (cuidado) opciones.push(cuidado);
+  teEscriben(b, r);
+  opciones.push(...opcionesDeCuidado(b, r));
 
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
@@ -205,6 +206,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   const b = structuredClone(estado);
   b.jugadas.push(structuredClone(jugada));
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
+  revisarPostergaciones(b, jugada.opcion, r);
 
   if (jugada.opcion === PAUSA) {
     if (jugada.inversion !== 0) throw new JugadaInvalida('En la pausa no se invierte.');
@@ -253,6 +255,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   if (inversion > 0) gastarEnMusica(b, inversion * pesosPorPuntoInversion(b, r), `Inversión personal (${inversion})`, r);
   gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
   pagarCuidado(b, o, r);
+  alElegirConPersona(b, o, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);
   if (o.horas) {
     b.finanzas.trimestre.horasOpcion += o.horas;
@@ -280,6 +283,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
     aplicarExito(b, o, res === 'exito_grande', r);
+    if (o.origen === 'situacion' && b.situacion) genteNueva(b, b.situacion, r);
   } else {
     b.fracasosSeguidos += 1;
     aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r, o.persona);

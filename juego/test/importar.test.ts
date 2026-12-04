@@ -58,6 +58,13 @@ describe('importador de una partida a mano', () => {
     expect(e.personas.every((p) => p.ultimoContacto === 20)).toBe(true);
   });
 
+  it('quien te espera: postergaciones, mensajes sin responder e invitación pendiente', () => {
+    const e = importada();
+    const beto = e.personas.find((p) => p.id === 'beto')!;
+    expect(beto).toMatchObject({ postergaciones: 6, postergacionesTotal: 6, sinResponder: 2 });
+    expect(beto.espera).toMatchObject({ tipo: 'invitacion', texto: 'La cena con Beto' });
+  });
+
   it('dirección musical, fuentes y rescates usados', () => {
     const e = importada();
     expect(e.direccion.estilos.find((x) => x.nombre === 'Ambient con voz')!.tuyo).toBe(false);

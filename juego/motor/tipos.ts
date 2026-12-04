@@ -48,7 +48,7 @@ export type Tirada =
     }
   | {
       ronda: number;
-      tipo: 'renovacion' | 'diferido' | 'convenio' | 'red';
+      tipo: 'renovacion' | 'diferido' | 'convenio' | 'red' | 'iniciativa';
       etiqueta: string;
       umbralBase: number;
       modificadores: Modificador[];
@@ -65,7 +65,7 @@ export type Tirada =
 
 export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado';
 
-export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena';
+export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena' | 'responder' | 'invitacion';
 
 export type OpcionPreparada = {
   id: string;
@@ -103,12 +103,14 @@ export type OpcionPreparada = {
   persona?: string;
   /** Opción de cuidado relacional. */
   cuidado?: TipoCuidado;
+  /** En una conversación o reparación: pedir perdón sin justificarte, o explicar tus razones. */
+  postura?: 'sin_justificar' | 'razones';
   origen: OrigenOpcion;
 };
 
 export type SituacionPreparada = {
   id: string;
-  persona: { nombre: string; rol: string };
+  persona: { nombre: string; rol: string; id?: string; institucion?: boolean };
   texto: string;
   opciones: OpcionPreparada[];
 };
@@ -191,6 +193,15 @@ export type Persona = {
   ultimaAyuda: number | null;
   /** Último intento de reparar. */
   ultimaReparacion: number | null;
+  /** Desde cuándo puede volver a intentarse la reparación (null: según la regla general). */
+  reparacionDesde?: number | null;
+  /** Alguien que te espera: te escribió, o hay una invitación pendiente (DISENO_PERSONAS_INICIATIVA.md). */
+  espera: { tipo: 'mensaje' | 'invitacion'; texto: string; desde: number } | null;
+  /** Postergaciones seguidas (vuelve a 0 cuando vas) y en total. */
+  postergaciones: number;
+  postergacionesTotal: number;
+  /** Mensajes suyos sin respuesta; al llegar al máximo, deja de escribirte hasta que la busques. */
+  sinResponder: number;
   origen?: string;
   /** Datos que no vinieron del perfil. */
   sinVerificar: string[];

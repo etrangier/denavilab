@@ -623,7 +623,9 @@
       "vinculo": -2,
       "confianza": -1,
       "confianzaAguanta": 5,
-      "evitarRondas": 2
+      "evitarRondas": 2,
+      "vinculoMin": 5,
+      "enfriar": -1
     },
     "ruptura": {
       "confianza": -2,
@@ -689,9 +691,50 @@
       "rondas": 4,
       "motivacion": -1
     },
+    "iniciativa": {
+      "vinculoMin": 5,
+      "sinVerRondas": 2,
+      "base": 15,
+      "porPunto": 5,
+      "tope": 40,
+      "mensajesMax": 2,
+      "modificador": 10,
+      "responder": {
+        "prob": 60,
+        "horas": 2,
+        "vinculo": 1
+      }
+    },
+    "invitacion": {
+      "prob": 60,
+      "costoPesos": 30000,
+      "vinculo": 1,
+      "motivacion": 1
+    },
+    "postergacion": {
+      "porVez": -5,
+      "tope": -20,
+      "cadaParaVinculo": 3,
+      "vinculo": -1
+    },
+    "postura": {
+      "sinJustificar": 15,
+      "razones": -15
+    },
+    "patrones": {
+      "evitacionMin": 3,
+      "controlarVinculo": 7,
+      "romperMin": 3
+    },
+    "genteNueva": {
+      "vinculo": 3,
+      "confianza": 3,
+      "tope": 20
+    },
     "sinVerificar": [
       "visita.costoPesos",
-      "cena.costoPesos"
+      "cena.costoPesos",
+      "invitacion.costoPesos"
     ]
   },
   "dificultades": {

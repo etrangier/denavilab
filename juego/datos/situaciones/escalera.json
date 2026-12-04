@@ -359,7 +359,7 @@
     {
       "id": "ciclo_electronica",
       "persona": {
-        "nombre": "Colectivo Pulso Austral",
+        "nombre": "Colectivo Pulso Austral", "institucion": true,
         "rol": "ciclo mensual de música electrónica en Punta Arenas"
       },
       "texto": "Buscan residentes para el próximo año: una fecha al mes, pago fijo y difusión en sus redes.",
@@ -444,7 +444,7 @@
     {
       "id": "festival_verano",
       "persona": {
-        "nombre": "Corporación Cultural de Magallanes",
+        "nombre": "Corporación Cultural de Magallanes", "institucion": true,
         "rol": "organiza un festival de verano en la costanera"
       },
       "texto": "Abrieron la convocatoria para el escenario de artistas locales del festival de verano.",
@@ -599,7 +599,7 @@
     {
       "id": "micro_sello",
       "persona": {
-        "nombre": "Sello Faro Negro",
+        "nombre": "Sello Faro Negro", "institucion": true,
         "rol": "micro sello independiente de Santiago"
       },
       "texto": "Escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Responden en un par de meses.",
@@ -822,7 +822,7 @@
     {
       "id": "taller_instituto",
       "persona": {
-        "nombre": "Dirección académica del instituto",
+        "nombre": "Dirección académica del instituto", "institucion": true,
         "rol": "donde trabajas"
       },
       "texto": "Quieren abrir un taller de producción musical para estudiantes y te ofrecen dictarlo un semestre.",
@@ -971,7 +971,7 @@
     {
       "id": "beats_productora",
       "persona": {
-        "nombre": "Estudio Cumbre",
+        "nombre": "Estudio Cumbre", "institucion": true,
         "rol": "productora de Santiago que trabaja con artistas urbanos y pop"
       },
       "texto": "Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.",
@@ -1037,7 +1037,7 @@
     {
       "id": "sincronizacion",
       "persona": {
-        "nombre": "Agencia Banda Sonora",
+        "nombre": "Agencia Banda Sonora", "institucion": true,
         "rol": "agencia de sincronización para publicidad"
       },
       "texto": "Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.",
@@ -1101,7 +1101,7 @@
     {
       "id": "agotamiento",
       "persona": {
-        "nombre": "Tu cuerpo",
+        "nombre": "Tu cuerpo", "institucion": true,
         "rol": "lleva meses avisando"
       },
       "texto": "Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y te cuesta abrir el proyecto.",
@@ -1153,7 +1153,7 @@
     {
       "id": "mentoria",
       "persona": {
-        "nombre": "Programa Sonido Joven",
+        "nombre": "Programa Sonido Joven", "institucion": true,
         "rol": "programa regional para músicos jóvenes"
       },
       "texto": "Buscan músicos con experiencia para acompañar a jóvenes que están empezando a producir.",

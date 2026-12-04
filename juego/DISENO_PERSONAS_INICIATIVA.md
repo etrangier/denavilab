@@ -1,6 +1,6 @@
 # DISENO_PERSONAS_INICIATIVA.md — Propuesta
 
-Versión 0.1 · 2026-12-04 · **Para aprobar.** Es el punto 3 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`): personas con iniciativa y memoria (§6.9), probabilidades según el contexto (§6.5) y tus patrones devueltos como relato (§5). Las marcas **[DECIDIR]** están en §8.
+Versión 0.1 · 2026-12-04 · **Aprobada el 2026-12-04** (las 6 decisiones de §8). Es el punto 3 del orden de la adenda v3 (`MAPA_PROMPT_DENAVI_LIFE.md`): personas con iniciativa y memoria (§6.9), probabilidades según el contexto (§6.5) y tus patrones devueltos como relato (§5). Las marcas **[DECIDIR]** están en §8.
 
 ---
 
@@ -93,3 +93,27 @@ Los patrones **no cambian las probabilidades**: solo te los muestran. El efecto 
    *Recomiendo sí.* Si no se cumple, ajusto los números y te los reporto antes de hacer commit.
 
 **Implementación:** un commit por parte, un test por regla y la tabla "Tu gente y tu crecimiento" del simulador antes y después. Tu partida importada se vuelve a probar.
+
+---
+
+## 9. Calibración (2026-12-04)
+
+**Primera tanda:** las metas se cumplían, pero las **peleas y rupturas se multiplicaron por seis** (cuidadosa: 0,23 → 1,46 peleas por partida). La causa era la parte E: entran unas 7 personas nuevas por partida, con vínculo 3, y un gran fracaso con alguien que apenas conoces se volvía pelea y, sin conversar, ruptura.
+
+**Ajuste (regla nueva, para que el dueño la confirme):** con vínculo **bajo 5**, un gran fracaso **no es pelea**: la relación se enfría (vínculo −1). Con quien ya hay vínculo, sigue siendo pelea.
+
+**Ajuste del simulador:** "cuida su gente" elegía a su gente casi todos los trimestres (ahora hay más opciones con personas) y su carrera caía de 31% a 8% en Circuito. Ahora responde, conversa, repara y agradece, pero no retoma ni visita a quien no está en su semana.
+
+Resultado (500 partidas por política, 10 años; mismas semillas):
+
+| Política | Game Over antes → ahora | GO por motivación o salud | Circuito o más | Peleas por partida |
+|---|---|---|---|---|
+| cuidadosa | 14,6% → 14,4% | 0,8% → 0,8% | 38,6% → 39,8% | 0,23 → 0,19 |
+| diez horas | 12,8% → 13,2% | 0,4% → 0,4% | 46,4% → 44,8% | 0,25 → 0,20 |
+| cuida su gente | 20,2% → 19,0% | 0,8% → 0,6% | 32,8% → 40,4% | 0,20 → 0,22 |
+| no cuida | 22,0% → 19,8% | **6,4% → 7,6%** | 38,6% → 38,2% | 0,20 → 0,19 |
+
+- ✅ El Game Over de la cuidadosa no sube.
+- ✅ Llegar a Circuito no baja más de 4 puntos.
+- ✅ "No cuida" pierde más por motivación o salud (sus cercanas ya estaban en 0).
+- **Tu partida importada (R85),** jugando con cuidado 5 años (200 partidas): Game Over 1,5%; la cena con Lorena se hace en la primera ronda, porque ya la habías postergado 6 veces; tu red llega a unas 18 personas.

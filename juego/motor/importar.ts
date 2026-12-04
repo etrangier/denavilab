@@ -40,7 +40,13 @@ export const zSnapshot = z.object({
   }).prefault({}),
   estilos: z.array(z.object({ nombre: z.string(), afinidad: z.number().min(0).max(10), tuyo: z.boolean().default(true) })).default([]),
   rumbo: z.string().optional(),
-  personas: z.array(zPersonaPerfil.extend({ nota: z.string().optional() })).default([]),
+  personas: z.array(zPersonaPerfil.extend({
+    nota: z.string().optional(),
+    // Personas con iniciativa (DISENO_PERSONAS_INICIATIVA.md).
+    postergaciones: z.number().int().min(0).optional(),
+    sinResponder: z.number().int().min(0).optional(),
+    invitacion: z.string().optional(),
+  })).default([]),
   notas: z.array(z.object({ texto: z.string(), origen: z.string() })).default([]),
   historial: z.object({
     tiradas: z.array(z.object({
@@ -66,7 +72,7 @@ const NOMBRE_RESULTADO = { exito_grande: 'gran éxito', exito: 'éxito', fracaso
 export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string, m: Mundo): Estado {
   const r = m.reglas;
   // La base: tu perfil, con las personas de la partida (no las del perfil: son otra época).
-  const base = nuevaPartida({ ...perfil, personas: snap.personas.map(({ nota: _n, ...p }) => p) }, semilla, m);
+  const base = nuevaPartida({ ...perfil, personas: snap.personas.map(({ nota: _n, postergaciones: _p, sinResponder: _s, invitacion: _i, ...p }) => p) }, semilla, m);
   const b = structuredClone(base);
   const ronda = snap.ronda;
   b.ronda = ronda + 1;
@@ -131,8 +137,11 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   // Tu gente.
   b.personas = personasIniciales({ personas: snap.personas } as Perfil).map((p) => ({ ...p, ultimoContacto: ronda, ...(p.origen ? {} : { origen: snap.origen }) }));
   for (const sp of snap.personas) {
-    if (!sp.nota) continue;
-    b.personas.find((x) => x.id === sp.id)!.historia.push({ ronda, texto: sp.nota });
+    const p = b.personas.find((x) => x.id === sp.id)!;
+    if (sp.nota) p.historia.push({ ronda, texto: sp.nota });
+    if (sp.postergaciones) { p.postergaciones = sp.postergaciones; p.postergacionesTotal = sp.postergaciones; }
+    if (sp.sinResponder) p.sinResponder = sp.sinResponder;
+    if (sp.invitacion) p.espera = { tipo: 'invitacion', texto: sp.invitacion, desde: ronda };
   }
   b.plan.cuidar = b.plan.cuidar.filter((id) => b.personas.some((x) => x.id === id && x.estado === 'abierto'));
   if (b.plan.cuidar.length === 0) {

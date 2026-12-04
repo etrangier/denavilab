@@ -145,7 +145,7 @@
     {
       "id": "playlist_pagada",
       "persona": {
-        "nombre": "\"Equipo PlaylistBoost\"",
+        "nombre": "\"Equipo PlaylistBoost\"", "institucion": true,
         "rol": "correo de una empresa de promoción"
       },
       "texto": "Te ofrecen 10.000 oyentes garantizados en 30 días por 120 dólares. El correo tiene faltas de ortografía y ninguna dirección física.",
@@ -833,7 +833,7 @@
     {
       "id": "subir_tema",
       "persona": {
-        "nombre": "Tu propio computador",
+        "nombre": "Tu propio computador", "institucion": true,
         "rol": "una carpeta con cinco maquetas"
       },
       "texto": "Tienes maquetas que nadie ha escuchado. Subir algo cuesta poco, pero cuesta decidir qué está terminado.",

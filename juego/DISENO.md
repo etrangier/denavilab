@@ -447,3 +447,16 @@ Propuesta aprobada: `DISENO_AJUSTES_REGLAS.md` (las 5 decisiones, más la calibr
 - 215 tests (11 nuevos en `test/ajustes.test.ts`).
 
 **Hallazgo:** la credibilidad −1 del gran fracaso era el freno escondido de la carrera. Sin ella, la cuidadosa llegaba a Circuito en 57% (contra 37%). La tabla está en `DISENO_AJUSTES_REGLAS.md` §7.
+
+## 23. Personas con iniciativa (2026-12-04)
+
+Propuesta aprobada: `DISENO_PERSONAS_INICIATIVA.md` (las 6 decisiones, más la calibración de su §9). Es el punto 3 del orden de la adenda v3.
+
+- **Te escriben primero:** una persona por trimestre como máximo (abierta, vínculo 5+, 2 trimestres sin verte; 15% + 5% por punto sobre 5, tope 40%). Responder cuesta 2 horas y lleva +10. Tras 2 mensajes sin respuesta deja de escribirte hasta que la busques. La tirada usa el azar de la partida (tipo `iniciativa`).
+- **Postergaciones:** solo cuando alguien te esperaba (te escribió, conversación pendiente, invitación pendiente). −5 por vez a las opciones con esa persona (tope −20) y vínculo −1 cada 3. Al ir, el contador vuelve a 0.
+- **Invitación pendiente:** trae la cena con Lorena al motor; se ofrece hasta que vayas.
+- **Posturas:** la conversación difícil y la reparación vienen sin justificarte (+15) o explicando tus razones (−15; si falla, la pelea sigue o la reparación espera el doble).
+- **Patrones:** evitación productiva y "corregir o controlar" en "Tu año en la vida" y en el epílogo; romper el patrón deja una entrada en el diario.
+- **Gente nueva:** quien aparece en una situación y te va bien entra a tu red (vínculo 3, tope 20). El catálogo marca las instituciones (`institucion: true`), que no entran.
+- **Calibración:** con vínculo bajo 5, un gran fracaso enfría la relación en vez de ser pelea (sin esto, las peleas se multiplicaban por seis).
+- 238 tests (`test/iniciativa.test.ts`).

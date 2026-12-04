@@ -251,7 +251,10 @@ function mostrarGente(e: Estado, m: Mundo): void {
     const visto = p.estado === 'abierto' && sin >= r.vinculos.olvidoTrasRondas ? ` · sin verse hace ${sin} trimestres` : '';
     const pelea = p.pelea ? ' · PELEA SIN CONVERSAR' : '';
     const sv = p.sinVerificar.length ? ' (confianza sin verificar)' : '';
-    console.log(`  ${p.nombre}, ${p.rol}: vínculo ${dec(p.vinculo)}, confianza ${dec(p.confianza)}${sv}, desde ${p.desde}${estado[p.estado]}${cuidas}${visto}${pelea}`);
+    const n = p.postergaciones;
+    const espera = p.espera ? ` · te espera${n ? ` (${n} ${n === 1 ? 'postergación' : 'postergaciones'})` : ''}` : n ? ` · la postergaste ${n} ${n === 1 ? 'vez' : 'veces'}` : '';
+    const callo = p.sinResponder >= r.vinculos.iniciativa.mensajesMax ? ' · dejó de escribirte' : '';
+    console.log(`  ${p.nombre}, ${p.rol}: vínculo ${dec(p.vinculo)}, confianza ${dec(p.confianza)}${sv}, desde ${p.desde}${estado[p.estado]}${cuidas}${visto}${pelea}${espera}${callo}`);
   }
   const cerca = cercanas(e, r);
   const prob = probRedTeCuida(e, r);

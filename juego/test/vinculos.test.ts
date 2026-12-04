@@ -136,7 +136,16 @@ describe('opciones con alguien de tu red', () => {
   it('con confianza bajo 5, la pelea también le quita confianza', () => {
     const m = con([95, SIN_RIESGO]);
     const e = conOpciones(m, [{ ...opcion({ id: 'a' }), persona: 'ignacio' } as OpcionPreparada]);
+    p(e, 'ignacio').vinculo = 5; // con menos vínculo no hay pelea
     expect(p(jugar(e, { opcion: 'a', inversion: 0 }, m), 'ignacio').confianza).toBe(2);
+  });
+
+  it('con vínculo bajo 5, un gran fracaso no es pelea: la relación se enfría (−1)', () => {
+    const m = con([95, SIN_RIESGO]);
+    const e = conOpciones(m, [{ ...opcion({ id: 'a' }), persona: 'ignacio' } as OpcionPreparada]);
+    const d = jugar(e, { opcion: 'a', inversion: 0 }, m);
+    expect(p(d, 'ignacio').pelea).toBeNull();
+    expect(p(d, 'ignacio').vinculo).toBe(2);
   });
 });
 
@@ -171,24 +180,24 @@ describe('rupturas y reparaciones', () => {
     for (let i = 0; i < 10; i++) expect(prepararRonda({ ...e, azar: semillaDesdeTexto(`c${i}`) }, m2).situacion!.id).toBe('otra');
   });
 
-  it('conversación difícil: 40% + 4% por punto de confianza; cuenta para el diario aunque salga mal', () => {
+  it('conversación difícil: 40% + 4% por punto de confianza (+15 sin justificarte); cuenta para el diario aunque salga mal', () => {
     const m = con([90, SIN_RIESGO]);
     const e = conPelea();
     const o = opcionDeCuidado(e, r)!;
     expect(o.cuidado).toBe('conversacion');
-    expect(probabilidadMostrada(e, o, 0, m)).toBe(64);
+    expect(probabilidadMostrada(e, o, 0, m)).toBe(64 + 15);
     const d = jugar({ ...e, situacion: { id: 'p', persona: { nombre: 'P', rol: 't' }, texto: 'p', opciones: [o] } }, { opcion: o.id, inversion: 0 }, m);
     expect(p(d, 'matias').pelea).toBeNull();
     expect(d.crecimiento.diario.map((x) => x.tipo)).toEqual(['procesar']);
   });
 
-  it('reparar: 25% + 4% por confianza; si sale bien, abierta con vínculo 3', () => {
+  it('reparar: 25% + 4% por confianza (+15 sin justificarte); si sale bien, abierta con vínculo 3', () => {
     const m = con([10, SIN_RIESGO]);
     const e = nueva();
     Object.assign(p(e, 'ignacio'), { estado: 'cerrado', vinculo: 1 });
     const o = opcionDeCuidado(e, r)!;
     expect(o.cuidado).toBe('reparacion');
-    expect(probabilidadMostrada(e, o, 0, m)).toBe(37);
+    expect(probabilidadMostrada(e, o, 0, m)).toBe(37 + 15);
     const d = jugar({ ...e, situacion: { id: 'p', persona: { nombre: 'P', rol: 't' }, texto: 'p', opciones: [o] } }, { opcion: o.id, inversion: 0 }, m);
     expect(p(d, 'ignacio').estado).toBe('abierto');
     expect(p(d, 'ignacio').vinculo).toBe(3);

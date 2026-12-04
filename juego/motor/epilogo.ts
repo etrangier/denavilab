@@ -80,7 +80,19 @@ export function epilogo(e: Estado, m: Mundo): string[] {
     for (const p of [...e.personas].sort((a, b) => b.confianza - a.confianza)) {
       const anios = anioFin - p.desde;
       const estado = p.estado === 'cerrado' ? ', la relación se rompió' : p.estado === 'pausa' ? ', en silencio' : '';
-      lineas.push(`  · ${p.nombre} (${p.rol}): ${anios} años de historia, confianza ${dec(p.confianza)}, vínculo ${dec(p.vinculo)}${estado}.`);
+      const esperas = p.postergacionesTotal ? ` La hiciste esperar ${p.postergacionesTotal} ${p.postergacionesTotal === 1 ? 'vez' : 'veces'}.` : '';
+      lineas.push(`  · ${p.nombre} (${p.rol}): ${anios} años de historia, confianza ${dec(p.confianza)}, vínculo ${dec(p.vinculo)}${estado}.${esperas}`);
+    }
+    // Tus patrones (DISENO_PERSONAS_INICIATIVA.md, parte D), a lo largo de toda la partida.
+    const total = e.personas.reduce((s, p) => s + p.postergacionesTotal, 0);
+    const controlar = e.registro.eventos.filter((x) => x.tipo === 'vinculo' && x.id === 'patron_controlar').length;
+    const rompiste = e.crecimiento.diario.filter((x) => x.texto.includes('después de hacerla esperar') || x.texto.includes('sin justificarte')).length;
+    if (total || controlar || rompiste) {
+      const partes: string[] = [];
+      if (total) partes.push(`hiciste esperar ${total} ${total === 1 ? 'vez' : 'veces'} a alguien que te esperaba`);
+      if (controlar) partes.push(`${controlar} ${controlar === 1 ? 'vez' : 'veces'} algo salió muy mal con alguien que quieres`);
+      if (rompiste) partes.push(`${rompiste} ${rompiste === 1 ? 'vez' : 'veces'} rompiste el patrón`);
+      lineas.push(`Tus patrones: ${partes.join('; ')}.`);
     }
     const d = e.crecimiento.diario;
     lineas.push(d.length

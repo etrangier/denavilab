@@ -510,6 +510,9 @@ export const zReglas = z.object({
       confianzaAguanta: z.number().default(5),
       // Evitar la conversación difícil estas rondas seguidas es una ruptura.
       evitarRondas: z.number().int().default(2),
+      // Con menos vínculo que esto, un gran fracaso no es una pelea: la relación se enfría (vínculo −1).
+      vinculoMin: z.number().default(5),
+      enfriar: z.number().default(-1),
     }).prefault({}),
     ruptura: z.object({ confianza: z.number().default(-2), motivacion: z.number().int().default(-1) }).prefault({}),
     // Opciones de cuidado (probabilidad = base + porConfianza × confianza).
@@ -552,7 +555,35 @@ export const zReglas = z.object({
     }).prefault({}),
     // C: sin ninguna cercana, cada `rondas` trimestres, motivación −1 (con aviso un trimestre antes).
     soledad: z.object({ rondas: z.number().int().default(4), motivacion: z.number().int().default(-1) }).prefault({}),
-    sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos']),
+    // Personas con iniciativa (DISENO_PERSONAS_INICIATIVA.md).
+    // A: una persona como máximo te escribe por trimestre.
+    iniciativa: z.object({
+      vinculoMin: z.number().default(5),
+      sinVerRondas: z.number().int().default(2),
+      base: z.number().default(15),
+      porPunto: z.number().default(5),
+      tope: z.number().default(40),
+      // Tras estos mensajes sin respuesta, deja de escribirte hasta que la busques.
+      mensajesMax: z.number().int().default(2),
+      modificador: z.number().int().default(10),
+      responder: z.object({ prob: z.number().int().default(60), horas: z.number().default(2), vinculo: z.number().default(1) }).prefault({}),
+    }).prefault({}),
+    // Una invitación pendiente (la cena con Lorena) se ofrece hasta que vayas.
+    invitacion: z.object({ prob: z.number().int().default(60), costoPesos: z.number().default(30000), vinculo: z.number().default(1), motivacion: z.number().int().default(1) }).prefault({}),
+    // B: cuando alguien te esperaba y elegiste otra cosa.
+    postergacion: z.object({
+      porVez: z.number().int().default(-5),
+      tope: z.number().int().default(-20),
+      cadaParaVinculo: z.number().int().default(3),
+      vinculo: z.number().default(-1),
+    }).prefault({}),
+    // C: pedir perdón sin justificarte o explicar tus razones.
+    postura: z.object({ sinJustificar: z.number().int().default(15), razones: z.number().int().default(-15) }).prefault({}),
+    // D: tus patrones, leídos cada diciembre.
+    patrones: z.object({ evitacionMin: z.number().int().default(3), controlarVinculo: z.number().default(7), romperMin: z.number().int().default(3) }).prefault({}),
+    // E: gente nueva en tu red.
+    genteNueva: z.object({ vinculo: z.number().default(3), confianza: z.number().default(3), tope: z.number().int().default(20) }).prefault({}),
+    sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos', 'invitacion.costoPesos']),
   }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),

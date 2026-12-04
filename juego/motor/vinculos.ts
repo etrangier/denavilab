@@ -5,10 +5,11 @@
 import type { Perfil } from '../config/perfil.ts';
 import type { Efectos, Reglas } from '../config/reglas.ts';
 import type { Apoyo } from '../datos/esquema.ts';
+import { d100, elegirPonderado } from './azar.ts';
 import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { moverPesos } from './finanzas.ts';
 import { aplicarCambio } from './reglas.ts';
-import type { Crecimiento, EntradaDiario, Estado, Modificador, OpcionPreparada, Persona, TipoCuidado } from './tipos.ts';
+import type { Crecimiento, EntradaDiario, Estado, Modificador, OpcionPreparada, Persona, SituacionPreparada, TipoCuidado } from './tipos.ts';
 
 const redondear = (x: number) => Math.round(x * 100) / 100;
 
@@ -17,6 +18,7 @@ export function personasIniciales(p: Perfil): Persona[] {
     id: x.id, nombre: x.nombre, rol: x.rol, desde: x.desde,
     vinculo: x.vinculo, confianza: x.confianza ?? x.vinculo, estado: x.estado,
     ultimoContacto: 0, rondasAltas: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
+    espera: null, postergaciones: 0, postergacionesTotal: 0, sinResponder: 0,
     ...(x.origen ? { origen: x.origen } : {}),
     sinVerificar: x.confianza === undefined ? ['confianza'] : [],
     historia: [],
@@ -145,18 +147,28 @@ export function vinculoPorEfecto(b: Estado, delta: number, causa: string, r: Reg
 // ── Modificadores y condiciones ─────────────────────────────────────────────
 
 /** Una opción con alguien de tu red: (vínculo − 5) × 1; el apoyo, × 2. Las de cuidado, por la confianza. */
-export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<OpcionPreparada, 'persona' | 'cuidado' | 'origen'>, r: Reglas): Modificador[] {
+export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<OpcionPreparada, 'persona' | 'cuidado' | 'origen' | 'postura'>, r: Reglas): Modificador[] {
   const p = buscarPersona(e, o.persona);
   if (!p) return [];
   const v = r.vinculos;
+  const mods: Modificador[] = [];
   if (o.cuidado) {
     const por = o.cuidado === 'conversacion' ? v.conversacion.porConfianza : o.cuidado === 'reparacion' ? v.reparacion.porConfianza : o.cuidado === 'retomar' ? v.retomar.porConfianza : 0;
     const valor = Math.round(p.confianza * por);
-    return valor ? [{ causa: `Confianza con ${p.nombre} (${fmt(p.confianza)})`, valor }] : [];
+    if (valor) mods.push({ causa: `Confianza con ${p.nombre} (${fmt(p.confianza)})`, valor });
+    if (o.cuidado === 'responder') mods.push({ causa: `${p.nombre} te buscó primero`, valor: v.iniciativa.modificador });
+    if (o.postura === 'sin_justificar') mods.push({ causa: 'Sin justificarte', valor: v.postura.sinJustificar });
+    if (o.postura === 'razones') mods.push({ causa: 'Explicas tus razones', valor: v.postura.razones });
+  } else {
+    const por = o.origen === 'apoyo' ? v.apoyo.porPunto : v.porNivel;
+    const valor = Math.round((Math.floor(p.vinculo) - v.nivelMedio) * por);
+    if (valor) mods.push({ causa: `Tu vínculo con ${p.nombre} (${Math.floor(p.vinculo)})`, valor });
   }
-  const por = o.origen === 'apoyo' ? v.apoyo.porPunto : v.porNivel;
-  const valor = Math.round((Math.floor(p.vinculo) - v.nivelMedio) * por);
-  return valor ? [{ causa: `Tu vínculo con ${p.nombre} (${Math.floor(p.vinculo)})`, valor }] : [];
+  // Parte B: cada vez que la hiciste esperar, cuesta un poco más.
+  if (p.postergaciones > 0) {
+    mods.push({ causa: `La postergaste ${p.postergaciones} ${p.postergaciones === 1 ? 'vez' : 'veces'}`, valor: Math.max(v.postergacion.tope, v.postergacion.porVez * p.postergaciones) });
+  }
+  return mods;
 }
 
 /** Condición del catálogo: "esta persona con vínculo N o más". Una persona cerrada no aparece. */
@@ -172,6 +184,7 @@ export function cumpleCondicionPersona(e: Pick<Estado, 'personas'>, c: { persona
 
 function contacto(b: Estado, p: Persona): void {
   p.ultimoContacto = b.ronda;
+  p.sinResponder = 0;
   if (p.estado === 'pausa') {
     p.estado = 'abierto';
     historia(b, p, 'Retomaron el contacto');
@@ -185,7 +198,13 @@ export function trasOpcionConPersona(b: Estado, o: OpcionPreparada, resultado: '
   const v = r.vinculos;
   contacto(b, p);
   if (resultado === 'fracaso_grande') {
-    pelea(b, p, r);
+    // Parte D: algo salió muy mal con alguien que quieres.
+    if (p.vinculo >= v.patrones.controlarVinculo) {
+      anotar(b, 'vinculo', 'patron_controlar', `Algo salió muy mal en algo que hacías con ${p.nombre}, alguien que quieres.`);
+    }
+    // Con alguien que apenas conoces no hay pelea: la relación se enfría.
+    if (p.vinculo < v.pelea.vinculoMin) moverVinculo(b, p, v.pelea.enfriar, `Salió muy mal con ${p.nombre}: la relación se enfría`, r);
+    else pelea(b, p, r);
     return;
   }
   const ok = resultado === 'exito' || resultado === 'exito_grande';
@@ -215,26 +234,145 @@ function ruptura(b: Estado, p: Persona, r: Reglas): void {
 
 const porConfianza = (xs: Persona[]) => [...xs].sort((a, b) => b.confianza - a.confianza || b.vinculo - a.vinculo)[0];
 
-/** La opción de cuidado del trimestre (una como máximo), en orden de urgencia. */
-export function opcionDeCuidado(b: Estado, r: Reglas): OpcionPreparada | null {
-  if (!conRed(b)) return null;
+/**
+ * Las opciones de tu gente del trimestre, en orden de urgencia: una persona por trimestre.
+ * La conversación difícil y la reparación vienen en dos posturas (parte C).
+ */
+export function opcionesDeCuidado(b: Estado, r: Reglas): OpcionPreparada[] {
+  if (!conRed(b)) return [];
   const v = r.vinculos;
   const ps = b.personas;
-  const crear = (tipo: TipoCuidado, p: Persona, prob: number, texto: string, exito: Efectos = {}, horas?: number): OpcionPreparada => ({
-    id: `cuidado_${tipo}_${p.id}`, texto, prob, costo: {}, exito, fracaso: {}, persona: p.id, cuidado: tipo, origen: 'cuidado',
-    ...(horas ? { horas } : {}),
+  const crear = (tipo: TipoCuidado, p: Persona, prob: number, texto: string, exito: Efectos = {}, extra: Partial<OpcionPreparada> = {}): OpcionPreparada => ({
+    id: `cuidado_${tipo}_${p.id}`, texto, prob, costo: {}, exito, fracaso: {}, persona: p.id, cuidado: tipo, origen: 'cuidado', ...extra,
   });
+  const dosPosturas = (tipo: TipoCuidado, p: Persona, prob: number, inicio: string): OpcionPreparada[] => [
+    crear(tipo, p, prob, `${inicio} y le pides perdón sin justificarte`, {}, { postura: 'sin_justificar' }),
+    { ...crear(tipo, p, prob, `${inicio} y le explicas tus razones`, {}, { postura: 'razones' }), id: `cuidado_${tipo}_${p.id}_razones` },
+  ];
   const conPelea = porConfianza(ps.filter((p) => p.pelea && p.pelea.ronda < b.ronda && p.estado !== 'cerrado'));
-  if (conPelea) return crear('conversacion', conPelea, v.conversacion.base, `Tienes la conversación difícil con ${conPelea.nombre}`);
-  const cerrada = porConfianza(ps.filter((p) => p.estado === 'cerrado' && (p.ultimaReparacion === null || b.ronda - p.ultimaReparacion >= v.reparacion.cadaRondas)));
-  if (cerrada) return crear('reparacion', cerrada, v.reparacion.base, `Buscas a ${cerrada.nombre} para intentar reparar lo que se rompió`);
+  if (conPelea) return dosPosturas('conversacion', conPelea, v.conversacion.base, `Tienes la conversación difícil con ${conPelea.nombre}`);
+  const escribio = porConfianza(ps.filter((p) => p.estado !== 'cerrado' && p.espera?.tipo === 'mensaje'));
+  if (escribio) {
+    return [crear('responder', escribio, v.iniciativa.responder.prob, `Le respondes a ${escribio.nombre}, que te escribió`, {}, { horas: v.iniciativa.responder.horas })];
+  }
+  const invita = porConfianza(ps.filter((p) => p.estado !== 'cerrado' && p.espera?.tipo === 'invitacion'));
+  if (invita) {
+    return [crear('invitacion', invita, v.invitacion.prob, `${invita.espera!.texto} (cuesta ${clp(v.invitacion.costoPesos)})`, { motivacion: v.invitacion.motivacion })];
+  }
+  const cerrada = porConfianza(ps.filter((p) => p.estado === 'cerrado' && (p.reparacionDesde != null
+    ? b.ronda >= p.reparacionDesde
+    : p.ultimaReparacion === null || b.ronda - p.ultimaReparacion >= v.reparacion.cadaRondas)));
+  if (cerrada) return dosPosturas('reparacion', cerrada, v.reparacion.base, `Buscas a ${cerrada.nombre} para intentar reparar lo que se rompió`);
   const enPausa = porConfianza(ps.filter((p) => p.estado === 'pausa'));
-  if (enPausa) return crear('retomar', enPausa, v.retomar.base, `Le escribes a ${enPausa.nombre} después de mucho tiempo`);
+  if (enPausa) return [crear('retomar', enPausa, v.retomar.base, `Le escribes a ${enPausa.nombre} después de mucho tiempo`)];
   const lejos = porConfianza(ps.filter((p) => p.estado === 'abierto' && b.ronda - p.ultimoContacto >= v.visita.sinVerTrasRondas));
-  if (lejos) return crear('visita', lejos, v.visita.prob, `Vas a ver a ${lejos.nombre} un fin de semana (cuesta ${clp(v.visita.costoPesos)})`, {}, v.visita.horas);
+  if (lejos) return [crear('visita', lejos, v.visita.prob, `Vas a ver a ${lejos.nombre} un fin de semana (cuesta ${clp(v.visita.costoPesos)})`, {}, { horas: v.visita.horas })];
   const agradecer = porConfianza(ps.filter((p) => p.estado === 'abierto' && p.vinculo >= v.cena.vinculoMin && p.ultimaAyuda !== null && b.ronda - p.ultimaAyuda <= v.cena.ayudaUltimasRondas));
-  if (agradecer) return crear('cena', agradecer, v.cena.prob, `Invitas a ${agradecer.nombre} a una cena para agradecerle (cuesta ${clp(v.cena.costoPesos)})`, { motivacion: v.cena.motivacion });
-  return null;
+  if (agradecer) return [crear('cena', agradecer, v.cena.prob, `Invitas a ${agradecer.nombre} a una cena para agradecerle (cuesta ${clp(v.cena.costoPesos)})`, { motivacion: v.cena.motivacion })];
+  return [];
+}
+
+/** La primera opción de tu gente del trimestre (o ninguna). */
+export function opcionDeCuidado(b: Estado, r: Reglas): OpcionPreparada | null {
+  return opcionesDeCuidado(b, r)[0] ?? null;
+}
+
+// ── Personas con iniciativa (DISENO_PERSONAS_INICIATIVA.md) ─────────────────
+
+/** Parte A: una persona como máximo te escribe este trimestre. Usa el azar de la partida. */
+export function teEscriben(b: Estado, r: Reglas): void {
+  if (!conRed(b)) return;
+  const ini = r.vinculos.iniciativa;
+  if (b.personas.some((p) => p.espera?.tipo === 'mensaje')) return;
+  const cands = b.personas.filter((p) => p.estado === 'abierto' && p.vinculo >= ini.vinculoMin && !p.espera && !p.pelea &&
+    b.ronda - p.ultimoContacto >= ini.sinVerRondas && p.sinResponder < ini.mensajesMax);
+  if (cands.length === 0) return;
+  const prob = (p: Persona) => Math.min(ini.tope, ini.base + ini.porPunto * (Math.floor(p.vinculo) - ini.vinculoMin));
+  const el = elegirPonderado(b.azar, cands.map(prob));
+  b.azar = el.estado;
+  const p = cands[el.indice]!;
+  const pr = prob(p);
+  const t = d100(b.azar);
+  b.azar = t.estado;
+  const ok = t.valor <= pr;
+  b.registro.tiradas.push({
+    ronda: b.ronda, tipo: 'iniciativa', etiqueta: `¿${p.nombre} te escribe?`, umbralBase: pr, modificadores: [], umbral: pr,
+    dado: t.valor, resultado: ok ? 'exito' : 'fracaso',
+  });
+  if (!ok) return;
+  p.espera = { tipo: 'mensaje', texto: `${p.nombre} te escribió`, desde: b.ronda };
+  historia(b, p, p.sinResponder > 0 ? 'Te volvió a escribir' : 'Te escribió primero');
+}
+
+/** Las personas que te esperaban en este trimestre (una por persona, aunque tenga dos opciones). */
+function teEsperaban(b: Estado): Persona[] {
+  const ids = new Set((b.situacion?.opciones ?? [])
+    .filter((o) => o.origen === 'cuidado' && (o.cuidado === 'responder' || o.cuidado === 'invitacion' || o.cuidado === 'conversacion'))
+    .map((o) => o.persona!));
+  return b.personas.filter((p) => ids.has(p.id));
+}
+
+/** Parte B: al elegir, quien te esperaba y no fue elegido suma una postergación. */
+export function revisarPostergaciones(b: Estado, elegida: string, r: Reglas): void {
+  if (!conRed(b) || !b.situacion) return;
+  const o = b.situacion.opciones.find((x) => x.id === elegida);
+  const texto = o ? o.texto : 'una pausa';
+  for (const p of teEsperaban(b)) {
+    if (o?.persona === p.id) continue;
+    postergar(b, p, texto, r);
+  }
+}
+
+function postergar(b: Estado, p: Persona, elegiste: string, r: Reglas): void {
+  const v = r.vinculos;
+  p.postergaciones += 1;
+  p.postergacionesTotal += 1;
+  historia(b, p, `Postergaste a ${p.nombre}: elegiste «${elegiste}»`);
+  anotar(b, 'vinculo', 'postergacion', `${p.nombre} te esperaba y elegiste otra cosa (${p.postergaciones} ${p.postergaciones === 1 ? 'vez' : 'veces'}).`);
+  if (p.postergaciones % v.postergacion.cadaParaVinculo === 0) {
+    moverVinculo(b, p, v.postergacion.vinculo, `Hiciste esperar a ${p.nombre} ${p.postergaciones} veces`, r);
+  }
+  if (p.espera?.tipo === 'mensaje') {
+    p.espera = null;
+    p.sinResponder += 1;
+    if (p.sinResponder >= v.iniciativa.mensajesMax) {
+      historia(b, p, 'Dejó de escribirte');
+      anotar(b, 'vinculo', 'dejo_de_escribir', `${p.nombre} te escribió ${p.sinResponder} veces sin respuesta. No va a volver a escribirte: ahora te toca a ti.`);
+    }
+  }
+}
+
+/** Al elegir una opción con alguien: fuiste. Si la habías hecho esperar, rompiste el patrón (parte D). */
+export function alElegirConPersona(b: Estado, o: OpcionPreparada, r: Reglas): void {
+  const p = buscarPersona(b, o.persona);
+  if (!p) return;
+  if (p.postergaciones >= r.vinculos.patrones.romperMin) {
+    anotarDiario(b, 'procesar', `Fuiste a ver a ${p.nombre} después de hacerla esperar ${p.postergaciones} veces.`);
+  }
+  p.postergaciones = 0;
+}
+
+/** Parte E: alguien del catálogo con quien te fue bien entra a tu red. */
+export function genteNueva(b: Estado, s: SituacionPreparada, r: Reglas): void {
+  if (!conRed(b) || s.persona.institucion || personaDeSituacion(b, s) || r.vinculos.genteNueva.tope <= 0) return;
+  const g = r.vinculos.genteNueva;
+  if (b.personas.length >= g.tope) {
+    const fuera = [...b.personas].filter((p) => p.estado === 'pausa').sort((a, c) => a.vinculo - c.vinculo)[0];
+    if (!fuera) return;
+    b.personas = b.personas.filter((p) => p !== fuera);
+    anotar(b, 'vinculo', 'fuera_de_tu_red', `${fuera.nombre} sale de tu red: hace mucho que no se hablan.`);
+  }
+  const base = s.persona.id ?? s.persona.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  let id = base;
+  for (let k = 2; b.personas.some((p) => p.id === id); k++) id = `${base}_${k}`;
+  b.personas.push({
+    id, nombre: s.persona.nombre, rol: s.persona.rol, desde: periodoDeRonda(b.ronda, r).anio,
+    vinculo: g.vinculo, confianza: g.confianza, estado: 'abierto',
+    ultimoContacto: b.ronda, rondasAltas: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
+    espera: null, postergaciones: 0, postergacionesTotal: 0, sinResponder: 0,
+    origen: 'la partida', sinVerificar: [], historia: [{ ronda: b.ronda, texto: 'Entró a tu red' }],
+  });
+  anotar(b, 'vinculo', 'gente_nueva', `${s.persona.nombre} (${s.persona.rol}) entra a tu red.`);
 }
 
 /** Antes del dado: lo que cuesta en pesos una visita o una cena (gasto de la vida, no de la música). */
@@ -242,6 +380,7 @@ export function pagarCuidado(b: Estado, o: OpcionPreparada, r: Reglas): void {
   const v = r.vinculos;
   if (o.cuidado === 'visita') moverPesos(b, -v.visita.costoPesos, `Visita: ${o.texto}`);
   if (o.cuidado === 'cena') moverPesos(b, -v.cena.costoPesos, `Cena: ${o.texto}`);
+  if (o.cuidado === 'invitacion') moverPesos(b, -v.invitacion.costoPesos, `Invitación: ${o.texto}`);
 }
 
 /** El resultado de una opción de cuidado sobre la persona y el diario. */
@@ -251,7 +390,8 @@ export function resolverCuidado(b: Estado, o: OpcionPreparada, ok: boolean, r: R
   const v = r.vinculos;
   switch (o.cuidado) {
     case 'conversacion':
-      p.pelea = null;
+      // Explicando tus razones, si sale mal la pelea sigue abierta (parte C).
+      if (ok || o.postura !== 'razones') p.pelea = null;
       contacto(b, p);
       if (ok) moverVinculo(b, p, v.conversacion.vinculo, `Conversaste con ${p.nombre}`, r);
       anotarDiario(b, 'procesar', ok ? `Hablaste lo que dolía con ${p.nombre}.` : `Intentaste hablar con ${p.nombre}. No salió como esperabas, pero lo dijiste.`);
@@ -259,6 +399,8 @@ export function resolverCuidado(b: Estado, o: OpcionPreparada, ok: boolean, r: R
       break;
     case 'reparacion':
       p.ultimaReparacion = b.ronda;
+      // Explicando tus razones, si sale mal el próximo intento espera el doble (parte C).
+      p.reparacionDesde = !ok && o.postura === 'razones' ? b.ronda + 2 * v.reparacion.cadaRondas : null;
       if (ok) {
         p.estado = 'abierto';
         p.vinculo = Math.max(p.vinculo, v.reparacion.vinculoAlReparar);
@@ -267,7 +409,7 @@ export function resolverCuidado(b: Estado, o: OpcionPreparada, ok: boolean, r: R
         sincronizarVinculos(b, `Reparaste tu relación con ${p.nombre}`, r);
         anotar(b, 'vinculo', 'reparacion', `Reparaste tu relación con ${p.nombre}.`);
       }
-      anotarDiario(b, 'procesar', ok ? `Reparaste lo que se había roto con ${p.nombre}.` : `Buscaste a ${p.nombre} para reparar. Todavía no fue posible, y lo intentaste.`);
+      anotarDiario(b, 'procesar', ok ? `Reparaste lo que se había roto con ${p.nombre}${o.postura === 'sin_justificar' ? ', sin justificarte' : ''}.` : `Buscaste a ${p.nombre} para reparar. Todavía no fue posible, y lo intentaste.`);
       b.crecimiento.procesado = b.ronda;
       break;
     case 'retomar':
@@ -279,6 +421,18 @@ export function resolverCuidado(b: Estado, o: OpcionPreparada, ok: boolean, r: R
     case 'visita':
       p.ultimoContacto = b.ronda;
       if (ok) moverVinculo(b, p, v.visita.vinculo, `Visitaste a ${p.nombre}`, r);
+      break;
+    case 'responder':
+      p.espera = null;
+      contacto(b, p);
+      if (ok) moverVinculo(b, p, v.iniciativa.responder.vinculo, `Le respondiste a ${p.nombre}`, r);
+      historia(b, p, ok ? 'Le respondiste' : 'Le respondiste, pero no se encontraron');
+      break;
+    case 'invitacion':
+      p.espera = null;
+      contacto(b, p);
+      historia(b, p, ok ? `Fueron: ${o.texto}` : `Fueron, pero no resultó como esperabas: ${o.texto}`);
+      if (ok) moverVinculo(b, p, v.invitacion.vinculo, `${o.texto}`, r);
       break;
     case 'cena':
       p.ultimoContacto = b.ronda;
@@ -410,8 +564,24 @@ export function cerrarAnioVida(b: Estado, r: Reglas): void {
   if (cuenta('pelea')) partes.push(cuenta('pelea') === 1 ? 'Hubo una pelea.' : `Hubo ${cuenta('pelea')} peleas.`);
   if (cuenta('ruptura')) partes.push('Algo se rompió.');
   if (cuenta('reparacion')) partes.push('Algo se reparó.');
+  partes.push(...patronesDelAnio(b, desde, r));
   partes.push(entradas.length === 0 ? 'Tu diario quedó en blanco.' : `Tu diario suma ${entradas.length} ${entradas.length === 1 ? 'entrada' : 'entradas'} este año.`);
   anotar(b, 'vida', 'anio_vida', `Tu año en la vida (${periodoDeRonda(b.ronda, r).anio}): ${partes.join(' ')}`);
+}
+
+/** Parte D: tus patrones del año, devueltos como relato (no cambian probabilidades). */
+export function patronesDelAnio(b: Estado, desde: number, r: Reglas): string[] {
+  const pa = r.vinculos.patrones;
+  const frases: string[] = [];
+  for (const p of b.personas) {
+    const post = p.historia.filter((h) => h.ronda >= desde && h.texto.startsWith('Postergaste'));
+    if (post.length < pa.evitacionMin) continue;
+    const elegidas = [...new Set(post.map((h) => /«(.*)»/.exec(h.texto)?.[1]).filter((x): x is string => !!x && x !== 'una pausa'))].slice(0, 3);
+    frases.push(`Este año hiciste esperar a ${p.nombre} ${post.length} veces.${elegidas.length ? ` Elegiste lo concreto: ${elegidas.map((x) => `«${x}»`).join(', ')}.` : ''}`);
+  }
+  const controlar = b.registro.eventos.filter((x) => x.ronda >= desde && x.tipo === 'vinculo' && x.id === 'patron_controlar');
+  if (controlar.length) frases.push(`${controlar.map((x) => x.texto).join(' ')} ¿Quisiste corregir o controlar?`);
+  return frases;
 }
 
 const fmt = (x: number) => (Math.round(x * 100) / 100).toLocaleString('es-CL');
