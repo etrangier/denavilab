@@ -5,7 +5,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
-import { cargarPerfil, TIPOS_CONTRATO, zPerfil, type Perfil } from '../config/perfil.ts';
+import { cargarPerfil, ESTADOS_VINCULO, TIPOS_CONTRATO, zPerfil, type Perfil, type PersonaPerfil } from '../config/perfil.ts';
+import { resiliencia } from '../motor/vinculos.ts';
 import { HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type HabilidadId, type HabitoId } from '../config/reglas.ts';
 import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } from '../motor/finanzas.ts';
 import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
@@ -97,6 +98,21 @@ async function crearPersona(): Promise<Perfil> {
     const colab = await preguntar('  ¿Con quién? Solo el rol, sin nombre real (ej: voz y letras; Enter si fue solo)', '');
     publicaciones.push({ proyecto, canciones, oyentesMensuales, plataformas: [], colaboradores: colab ? [{ rol: colab, interesEnFormalizar: 'medio' }] : [] });
   }
+  console.log('\nTu gente: las personas importantes para ti. Usa nombres inventados si prefieres; el archivo queda solo en tu computador.');
+  const personas: PersonaPerfil[] = [];
+  for (;;) {
+    const nombre = await preguntar('Nombre (Enter si no hay más)', '');
+    if (!nombre) break;
+    const rol = await preguntar('  Quién es para ti (hermana, amigo de la U, socio…)', 'amistad');
+    const desde = await numero('  Año en que se conocieron', 2010, 1900, 2100);
+    const vinculo = await numero('  Qué tan cerca están hoy, de 0 a 10', 5, 0, 10);
+    const confianza = await numero('  Cuánta confianza se tienen, de 0 a 10', vinculo, 0, 10);
+    const estado = await opcionDe('  Cómo está la relación', ESTADOS_VINCULO, 'abierto');
+    const base = nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'persona';
+    let id = base;
+    for (let i = 2; personas.some((x) => x.id === id); i++) id = `${base}_${i}`;
+    personas.push({ id, nombre, rol, desde, vinculo, confianza, estado });
+  }
   const perfil = zPerfil.parse({
     persona: { alias, edad, ciudad, region, ...(mesCumple ? { mesCumpleanos: mesCumple } : {}) },
     trabajo: { profesion, tipoContrato, ingresoMensual, ingresoEs, horasSemana },
@@ -110,6 +126,7 @@ async function crearPersona(): Promise<Perfil> {
     salud: { energia },
     habitos,
     musica: { conocimiento, estilos, explorando, ...(direccion ? { direccion } : {}), referentes, instrumentos, publicaciones },
+    personas,
     meta: { creado: new Date().toISOString().slice(0, 10) },
   });
   const archivo = new URL(`../config/perfiles/${alias.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'persona'}.local.json`, import.meta.url);
@@ -174,6 +191,12 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
     } else delete p.practica[h];
   }
   p.vinculos = await numero('Horas para tu gente', p.vinculos, 0, 80);
+  const abiertas = e.personas.filter((x) => x.estado === 'abierto');
+  if (abiertas.length) {
+    const max = m.reglas.vinculos.maxCuidar;
+    console.log(`  Con ${m.reglas.vinculos.horasPorPersona} h a la semana o más por persona, el vínculo sube. Puedes cuidar hasta ${max}: ${abiertas.map((x) => `${x.id} (${x.nombre})`).join(', ')}`);
+    p.cuidar = lista(await preguntar('  ¿A quiénes cuidas este trimestre?', p.cuidar.join(', '))).filter((x) => abiertas.some((a) => a.id === x)).slice(0, max);
+  }
   p.habitos = lista(await preguntar(`Hábitos que sostienes (${HABITOS.join(', ')})`, p.habitos.join(', ')))
     .filter((h): h is HabitoId => (HABITOS as readonly string[]).includes(h));
   const ppal = estiloPrincipal(e.direccion)?.nombre ?? '';
@@ -215,12 +238,33 @@ function mostrarCarrera(e: Estado, m: Mundo): void {
   for (const l of lineas) console.log('         ' + l);
 }
 
+/** Tu gente y tu diario (DISENO_RELACIONES.md). */
+function mostrarGente(e: Estado, m: Mundo): void {
+  if (e.personas.length === 0) return;
+  const r = m.reglas;
+  const estado = { abierto: '', pausa: ' · en pausa (silencio)', cerrado: ' · CERRADA' } as const;
+  console.log('Tu gente');
+  for (const p of [...e.personas].sort((a, b) => b.vinculo - a.vinculo)) {
+    const sin = e.ronda - p.ultimoContacto;
+    const cuidas = e.plan.cuidar.includes(p.id) ? ' · la cuidas' : '';
+    const visto = p.estado === 'abierto' && sin >= r.vinculos.olvidoTrasRondas ? ` · sin verse hace ${sin} trimestres` : '';
+    const pelea = p.pelea ? ' · PELEA SIN CONVERSAR' : '';
+    const sv = p.sinVerificar.length ? ' (confianza sin verificar)' : '';
+    console.log(`  ${p.nombre}, ${p.rol}: vínculo ${dec(p.vinculo)}, confianza ${dec(p.confianza)}${sv}, desde ${p.desde}${estado[p.estado]}${cuidas}${visto}${pelea}`);
+  }
+  const d = e.crecimiento.diario;
+  if (d.length) {
+    const res = resiliencia(e, r);
+    console.log(`Diario   ${d.length} entrada(s)${res ? ` · resiliencia ${res}: un fracaso grande te quita ${res} de motivación menos` : ''} · última: ${d.at(-1)!.texto}`);
+  }
+}
+
 function mostrarEstado(e: Estado, m: Mundo): void {
   const r = m.reglas;
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   console.log(`\n══ Ronda ${e.ronda} · ${periodoDeRonda(e.ronda, r).texto} · ${edad} años ══`);
   for (const ev of e.registro.eventos.filter((x) => x.ronda === e.ronda - 1 && x.tipo !== 'final')) {
-    const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : ev.tipo === 'aviso' ? '⚠' : '◆';
+    const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : ev.tipo === 'aviso' ? '⚠' : ev.tipo === 'vinculo' ? '♥' : ev.tipo === 'vida' ? '✎' : '◆';
     console.log(`${icono} ${ev.texto}`);
   }
   const et = r.etapas[e.etapa]!;
@@ -245,6 +289,7 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   console.log('         ' + notas.join(' · '));
   mostrarFinanzas(e, m);
   mostrarPlan(e, m);
+  mostrarGente(e, m);
 }
 
 function mostrarSituacion(e: Estado, m: Mundo): void {
@@ -254,7 +299,7 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
   s.opciones.forEach((o, i) => {
     const p = probabilidadMostrada(e, o, 0, m);
     const mods = modificadoresDe(e, o, 0, m).map((x) => `${x.valor > 0 ? '+' : ''}${x.valor} ${x.causa}`).join('; ');
-    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : '';
+    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : o.origen === 'cuidado' ? ' [tu gente]' : '';
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
     const pesos = costoEnPesos(e, o, m.reglas);

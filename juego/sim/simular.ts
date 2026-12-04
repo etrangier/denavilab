@@ -37,7 +37,8 @@ function valorEsperado(e: Estado, o: OpcionPreparada, inv: number, m: Mundo): nu
 function valorEnPesos(e: Estado, o: OpcionPreparada, p: number, m: Mundo): number {
   const r = m.reglas;
   const punto = Math.max(1, pesosPorPuntoCaja(e.finanzas, r));
-  let pesos = p * (o.ingreso ?? 0) - (o.costoPesos ?? 0);
+  const cuidado = o.cuidado === 'visita' ? r.vinculos.visita.costoPesos : o.cuidado === 'cena' ? r.vinculos.cena.costoPesos : 0;
+  let pesos = p * (o.ingreso ?? 0) - (o.costoPesos ?? 0) - cuidado;
   if (o.fuente) {
     const yaLaTienes = e.carrera.fuentes.some((f) => f.id === o.fuente!.id);
     const alcanza = descanso(e, r) - o.fuente.horasSemana >= r.horas.descansoMin;
@@ -90,7 +91,7 @@ export const POLITICAS: Politica[] = [
       const convenio = e.situacion!.opciones.find((o) => o.origen === 'convenio');
       if (enRojo.length === 0 && convenio) return { opcion: convenio.id, inversion: 0 };
       if (enRojo.length > 0) {
-        const red = e.situacion!.opciones.find((o) => o.origen !== 'situacion' && o.origen !== 'convenio');
+        const red = e.situacion!.opciones.find((o) => o.origen === 'recuperacion' || o.origen === 'apoyo');
         if (red) return { opcion: red.id, inversion: 0 };
         if (enRojo.includes('motivacion')) return { opcion: PAUSA, inversion: 0 };
       }
@@ -106,6 +107,30 @@ export const POLITICAS: Politica[] = [
     e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
   conPlan('explorar', 'Como diez_horas, pero produce y escucha un estilo nuevo desde el inicio', (e) =>
     e.ronda === 1 ? { ...diezHoras(e), estiloProduccion: 'Estilo nuevo', escucha: { horas: 2, estilo: 'Estilo nuevo' } } : undefined),
+  // Relaciones (DISENO_RELACIONES.md §9.6): igual que la cuidadosa, cambiando solo cómo trata a su gente.
+  {
+    nombre: 'cuida_su_gente',
+    descripcion: 'Como cuidadosa; 6 h para 3 personas; conversa, repara, retoma y agradece cuando aparece',
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(e, m);
+      const enRojo = VARIABLES.some((v) => esCritica(m.reglas, v) && alerta(e.vars[v], m.reglas) === 'roja');
+      // Conversa, repara, retoma y agradece; las visitas a quien no está en su semana, no.
+      const cuidado = e.situacion!.opciones.find((o) => o.origen === 'cuidado' && o.cuidado !== 'visita');
+      const plan = e.ronda === 1 ? { ...e.plan, vinculos: Math.max(6, e.plan.vinculos) } : undefined;
+      const base = cuidado && !enRojo ? { opcion: cuidado.id, inversion: 0 } : j;
+      return plan ? { ...base, plan } : base;
+    },
+  },
+  {
+    nombre: 'no_cuida',
+    descripcion: 'Como cuidadosa, pero sin horas para su gente y sin elegir nunca las opciones de cuidado',
+    elegir: (e, m) => {
+      const ops = e.situacion!.opciones.filter((o) => o.origen !== 'cuidado');
+      const sin = { ...e, situacion: { ...e.situacion!, opciones: ops } };
+      const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(sin, m);
+      return e.ronda === 1 ? { ...j, plan: { ...e.plan, vinculos: 0, cuidar: [] } } : j;
+    },
+  },
   {
     nombre: 'azar',
     descripcion: 'Una opción cualquiera (referencia: jugar sin pensar)',
@@ -169,6 +194,13 @@ export type Resumen = {
   tasaFondo: number;
   /** Ingreso musical del último año sobre el gasto de ese año. */
   coberturaUltimoAnio: number;
+  /** Game Over por motivación o salud. */
+  tasaGOMotivacionSalud: number;
+  diarioFinal: number;
+  rupturas: number;
+  peleas: number;
+  /** Personas abiertas con vínculo 7 o más al final. */
+  cercanasFinal: number;
 };
 
 export function simular(opts: {
@@ -184,6 +216,7 @@ export function simular(opts: {
   const identidades: Record<string, number> = {};
   const etapa3: number[] = [];
   let oyentes = 0, publicadas = 0, fuentes = 0, fondos = 0, cobertura = 0;
+  let goMS = 0, diario = 0, rupturas = 0, peleas = 0, cercanas = 0;
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
@@ -194,6 +227,11 @@ export function simular(opts: {
     }
     etapa3[anio3 ?? e.etapa] = (etapa3[anio3 ?? e.etapa] ?? 0) + 1;
     oyentes += e.cantidades.oyentes;
+    if (e.fin?.tipo === 'game_over' && (e.fin.variable === 'motivacion' || e.fin.variable === 'salud')) goMS++;
+    diario += e.crecimiento.diario.length;
+    rupturas += e.registro.eventos.filter((x) => x.tipo === 'vinculo' && x.id === 'ruptura').length;
+    peleas += e.registro.eventos.filter((x) => x.tipo === 'vinculo' && x.id === 'pelea').length;
+    cercanas += e.personas.filter((x) => x.estado === 'abierto' && x.vinculo >= 7).length;
     publicadas += e.cantidades.cancionesPublicadas;
     fuentes += e.carrera.fuentes.length;
     if ('fondo_ganado' in e.hitos) fondos++;
@@ -259,5 +297,10 @@ export function simular(opts: {
     fuentesFinal: fuentes / partidas,
     tasaFondo: fondos / partidas,
     coberturaUltimoAnio: cobertura / partidas,
+    tasaGOMotivacionSalud: goMS / partidas,
+    diarioFinal: diario / partidas,
+    rupturas: rupturas / partidas,
+    peleas: peleas / partidas,
+    cercanasFinal: cercanas / partidas,
   };
 }

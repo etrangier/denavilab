@@ -94,6 +94,14 @@ describe('cuidar y descuidar', () => {
 });
 
 describe('opciones con alguien de tu red', () => {
+  it('un efecto de "vínculos" sin persona: lo bueno va a quien cuidas con vínculo más bajo; lo malo, a tu más cercana', () => {
+    const m = con([40, SIN_RIESGO]);
+    const e = conOpciones(m, [opcion({ id: 'a', exito: { vinculos: 1 } }), opcion({ id: 'b', costo: { vinculos: -1 } })]);
+    e.plan = { ...e.plan, cuidar: ['hermana', 'amigo_concepcion'], vinculos: 0 };
+    expect(p(jugar(e, { opcion: 'a', inversion: 0 }, m), 'amigo_concepcion').vinculo).toBe(6);
+    expect(p(jugar(e, { opcion: 'b', inversion: 0 }, con([40, SIN_RIESGO])), 'hermana').vinculo).toBe(6);
+  });
+
   it('su vínculo modifica la probabilidad: (vínculo − 5) × 1', () => {
     const e = nueva();
     const o: OpcionPreparada = { ...opcion({ id: 'a', prob: 50 }), persona: 'ignacio', origen: 'situacion' };

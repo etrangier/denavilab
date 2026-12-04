@@ -71,6 +71,12 @@ if (values.json) {
     console.log(r.politica.padEnd(15), Math.round(r.oyentesFinal).toLocaleString('es-CL').padStart(7), r.publicadasFinal.toFixed(1).padStart(11),
       r.fuentesFinal.toFixed(2).padStart(8), pct(r.tasaFondo).padStart(13), pct(r.coberturaUltimoAnio).padStart(24));
   }
+  console.log('\nTu gente y tu crecimiento (promedios por partida):');
+  console.log('Política        GO motivación o salud  Peleas  Rupturas  Diario  Cercanas al final');
+  for (const r of resumenes) {
+    console.log(r.politica.padEnd(15), pct(r.tasaGOMotivacionSalud).padStart(21), r.peleas.toFixed(2).padStart(7), r.rupturas.toFixed(2).padStart(9),
+      r.diarioFinal.toFixed(1).padStart(7), r.cercanasFinal.toFixed(1).padStart(18));
+  }
   console.log('\nDirección musical al final:');
   console.log('Política        Dirección clara  Versátil  En búsqueda  Otro estilo principal');
   for (const r of resumenes) {

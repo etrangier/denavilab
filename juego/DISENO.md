@@ -379,3 +379,27 @@ Implementa `DISENO_ESCALERA.md` (aprobado). 161 tests.
 - El Game Over alto de "segura" (73%) viene de antes: es igual con y sin la escalera.
 
 **Pregunta abierta para el dueño:** cómo hacer que las horas pesen en la carrera. Opciones: que los hitos de Escena local y Circuito pidan cantidades que dependen de las horas (oyentes, canciones), o que las situaciones grandes pidan habilidad mínima en sus condiciones.
+
+## 19. Relaciones y crecimiento personal (2026-12-03)
+
+Implementa `DISENO_RELACIONES.md` (aprobado, 6 decisiones). 190 tests.
+
+- **Motor** (`motor/vinculos.ts`): personas con vínculo, confianza, estado (abierto, en pausa, cerrado) e historia. Cuidar desde el plan (`cuidar`, hasta 3 personas, 2 h a la semana cada una: +0,5). Olvido con piso de la mitad de la confianza; pausa tras 8 trimestres de silencio; confianza +1 por año con el vínculo en 6 o más. Peleas con un fracaso grande, conversación difícil, ruptura si la evitas 2 trimestres, reparación una vez al año. Opciones de cuidado (conversación, reparación, retomar, visita, cena de gratitud) que ocupan la jugada. Apoyo con nombre (`textoPersona` en `datos/redes.json`). Diario de crecimiento: resiliencia (cada 3 entradas, el fracaso grande quita 1 de motivación menos), canciones con afinidad doble el trimestre en que procesas una ruptura o reparación, "Tu año en la vida" cada diciembre y el epílogo.
+- **"Vínculos" es derivada** del promedio de tus 3 vínculos abiertos más altos. Sin personas en el perfil, todo sigue como antes.
+- **Catálogo:** `persona.id` en las situaciones de Ignacio, Matías y tu amigo de Concepción; la playlist pide a Ignacio con vínculo 4 o más. Un efecto sobre "vínculos" sin persona: lo bueno va a quien cuidas con el vínculo más bajo; lo malo, a tu persona más cercana.
+- **Perfil de ejemplo:** 4 personas inventadas. La consola pregunta tu gente al crear la persona, la muestra cada ronda y te deja elegir a quién cuidas en `h`.
+- **Pendiente:** los vínculos de la R53 entran con el importador del snapshot (MAPA, punto 3), solo en el archivo local.
+- **Bug corregido en el simulador:** la política cuidadosa tomaba cualquier opción fuera de la situación como recuperación; con las opciones de cuidado, elegía visitas en vez de buscar trabajo (renunciar subía a 98% de Game Over).
+
+**Simulación (500 partidas por política, 10 años):**
+
+| Política | Game Over | GO por motivación o salud | ≥ Circuito al año 10 | Rupturas | Diario | Cercanas al final |
+|---|---|---|---|---|---|---|
+| cuidadosa (6 h para 3 personas) | 15,4% | 1,8% | 41,0% | 0,19 | 1,7 | 2,9 |
+| cuida_su_gente (además conversa, repara, retoma y agradece) | 21,0% | 1,4% | 28,6% | 0,00 | 1,8 | 3,0 |
+| no_cuida (0 h, nunca cuida) | 20,8% | 1,0% | 41,6% | 0,20 | 1,3 | 0,0 |
+
+**Frente a la meta (§9.6 de la propuesta):**
+- ✅ **Cuidar con horas** baja el Game Over (15,4% contra 20,8%) con la misma carrera (41,0% contra 41,6% en Circuito).
+- 🟡 **Elegir las opciones de cuidado** evita las rupturas (0 contra 0,2 por partida), pero cuesta jugadas: 13 puntos menos de Circuito. Es el costo de oportunidad que pide la decisión 5.
+- ❌ El Game Over por motivación o salud no baja (1–2% en las tres). Las relaciones casi no tocan la salud: solo el apoyo, la cena y la resiliencia. Pregunta abierta: que las horas con tu gente cuenten en parte como descanso.

@@ -36,7 +36,8 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
-- **Escalera hecha** (DISENO §18, `DISENO_ESCALERA.md`): publicar, oyentes que bajan, fuentes de ingreso, resultados diferidos, Fondo con convenio y playlist; catálogo `datos/situaciones/escalera.json`. 161 tests. Hallazgo: la cuidadosa llega a Circuito casi igual que diez horas; falta que las horas pesen en la carrera. Siguiente: `DISENO_RELACIONES.md` (vínculos por persona y crecimiento personal; el dueño mandó una adenda con los vínculos al cierre de la R53, que son reconstrucción del relato).
+- **Relaciones hechas** (DISENO §19, `DISENO_RELACIONES.md`): personas con vínculo, confianza y estado; cuidado desde el plan; peleas, rupturas y reparaciones; opciones de cuidado; apoyo con nombre; diario de crecimiento. 190 tests. Hallazgo: cuidar con horas baja el Game Over, pero las relaciones casi no tocan la salud. Los vínculos de la R53 (adenda del dueño) esperan al importador del snapshot y van solo al archivo local.
+- **Escalera hecha** (DISENO §18, `DISENO_ESCALERA.md`): publicar, oyentes que bajan, fuentes de ingreso, resultados diferidos, Fondo con convenio y playlist; catálogo `datos/situaciones/escalera.json`. 161 tests. Hallazgo: la cuidadosa llega a Circuito casi igual que diez horas; falta que las horas pesen en la carrera.
 - **Dirección musical hecha** (DISENO §17, `DISENO_DIRECCION_MUSICAL.md`): afinidad por estilo que mueven producir, escuchar y las opciones; identidad clara, versátil o en búsqueda; situaciones con estilo y edad; línea del año y epílogo. 139 tests.
 - **H4 hecho** (DISENO §16, `DISENO_FINANZAS_Y_HORAS.md`): pesos, deuda, caja derivada, empleo (cesantía, búsqueda, media jornada, renuncia), plan semanal de horas, habilidades por horas, hábitos, sonido y voz, ingresos musicales y meta. Edad por calendario. 122 tests. Hallazgo: la música no paga nada todavía; falta la escalera de situaciones con ingresos y la mecánica de publicar.
 - **Narrativa hecha** (DISENO §15): calendario, renovación anual, hitos, etapas, reputación por hitos, finales, cierre voluntario y epílogo. 76 tests. Hallazgo: las políticas prudentes no salen de Maquetas (falta balance).
@@ -53,5 +54,5 @@ npm install
 npm test
 npm run tipos
 npm run motor            # jugar (pregunta perfil y semilla)
-npm run sim              # ~1 minuto con 500 partidas por política (8 políticas)
+npm run sim              # ~2 minutos con 500 partidas por política (11 políticas)
 ```

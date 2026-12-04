@@ -79,11 +79,15 @@ export function sincronizarVinculos(b: Estado, causa: string, r: Reglas): void {
 }
 
 /**
- * Un efecto sobre "vínculos" (de una opción o del apoyo) cae sobre una persona:
- * la de la opción, o si no hay, tu vínculo abierto más alto.
+ * Un efecto sobre "vínculos" (de una opción o del apoyo) cae sobre una persona: la de la opción.
+ * Si no hay: lo bueno, a quien cuidas con el vínculo más bajo; lo malo, a tu vínculo más cercano.
  */
 export function vinculoPorEfecto(b: Estado, delta: number, causa: string, r: Reglas, personaId?: string): void {
-  const p = buscarPersona(b, personaId) ?? [...b.personas].filter((x) => x.estado === 'abierto').sort((a, c) => c.vinculo - a.vinculo)[0];
+  const abiertas = b.personas.filter((x) => x.estado === 'abierto');
+  const cuidadas = abiertas.filter((x) => b.plan.cuidar.includes(x.id));
+  const p = buscarPersona(b, personaId) ?? (delta > 0
+    ? [...(cuidadas.length ? cuidadas : abiertas)].sort((a, c) => a.vinculo - c.vinculo)[0]
+    : [...abiertas].sort((a, c) => c.vinculo - a.vinculo)[0]);
   if (!p) return;
   moverVinculo(b, p, delta, causa, r);
 }

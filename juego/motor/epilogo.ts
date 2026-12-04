@@ -73,6 +73,21 @@ export function epilogo(e: Estado, m: Mundo): string[] {
     ? 'Lo que aprendiste: ' + aprendiste.map((h) => `${h} ${dec(e.inicio.habilidades[h])} → ${dec(e.habilidades[h])}`).join(', ')
     : 'Lo que aprendiste: tus habilidades quedaron donde estaban.');
 
+  if (e.personas.length) {
+    const anioFin = periodoDeRonda(e.ronda, r).anio;
+    lineas.push('');
+    lineas.push('Tu gente:');
+    for (const p of [...e.personas].sort((a, b) => b.confianza - a.confianza)) {
+      const anios = anioFin - p.desde;
+      const estado = p.estado === 'cerrado' ? ', la relación se rompió' : p.estado === 'pausa' ? ', en silencio' : '';
+      lineas.push(`  · ${p.nombre} (${p.rol}): ${anios} años de historia, confianza ${dec(p.confianza)}, vínculo ${dec(p.vinculo)}${estado}.`);
+    }
+    const d = e.crecimiento.diario;
+    lineas.push(d.length
+      ? `Tu diario de crecimiento: ${d.length} entradas. ${d.filter((x) => x.tipo === 'procesar').length} veces enfrentaste una pelea o una ruptura; ${d.filter((x) => x.tipo === 'ayuda').length} veces pediste ayuda.`
+      : 'Tu diario de crecimiento quedó en blanco.');
+  }
+
   const pe = r.direccion.preguntasPorEdad;
   const porEdad = edadFin < 40 ? pe.menos40 : edadFin < 50 ? pe.de40a49 : pe.desde50;
   const preguntas = porEdad.length ? porEdad : r.finales.preguntas;
