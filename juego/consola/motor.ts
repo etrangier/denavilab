@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { cargarPerfil, ESTADOS_VINCULO, TIPOS_CONTRATO, zPerfil, type Perfil, type PersonaPerfil } from '../config/perfil.ts';
-import { resiliencia } from '../motor/vinculos.ts';
+import { cercanas, descansoConTuGente, probRedTeCuida, resiliencia } from '../motor/vinculos.ts';
 import { HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type HabilidadId, type HabitoId } from '../config/reglas.ts';
 import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } from '../motor/finanzas.ts';
 import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
@@ -168,7 +168,7 @@ function mostrarPlan(e: Estado, m: Mundo): void {
   const r = m.reglas;
   const p = e.plan;
   const practica = Object.entries(p.practica).filter(([, x]) => x).map(([k, x]) => `${k} ${x} h (${p.modos[k as HabilidadId] ?? 'pinta'})`);
-  console.log(`Semana   libres ${dec(tiempoLibre(e, r))} h → música ${dec(horasMusica(p))} h [producir ${p.produccion}, difundir ${p.difusion}${practica.length ? ', practicar: ' + practica.join(', ') : ''}] · vínculos ${p.vinculos} h · hábitos ${dec(horasHabitos(p, r))} h · descanso ${dec(descanso(e, r))} h`);
+  console.log(`Semana   libres ${dec(tiempoLibre(e, r))} h → música ${dec(horasMusica(p))} h [producir ${p.produccion}, difundir ${p.difusion}${practica.length ? ', practicar: ' + practica.join(', ') : ''}] · vínculos ${p.vinculos} h · hábitos ${dec(horasHabitos(p, r))} h · descanso ${dec(descanso(e, r))} h${descansoConTuGente(e, r) > 0 ? ` (${dec(descansoConTuGente(e, r))} h con tu gente)` : ''}`);
   console.log(`         hábitos: ${p.habitos.map((x) => r.habitos.nombres[x]).join(', ') || 'ninguno'}`);
   console.log('Habilidades ' + HABILIDADES.map((h) => `${h} ${dec(e.habilidades[h])}`).join(' · ') + ` · sonido ${dec(nivelDe(e, 'sonido', r))} · voz ${dec(nivelDe(e, 'voz', r))}`);
   const d = e.direccion;
@@ -252,6 +252,11 @@ function mostrarGente(e: Estado, m: Mundo): void {
     const sv = p.sinVerificar.length ? ' (confianza sin verificar)' : '';
     console.log(`  ${p.nombre}, ${p.rol}: vínculo ${dec(p.vinculo)}, confianza ${dec(p.confianza)}${sv}, desde ${p.desde}${estado[p.estado]}${cuidas}${visto}${pelea}`);
   }
+  const cerca = cercanas(e, r);
+  const prob = probRedTeCuida(e, r);
+  console.log(`Cercanas ${cerca.length ? cerca.map((x) => x.nombre).join(', ') : 'nadie'}` +
+    (prob > 0 ? ` · si te enfermas, ${prob}% de que alguien te cuide` : cerca.length ? ` · con ${r.vinculos.red.minCercanas} o más cercanas, alguien te puede cuidar si te enfermas` : '') +
+    (e.crecimiento.sinCercanas > 0 ? ` · ${e.crecimiento.sinCercanas} trimestre(s) sin nadie cerca` : ''));
   const d = e.crecimiento.diario;
   if (d.length) {
     const res = resiliencia(e, r);

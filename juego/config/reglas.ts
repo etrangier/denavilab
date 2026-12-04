@@ -520,6 +520,16 @@ export const zReglas = z.object({
       // El trimestre en que procesas una ruptura o reparación, tus canciones cuentan este factor para la afinidad.
       factorAfinidad: z.number().default(2),
     }).prefault({}),
+    // DISENO_DESCANSO_COMPARTIDO.md. A: las horas con quienes cuidas (vínculo ≥ vinculoMin, sin pelea) descansan esta fracción.
+    descansoCompartido: z.object({ fraccion: z.number().default(0.5), vinculoMin: z.number().default(5) }).prefault({}),
+    // B: "cercanas" = abiertas con vínculo ≥ cercanaMin. Con minCercanas o más, alguien te cuida en un imprevisto de salud.
+    red: z.object({
+      cercanaMin: z.number().default(7), minCercanas: z.number().int().default(2),
+      base: z.number().int().default(30), porCercana: z.number().int().default(10), tope: z.number().int().default(60),
+      recuperacionPorCercana: z.number().int().default(3), recuperacionTope: z.number().int().default(9),
+    }).prefault({}),
+    // C: sin ninguna cercana, cada `rondas` trimestres, motivación −1 (con aviso un trimestre antes).
+    soledad: z.object({ rondas: z.number().int().default(4), motivacion: z.number().int().default(-1) }).prefault({}),
     sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos']),
   }).prefault({}),
   dificultades: z.object({

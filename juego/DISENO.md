@@ -403,3 +403,23 @@ Implementa `DISENO_RELACIONES.md` (aprobado, 6 decisiones). 190 tests.
 - ✅ **Cuidar con horas** baja el Game Over (15,4% contra 20,8%) con la misma carrera (41,0% contra 41,6% en Circuito).
 - 🟡 **Elegir las opciones de cuidado** evita las rupturas (0 contra 0,2 por partida), pero cuesta jugadas: 13 puntos menos de Circuito. Es el costo de oportunidad que pide la decisión 5.
 - ❌ El Game Over por motivación o salud no baja (1–2% en las tres). Las relaciones casi no tocan la salud: solo el apoyo, la cena y la resiliencia. Pregunta abierta: que las horas con tu gente cuenten en parte como descanso.
+
+## 20. Descanso compartido, red que sostiene y soledad (2026-12-03)
+
+Implementa `DISENO_DESCANSO_COMPARTIDO.md` (aprobado, 4 decisiones). 195 tests.
+
+- **A.** Las horas con quienes cuidas (vínculo 5 o más, sin pelea pendiente) cuentan la mitad como descanso. La consola lo muestra: "descanso 39 h (3 h con tu gente)".
+- **B.** Con 2 o más cercanas (vínculo 7 o más), un imprevisto de salud se evita con un dado de 30% + 10% por cercana sobre 2 (tope 60%), registrado como tirada `red` con quién te cuidó. Recuperar salud o motivación suma +3% por cercana, hasta +9%.
+- **C.** Sin ninguna cercana: aviso a los 3 trimestres y motivación −1 cada 4.
+
+**Simulación (500 partidas por política, 10 años):**
+
+| Política | Game Over | GO por motivación o salud | ≥ Circuito al año 10 |
+|---|---|---|---|
+| cuidadosa (6 h para 3 personas) | 16,0% | 1,2% | 36,8% |
+| cuida_su_gente | 20,8% | 1,0% | 31,6% |
+| no_cuida | 25,8% | **9,8%** | 35,6% |
+
+**Frente a la meta (§5.4):**
+- ✅ Quienes cuidan pierden por motivación o salud 1,0–1,2% de las partidas, contra 9,8% de quien no cuida (antes de esta parte: 1,8% contra 1,0%). "No cuida" pasa a perder sobre todo por motivación (38% de sus Game Over).
+- ✅ **Sin pérdida de carrera:** con las mismas semillas, la cuidadosa llega a Circuito en 37,8% con las tres partes y 36,8% sin ninguna. El 41% de §19 era de otra tanda de semillas: la diferencia entre tandas de 500 partidas ronda los 4 puntos.

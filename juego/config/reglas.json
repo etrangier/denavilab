@@ -654,6 +654,23 @@
       "calmaRondas": 4,
       "factorAfinidad": 2
     },
+    "descansoCompartido": {
+      "fraccion": 0.5,
+      "vinculoMin": 5
+    },
+    "red": {
+      "cercanaMin": 7,
+      "minCercanas": 2,
+      "base": 30,
+      "porCercana": 10,
+      "tope": 60,
+      "recuperacionPorCercana": 3,
+      "recuperacionTope": 9
+    },
+    "soledad": {
+      "rondas": 4,
+      "motivacion": -1
+    },
     "sinVerificar": [
       "visita.costoPesos",
       "cena.costoPesos"

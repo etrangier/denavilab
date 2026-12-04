@@ -1,6 +1,6 @@
 # DISENO_DESCANSO_COMPARTIDO.md — Propuesta
 
-Versión 0.1 · 2026-12-03 · **Para aprobar.** Resuelve lo que mostró el simulador en DISENO §19: **cuidar a tu gente baja el Game Over, pero no toca la salud ni la motivación** (el Game Over por esas dos queda en 1–2% con o sin relaciones). Hoy las horas con tu gente solo restan descanso. Las marcas **[DECIDIR]** están en §5.
+Versión 0.1 · 2026-12-03 · **Aprobada el 2026-12-03** (las 4 decisiones de §5). Resuelve lo que mostró el simulador en DISENO §19: **cuidar a tu gente baja el Game Over, pero no toca la salud ni la motivación** (el Game Over por esas dos queda en 1–2% con o sin relaciones). Hoy las horas con tu gente solo restan descanso. Las marcas **[DECIDIR]** están en §5.
 
 ---
 

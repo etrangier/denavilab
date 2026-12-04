@@ -3,7 +3,7 @@ import { evolucionar } from '../motor/direccion.ts';
 import { semillaDesdeTexto } from '../motor/azar.ts';
 import { jugar, nuevaPartida, PAUSA, prepararRonda, probabilidadMostrada } from '../motor/partida.ts';
 import {
-  buscarPersona, cerrarAnioVida, cierreDeVinculos, cumpleCondicionPersona, diarioDelCierre, factorAfinidad,
+  buscarPersona, cerrarAnioVida, descansoConTuGente, modificadoresDeRed, probRedTeCuida, cierreDeVinculos, cumpleCondicionPersona, diarioDelCierre, factorAfinidad,
   fracasoGrandeCon, opcionDeCuidado, personaDeApoyo, vinculosDerivados,
 } from '../motor/vinculos.ts';
 import type { Estado, Mundo, OpcionPreparada, Persona } from '../motor/tipos.ts';
@@ -297,5 +297,64 @@ describe('sin red de personas', () => {
     expect(e.vars.vinculos).toBe(perfil.vinculosIniciales);
     expect(opcionDeCuidado(e, r)).toBeNull();
     expect(jugar(e, pausa, m0).personas).toEqual([]);
+  });
+});
+
+describe('descanso compartido, red y soledad (DISENO_DESCANSO_COMPARTIDO.md)', () => {
+  it('A: las horas con quienes cuidas (vínculo 5 o más, sin pelea) descansan la mitad', () => {
+    const b = nueva(); // 6 h para Carla 7, Matías 6 y Tomás 5: 2 h cada una
+    expect(descansoConTuGente(b, r)).toBe(3);
+    p(b, 'matias').pelea = { ronda: 1, evitada: 0 };
+    p(b, 'amigo_concepcion').vinculo = 4;
+    expect(descansoConTuGente(b, r)).toBe(1);
+    b.plan = { ...b.plan, cuidar: [] };
+    expect(descansoConTuGente(b, r)).toBe(0);
+  });
+
+  it('B: con 2 o más cercanas, un imprevisto de salud se evita con 30% + 10% por cercana sobre 2', () => {
+    const e = nueva();
+    expect(probRedTeCuida(e, r)).toBe(0); // solo Carla está cercana
+    p(e, 'matias').vinculo = 7;
+    expect(probRedTeCuida(e, r)).toBe(30);
+    p(e, 'amigo_concepcion').vinculo = 8;
+    p(e, 'ignacio').vinculo = 9;
+    expect(probRedTeCuida(e, r)).toBe(50);
+  });
+
+  it('B: si te cuidan, el imprevisto no te quita salud y queda quién fue', () => {
+    // 40: opción; 5: hay imprevisto (solo de salud); 20: tu gente te cuida.
+    const m = { ...mundo((rr) => { rr.riesgo.blancos = rr.riesgo.blancos.filter((x) => x.variable === 'salud'); }), d100: dadosFijos([40, 5, 20]) };
+    const e = conOpciones(m, [opcion({ id: 'a' })]);
+    p(e, 'matias').vinculo = 7;
+    e.plan = { ...e.plan, cuidar: ['hermana', 'matias'], vinculos: 4 };
+    const s = e.vars.salud;
+    const d = jugar(e, { opcion: 'a', inversion: 0 }, m);
+    const t = d.registro.tiradas.find((x) => x.tipo === 'red')!;
+    expect(t.tipo === 'red' && t.resultado).toBe('exito');
+    expect(d.registro.cambios.some((c) => c.variable === 'salud' && c.causa.startsWith('Evento de riesgo'))).toBe(false);
+    expect(d.vars.salud).toBeGreaterThanOrEqual(s);
+    expect(d.registro.eventos.some((x) => x.id === 'te_cuidaron')).toBe(true);
+  });
+
+  it('B: recuperar salud o motivación suma +3% por cercana, hasta +9%', () => {
+    const e = nueva();
+    const o = { id: 'recuperar_salud', origen: 'recuperacion' as const };
+    expect(modificadoresDeRed(e, o, r)).toEqual([{ causa: 'Tu gente cercana (1)', valor: 3 }]);
+    for (const x of e.personas) x.vinculo = 9;
+    expect(modificadoresDeRed(e, o, r)[0]!.valor).toBe(9);
+    expect(modificadoresDeRed(e, { id: 'recuperar_caja', origen: 'recuperacion' }, r)).toEqual([]);
+  });
+
+  it('C: sin nadie cerca, aviso a los 3 trimestres y motivación −1 cada 4', () => {
+    const b = nueva();
+    b.plan = { ...b.plan, cuidar: [] };
+    p(b, 'hermana').vinculo = 6;
+    const mot = b.vars.motivacion;
+    for (let i = 1; i <= 3; i++) { b.ronda = i; cierreDeVinculos(b, r); }
+    expect(b.registro.eventos.some((x) => x.id === 'aviso_soledad')).toBe(true);
+    expect(b.vars.motivacion).toBe(mot);
+    b.ronda = 4;
+    cierreDeVinculos(b, r);
+    expect(b.vars.motivacion).toBe(mot - 1);
   });
 });

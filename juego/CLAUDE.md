@@ -36,6 +36,7 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **Descanso compartido hecho** (DISENO §20, `DISENO_DESCANSO_COMPARTIDO.md`): las horas con tu gente descansan, tu red te cuida en un imprevisto de salud y la soledad cuesta motivación. 195 tests. Quien no cuida pierde 9,8% de las partidas por motivación o salud; quien cuida, 1%. Ojo al comparar simulaciones: entre tandas de 500 partidas con semillas distintas hay ~4 puntos de diferencia en las etapas.
 - **Relaciones hechas** (DISENO §19, `DISENO_RELACIONES.md`): personas con vínculo, confianza y estado; cuidado desde el plan; peleas, rupturas y reparaciones; opciones de cuidado; apoyo con nombre; diario de crecimiento. 190 tests. Hallazgo: cuidar con horas baja el Game Over, pero las relaciones casi no tocan la salud. Los vínculos de la R53 (adenda del dueño) esperan al importador del snapshot y van solo al archivo local.
 - **Escalera hecha** (DISENO §18, `DISENO_ESCALERA.md`): publicar, oyentes que bajan, fuentes de ingreso, resultados diferidos, Fondo con convenio y playlist; catálogo `datos/situaciones/escalera.json`. 161 tests. Hallazgo: la cuidadosa llega a Circuito casi igual que diez horas; falta que las horas pesen en la carrera.
 - **Dirección musical hecha** (DISENO §17, `DISENO_DIRECCION_MUSICAL.md`): afinidad por estilo que mueven producir, escuchar y las opciones; identidad clara, versátil o en búsqueda; situaciones con estilo y edad; línea del año y epílogo. 139 tests.

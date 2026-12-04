@@ -19,6 +19,7 @@ describe('la semana tiene 168 horas', () => {
 
   it('con poco descanso la salud baja 1', () => {
     const b = nueva();
+    b.plan = { ...b.plan, cuidar: [] }; // sin descanso compartido (test/vinculos.test.ts)
     b.plan = { ...b.plan, produccion: tiempoLibre(b, r) - 10 - b.plan.vinculos - 6 };
     expect(descanso(b, r)).toBeCloseTo(10);
     const s = b.vars.salud;

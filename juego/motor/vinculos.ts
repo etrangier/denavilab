@@ -24,7 +24,7 @@ export function personasIniciales(p: Perfil): Persona[] {
 }
 
 export function crecimientoInicial(): Crecimiento {
-  return { diario: [], rachaHabitos: 0, rachaCalma: 0, procesado: null };
+  return { diario: [], rachaHabitos: 0, rachaCalma: 0, procesado: null, sinCercanas: 0 };
 }
 
 export const conRed = (e: Pick<Estado, 'personas'>): boolean => e.personas.length > 0;
@@ -49,6 +49,56 @@ function historia(b: Estado, p: Persona, texto: string): void {
 export function anotarDiario(b: Estado, tipo: EntradaDiario['tipo'], texto: string): void {
   b.crecimiento.diario.push({ ronda: b.ronda, tipo, texto });
   anotar(b, 'vida', `diario_${tipo}`, `Diario: ${texto}`);
+}
+
+// ── Descanso compartido, red que sostiene y soledad (DISENO_DESCANSO_COMPARTIDO.md) ─
+
+/** Las personas que cuidas este trimestre (abiertas, en el plan, hasta el máximo). */
+export function cuidadas(e: Pick<Estado, 'personas' | 'plan'>, r: Reglas): Persona[] {
+  return e.plan.cuidar.map((id) => buscarPersona(e, id)).filter((p): p is Persona => !!p && p.estado === 'abierto').slice(0, r.vinculos.maxCuidar);
+}
+
+/** A: horas a la semana con tu gente que también descansan (la mitad de las que van a quien cuidas, con vínculo 5 o más y sin pelea). */
+export function descansoConTuGente(e: Pick<Estado, 'personas' | 'plan'>, r: Reglas): number {
+  const cs = cuidadas(e, r);
+  if (cs.length === 0) return 0;
+  const dc = r.vinculos.descansoCompartido;
+  const buenas = cs.filter((p) => p.vinculo >= dc.vinculoMin && !p.pelea).length;
+  return (e.plan.vinculos / cs.length) * buenas * dc.fraccion;
+}
+
+/** B: personas abiertas con vínculo 7 o más. */
+export function cercanas(e: Pick<Estado, 'personas'>, r: Reglas): Persona[] {
+  return e.personas.filter((p) => p.estado === 'abierto' && p.vinculo >= r.vinculos.red.cercanaMin).sort((a, b) => b.vinculo - a.vinculo);
+}
+
+/** B: probabilidad de que alguien te cuide en un imprevisto de salud (0 si tienes menos de 2 cercanas). */
+export function probRedTeCuida(e: Pick<Estado, 'personas'>, r: Reglas): number {
+  const n = cercanas(e, r).length;
+  const red = r.vinculos.red;
+  if (n < red.minCercanas) return 0;
+  return Math.min(red.tope, red.base + red.porCercana * (n - red.minCercanas));
+}
+
+/** B: recuperar salud o motivación es más fácil acompañado. */
+export function modificadoresDeRed(e: Pick<Estado, 'personas'>, o: Pick<OpcionPreparada, 'origen' | 'id'>, r: Reglas): Modificador[] {
+  if (o.origen !== 'recuperacion' || (o.id !== 'recuperar_salud' && o.id !== 'recuperar_motivacion')) return [];
+  const n = cercanas(e, r).length;
+  const red = r.vinculos.red;
+  const valor = Math.min(red.recuperacionTope, n * red.recuperacionPorCercana);
+  return valor ? [{ causa: `Tu gente cercana (${n})`, valor }] : [];
+}
+
+/** C: la soledad pesa. Va al final del cierre de vínculos. */
+function soledad(b: Estado, r: Reglas): void {
+  const so = r.vinculos.soledad;
+  const c = b.crecimiento;
+  c.sinCercanas = cercanas(b, r).length === 0 ? c.sinCercanas + 1 : 0;
+  if (c.sinCercanas === 0) return;
+  if (c.sinCercanas % so.rondas === so.rondas - 1) {
+    anotar(b, 'vinculo', 'aviso_soledad', 'Hace casi un año que no tienes a nadie cerca. Si sigue así, la soledad te va a pesar.');
+  }
+  if (c.sinCercanas % so.rondas === 0) aplicarCambio(b, 'motivacion', so.motivacion, `${c.sinCercanas} trimestres sin nadie cerca`, r);
 }
 
 // ── El vínculo y la variable derivada ───────────────────────────────────────
@@ -276,9 +326,9 @@ export function usarApoyo(b: Estado, o: OpcionPreparada, r: Reglas): void {
 export function cierreDeVinculos(b: Estado, r: Reglas): void {
   if (!conRed(b)) return;
   const v = r.vinculos;
-  const cuidadas = b.plan.cuidar.map((id) => buscarPersona(b, id)).filter((p): p is Persona => !!p && p.estado === 'abierto').slice(0, v.maxCuidar);
-  const horasCada = cuidadas.length ? b.plan.vinculos / cuidadas.length : 0;
-  for (const p of cuidadas) {
+  const cs = cuidadas(b, r);
+  const horasCada = cs.length ? b.plan.vinculos / cs.length : 0;
+  for (const p of cs) {
     if (horasCada >= v.horasPorPersona) {
       p.ultimoContacto = b.ronda;
       if (p.vinculo < v.escala.max) moverVinculo(b, p, v.subePorCuidado, `Le dedicaste tiempo a ${p.nombre}`, r);
@@ -316,6 +366,7 @@ export function cierreDeVinculos(b: Estado, r: Reglas): void {
     }
   }
   sincronizarVinculos(b, 'Tu gente este trimestre', r);
+  soledad(b, r);
 }
 
 /** Hábitos sostenidos y calma: entradas del diario. Va después de los hábitos. */

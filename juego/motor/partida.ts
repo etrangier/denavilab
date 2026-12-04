@@ -25,7 +25,7 @@ import {
   resolverPendientes, revisarConvenio, riesgoParaFuentes, soltarFuentes,
 } from './carrera.ts';
 import {
-  apoyoConPersona, cerrarAnioVida, cierreDeVinculos, conRed, crecimientoInicial, cumpleCondicionPersona, diarioDelCierre,
+  apoyoConPersona, cercanas, cerrarAnioVida, modificadoresDeRed, probRedTeCuida, cierreDeVinculos, conRed, crecimientoInicial, cumpleCondicionPersona, diarioDelCierre,
   factorAfinidad, fracasoGrandeCon, modificadoresDePersona, opcionDeCuidado, pagarCuidado, personaDeApoyo,
   personaDeSituacion, personasIniciales, resolverCuidado, trasOpcionConPersona, usarApoyo, vinculosDerivados,
 } from './vinculos.ts';
@@ -184,6 +184,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   mods.push(...modificadoresDeFormula(e, o, r));
   mods.push(...modificadoresDeEstilo(e, o, r));
   mods.push(...modificadoresDePersona(e, o, r));
+  mods.push(...modificadoresDeRed(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -337,8 +338,32 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
   b.azar = blanco.estado;
   const def = r.riesgo.blancos[blanco.indice]!;
   b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'blanco del riesgo', elegido: def.variable });
-  aplicarEfectos(b, { [def.variable]: r.riesgo.magnitud }, `Evento de riesgo: ${def.causa}`, r);
+  if (!(def.variable === 'salud' && teCuidaTuGente(b, m, def.causa))) {
+    aplicarEfectos(b, { [def.variable]: r.riesgo.magnitud }, `Evento de riesgo: ${def.causa}`, r);
+  }
   riesgoParaFuentes(b, m);
+}
+
+/** Un imprevisto de salud con 2 o más personas cercanas: alguien te cuida (dado propio). */
+function teCuidaTuGente(b: Estado, m: Mundo, causa: string): boolean {
+  const r = m.reglas;
+  const prob = probRedTeCuida(b, r);
+  if (prob <= 0) return false;
+  const quien = cercanas(b, r)[0]!;
+  const t = (m.d100 ?? d100)(b.azar);
+  b.azar = t.estado;
+  const ok = t.valor <= prob;
+  const n = cercanas(b, r).length;
+  b.registro.tiradas.push({
+    ronda: b.ronda, tipo: 'red', etiqueta: 'tu gente te cuida', umbralBase: r.vinculos.red.base,
+    modificadores: n > r.vinculos.red.minCercanas ? [{ causa: `${n} personas cercanas`, valor: prob - r.vinculos.red.base }] : [],
+    umbral: prob, dado: t.valor, resultado: ok ? 'exito' : 'fracaso',
+  });
+  if (ok) {
+    quien.historia.push({ ronda: b.ronda, texto: `Te cuidó en un imprevisto (${causa.toLowerCase()})` });
+    anotar(b, 'vinculo', 'te_cuidaron', `${quien.nombre} te cuidó cuando te enfermaste y te obligó a descansar: no perdiste salud.`);
+  }
+  return ok;
 }
 
 function cerrarRonda(b: Estado, m: Mundo): void {

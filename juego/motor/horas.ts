@@ -10,6 +10,7 @@ import {
 import { periodoDeRonda } from './calendario.ts';
 import { aplicarCambio } from './reglas.ts';
 import type { Aprendizaje, Estado, Plan } from './tipos.ts';
+import { descansoConTuGente } from './vinculos.ts';
 
 const zHoras = z.number().min(0).max(100);
 
@@ -70,8 +71,8 @@ export function cargaSemanal(e: Pick<Estado, 'plan' | 'finanzas' | 'carrera'>, r
   return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + fuentes + publicar + e.finanzas.trimestre.horasOpcion / sem;
 }
 
-export function descanso(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil' | 'carrera'>, r: Reglas): number {
-  return tiempoLibre(e, r) - cargaSemanal(e, r);
+export function descanso(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil' | 'carrera' | 'personas'>, r: Reglas): number {
+  return tiempoLibre(e, r) - cargaSemanal(e, r) + descansoConTuGente(e, r);
 }
 
 /** Lo que el descanso y los vínculos le hacen a la salud y a los vínculos al cierre. */

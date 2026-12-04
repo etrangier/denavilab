@@ -48,7 +48,7 @@ export type Tirada =
     }
   | {
       ronda: number;
-      tipo: 'renovacion' | 'diferido' | 'convenio';
+      tipo: 'renovacion' | 'diferido' | 'convenio' | 'red';
       etiqueta: string;
       umbralBase: number;
       modificadores: Modificador[];
@@ -206,6 +206,8 @@ export type Crecimiento = {
   rachaCalma: number;
   /** Ronda en que procesaste una ruptura o reparación (cuenta doble para tu música). */
   procesado: number | null;
+  /** Trimestres seguidos sin ninguna persona cercana. */
+  sinCercanas: number;
 };
 
 export type Jugada = {
