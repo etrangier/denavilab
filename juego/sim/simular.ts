@@ -8,6 +8,7 @@ import { alerta } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Jugada, Mundo, OpcionPreparada, Plan } from '../motor/tipos.ts';
 import { deudaTotal } from '../motor/finanzas.ts';
+import { identidad, principal } from '../motor/direccion.ts';
 import { HABILIDADES } from '../config/reglas.ts';
 
 export type Politica = { nombre: string; descripcion: string; elegir: (e: Estado, m: Mundo) => Jugada };
@@ -76,6 +77,8 @@ export const POLITICAS: Politica[] = [
     e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 10, difusion: 4, practica: { teclado: 3, teoria: 1, mezcla: 2 }, jornada: 'media' } : undefined),
   conPlan('renunciar', 'Como diez_horas; desde el año 2, renuncia y 35 horas de música', (e) =>
     e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
+  conPlan('explorar', 'Como diez_horas, pero produce y escucha un estilo nuevo desde el inicio', (e) =>
+    e.ronda === 1 ? { ...diezHoras(e), estiloProduccion: 'Estilo nuevo', escucha: { horas: 2, estilo: 'Estilo nuevo' } } : undefined),
   {
     nombre: 'azar',
     descripcion: 'Una opción cualquiera (referencia: jugar sin pensar)',
@@ -128,6 +131,9 @@ export type Resumen = {
   habilidadMedia: number;
   cancionesTerminadas: number;
   tasaMeta: number;
+  /** Proporción de partidas que terminan con cada identidad, y con otro estilo principal. */
+  identidad: Record<string, number>;
+  cambioPrincipal: number;
 };
 
 export function simular(opts: {
@@ -139,7 +145,8 @@ export function simular(opts: {
   const sumaFinal = Object.fromEntries(VARIABLES.map((v) => [v, 0])) as Record<VarId, number>;
   let usosCuerda = 0, eventos = 0, rondasTotales = 0, tiradas = 0, exitos = 0, renovaciones = 0, renovados = 0;
   const etapas: number[] = [];
-  let saldo = 0, deuda = 0, neto = 0, habilidad = 0, canciones = 0, metas = 0;
+  let saldo = 0, deuda = 0, neto = 0, habilidad = 0, canciones = 0, metas = 0, cambios = 0;
+  const identidades: Record<string, number> = {};
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
@@ -157,6 +164,9 @@ export function simular(opts: {
     habilidad += HABILIDADES.reduce((s, h) => s + e.habilidades[h], 0) / HABILIDADES.length;
     canciones += e.cantidades.cancionesTerminadas;
     if (e.meta.lograda) metas++;
+    const id = identidad(e.direccion, m.reglas);
+    identidades[id] = (identidades[id] ?? 0) + 1;
+    if (principal(e.direccion)?.nombre !== perfil.musica.estilos[0]) cambios++;
     usosCuerda += Object.values(e.cuerda.usos).reduce((s, x) => s + (x ?? 0), 0);
     rondasTotales += e.fin ? e.fin.ronda : maxRondas;
     for (const t of e.registro.tiradas) {
@@ -189,5 +199,7 @@ export function simular(opts: {
     habilidadMedia: habilidad / partidas,
     cancionesTerminadas: canciones / partidas,
     tasaMeta: metas / partidas,
+    identidad: Object.fromEntries(Object.entries(identidades).map(([k, v]) => [k, v / partidas])),
+    cambioPrincipal: cambios / partidas,
   };
 }

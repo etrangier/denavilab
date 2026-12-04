@@ -62,5 +62,10 @@ if (values.json) {
     console.log(r.politica.padEnd(15), clp(r.saldoFinal).padStart(13), clp(r.deudaFinal).padStart(14), clp(r.netoMusicalTotal).padStart(13),
       r.habilidadMedia.toFixed(2).padStart(16), r.cancionesTerminadas.toFixed(1).padStart(10), pct(r.tasaMeta).padStart(6));
   }
+  console.log('\nDirección musical al final:');
+  console.log('Política        Dirección clara  Versátil  En búsqueda  Otro estilo principal');
+  for (const r of resumenes) {
+    console.log(r.politica.padEnd(15), pct(r.identidad.clara ?? 0).padStart(15), pct(r.identidad.versatil ?? 0).padStart(9), pct(r.identidad.busqueda ?? 0).padStart(12), pct(r.cambioPrincipal).padStart(22));
+  }
   console.log('\nQué es esto: una simulación de Montecarlo. Repetir el juego miles de veces muestra la distribución de resultados, no un caso suelto.');
 }

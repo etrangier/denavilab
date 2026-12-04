@@ -3,6 +3,7 @@ import { CANTIDADES, HABILIDADES, VARIABLES } from '../config/reglas.ts';
 import { semillaDesdeTexto, siguiente } from './azar.ts';
 import { edadEnRonda, periodoDeRonda } from './calendario.ts';
 import { deudaTotal } from './finanzas.ts';
+import { cabeza, identidad, NOMBRE_IDENTIDAD } from './direccion.ts';
 import type { Estado, Mundo } from './tipos.ts';
 
 const NOMBRE_CANTIDAD = { oyentes: 'Oyentes mensuales', cancionesPublicadas: 'Canciones publicadas', cancionesTerminadas: 'Canciones terminadas' } as const;
@@ -23,6 +24,18 @@ export function epilogo(e: Estado, m: Mundo): string[] {
   const edadFin = edadEnRonda(p.edad, Math.max(1, jugadas), r, p.mesCumpleanos);
   lineas.push(edadFin === p.edad ? `Tenías ${p.edad} años.` : `Partiste a los ${p.edad} años; terminas con ${edadFin}.`);
   lineas.push(`Llegaste a la etapa "${r.etapas[e.etapa]!.nombre}".`);
+  const d = e.direccion;
+  const ini = cabeza(d.historial[0]?.estilos ?? []);
+  const ahora = cabeza(d.estilos);
+  const y = (xs: string[]) => xs.join(' y ');
+  if (ini.length && ahora.length) {
+    lineas.push(y(ini) === y(ahora)
+      ? `Tu música: partiste en ${y(ini)} y ahí seguiste (${NOMBRE_IDENTIDAD[identidad(d, r)]}).`
+      : `Tu música: partiste haciendo ${y(ini)} a los ${p.edad}; terminas, a los ${edadFin}, en ${y(ahora)}.`);
+  }
+  for (const ev of e.registro.eventos.filter((x) => x.tipo === 'musica' && (x.id === 'principal' || x.id === 'estilo_tuyo'))) {
+    lineas.push(`  · ${periodoDeRonda(ev.ronda, r).texto}: ${ev.texto}`);
+  }
   if (e.meta.lograda) lineas.push(`Viviste de la música desde ${periodoDeRonda(e.meta.rondaLograda!, r).texto}.`);
 
   const hitos = Object.entries(e.hitos).sort((a, b) => a[1] - b[1]);
@@ -60,7 +73,9 @@ export function epilogo(e: Estado, m: Mundo): string[] {
     ? 'Lo que aprendiste: ' + aprendiste.map((h) => `${h} ${dec(e.inicio.habilidades[h])} → ${dec(e.habilidades[h])}`).join(', ')
     : 'Lo que aprendiste: tus habilidades quedaron donde estaban.');
 
-  const preguntas = r.finales.preguntas;
+  const pe = r.direccion.preguntasPorEdad;
+  const porEdad = edadFin < 40 ? pe.menos40 : edadFin < 50 ? pe.de40a49 : pe.desde50;
+  const preguntas = porEdad.length ? porEdad : r.finales.preguntas;
   if (preguntas.length) {
     const i = siguiente(semillaDesdeTexto(`${e.semilla}/epilogo`)).valor % preguntas.length;
     lineas.push('');

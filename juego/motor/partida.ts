@@ -2,7 +2,7 @@
 // y devuelve uno nuevo; el anterior no se toca.
 import { derivarValoresIniciales, habilidadesIniciales, oyentesTotales, type Perfil } from '../config/perfil.ts';
 import type { CantidadId, Reglas } from '../config/reglas.ts';
-import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
+import { edadEnRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
   aplicarCambio, aplicarEfectos, apoyoDisponible, calcularUmbral, clasificarTirada, esExito,
@@ -18,6 +18,7 @@ import {
   aprendizajeInicial, costoClases, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
   nivelDe, planInicial, practicar, riesgoDeInvierno, zPlan,
 } from './horas.ts';
+import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
@@ -75,22 +76,10 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
   return prepararRonda(e, m);
 }
 
-/**
- * La dirección musical con que partes: tus estilos, en el orden en que los
- * nombraste (el primero pesa más), y los que estás explorando, más abajo.
- * Por ahora solo se registra; cómo evoluciona está en DISENO_DIRECCION_MUSICAL.md.
- */
-export function direccionInicial(p: Perfil): Estado['direccion'] {
-  const estilos = [
-    ...p.musica.estilos.map((nombre, i) => ({ nombre, afinidad: Math.max(5, 8 - i), desde: 0 })),
-    ...p.musica.explorando.filter((x) => !p.musica.estilos.includes(x)).map((nombre) => ({ nombre, afinidad: 3, desde: 0 })),
-  ];
-  const rumbo = p.musica.direccion ?? null;
-  return { estilos, rumbo, historial: [{ ronda: 0, estilos: estilos.map(({ nombre, afinidad }) => ({ nombre, afinidad })), rumbo }] };
-}
-
 function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   if (e.etapa < s.etapaMin || e.etapa > s.etapaMax) return false;
+  const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
+  if ((s.edadMin !== undefined && edad < s.edadMin) || (s.edadMax !== undefined && edad > s.edadMax)) return false;
   if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
   return s.condiciones.every((c) =>
     (c.min === undefined || e.vars[c.variable] >= c.min) &&
@@ -163,6 +152,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
     const v = modificadorHabilidad(nivel, r);
     if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${Math.floor(nivel)})`, valor: v });
   }
+  mods.push(...modificadoresDeEstilo(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -244,6 +234,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   });
 
   for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
+  if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
     aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r);
@@ -299,7 +290,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   const r = m.reglas;
   // 1. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
   practicar(b, r);
-  frutosDelTrimestre(b, r);
+  evolucionar(b, frutosDelTrimestre(b, r), r);
   efectosDelTiempo(b, r);
   efectosDeHabitos(b, r);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.

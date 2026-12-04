@@ -193,8 +193,8 @@ describe('edad y dirección musical', () => {
     p.musica.explorando = ['French touch'];
     p.musica.direccion = 'Synth pop con voz';
     const e = nuevaPartida(p, 'direccion', mundo());
-    expect(e.direccion.estilos[0]).toEqual({ nombre: p.musica.estilos[0], afinidad: 8, desde: 0 });
-    expect(e.direccion.estilos.at(-1)).toEqual({ nombre: 'French touch', afinidad: 3, desde: 0 });
+    expect(e.direccion.estilos[0]).toEqual({ nombre: p.musica.estilos[0], afinidad: 8, desde: 0, ultima: 0, tuyo: true });
+    expect(e.direccion.estilos.at(-1)).toEqual({ nombre: 'French touch', afinidad: 3, desde: 0, ultima: 0, tuyo: false });
     expect(e.direccion.rumbo).toBe('Synth pop con voz');
     expect(e.direccion.historial).toHaveLength(1);
   });

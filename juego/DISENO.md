@@ -328,3 +328,25 @@ Implementa `DISENO_FINANZAS_Y_HORAS.md` (aprobado). 122 tests.
 - **Media jornada al año 2 quiebra en el 96% de los casos y renunciar en el 69%:** con un sueldo de 1 M y un gasto de 850 mil, la mitad del sueldo no alcanza y la música todavía no paga.
 - **"Diez horas" sube la habilidad media de 2,6 a 4,9** y termina unas 48 canciones, sin más Game Over que la política cuidadosa.
 - **El ingreso musical es casi cero en todas las políticas**: el catálogo provisional no tiene opciones que paguen. Nadie llega a la meta. La escalera de situaciones (con cachés, fondos y clases que paguen) es lo que falta. No hay ninguna canción publicada nueva: falta la mecánica de publicar.
+
+---
+
+## 17. Dirección musical (2026-12-03)
+
+Implementa `DISENO_DIRECCION_MUSICAL.md` (aprobado). 139 tests.
+
+- **Afinidad por estilo:**
+  - Producir: +0,5 por canción terminada en el estilo del plan.
+  - Escuchar con atención: +0,25 cada 10 horas; además enseña teoría.
+  - Opciones con estilo: +0,25.
+  - Olvido: −0,25 por ronda después de 4 rondas sin tocar el estilo, sin bajar de 1.
+- **Estilos nuevos:** entran en exploración y pasan a ser tuyos al llegar a 5.
+- **Identidad** (clara, versátil o en búsqueda): da +3 a las opciones del estilo principal o a las opciones versátiles. La afinidad modifica la probabilidad de las opciones con estilo en (afinidad − 5) × 1.
+- **Edad:** las situaciones pueden tener `edadMin` y `edadMax`; el epílogo elige la pregunta según la edad.
+- **Relato:** cada diciembre, una línea sobre tu año musical; el epílogo cuenta de dónde partiste y dónde terminas, con los cambios de estilo principal.
+
+**Simulación** (200 partidas por política, 10 años):
+- Las políticas que solo producen su estilo principal terminan el 100% con **dirección clara**: el principal sube a 10 y lo demás se olvida hasta 1.
+- **"Explorar"** (producir y escuchar un estilo nuevo) cambia de estilo principal en el 97,5% de las partidas.
+- **Ser versátil cuesta un esfuerzo deliberado**, que es lo que se buscaba. Si se siente muy duro, el olvido (−0,25) es el parámetro a ajustar.
+- El catálogo provisional todavía no tiene opciones con estilo: el bono de identidad recién va a pesar con la escalera de situaciones.

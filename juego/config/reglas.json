@@ -479,6 +479,60 @@
       "clpPorUsd"
     ]
   },
+  "direccion": {
+    "porCancion": 0.5,
+    "escuchaHoras": 10,
+    "porEscucha": 0.25,
+    "porOpcion": 0.25,
+    "olvidoTrasRondas": 4,
+    "olvidoPorRonda": 0.25,
+    "piso": 1,
+    "pasaATuyo": 5,
+    "afinidadNuevo": 2,
+    "claraMin": 7,
+    "claraOtrosMin": 6,
+    "claraOtros": 1,
+    "versatilMin": 5,
+    "versatilCantidad": 4,
+    "bonoIdentidad": 3,
+    "nivelMedio": 5,
+    "porNivel": 1,
+    "estilosSugeridos": [
+      "Electrónica",
+      "Synth pop",
+      "Indie",
+      "Ambient",
+      "House",
+      "Techno",
+      "French touch",
+      "Hip hop",
+      "Trap",
+      "Pop",
+      "Rock",
+      "Folk",
+      "Cumbia",
+      "Música chilena de raíz",
+      "Jazz",
+      "Instrumental",
+      "Lo-fi",
+      "Bandas sonoras"
+    ],
+    "preguntasPorEdad": {
+      "menos40": [
+        "¿Qué parte de este camino quieres que siga contigo a los 50?",
+        "¿Qué sonido tuyo todavía no te atreves a mostrar?"
+      ],
+      "de40a49": [
+        "¿Qué le dirías a quien eras cuando empezaste a hacer música?",
+        "¿Qué estilo dejaste en el camino y por qué?",
+        "¿A quién le podrías enseñar lo que aprendiste?"
+      ],
+      "desde50": [
+        "¿Qué música quieres dejar hecha?",
+        "¿Qué te sigue sorprendiendo de hacer música a esta edad?"
+      ]
+    }
+  },
   "dificultades": {
     "suave": {
       "penalizacionRacha": -3,

@@ -21,6 +21,8 @@ export const zPlan = z.object({
   habitos: z.array(zHabitoId).default([]).transform((xs) => HABITOS.filter((h) => xs.includes(h))),
   modos: z.partialRecord(zHabilidadId, zModoAprendizaje).default({}),
   jornada: z.enum(JORNADAS).default('completa'),
+  estiloProduccion: z.string().trim().min(1).optional(),
+  escucha: z.object({ horas: zHoras.default(0), estilo: z.string().trim().min(1).optional() }).prefault({}),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */
@@ -48,7 +50,7 @@ export function tiempoLibre(e: Pick<Estado, 'finanzas' | 'plan' | 'perfil'>, r: 
 }
 
 export function horasMusica(plan: Plan): number {
-  return Object.values(plan.practica).reduce((s, x) => s + (x ?? 0), 0) + plan.produccion + plan.difusion;
+  return Object.values(plan.practica).reduce((s, x) => s + (x ?? 0), 0) + plan.produccion + plan.difusion + plan.escucha.horas;
 }
 
 export function horasHabitos(plan: Plan, r: Reglas): number {
@@ -117,6 +119,8 @@ export function horasDelTrimestre(b: Estado, r: Reglas): Partial<Record<Habilida
   sumar('produccion', b.plan.produccion * sem * haciendo);
   sumar('mezcla', b.plan.produccion * sem * haciendo);
   sumar('difusion', b.plan.difusion * sem);
+  // Escuchar con atención enseña teoría, a la mitad.
+  sumar('teoria', b.plan.escucha.horas * sem * haciendo);
   const t = b.finanzas.trimestre;
   if (t.horasOpcion > 0 && t.habilidadOpcion) {
     for (const id of componentes(t.habilidadOpcion)) sumar(id, t.horasOpcion * haciendo);
@@ -162,8 +166,8 @@ export function costoClases(plan: Plan, r: Reglas): number {
   return n * r.aprendizaje.claseMensual * r.calendario.mesesPorRonda;
 }
 
-/** Producción → canciones terminadas; difusión → oyentes (si tienes algo publicado). */
-export function frutosDelTrimestre(b: Estado, r: Reglas): void {
+/** Producción → canciones terminadas; difusión → oyentes (si tienes algo publicado). Devuelve las canciones terminadas. */
+export function frutosDelTrimestre(b: Estado, r: Reglas): number {
   const sem = r.horas.semanasPorRonda;
   const a = b.aprendizaje;
   a.restoProduccion += b.plan.produccion * sem;
@@ -181,6 +185,7 @@ export function frutosDelTrimestre(b: Estado, r: Reglas): void {
       b.cantidades.oyentes += oyentes;
     }
   }
+  return canciones;
 }
 
 // ── Hábitos y salud ─────────────────────────────────────────────────────────

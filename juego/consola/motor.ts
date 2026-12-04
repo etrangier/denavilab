@@ -10,6 +10,7 @@ import { HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type Habi
 import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } from '../motor/finanzas.ts';
 import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
 import { edadEnRonda } from '../motor/calendario.ts';
+import { identidad, NOMBRE_IDENTIDAD, principal as estiloPrincipal } from '../motor/direccion.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
@@ -80,7 +81,8 @@ async function crearPersona(): Promise<Perfil> {
   console.log('\nConocimiento musical, de 0 (nada) a 10 (profesional):');
   const conocimiento: Partial<Record<(typeof HABILIDADES)[number], number>> = {};
   for (const h of HABILIDADES) conocimiento[h] = await numero(`  ${h}`, ej.musica.conocimiento[h] ?? 0, 0, 10);
-  const estilos = lista(await preguntar('Estilos y géneros que te mueven (separados por coma)', ej.musica.estilos.join(', ')));
+  console.log(`\nEstilos (texto libre). Algunos para inspirarte: ${mundoPorDefecto().reglas.direccion.estilosSugeridos.join(', ')}.`);
+  const estilos = lista(await preguntar('Estilos y géneros que te mueven, del más tuyo al menos (separados por coma)', ej.musica.estilos.join(', ')));
   const explorando = lista(await preguntar('Estilos que estás probando (separados por coma; Enter si ninguno)', ''));
   const direccion = await preguntar('Hacia dónde quieres llevar tu música, en una frase (Enter para saltar)', '');
   const referentes = lista(await preguntar('Referentes (separados por coma)', ej.musica.referentes.join(', ')));
@@ -152,6 +154,10 @@ function mostrarPlan(e: Estado, m: Mundo): void {
   console.log(`Semana   libres ${dec(tiempoLibre(e, r))} h → música ${dec(horasMusica(p))} h [producir ${p.produccion}, difundir ${p.difusion}${practica.length ? ', practicar: ' + practica.join(', ') : ''}] · vínculos ${p.vinculos} h · hábitos ${dec(horasHabitos(p, r))} h · descanso ${dec(descanso(e, r))} h`);
   console.log(`         hábitos: ${p.habitos.map((x) => r.habitos.nombres[x]).join(', ') || 'ninguno'}`);
   console.log('Habilidades ' + HABILIDADES.map((h) => `${h} ${dec(e.habilidades[h])}`).join(' · ') + ` · sonido ${dec(nivelDe(e, 'sonido', r))} · voz ${dec(nivelDe(e, 'voz', r))}`);
+  const d = e.direccion;
+  const orden = [...d.estilos].sort((a, b) => b.afinidad - a.afinidad);
+  console.log(`Tu música (${NOMBRE_IDENTIDAD[identidad(d, r)]}) ` + orden.map((x) => `${x.nombre} ${dec(x.afinidad)}${x.tuyo ? '' : ' (explorando)'}`).join(' · '));
+  console.log(`         produces ${p.estiloProduccion ?? estiloPrincipal(d)?.nombre ?? '—'}` + (p.escucha.horas > 0 && p.escucha.estilo ? ` · escuchas ${p.escucha.estilo} ${p.escucha.horas} h` : '') + (d.rumbo ? ` · rumbo: "${d.rumbo}"` : ''));
 }
 
 async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
@@ -170,6 +176,11 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   p.vinculos = await numero('Horas para tu gente', p.vinculos, 0, 80);
   p.habitos = lista(await preguntar(`Hábitos que sostienes (${HABITOS.join(', ')})`, p.habitos.join(', ')))
     .filter((h): h is HabitoId => (HABITOS as readonly string[]).includes(h));
+  const ppal = estiloPrincipal(e.direccion)?.nombre ?? '';
+  const prod = await preguntar('Estilo en que produces (uno nuevo entra a explorar)', p.estiloProduccion ?? ppal);
+  if (prod && prod !== ppal) p.estiloProduccion = prod; else delete p.estiloProduccion;
+  p.escucha.horas = await numero('Horas para escuchar con atención (discos, referentes, análisis)', p.escucha.horas, 0, 40);
+  if (p.escucha.horas > 0) p.escucha.estilo = await preguntar('  ¿Qué estilo escuchas?', p.escucha.estilo ?? ppal);
   if (e.finanzas.empleo === 'empleado') p.jornada = await opcionDe('Jornada (renuncia no se deshace)', JORNADAS, p.jornada);
   const prueba = { ...e, plan: p };
   console.log(`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana.`);

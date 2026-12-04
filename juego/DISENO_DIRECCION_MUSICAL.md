@@ -1,6 +1,6 @@
 # DISENO_DIRECCION_MUSICAL.md — Propuesta
 
-Versión 0.2 · 2026-12-03 · **Para aprobar.** Pedido del dueño: que el juego siga la **evolución musical** del jugador, que también **envejece**, y que el relato cuente sus **gustos y su dirección musical**. Las marcas **[DECIDIR]** están reunidas en §8, cada una con una recomendación.
+Versión 0.2 · 2026-12-03 · **Aprobada el 2026-12-03** (las 5 decisiones de §8). Pedido del dueño: que el juego siga la **evolución musical** del jugador, que también **envejece**, y que el relato cuente sus **gustos y su dirección musical**. Las marcas **[DECIDIR]** están reunidas en §8, cada una con una recomendación.
 
 ---
 

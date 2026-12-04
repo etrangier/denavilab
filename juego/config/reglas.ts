@@ -368,6 +368,49 @@ export const zReglas = z.object({
     rondas75: z.number().int().default(2),
     sinVerificar: z.array(z.string()).default(['reproduccionesPorOyenteMes', 'usdPorReproduccion', 'clpPorUsd']),
   }).prefault({}),
+  // ── Dirección musical (DISENO_DIRECCION_MUSICAL.md) ────────────────────────
+  direccion: z.object({
+    porCancion: z.number().default(0.5),
+    escuchaHoras: z.number().default(10),
+    porEscucha: z.number().default(0.25),
+    porOpcion: z.number().default(0.25),
+    olvidoTrasRondas: z.number().int().default(4),
+    olvidoPorRonda: z.number().default(0.25),
+    piso: z.number().default(1),
+    // Un estilo en exploración pasa a ser tuyo al llegar aquí.
+    pasaATuyo: z.number().default(5),
+    afinidadNuevo: z.number().default(2),
+    // Identidad: clara si el principal tiene `claraMin` o más y como máximo `claraOtros` estilos más tienen `claraOtrosMin`;
+    // versátil si `versatilCantidad` o más estilos tienen `versatilMin`.
+    claraMin: z.number().default(7),
+    claraOtrosMin: z.number().default(6),
+    claraOtros: z.number().int().default(1),
+    versatilMin: z.number().default(5),
+    versatilCantidad: z.number().int().default(4),
+    bonoIdentidad: z.number().int().default(3),
+    // Modificador por afinidad con el estilo de una opción: (afinidad − nivelMedio) × porNivel.
+    nivelMedio: z.number().default(5),
+    porNivel: z.number().default(1),
+    estilosSugeridos: z.array(z.string()).default([
+      'Electrónica', 'Synth pop', 'Indie', 'Ambient', 'House', 'Techno', 'French touch', 'Hip hop', 'Trap',
+      'Pop', 'Rock', 'Folk', 'Cumbia', 'Música chilena de raíz', 'Jazz', 'Instrumental', 'Lo-fi', 'Bandas sonoras',
+    ]),
+    preguntasPorEdad: z.object({
+      menos40: z.array(z.string()).default([
+        '¿Qué parte de este camino quieres que siga contigo a los 50?',
+        '¿Qué sonido tuyo todavía no te atreves a mostrar?',
+      ]),
+      de40a49: z.array(z.string()).default([
+        '¿Qué le dirías a quien eras cuando empezaste a hacer música?',
+        '¿Qué estilo dejaste en el camino y por qué?',
+        '¿A quién le podrías enseñar lo que aprendiste?',
+      ]),
+      desde50: z.array(z.string()).default([
+        '¿Qué música quieres dejar hecha?',
+        '¿Qué te sigue sorprendiendo de hacer música a esta edad?',
+      ]),
+    }).prefault({}),
+  }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),
     realista: zDificultad.default({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaRondas: 3 }),

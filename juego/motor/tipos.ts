@@ -85,6 +85,10 @@ export type OpcionPreparada = {
   horas?: number;
   /** Opciones que arma el motor con efectos propios. */
   especial?: 'buscar_trabajo';
+  /** Estilo de la opción: tu afinidad la modifica. */
+  estilo?: string;
+  /** Encargos, clases, producir a otros: premia la identidad versátil. */
+  versatil?: boolean;
   origen: OrigenOpcion;
 };
 
@@ -106,6 +110,10 @@ export type Plan = {
   /** Cómo aprendes cada habilidad (a tu pinta si no se dice). */
   modos: Partial<Record<HabilidadId, ModoAprendizaje>>;
   jornada: Jornada;
+  /** En qué estilo produces (si no se dice, tu estilo principal). */
+  estiloProduccion?: string;
+  /** Escuchar con atención: horas por semana y estilo. */
+  escucha: { horas: number; estilo?: string };
 };
 
 export type Jugada = {
@@ -148,11 +156,28 @@ export type Finanzas = {
   historial: { ronda: number; ingresoMusical: number; gastoMusical: number; neto: number; gastoMensual: number; gastoTrimestre: number; saldo: number; deuda: number }[];
 };
 
+export type Estilo = {
+  nombre: string;
+  afinidad: number;
+  /** Ronda en que entró a tu música (0 = ya lo traías). */
+  desde: number;
+  /** Última ronda en que lo tocaste (producir, escuchar, una opción). */
+  ultima: number;
+  /** false = lo estás explorando todavía. */
+  tuyo: boolean;
+};
+
+export type Identidad = 'clara' | 'versatil' | 'busqueda';
+
 export type Direccion = {
-  estilos: { nombre: string; afinidad: number; desde: number }[];
+  estilos: Estilo[];
   rumbo: string | null;
   /** Foto de los estilos cada vez que cambian, para contar la evolución en el epílogo. */
   historial: { ronda: number; estilos: { nombre: string; afinidad: number }[]; rumbo: string | null }[];
+  /** Canciones terminadas por estilo en el año en curso (se reinicia cada diciembre). */
+  anio: Record<string, number>;
+  /** Horas de escucha que quedaron a medio camino. */
+  restoEscucha: number;
 };
 
 export type Aprendizaje = {
@@ -172,7 +197,7 @@ export type Fin =
 /** Hechos de la historia (hitos, etapas, renovaciones, finales): la semilla de la crónica. */
 export type Evento = {
   ronda: number;
-  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion';
+  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica';
   id: string;
   texto: string;
 };

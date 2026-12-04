@@ -25,6 +25,10 @@ export const zOpcion = z.object({
   ingreso: z.number().int().min(0).optional(),
   // Horas que toma en el trimestre.
   horas: z.number().int().min(0).optional(),
+  // Estilo de la opción (texto libre): tu afinidad con él la modifica.
+  estilo: z.string().optional(),
+  // Encargos, clases, producir a otros: premia la identidad versátil.
+  versatil: z.boolean().optional(),
   // Hitos que marca: al elegirla (pase lo que pase) o solo si sale bien.
   hitos: z.object({
     alElegir: z.array(z.string()).default([]),
@@ -55,6 +59,9 @@ export const zSituacion = z.object({
   // Etapas de la carrera en que puede aparecer (0 = Maquetas).
   etapaMin: z.number().int().min(0).default(0),
   etapaMax: z.number().int().min(0).default(99),
+  // Edad en que puede aparecer (con los años se abren otras puertas).
+  edadMin: z.number().int().min(0).optional(),
+  edadMax: z.number().int().min(0).optional(),
   // Meses (1–12) en que puede aparecer; vacío = todo el año. Para convocatorias con fecha.
   meses: z.array(z.number().int().min(1).max(12)).default([]),
   opciones: z.array(zOpcion).length(4),
