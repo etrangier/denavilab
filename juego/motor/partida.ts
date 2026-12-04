@@ -6,10 +6,19 @@ import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
   aplicarCambio, aplicarEfectos, apoyoDisponible, calcularUmbral, clasificarTirada, esExito,
-  inversionMaxima, modificadorHabilidad, modificadorInversion, motivacionPorFracaso,
+  modificadorHabilidad, modificadorInversion, motivacionPorFracaso,
   probabilidadRiesgo, rachaActiva, reglasDeDificultad, variableEnCero, criticasEnRojo,
 } from './reglas.ts';
-import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, SituacionPreparada } from './tipos.ts';
+import {
+  cajaDerivada, deudaTotal, finanzasIniciales, flujoDelTrimestre, gastarEnMusica, gastoMensual,
+  ingresarDeMusica, inversionMaxima, liquidarTrimestre, metaCubrePorDefecto, pesosPorPuntoInversion,
+  sincronizarCaja, streamingTrimestre,
+} from './finanzas.ts';
+import {
+  aprendizajeInicial, costoClases, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
+  nivelDe, planInicial, practicar, riesgoDeInvierno, zPlan,
+} from './horas.ts';
+import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
 export const PAUSA = 'pausa';
@@ -23,9 +32,14 @@ function cantidadesIniciales(p: Perfil): Record<CantidadId, number> {
 }
 
 export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado {
-  const vars = derivarValoresIniciales(perfil, m.reglas.derivacion);
+  const r = m.reglas;
+  const finanzas = finanzasIniciales(perfil, r);
+  const vars = { ...derivarValoresIniciales(perfil, r.derivacion), caja: cajaDerivada(finanzas, r) };
   const habilidades = habilidadesIniciales(perfil);
   const cantidades = cantidadesIniciales(perfil);
+  const plan = planInicial(perfil);
+  // Los hábitos que ya traes cuentan como sostenidos: dejarlos también cuesta.
+  const rondasHabitos = Object.fromEntries(plan.habitos.map((h) => [h, r.habitos.abandonoTrasRondas]));
   const e: Estado = {
     version: 1,
     semilla,
@@ -36,7 +50,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     cantidades,
     etapa: 0,
     hitos: {},
-    inicio: structuredClone({ vars, habilidades, cantidades }),
+    inicio: structuredClone({ vars, habilidades, cantidades, pesos: finanzas.pesos, deuda: deudaTotal(finanzas) }),
     azar: semillaDesdeTexto(semilla),
     fracasosSeguidos: 0,
     cuerda: { usos: {}, activas: [], recuperacionPendiente: [] },
@@ -46,12 +60,16 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     situacion: null,
     fin: null,
     jugadas: [],
-    registro: { tiradas: [], cambios: [], eventos: [] },
+    finanzas,
+    plan,
+    habitos: { rondas: rondasHabitos, rachaBuena: 0 },
+    aprendizaje: aprendizajeInicial(habilidades),
+    registro: { tiradas: [], cambios: [], eventos: [], pesos: [] },
   };
   // Lo que ya traías antes de empezar cuenta como hito, pero sin sumar reputación:
   // la reputación inicial ya sale de tus oyentes.
-  if (cantidades.cancionesPublicadas > 0) marcarHito(e, 'primer_tema_publicado', m.reglas, false);
-  revisarUmbrales(e, m.reglas, false);
+  if (cantidades.cancionesPublicadas > 0) marcarHito(e, 'primer_tema_publicado', m.reglas, false, true);
+  revisarUmbrales(e, m.reglas, false, true);
   avanzarEtapas(e, m.reglas);
   return prepararRonda(e, m);
 }
@@ -90,6 +108,18 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   }
   b.cuerda.recuperacionPendiente = [];
 
+  // Sin trabajo: cada ronda puedes buscar uno.
+  const f = b.finanzas;
+  if (f.empleo !== 'empleado' && f.sueldo > 0) {
+    const em = r.empleo;
+    const prob = Math.round(em.buscarBase + (b.vars.trabajo - 5) * em.buscarPorNivelTrabajo + (b.vars.credibilidad - 5) * em.buscarPorNivelCredibilidad);
+    opciones.push({
+      id: 'buscar_trabajo', texto: 'Buscas trabajo en serio: postulas, llamas, vas a entrevistas',
+      prob: Math.min(99, Math.max(1, prob)), costo: {}, exito: em.buscarExito, fracaso: {},
+      horas: em.buscarHoras, especial: 'buscar_trabajo', origen: 'recuperacion',
+    });
+  }
+
   if (apoyoDisponible(b, r)) {
     const a = elegirPonderado(b.azar, m.redes.apoyo.map(() => 1));
     b.azar = a.estado;
@@ -114,8 +144,9 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
     mods.push({ causa: `Racha de ${e.fracasosSeguidos} fracasos seguidos`, valor: reglasDeDificultad(r).penalizacionRacha });
   }
   if (o.habilidad) {
-    const v = modificadorHabilidad(e.habilidades[o.habilidad], r);
-    if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${e.habilidades[o.habilidad]})`, valor: v });
+    const nivel = nivelDe(e, o.habilidad, r);
+    const v = modificadorHabilidad(nivel, r);
+    if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${Math.floor(nivel)})`, valor: v });
   }
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
@@ -134,7 +165,8 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   if (estado.fin) throw new JugadaInvalida('La partida terminó.');
   if (!estado.situacion) throw new JugadaInvalida('No hay situación preparada.');
   const b = structuredClone(estado);
-  b.jugadas.push({ ...jugada });
+  b.jugadas.push(structuredClone(jugada));
+  if (jugada.plan) cambiarPlan(b, jugada.plan, m);
 
   if (jugada.opcion === PAUSA) {
     if (jugada.inversion !== 0) throw new JugadaInvalida('En la pausa no se invierte.');
@@ -142,7 +174,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   } else {
     const o = b.situacion!.opciones.find((x) => x.id === jugada.opcion);
     if (!o) throw new JugadaInvalida(`No existe la opción "${jugada.opcion}".`);
-    const max = inversionMaxima(b.vars, r, o.costo);
+    const max = inversionMaxima(b, o, r);
     if (!Number.isInteger(jugada.inversion) || jugada.inversion < 0 || jugada.inversion > max) {
       throw new JugadaInvalida(`Inversión fuera de rango (máximo ${max} para esta opción).`);
     }
@@ -154,11 +186,38 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   return b.fin ? b : prepararRonda(b, m);
 }
 
+export class PlanInvalido extends JugadaInvalida {}
+
+/** Cambia el plan semanal. La jornada tiene consecuencias: media jornada o renuncia. */
+function cambiarPlan(b: Estado, nuevo: Plan, m: Mundo): void {
+  const r = m.reglas;
+  const res = zPlan.safeParse(nuevo);
+  if (!res.success) throw new PlanInvalido(`Plan inválido: ${res.error.issues[0]?.message ?? ''}`);
+  const plan = res.data as Plan;
+  const antes = b.plan.jornada;
+  b.plan = plan;
+  if (b.finanzas.empleo !== 'empleado' || plan.jornada === antes) return;
+  if (plan.jornada === 'renuncia') {
+    b.finanzas.empleo = 'renunciado';
+    anotar(b, 'trabajo', 'renuncia', 'Renunciaste a tu trabajo para dedicarte a la música.');
+  } else if (plan.jornada === 'media') {
+    aplicarEfectos(b, r.empleo.mediaJornada, 'Pasaste a media jornada', r);
+    anotar(b, 'trabajo', 'media_jornada', 'Pasaste a media jornada: la mitad del sueldo y de las horas.');
+  } else {
+    anotar(b, 'trabajo', 'jornada_completa', 'Volviste a jornada completa.');
+  }
+}
+
 function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mundo): void {
   const r = m.reglas;
   const mods = modificadoresDe(b, o, inversion, m); // se calculan antes de pagar costos
-  if (inversion > 0) aplicarCambio(b, r.inversion.variable, -inversion, 'Inversión personal', r);
+  if (inversion > 0) gastarEnMusica(b, inversion * pesosPorPuntoInversion(b, r), `Inversión personal (${inversion})`, r);
+  gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r);
+  if (o.horas) {
+    b.finanzas.trimestre.horasOpcion += o.horas;
+    if (o.habilidad) b.finanzas.trimestre.habilidadOpcion = o.habilidad;
+  }
 
   const umbral = calcularUmbral(o.prob, mods, r);
   const tirada = (m.d100 ?? d100)(b.azar);
@@ -177,6 +236,13 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
       b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
     }
     for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
+    ingresarDeMusica(b, o.ingreso ?? 0, `Ingreso: ${o.texto}`, r);
+    if (o.especial === 'buscar_trabajo') {
+      b.finanzas.empleo = 'empleado';
+      b.finanzas.cesantiaRondas = 0;
+      b.plan.jornada = 'completa';
+      anotar(b, 'trabajo', 'nuevo_trabajo', 'Encontraste trabajo: vuelve el sueldo.');
+    }
     if (res === 'exito_grande') aplicarEfectos(b, o.exitoGrande ?? r.exitoGrandeExtra, 'Éxito grande', r);
   } else {
     b.fracasosSeguidos += 1;
@@ -194,12 +260,13 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
 function eventoDeRiesgo(b: Estado, m: Mundo): void {
   const r = m.reglas;
   const rojas = criticasEnRojo(b.vars, r);
-  const prob = probabilidadRiesgo(b.vars, r);
+  const invierno = riesgoDeInvierno(b, r);
+  const prob = Math.min(r.riesgo.tope, probabilidadRiesgo(b.vars, r) + invierno);
   const t = (m.d100 ?? d100)(b.azar);
   b.azar = t.estado;
-  const mods: Modificador[] = rojas.length > 0
-    ? [{ causa: `Variables críticas en rojo: ${rojas.join(', ')}`, valor: prob - r.riesgo.base }]
-    : [];
+  const mods: Modificador[] = [];
+  if (rojas.length > 0) mods.push({ causa: `Variables críticas en rojo: ${rojas.join(', ')}`, valor: probabilidadRiesgo(b.vars, r) - r.riesgo.base });
+  if (invierno > 0) mods.push({ causa: 'Invierno sin moverte', valor: invierno });
   const hay = t.valor <= prob;
   b.registro.tiradas.push({
     ronda: b.ronda, tipo: 'riesgo', etiqueta: 'evento de riesgo', umbral: prob,
@@ -210,16 +277,31 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
   b.azar = blanco.estado;
   const def = r.riesgo.blancos[blanco.indice]!;
   b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'blanco del riesgo', elegido: def.variable });
-  aplicarCambio(b, def.variable, r.riesgo.magnitud, `Evento de riesgo: ${def.causa}`, r);
+  aplicarEfectos(b, { [def.variable]: r.riesgo.magnitud }, `Evento de riesgo: ${def.causa}`, r);
 }
 
 function cerrarRonda(b: Estado, m: Mundo): void {
   const r = m.reglas;
+  // 1. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
+  practicar(b, r);
+  frutosDelTrimestre(b, r);
+  efectosDelTiempo(b, r);
+  efectosDeHabitos(b, r);
+  // 2. Los pesos: clases, streaming y el libro de los tres meses.
+  gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
+  ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);
+  for (const d of liquidarTrimestre(b, r)) {
+    anotar(b, 'deuda', d.id, `Pagaste la última cuota: ${d.nombre}.`);
+  }
+  if (b.inicio.deuda > 0 && b.finanzas.deudas.length === 0) marcarHito(b, 'libre_de_deuda', r, false);
+  b.finanzas.flujo = flujoDelTrimestre(b.finanzas, r);
+  sincronizarCaja(b, 'Cierre del trimestre: tu colchón y tu flujo', r);
+  registrarTrimestre(b, r);
   revisarUmbrales(b, r);
-  if (tocaRenovacion(b.ronda, r) && r.renovacion.aplicaA.includes(b.perfil.trabajo.tipoContrato)) {
+  if (tocaRenovacion(b.ronda, r) && r.renovacion.aplicaA.includes(b.perfil.trabajo.tipoContrato) && b.finanzas.empleo === 'empleado') {
     renovarContrato(b, m);
   }
-  const cubre = m.metaCubre?.(b) ?? false;
+  const cubre = (m.metaCubre ?? metaCubrePorDefecto)(b);
   b.meta.rondasCubiertas = cubre ? b.meta.rondasCubiertas + 1 : 0;
   if (!b.meta.lograda && b.meta.rondasCubiertas >= r.meta.rondasSeguidas) {
     b.meta.lograda = true;
@@ -228,7 +310,9 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     b.etapa = r.etapas.length - 1;
   }
   avanzarEtapas(b, r);
-  const cero = variableEnCero(b.vars, r);
+  let cero = variableEnCero(b.vars, r);
+  // "Sin red" es perder el trabajo sin un ingreso musical que lo cubra.
+  if (cero === 'trabajo' && cubre) cero = null;
   if (cero) {
     const final = r.finales.game_over[cero] ?? 'Game Over';
     const texto = r.variables[cero].siLlegaACero ?? `${cero} llegó a 0.`;
@@ -238,6 +322,25 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     return;
   }
   b.ronda += 1;
+  b.finanzas.trimestre = { pesosInicio: b.finanzas.pesos, ingresoMusical: 0, gastoMusical: 0, horasOpcion: 0 };
+}
+
+/** Guarda el resumen del trimestre y revisa los hitos de ingreso. */
+function registrarTrimestre(b: Estado, r: Reglas): void {
+  const f = b.finanzas;
+  const g = gastoMensual(f);
+  const gastoTrimestre = g * r.calendario.mesesPorRonda;
+  const neto = f.trimestre.ingresoMusical - f.trimestre.gastoMusical;
+  f.historial.push({
+    ronda: b.ronda, ingresoMusical: f.trimestre.ingresoMusical, gastoMusical: f.trimestre.gastoMusical,
+    neto, gastoMensual: g, gastoTrimestre, saldo: f.pesos, deuda: deudaTotal(f),
+  });
+  const ing = r.ingresos;
+  if (gastoTrimestre > 0 && neto >= ing.corte25 * gastoTrimestre) marcarHito(b, 'ingreso_25', r);
+  const ultimas = f.historial.slice(-ing.rondas75);
+  if (ultimas.length === ing.rondas75 && ultimas.every((h) => h.gastoTrimestre > 0 && h.neto >= ing.corte75 * h.gastoTrimestre)) {
+    marcarHito(b, 'ingreso_75_dos_rondas', r);
+  }
 }
 
 function anotar(b: Estado, tipo: Evento['tipo'], id: string, texto: string): void {
@@ -245,11 +348,11 @@ function anotar(b: Estado, tipo: Evento['tipo'], id: string, texto: string): voi
 }
 
 /** Marca un hito (una sola vez). Por defecto suma reputación: la reputación sube solo con hitos. */
-export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = true): void {
+export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = true, inicial = false): void {
   if (id in b.hitos) return;
   const def = r.hitos.find((h) => h.id === id);
   if (!def) throw new Error(`Hito desconocido: ${id}`);
-  b.hitos[id] = b.ronda === 1 && !sumaReputacion ? 0 : b.ronda;
+  b.hitos[id] = inicial ? 0 : b.ronda;
   anotar(b, 'hito', id, def.nombre);
   if (sumaReputacion && r.reputacionPorHito !== 0) {
     aplicarCambio(b, 'reputacion', r.reputacionPorHito, `Hito: ${def.nombre}`, r);
@@ -257,10 +360,10 @@ export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = tr
 }
 
 /** Hitos de umbral: se cumplen solos al llegar a la cantidad. */
-export function revisarUmbrales(b: Estado, r: Reglas, sumaReputacion = true): void {
+export function revisarUmbrales(b: Estado, r: Reglas, sumaReputacion = true, inicial = false): void {
   for (const h of r.hitos) {
     if (h.tipo !== 'umbral' || !h.cantidad || h.min === undefined) continue;
-    if (b.cantidades[h.cantidad] >= h.min) marcarHito(b, h.id, r, sumaReputacion);
+    if (b.cantidades[h.cantidad] >= h.min) marcarHito(b, h.id, r, sumaReputacion, inicial);
   }
 }
 
@@ -299,8 +402,9 @@ function renovarContrato(b: Estado, m: Mundo): void {
   } else {
     aplicarEfectos(b, rn.fracaso, `No te renovaron el contrato (${anio})`, r);
     anotar(b, 'renovacion', 'no_renovado', `No te renovaron el contrato para ${anio}. Quedas buscando trabajo.`);
-    // La ronda siguiente trae la opción de buscar trabajo (recuperación de 55% o más).
-    if (!b.cuerda.recuperacionPendiente.includes('trabajo')) b.cuerda.recuperacionPendiente.push('trabajo');
+    // Desde la ronda siguiente no hay sueldo: cesantía parcial por un tiempo y la opción de buscar trabajo.
+    b.finanzas.empleo = 'cesante';
+    b.finanzas.cesantiaRondas = r.empleo.cesantiaRondas;
   }
 }
 

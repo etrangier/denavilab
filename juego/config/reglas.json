@@ -112,10 +112,9 @@
     "fracasosSeguidos": 3
   },
   "inversion": {
-    "variable": "caja",
     "porPunto": 10,
     "maximo": 3,
-    "piso": 1
+    "fraccionSueldoPorPunto": 0.05
   },
   "habilidad": {
     "nivelMedio": 5,
@@ -130,38 +129,6 @@
     "rondasSeguidas": 4
   },
   "derivacion": {
-    "cajaPorColchon": [
-      {
-        "hastaMeses": -12,
-        "caja": 1
-      },
-      {
-        "hastaMeses": -6,
-        "caja": 2
-      },
-      {
-        "hastaMeses": -3,
-        "caja": 3
-      },
-      {
-        "hastaMeses": 0,
-        "caja": 4
-      },
-      {
-        "hastaMeses": 3,
-        "caja": 5
-      },
-      {
-        "hastaMeses": 6,
-        "caja": 6
-      },
-      {
-        "hastaMeses": 12,
-        "caja": 7
-      }
-    ],
-    "cajaSobreTramos": 8,
-    "cajaSinIngreso": 2,
     "trabajoPorContrato": {
       "indefinido": 7,
       "plazo_fijo_anual": 6,
@@ -189,8 +156,7 @@
       "trabajo": 1
     },
     "fracaso": {
-      "trabajo": -5,
-      "caja": -2
+      "trabajo": -5
     },
     "aplicaA": [
       "plazo_fijo_anual"
@@ -285,6 +251,11 @@
       "id": "ingreso_75_dos_rondas",
       "nombre": "Ingreso musical del 75% de tu gasto, dos rondas seguidas",
       "tipo": "ingreso"
+    },
+    {
+      "id": "libre_de_deuda",
+      "nombre": "Libre de la deuda",
+      "tipo": "evento"
     }
   ],
   "etapas": [
@@ -359,6 +330,153 @@
       "¿Qué harías distinto si partieras mañana?",
       "¿A quién le debes un agradecimiento?",
       "¿Qué aprendiste que te sirva fuera de la música?"
+    ]
+  },
+  "finanzas": {
+    "mesesPorPuntoCaja": 0.5,
+    "cajaPorColchon": [
+      {
+        "hastaMeses": 0.5,
+        "caja": 2
+      },
+      {
+        "hastaMeses": 1,
+        "caja": 3
+      },
+      {
+        "hastaMeses": 2,
+        "caja": 4
+      },
+      {
+        "hastaMeses": 3,
+        "caja": 5
+      },
+      {
+        "hastaMeses": 6,
+        "caja": 6
+      },
+      {
+        "hastaMeses": 12,
+        "caja": 7
+      },
+      {
+        "hastaMeses": 24,
+        "caja": 8
+      }
+    ],
+    "cajaSobreTramos": 9,
+    "cajaEnSobregiro": 1,
+    "flujo": 1,
+    "limiteSobregiroSueldos": 1,
+    "tasaDeudaPorDefecto": 0.015,
+    "tasaSobregiro": 0.025,
+    "plazoPorDefecto": 48,
+    "plazoCreditoEmergencia": 24,
+    "sinVerificar": [
+      "tasaDeudaPorDefecto",
+      "tasaSobregiro",
+      "limiteSobregiroSueldos"
+    ]
+  },
+  "empleo": {
+    "cesantiaRondas": 2,
+    "cesantiaFraccion": 0.5,
+    "buscarBase": 45,
+    "buscarPorNivelTrabajo": 3,
+    "buscarPorNivelCredibilidad": 2,
+    "buscarHoras": 20,
+    "buscarExito": {
+      "trabajo": 3
+    },
+    "mediaJornada": {
+      "trabajo": -1
+    },
+    "sinVerificar": [
+      "cesantiaFraccion"
+    ]
+  },
+  "horas": {
+    "semana": 168,
+    "semanasPorRonda": 13,
+    "descansoMin": 14,
+    "sobreLibrePorSalud": 5,
+    "vinculosMin": 4,
+    "vinculosBueno": 10,
+    "vinculosTecho": 7,
+    "horasPorCancion": 40,
+    "horasPorOyente": 10
+  },
+  "aprendizaje": {
+    "horasPorNivel": 30,
+    "nivelMinimoCurva": 0.5,
+    "factor": {
+      "pinta": 2,
+      "metodo": 1,
+      "profesor": 0.7
+    },
+    "claseMensual": 60000,
+    "aprenderHaciendo": 0.5,
+    "olvidoTrasRondas": 4,
+    "olvidoPorRonda": 0.1
+  },
+  "habitos": {
+    "costoHoras": {
+      "sueno": 3,
+      "movimiento": 3,
+      "alimentacion": 3,
+      "alcohol": 0,
+      "pantallas": 2
+    },
+    "nombres": {
+      "sueno": "Dormir bien",
+      "movimiento": "Moverte",
+      "alimentacion": "Comer bien",
+      "alcohol": "Poco alcohol",
+      "pantallas": "Sin pantallas de noche"
+    },
+    "paraSubir": 3,
+    "rondasParaSubir": 2,
+    "maxParaBajar": 1,
+    "abandonoTrasRondas": 2,
+    "inviernoMeses": [
+      6,
+      7,
+      8
+    ],
+    "inviernoRiesgo": 5
+  },
+  "derivadas": {
+    "equipoPorTipo": 0.25,
+    "equipoMax": 1,
+    "tiposEquipo": [
+      "sampler",
+      "sintetizador",
+      "teclado",
+      "controlador",
+      "software"
+    ],
+    "vozColaborador": {
+      "alto": 6,
+      "medio": 4,
+      "bajo": 2
+    },
+    "rolesVoz": [
+      "voz",
+      "canto",
+      "vocal"
+    ]
+  },
+  "ingresos": {
+    "reproduccionesPorOyenteMes": 3,
+    "usdPorReproduccion": 0.004,
+    "clpPorUsd": 950,
+    "corte25": 0.25,
+    "corte75": 0.75,
+    "rondas75": 2,
+    "sinVerificar": [
+      "reproduccionesPorOyenteMes",
+      "usdPorReproduccion",
+      "clpPorUsd"
     ]
   },
   "dificultades": {

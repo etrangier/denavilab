@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { inversionMaxima } from '../motor/finanzas.ts';
 import {
   alerta, aplicarCambio, apoyoDisponible, calcularUmbral, clasificarTirada, criticasEnRojo,
-  inversionMaxima, modificadorHabilidad, motivacionPorFracaso, probabilidadRiesgo, rachaActiva,
+  modificadorHabilidad, motivacionPorFracaso, probabilidadRiesgo, rachaActiva,
 } from '../motor/reglas.ts';
 import { estadoCon, mundo, reglas } from './ayuda.ts';
 
@@ -53,11 +54,19 @@ describe('modificadores', () => {
     expect(modificadorHabilidad(2, r)).toBe(-6);
   });
 
-  it('inversión: hasta 3 puntos, sin dejar la caja bajo 1', () => {
+  it('inversión: hasta 3 puntos de 5% del sueldo cada uno, sin quedar en sobregiro', () => {
     const m = mundo();
-    expect(inversionMaxima(estadoCon(m, { caja: 8 }).vars, r)).toBe(3);
-    expect(inversionMaxima(estadoCon(m, { caja: 3 }).vars, r)).toBe(2);
-    expect(inversionMaxima(estadoCon(m, { caja: 1 }).vars, r)).toBe(0);
+    const e = estadoCon(m);
+    const punto = e.finanzas.sueldo * 0.05;
+    const o = { costo: {} };
+    expect(inversionMaxima({ finanzas: { ...e.finanzas, pesos: 10 * punto } }, o, r)).toBe(3);
+    expect(inversionMaxima({ finanzas: { ...e.finanzas, pesos: 2 * punto } }, o, r)).toBe(2);
+    expect(inversionMaxima({ finanzas: { ...e.finanzas, pesos: punto - 1 } }, o, r)).toBe(0);
+    expect(inversionMaxima({ finanzas: { ...e.finanzas, pesos: 3 * punto } }, { costoPesos: punto, costo: {} }, r)).toBe(2);
+  });
+
+  it('para el dado cuenta la parte entera de la habilidad', () => {
+    expect(modificadorHabilidad(4.7, r)).toBe(-2);
   });
 });
 

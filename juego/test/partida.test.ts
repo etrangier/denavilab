@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { JugadaInvalida, jugar, nuevaPartida, PAUSA, probabilidadMostrada, reconstruir } from '../motor/partida.ts';
+import { gastoMensual } from '../motor/finanzas.ts';
 import type { Estado, Jugada, Mundo, OpcionPreparada } from '../motor/tipos.ts';
 import { congelar, dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
 
@@ -36,10 +37,12 @@ describe('resolver una opción', () => {
     expect(d.vars.motivacion).toBe(5 + (m.reglas.exitoGrandeExtra.motivacion ?? 0));
   });
 
-  it('el costo se paga aunque salga bien', () => {
-    const m = con([40, SIN_RIESGO]);
+  it('el costo se paga aunque salga bien (en pesos: un punto de caja = medio mes de gasto)', () => {
+    const m = con([40, SIN_RIESGO, SIN_RIESGO]);
     const e = conOpciones(m, [opcion({ id: 'a', costo: { caja: -1 }, exito: { reputacion: 1 } })], { caja: 5 });
-    expect(jugar(e, elegir('a'), m).vars.caja).toBe(4);
+    const conCosto = jugar(e, elegir('a'), m);
+    const sinCosto = jugar(e, elegir(PAUSA), m);
+    expect(sinCosto.finanzas.pesos - conCosto.finanzas.pesos).toBe(Math.round(gastoMensual(e.finanzas) * 0.5));
   });
 
   it('fracaso normal: aplica el fracaso y no baja la motivación', () => {
@@ -82,19 +85,21 @@ describe('resolver una opción', () => {
     expect(d.registro.tiradas.filter((x) => x.tipo === 'opcion' && x.ronda === 1)).toHaveLength(0);
   });
 
-  it('inversión personal: cuesta caja y suma 10 por punto', () => {
+  it('inversión personal: cuesta 5% del sueldo por punto y suma 10', () => {
     const m = con([55, SIN_RIESGO]);
     const e = conOpciones(m, [opcion({ id: 'a', prob: 50 })], { caja: 5 });
     expect(probabilidadMostrada(e, e.situacion!.opciones[0]!, 1, m)).toBe(60);
     const d = jugar(e, elegir('a', 1), m);
-    expect(d.vars.caja).toBe(4);
+    expect(d.registro.pesos.find((x) => x.concepto.startsWith('Inversión'))?.monto).toBe(-e.finanzas.sueldo * 0.05);
+    expect(d.finanzas.historial.at(-1)!.gastoMusical).toBe(e.finanzas.sueldo * 0.05);
     const t = d.registro.tiradas.find((x) => x.tipo === 'opcion')!;
     expect(t.tipo === 'opcion' && t.resultado).toBe('exito');
   });
 
   it('no se puede invertir más de lo permitido', () => {
     const m = con([50, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a' })], { caja: 2 });
+    const e = conOpciones(m, [opcion({ id: 'a' })]);
+    e.finanzas.pesos = e.finanzas.sueldo * 0.05 * 1.5;
     expect(() => jugar(e, elegir('a', 2), m)).toThrow(JugadaInvalida);
   });
 
@@ -127,10 +132,14 @@ describe('evento de riesgo', () => {
 
 describe('red de seguridad y Game Over', () => {
   it('tras quedar en la cuerda, la ronda siguiente trae una recuperación de 55% o más', () => {
+    // Caja 1 (en sobregiro) y un golpe que pasa el límite: la cuerda la deja en 1 y
+    // el exceso se vuelve un crédito de emergencia.
     const m = con([60, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a', fracaso: { caja: -2 } })], { caja: 2 });
+    const e = conOpciones(m, [opcion({ id: 'a', fracaso: { caja: -3 } })], { caja: 1 });
     const d = jugar(e, elegir('a'), m);
-    expect(d.vars.caja).toBe(1);
+    expect(d.cuerda.usos.caja).toBe(1);
+    expect(d.finanzas.deudas.some((x) => x.nombre === 'Crédito de emergencia')).toBe(true);
+    expect(d.fin).toBeNull();
     const rec = d.situacion!.opciones.find((o) => o.origen === 'recuperacion');
     expect(rec?.id).toBe('recuperar_caja');
     expect(rec!.prob).toBeGreaterThanOrEqual(55);
@@ -138,7 +147,7 @@ describe('red de seguridad y Game Over', () => {
 
   it('el recurso de apoyo aparece cuando corresponde y no se repite antes de 2 rondas', () => {
     const m = con([40, SIN_RIESGO, 40, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a', exito: {} })], { caja: 2, salud: 2 });
+    const e = conOpciones(m, [opcion({ id: 'a', exito: {} })], { motivacion: 2, salud: 2 });
     const d = jugar(e, elegir('a'), m);
     const apoyo = d.situacion!.opciones.find((o) => o.origen === 'apoyo');
     expect(apoyo).toBeDefined();
@@ -227,9 +236,10 @@ describe('escenarios según la etapa', () => {
     expect(vistas.has('microfono_abierto')).toBe(true);
   });
 
-  it('la inversión no puede, sumada al costo, dejar la caja bajo el piso', () => {
+  it('la inversión no puede, sumada al costo, dejarte en sobregiro', () => {
     const m = con([50, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a', costo: { caja: -1 } })], { caja: 3 });
+    const e = conOpciones(m, [opcion({ id: 'a', costoPesos: 100_000 })]);
+    e.finanzas.pesos = 100_000 + e.finanzas.sueldo * 0.05 * 1.5;
     expect(() => jugar(e, elegir('a', 2), m)).toThrow(JugadaInvalida);
     expect(() => jugar(e, elegir('a', 1), m)).not.toThrow();
   });

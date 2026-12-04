@@ -3,7 +3,7 @@
 // aparte, en datos_reales.sqlite (H2).
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { zCantidadId, zHabilidadId, zVarId } from '../config/reglas.ts';
+import { zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
 
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
@@ -16,8 +16,15 @@ export const zOpcion = z.object({
   exito: zEfectos.default({}),
   fracaso: zEfectos.default({}),
   exitoGrande: zEfectos.optional(),
-  habilidad: zHabilidadId.optional(),
+  // Una habilidad o una derivada (sonido, voz) que modifica la probabilidad.
+  habilidad: zAptitudId.optional(),
   consecuencia: z.string().optional(),
+  // Pesos (gasto musical) que cuesta, pase lo que pase. Precios de juego hasta tener fuente.
+  costoPesos: z.number().int().min(0).optional(),
+  // Pesos (ingreso musical) si sale bien.
+  ingreso: z.number().int().min(0).optional(),
+  // Horas que toma en el trimestre.
+  horas: z.number().int().min(0).optional(),
   // Hitos que marca: al elegirla (pase lo que pase) o solo si sale bien.
   hitos: z.object({
     alElegir: z.array(z.string()).default([]),

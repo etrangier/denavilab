@@ -1,5 +1,6 @@
 // Las reglas del motor como funciones pequeñas y puras, para probarlas una por una.
 import { esCritica, VARIABLES, type Efectos, type Reglas, type VarId } from '../config/reglas.ts';
+import { cajaEnPesos } from './finanzas.ts';
 import type { Estado, Modificador, Resultado } from './tipos.ts';
 
 export function reglasDeDificultad(r: Reglas) {
@@ -31,21 +32,13 @@ export function rachaActiva(fracasosSeguidos: number, r: Reglas): boolean {
   return fracasosSeguidos >= r.racha.fracasosParaActivar;
 }
 
+/** Para el dado cuenta la parte entera del nivel (teclado 4,7 juega como 4). */
 export function modificadorHabilidad(nivel: number, r: Reglas): number {
-  return Math.round((nivel - r.habilidad.nivelMedio) * r.habilidad.porNivel);
+  return Math.round((Math.floor(nivel) - r.habilidad.nivelMedio) * r.habilidad.porNivel);
 }
 
 export function modificadorInversion(puntos: number, r: Reglas): number {
   return puntos * r.inversion.porPunto;
-}
-
-/**
- * Cuántos puntos se pueden invertir sin dejar la variable bajo el piso,
- * contando lo que la opción ya cobra de esa misma variable.
- */
-export function inversionMaxima(vars: Record<VarId, number>, r: Reglas, costo: Efectos = {}): number {
-  const disponible = vars[r.inversion.variable] + Math.min(0, costo[r.inversion.variable] ?? 0) - r.inversion.piso;
-  return Math.max(0, Math.min(r.inversion.maximo, disponible));
 }
 
 // ── Motivación tras un fracaso (compromiso total) ──────────────────────────
@@ -102,7 +95,9 @@ export function aplicarEfectos(b: Estado, efectos: Efectos, causa: string, r: Re
   for (const v of VARIABLES) {
     const delta = efectos[v];
     if (delta === undefined || delta === 0) continue;
-    aplicarCambio(b, v, delta, causa, r);
+    // La caja sale de los pesos: un efecto de caja se paga o se cobra en pesos.
+    if (v === 'caja') cajaEnPesos(b, delta, causa, r);
+    else aplicarCambio(b, v, delta, causa, r);
   }
 }
 

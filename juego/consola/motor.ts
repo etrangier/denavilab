@@ -11,7 +11,8 @@ import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
-import { alerta, inversionMaxima, probabilidadRiesgo } from '../motor/reglas.ts';
+import { alerta, probabilidadRiesgo } from '../motor/reglas.ts';
+import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Mundo } from '../motor/tipos.ts';
 
 const { values } = parseArgs({
@@ -142,7 +143,7 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
     if (o.consecuencia) console.log(`     Ojo: ${o.consecuencia}`);
   });
   console.log(`  p. Pausa (${Object.entries(m.reglas.pausa.efectos).map(([k, v]) => `${k} +${v}`).join(', ')}, sin dado)`);
-  const inv = Math.max(...s.opciones.map((o) => inversionMaxima(e.vars, m.reglas, o.costo)));
+  const inv = Math.max(...s.opciones.map((o) => inversionMaxima(e, o, m.reglas)));
   if (inv > 0) console.log(`  Puedes invertir hasta ${inv} punto(s) de caja: +${m.reglas.inversion.porPunto}% cada uno. Escribe por ejemplo "2+1".`);
 }
 

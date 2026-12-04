@@ -19,26 +19,31 @@ export const zHabilidadId = z.enum(HABILIDADES);
 
 export const TIPOS_CONTRATO_RENOVABLE = ['indefinido', 'plazo_fijo_anual', 'honorarios', 'sin_trabajo'] as const;
 
+// Lo que se puede pedir en una opción: una habilidad o una derivada (sonido, voz).
+export const APTITUDES = [...HABILIDADES, 'sonido', 'voz'] as const;
+export type AptitudId = (typeof APTITUDES)[number];
+export const zAptitudId = z.enum(APTITUDES);
+
+export const HABITOS = ['sueno', 'movimiento', 'alimentacion', 'alcohol', 'pantallas'] as const;
+export type HabitoId = (typeof HABITOS)[number];
+export const zHabitoId = z.enum(HABITOS);
+
+// Cómo aprendes una habilidad: a tu pinta (el doble de horas), con método o con profesor.
+export const MODOS_APRENDIZAJE = ['pinta', 'metodo', 'profesor'] as const;
+export type ModoAprendizaje = (typeof MODOS_APRENDIZAJE)[number];
+export const zModoAprendizaje = z.enum(MODOS_APRENDIZAJE);
+
+export const JORNADAS = ['completa', 'media', 'renuncia'] as const;
+export type Jornada = (typeof JORNADAS)[number];
+
 export const DIFICULTADES = ['suave', 'realista', 'extrema'] as const;
 export type Dificultad = (typeof DIFICULTADES)[number];
 
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 const zNivel0a10 = z.number().int().min(0).max(10);
 
-// Cómo se derivan los valores iniciales desde el perfil. Provisional: se revisa con datos en H4.
+// Cómo se derivan los valores iniciales desde el perfil (la caja sale de finanzas).
 export const zDerivacion = z.object({
-  // Meses de colchón = (ahorros − deuda) / ingreso mensual. Tramos → caja.
-  cajaPorColchon: z.array(z.object({ hastaMeses: z.number(), caja: zNivel0a10 })).default([
-    { hastaMeses: -12, caja: 1 },
-    { hastaMeses: -6, caja: 2 },
-    { hastaMeses: -3, caja: 3 },
-    { hastaMeses: 0, caja: 4 },
-    { hastaMeses: 3, caja: 5 },
-    { hastaMeses: 6, caja: 6 },
-    { hastaMeses: 12, caja: 7 },
-  ]),
-  cajaSobreTramos: zNivel0a10.default(8),
-  cajaSinIngreso: zNivel0a10.default(2),
   trabajoPorContrato: z.object({
     indefinido: zNivel0a10.default(7),
     plazo_fijo_anual: zNivel0a10.default(6),
@@ -124,6 +129,7 @@ const defHitos: Hito[] = [
   { id: 'lanzamiento_con_sello', nombre: 'Un lanzamiento con sello', tipo: 'evento' },
   { id: 'ingreso_25', nombre: 'Ingreso musical del 25% de tu gasto', tipo: 'ingreso' },
   { id: 'ingreso_75_dos_rondas', nombre: 'Ingreso musical del 75% de tu gasto, dos rondas seguidas', tipo: 'ingreso' },
+  { id: 'libre_de_deuda', nombre: 'Libre de la deuda', tipo: 'evento' },
 ];
 
 const defEtapas = [
@@ -192,11 +198,10 @@ export const zReglas = z.object({
     fracasosSeguidos: z.number().int().default(3),
   }).prefault({}),
   inversion: z.object({
-    variable: zVarId.default('caja'),
     porPunto: z.number().int().default(10),
     maximo: z.number().int().default(3),
-    // La inversión no puede dejar la variable bajo este piso.
-    piso: z.number().int().default(1),
+    // Cada punto cuesta esta fracción de tu sueldo mensual (DISENO §8). No puede dejarte en sobregiro.
+    fraccionSueldoPorPunto: z.number().default(0.05),
   }).prefault({}),
   habilidad: z.object({
     // Modificador visible por cada nivel de la habilidad sobre (o bajo) el nivel medio.
@@ -228,7 +233,8 @@ export const zReglas = z.object({
     porNivelSalud: z.number().default(1),
     exito: zEfectos.default({ trabajo: 1 }),
     // No te renuevan: quedas buscando trabajo, no fuera del juego de inmediato.
-    fracaso: zEfectos.default({ trabajo: -5, caja: -2 }),
+    // El golpe a la plata es real: el sueldo se corta (ver `empleo`).
+    fracaso: zEfectos.default({ trabajo: -5 }),
     aplicaA: z.array(z.enum(TIPOS_CONTRATO_RENOVABLE)).default(['plazo_fijo_anual']),
   }).prefault({}),
   reputacionPorHito: z.number().int().default(1),
@@ -250,6 +256,117 @@ export const zReglas = z.object({
       '¿A quién le debes un agradecimiento?',
       '¿Qué aprendiste que te sirva fuera de la música?',
     ]),
+  }).prefault({}),
+  // ── H4: finanzas, horas, aprendizaje, hábitos, derivadas e ingresos ────────
+  // Valores de juego: no son datos reales. Los marcados `sinVerificar` vienen de
+  // cifras que necesitan fuente antes de tratarse como reales.
+  finanzas: z.object({
+    // Un efecto antiguo de caja ±1 (catálogo, riesgo, apoyo) equivale a ± esta fracción del gasto mensual.
+    mesesPorPuntoCaja: z.number().default(0.5),
+    // Meses de colchón (pesos / gasto mensual) → caja. Bajo 0 = usando sobregiro.
+    cajaPorColchon: z.array(z.object({ hastaMeses: z.number(), caja: zNivel0a10 })).default([
+      { hastaMeses: 0.5, caja: 2 },
+      { hastaMeses: 1, caja: 3 },
+      { hastaMeses: 2, caja: 4 },
+      { hastaMeses: 3, caja: 5 },
+      { hastaMeses: 6, caja: 6 },
+      { hastaMeses: 12, caja: 7 },
+      { hastaMeses: 24, caja: 8 },
+    ]),
+    cajaSobreTramos: zNivel0a10.default(9),
+    cajaEnSobregiro: zNivel0a10.default(1),
+    // Excedente del trimestre: +1; déficit: −1. Nunca baja de 1 por el flujo.
+    flujo: z.number().int().default(1),
+    // Límite del sobregiro, en sueldos mensuales del perfil. Pasarlo = no pagaste: caja 0.
+    limiteSobregiroSueldos: z.number().default(1),
+    // Tasas mensuales de juego (sin_verificar) cuando el perfil no trae la tasa real.
+    tasaDeudaPorDefecto: z.number().default(0.015),
+    tasaSobregiro: z.number().default(0.025),
+    // Si el perfil no trae cuota ni plazo, se supone este plazo en meses.
+    plazoPorDefecto: z.number().int().default(48),
+    // Si el rescate de la cuerda toca la caja, el exceso del sobregiro pasa a un crédito a este plazo.
+    plazoCreditoEmergencia: z.number().int().default(24),
+    sinVerificar: z.array(z.string()).default(['tasaDeudaPorDefecto', 'tasaSobregiro', 'limiteSobregiroSueldos']),
+  }).prefault({}),
+  empleo: z.object({
+    // Si no te renuevan: un ingreso parcial por estas rondas (porcentaje sin_verificar).
+    cesantiaRondas: z.number().int().default(2),
+    cesantiaFraccion: z.number().default(0.5),
+    // Buscar trabajo: aparece cada ronda mientras no tengas.
+    buscarBase: z.number().int().default(45),
+    buscarPorNivelTrabajo: z.number().default(3),
+    buscarPorNivelCredibilidad: z.number().default(2),
+    buscarHoras: z.number().int().default(20),
+    buscarExito: zEfectos.default({ trabajo: 3 }),
+    // Pasar a media jornada: la mitad del sueldo y de las horas, y la jefatura lo nota.
+    mediaJornada: zEfectos.default({ trabajo: -1 }),
+    sinVerificar: z.array(z.string()).default(['cesantiaFraccion']),
+  }).prefault({}),
+  horas: z.object({
+    semana: z.number().default(168),
+    semanasPorRonda: z.number().default(13),
+    // Bajo este descanso semanal, salud −1; si no alcanza ni para eso, sale del sueño.
+    descansoMin: z.number().default(14),
+    // Cada estas horas semanales sacadas del sueño, salud −1.
+    sobreLibrePorSalud: z.number().default(5),
+    vinculosMin: z.number().default(4),
+    vinculosBueno: z.number().default(10),
+    // Con tiempo de sobra para los vínculos, suben hasta este techo.
+    vinculosTecho: z.number().int().default(7),
+    // Producción: cada estas horas, una canción terminada (provisional).
+    horasPorCancion: z.number().default(40),
+    // Difusión: cada estas horas, un oyente más, si tienes algo publicado (provisional, H5 lo calibra).
+    horasPorOyente: z.number().default(10),
+  }).prefault({}),
+  aprendizaje: z.object({
+    // Del nivel n al n+1: horasPorNivel × n horas (del 0 al 1 se usa nivelMinimoCurva).
+    horasPorNivel: z.number().default(30),
+    nivelMinimoCurva: z.number().default(0.5),
+    factor: z.object({
+      pinta: z.number().default(2),
+      metodo: z.number().default(1),
+      profesor: z.number().default(0.7),
+    }).prefault({}),
+    // Clase con profesor, por habilidad y por mes (valor de juego).
+    claseMensual: z.number().int().default(60000),
+    // Producir enseña producción y mezcla a esta fracción; las horas de una opción, a su habilidad.
+    aprenderHaciendo: z.number().default(0.5),
+    olvidoTrasRondas: z.number().int().default(4),
+    olvidoPorRonda: z.number().default(0.1),
+  }).prefault({}),
+  habitos: z.object({
+    costoHoras: z.record(zHabitoId, z.number()).default({ sueno: 3, movimiento: 3, alimentacion: 3, alcohol: 0, pantallas: 2 } as never),
+    nombres: z.record(zHabitoId, z.string()).default({
+      sueno: 'Dormir bien', movimiento: 'Moverte', alimentacion: 'Comer bien', alcohol: 'Poco alcohol', pantallas: 'Sin pantallas de noche',
+    } as never),
+    // Con al menos `paraSubir` hábitos durante `rondasParaSubir` rondas seguidas, salud +1.
+    paraSubir: z.number().int().default(3),
+    rondasParaSubir: z.number().int().default(2),
+    // Con `maxParaBajar` o menos, salud −1 cada ronda.
+    maxParaBajar: z.number().int().default(1),
+    // Abandonar un hábito que llevabas estas rondas: salud −1 de inmediato.
+    abandonoTrasRondas: z.number().int().default(2),
+    inviernoMeses: z.array(z.number().int().min(1).max(12)).default([6, 7, 8]),
+    inviernoRiesgo: z.number().int().default(5),
+  }).prefault({}),
+  derivadas: z.object({
+    // sonido = (producción + mezcla) / 2 + equipo; cada tipo de equipo distinto suma esto, con tope.
+    equipoPorTipo: z.number().default(0.25),
+    equipoMax: z.number().default(1),
+    tiposEquipo: z.array(z.string()).default(['sampler', 'sintetizador', 'teclado', 'controlador', 'software']),
+    // voz = la mejor entre tu canto y la de un colaborador vocal declarado (según su interés).
+    vozColaborador: z.object({ alto: z.number().default(6), medio: z.number().default(4), bajo: z.number().default(2) }).prefault({}),
+    rolesVoz: z.array(z.string()).default(['voz', 'canto', 'vocal']),
+  }).prefault({}),
+  ingresos: z.object({
+    // Streaming: oyentes × reproducciones por oyente al mes × US$ por reproducción × pesos por dólar.
+    reproduccionesPorOyenteMes: z.number().default(3),
+    usdPorReproduccion: z.number().default(0.004),
+    clpPorUsd: z.number().default(950),
+    corte25: z.number().default(0.25),
+    corte75: z.number().default(0.75),
+    rondas75: z.number().int().default(2),
+    sinVerificar: z.array(z.string()).default(['reproduccionesPorOyenteMes', 'usdPorReproduccion', 'clpPorUsd']),
   }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),

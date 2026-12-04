@@ -45,12 +45,13 @@ describe('renovación anual del contrato', () => {
     expect(d.registro.eventos.some((x) => x.id === 'renovado')).toBe(true);
   });
 
-  it('si no te renuevan, quedas buscando trabajo (trabajo −5, caja −2), sin Game Over inmediato', () => {
+  it('si no te renuevan: trabajo −5, el sueldo se corta y hay cesantía por 2 rondas, sin Game Over inmediato', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, 95]) };
-    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7, caja: 5 }, { ronda: 4 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 4 });
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     expect(d.vars.trabajo).toBe(2);
-    expect(d.vars.caja).toBe(3);
+    expect(d.finanzas.empleo).toBe('cesante');
+    expect(d.finanzas.cesantiaRondas).toBe(m.reglas.empleo.cesantiaRondas);
     expect(d.fin).toBeNull();
   });
 
@@ -174,6 +175,6 @@ describe('después de no renovar', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, 95]) };
     const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 4 });
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
-    expect(d.situacion!.opciones.some((o) => o.id === 'recuperar_trabajo')).toBe(true);
+    expect(d.situacion!.opciones.some((o) => o.id === 'buscar_trabajo')).toBe(true);
   });
 });

@@ -44,9 +44,9 @@ describe('perfil: la persona se define antes de jugar', () => {
 
   it('el perfil de ejemplo deriva los valores iniciales esperados', () => {
     const p = perfilEjemplo();
-    expect(mesesDeColchon(p)).toBeCloseTo(-5_000_000 / 1_000_000);
+    expect(mesesDeColchon(p)).toBeCloseTo(400_000 / 850_000);
     expect(derivarValoresIniciales(p)).toEqual({
-      caja: 3, trabajo: 6, salud: 5, motivacion: 7, vinculos: 5,
+      trabajo: 6, salud: 5, motivacion: 7, vinculos: 5,
       reputacion: 0, credibilidad: 3, contactos: 2,
     });
   });
@@ -58,17 +58,14 @@ describe('perfil: la persona se define antes de jugar', () => {
     p.trabajo.tipoContrato = 'indefinido';
     p.musica.publicaciones[0]!.oyentesMensuales = 1500;
     const v = derivarValoresIniciales(p);
-    expect(v.caja).toBe(6);
     expect(v.trabajo).toBe(7);
     expect(v.reputacion).toBe(3);
   });
 
-  it('sin ingreso la caja parte baja', () => {
+  it('sin trabajo el contrato parte bajo', () => {
     const p = structuredClone(perfilEjemplo());
     p.trabajo.ingresoMensual = 0;
     p.trabajo.tipoContrato = 'sin_trabajo';
-    const v = derivarValoresIniciales(p);
-    expect(v.caja).toBe(2);
-    expect(v.trabajo).toBe(2);
+    expect(derivarValoresIniciales(p).trabajo).toBe(2);
   });
 });

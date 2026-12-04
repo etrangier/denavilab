@@ -13,17 +13,27 @@
     "cargo": "Trabajo administrativo en un instituto",
     "tipoContrato": "plazo_fijo_anual",
     "ingresoMensual": 1000000,
-    "ingresoEs": "liquido"
+    "ingresoEs": "liquido",
+    "horasSemana": 44
   },
   "finanzas": {
     "deuda": 5000000,
     "cuotaMensual": 200000,
-    "ahorros": 0,
+    "cuotasRestantes": 36,
+    "ahorros": 400000,
     "vivienda": "arriendo",
-    "otrosGastosMensuales": 400000
+    "arriendo": 300000,
+    "otrosGastosMensuales": 350000
   },
-  "tiempo": { "horasMusicaSemana": 2 },
-  "salud": { "energia": 5 },
+  "tiempo": {
+    "horasMusicaSemana": 2,
+    "horasSueno": 7,
+    "horasFijas": 25,
+    "horasVinculos": 6
+  },
+  "salud": {
+    "energia": 5
+  },
   "musica": {
     "conocimiento": {
       "produccion": 6,
@@ -35,12 +45,30 @@
       "difusion": 2,
       "directo": 1
     },
-    "estilos": ["Electrónica", "Synth pop", "Indie", "Ambient"],
-    "referentes": ["Pet Shop Boys", "Depeche Mode", "Radiohead"],
+    "estilos": [
+      "Electrónica",
+      "Synth pop",
+      "Indie",
+      "Ambient"
+    ],
+    "referentes": [
+      "Pet Shop Boys",
+      "Depeche Mode",
+      "Radiohead"
+    ],
     "instrumentos": [
-      { "nombre": "Sampler de bolsillo", "tipo": "sampler" },
-      { "nombre": "Sintetizador de bajo", "tipo": "sintetizador" },
-      { "nombre": "Teclado controlador de 25 teclas", "tipo": "controlador" }
+      {
+        "nombre": "Sampler de bolsillo",
+        "tipo": "sampler"
+      },
+      {
+        "nombre": "Sintetizador de bajo",
+        "tipo": "sintetizador"
+      },
+      {
+        "nombre": "Teclado controlador de 25 teclas",
+        "tipo": "controlador"
+      }
     ],
     "publicaciones": [
       {
@@ -48,11 +76,24 @@
         "canciones": 4,
         "oyentesMensuales": 2,
         "plataformas": [],
-        "colaboradores": [{ "rol": "voz y letras", "interesEnFormalizar": "bajo" }]
+        "colaboradores": [
+          {
+            "rol": "voz y letras",
+            "interesEnFormalizar": "bajo"
+          }
+        ]
       }
-    ]
+    ],
+    "aprendizaje": {}
   },
   "motivacionInicial": 7,
   "vinculosIniciales": 5,
-  "meta": { "creado": "2026-12-03", "fuente": "jugador" }
+  "meta": {
+    "creado": "2026-12-03",
+    "fuente": "jugador"
+  },
+  "habitos": [
+    "sueno",
+    "alimentacion"
+  ]
 }

@@ -2,7 +2,7 @@
 // del jugador (lo declara él); el motor deriva de aquí los valores iniciales.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { HABILIDADES, TIPOS_CONTRATO_RENOVABLE, zDerivacion, zHabilidadId, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
+import { HABILIDADES, TIPOS_CONTRATO_RENOVABLE, zDerivacion, zHabilidadId, zHabitoId, zModoAprendizaje, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
 
 const zPesos = z.number().int().min(0);
 const zNivel = z.number().int().min(0).max(10);
@@ -38,10 +38,16 @@ export const zPerfil = z.object({
     tipoContrato: z.enum(TIPOS_CONTRATO),
     ingresoMensual: zPesos,
     ingresoEs: z.enum(['liquido', 'bruto', 'sin_definir']).default('sin_definir'),
+    // Horas de contrato a la semana, más lo que te llevas a la casa.
+    horasSemana: z.number().min(0).max(100).default(44),
   }),
   finanzas: z.object({
+    // Saldo de la deuda. Con cuota y cuotas restantes el juego calcula la tasa;
+    // si falta la tasa y no se puede calcular, usa una de juego (sin_verificar).
     deuda: zPesos.default(0),
     cuotaMensual: zPesos.optional(),
+    tasaMensual: z.number().min(0).max(0.2).optional(),
+    cuotasRestantes: z.number().int().min(1).optional(),
     ahorros: zPesos.default(0),
     vivienda: z.enum(['arriendo', 'propia', 'familia', 'otra']),
     arriendo: zPesos.optional(),
@@ -49,11 +55,19 @@ export const zPerfil = z.object({
   }),
   tiempo: z.object({
     horasMusicaSemana: z.number().min(0).max(80),
+    // Horas por noche.
+    horasSueno: z.number().min(3).max(12).default(7),
+    // Traslados, comidas y tareas de la casa, por semana.
+    horasFijas: z.number().min(0).max(100).default(25),
+    // Tiempo con amistades, familia o pareja, por semana.
+    horasVinculos: z.number().min(0).max(80).default(6),
   }),
   salud: z.object({
     // Cómo se siente la persona hoy: energía, sueño, hábitos. 0–10.
     energia: zNivel.default(5),
   }).prefault({}),
+  // Hábitos que hoy sostienes.
+  habitos: z.array(zHabitoId).default(['sueno', 'alimentacion']),
   musica: z.object({
     conocimiento: z.partialRecord(zHabilidadId, zNivel).default({}),
     estilos: z.array(z.string()).min(1),
@@ -63,6 +77,8 @@ export const zPerfil = z.object({
       tipo: z.enum(['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'bateria', 'voz', 'software', 'otro']),
     })).default([]),
     publicaciones: z.array(zPublicacion).default([]),
+    // Cómo aprendes cada habilidad hoy (a tu pinta si no se dice).
+    aprendizaje: z.partialRecord(zHabilidadId, zModoAprendizaje).default({}),
   }),
   motivacionInicial: zNivel.default(7),
   vinculosIniciales: zNivel.default(5),
@@ -79,28 +95,24 @@ export function cargarPerfil(ruta: string | URL): Perfil {
 }
 
 // ── Derivación de los valores iniciales ─────────────────────────────────────
-// Provisional: estos cortes se revisan con datos en H4 (finanzas).
+// La caja no se deriva aquí: sale de los pesos (motor/finanzas.ts).
 
+/** Gasto mensual fijo: arriendo + otros gastos + cuota. */
+export function gastoMensual(p: Perfil): number {
+  return (p.finanzas.arriendo ?? 0) + (p.finanzas.otrosGastosMensuales ?? 0) + (p.finanzas.deuda > 0 ? (p.finanzas.cuotaMensual ?? 0) : 0);
+}
 
-/** Meses de ingreso que tienes (o debes) si sumas ahorros y restas deuda. */
+/** Meses de gasto que cubren tus ahorros. */
 export function mesesDeColchon(p: Perfil): number | null {
-  if (p.trabajo.ingresoMensual <= 0) return null;
-  return (p.finanzas.ahorros - p.finanzas.deuda) / p.trabajo.ingresoMensual;
+  const g = gastoMensual(p);
+  return g > 0 ? p.finanzas.ahorros / g : null;
 }
 
 export function oyentesTotales(p: Perfil): number {
   return p.musica.publicaciones.reduce((s, x) => s + x.oyentesMensuales, 0);
 }
 
-export function derivarValoresIniciales(p: Perfil, d: Derivacion = zDerivacion.parse(undefined)): Record<VarId, number> {
-  const colchon = mesesDeColchon(p);
-  let caja = d.cajaSinIngreso;
-  if (colchon !== null) {
-    caja = d.cajaSobreTramos;
-    for (const t of d.cajaPorColchon) {
-      if (colchon <= t.hastaMeses) { caja = t.caja; break; }
-    }
-  }
+export function derivarValoresIniciales(p: Perfil, d: Derivacion = zDerivacion.parse(undefined)): Omit<Record<VarId, number>, 'caja'> {
   const oyentes = oyentesTotales(p);
   // Reputación en escala logarítmica: 10 oyentes = 1, 100 = 2, 1.000 = 3…
   const reputacion = Math.min(10, Math.floor(Math.log10(oyentes + 1)));
@@ -109,7 +121,6 @@ export function derivarValoresIniciales(p: Perfil, d: Derivacion = zDerivacion.p
   const publico = p.musica.publicaciones.some((x) => x.canciones > 0);
   const colaboradores = p.musica.publicaciones.reduce((s, x) => s + x.colaboradores.length, 0);
   return {
-    caja,
     trabajo: d.trabajoPorContrato[p.trabajo.tipoContrato],
     salud: p.salud.energia,
     motivacion: p.motivacionInicial,

@@ -1,6 +1,6 @@
 # DISENO_FINANZAS_Y_HORAS.md — Propuesta (H4)
 
-Versión 0.1 · 2026-12-03 · **Para aprobar.** Cubre lo que `DISENO_VARIABLES_Y_NARRATIVA.md` dejó para H4: pesos, deuda, caja derivada, horas, habilidades por horas, hábitos, `sonido` y `voz`, ingresos musicales y la meta. Las marcas **[DECIDIR]** están reunidas en §11, cada una con una recomendación.
+Versión 0.1 · 2026-12-03 · **Aprobada el 2026-12-03** (las 7 decisiones de §11). Cubre lo que `DISENO_VARIABLES_Y_NARRATIVA.md` dejó para H4: pesos, deuda, caja derivada, horas, habilidades por horas, hábitos, `sonido` y `voz`, ingresos musicales y la meta. Las marcas **[DECIDIR]** están reunidas en §11, cada una con una recomendación.
 
 Ninguna cifra personal entra al repo. Los números de abajo son del perfil de ejemplo (inventados) o valores de juego marcados `sin_verificar`.
 

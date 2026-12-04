@@ -4,7 +4,8 @@ import { esCritica, VARIABLES, type VarId } from '../config/reglas.ts';
 import type { Perfil } from '../config/perfil.ts';
 import { semillaDesdeTexto, siguiente } from '../motor/azar.ts';
 import { jugar, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
-import { alerta, inversionMaxima } from '../motor/reglas.ts';
+import { alerta } from '../motor/reglas.ts';
+import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Jugada, Mundo, OpcionPreparada } from '../motor/tipos.ts';
 
 export type Politica = { nombre: string; descripcion: string; elegir: (e: Estado, m: Mundo) => Jugada };
@@ -41,7 +42,7 @@ export const POLITICAS: Politica[] = [
     descripcion: 'La opción que más promete para la carrera, invirtiendo todo lo posible',
     elegir: (e, m) => {
       const o = mejor(e, m, (x) => (x.exito.reputacion ?? 0) + (x.exito.contactos ?? 0) + (x.exito.credibilidad ?? 0));
-      return { opcion: o.id, inversion: inversionMaxima(e.vars, m.reglas, o.costo) };
+      return { opcion: o.id, inversion: inversionMaxima(e, o, m.reglas) };
     },
   },
   {
