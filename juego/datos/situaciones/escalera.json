@@ -1,0 +1,229 @@
+{
+  "nombre": "Escalera por etapas (DISENO_ESCALERA.md §3). Personas ficticias; montos de juego sin_verificar.",
+  "ficticio": true,
+  "provisional": true,
+  "situaciones": [
+    {
+      "id": "productor_opinion",
+      "persona": { "nombre": "Rodrigo Vera", "rol": "productor con estudio en Punta Arenas" },
+      "texto": "Un conocido le pasó tu maqueta. Te escribe: \"La escuché. ¿Quieres mi opinión honesta?\"",
+      "etapaMax": 1,
+      "opciones": [
+        { "id": "mandar", "texto": "Le dices que sí y le mandas tu tema más terminado", "prob": 55, "habilidad": "sonido", "horas": 4, "exito": { "credibilidad": 1 }, "fracaso": {}, "hitos": { "exito": ["critica_externa"] }, "consecuencia": "Una crítica dura también enseña, si la escuchas." },
+        { "id": "sesion", "texto": "Le pagas una sesión de escucha en su estudio", "prob": 75, "costoPesos": 40000, "horas": 6, "habilidad": "mezcla", "exito": { "credibilidad": 1, "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["critica_externa"] } },
+        { "id": "tres", "texto": "Le mandas tres temas a medio terminar para que elija", "prob": 30, "exito": { "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "hitos": { "exito": ["critica_externa"] } },
+        { "id": "no", "texto": "Le agradeces, pero todavía no te sientes listo", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "voz_coro",
+      "persona": { "nombre": "Francisca Soto", "rol": "soprano del coro del instituto" },
+      "texto": "En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.",
+      "etapaMax": 2,
+      "opciones": [
+        { "id": "grabar", "texto": "La invitas a grabar la voz de un tema", "prob": 50, "habilidad": "sonido", "horas": 10, "estilo": "Synth pop", "exito": { "vinculos": 1 }, "fracaso": {}, "hitos": { "exito": ["colaborador"] } },
+        { "id": "proyecto", "texto": "Le propones un proyecto con calendario: un tema al mes", "prob": 40, "horas": 20, "exito": { "vinculos": 1, "contactos": 1 }, "fracaso": { "vinculos": -1 }, "hitos": { "exito": ["colaborador"] }, "consecuencia": "Las colaboraciones sin compromiso se enfrían; con calendario, también pesan." },
+        { "id": "cantar_tu", "texto": "Le pides que te enseñe a cantar tus propias líneas", "prob": 60, "habilidad": "canto", "horas": 12, "exito": { "vinculos": 1 }, "fracaso": {} },
+        { "id": "instrumental", "texto": "Le agradeces: tu música es instrumental", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "video_emprendimiento",
+      "persona": { "nombre": "Matías Cárcamo", "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir" },
+      "texto": "Está haciendo un video para Instagram y necesita música. \"¿Cuánto me cobrarías?\"",
+      "opciones": [
+        { "id": "cobrar", "texto": "Le cobras $40.000 y haces algo a medida", "prob": 60, "habilidad": "produccion", "horas": 8, "ingreso": 40000, "versatil": true, "exito": { "credibilidad": 1 }, "fracaso": { "vinculos": -1 } },
+        { "id": "gratis", "texto": "Lo haces gratis, a cambio de que te nombre", "prob": 75, "habilidad": "produccion", "horas": 8, "versatil": true, "exito": { "contactos": 1 }, "fracaso": {}, "cantidades": { "oyentes": 5 } },
+        { "id": "licencia", "texto": "Le licencias un tema que ya tienes por $20.000", "prob": 75, "horas": 2, "ingreso": 20000, "exito": {}, "fracaso": {} },
+        { "id": "no", "texto": "Le dices que no tienes tiempo", "prob": 90, "exito": {}, "fracaso": { "vinculos": -1 } }
+      ]
+    },
+    {
+      "id": "bar_viernes",
+      "persona": { "nombre": "Ignacio Barrientos", "rol": "programador de un bar con música en vivo en Punta Arenas" },
+      "texto": "Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.",
+      "etapaMin": 1,
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "set_ep", "texto": "Tocas un set con el EP-133", "prob": 60, "habilidad": "directo", "costoPesos": 30000, "horas": 10, "ingreso": 60000, "costo": { "salud": -1 }, "exito": { "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "hitos": { "exito": ["primer_concierto_pagado", "primera_vez_en_vivo"] }, "cantidades": { "oyentes": 10 } },
+        { "id": "teclado", "texto": "Tocas en vivo con teclado y secuencias", "prob": 40, "habilidad": "teclado", "costoPesos": 30000, "horas": 16, "ingreso": 60000, "costo": { "salud": -1 }, "exito": { "contactos": 1, "credibilidad": 1 }, "fracaso": { "credibilidad": -1 }, "hitos": { "exito": ["primer_concierto_pagado", "primera_vez_en_vivo"] }, "cantidades": { "oyentes": 15 } },
+        { "id": "negociar", "texto": "Le pides $100.000 porque cruzas en ferry", "prob": 35, "costoPesos": 30000, "horas": 10, "ingreso": 100000, "exito": { "credibilidad": 1 }, "fracaso": { "contactos": -1 }, "hitos": { "exito": ["primer_concierto_pagado"] } },
+        { "id": "no", "texto": "Esta vez no: el clima no da", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "alumnos_produccion",
+      "persona": { "nombre": "Javiera Uribe", "rol": "apoderada de un liceo de Porvenir" },
+      "texto": "Su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.",
+      "etapaMin": 1,
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "dos", "texto": "Aceptas a los dos: $50.000 al mes cada uno, 3 horas a la semana", "prob": 65, "habilidad": "produccion", "versatil": true, "exito": { "credibilidad": 1 }, "fracaso": {}, "fuente": { "id": "alumnos", "nombre": "Alumnos particulares", "pesosMes": 100000, "horasSemana": 3 } },
+        { "id": "uno", "texto": "Solo uno, para probar", "prob": 75, "habilidad": "produccion", "versatil": true, "exito": {}, "fracaso": {}, "fuente": { "id": "alumnos", "nombre": "Alumnos particulares", "pesosMes": 50000, "horasSemana": 1.5 } },
+        { "id": "taller", "texto": "Un taller de cuatro sábados, cobrado de una vez", "prob": 60, "habilidad": "teoria", "horas": 12, "ingreso": 120000, "versatil": true, "exito": { "contactos": 1 }, "fracaso": {} },
+        { "id": "no", "texto": "Prefieres usar ese tiempo en tu música", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "ciclo_electronica",
+      "persona": { "nombre": "Colectivo Pulso Austral", "rol": "ciclo mensual de música electrónica en Punta Arenas" },
+      "texto": "Buscan residentes para el próximo año: una fecha al mes, pago fijo y difusión en sus redes.",
+      "etapaMin": 1,
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "residente", "texto": "Postulas como residente", "prob": 50, "habilidad": "directo", "estilo": "Electrónica", "exito": { "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["primer_concierto_pagado"] }, "fuente": { "id": "residencia", "nombre": "Residencia en Pulso Austral", "pesosMes": 80000, "horasSemana": 4, "rondas": 4 }, "cantidades": { "oyentes": 20 } },
+        { "id": "una_fecha", "texto": "Les ofreces una fecha, para ver cómo funciona", "prob": 60, "habilidad": "directo", "costoPesos": 30000, "horas": 10, "ingreso": 50000, "estilo": "Electrónica", "exito": { "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["primera_vez_en_vivo"] }, "cantidades": { "oyentes": 10 } },
+        { "id": "ambient", "texto": "Les propones abrir cada fecha con un set ambient tuyo", "prob": 35, "estilo": "Ambient", "exito": { "credibilidad": 1 }, "fracaso": {}, "fuente": { "id": "residencia", "nombre": "Apertura ambient en Pulso Austral", "pesosMes": 60000, "horasSemana": 3, "rondas": 4 } },
+        { "id": "no", "texto": "No te ves tocando de noche todos los meses", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "festival_verano",
+      "persona": { "nombre": "Corporación Cultural de Magallanes", "rol": "organiza un festival de verano en la costanera" },
+      "texto": "Abrieron la convocatoria para el escenario de artistas locales del festival de verano.",
+      "etapaMin": 1,
+      "repetible": true,
+      "meses": [1, 2],
+      "opciones": [
+        { "id": "escenario", "texto": "Postulas al escenario local con tu show", "prob": 40, "habilidad": "directo", "horas": 20, "ingreso": 150000, "costo": { "salud": -1 }, "exito": { "credibilidad": 1, "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["primer_concierto_pagado", "primera_vez_en_vivo"] }, "cantidades": { "oyentes": 30 } },
+        { "id": "after", "texto": "Ofreces un DJ set en el after", "prob": 55, "habilidad": "directo", "horas": 8, "ingreso": 80000, "estilo": "Electrónica", "exito": { "contactos": 1 }, "fracaso": {}, "cantidades": { "oyentes": 10 } },
+        { "id": "publico", "texto": "Vas de público, con tarjetas y un QR a tu música", "prob": 70, "costoPesos": 30000, "exito": { "contactos": 1 }, "fracaso": {}, "consecuencia": "Los festivales ruidosos no siempre sirven para conocer gente." },
+        { "id": "producir", "texto": "Aprovechas el verano para producir", "prob": 85, "horas": 20, "habilidad": "produccion", "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "fecha_concepcion",
+      "persona": { "nombre": "Tu amigo de Concepción", "rol": "tu socio en el proyecto musical" },
+      "texto": "Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.",
+      "etapaMin": 2,
+      "repetible": true,
+      "opciones": [
+        { "id": "viajar", "texto": "Viajas y tocan juntos", "prob": 55, "habilidad": "directo", "costoPesos": 250000, "horas": 24, "ingreso": 120000, "costo": { "salud": -1 }, "exito": { "vinculos": 1, "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "hitos": { "exito": ["fecha_fuera_region"] }, "cantidades": { "oyentes": 40 } },
+        { "id": "pistas", "texto": "Toca él con tus pistas, y tú lo ves por video", "prob": 65, "horas": 6, "exito": { "vinculos": 1 }, "fracaso": { "vinculos": -1 }, "cantidades": { "oyentes": 10 } },
+        { "id": "streaming", "texto": "Le propones transmitir en vivo desde los dos lugares", "prob": 40, "habilidad": "sonido", "horas": 12, "exito": { "contactos": 1 }, "fracaso": {}, "cantidades": { "oyentes": 20 } },
+        { "id": "postergar", "texto": "Le pides dejarlo para cuando tengas más ahorros", "prob": 85, "exito": {}, "fracaso": { "vinculos": -1 } }
+      ]
+    },
+    {
+      "id": "micro_sello",
+      "persona": { "nombre": "Sello Faro Negro", "rol": "micro sello independiente de Santiago" },
+      "texto": "Escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Responden en un par de meses.",
+      "etapaMin": 2,
+      "condiciones": [{ "variable": "credibilidad", "min": 4 }],
+      "opciones": [
+        { "id": "firmar", "texto": "Les mandas el EP tal como está", "prob": 45, "habilidad": "sonido", "diferido": { "rondas": 1 }, "multiplicaOyentes": 4, "exito": { "credibilidad": 1, "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["lanzamiento_con_sello"] } },
+        { "id": "anticipo", "texto": "Les pides un anticipo de $300.000", "prob": 25, "diferido": { "rondas": 1 }, "ingreso": 300000, "multiplicaOyentes": 4, "exito": { "credibilidad": 1 }, "fracaso": { "contactos": -1 }, "hitos": { "exito": ["lanzamiento_con_sello"] } },
+        { "id": "autoeditar", "texto": "Les agradeces y lo autoeditas con mejor mezcla", "prob": 60, "costoPesos": 200000, "horas": 20, "habilidad": "mezcla", "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 30 } },
+        { "id": "no", "texto": "No te convence ceder los derechos", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "playlist_sur_sintetico",
+      "persona": { "nombre": "Ignacio Barrientos", "rol": "curador de la playlist \"Sur Sintético\"" },
+      "texto": "Abrió el envío de temas para la próxima renovación de su playlist de música electrónica del sur.",
+      "etapaMin": 1,
+      "repetible": true,
+      "peso": 0.6,
+      "condiciones": [{ "variable": "contactos", "min": 3 }],
+      "opciones": [
+        { "id": "postular", "texto": "Le mandas el tema que vas a publicar", "prob": 40, "formula": "playlist", "multiplicaOyentes": 5, "exito": { "contactos": 1 }, "fracaso": {}, "cantidades": { "oyentes": 20 } },
+        { "id": "nota", "texto": "Se lo mandas con una nota sobre cómo lo hiciste", "prob": 40, "formula": "playlist", "habilidad": "difusion", "multiplicaOyentes": 5, "exito": { "contactos": 1, "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 20 } },
+        { "id": "feedback", "texto": "Le pides que te diga qué le falta a tu tema", "prob": 70, "exito": { "credibilidad": 1 }, "fracaso": {}, "hitos": { "exito": ["critica_externa"] } },
+        { "id": "no", "texto": "No mandas nada: no tienes un tema listo", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "documental",
+      "persona": { "nombre": "Carolina Bahamonde", "rol": "documentalista de Tierra del Fuego" },
+      "texto": "Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.",
+      "etapaMin": 2,
+      "opciones": [
+        { "id": "encargo", "texto": "Aceptas el encargo completo", "prob": 50, "habilidad": "produccion", "horas": 40, "ingreso": 400000, "versatil": true, "exito": { "credibilidad": 1, "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "cantidades": { "cancionesTerminadas": 2 } },
+        { "id": "tus_temas", "texto": "Le ofreces temas tuyos ya hechos", "prob": 60, "horas": 8, "ingreso": 200000, "estilo": "Ambient", "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 20 } },
+        { "id": "con_amigo", "texto": "Lo haces con tu amigo de Concepción y se reparten", "prob": 65, "horas": 25, "ingreso": 250000, "versatil": true, "exito": { "vinculos": 1 }, "fracaso": { "vinculos": -1 } },
+        { "id": "no", "texto": "No llegas con los plazos", "prob": 90, "exito": {}, "fracaso": { "contactos": -1 } }
+      ]
+    },
+    {
+      "id": "taller_instituto",
+      "persona": { "nombre": "Dirección académica del instituto", "rol": "donde trabajas" },
+      "texto": "Quieren abrir un taller de producción musical para estudiantes y te ofrecen dictarlo un semestre.",
+      "etapaMin": 2,
+      "repetible": true,
+      "opciones": [
+        { "id": "semestre", "texto": "Aceptas el semestre", "prob": 70, "habilidad": "produccion", "versatil": true, "exito": { "credibilidad": 1 }, "fracaso": {}, "fuente": { "id": "taller_instituto", "nombre": "Taller en el instituto", "pesosMes": 250000, "horasSemana": 4, "rondas": 2 } },
+        { "id": "anual", "texto": "Propones hacerlo todo el año", "prob": 45, "habilidad": "teoria", "versatil": true, "exito": { "credibilidad": 1 }, "fracaso": {}, "fuente": { "id": "taller_instituto", "nombre": "Taller en el instituto", "pesosMes": 250000, "horasSemana": 4, "rondas": 4 } },
+        { "id": "intensivo", "texto": "Un intensivo de verano, pagado de una vez", "prob": 65, "horas": 30, "ingreso": 300000, "versatil": true, "exito": {}, "fracaso": {} },
+        { "id": "no", "texto": "Ya pasas demasiadas horas en el instituto", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "gira_sur",
+      "persona": { "nombre": "Gabriel Leiva", "rol": "productor de giras en el sur de Chile" },
+      "texto": "Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.",
+      "etapaMin": 3,
+      "edadMax": 62,
+      "repetible": true,
+      "opciones": [
+        { "id": "completa", "texto": "Haces las cinco fechas", "prob": 50, "habilidad": "directo", "costoPesos": 350000, "horas": 60, "ingreso": 700000, "costo": { "salud": -2 }, "exito": { "contactos": 1, "credibilidad": 1 }, "fracaso": { "credibilidad": -1 }, "hitos": { "exito": ["fecha_fuera_region"] }, "cantidades": { "oyentes": 150 } },
+        { "id": "dos", "texto": "Solo dos fechas, el fin de semana", "prob": 65, "habilidad": "directo", "costoPesos": 150000, "horas": 24, "ingreso": 250000, "costo": { "salud": -1 }, "exito": { "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["fecha_fuera_region"] }, "cantidades": { "oyentes": 50 } },
+        { "id": "online", "texto": "Le propones una gira de transmisiones desde tu casa", "prob": 40, "habilidad": "sonido", "horas": 20, "ingreso": 100000, "exito": {}, "fracaso": {}, "cantidades": { "oyentes": 40 } },
+        { "id": "no", "texto": "Tu cuerpo ya no está para cinco noches de bus", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "beats_productora",
+      "persona": { "nombre": "Estudio Cumbre", "rol": "productora de Santiago que trabaja con artistas urbanos y pop" },
+      "texto": "Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.",
+      "etapaMin": 3,
+      "repetible": true,
+      "opciones": [
+        { "id": "mensual", "texto": "Aceptas el encargo mensual", "prob": 55, "habilidad": "produccion", "versatil": true, "exito": { "contactos": 1 }, "fracaso": {}, "fuente": { "id": "beats", "nombre": "Bases para Estudio Cumbre", "pesosMes": 200000, "horasSemana": 6 } },
+        { "id": "pack", "texto": "Les vendes un pack de bases de una vez", "prob": 60, "habilidad": "produccion", "horas": 30, "ingreso": 300000, "versatil": true, "exito": {}, "fracaso": {} },
+        { "id": "regalias", "texto": "Pides menos al mes, pero con porcentaje de regalías", "prob": 35, "habilidad": "produccion", "versatil": true, "exito": { "credibilidad": 1 }, "fracaso": { "contactos": -1 }, "fuente": { "id": "beats", "nombre": "Bases con regalías", "pesosMes": 280000, "horasSemana": 6 } },
+        { "id": "no", "texto": "No quieres hacer música que no es tuya", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "sincronizacion",
+      "persona": { "nombre": "Agencia Banda Sonora", "rol": "agencia de sincronización para publicidad" },
+      "texto": "Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.",
+      "etapaMin": 3,
+      "opciones": [
+        { "id": "aceptar", "texto": "Aceptas su oferta", "prob": 60, "habilidad": "sonido", "horas": 6, "ingreso": 900000, "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 200 } },
+        { "id": "negociar", "texto": "Negocias más plata y menos exclusividad", "prob": 35, "horas": 6, "ingreso": 1500000, "exito": { "credibilidad": 1 }, "fracaso": { "contactos": -1 }, "cantidades": { "oyentes": 200 } },
+        { "id": "abogado", "texto": "Pagas a un abogado para revisar el contrato", "prob": 70, "costoPesos": 150000, "horas": 4, "ingreso": 900000, "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 200 } },
+        { "id": "no", "texto": "No quieres tu tema en un comercial", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    },
+    {
+      "id": "agotamiento",
+      "persona": { "nombre": "Tu cuerpo", "rol": "lleva meses avisando" },
+      "texto": "Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y te cuesta abrir el proyecto.",
+      "etapaMin": 3,
+      "repetible": true,
+      "peso": 0.5,
+      "opciones": [
+        { "id": "pausa", "texto": "Te tomas un trimestre sin fechas nuevas", "prob": 80, "exito": { "salud": 2, "motivacion": 1 }, "fracaso": {} },
+        { "id": "medico", "texto": "Vas al médico y ordenas el sueño", "prob": 75, "costoPesos": 60000, "exito": { "salud": 2 }, "fracaso": {} },
+        { "id": "ayuda", "texto": "Le pides ayuda a alguien cercano para repartir la carga", "prob": 60, "exito": { "salud": 1, "vinculos": 1 }, "fracaso": {} },
+        { "id": "seguir", "texto": "Sigues igual: ya pasará", "prob": 40, "exito": {}, "fracaso": { "salud": -2 } }
+      ]
+    },
+    {
+      "id": "mentoria",
+      "persona": { "nombre": "Programa Sonido Joven", "rol": "programa regional para músicos jóvenes" },
+      "texto": "Buscan músicos con experiencia para acompañar a jóvenes que están empezando a producir.",
+      "edadMin": 50,
+      "opciones": [
+        { "id": "mentor", "texto": "Aceptas ser mentor durante un año", "prob": 65, "versatil": true, "exito": { "motivacion": 1, "contactos": 1 }, "fracaso": {}, "fuente": { "id": "mentoria", "nombre": "Mentoría en Sonido Joven", "pesosMes": 120000, "horasSemana": 3, "rondas": 4 } },
+        { "id": "charla", "texto": "Das una charla sobre cómo empezaste", "prob": 75, "horas": 6, "ingreso": 80000, "exito": { "motivacion": 1 }, "fracaso": {} },
+        { "id": "escuchar", "texto": "Te ofreces a escuchar lo que hacen, sin cobrar", "prob": 80, "horas": 10, "exito": { "vinculos": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Escuchar música nueva también te cambia a ti." },
+        { "id": "no", "texto": "Todavía te sientes aprendiz", "prob": 90, "exito": {}, "fracaso": {} }
+      ]
+    }
+  ]
+}
