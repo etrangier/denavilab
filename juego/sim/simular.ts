@@ -48,7 +48,7 @@ function valorEnPesos(e: Estado, o: OpcionPreparada, p: number, m: Mundo): numbe
 }
 
 /** Todas las políticas publican lo que terminan (hasta 3 por trimestre). */
-function conPublicar(e: Estado, m: Mundo, j: Jugada): Jugada {
+export function conPublicar(e: Estado, m: Mundo, j: Jugada): Jugada {
   const publicar = Math.min(m.reglas.carrera.publicar.maximoPorRonda, e.cantidades.cancionesTerminadas);
   const plan = j.plan ?? e.plan;
   if (plan.publicar === publicar) return j;
