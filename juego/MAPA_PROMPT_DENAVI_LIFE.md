@@ -42,3 +42,34 @@ Los datos personales del prompt (edad, peso, sueldo, deuda, colchón) **no van a
 5. **Rig en vivo:** la cadena de sync y sus fallas.
 6. **Verano austral** con más horas, y renovación con contexto institucional.
 7. **Narración en prosa** de cada ronda.
+
+---
+
+## Adenda v3 (R54 → R85), pegada el 2026-12-03
+
+El dueño siguió su partida a mano hasta la **R85 (verano de 2048 en la ficción)** y pegó una adenda con el estado, los vínculos, la línea de tiempo, el eje musical, patrones del jugador y 11 fallas de diseño. La adenda pide "diseñar el motor desde cero"; ya se decidió **integrar en `juego/`**, que es un motor nuevo, hecho desde cero para este proyecto. Los datos del estado van solo al snapshot local (`DISENO_IMPORTADOR.md`).
+
+| Adenda v3 | Pide | Estado en `juego/` |
+|---|---|---|
+| §6.1 Escalas topadas | Pesos, oyentes, reputación con rendimientos decrecientes | 🟡 Pesos y oyentes reales (H4, escalera). **Falta:** reputación y motivación siguen de 0 a 10, y la pausa se pierde con motivación 10 |
+| §6.2 Patrimonio en pesos | Gastos, ingresos y eventos en pesos | ✅ H4 |
+| §6.3 Horas | Presupuesto de horas por trimestre; el taller suma horas fijas | ✅ Plan semanal, horas por opción y fuentes con horas fijas |
+| §6.4 Costo de oportunidad | Renunciar a otras opciones con consecuencias visibles | 🟡 Una opción por trimestre. **Falta:** que lo que dejas pasar tenga consecuencia |
+| §6.5 Probabilidades contextuales | ±5–10 según contexto, como modificadores explícitos | 🟡 Modificadores visibles por habilidad, estilo, vínculo, confianza y fórmula. **Falta:** iniciativa de la otra persona y demora |
+| §6.6 Oportunidades con caducidad | Fecha límite y requisitos (carta, anexo) | 🟡 Ventana del Fondo con aviso. **Faltan** los requisitos |
+| §6.7 Adjudicación del CFT | 50% + 3% por punto de reputación sobre 6 + 5% por carta de aliado | ⏳ Fórmula nueva, como las del Fondo y la playlist |
+| §6.8 Dado de evento | ≤10 evento; 1–50 dinero, 51–100 energía | ✅ Igual (10% base, 50/50 caja y salud) |
+| §6.9 Personas con iniciativa y memoria | Escriben y dejan de insistir; contador de postergaciones; reparar solo sin justificarse | 🟡 Memoria (historia) y reparación sí. **Faltan** la iniciativa, las postergaciones y la reparación "sin justificarse" |
+| §6.10 Oído | Variable ligada a la edad y a la dirección musical | ⏳ Entra en "cuerpo y edad" (punto 4 de este mapa) |
+| §6.11 Consentimiento de archivo | No publicar voces de terceros sin permiso | ⏳ Falta |
+| §6b Reglas | Gran éxito con recompensa extra; gran fracaso con reputación −1 | 🟡 Es el punto 2 de este mapa (ajustes de reglas) |
+| §4 Eje musical | Niveles por eje, evolución hacia el ambient cálido | ✅ Son los estilos con afinidad. "Pedagogía/taller" no es un estilo: en el motor es la identidad versátil |
+| §5 Patrones del jugador | Evitación productiva, corregir y controlar, avisar a tiempo, devueltos como relato | ⏳ Falta: el motor ya registra todo; falta leerlo como patrón |
+
+**Orden propuesto desde aquí:**
+1. **Importador de la R85**, para seguir tu partida (`DISENO_IMPORTADOR.md` v0.2).
+2. **Ajustes de reglas** (§6b y §6.1): gran éxito con recompensa extra, gran fracaso con reputación −1, y qué hacer con la motivación y la reputación en el tope.
+3. **Personas con iniciativa** (§6.9 y §5): escriben primero, cuentan tus postergaciones, la reparación sin justificarse y los patrones como relato.
+4. **Convocatorias con requisitos** (§6.6, §6.7 y §6.4): carta y anexo, la fórmula del CFT y el costo de lo que dejas pasar.
+5. **Cuerpo, edad y oído** (§6.10).
+6. **Consentimiento de archivo** (§6.11).
