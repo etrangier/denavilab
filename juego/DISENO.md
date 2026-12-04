@@ -458,5 +458,5 @@ Propuesta aprobada: `DISENO_PERSONAS_INICIATIVA.md` (las 6 decisiones, más la c
 - **Posturas:** la conversación difícil y la reparación vienen sin justificarte (+15) o explicando tus razones (−15; si falla, la pelea sigue o la reparación espera el doble).
 - **Patrones:** evitación productiva y "corregir o controlar" en "Tu año en la vida" y en el epílogo; romper el patrón deja una entrada en el diario.
 - **Gente nueva:** quien aparece en una situación y te va bien entra a tu red (vínculo 3, tope 20). El catálogo marca las instituciones (`institucion: true`), que no entran.
-- **Calibración:** con vínculo bajo 5, un gran fracaso enfría la relación en vez de ser pelea (sin esto, las peleas se multiplicaban por seis).
+- **Calibración (confirmada por el dueño):** con vínculo bajo 5, un gran fracaso enfría la relación en vez de ser pelea (sin esto, las peleas se multiplicaban por seis).
 - 238 tests (`test/iniciativa.test.ts`).

@@ -100,7 +100,7 @@ Los patrones **no cambian las probabilidades**: solo te los muestran. El efecto 
 
 **Primera tanda:** las metas se cumplían, pero las **peleas y rupturas se multiplicaron por seis** (cuidadosa: 0,23 → 1,46 peleas por partida). La causa era la parte E: entran unas 7 personas nuevas por partida, con vínculo 3, y un gran fracaso con alguien que apenas conoces se volvía pelea y, sin conversar, ruptura.
 
-**Ajuste (regla nueva, para que el dueño la confirme):** con vínculo **bajo 5**, un gran fracaso **no es pelea**: la relación se enfría (vínculo −1). Con quien ya hay vínculo, sigue siendo pelea.
+**Ajuste (regla nueva, confirmada por el dueño el 2026-12-04):** con vínculo **bajo 5**, un gran fracaso **no es pelea**: la relación se enfría (vínculo −1). Con quien ya hay vínculo, sigue siendo pelea.
 
 **Ajuste del simulador:** "cuida su gente" elegía a su gente casi todos los trimestres (ahora hay más opciones con personas) y su carrera caía de 31% a 8% en Circuito. Ahora responde, conversa, repara y agradece, pero no retoma ni visita a quien no está en su semana.
 
