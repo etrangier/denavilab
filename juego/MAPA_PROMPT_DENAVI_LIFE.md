@@ -19,7 +19,7 @@ Los datos personales del prompt (edad, peso, sueldo, deuda, colchón) **no van a
 | 5 Renovación | Base ~90%, con **contexto institucional** (recortes) | 🟡 Base 90 con trabajo y salud. **Falta** el contexto institucional |
 | 5 Habilidades | 30×n horas, profesor −30%, sin método ×2 | ✅ Hecho (H4) |
 | 5 Horas | **El verano austral (ene–mar) da más horas** | 🟡 Las horas están (H4). **Falta** el verano |
-| 5 Fondo de la Música | 30% + 3% por punto de catálogo sobre 5 + 2% por punto de contactos sobre 4, al postular; convenio con hitos, una prórroga, reintegro y −10% si incumples | ⏳ Entra en la escalera (`DISENO_ESCALERA.md` §2.4) |
+| 5 Fondo de la Música | 30% + 3% por punto de catálogo sobre 5 + 2% por punto de contactos sobre 4, al postular; convenio con hitos, una prórroga, reintegro y −10% si incumples | ⏳ Entra en la escalera (`DISENO_ESCALERA.md` §2.5) |
 | 5 Playlist "Sur Sintético" | 40% + 3% por punto de audiencia sobre 4 + 3% por punto de catálogo sobre 6 | ⏳ Entra en la escalera |
 | 5 Consecuencias institucionales | Un hito vencido del Fondo = reputación −1 | ⏳ Entra en la escalera |
 | 6 Anclas reales | 86,8%; 76,8%; 53,1%; US$119,8 M; Spotify | 🟡 Usadas como `sin_verificar` hasta H3 |
