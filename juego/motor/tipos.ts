@@ -148,6 +148,13 @@ export type Finanzas = {
   historial: { ronda: number; ingresoMusical: number; gastoMusical: number; neto: number; gastoMensual: number; gastoTrimestre: number; saldo: number; deuda: number }[];
 };
 
+export type Direccion = {
+  estilos: { nombre: string; afinidad: number; desde: number }[];
+  rumbo: string | null;
+  /** Foto de los estilos cada vez que cambian, para contar la evolución en el epílogo. */
+  historial: { ronda: number; estilos: { nombre: string; afinidad: number }[]; rumbo: string | null }[];
+};
+
 export type Aprendizaje = {
   /** Última ronda en que practicaste cada habilidad. */
   ultimaPractica: Partial<Record<HabilidadId, number>>;
@@ -198,5 +205,7 @@ export type Estado = {
   /** Rondas seguidas que llevas con cada hábito, y con 3 o más a la vez. */
   habitos: { rondas: Partial<Record<HabitoId, number>>; rachaBuena: number };
   aprendizaje: Aprendizaje;
+  /** Tu dirección musical: estilos con su afinidad (0–10) y el rumbo que declaras. Evoluciona (ver DISENO_DIRECCION_MUSICAL.md). */
+  direccion: Direccion;
   registro: { tiradas: Tirada[]; cambios: Cambio[]; eventos: Evento[]; pesos: Asiento[] };
 };

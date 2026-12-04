@@ -178,3 +178,24 @@ describe('después de no renovar', () => {
     expect(d.situacion!.opciones.some((o) => o.id === 'buscar_trabajo')).toBe(true);
   });
 });
+
+describe('edad y dirección musical', () => {
+  it('la edad avanza con el calendario: un año cada 4 rondas', async () => {
+    const { edadEnRonda } = await import('../motor/calendario.ts');
+    expect(edadEnRonda(38, 1, r)).toBe(38);
+    expect(edadEnRonda(38, 4, r)).toBe(38);
+    expect(edadEnRonda(38, 5, r)).toBe(39); // dic 2027
+    expect(edadEnRonda(38, 2, r, 3)).toBe(39); // cumple en marzo
+  });
+
+  it('la dirección musical parte de tus estilos (el primero pesa más) y de lo que exploras', () => {
+    const p = structuredClone(perfilEjemplo());
+    p.musica.explorando = ['French touch'];
+    p.musica.direccion = 'Synth pop con voz';
+    const e = nuevaPartida(p, 'direccion', mundo());
+    expect(e.direccion.estilos[0]).toEqual({ nombre: p.musica.estilos[0], afinidad: 8, desde: 0 });
+    expect(e.direccion.estilos.at(-1)).toEqual({ nombre: 'French touch', afinidad: 3, desde: 0 });
+    expect(e.direccion.rumbo).toBe('Synth pop con voz');
+    expect(e.direccion.historial).toHaveLength(1);
+  });
+});

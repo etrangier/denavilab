@@ -29,6 +29,8 @@ export const zPerfil = z.object({
     edad: z.number().int().min(15).max(99),
     ciudad: z.string(),
     region: z.string(),
+    // Mes en que cumples años (1–12). Si no se dice, se cumplen en el mes en que empieza la partida.
+    mesCumpleanos: z.number().int().min(1).max(12).optional(),
     hijos: z.number().int().min(0).default(0),
     pareja: z.boolean().default(false),
   }),
@@ -72,6 +74,10 @@ export const zPerfil = z.object({
     conocimiento: z.partialRecord(zHabilidadId, zNivel).default({}),
     estilos: z.array(z.string()).min(1),
     referentes: z.array(z.string()).default([]),
+    // Hacia dónde quieres llevar tu música, en tus palabras (opcional).
+    direccion: z.string().optional(),
+    // Estilos que estás probando pero que todavía no son tuyos.
+    explorando: z.array(z.string()).default([]),
     instrumentos: z.array(z.object({
       nombre: z.string(),
       tipo: z.enum(['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'bateria', 'voz', 'software', 'otro']),

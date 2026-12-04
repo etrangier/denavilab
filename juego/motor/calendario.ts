@@ -27,3 +27,17 @@ export function periodoDeRonda(ronda: number, r: Reglas): Periodo {
 export function tocaRenovacion(ronda: number, r: Reglas): boolean {
   return inicioDeRonda(ronda + 1, r).mes === r.renovacion.mes;
 }
+
+/**
+ * Tu edad al empezar una ronda. El perfil da la edad al comenzar la partida;
+ * los cumpleaños caen en `mesCumpleanos` (o, si no se dice, cada 12 meses desde el inicio).
+ */
+export function edadEnRonda(edadInicial: number, ronda: number, r: Reglas, mesCumpleanos?: number): number {
+  const c = r.calendario;
+  const inicio = c.anioInicio * 12 + (c.mesInicio - 1);
+  const ahora = inicio + (ronda - 1) * c.mesesPorRonda;
+  const mc = (mesCumpleanos ?? c.mesInicio) - 1;
+  let primero = inicio + 1;
+  while (primero % 12 !== mc) primero++;
+  return edadInicial + (ahora >= primero ? Math.floor((ahora - primero) / 12) + 1 : 0);
+}

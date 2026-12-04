@@ -64,6 +64,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     plan,
     habitos: { rondas: rondasHabitos, rachaBuena: 0 },
     aprendizaje: aprendizajeInicial(habilidades),
+    direccion: direccionInicial(perfil),
     registro: { tiradas: [], cambios: [], eventos: [], pesos: [] },
   };
   // Lo que ya traías antes de empezar cuenta como hito, pero sin sumar reputación:
@@ -72,6 +73,20 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
   revisarUmbrales(e, m.reglas, false, true);
   avanzarEtapas(e, m.reglas);
   return prepararRonda(e, m);
+}
+
+/**
+ * La dirección musical con que partes: tus estilos, en el orden en que los
+ * nombraste (el primero pesa más), y los que estás explorando, más abajo.
+ * Por ahora solo se registra; cómo evoluciona está en DISENO_DIRECCION_MUSICAL.md.
+ */
+export function direccionInicial(p: Perfil): Estado['direccion'] {
+  const estilos = [
+    ...p.musica.estilos.map((nombre, i) => ({ nombre, afinidad: Math.max(5, 8 - i), desde: 0 })),
+    ...p.musica.explorando.filter((x) => !p.musica.estilos.includes(x)).map((nombre) => ({ nombre, afinidad: 3, desde: 0 })),
+  ];
+  const rumbo = p.musica.direccion ?? null;
+  return { estilos, rumbo, historial: [{ ronda: 0, estilos: estilos.map(({ nombre, afinidad }) => ({ nombre, afinidad })), rumbo }] };
 }
 
 function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
