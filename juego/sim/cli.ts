@@ -1,4 +1,4 @@
-// npm run sim -- [--partidas 2000] [--rondas 40] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json]
+// npm run sim -- [--partidas 500] [--rondas 40] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json]
 import { parseArgs } from 'node:util';
 import { cargarPerfil } from '../config/perfil.ts';
 import { DIFICULTADES, type Dificultad } from '../config/reglas.ts';
@@ -7,7 +7,7 @@ import { POLITICAS, simular } from './simular.ts';
 
 const { values } = parseArgs({
   options: {
-    partidas: { type: 'string', default: '2000' },
+    partidas: { type: 'string', default: '500' },
     rondas: { type: 'string', default: '40' },
     dificultad: { type: 'string', default: 'suave' },
     perfil: { type: 'string' },
@@ -30,7 +30,7 @@ if (values.json) {
 } else {
   const pct = (x: number) => `${(x * 100).toFixed(1)}%`.padStart(6);
   console.log(`Simulación · ${partidas} partidas por política · hasta ${maxRondas} rondas (${maxRondas / 4} años) · dificultad ${dificultad}`);
-  console.log('Sin referencia real todavía: el catálogo es provisional (H1). Estos números calibran el motor, no la vida real.\n');
+  console.log('Sin referencia real todavía: catálogo provisional y precios de juego (H4). Estos números calibran el motor, no la vida real.\n');
   console.log('Política        Game Over  Mediana GO  Éxito tiradas  Riesgo/ronda  Usos cuerda  Causa principal');
   for (const r of resumenes) {
     const causa = Object.entries(r.causas).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0];
@@ -55,5 +55,12 @@ if (values.json) {
   const vars = Object.keys(resumenes[0]!.promedioFinal);
   console.log('Política       ' + vars.map((v) => v.slice(0, 6).padStart(8)).join(''));
   for (const r of resumenes) console.log(r.politica.padEnd(15) + vars.map((v) => r.promedioFinal[v as keyof typeof r.promedioFinal].toFixed(1).padStart(8)).join(''));
+  const clp = (n: number) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
+  console.log('\nPlata y aprendizaje al final (promedios):');
+  console.log('Política               Saldo          Deuda   Neto música  Habilidad media  Canciones  Meta');
+  for (const r of resumenes) {
+    console.log(r.politica.padEnd(15), clp(r.saldoFinal).padStart(13), clp(r.deudaFinal).padStart(14), clp(r.netoMusicalTotal).padStart(13),
+      r.habilidadMedia.toFixed(2).padStart(16), r.cancionesTerminadas.toFixed(1).padStart(10), pct(r.tasaMeta).padStart(6));
+  }
   console.log('\nQué es esto: una simulación de Montecarlo. Repetir el juego miles de veces muestra la distribución de resultados, no un caso suelto.');
 }

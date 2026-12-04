@@ -368,7 +368,8 @@ export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = tr
   const def = r.hitos.find((h) => h.id === id);
   if (!def) throw new Error(`Hito desconocido: ${id}`);
   b.hitos[id] = inicial ? 0 : b.ronda;
-  anotar(b, 'hito', id, def.nombre);
+  if (inicial) b.registro.eventos.push({ ronda: 0, tipo: 'hito', id, texto: def.nombre });
+  else anotar(b, 'hito', id, def.nombre);
   if (sumaReputacion && r.reputacionPorHito !== 0) {
     aplicarCambio(b, 'reputacion', r.reputacionPorHito, `Hito: ${def.nombre}`, r);
   }

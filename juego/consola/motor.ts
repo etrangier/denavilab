@@ -6,14 +6,17 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { cargarPerfil, TIPOS_CONTRATO, zPerfil, type Perfil } from '../config/perfil.ts';
-import { HABILIDADES, VARIABLES } from '../config/reglas.ts';
+import { HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type HabilidadId, type HabitoId } from '../config/reglas.ts';
+import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } from '../motor/finanzas.ts';
+import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
+import { edadEnRonda } from '../motor/calendario.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
 import { alerta, probabilidadRiesgo } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
-import type { Estado, Mundo } from '../motor/tipos.ts';
+import type { Estado, Mundo, Plan } from '../motor/tipos.ts';
 
 const { values } = parseArgs({
   options: { perfil: { type: 'string' }, semilla: { type: 'string' }, nueva: { type: 'boolean', default: false } },
@@ -58,15 +61,28 @@ async function crearPersona(): Promise<Perfil> {
   const tipoContrato = await opcionDe('Tipo de contrato', TIPOS_CONTRATO, ej.trabajo.tipoContrato);
   const ingresoMensual = await numero('Ingreso mensual en pesos', ej.trabajo.ingresoMensual);
   const ingresoEs = await opcionDe('Ese ingreso es', ['liquido', 'bruto', 'sin_definir'] as const, 'liquido');
-  const deuda = await numero('Deuda total en pesos', ej.finanzas.deuda);
-  const ahorros = await numero('Ahorros en pesos', ej.finanzas.ahorros);
+  const horasSemana = await numero('Horas de trabajo a la semana (contando lo que te llevas a la casa)', ej.trabajo.horasSemana, 0, 100);
+  const deuda = await numero('Deuda: saldo en pesos (0 si no tienes)', ej.finanzas.deuda);
+  const cuotaMensual = deuda > 0 ? await numero('  Cuota mensual en pesos', ej.finanzas.cuotaMensual ?? 0) : undefined;
+  const cuotasRestantes = deuda > 0 ? await numero('  Cuotas que te quedan (0 si no sabes)', ej.finanzas.cuotasRestantes ?? 0, 0, 600) : 0;
+  const ahorros = await numero('Ahorros disponibles en pesos', ej.finanzas.ahorros);
   const vivienda = await opcionDe('Vivienda', ['arriendo', 'propia', 'familia', 'otra'] as const, ej.finanzas.vivienda);
+  const arriendo = vivienda === 'arriendo' ? await numero('  Arriendo mensual en pesos', ej.finanzas.arriendo ?? 0) : undefined;
+  const otrosGastosMensuales = await numero('Otros gastos básicos al mes (comida, cuentas, transporte)', ej.finanzas.otrosGastosMensuales ?? 0);
   const horasMusicaSemana = await numero('Horas a la semana que hoy le dedicas a la música', ej.tiempo.horasMusicaSemana, 0, 80);
+  const horasSueno = await numero('Horas que duermes por noche', ej.tiempo.horasSueno, 3, 12);
+  const horasFijas = await numero('Horas a la semana en traslados, comidas y la casa', ej.tiempo.horasFijas, 0, 100);
+  const horasVinculos = await numero('Horas a la semana con amistades, familia o pareja', ej.tiempo.horasVinculos, 0, 80);
   const energia = await numero('Tu energía y salud hoy, de 0 a 10', ej.salud.energia, 0, 10);
+  const habitos = lista(await preguntar(`Hábitos que hoy sostienes (${HABITOS.join(', ')})`, ej.habitos.join(', ')))
+    .filter((h): h is HabitoId => (HABITOS as readonly string[]).includes(h));
+  const mesCumple = await numero('Mes de tu cumpleaños (1–12, 0 si prefieres no decirlo)', 0, 0, 12);
   console.log('\nConocimiento musical, de 0 (nada) a 10 (profesional):');
   const conocimiento: Partial<Record<(typeof HABILIDADES)[number], number>> = {};
   for (const h of HABILIDADES) conocimiento[h] = await numero(`  ${h}`, ej.musica.conocimiento[h] ?? 0, 0, 10);
   const estilos = lista(await preguntar('Estilos y géneros que te mueven (separados por coma)', ej.musica.estilos.join(', ')));
+  const explorando = lista(await preguntar('Estilos que estás probando (separados por coma; Enter si ninguno)', ''));
+  const direccion = await preguntar('Hacia dónde quieres llevar tu música, en una frase (Enter para saltar)', '');
   const referentes = lista(await preguntar('Referentes (separados por coma)', ej.musica.referentes.join(', ')));
   const instrumentos = lista(await preguntar('Instrumentos y equipos que tienes (separados por coma)', ej.musica.instrumentos.map((i) => i.nombre).join(', ')))
     .map((nombre) => ({ nombre, tipo: 'otro' as const }));
@@ -80,12 +96,18 @@ async function crearPersona(): Promise<Perfil> {
     publicaciones.push({ proyecto, canciones, oyentesMensuales, plataformas: [], colaboradores: colab ? [{ rol: colab, interesEnFormalizar: 'medio' }] : [] });
   }
   const perfil = zPerfil.parse({
-    persona: { alias, edad, ciudad, region },
-    trabajo: { profesion, tipoContrato, ingresoMensual, ingresoEs },
-    finanzas: { deuda, ahorros, vivienda },
-    tiempo: { horasMusicaSemana },
+    persona: { alias, edad, ciudad, region, ...(mesCumple ? { mesCumpleanos: mesCumple } : {}) },
+    trabajo: { profesion, tipoContrato, ingresoMensual, ingresoEs, horasSemana },
+    finanzas: {
+      deuda, ahorros, vivienda, otrosGastosMensuales,
+      ...(arriendo !== undefined ? { arriendo } : {}),
+      ...(cuotaMensual ? { cuotaMensual } : {}),
+      ...(cuotasRestantes ? { cuotasRestantes } : {}),
+    },
+    tiempo: { horasMusicaSemana, horasSueno, horasFijas, horasVinculos },
     salud: { energia },
-    musica: { conocimiento, estilos, referentes, instrumentos, publicaciones },
+    habitos,
+    musica: { conocimiento, estilos, explorando, ...(direccion ? { direccion } : {}), referentes, instrumentos, publicaciones },
     meta: { creado: new Date().toISOString().slice(0, 10) },
   });
   const archivo = new URL(`../config/perfiles/${alias.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'persona'}.local.json`, import.meta.url);
@@ -101,9 +123,63 @@ function marca(e: Estado, m: Mundo, v: (typeof VARIABLES)[number]): string {
   return a === 'roja' ? '🔴' : a === 'amarilla' ? '🟡' : '  ';
 }
 
+const clp = (n: number) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
+const dec = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-CL');
+
+function mostrarFinanzas(e: Estado, m: Mundo): void {
+  const r = m.reglas;
+  const f = e.finanzas;
+  const libro = e.registro.pesos.filter((x) => x.ronda === e.ronda - 1);
+  if (libro.length) {
+    console.log('Libro del trimestre anterior:');
+    for (const a of libro) console.log(`  ${a.concepto.padEnd(48)} ${clp(a.monto).padStart(12)}`);
+  }
+  const g = gastoMensual(f);
+  const empleo = f.empleo === 'empleado' ? (e.plan.jornada === 'media' ? 'media jornada' : 'con contrato')
+    : f.empleo === 'cesante' ? (f.cesantiaRondas > 0 ? `sin contrato (cesantía ${f.cesantiaRondas} ronda(s) más)` : 'sin contrato') : 'renunciaste';
+  console.log(`Pesos    saldo ${clp(f.pesos)} · colchón ${g > 0 ? dec(f.pesos / g) : '∞'} meses · gasto mensual ${clp(g)} · sueldo ${clp(sueldoEfectivo(e))} (${empleo})`);
+  for (const d of f.deudas) {
+    console.log(`         ${d.nombre}: ${clp(d.saldo)}, cuota ${clp(d.cuota)}, tasa ${dec(d.tasaMensual * 100)}% mensual${d.tasaSinVerificar ? ' (valor de juego, sin verificar)' : ''}`);
+  }
+  const h = f.historial.at(-1);
+  if (h) console.log(`         Música el trimestre anterior: ingresos ${clp(h.ingresoMusical)}, gastos ${clp(h.gastoMusical)}, neto ${clp(h.neto)} (para vivir de ella: ${clp(h.gastoTrimestre)})`);
+}
+
+function mostrarPlan(e: Estado, m: Mundo): void {
+  const r = m.reglas;
+  const p = e.plan;
+  const practica = Object.entries(p.practica).filter(([, x]) => x).map(([k, x]) => `${k} ${x} h (${p.modos[k as HabilidadId] ?? 'pinta'})`);
+  console.log(`Semana   libres ${dec(tiempoLibre(e, r))} h → música ${dec(horasMusica(p))} h [producir ${p.produccion}, difundir ${p.difusion}${practica.length ? ', practicar: ' + practica.join(', ') : ''}] · vínculos ${p.vinculos} h · hábitos ${dec(horasHabitos(p, r))} h · descanso ${dec(descanso(e, r))} h`);
+  console.log(`         hábitos: ${p.habitos.map((x) => r.habitos.nombres[x]).join(', ') || 'ninguno'}`);
+  console.log('Habilidades ' + HABILIDADES.map((h) => `${h} ${dec(e.habilidades[h])}`).join(' · ') + ` · sonido ${dec(nivelDe(e, 'sonido', r))} · voz ${dec(nivelDe(e, 'voz', r))}`);
+}
+
+async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
+  const r = m.reglas;
+  const p = structuredClone(e.plan);
+  console.log(`\n— Tu semana — tienes ${dec(tiempoLibre(e, r))} h libres. Enter mantiene el valor.`);
+  p.produccion = await numero('Horas para producir', p.produccion, 0, 100);
+  p.difusion = await numero('Horas para difundir', p.difusion, 0, 100);
+  for (const h of HABILIDADES) {
+    const x = await numero(`Horas para practicar ${h}`, p.practica[h] ?? 0, 0, 100);
+    if (x > 0) {
+      p.practica[h] = x;
+      p.modos[h] = await opcionDe(`  ¿Cómo aprendes ${h}?`, MODOS_APRENDIZAJE, p.modos[h] ?? 'pinta');
+    } else delete p.practica[h];
+  }
+  p.vinculos = await numero('Horas para tu gente', p.vinculos, 0, 80);
+  p.habitos = lista(await preguntar(`Hábitos que sostienes (${HABITOS.join(', ')})`, p.habitos.join(', ')))
+    .filter((h): h is HabitoId => (HABITOS as readonly string[]).includes(h));
+  if (e.finanzas.empleo === 'empleado') p.jornada = await opcionDe('Jornada (renuncia no se deshace)', JORNADAS, p.jornada);
+  const prueba = { ...e, plan: p };
+  console.log(`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana.`);
+  return p;
+}
+
 function mostrarEstado(e: Estado, m: Mundo): void {
   const r = m.reglas;
-  console.log(`\n══ Ronda ${e.ronda} · ${periodoDeRonda(e.ronda, r).texto} ══`);
+  const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
+  console.log(`\n══ Ronda ${e.ronda} · ${periodoDeRonda(e.ronda, r).texto} · ${edad} años ══`);
   for (const ev of e.registro.eventos.filter((x) => x.ronda === e.ronda - 1 && x.tipo !== 'final')) {
     const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : '◆';
     console.log(`${icono} ${ev.texto}`);
@@ -125,8 +201,10 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   const notas: string[] = [];
   if (e.fracasosSeguidos >= m.reglas.racha.fracasosParaActivar) notas.push(`racha de ${e.fracasosSeguidos} fracasos`);
   if (e.cuerda.activas.length) notas.push(`en la cuerda: ${e.cuerda.activas.join(', ')}`);
-  notas.push(`riesgo este trimestre: ${probabilidadRiesgo(e.vars, m.reglas)}%`);
+  notas.push(`riesgo este trimestre: ${Math.min(m.reglas.riesgo.tope, probabilidadRiesgo(e.vars, m.reglas) + riesgoDeInvierno(e, m.reglas))}%`);
   console.log('         ' + notas.join(' · '));
+  mostrarFinanzas(e, m);
+  mostrarPlan(e, m);
 }
 
 function mostrarSituacion(e: Estado, m: Mundo): void {
@@ -139,12 +217,15 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
     const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : '';
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
+    const pesos = costoEnPesos(e, o, m.reglas);
+    const extra = [pesos ? clp(pesos) : '', o.horas ? `${o.horas} h en el trimestre` : '', o.ingreso ? `ingreso si sale bien ${clp(o.ingreso)}` : ''].filter(Boolean).join(' · ');
     console.log(`     ${p}%${mods ? ` (base ${o.prob}; ${mods})` : ''} · costo: ${fmt(o.costo)} · éxito: ${fmt(o.exito)} · fracaso: ${fmt(o.fracaso)}`);
+    if (extra) console.log(`     ${extra}`);
     if (o.consecuencia) console.log(`     Ojo: ${o.consecuencia}`);
   });
   console.log(`  p. Pausa (${Object.entries(m.reglas.pausa.efectos).map(([k, v]) => `${k} +${v}`).join(', ')}, sin dado)`);
   const inv = Math.max(...s.opciones.map((o) => inversionMaxima(e, o, m.reglas)));
-  if (inv > 0) console.log(`  Puedes invertir hasta ${inv} punto(s) de caja: +${m.reglas.inversion.porPunto}% cada uno. Escribe por ejemplo "2+1".`);
+  if (inv > 0) console.log(`  Puedes invertir hasta ${inv} punto(s) de ${clp(pesosPorPuntoInversion(e, m.reglas))}: +${m.reglas.inversion.porPunto}% cada uno. Escribe por ejemplo "2+1".`);
 }
 
 function mostrarUltimaTirada(e: Estado): void {
@@ -184,10 +265,12 @@ async function principal(): Promise<void> {
       JSON.stringify({ semilla, perfil, jugadas: e.jugadas }, null, 2) + '\n');
   };
 
+  let planNuevo: Plan | undefined;
   while (!e.fin) {
     mostrarEstado(e, m);
     mostrarSituacion(e, m);
-    const r = (await preguntar('\nTu decisión (número, p, r = registro, c = cerrar la partida, s = salir y guardar)')).toLowerCase();
+    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
+    if (r === 'h') { planNuevo = await editarPlan({ ...e, plan: planNuevo ?? e.plan }, m); continue; }
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
     if (r === 'c') {
       const ok = (await preguntar('¿Cerrar la partida por decisión propia? No se puede deshacer (si/no)', 'no')).toLowerCase();
@@ -202,7 +285,8 @@ async function principal(): Promise<void> {
     const opcion = eleccion === 'p' ? PAUSA : e.situacion!.opciones[Number(eleccion) - 1]?.id;
     if (!opcion) { console.log('  No entendí esa opción.'); continue; }
     try {
-      e = jugar(e, { opcion, inversion: invTxt ? Number(invTxt) : 0 }, m);
+      e = jugar(e, { opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}) }, m);
+      planNuevo = undefined;
       mostrarUltimaTirada(e);
       guardar();
     } catch (err) {

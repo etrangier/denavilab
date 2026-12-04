@@ -307,3 +307,24 @@ Implementa lo aprobado en `DISENO_VARIABLES_Y_NARRATIVA.md`, salvo la parte econ
 - **Finales:** Game Over con nombre (Quiebre, El cuerpo dijo basta, Quemado, Sin red) y cierre voluntario ("Músico de fin de semana" si la motivación y la salud son 5 o más). El epílogo sale solo del registro, sin inventar nada.
 
 **Simulación** (1.000 partidas por política, 10 años): las políticas prudentes **nunca salen de Maquetas**. Para ellas, las opciones de carrera cuestan salud y no compensan; las partidas al azar llegan a "Escena local" en un 48%. Además, la renovación anual (~10% de no renovar) volvió al trabajo la causa principal del Game Over en las políticas prudentes (≈26–29% en 10 años). Las dos cosas son tareas de balance del catálogo y de las finanzas (H4 y H5), no del motor.
+
+---
+
+## 16. H4: finanzas y horas (2026-12-03)
+
+Implementa `DISENO_FINANZAS_Y_HORAS.md` (aprobado). 122 tests.
+
+- **Pesos:** el libro liquida cada trimestre el sueldo, el arriendo, los gastos, las cuotas (sistema francés, con la tasa del perfil, calculada desde las cuotas restantes o una tasa de juego `sin_verificar`) y el interés del sobregiro. Al pagar la última cuota se marca el hito "Libre de la deuda".
+- **Caja derivada:** meses de colchón más el flujo del trimestre. Calibración con la partida a mano (snapshot v2: colchón de ~21 M = caja 10): se agregó un tramo, de 12 a 24 meses = 8 y más de 24 = 9, más el flujo. Pasar el límite del sobregiro es caja 0; si la cuerda rescata, el exceso pasa a un crédito de emergencia.
+- **Trabajo:** si no te renuevan, el sueldo se corta y hay cesantía por 2 rondas; cada ronda puedes buscar trabajo. La jornada es parte del plan: media jornada (mitad del sueldo y de las horas, trabajo −1) o renuncia.
+- **Horas:** plan semanal (práctica por habilidad, producción, difusión, vínculos y hábitos); se cambia con `h` en la consola. Si el descanso no alcanza, baja la salud, y si te pasas de tus horas libres, salen del sueño.
+- **Habilidades** con decimales y la curva de 30 × n horas (pinta ×2, profesor ×0,7, que cuesta clases); se aprende haciendo y el olvido es lento.
+- **Hábitos:** 3 o más durante 2 rondas dan salud +1; con 1 o ninguno, −1; abandonar uno, −1; en invierno, moverse importa.
+- **Sonido y voz** derivadas; streaming e ingresos y gastos musicales; meta y hitos de ingreso calculados.
+- **Edad** por calendario y **dirección musical** en el estado (base; propuesta en `DISENO_DIRECCION_MUSICAL.md`).
+
+**Simulación** (300 partidas por política, 10 años, perfil de ejemplo con cifras inventadas):
+- Jugar con cuidado ahorra: el saldo final promedio es de 25 a 28 M y la deuda queda casi pagada, en línea con la partida a mano.
+- **Media jornada al año 2 quiebra en el 96% de los casos y renunciar en el 69%:** con un sueldo de 1 M y un gasto de 850 mil, la mitad del sueldo no alcanza y la música todavía no paga.
+- **"Diez horas" sube la habilidad media de 2,6 a 4,9** y termina unas 48 canciones, sin más Game Over que la política cuidadosa.
+- **El ingreso musical es casi cero en todas las políticas**: el catálogo provisional no tiene opciones que paguen. Nadie llega a la meta. La escalera de situaciones (con cachés, fondos y clases que paguen) es lo que falta. No hay ninguna canción publicada nueva: falta la mecánica de publicar.

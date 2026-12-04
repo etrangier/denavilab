@@ -6,7 +6,9 @@ import { semillaDesdeTexto, siguiente } from '../motor/azar.ts';
 import { jugar, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { alerta } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
-import type { Estado, Jugada, Mundo, OpcionPreparada } from '../motor/tipos.ts';
+import type { Estado, Jugada, Mundo, OpcionPreparada, Plan } from '../motor/tipos.ts';
+import { deudaTotal } from '../motor/finanzas.ts';
+import { HABILIDADES } from '../config/reglas.ts';
 
 export type Politica = { nombre: string; descripcion: string; elegir: (e: Estado, m: Mundo) => Jugada };
 
@@ -67,6 +69,13 @@ export const POLITICAS: Politica[] = [
       return POLITICAS[2]!.elegir(e, m);
     },
   },
+  // Políticas por plan de horas (DISENO §6): eligen como "cuidadosa" y cambian la semana.
+  conPlan('diez_horas', '10 horas de música a la semana sin tocar el trabajo, con método y 3 hábitos', (e) =>
+    e.ronda === 1 ? diezHoras(e) : undefined),
+  conPlan('media_jornada', 'Como diez_horas; desde el año 2, media jornada y 20 horas de música', (e) =>
+    e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 10, difusion: 4, practica: { teclado: 3, teoria: 1, mezcla: 2 }, jornada: 'media' } : undefined),
+  conPlan('renunciar', 'Como diez_horas; desde el año 2, renuncia y 35 horas de música', (e) =>
+    e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
   {
     nombre: 'azar',
     descripcion: 'Una opción cualquiera (referencia: jugar sin pensar)',
@@ -77,6 +86,25 @@ export const POLITICAS: Politica[] = [
     },
   },
 ];
+
+function diezHoras(e: Estado): Plan {
+  return {
+    ...e.plan,
+    produccion: 4, difusion: 2, practica: { teclado: 2, teoria: 2 }, modos: { teclado: 'metodo', teoria: 'metodo' },
+    habitos: ['sueno', 'movimiento', 'alimentacion'], vinculos: Math.max(e.plan.vinculos, 6),
+  };
+}
+
+function conPlan(nombre: string, descripcion: string, plan: (e: Estado) => Plan | undefined): Politica {
+  return {
+    nombre, descripcion,
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(e, m);
+      const p = plan(e);
+      return p ? { ...j, plan: p } : j;
+    },
+  };
+}
 
 export type Resumen = {
   politica: string;
@@ -94,6 +122,12 @@ export type Resumen = {
   /** Proporción de partidas que terminan (o llegan al tope) en cada etapa. */
   etapaFinal: number[];
   tasaRenovacion: number;
+  saldoFinal: number;
+  deudaFinal: number;
+  netoMusicalTotal: number;
+  habilidadMedia: number;
+  cancionesTerminadas: number;
+  tasaMeta: number;
 };
 
 export function simular(opts: {
@@ -105,6 +139,7 @@ export function simular(opts: {
   const sumaFinal = Object.fromEntries(VARIABLES.map((v) => [v, 0])) as Record<VarId, number>;
   let usosCuerda = 0, eventos = 0, rondasTotales = 0, tiradas = 0, exitos = 0, renovaciones = 0, renovados = 0;
   const etapas: number[] = [];
+  let saldo = 0, deuda = 0, neto = 0, habilidad = 0, canciones = 0, metas = 0;
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
@@ -116,6 +151,12 @@ export function simular(opts: {
       causas[e.fin.variable] = (causas[e.fin.variable] ?? 0) + 1;
     }
     for (const v of VARIABLES) sumaFinal[v] += e.vars[v];
+    saldo += e.finanzas.pesos;
+    deuda += deudaTotal(e.finanzas);
+    neto += e.finanzas.historial.reduce((s, h) => s + h.neto, 0);
+    habilidad += HABILIDADES.reduce((s, h) => s + e.habilidades[h], 0) / HABILIDADES.length;
+    canciones += e.cantidades.cancionesTerminadas;
+    if (e.meta.lograda) metas++;
     usosCuerda += Object.values(e.cuerda.usos).reduce((s, x) => s + (x ?? 0), 0);
     rondasTotales += e.fin ? e.fin.ronda : maxRondas;
     for (const t of e.registro.tiradas) {
@@ -142,5 +183,11 @@ export function simular(opts: {
     tasaExito: tiradas ? exitos / tiradas : 0,
     etapaFinal: Array.from({ length: m.reglas.etapas.length }, (_, k) => (etapas[k] ?? 0) / partidas),
     tasaRenovacion: renovaciones ? renovados / renovaciones : 0,
+    saldoFinal: saldo / partidas,
+    deudaFinal: deuda / partidas,
+    netoMusicalTotal: neto / partidas,
+    habilidadMedia: habilidad / partidas,
+    cancionesTerminadas: canciones / partidas,
+    tasaMeta: metas / partidas,
   };
 }

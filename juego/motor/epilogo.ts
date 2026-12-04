@@ -1,7 +1,8 @@
 // Epílogo: se arma solo con lo que pasó (registro y estado), sin inventar nada.
 import { CANTIDADES, HABILIDADES, VARIABLES } from '../config/reglas.ts';
 import { semillaDesdeTexto, siguiente } from './azar.ts';
-import { periodoDeRonda } from './calendario.ts';
+import { edadEnRonda, periodoDeRonda } from './calendario.ts';
+import { deudaTotal } from './finanzas.ts';
 import type { Estado, Mundo } from './tipos.ts';
 
 const NOMBRE_CANTIDAD = { oyentes: 'Oyentes mensuales', cancionesPublicadas: 'Canciones publicadas', cancionesTerminadas: 'Canciones terminadas' } as const;
@@ -18,6 +19,9 @@ export function epilogo(e: Estado, m: Mundo): string[] {
   if (fin) lineas.push(fin.texto);
   lineas.push('');
   lineas.push(jugadas === 0 ? 'Cerraste antes de jugar el primer trimestre.' : `Jugaste ${jugadas} trimestre${jugadas === 1 ? '' : 's'}: de ${desde} a ${hasta}.`);
+  const p = e.perfil.persona;
+  const edadFin = edadEnRonda(p.edad, Math.max(1, jugadas), r, p.mesCumpleanos);
+  lineas.push(edadFin === p.edad ? `Tenías ${p.edad} años.` : `Partiste a los ${p.edad} años; terminas con ${edadFin}.`);
   lineas.push(`Llegaste a la etapa "${r.etapas[e.etapa]!.nombre}".`);
   if (e.meta.lograda) lineas.push(`Viviste de la música desde ${periodoDeRonda(e.meta.rondaLograda!, r).texto}.`);
 
@@ -45,10 +49,16 @@ export function epilogo(e: Estado, m: Mundo): string[] {
   for (const c of CANTIDADES) {
     lineas.push(`  ${NOMBRE_CANTIDAD[c].padEnd(22)} ${e.inicio.cantidades[c]} → ${e.cantidades[c]}`);
   }
-  const aprendiste = HABILIDADES.filter((h) => e.habilidades[h] !== e.inicio.habilidades[h]);
+  const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
+  lineas.push(`  ${'Saldo'.padEnd(22)} ${clp(e.inicio.pesos)} → ${clp(e.finanzas.pesos)}`);
+  lineas.push(`  ${'Deuda'.padEnd(22)} ${clp(e.inicio.deuda)} → ${clp(deudaTotal(e.finanzas))}`);
+  const musica = e.finanzas.historial.reduce((s, h) => s + h.neto, 0);
+  lineas.push(`  ${'Neto de la música'.padEnd(22)} ${clp(musica)} en total`);
+  const dec = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-CL');
+  const aprendiste = HABILIDADES.filter((h) => Math.abs(e.habilidades[h] - e.inicio.habilidades[h]) >= 0.05);
   lineas.push(aprendiste.length
-    ? 'Lo que aprendiste: ' + aprendiste.map((h) => `${h} ${e.inicio.habilidades[h]} → ${e.habilidades[h]}`).join(', ')
-    : 'Habilidades: todavía no suben por horas (llega en H4).');
+    ? 'Lo que aprendiste: ' + aprendiste.map((h) => `${h} ${dec(e.inicio.habilidades[h])} → ${dec(e.habilidades[h])}`).join(', ')
+    : 'Lo que aprendiste: tus habilidades quedaron donde estaban.');
 
   const preguntas = r.finales.preguntas;
   if (preguntas.length) {

@@ -36,11 +36,11 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **H4 hecho** (DISENO §16, `DISENO_FINANZAS_Y_HORAS.md`): pesos, deuda, caja derivada, empleo (cesantía, búsqueda, media jornada, renuncia), plan semanal de horas, habilidades por horas, hábitos, sonido y voz, ingresos musicales y meta. Edad y dirección musical en el estado (la evolución musical espera aprobación: `DISENO_DIRECCION_MUSICAL.md`). 122 tests. Hallazgo: la música no paga nada todavía; falta la escalera de situaciones con ingresos y la mecánica de publicar.
 - **Narrativa hecha** (DISENO §15): calendario, renovación anual, hitos, etapas, reputación por hitos, finales, cierre voluntario y epílogo. 76 tests. Hallazgo: las políticas prudentes no salen de Maquetas (falta balance).
 - **H1 hecho:** motor, simulador, consola, 57 tests. El catálogo de situaciones es **provisional**. Hallazgo del simulador: se sobrevive jugando con cuidado, pero la carrera casi no avanza (reputación 0–3 tras 10 años). Falta una escalera de oportunidades.
 - **H2:** `datos/` con SQLite, carga por CSV, importador de la base de sonidos del EP-133 y lista de nombres excluidos. La base vive en el computador del dueño (`~/Desktop/133 en denavilab`, solo lectura; 581 sonidos: 313 de fábrica y 268 propios, 9 géneros, 29 roles). Si no está disponible, pídela.
 - **H3:** descarga responsable en Python (leer términos y robots.txt antes de escribir nada).
-- **H4:** finanzas en pesos, habilidades por horas y salud.
 - **H5:** mundo (lanzamientos y conciertos calibrados) y escritorio.
 
 ## Comandos
@@ -51,5 +51,5 @@ npm install
 npm test
 npm run tipos
 npm run motor            # jugar (pregunta perfil y semilla)
-npm run sim              # ~1 minuto con 2.000 partidas por política
+npm run sim              # ~1 minuto con 500 partidas por política (8 políticas)
 ```
