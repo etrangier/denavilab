@@ -423,3 +423,15 @@ Implementa `DISENO_DESCANSO_COMPARTIDO.md` (aprobado, 4 decisiones). 195 tests.
 **Frente a la meta (§5.4):**
 - ✅ Quienes cuidan pierden por motivación o salud 1,0–1,2% de las partidas, contra 9,8% de quien no cuida (antes de esta parte: 1,8% contra 1,0%). "No cuida" pasa a perder sobre todo por motivación (38% de sus Game Over).
 - ✅ **Sin pérdida de carrera:** con las mismas semillas, la cuidadosa llega a Circuito en 37,8% con las tres partes y 36,8% sin ninguna. El 41% de §19 era de otra tanda de semillas: la diferencia entre tandas de 500 partidas ronda los 4 puntos.
+
+## 21. Importador de la partida a mano (2026-12-03)
+
+Propuesta aprobada: `DISENO_IMPORTADOR.md` (v0.2, las 7 decisiones). Código: `motor/importar.ts`.
+
+- **Snapshot:** un JSON validado con zod (`zSnapshot`) con el estado al cierre de una ronda: variables, pesos, deudas, habilidades, cantidades, hitos con su ronda, rescates usados, fuentes, estilos, personas con nota, hilos abiertos como notas, historial (tramos desconocidos, tiradas, renovaciones, eventos) y la lista de lo **sin verificar**. Debe declararse `"ficticio": true`. El del dueño vive solo en `partidas/*.snapshot.local.json`, que git ignora.
+- **`importarPartida(perfil, snapshot, semilla, mundo)`** arma la ronda siguiente sobre el perfil (edad, equipo y colaboradores salen de ahí); las personas vienen del snapshot, no del perfil. La etapa se recalcula con los hitos y los umbrales. La historia conocida entra como eventos (`tipo: 'historia'`), y las renovaciones como `renovacion` en la ronda en que se tiraron, para que el epílogo las cuente.
+- **Repetible:** snapshot + semilla + jugadas = la misma partida (`reconstruirImportada`, con test).
+- **Consola:** `npm run motor -- --importar partidas/<nombre>.snapshot.local.json`. Antes de jugar muestra lo sin verificar y los hilos abiertos. La partida guardada anota la ruta del snapshot.
+- **Tests:** 9, con un snapshot inventado (`test/datos/snapshot_inventado.json`).
+
+**Hallazgo al cargar la R85:** la partida entra en **Media jornada** (los hitos de la partida a mano cumplen Maquetas, Escena local y Circuito). Lo único que falta para la última etapa es el ingreso musical, que la partida a mano nunca modeló: con 15.000 oyentes y sin fuentes pagadas, la música no cubre el gasto. Es coherente con la adenda v3 (§6.2: el dinero estaba topado mientras el colchón bajaba).
