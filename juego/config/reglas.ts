@@ -134,7 +134,7 @@ const defHitos: Hito[] = [
 
 const defEtapas = [
   { nombre: 'Maquetas', descripcion: 'Terminar temas, mostrarlos, micrófonos abiertos, aprender.', hitos: ['primer_tema_publicado', 'primera_vez_en_vivo', 'oyentes_10', 'critica_externa', 'colaborador'], requeridos: 3 },
-  { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 3 },
+  { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 4 },
   { nombre: 'Circuito emergente', descripcion: 'Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.', hitos: ['fondo_ganado', 'oyentes_1000', 'fecha_fuera_region', 'lanzamiento_con_sello', 'ingreso_25'], requeridos: 3 },
   { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_dos_rondas'], requeridos: 1 },
   { nombre: 'Vivir de la música', descripcion: 'Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.', hitos: [], requeridos: 1 },

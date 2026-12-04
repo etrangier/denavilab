@@ -8,7 +8,8 @@ import { zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
 export const zOpcion = z.object({
-  id: z.string().min(1),
+  // 'pausa' está reservado para la pausa del juego.
+  id: z.string().min(1).refine((x) => x !== 'pausa', { message: "El id 'pausa' está reservado." }),
   texto: z.string().min(1),
   prob: z.number().int().min(1).max(99),
   // Lo que se paga elijas lo que elijas, antes de tirar el dado.

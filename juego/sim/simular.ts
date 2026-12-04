@@ -5,7 +5,8 @@ import type { Perfil } from '../config/perfil.ts';
 import { semillaDesdeTexto, siguiente } from '../motor/azar.ts';
 import { jugar, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { alerta } from '../motor/reglas.ts';
-import { inversionMaxima } from '../motor/finanzas.ts';
+import { inversionMaxima, pesosPorPuntoCaja } from '../motor/finanzas.ts';
+import { descanso } from '../motor/horas.ts';
 import type { Estado, Jugada, Mundo, OpcionPreparada, Plan } from '../motor/tipos.ts';
 import { deudaTotal } from '../motor/finanzas.ts';
 import { identidad, principal } from '../motor/direccion.ts';
@@ -25,8 +26,32 @@ function valorEsperado(e: Estado, o: OpcionPreparada, inv: number, m: Mundo): nu
   const p = probabilidadMostrada(e, o, inv, m) / 100;
   // Un hito nuevo vale como 1,5 puntos: abre etapas y suma reputación.
   const nuevos = (ids: string[] = []) => ids.filter((h) => !(h in e.hitos)).length * 1.5;
-  return suma(o.costo, m, 2) - inv * 2 + nuevos(o.hitos?.alElegir) +
+  return suma(o.costo, m, 2) - inv * 2 + nuevos(o.hitos?.alElegir) + valorEnPesos(e, o, p, m) +
     p * (suma(o.exito, m, 2) + nuevos(o.hitos?.exito)) + (1 - p) * suma(o.fracaso, m, 2);
+}
+
+/**
+ * Los pesos de una opción, en puntos de caja (que es crítica: pesa el doble).
+ * Una fuente vale lo que pagaría en un año (o en su duración); si no te alcanzan las horas, no vale nada.
+ */
+function valorEnPesos(e: Estado, o: OpcionPreparada, p: number, m: Mundo): number {
+  const r = m.reglas;
+  const punto = Math.max(1, pesosPorPuntoCaja(e.finanzas, r));
+  let pesos = p * (o.ingreso ?? 0) - (o.costoPesos ?? 0);
+  if (o.fuente) {
+    const yaLaTienes = e.carrera.fuentes.some((f) => f.id === o.fuente!.id);
+    const alcanza = descanso(e, r) - o.fuente.horasSemana >= r.horas.descansoMin;
+    if (!yaLaTienes && alcanza) pesos += p * o.fuente.pesosMes * r.calendario.mesesPorRonda * Math.min(o.fuente.rondas ?? 4, 4);
+  }
+  return (pesos / punto) * 2;
+}
+
+/** Todas las políticas publican lo que terminan (hasta 3 por trimestre). */
+function conPublicar(e: Estado, m: Mundo, j: Jugada): Jugada {
+  const publicar = Math.min(m.reglas.carrera.publicar.maximoPorRonda, e.cantidades.cancionesTerminadas);
+  const plan = j.plan ?? e.plan;
+  if (plan.publicar === publicar) return j;
+  return { ...j, plan: { ...plan, publicar } };
 }
 
 function mejor(e: Estado, m: Mundo, puntaje: (o: OpcionPreparada) => number): OpcionPreparada {
@@ -62,8 +87,10 @@ export const POLITICAS: Politica[] = [
     elegir: (e, m) => {
       const r = m.reglas;
       const enRojo = VARIABLES.filter((v) => esCritica(r, v) && alerta(e.vars[v], r) === 'roja');
+      const convenio = e.situacion!.opciones.find((o) => o.origen === 'convenio');
+      if (enRojo.length === 0 && convenio) return { opcion: convenio.id, inversion: 0 };
       if (enRojo.length > 0) {
-        const red = e.situacion!.opciones.find((o) => o.origen !== 'situacion');
+        const red = e.situacion!.opciones.find((o) => o.origen !== 'situacion' && o.origen !== 'convenio');
         if (red) return { opcion: red.id, inversion: 0 };
         if (enRojo.includes('motivacion')) return { opcion: PAUSA, inversion: 0 };
       }
@@ -134,6 +161,14 @@ export type Resumen = {
   /** Proporción de partidas que terminan con cada identidad, y con otro estilo principal. */
   identidad: Record<string, number>;
   cambioPrincipal: number;
+  /** Etapa al cerrar el año 3 (o al Game Over si fue antes). */
+  etapaAnio3: number[];
+  oyentesFinal: number;
+  publicadasFinal: number;
+  fuentesFinal: number;
+  tasaFondo: number;
+  /** Ingreso musical del último año sobre el gasto de ese año. */
+  coberturaUltimoAnio: number;
 };
 
 export function simular(opts: {
@@ -147,10 +182,27 @@ export function simular(opts: {
   const etapas: number[] = [];
   let saldo = 0, deuda = 0, neto = 0, habilidad = 0, canciones = 0, metas = 0, cambios = 0;
   const identidades: Record<string, number> = {};
+  const etapa3: number[] = [];
+  let oyentes = 0, publicadas = 0, fuentes = 0, fondos = 0, cobertura = 0;
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
-    while (!e.fin && e.ronda <= maxRondas) e = jugar(e, politica.elegir(e, m), m);
+    let anio3: number | null = null;
+    while (!e.fin && e.ronda <= maxRondas) {
+      e = jugar(e, conPublicar(e, m, politica.elegir(e, m)), m);
+      if (anio3 === null && (e.fin || e.ronda > 12)) anio3 = e.etapa;
+    }
+    etapa3[anio3 ?? e.etapa] = (etapa3[anio3 ?? e.etapa] ?? 0) + 1;
+    oyentes += e.cantidades.oyentes;
+    publicadas += e.cantidades.cancionesPublicadas;
+    fuentes += e.carrera.fuentes.length;
+    if ('fondo_ganado' in e.hitos) fondos++;
+    const ultimoAnio = e.finanzas.historial.slice(-4);
+    if (ultimoAnio.length > 0) {
+      const ing = ultimoAnio.reduce((s, h) => s + h.ingresoMusical, 0);
+      const gasto = ultimoAnio.reduce((s, h) => s + h.gastoTrimestre, 0);
+      cobertura += gasto > 0 ? ing / gasto : 0;
+    }
     etapas[e.etapa] = (etapas[e.etapa] ?? 0) + 1;
     for (const t of e.registro.tiradas) if (t.tipo === 'renovacion') { renovaciones++; if (t.resultado === 'exito' || t.resultado === 'exito_grande') renovados++; }
     if (e.fin?.tipo === 'game_over') {
@@ -201,5 +253,11 @@ export function simular(opts: {
     tasaMeta: metas / partidas,
     identidad: Object.fromEntries(Object.entries(identidades).map(([k, v]) => [k, v / partidas])),
     cambioPrincipal: cambios / partidas,
+    etapaAnio3: Array.from({ length: m.reglas.etapas.length }, (_, k) => (etapa3[k] ?? 0) / partidas),
+    oyentesFinal: oyentes / partidas,
+    publicadasFinal: publicadas / partidas,
+    fuentesFinal: fuentes / partidas,
+    tasaFondo: fondos / partidas,
+    coberturaUltimoAnio: cobertura / partidas,
   };
 }

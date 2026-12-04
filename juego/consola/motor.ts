@@ -182,9 +182,37 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   p.escucha.horas = await numero('Horas para escuchar con atención (discos, referentes, análisis)', p.escucha.horas, 0, 40);
   if (p.escucha.horas > 0) p.escucha.estilo = await preguntar('  ¿Qué estilo escuchas?', p.escucha.estilo ?? ppal);
   if (e.finanzas.empleo === 'empleado') p.jornada = await opcionDe('Jornada (renuncia no se deshace)', JORNADAS, p.jornada);
+  const listas = Math.min(r.carrera.publicar.maximoPorRonda, e.cantidades.cancionesTerminadas);
+  if (listas > 0) p.publicar = await numero(`Canciones que publicas este trimestre (tienes ${e.cantidades.cancionesTerminadas} terminadas)`, Math.min(p.publicar, listas), 0, listas);
+  if (e.carrera.fuentes.length > 0) {
+    const ids = e.carrera.fuentes.map((f) => f.id);
+    p.soltar = lista(await preguntar(`Fuentes que sueltas (${ids.join(', ')}; Enter para ninguna)`, '')).filter((x) => ids.includes(x));
+  }
   const prueba = { ...e, plan: p };
   console.log(`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana.`);
   return p;
+}
+
+/** Lo que la escalera agrega: publicar, fuentes de ingreso, lo pendiente y el convenio del Fondo. */
+function mostrarCarrera(e: Estado, m: Mundo): void {
+  const r = m.reglas;
+  const c = e.carrera;
+  const lineas: string[] = [];
+  if (e.plan.publicar > 0) lineas.push(`Este trimestre publicas ${e.plan.publicar} canción(es) (${r.carrera.publicar.horasPorCancion} h cada una).`);
+  if (c.multiplicador > 1) lineas.push(`Tu próxima publicación llega a ×${c.multiplicador} oyentes (playlist o sello).`);
+  if (e.cantidades.cancionesPublicadas > 0 && e.plan.publicar === 0 && e.ronda - c.ultimaPublicacion >= r.carrera.oyentes.rondasSinPublicar) {
+    lineas.push(`Si no publicas este trimestre, tus oyentes bajan ${Math.round(r.carrera.oyentes.caida * 100)}% (con piso de ${Math.floor(c.oyentesMax * r.carrera.oyentes.piso)}). Publica desde tu semana (h).`);
+  }
+  for (const f of c.fuentes) {
+    lineas.push(`Fuente: ${f.nombre} · ${clp(f.pesosMes)} al mes · ${f.horasSemana} h a la semana · ${f.restantes === null ? 'sin fecha de término' : `${f.restantes} trimestre(s) más`} (valor de juego, sin verificar)`);
+  }
+  for (const p of c.pendientes) lineas.push(`Pendiente: "${p.opcion.texto}" se resuelve en ${periodoDeRonda(p.ronda, r).texto} (${p.umbral}%).`);
+  if (c.convenio) {
+    const cv = c.convenio;
+    lineas.push(`Convenio del Fondo: hito ${cv.cumplidos + 1} de ${cv.hitos}, vence en ${periodoDeRonda(cv.plazo, r).texto}${cv.prorroga ? ' (ya usaste la prórroga)' : ''}.`);
+  }
+  if (c.penalizacionFondo < 0) lineas.push(`Por un convenio incumplido, tus postulaciones al Fondo llevan ${c.penalizacionFondo}%.`);
+  for (const l of lineas) console.log('         ' + l);
 }
 
 function mostrarEstado(e: Estado, m: Mundo): void {
@@ -192,13 +220,14 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   console.log(`\n══ Ronda ${e.ronda} · ${periodoDeRonda(e.ronda, r).texto} · ${edad} años ══`);
   for (const ev of e.registro.eventos.filter((x) => x.ronda === e.ronda - 1 && x.tipo !== 'final')) {
-    const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : '◆';
+    const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : ev.tipo === 'aviso' ? '⚠' : '◆';
     console.log(`${icono} ${ev.texto}`);
   }
   const et = r.etapas[e.etapa]!;
   const pend = et.hitos.map((h) => `${h in e.hitos ? '✓' : '·'} ${r.hitos.find((x) => x.id === h)?.nombre ?? h}`);
   console.log(`Etapa ${e.etapa}: ${et.nombre}` + (pend.length ? ` — para avanzar, ${et.requeridos} de: ${pend.join('  ')}` : ''));
   console.log(`Oyentes ${e.cantidades.oyentes} · canciones publicadas ${e.cantidades.cancionesPublicadas} · terminadas sin publicar ${e.cantidades.cancionesTerminadas}`);
+  mostrarCarrera(e, m);
   const ultimos = e.registro.cambios.filter((c) => c.ronda === e.ronda - 1);
   if (ultimos.length) {
     console.log('Lo que pasó el trimestre anterior:');
@@ -225,13 +254,19 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
   s.opciones.forEach((o, i) => {
     const p = probabilidadMostrada(e, o, 0, m);
     const mods = modificadoresDe(e, o, 0, m).map((x) => `${x.valor > 0 ? '+' : ''}${x.valor} ${x.causa}`).join('; ');
-    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : '';
+    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : '';
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
     const pesos = costoEnPesos(e, o, m.reglas);
     const extra = [pesos ? clp(pesos) : '', o.horas ? `${o.horas} h en el trimestre` : '', o.ingreso ? `ingreso si sale bien ${clp(o.ingreso)}` : ''].filter(Boolean).join(' · ');
     console.log(`     ${p}%${mods ? ` (base ${o.prob}; ${mods})` : ''} · costo: ${fmt(o.costo)} · éxito: ${fmt(o.exito)} · fracaso: ${fmt(o.fracaso)}`);
     if (extra) console.log(`     ${extra}`);
+    const escalera = [
+      o.fuente ? `abre una fuente: ${o.fuente.nombre}, ${clp(o.fuente.pesosMes)} al mes, ${o.fuente.horasSemana} h a la semana${o.fuente.rondas ? `, ${o.fuente.rondas} trimestres` : ''}` : '',
+      o.diferido ? `el resultado llega en ${periodoDeRonda(e.ronda + o.diferido.rondas, m.reglas).texto}` : '',
+      o.multiplicaOyentes ? `tu próxima publicación ×${o.multiplicaOyentes} oyentes` : '',
+    ].filter(Boolean).join(' · ');
+    if (escalera) console.log(`     ${escalera}`);
     if (o.consecuencia) console.log(`     Ojo: ${o.consecuencia}`);
   });
   console.log(`  p. Pausa (${Object.entries(m.reglas.pausa.efectos).map(([k, v]) => `${k} +${v}`).join(', ')}, sin dado)`);

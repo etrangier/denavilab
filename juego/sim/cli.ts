@@ -30,7 +30,7 @@ if (values.json) {
 } else {
   const pct = (x: number) => `${(x * 100).toFixed(1)}%`.padStart(6);
   console.log(`Simulación · ${partidas} partidas por política · hasta ${maxRondas} rondas (${maxRondas / 4} años) · dificultad ${dificultad}`);
-  console.log('Sin referencia real todavía: catálogo provisional y precios de juego (H4). Estos números calibran el motor, no la vida real.\n');
+  console.log('Sin referencia real todavía: catálogo provisional con escalera y precios de juego sin_verificar. Estos números calibran el motor, no la vida real.\n');
   console.log('Política        Game Over  Mediana GO  Éxito tiradas  Riesgo/ronda  Usos cuerda  Causa principal');
   for (const r of resumenes) {
     const causa = Object.entries(r.causas).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0];
@@ -61,6 +61,15 @@ if (values.json) {
   for (const r of resumenes) {
     console.log(r.politica.padEnd(15), clp(r.saldoFinal).padStart(13), clp(r.deudaFinal).padStart(14), clp(r.netoMusicalTotal).padStart(13),
       r.habilidadMedia.toFixed(2).padStart(16), r.cancionesTerminadas.toFixed(1).padStart(10), pct(r.tasaMeta).padStart(6));
+  }
+  console.log('\nEtapa al cerrar el año 3:');
+  console.log('Política       ' + mundo.reglas.etapas.map((e) => e.nombre.slice(0, 12).padStart(14)).join(''));
+  for (const r of resumenes) console.log(r.politica.padEnd(15) + r.etapaAnio3.map((x) => pct(x).padStart(14)).join(''));
+  console.log('\nEscalera al final (promedios):');
+  console.log('Política        Oyentes  Publicadas  Fuentes  Fondo ganado  Música/gasto último año');
+  for (const r of resumenes) {
+    console.log(r.politica.padEnd(15), Math.round(r.oyentesFinal).toLocaleString('es-CL').padStart(7), r.publicadasFinal.toFixed(1).padStart(11),
+      r.fuentesFinal.toFixed(2).padStart(8), pct(r.tasaFondo).padStart(13), pct(r.coberturaUltimoAnio).padStart(24));
   }
   console.log('\nDirección musical al final:');
   console.log('Política        Dirección clara  Versátil  En búsqueda  Otro estilo principal');

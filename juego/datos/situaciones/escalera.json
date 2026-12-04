@@ -207,7 +207,7 @@
       "repetible": true,
       "peso": 0.5,
       "opciones": [
-        { "id": "pausa", "texto": "Te tomas un trimestre sin fechas nuevas", "prob": 80, "exito": { "salud": 2, "motivacion": 1 }, "fracaso": {} },
+        { "id": "parar", "texto": "Te tomas un trimestre sin fechas nuevas", "prob": 80, "exito": { "salud": 2, "motivacion": 1 }, "fracaso": {} },
         { "id": "medico", "texto": "Vas al médico y ordenas el sueño", "prob": 75, "costoPesos": 60000, "exito": { "salud": 2 }, "fracaso": {} },
         { "id": "ayuda", "texto": "Le pides ayuda a alguien cercano para repartir la carga", "prob": 60, "exito": { "salud": 1, "vinculos": 1 }, "fracaso": {} },
         { "id": "seguir", "texto": "Sigues igual: ya pasará", "prob": 40, "exito": {}, "fracaso": { "salud": -2 } }

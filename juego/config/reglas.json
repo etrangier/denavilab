@@ -281,7 +281,7 @@
         "nota_en_medio",
         "postular_fondo"
       ],
-      "requeridos": 3
+      "requeridos": 4
     },
     {
       "nombre": "Circuito emergente",
