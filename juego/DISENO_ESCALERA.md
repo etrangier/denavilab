@@ -1,6 +1,6 @@
 # DISENO_ESCALERA.md — Propuesta
 
-Versión 0.1 · 2026-12-03 · **Para aprobar.** Resuelve lo que mostraron los simuladores: **la música no paga nada, nadie publica y la carrera no sale de Maquetas**. La propuesta tiene dos partes: cuatro mecánicas chicas que faltan (§2) y un catálogo con escalera por etapa (§3). Las marcas **[DECIDIR]** están reunidas en §6.
+Versión 0.1 · 2026-12-03 · **Aprobada el 2026-12-03** (las 6 decisiones de §6). Resuelve lo que mostraron los simuladores: **la música no paga nada, nadie publica y la carrera no sale de Maquetas**. La propuesta tiene dos partes: cuatro mecánicas chicas que faltan (§2) y un catálogo con escalera por etapa (§3). Las marcas **[DECIDIR]** están reunidas en §6.
 
 Todas las personas son ficticias. Los precios, cachés y montos son **valores de juego `sin_verificar`** hasta que H3 traiga fuentes; la consola lo indica.
 

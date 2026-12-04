@@ -368,6 +368,55 @@ export const zReglas = z.object({
     rondas75: z.number().int().default(2),
     sinVerificar: z.array(z.string()).default(['reproduccionesPorOyenteMes', 'usdPorReproduccion', 'clpPorUsd']),
   }).prefault({}),
+  // ── Escalera (DISENO_ESCALERA.md): publicar, oyentes, fuentes, diferidos ────
+  carrera: z.object({
+    publicar: z.object({
+      horasPorCancion: z.number().default(2),
+      maximoPorRonda: z.number().int().default(3),
+      // Distribución digital, cobrada cada diciembre si tienes algo publicado (valor de juego, sin_verificar).
+      distribucionAnual: z.number().int().default(25000),
+      // Oyentes nuevos por canción: base × (1 + sonido × porSonido + difusión × porDifusion) × multiplicador.
+      oyentesBase: z.number().default(3),
+      porSonido: z.number().default(0.1),
+      porDifusion: z.number().default(0.1),
+    }).prefault({}),
+    oyentes: z.object({
+      rondasSinPublicar: z.number().int().default(2),
+      caida: z.number().default(0.1),
+      piso: z.number().default(0.3),
+    }).prefault({}),
+    // Puntos de 0 a 10 para las fórmulas de la partida a mano: audiencia = 2 × log10(oyentes); catálogo = publicadas / 3.
+    audienciaPorDecada: z.number().default(2),
+    cancionesPorPuntoCatalogo: z.number().default(3),
+    fuentes: z.object({
+      // Con un evento de riesgo, esta probabilidad de perder una fuente (el bar cierra, un alumno se va).
+      perderConRiesgo: z.number().int().default(25),
+    }).prefault({}),
+    fondo: z.object({
+      // Prompt "Denavi: Life" §5: 30% + 3% por punto de catálogo sobre 5 + 2% por punto de contactos sobre 4.
+      porCatalogo: z.number().default(3),
+      sobreCatalogo: z.number().default(5),
+      porContactos: z.number().default(2),
+      sobreContactos: z.number().default(4),
+      penalizacionIncumplir: z.number().int().default(-10),
+      ventana: z.array(z.number().int().min(1).max(12)).default([5, 6]),
+      // Monto de juego (sin_verificar; la partida a mano usó 6 M). Tus honorarios son una parte, pagada por hito cumplido.
+      monto: z.number().int().default(6_000_000),
+      fraccionHonorarios: z.number().default(0.15),
+      hitos: z.number().int().default(2),
+      rondasPorHito: z.number().int().default(2),
+      probHito: z.number().int().default(60),
+      horasHito: z.number().int().default(30),
+      sinVerificar: z.array(z.string()).default(['ventana', 'monto', 'fraccionHonorarios']),
+    }).prefault({}),
+    playlist: z.object({
+      // Prompt "Denavi: Life" §5: 40% + 3% por punto de audiencia sobre 4 + 3% por punto de catálogo sobre 6.
+      porAudiencia: z.number().default(3),
+      sobreAudiencia: z.number().default(4),
+      porCatalogo: z.number().default(3),
+      sobreCatalogo: z.number().default(6),
+    }).prefault({}),
+  }).prefault({}),
   // ── Dirección musical (DISENO_DIRECCION_MUSICAL.md) ────────────────────────
   direccion: z.object({
     porCancion: z.number().default(0.5),

@@ -23,6 +23,8 @@ export const zPlan = z.object({
   jornada: z.enum(JORNADAS).default('completa'),
   estiloProduccion: z.string().trim().min(1).optional(),
   escucha: z.object({ horas: zHoras.default(0), estilo: z.string().trim().min(1).optional() }).prefault({}),
+  publicar: z.number().int().min(0).max(10).default(0),
+  soltar: z.array(z.string()).default([]),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */
@@ -57,12 +59,15 @@ export function horasHabitos(plan: Plan, r: Reglas): number {
   return plan.habitos.reduce((s, h) => s + (r.habitos.costoHoras[h] ?? 0), 0);
 }
 
-/** Horas por semana que usa el plan, más lo que pidió la opción del trimestre. */
-export function cargaSemanal(e: Pick<Estado, 'plan' | 'finanzas'>, r: Reglas): number {
-  return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + e.finanzas.trimestre.horasOpcion / r.horas.semanasPorRonda;
+/** Horas por semana que usa el plan, tus fuentes de ingreso, lo que publicas y lo que pidió la opción del trimestre. */
+export function cargaSemanal(e: Pick<Estado, 'plan' | 'finanzas' | 'carrera'>, r: Reglas): number {
+  const sem = r.horas.semanasPorRonda;
+  const fuentes = e.carrera.fuentes.reduce((s, f) => s + f.horasSemana, 0);
+  const publicar = (e.plan.publicar * r.carrera.publicar.horasPorCancion) / sem;
+  return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + fuentes + publicar + e.finanzas.trimestre.horasOpcion / sem;
 }
 
-export function descanso(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil'>, r: Reglas): number {
+export function descanso(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil' | 'carrera'>, r: Reglas): number {
   return tiempoLibre(e, r) - cargaSemanal(e, r);
 }
 

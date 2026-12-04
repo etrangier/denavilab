@@ -48,7 +48,7 @@ export type Tirada =
     }
   | {
       ronda: number;
-      tipo: 'renovacion';
+      tipo: 'renovacion' | 'diferido' | 'convenio';
       etiqueta: string;
       umbralBase: number;
       modificadores: Modificador[];
@@ -63,7 +63,7 @@ export type Tirada =
       elegido: string;
     };
 
-export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo';
+export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio';
 
 export type OpcionPreparada = {
   id: string;
@@ -83,8 +83,16 @@ export type OpcionPreparada = {
   ingreso?: number;
   /** Horas que toma en el trimestre. */
   horas?: number;
-  /** Opciones que arma el motor con efectos propios. */
-  especial?: 'buscar_trabajo';
+  /** Opciones con efectos propios: buscar trabajo, ganar el Fondo (abre un convenio), cumplir un hito del convenio. */
+  especial?: 'buscar_trabajo' | 'fondo' | 'convenio_hito';
+  /** Si sale bien, abre una fuente de ingreso que se repite. */
+  fuente?: DefFuente;
+  /** El dado no se tira ahora: se resuelve estas rondas después, con la probabilidad de hoy. */
+  diferido?: { rondas: number };
+  /** Probabilidad con la fórmula de la partida a mano. */
+  formula?: 'fondo' | 'playlist';
+  /** Si sale bien, multiplica los oyentes de tu próxima publicación. */
+  multiplicaOyentes?: number;
   /** Estilo de la opción: tu afinidad la modifica. */
   estilo?: string;
   /** Encargos, clases, producir a otros: premia la identidad versátil. */
@@ -114,6 +122,47 @@ export type Plan = {
   estiloProduccion?: string;
   /** Escuchar con atención: horas por semana y estilo. */
   escucha: { horas: number; estilo?: string };
+  /** Canciones terminadas que publicas este trimestre. */
+  publicar: number;
+  /** Fuentes de ingreso que sueltas (ids); se aplica una vez. */
+  soltar: string[];
+};
+
+export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number };
+export type Fuente = DefFuente & { desde: number; restantes: number | null };
+
+export type Pendiente = {
+  /** Ronda en que se resuelve. */
+  ronda: number;
+  desde: number;
+  opcion: OpcionPreparada;
+  umbralBase: number;
+  modificadores: Modificador[];
+  umbral: number;
+};
+
+export type Convenio = {
+  monto: number;
+  hitos: number;
+  cumplidos: number;
+  /** Ronda límite del hito en curso. */
+  plazo: number;
+  prorroga: boolean;
+  honorarioPorHito: number;
+};
+
+export type Carrera = {
+  ultimaPublicacion: number;
+  oyentesMax: number;
+  /** Multiplicador de oyentes para la próxima publicación (playlist, sello). */
+  multiplicador: number;
+  fuentes: Fuente[];
+  pendientes: Pendiente[];
+  convenio: Convenio | null;
+  /** Puntos que se restan a futuras postulaciones al Fondo por incumplir. */
+  penalizacionFondo: number;
+  /** Rondas en que postulaste al Fondo. */
+  postulaciones: number[];
 };
 
 export type Jugada = {
@@ -197,7 +246,7 @@ export type Fin =
 /** Hechos de la historia (hitos, etapas, renovaciones, finales): la semilla de la crónica. */
 export type Evento = {
   ronda: number;
-  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica';
+  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica' | 'carrera' | 'aviso';
   id: string;
   texto: string;
 };
@@ -232,5 +281,6 @@ export type Estado = {
   aprendizaje: Aprendizaje;
   /** Tu dirección musical: estilos con su afinidad (0–10) y el rumbo que declaras. Evoluciona (ver DISENO_DIRECCION_MUSICAL.md). */
   direccion: Direccion;
+  carrera: Carrera;
   registro: { tiradas: Tirada[]; cambios: Cambio[]; eventos: Evento[]; pesos: Asiento[] };
 };

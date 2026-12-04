@@ -29,6 +29,17 @@ export const zOpcion = z.object({
   estilo: z.string().optional(),
   // Encargos, clases, producir a otros: premia la identidad versátil.
   versatil: z.boolean().optional(),
+  // Si sale bien, abre una fuente de ingreso que se repite (pesos al mes, horas a la semana, rondas; sin rondas = hasta que la sueltes).
+  fuente: z.object({
+    id: z.string(), nombre: z.string(), pesosMes: z.number().int().min(0),
+    horasSemana: z.number().min(0), rondas: z.number().int().min(1).optional(),
+  }).optional(),
+  // El dado se tira estas rondas después, con la probabilidad del momento en que eliges.
+  diferido: z.object({ rondas: z.number().int().min(1) }).optional(),
+  formula: z.enum(['fondo', 'playlist']).optional(),
+  multiplicaOyentes: z.number().min(1).optional(),
+  // 'fondo': si sale bien, firmas un convenio con hitos.
+  especial: z.enum(['fondo']).optional(),
   // Hitos que marca: al elegirla (pase lo que pase) o solo si sale bien.
   hitos: z.object({
     alElegir: z.array(z.string()).default([]),

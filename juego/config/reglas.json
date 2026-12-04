@@ -479,6 +479,54 @@
       "clpPorUsd"
     ]
   },
+  "carrera": {
+    "publicar": {
+      "horasPorCancion": 2,
+      "maximoPorRonda": 3,
+      "distribucionAnual": 25000,
+      "oyentesBase": 3,
+      "porSonido": 0.1,
+      "porDifusion": 0.1
+    },
+    "oyentes": {
+      "rondasSinPublicar": 2,
+      "caida": 0.1,
+      "piso": 0.3
+    },
+    "audienciaPorDecada": 2,
+    "cancionesPorPuntoCatalogo": 3,
+    "fuentes": {
+      "perderConRiesgo": 25
+    },
+    "fondo": {
+      "porCatalogo": 3,
+      "sobreCatalogo": 5,
+      "porContactos": 2,
+      "sobreContactos": 4,
+      "penalizacionIncumplir": -10,
+      "ventana": [
+        5,
+        6
+      ],
+      "monto": 6000000,
+      "fraccionHonorarios": 0.15,
+      "hitos": 2,
+      "rondasPorHito": 2,
+      "probHito": 60,
+      "horasHito": 30,
+      "sinVerificar": [
+        "ventana",
+        "monto",
+        "fraccionHonorarios"
+      ]
+    },
+    "playlist": {
+      "porAudiencia": 3,
+      "sobreAudiencia": 4,
+      "porCatalogo": 3,
+      "sobreCatalogo": 6
+    }
+  },
   "direccion": {
     "porCancion": 0.5,
     "escuchaHoras": 10,

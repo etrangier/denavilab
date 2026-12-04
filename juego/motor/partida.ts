@@ -15,10 +15,15 @@ import {
   sincronizarCaja, streamingTrimestre,
 } from './finanzas.ts';
 import {
-  aprendizajeInicial, costoClases, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
+  aprendizajeInicial, costoClases, descanso, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
   nivelDe, planInicial, practicar, riesgoDeInvierno, zPlan,
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
+import {
+  abrirFuente, avisoDeVentana, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
+  firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, opcionDeConvenio, perderFuente, publicar,
+  resolverPendientes, revisarConvenio, riesgoParaFuentes, soltarFuentes,
+} from './carrera.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
@@ -66,6 +71,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     habitos: { rondas: rondasHabitos, rachaBuena: 0 },
     aprendizaje: aprendizajeInicial(habilidades),
     direccion: direccionInicial(perfil),
+    carrera: carreraInicial(cantidades.oyentes),
     registro: { tiradas: [], cambios: [], eventos: [], pesos: [] },
   };
   // Lo que ya traías antes de empezar cuenta como hito, pero sin sumar reputación:
@@ -112,6 +118,9 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   }
   b.cuerda.recuperacionPendiente = [];
 
+  const conv = opcionDeConvenio(b, r);
+  if (conv) opciones.push(conv);
+
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
   if (f.empleo !== 'empleado' && f.sueldo > 0) {
@@ -152,6 +161,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
     const v = modificadorHabilidad(nivel, r);
     if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${Math.floor(nivel)})`, valor: v });
   }
+  mods.push(...modificadoresDeFormula(e, o, r));
   mods.push(...modificadoresDeEstilo(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
@@ -201,6 +211,7 @@ function cambiarPlan(b: Estado, nuevo: Plan, m: Mundo): void {
   const plan = res.data as Plan;
   const antes = b.plan.jornada;
   b.plan = plan;
+  if (plan.soltar.length) { soltarFuentes(b, plan.soltar); b.plan.soltar = []; }
   if (b.finanzas.empleo !== 'empleado' || plan.jornada === antes) return;
   if (plan.jornada === 'renuncia') {
     b.finanzas.empleo = 'renunciado';
@@ -223,6 +234,13 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     b.finanzas.trimestre.horasOpcion += o.horas;
     if (o.habilidad) b.finanzas.trimestre.habilidadOpcion = o.habilidad;
   }
+  if (o.diferido) {
+    // No se tira ahora: queda pendiente con la probabilidad de hoy.
+    for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
+    if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
+    diferir(b, o, o.prob, mods, r);
+    return;
+  }
 
   const umbral = calcularUmbral(o.prob, mods, r);
   const tirada = (m.d100 ?? d100)(b.azar);
@@ -237,19 +255,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
-    aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r);
-    for (const [k, v] of Object.entries(o.cantidades ?? {})) {
-      b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
-    }
-    for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
-    ingresarDeMusica(b, o.ingreso ?? 0, `Ingreso: ${o.texto}`, r);
-    if (o.especial === 'buscar_trabajo') {
-      b.finanzas.empleo = 'empleado';
-      b.finanzas.cesantiaRondas = 0;
-      b.plan.jornada = 'completa';
-      anotar(b, 'trabajo', 'nuevo_trabajo', 'Encontraste trabajo: vuelve el sueldo.');
-    }
-    if (res === 'exito_grande') aplicarEfectos(b, o.exitoGrande ?? r.exitoGrandeExtra, 'Éxito grande', r);
+    aplicarExito(b, o, res === 'exito_grande', r);
   } else {
     b.fracasosSeguidos += 1;
     aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r);
@@ -261,6 +267,27 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     }
   }
   if (o.origen === 'apoyo') b.apoyo.ultimaRonda = b.ronda;
+}
+
+/** Lo que trae una opción que sale bien (ahora o cuando se resuelve un pendiente). */
+function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas): void {
+  aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r);
+  for (const [k, v] of Object.entries(o.cantidades ?? {})) {
+    b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
+  }
+  for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
+  ingresarDeMusica(b, o.ingreso ?? 0, `Ingreso: ${o.texto}`, r);
+  if (o.fuente) abrirFuente(b, o.fuente);
+  if (o.multiplicaOyentes) b.carrera.multiplicador = Math.max(b.carrera.multiplicador, o.multiplicaOyentes);
+  if (o.especial === 'buscar_trabajo') {
+    b.finanzas.empleo = 'empleado';
+    b.finanzas.cesantiaRondas = 0;
+    b.plan.jornada = 'completa';
+    anotar(b, 'trabajo', 'nuevo_trabajo', 'Encontraste trabajo: vuelve el sueldo.');
+  }
+  if (o.especial === 'fondo') firmarConvenio(b, r);
+  if (o.especial === 'convenio_hito') cumplirHitoConvenio(b, r);
+  if (grande) aplicarEfectos(b, o.exitoGrande ?? r.exitoGrandeExtra, 'Éxito grande', r);
 }
 
 function eventoDeRiesgo(b: Estado, m: Mundo): void {
@@ -284,6 +311,7 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
   const def = r.riesgo.blancos[blanco.indice]!;
   b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'blanco del riesgo', elegido: def.variable });
   aplicarEfectos(b, { [def.variable]: r.riesgo.magnitud }, `Evento de riesgo: ${def.causa}`, r);
+  riesgoParaFuentes(b, m);
 }
 
 function cerrarRonda(b: Estado, m: Mundo): void {
@@ -291,11 +319,26 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   // 1. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
   practicar(b, r);
   evolucionar(b, frutosDelTrimestre(b, r), r);
+  publicar(b, r);
+  olvidoDeOyentes(b, r);
+  // Si no diste abasto con tus horas, una fuente de ingreso se cae.
+  if (descanso(b, r) < 0 && b.carrera.fuentes.length > 0) perderFuente(b, 'No diste abasto');
   efectosDelTiempo(b, r);
   efectosDeHabitos(b, r);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
   ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);
+  cobrarFuentes(b, r);
+  cobrarDistribucion(b, r);
+  resolverPendientes(b, m, (bb, o, ok, grande) => {
+    if (ok) aplicarExito(bb, o, grande, r);
+    else {
+      aplicarEfectos(bb, o.fracaso, `No salió: ${o.texto}`, r);
+      if (grande) aplicarEfectos(bb, r.fracasoGrande, 'Fracaso grande', r);
+    }
+  });
+  revisarConvenio(b, r);
+  avisoDeVentana(b, r);
   for (const d of liquidarTrimestre(b, r)) {
     anotar(b, 'deuda', d.id, `Pagaste la última cuota: ${d.nombre}.`);
   }
