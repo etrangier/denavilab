@@ -1,6 +1,6 @@
 # DISENO_RELACIONES.md — Propuesta
 
-Versión 0.1 · 2026-12-03 · **Para aprobar.** Responde a dos pedidos del dueño:
+Versión 0.1 · 2026-12-03 · **Aprobada el 2026-12-03** (las 6 decisiones de §9). Responde a dos pedidos del dueño:
 
 - "Valorar las relaciones personales y las confianzas, sobre todo cuando se construyen de hace años, y que las peleas y rupturas también influyan en el crecimiento personal del jugador."
 - La adenda "Capa de vínculos y crecimiento personal": vínculos por persona, que abren o cierran oportunidades, cuidado relacional con riesgo y premio emocional, silencio que no es ruptura, y un diario de crecimiento personal.

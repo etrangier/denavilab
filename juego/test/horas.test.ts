@@ -41,8 +41,9 @@ describe('la semana tiene 168 horas', () => {
     expect(descanso(b, r)).toBeCloseTo(d - 2);
   });
 
-  it('menos de 4 horas para tu gente: vínculos −1; 10 o más: +1 hasta 7', () => {
+  it('sin red de personas: menos de 4 horas para tu gente, vínculos −1; 10 o más, +1 hasta 7', () => {
     const b = nueva();
+    b.personas = [];
     b.plan = { ...b.plan, vinculos: 2 };
     const v = b.vars.vinculos;
     efectosDelTiempo(b, r);

@@ -84,13 +84,13 @@ export function modificadoresDeEstilo(e: Pick<Estado, 'direccion'>, o: { estilo?
  * Al cierre de la ronda: las canciones terminadas suben el estilo en que produjiste,
  * la escucha sube el suyo, lo que no tocas se olvida lento. Cada diciembre, una línea del año.
  */
-export function evolucionar(b: Estado, cancionesTerminadas: number, r: Reglas): void {
+export function evolucionar(b: Estado, cancionesTerminadas: number, r: Reglas, factorAfinidad = 1): void {
   const c = r.direccion;
   const d = b.direccion;
   const antes = principal(d)?.nombre;
   const estiloProd = b.plan.estiloProduccion ?? principal(d)?.nombre;
   if (estiloProd && cancionesTerminadas > 0) {
-    tocarEstilo(b, estiloProd, cancionesTerminadas * c.porCancion, r);
+    tocarEstilo(b, estiloProd, cancionesTerminadas * c.porCancion * factorAfinidad, r);
     const k = buscarEstilo(d, estiloProd)!.nombre;
     d.anio[k] = (d.anio[k] ?? 0) + cancionesTerminadas;
   } else if (estiloProd && b.plan.produccion > 0) {

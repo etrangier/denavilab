@@ -581,6 +581,84 @@
       ]
     }
   },
+  "vinculos": {
+    "escala": {
+      "min": 0,
+      "max": 10
+    },
+    "maxCuidar": 3,
+    "horasPorPersona": 2,
+    "subePorCuidado": 0.5,
+    "olvidoTrasRondas": 4,
+    "olvido": 0.25,
+    "pisoPorConfianza": 0.5,
+    "pausaTrasRondas": 8,
+    "confianza": {
+      "rondasPorPunto": 4,
+      "minVinculo": 6
+    },
+    "porOpcionExito": 0.5,
+    "porOpcionFracaso": -0.5,
+    "nivelMedio": 5,
+    "porNivel": 1,
+    "pelea": {
+      "vinculo": -2,
+      "confianza": -1,
+      "confianzaAguanta": 5,
+      "evitarRondas": 2
+    },
+    "ruptura": {
+      "confianza": -2,
+      "motivacion": -1
+    },
+    "conversacion": {
+      "base": 40,
+      "porConfianza": 4,
+      "vinculo": 1
+    },
+    "reparacion": {
+      "base": 25,
+      "porConfianza": 4,
+      "vinculoAlReparar": 3,
+      "cadaRondas": 4
+    },
+    "retomar": {
+      "base": 50,
+      "porConfianza": 3
+    },
+    "visita": {
+      "sinVerTrasRondas": 4,
+      "prob": 70,
+      "vinculo": 1,
+      "costoPesos": 60000,
+      "horas": 12
+    },
+    "cena": {
+      "vinculoMin": 7,
+      "ayudaUltimasRondas": 4,
+      "prob": 80,
+      "vinculo": 1,
+      "motivacion": 1,
+      "costoPesos": 30000
+    },
+    "apoyo": {
+      "vinculoMin": 6,
+      "porPunto": 2,
+      "repetirSinCuidar": -1
+    },
+    "promedioDe": 3,
+    "diario": {
+      "entradasPorResiliencia": 3,
+      "habitosRondas": 4,
+      "calmaHoras": 20,
+      "calmaRondas": 4,
+      "factorAfinidad": 2
+    },
+    "sinVerificar": [
+      "visita.costoPesos",
+      "cena.costoPesos"
+    ]
+  },
   "dificultades": {
     "suave": {
       "penalizacionRacha": -3,

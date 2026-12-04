@@ -25,6 +25,7 @@ export const zPlan = z.object({
   escucha: z.object({ horas: zHoras.default(0), estilo: z.string().trim().min(1).optional() }).prefault({}),
   publicar: z.number().int().min(0).max(10).default(0),
   soltar: z.array(z.string()).default([]),
+  cuidar: z.array(z.string()).default([]),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */
@@ -34,6 +35,8 @@ export function planInicial(p: Perfil): Plan {
     vinculos: p.tiempo.horasVinculos,
     habitos: p.habitos,
     modos: p.musica.aprendizaje,
+    // Cuidas, de partida, a tus 3 personas abiertas más cercanas.
+    cuidar: [...p.personas].filter((x) => x.estado === 'abierto').sort((a, b) => b.vinculo - a.vinculo).slice(0, 3).map((x) => x.id),
   });
 }
 
@@ -80,6 +83,8 @@ export function efectosDelTiempo(b: Estado, r: Reglas): void {
   } else if (d < r.horas.descansoMin) {
     aplicarCambio(b, 'salud', -1, `Descansaste solo ${fmtH(d)} h a la semana`, r);
   }
+  // Con red de personas, las horas de vínculos se reparten entre quienes cuidas (motor/vinculos.ts).
+  if (b.personas.length > 0) return;
   if (b.plan.vinculos < r.horas.vinculosMin) {
     aplicarCambio(b, 'vinculos', -1, `Solo ${fmtH(b.plan.vinculos)} h a la semana para tu gente`, r);
   } else if (b.plan.vinculos >= r.horas.vinculosBueno && b.vars.vinculos < r.horas.vinculosTecho) {

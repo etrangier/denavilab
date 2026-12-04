@@ -199,7 +199,8 @@
       "id": "telonero",
       "persona": {
         "nombre": "Ignacio Barrientos",
-        "rol": "programador de un bar con música en vivo en Punta Arenas"
+        "rol": "programador de un bar con música en vivo en Punta Arenas",
+        "id": "ignacio"
       },
       "texto": "Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.",
       "condiciones": [

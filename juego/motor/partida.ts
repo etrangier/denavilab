@@ -24,6 +24,11 @@ import {
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, opcionDeConvenio, perderFuente, publicar,
   resolverPendientes, revisarConvenio, riesgoParaFuentes, soltarFuentes,
 } from './carrera.ts';
+import {
+  apoyoConPersona, cerrarAnioVida, cierreDeVinculos, conRed, crecimientoInicial, cumpleCondicionPersona, diarioDelCierre,
+  factorAfinidad, fracasoGrandeCon, modificadoresDePersona, opcionDeCuidado, pagarCuidado, personaDeApoyo,
+  personaDeSituacion, personasIniciales, resolverCuidado, trasOpcionConPersona, usarApoyo, vinculosDerivados,
+} from './vinculos.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
 
@@ -44,6 +49,9 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
   const habilidades = habilidadesIniciales(perfil);
   const cantidades = cantidadesIniciales(perfil);
   const plan = planInicial(perfil);
+  const personas = personasIniciales(perfil);
+  // Con red de personas, "vínculos" sale de ellas.
+  if (personas.length > 0) vars.vinculos = vinculosDerivados({ personas }, r);
   // Los hábitos que ya traes cuentan como sostenidos: dejarlos también cuesta.
   const rondasHabitos = Object.fromEntries(plan.habitos.map((h) => [h, r.habitos.abandonoTrasRondas]));
   const e: Estado = {
@@ -72,6 +80,8 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     aprendizaje: aprendizajeInicial(habilidades),
     direccion: direccionInicial(perfil),
     carrera: carreraInicial(cantidades.oyentes),
+    personas,
+    crecimiento: crecimientoInicial(),
     registro: { tiradas: [], cambios: [], eventos: [], pesos: [] },
   };
   // Lo que ya traías antes de empezar cuenta como hito, pero sin sumar reputación:
@@ -87,9 +97,11 @@ function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   if ((s.edadMin !== undefined && edad < s.edadMin) || (s.edadMax !== undefined && edad > s.edadMax)) return false;
   if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
-  return s.condiciones.every((c) =>
-    (c.min === undefined || e.vars[c.variable] >= c.min) &&
-    (c.max === undefined || e.vars[c.variable] <= c.max));
+  // Una persona con quien rompiste no vuelve a aparecer hasta que reparen.
+  if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
+  return s.condiciones.every((c) => c.variable === undefined
+    ? cumpleCondicionPersona(e, c)
+    : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));
 }
 
 /** Elige la situación de la ronda y arma sus opciones (con recuperación y apoyo si corresponde). */
@@ -105,7 +117,8 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'situación', elegido: s.id });
   if (!b.usadas.includes(s.id)) b.usadas.push(s.id);
 
-  const opciones: OpcionPreparada[] = s.opciones.map((o) => ({ ...o, origen: 'situacion' as const }));
+  const conQuien = personaDeSituacion(b, s)?.id;
+  const opciones: OpcionPreparada[] = s.opciones.map((o) => ({ ...o, ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }));
 
   // Recuperación: la ronda siguiente a quedar en la cuerda trae una opción de ≥55%.
   for (const v of b.cuerda.recuperacionPendiente) {
@@ -120,6 +133,8 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
 
   const conv = opcionDeConvenio(b, r);
   if (conv) opciones.push(conv);
+  const cuidado = opcionDeCuidado(b, r);
+  if (cuidado) opciones.push(cuidado);
 
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
@@ -133,14 +148,19 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
     });
   }
 
-  if (apoyoDisponible(b, r)) {
-    const a = elegirPonderado(b.azar, m.redes.apoyo.map(() => 1));
+  // Con red de personas, el apoyo que es de alguien necesita a alguien cercano.
+  const quien = conRed(b) ? personaDeApoyo(b, r) : undefined;
+  const apoyos = m.redes.apoyo
+    .map((ap) => ({ ap, con: conRed(b) ? apoyoConPersona(ap, quien) : { texto: ap.texto } }))
+    .filter((x): x is { ap: (typeof m.redes.apoyo)[number]; con: { texto: string; persona?: string } } => x.con !== null);
+  if (apoyos.length > 0 && apoyoDisponible(b, r)) {
+    const a = elegirPonderado(b.azar, apoyos.map(() => 1));
     b.azar = a.estado;
-    const ap = m.redes.apoyo[a.indice]!;
+    const { ap, con } = apoyos[a.indice]!;
     b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'recurso de apoyo', elegido: ap.id });
     opciones.push({
-      id: `apoyo_${ap.id}`, texto: ap.texto, prob: ap.prob, costo: ap.costo,
-      exito: ap.exito, fracaso: ap.fracaso, origen: 'apoyo',
+      id: `apoyo_${ap.id}`, texto: con.texto, prob: ap.prob, costo: ap.costo,
+      exito: ap.exito, fracaso: ap.fracaso, ...(con.persona ? { persona: con.persona } : {}), origen: 'apoyo',
     });
   }
 
@@ -163,6 +183,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   }
   mods.push(...modificadoresDeFormula(e, o, r));
   mods.push(...modificadoresDeEstilo(e, o, r));
+  mods.push(...modificadoresDePersona(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -229,7 +250,8 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   const mods = modificadoresDe(b, o, inversion, m); // se calculan antes de pagar costos
   if (inversion > 0) gastarEnMusica(b, inversion * pesosPorPuntoInversion(b, r), `Inversión personal (${inversion})`, r);
   gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
-  aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r);
+  pagarCuidado(b, o, r);
+  aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);
   if (o.horas) {
     b.finanzas.trimestre.horasOpcion += o.horas;
     if (o.habilidad) b.finanzas.trimestre.habilidadOpcion = o.habilidad;
@@ -258,20 +280,25 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     aplicarExito(b, o, res === 'exito_grande', r);
   } else {
     b.fracasosSeguidos += 1;
-    aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r);
+    aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r, o.persona);
     if (res === 'fracaso_grande') {
-      aplicarEfectos(b, r.fracasoGrande, 'Fracaso grande', r);
+      aplicarEfectos(b, fracasoGrandeCon(b, r), 'Fracaso grande', r);
     } else {
       const dm = motivacionPorFracaso(res, b.fracasosSeguidos, r);
       if (dm !== 0) aplicarCambio(b, 'motivacion', dm, `${b.fracasosSeguidos} fracasos seguidos`, r);
     }
   }
-  if (o.origen === 'apoyo') b.apoyo.ultimaRonda = b.ronda;
+  trasOpcionConPersona(b, o, res, r);
+  if (o.cuidado) resolverCuidado(b, o, esExito(res), r);
+  if (o.origen === 'apoyo') {
+    b.apoyo.ultimaRonda = b.ronda;
+    usarApoyo(b, o, r);
+  }
 }
 
 /** Lo que trae una opción que sale bien (ahora o cuando se resuelve un pendiente). */
 function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas): void {
-  aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r);
+  aplicarEfectos(b, o.exito, `Éxito: ${o.texto}`, r, o.persona);
   for (const [k, v] of Object.entries(o.cantidades ?? {})) {
     b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
   }
@@ -316,15 +343,19 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
 
 function cerrarRonda(b: Estado, m: Mundo): void {
   const r = m.reglas;
-  // 1. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
+  // 1. Tu gente: a quién cuidaste, a quién descuidaste, peleas evitadas, confianza.
+  cierreDeVinculos(b, r);
+  // 2. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
   practicar(b, r);
-  evolucionar(b, frutosDelTrimestre(b, r), r);
+  evolucionar(b, frutosDelTrimestre(b, r), r, factorAfinidad(b, r));
   publicar(b, r);
   olvidoDeOyentes(b, r);
   // Si no diste abasto con tus horas, una fuente de ingreso se cae.
   if (descanso(b, r) < 0 && b.carrera.fuentes.length > 0) perderFuente(b, 'No diste abasto');
   efectosDelTiempo(b, r);
   efectosDeHabitos(b, r);
+  if (conRed(b)) diarioDelCierre(b, descanso(b, r), r);
+  cerrarAnioVida(b, r);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
   ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);
@@ -333,9 +364,10 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   resolverPendientes(b, m, (bb, o, ok, grande) => {
     if (ok) aplicarExito(bb, o, grande, r);
     else {
-      aplicarEfectos(bb, o.fracaso, `No salió: ${o.texto}`, r);
-      if (grande) aplicarEfectos(bb, r.fracasoGrande, 'Fracaso grande', r);
+      aplicarEfectos(bb, o.fracaso, `No salió: ${o.texto}`, r, o.persona);
+      if (grande) aplicarEfectos(bb, fracasoGrandeCon(bb, r), 'Fracaso grande', r);
     }
+    trasOpcionConPersona(bb, o, ok ? (grande ? 'exito_grande' : 'exito') : grande ? 'fracaso_grande' : 'fracaso', r);
   });
   revisarConvenio(b, r);
   avisoDeVentana(b, r);

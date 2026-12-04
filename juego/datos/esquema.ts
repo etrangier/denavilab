@@ -55,15 +55,18 @@ export const zOpcion = z.object({
 });
 export type Opcion = z.infer<typeof zOpcion>;
 
+// Una condición sobre una variable, o sobre tu vínculo con una persona de tu red (por id).
 const zCondicion = z.object({
-  variable: zVarId,
-  min: z.number().int().optional(),
-  max: z.number().int().optional(),
-});
+  variable: zVarId.optional(),
+  persona: z.string().optional(),
+  min: z.number().optional(),
+  max: z.number().optional(),
+}).refine((c) => (c.variable === undefined) !== (c.persona === undefined), 'Una condición es sobre una variable o sobre una persona.');
 
 export const zSituacion = z.object({
   id: z.string().min(1),
-  persona: z.object({ nombre: z.string(), rol: z.string() }),
+  // `id`: si la persona es de tu red (perfil), su vínculo modifica las opciones.
+  persona: z.object({ nombre: z.string(), rol: z.string(), id: z.string().optional() }),
   texto: z.string().min(1),
   peso: z.number().positive().default(1),
   repetible: z.boolean().default(false),
@@ -100,6 +103,8 @@ export const zRecuperacion = z.object({
 export const zApoyo = z.object({
   id: z.string(),
   texto: z.string(),
+  // Si hay red de personas: el texto con {nombre} de quien te ayuda (abierta, con vínculo alto).
+  textoPersona: z.string().optional(),
   prob: z.number().int().min(1).max(90),
   // Nunca es gratis.
   costo: zEfectos.refine((c) => Object.values(c).some((v) => v < 0), 'Un recurso de apoyo siempre cuesta algo.'),

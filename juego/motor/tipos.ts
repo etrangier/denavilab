@@ -1,6 +1,6 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
-import type { Perfil } from '../config/perfil.ts';
+import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
 import type { Catalogo, Redes } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
@@ -63,7 +63,9 @@ export type Tirada =
       elegido: string;
     };
 
-export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio';
+export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado';
+
+export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena';
 
 export type OpcionPreparada = {
   id: string;
@@ -97,6 +99,10 @@ export type OpcionPreparada = {
   estilo?: string;
   /** Encargos, clases, producir a otros: premia la identidad versátil. */
   versatil?: boolean;
+  /** Id de la persona de tu red con quien es la opción (su vínculo la modifica). */
+  persona?: string;
+  /** Opción de cuidado relacional. */
+  cuidado?: TipoCuidado;
   origen: OrigenOpcion;
 };
 
@@ -126,6 +132,8 @@ export type Plan = {
   publicar: number;
   /** Fuentes de ingreso que sueltas (ids); se aplica una vez. */
   soltar: string[];
+  /** Personas a quienes dedicas tus horas de vínculos (ids, hasta 3). */
+  cuidar: string[];
 };
 
 export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number };
@@ -163,6 +171,41 @@ export type Carrera = {
   penalizacionFondo: number;
   /** Rondas en que postulaste al Fondo. */
   postulaciones: number[];
+};
+
+export type Persona = {
+  id: string;
+  nombre: string;
+  rol: string;
+  desde: number;
+  vinculo: number;
+  confianza: number;
+  estado: EstadoVinculo;
+  /** Última ronda con contacto (0 = antes de empezar). */
+  ultimoContacto: number;
+  /** Rondas seguidas con el vínculo alto, hacia el próximo punto de confianza. */
+  rondasAltas: number;
+  /** Una pelea sin conversar: ronda y trimestres que llevas evitándola. */
+  pelea: { ronda: number; evitada: number } | null;
+  /** Última vez que te ayudó (recurso de apoyo). */
+  ultimaAyuda: number | null;
+  /** Último intento de reparar. */
+  ultimaReparacion: number | null;
+  origen?: string;
+  /** Datos que no vinieron del perfil. */
+  sinVerificar: string[];
+  historia: { ronda: number; texto: string }[];
+};
+
+export type EntradaDiario = { ronda: number; tipo: 'procesar' | 'ayuda' | 'habitos' | 'calma' | 'gratitud'; texto: string };
+
+export type Crecimiento = {
+  diario: EntradaDiario[];
+  /** Rondas seguidas con 3 hábitos o más, y con descanso alto. */
+  rachaHabitos: number;
+  rachaCalma: number;
+  /** Ronda en que procesaste una ruptura o reparación (cuenta doble para tu música). */
+  procesado: number | null;
 };
 
 export type Jugada = {
@@ -246,7 +289,7 @@ export type Fin =
 /** Hechos de la historia (hitos, etapas, renovaciones, finales): la semilla de la crónica. */
 export type Evento = {
   ronda: number;
-  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica' | 'carrera' | 'aviso';
+  tipo: 'hito' | 'etapa' | 'renovacion' | 'meta' | 'final' | 'trabajo' | 'deuda' | 'habilidad' | 'cancion' | 'musica' | 'carrera' | 'aviso' | 'vinculo' | 'vida';
   id: string;
   texto: string;
 };
@@ -282,5 +325,8 @@ export type Estado = {
   /** Tu dirección musical: estilos con su afinidad (0–10) y el rumbo que declaras. Evoluciona (ver DISENO_DIRECCION_MUSICAL.md). */
   direccion: Direccion;
   carrera: Carrera;
+  /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
+  personas: Persona[];
+  crecimiento: Crecimiento;
   registro: { tiradas: Tirada[]; cambios: Cambio[]; eventos: Evento[]; pesos: Asiento[] };
 };

@@ -22,6 +22,26 @@ export const zPublicacion = z.object({
   })).default([]),
 });
 
+export const ESTADOS_VINCULO = ['abierto', 'pausa', 'cerrado'] as const;
+export type EstadoVinculo = (typeof ESTADOS_VINCULO)[number];
+
+// Una persona importante para ti. En el repo, solo personas inventadas: las reales
+// van con nombre ficticio en tu perfil local (DISENO_RELACIONES.md §7).
+export const zPersonaPerfil = z.object({
+  id: z.string().regex(/^[a-z0-9_]+$/),
+  nombre: z.string().min(1),
+  rol: z.string().min(1),
+  // Año en que se conocen.
+  desde: z.number().int().min(1900).max(2100),
+  vinculo: z.number().min(0).max(10),
+  // Si no se dice, igual al vínculo y marcada sin verificar.
+  confianza: z.number().min(0).max(10).optional(),
+  estado: z.enum(ESTADOS_VINCULO).default('abierto'),
+  // De dónde sale el dato (por ejemplo, "reconstruido del relato, R53").
+  origen: z.string().optional(),
+});
+export type PersonaPerfil = z.infer<typeof zPersonaPerfil>;
+
 export const zPerfil = z.object({
   version: z.literal(1).default(1),
   persona: z.object({
@@ -86,6 +106,7 @@ export const zPerfil = z.object({
     // Cómo aprendes cada habilidad hoy (a tu pinta si no se dice).
     aprendizaje: z.partialRecord(zHabilidadId, zModoAprendizaje).default({}),
   }),
+  personas: z.array(zPersonaPerfil).default([]).refine((xs) => new Set(xs.map((x) => x.id)).size === xs.length, 'Hay ids de personas repetidos.'),
   motivacionInicial: zNivel.default(7),
   vinculosIniciales: zNivel.default(5),
   meta: z.object({

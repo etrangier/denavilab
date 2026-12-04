@@ -460,6 +460,68 @@ export const zReglas = z.object({
       ]),
     }).prefault({}),
   }).prefault({}),
+  // Relaciones y crecimiento personal (DISENO_RELACIONES.md). Solo se activa si el perfil trae personas.
+  vinculos: z.object({
+    escala: z.object({ min: z.number().default(0), max: z.number().default(10) }).prefault({}),
+    // Cuidar: hasta `maxCuidar` personas; con `horasPorPersona` h a la semana o más cada una, +`subePorCuidado`.
+    maxCuidar: z.number().int().default(3),
+    horasPorPersona: z.number().default(2),
+    subePorCuidado: z.number().default(0.5),
+    // Descuidar: tras estas rondas sin contacto, −olvido por ronda, sin bajar de confianza × pisoPorConfianza.
+    olvidoTrasRondas: z.number().int().default(4),
+    olvido: z.number().default(0.25),
+    pisoPorConfianza: z.number().default(0.5),
+    // Silencio: tras estas rondas sin contacto, el estado pasa a "en pausa" (no es ruptura).
+    pausaTrasRondas: z.number().int().default(8),
+    // Confianza: +1 por cada `rondasPorPunto` rondas con el vínculo en `minVinculo` o más.
+    confianza: z.object({ rondasPorPunto: z.number().int().default(4), minVinculo: z.number().default(6) }).prefault({}),
+    // Una opción con esa persona: ± al vínculo según salga. Un fracaso grande es una pelea.
+    porOpcionExito: z.number().default(0.5),
+    porOpcionFracaso: z.number().default(-0.5),
+    // Modificador de las opciones con una persona: (vínculo − nivelMedio) × porNivel.
+    nivelMedio: z.number().default(5),
+    porNivel: z.number().default(1),
+    pelea: z.object({
+      vinculo: z.number().default(-2),
+      confianza: z.number().default(-1),
+      // Con esta confianza o más, la confianza aguanta la pelea.
+      confianzaAguanta: z.number().default(5),
+      // Evitar la conversación difícil estas rondas seguidas es una ruptura.
+      evitarRondas: z.number().int().default(2),
+    }).prefault({}),
+    ruptura: z.object({ confianza: z.number().default(-2), motivacion: z.number().int().default(-1) }).prefault({}),
+    // Opciones de cuidado (probabilidad = base + porConfianza × confianza).
+    conversacion: z.object({ base: z.number().int().default(40), porConfianza: z.number().default(4), vinculo: z.number().default(1) }).prefault({}),
+    reparacion: z.object({
+      base: z.number().int().default(25), porConfianza: z.number().default(4),
+      vinculoAlReparar: z.number().default(3), cadaRondas: z.number().int().default(4),
+    }).prefault({}),
+    retomar: z.object({ base: z.number().int().default(50), porConfianza: z.number().default(3) }).prefault({}),
+    visita: z.object({
+      sinVerTrasRondas: z.number().int().default(4), prob: z.number().int().default(70), vinculo: z.number().default(1),
+      // Ferry o pasajes y el fin de semana (valor de juego, sin_verificar).
+      costoPesos: z.number().int().default(60000), horas: z.number().int().default(12),
+    }).prefault({}),
+    cena: z.object({
+      vinculoMin: z.number().default(7), ayudaUltimasRondas: z.number().int().default(4),
+      prob: z.number().int().default(80), vinculo: z.number().default(1), motivacion: z.number().int().default(1),
+      costoPesos: z.number().int().default(30000),
+    }).prefault({}),
+    // El recurso de apoyo con una persona: abierta, con este vínculo o más; +porPunto por punto sobre 5.
+    apoyo: z.object({ vinculoMin: z.number().default(6), porPunto: z.number().default(2), repetirSinCuidar: z.number().default(-1) }).prefault({}),
+    // Variable "vínculos" = promedio de los `promedioDe` vínculos abiertos más altos.
+    promedioDe: z.number().int().default(3),
+    diario: z.object({
+      // Cada estas entradas, el fracaso grande cuesta 1 de motivación menos (hasta 0).
+      entradasPorResiliencia: z.number().int().default(3),
+      habitosRondas: z.number().int().default(4),
+      calmaHoras: z.number().default(20),
+      calmaRondas: z.number().int().default(4),
+      // El trimestre en que procesas una ruptura o reparación, tus canciones cuentan este factor para la afinidad.
+      factorAfinidad: z.number().default(2),
+    }).prefault({}),
+    sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos']),
+  }).prefault({}),
   dificultades: z.object({
     suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),
     realista: zDificultad.default({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaRondas: 3 }),

@@ -1,6 +1,7 @@
 // Las reglas del motor como funciones pequeñas y puras, para probarlas una por una.
 import { esCritica, VARIABLES, type Efectos, type Reglas, type VarId } from '../config/reglas.ts';
 import { cajaEnPesos } from './finanzas.ts';
+import { vinculoPorEfecto } from './vinculos.ts';
 import type { Estado, Modificador, Resultado } from './tipos.ts';
 
 export function reglasDeDificultad(r: Reglas) {
@@ -91,12 +92,14 @@ export function apoyoDisponible(e: Pick<Estado, 'vars' | 'cuerda' | 'fracasosSeg
  * Aplica efectos sobre una copia de trabajo del estado (`b`, ya clonada por el
  * llamador). Registra cada cambio con su causa y aplica la regla de la cuerda.
  */
-export function aplicarEfectos(b: Estado, efectos: Efectos, causa: string, r: Reglas): void {
+export function aplicarEfectos(b: Estado, efectos: Efectos, causa: string, r: Reglas, persona?: string): void {
   for (const v of VARIABLES) {
     const delta = efectos[v];
     if (delta === undefined || delta === 0) continue;
     // La caja sale de los pesos: un efecto de caja se paga o se cobra en pesos.
     if (v === 'caja') cajaEnPesos(b, delta, causa, r);
+    // Con red de personas, "vínculos" se deriva: el efecto cae sobre una persona.
+    else if (v === 'vinculos' && b.personas.length > 0) vinculoPorEfecto(b, delta, causa, r, persona);
     else aplicarCambio(b, v, delta, causa, r);
   }
 }
