@@ -72,3 +72,35 @@ export function elegirPonderado(
   }
   return { indice: pesos.length - 1, estado: s.estado };
 }
+
+// ── Azar por subsistema ─────────────────────────────────────────────────────
+// Cada subsistema nuevo tira de su propio flujo, derivado de la semilla de la partida.
+// Así, una regla que agrega tiradas en un subsistema no corre las tiradas del resto,
+// y las comparaciones antes/después con las mismas semillas quedan pareadas.
+
+type ConFlujos = { semilla: string; flujos: Record<string, EstadoAzar> };
+
+function estadoDe(b: ConFlujos, nombre: string): EstadoAzar {
+  return b.flujos[nombre] ?? semillaDesdeTexto(`${b.semilla}/flujo/${nombre}`);
+}
+
+/** d100 en el flujo de un subsistema. */
+export function d100En(b: ConFlujos, nombre: string): number {
+  const t = d100(estadoDe(b, nombre));
+  b.flujos[nombre] = t.estado;
+  return t.valor;
+}
+
+/** Dado de `caras` en el flujo de un subsistema. */
+export function dadoEn(b: ConFlujos, nombre: string, caras: number): number {
+  const t = tirarDado(estadoDe(b, nombre), caras);
+  b.flujos[nombre] = t.estado;
+  return t.valor;
+}
+
+/** Elección ponderada en el flujo de un subsistema. */
+export function elegirEn(b: ConFlujos, nombre: string, pesos: readonly number[]): number {
+  const t = elegirPonderado(estadoDe(b, nombre), pesos);
+  b.flujos[nombre] = t.estado;
+  return t.indice;
+}

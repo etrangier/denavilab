@@ -106,12 +106,13 @@ describe('habilidades por horas', () => {
     expect(costoClases(plan, r)).toBe(3 * r.aprendizaje.claseMensual);
   });
 
-  it('cada 40 horas de producción, una canción terminada', () => {
+  it('la difusión trae oyentes si tienes algo publicado (las canciones van por fases: test/crear.test.ts)', () => {
     const b = nueva();
-    b.plan = { ...b.plan, produccion: 4 };
+    b.plan = { ...b.plan, produccion: 4, difusion: 2 };
+    const antes = b.cantidades.oyentes;
     frutosDelTrimestre(b, r);
-    expect(b.cantidades.cancionesTerminadas).toBe(1);
-    expect(b.aprendizaje.restoProduccion).toBe(52 - 40);
+    expect(b.cantidades.cancionesTerminadas).toBe(0);
+    expect(b.cantidades.oyentes - antes).toBe(Math.floor((2 * r.horas.semanasPorRonda) / r.horas.horasPorOyente));
   });
 });
 

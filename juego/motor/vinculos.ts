@@ -5,7 +5,7 @@
 import type { Perfil } from '../config/perfil.ts';
 import type { Efectos, Reglas } from '../config/reglas.ts';
 import type { Apoyo } from '../datos/esquema.ts';
-import { d100, elegirPonderado } from './azar.ts';
+import { d100En, elegirEn } from './azar.ts';
 import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { moverPesos } from './finanzas.ts';
 import { aplicarCambio } from './reglas.ts';
@@ -290,12 +290,9 @@ export function teEscriben(b: Estado, r: Reglas): void {
     b.ronda - p.ultimoContacto >= ini.sinVerRondas && p.sinResponder < ini.mensajesMax);
   if (cands.length === 0) return;
   const prob = (p: Persona) => Math.min(ini.tope, ini.base + ini.porPunto * (Math.floor(p.vinculo) - ini.vinculoMin));
-  const el = elegirPonderado(b.azar, cands.map(prob));
-  b.azar = el.estado;
-  const p = cands[el.indice]!;
+  const p = cands[elegirEn(b, 'iniciativa', cands.map(prob))]!;
   const pr = prob(p);
-  const t = d100(b.azar);
-  b.azar = t.estado;
+  const t = { valor: d100En(b, 'iniciativa') };
   const ok = t.valor <= pr;
   b.registro.tiradas.push({
     ronda: b.ronda, tipo: 'iniciativa', etiqueta: `¿${p.nombre} te escribe?`, umbralBase: pr, modificadores: [], umbral: pr,

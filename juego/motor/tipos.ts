@@ -63,7 +63,7 @@ export type Tirada =
       elegido: string;
     };
 
-export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado' | 'convocatoria';
+export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado' | 'convocatoria' | 'crear';
 
 export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena' | 'responder' | 'invitacion';
 
@@ -107,6 +107,8 @@ export type OpcionPreparada = {
   postura?: 'sin_justificar' | 'razones';
   /** Un paso de una convocatoria: pedir la carta o postular (DISENO_CONVOCATORIAS.md). */
   convocatoria?: { id: string; paso: 'carta' | 'postular' };
+  /** Opciones de una canción (DISENO_CREAR.md): insistir o soltar una canción atascada. */
+  crear?: { cancion: number; accion: 'insistir' | 'soltar' };
   origen: OrigenOpcion;
 };
 
@@ -282,6 +284,28 @@ export type Maqueta = {
 };
 
 /** Tus gustos detectados en DenaviLab: qué maquetas ya contó la partida y cuánto usas cada género y banda. */
+export type FaseCancion = 'experimentacion' | 'construccion' | 'finalizacion';
+/** Una idea en la vasija (DISENO_CREAR.md, parte A; Rubin R5, R28). */
+export type Semilla = { id: number; origen: string; estilo: string; energia: number; ronda: number };
+/** Una canción en curso: su fase, sus horas en la fase y cuántas veces seguidas se atascó. */
+export type Cancion = {
+  id: number; nombre: string; estilo: string; energia: number; fase: FaseCancion; horas: number;
+  atascada: number; desde: number; ultima: number; origen: string;
+};
+export type CancionTerminada = { nombre: string; estilo: string; energia: number; ronda: number };
+export type Crear = {
+  vasija: Semilla[];
+  canciones: Cancion[];
+  /** Terminadas que esperan publicarse, en orden. */
+  porPublicar: CancionTerminada[];
+  terminadas: CancionTerminada[];
+  /** Tu Cuaderno de Rubin: área → primera ronda en que la viviste (parte D). */
+  cuaderno: Record<number, number>;
+  siguienteId: number;
+  /** Estilo de lo que viviste este trimestre (una opción con estilo que salió bien): será semilla al cierre. */
+  vivido: string | null;
+};
+
 export type Gustos = { vistas: string[]; generos: Record<string, number>; bandas: Record<string, number> };
 
 export type Deuda = {
@@ -376,6 +400,8 @@ export type Estado = {
   /** Cómo partiste, para el epílogo. */
   inicio: { vars: Record<VarId, number>; habilidades: Record<HabilidadId, number>; cantidades: Record<CantidadId, number>; pesos: number; deuda: number };
   azar: EstadoAzar;
+  /** Flujos de azar por subsistema (ver azar.ts): las tiradas de un subsistema no corren las de otro. */
+  flujos: Record<string, EstadoAzar>;
   fracasosSeguidos: number;
   /** Lo que la motivación subió sobre el tope, guardado para el próximo golpe (DISENO_AJUSTES_REGLAS.md, parte C). */
   impulso: Partial<Record<VarId, number>>;
@@ -395,6 +421,8 @@ export type Estado = {
   direccion: Direccion;
   /** Tus gustos detectados en tus maquetas de DenaviLab (DISENO_GUSTOS.md). */
   gustos: Gustos;
+  /** Tus canciones, tu vasija de ideas y tu Cuaderno (DISENO_CREAR.md). */
+  crear: Crear;
   carrera: Carrera;
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];

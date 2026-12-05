@@ -20,6 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
+import { alResolverCrear, cajon, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones } from './crear.ts';
 import {
   abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
@@ -72,6 +73,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     hitos: {},
     inicio: structuredClone({ vars, habilidades, cantidades, pesos: finanzas.pesos, deuda: deudaTotal(finanzas) }),
     azar: semillaDesdeTexto(semilla),
+    flujos: {},
     fracasosSeguidos: 0,
     impulso: {},
     cuerda: { usos: {}, activas: [], recuperacionPendiente: [] },
@@ -87,6 +89,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     aprendizaje: aprendizajeInicial(habilidades),
     direccion: direccionInicial(perfil),
     gustos: gustosIniciales(),
+    crear: crearInicial(),
     carrera: carreraInicial(cantidades.oyentes),
     personas,
     crecimiento: crecimientoInicial(),
@@ -152,6 +155,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   opciones.push(...opcionesDeConvocatorias(b, r));
   teEscriben(b, r);
   opciones.push(...opcionesDeCuidado(b, r));
+  opciones.push(...opcionesDeAtasco(b, r));
 
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
@@ -300,8 +304,10 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
 
   for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
   if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
+  if (o.crear) alResolverCrear(b, o, esExito(res), r);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
+    if (o.estilo) b.crear.vivido = o.estilo;
     aplicarExito(b, o, res === 'exito_grande', r);
     if (o.origen === 'situacion' && b.situacion) genteNueva(b, b.situacion, r);
     if (o.convocatoria?.paso === 'carta') cartaObtenida(b, o, r);
@@ -421,7 +427,13 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   cierreDeVinculos(b, r);
   // 2. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
   practicar(b, r);
-  evolucionar(b, frutosDelTrimestre(b, r), r, factorAfinidad(b, r));
+  frutosDelTrimestre(b, r);
+  // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases; lo vivido deja semillas.
+  const terminadas = producirCanciones(b, b.plan.produccion * r.horas.semanasPorRonda, r);
+  juntarSemillas(b, b.crear.vivido, r);
+  cajon(b, r);
+  if (tocaRenovacion(b.ronda, r)) envejecerVasija(b, r);
+  evolucionar(b, terminadas, r, factorAfinidad(b, r));
   publicar(b, r);
   olvidoDeOyentes(b, r);
   olvidoDeReputacion(b, r);
@@ -433,7 +445,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   const ultima = b.jugadas[b.jugadas.length - 1]?.opcion;
   cartaAlCuidar(b, r);
   cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
-  cerrarAnioVida(b, r, (desde) => oportunidadesDelAnio(b, desde));
+  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
   ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);

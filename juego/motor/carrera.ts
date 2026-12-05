@@ -1,6 +1,7 @@
 // Escalera (DISENO_ESCALERA.md): publicar, oyentes que suben y bajan, fuentes de
 // ingreso que se repiten, resultados diferidos, el Fondo con su convenio y la playlist.
 import type { Reglas } from '../config/reglas.ts';
+import { energiaPorPublicar, sacarPublicadas } from './crear.ts';
 import { d100 } from './azar.ts';
 import { inicioDeRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
@@ -68,7 +69,11 @@ export function publicar(b: Estado, r: Reglas): number {
   const n = Math.min(b.plan.publicar, b.cantidades.cancionesTerminadas, r.carrera.publicar.maximoPorRonda);
   if (n <= 0) return 0;
   const c = b.carrera;
-  const nuevos = Math.round(n * oyentesPorCancion(b, r) * c.multiplicador);
+  // La energía de cada canción (DISENO_CREAR.md, R67 La energía) mueve sus oyentes.
+  const energias = energiaPorPublicar(b, n);
+  const factor = energias.reduce((s, x) => s + 1 + (x - 5) * r.crear.porEnergiaOyentes, 0);
+  const nuevos = Math.round(factor * oyentesPorCancion(b, r) * c.multiplicador);
+  sacarPublicadas(b, n);
   b.cantidades.cancionesTerminadas -= n;
   b.cantidades.cancionesPublicadas += n;
   b.cantidades.oyentes += nuevos;

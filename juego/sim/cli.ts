@@ -1,4 +1,6 @@
-// npm run sim -- [--partidas 500] [--rondas 40] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json]
+// npm run sim -- [--partidas 500] [--rondas 40] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json] [--detalle ruta.json]
+// --detalle guarda cada partida (Game Over y etapa) para comparar dos versiones con `npm run comparar -- antes.json despues.json`.
+import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { cargarPerfil } from '../config/perfil.ts';
 import { DIFICULTADES, type Dificultad } from '../config/reglas.ts';
@@ -12,6 +14,7 @@ const { values } = parseArgs({
     dificultad: { type: 'string', default: 'suave' },
     perfil: { type: 'string' },
     json: { type: 'boolean', default: false },
+    detalle: { type: 'string' },
   },
 });
 
@@ -25,8 +28,12 @@ const maxRondas = Number(values.rondas);
 
 const resumenes = POLITICAS.map((politica) => simular({ perfil, mundo, politica, partidas, maxRondas }));
 
+if (values.detalle) {
+  writeFileSync(values.detalle, JSON.stringify(Object.fromEntries(resumenes.map((x) => [x.politica, x.detalle.map((d) => [d.go ? 1 : 0, d.etapa])]))) + '\n');
+}
+
 if (values.json) {
-  console.log(JSON.stringify(resumenes, null, 2));
+  console.log(JSON.stringify(resumenes.map(({ detalle: _, ...x }) => x), null, 2));
 } else {
   const pct = (x: number) => `${(x * 100).toFixed(1)}%`.padStart(6);
   console.log(`Simulación · ${partidas} partidas por política · hasta ${maxRondas} rondas (${maxRondas / 4} años) · dificultad ${dificultad}`);

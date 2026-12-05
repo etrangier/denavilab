@@ -194,6 +194,8 @@ function conPlan(nombre: string, descripcion: string, plan: (e: Estado) => Plan 
 export type Resumen = {
   politica: string;
   partidas: number;
+  /** Cada partida, en orden de semilla: para comparaciones pareadas (sim/comparar.ts). */
+  detalle: { go: boolean; etapa: number }[];
   maxRondas: number;
   gameOver: number;
   tasaGameOver: number;
@@ -254,6 +256,7 @@ export function simular(opts: {
   let oyentes = 0, publicadas = 0, fuentes = 0, fondos = 0, cobertura = 0;
   let goMS = 0, diario = 0, rupturas = 0, peleas = 0, cercanas = 0;
   let postFondo = 0, perdidas = 0, inadm = 0, dejadas = 0;
+  const detalle: { go: boolean; etapa: number }[] = [];
 
   for (let i = 0; i < partidas; i++) {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
@@ -283,6 +286,7 @@ export function simular(opts: {
       cobertura += gasto > 0 ? ing / gasto : 0;
     }
     etapas[e.etapa] = (etapas[e.etapa] ?? 0) + 1;
+    detalle.push({ go: e.fin?.tipo === 'game_over', etapa: e.etapa });
     for (const t of e.registro.tiradas) if (t.tipo === 'renovacion') { renovaciones++; if (t.resultado === 'exito' || t.resultado === 'exito_grande') renovados++; }
     if (e.fin?.tipo === 'game_over') {
       rondasGO.push(e.fin.ronda);
@@ -312,6 +316,7 @@ export function simular(opts: {
   return {
     politica: politica.nombre,
     partidas,
+    detalle,
     maxRondas,
     gameOver: rondasGO.length,
     tasaGameOver: rondasGO.length / partidas,

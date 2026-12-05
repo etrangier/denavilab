@@ -102,6 +102,7 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
 
   it('si pedir la carta sale muy mal, no alcanzó a mandártela: no es pelea ni baja el vínculo', () => {
     const e = nueva(5);
+    e.plan.cuidar = []; // que no llegue sola al cierre
     abrirConvocatorias(e, r);
     const antes = buscarPersona(e, 'hermana')!.vinculo;
     const d = jugar(conOpciones(e, pasos(e)), { opcion: 'conv_fondo_carta', inversion: 0 }, con([95, SIN_RIESGO]));
@@ -113,11 +114,12 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
 
   it('si cuidas en tu semana a alguien con vínculo 3 o más, la carta llega sola al cierre, con el mismo dado de pedirla', () => {
     // Busca una semilla en que el dado salga bajo el umbral (Carla: 50 + 35 + 9, tope 90) y otra en que no.
-    const conSemilla = (txt: string) => { const e = nueva(5); e.plan.cuidar = ['hermana']; e.azar = semillaDesdeTexto(txt); abrirConvocatorias(e, r); return e; };
+    // La tirada sale del flujo 'convocatorias' de la partida (azar por subsistema).
+    const conSemilla = (txt: string) => { const e = nueva(5); e.plan.cuidar = ['hermana']; e.semilla = txt; e.flujos = {}; abrirConvocatorias(e, r); return e; };
     let si: Estado | undefined, no: Estado | undefined;
     for (let i = 0; i < 50 && (!si || !no); i++) {
       const e = conSemilla(`carta/${i}`);
-      if (d100(e.azar).valor <= 90) si ??= e; else no ??= e;
+      if (d100(semillaDesdeTexto(`carta/${i}/flujo/convocatorias`)).valor <= 90) si ??= e; else no ??= e;
     }
     cartaAlCuidar(si!, r);
     expect(convocatoriaDe(si!, 'fondo')!.carta).toMatchObject({ persona: 'hermana', aliado: true, ronda: 5 });

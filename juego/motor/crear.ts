@@ -1,0 +1,272 @@
+// La canción tiene vida (DISENO_CREAR.md, parte A). Inspirado en Rick Rubin, *El acto de crear*
+// (2023; ed. en español: Diana, 2023): las cuatro fases del proceso —R28 Semillas,
+// R29 Experimentación, R31 Construcción, R35 Finalización— y R5 La vasija y el filtro.
+// Las ideas están parafraseadas; el libro no se cita textual aquí.
+// Tira de su propio flujo de azar ('crear'), así que no corre las tiradas del resto.
+import type { Reglas } from '../config/reglas.ts';
+import { d100En, dadoEn } from './azar.ts';
+import { principal } from './direccion.ts';
+import { nivelDe } from './horas.ts';
+import type { Cancion, Crear, Estado, FaseCancion, OpcionPreparada, Semilla } from './tipos.ts';
+
+export const NOMBRE_FASE: Record<FaseCancion, string> = {
+  experimentacion: 'experimentación', construccion: 'construcción', finalizacion: 'finalización',
+};
+
+export function crearInicial(): Crear {
+  return { vasija: [], canciones: [], porPublicar: [], terminadas: [], cuaderno: {}, siguienteId: 1, vivido: null };
+}
+
+/** Marca un área de *El acto de crear* en tu Cuaderno (parte D): la primera ronda en que la viviste. */
+export function tocarArea(b: Estado, area: number): void {
+  if (!(area in b.crear.cuaderno)) b.crear.cuaderno[area] = b.ronda;
+}
+
+const redondear = (x: number) => Math.round(x * 100) / 100;
+const acotar = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+
+function estiloPorDefecto(b: Estado): string {
+  return b.plan.estiloProduccion ?? principal(b.direccion)?.nombre ?? 'Sin estilo';
+}
+
+/** R5 La vasija: guarda una semilla (una idea sin juicio). La energía sale del dado y de tu afinidad con el estilo. */
+export function guardarSemilla(b: Estado, origen: string, estilo: string, r: Reglas, area?: number): Semilla {
+  const c = r.crear;
+  const afinidad = b.direccion.estilos.find((x) => x.nombre.toLowerCase() === estilo.toLowerCase())?.afinidad ?? 3;
+  const energia = acotar(dadoEn(b, 'crear', 6) + Math.round(afinidad * c.energiaPorAfinidad), 1, 10);
+  const s: Semilla = { id: b.crear.siguienteId++, origen, estilo, energia, ronda: b.ronda };
+  b.crear.vasija.push(s);
+  if (b.crear.vasija.length > c.vasijaMax) {
+    // La vasija se llena: se va la idea con menos energía.
+    const i = b.crear.vasija.reduce((m, x, k, xs) => (x.energia < xs[m]!.energia ? k : m), 0);
+    b.crear.vasija.splice(i, 1);
+  }
+  if (area) tocarArea(b, area);
+  return s;
+}
+
+/** Al cierre: las semillas del trimestre, por vivir. */
+export function juntarSemillas(b: Estado, opcionConEstilo: string | null, r: Reglas): void {
+  const c = r.crear;
+  const sem = r.horas.semanasPorRonda;
+  // R14 Siempre está ahí: algo te llega cada trimestre.
+  for (let i = 0; i < c.semillaBase; i++) guardarSemilla(b, 'algo que te pasó', estiloPorDefecto(b), r, 14);
+  // R9 Inmersión y R23 Escuchar: escuchar con atención.
+  const escucha = Math.floor((b.plan.escucha.horas * sem) / c.horasEscuchaPorSemilla);
+  for (let i = 0; i < escucha; i++) guardarSemilla(b, 'algo que escuchaste', b.plan.escucha.estilo ?? estiloPorDefecto(b), r, 9);
+  // R10 La naturaleza como maestra: moverte, salir.
+  if (b.plan.habitos.includes('movimiento')) guardarSemilla(b, 'una caminata', estiloPorDefecto(b), r, 10);
+  // Lo que viviste en el trimestre (una opción con estilo que salió bien).
+  if (opcionConEstilo) guardarSemilla(b, 'lo que viviste', opcionConEstilo, r, 13);
+  b.crear.vivido = null;
+}
+
+/** R36 La mentalidad de la abundancia: una idea guardada demasiado tiempo pierde fuerza (cada diciembre). */
+export function envejecerVasija(b: Estado, r: Reglas): void {
+  for (const s of b.crear.vasija) if (b.ronda - s.ronda >= 4) s.energia = Math.max(1, s.energia - r.crear.energiaOlvido);
+}
+
+const ADJ = ['Lento', 'Último', 'Azul', 'Frío', 'Quieto', 'Nocturno', 'Lejano', 'Breve', 'Roto', 'Claro', 'Austral', 'Gris', 'Tibio', 'Hondo', 'Suelto'];
+const SUST = ['viento', 'muelle', 'invierno', 'faro', 'eco', 'pasillo', 'estrecho', 'ruido', 'cometa', 'andén', 'umbral', 'pulso', 'reflejo', 'litoral', 'domingo'];
+
+function nombreNuevo(b: Estado): string {
+  const usados = new Set([...b.crear.canciones, ...b.crear.terminadas].map((x) => x.nombre));
+  for (let k = 0; k < 20; k++) {
+    const n = `${SUST[dadoEn(b, 'crear', SUST.length) - 1]!.replace(/^./, (x) => x.toUpperCase())} ${ADJ[dadoEn(b, 'crear', ADJ.length) - 1]!.toLowerCase()}`;
+    if (!usados.has(n)) return n;
+  }
+  return `Tema ${b.crear.siguienteId}`;
+}
+
+/** Empieza una canción con la semilla de más energía (o con lo que tengas a mano si la vasija está vacía). */
+export function empezarCancion(b: Estado, r: Reglas): Cancion {
+  const v = b.crear.vasija;
+  let s: Semilla | undefined;
+  if (v.length) {
+    const i = v.reduce((m, x, k, xs) => (x.energia > xs[m]!.energia ? k : m), 0);
+    s = v.splice(i, 1)[0];
+  }
+  const can: Cancion = {
+    id: b.crear.siguienteId++, nombre: nombreNuevo(b), estilo: s?.estilo ?? estiloPorDefecto(b),
+    energia: s?.energia ?? r.crear.energiaSinSemilla, fase: 'experimentacion', horas: 0, atascada: 0,
+    desde: b.ronda, ultima: b.ronda, origen: s?.origen ?? 'lo que tenías a mano',
+  };
+  b.crear.canciones.push(can);
+  b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'empezada', texto: `Empezaste «${can.nombre}» (${can.estilo}), a partir de ${can.origen}.` });
+  tocarArea(b, 28);
+  return can;
+}
+
+const ORDEN: Record<FaseCancion, number> = { finalizacion: 0, construccion: 1, experimentacion: 2 };
+
+/**
+ * Las horas de producción del trimestre avanzan tus canciones: primero la que está más cerca de terminar.
+ * Devuelve cuántas terminaste. Reemplaza al contador de 40 horas por canción (en promedio cuesta lo mismo).
+ */
+export function producirCanciones(b: Estado, horas: number, r: Reglas): number {
+  const c = r.crear;
+  let quedan = horas;
+  let terminadas = 0;
+  let guardia = 0;
+  while (quedan > 0.001 && guardia++ < 50) {
+    const activas = b.crear.canciones.filter((x) => x.atascada < c.atascoRondas).sort((a, z) => ORDEN[a.fase] - ORDEN[z.fase] || a.desde - z.desde);
+    let can = activas[0];
+    if (!can) {
+      if (b.crear.canciones.length >= c.activasMax) break; // todas atascadas: no avanzas
+      can = empezarCancion(b, r);
+    }
+    // R32 Impulso: si la trabajaste el trimestre pasado, las horas rinden más.
+    const rinde = can.ultima === b.ronda - 1 && can.desde < b.ronda ? 1 + c.impulso : 1;
+    if (rinde > 1) tocarArea(b, 32);
+    const falta = c.fases[can.fase] - can.horas;
+    const uso = Math.min(quedan, falta / rinde);
+    can.horas = redondear(can.horas + uso * rinde);
+    can.ultima = b.ronda;
+    quedan -= uso;
+    if (can.horas + 0.001 < c.fases[can.fase]) break;
+    if (avanzarFase(b, can, r)) terminadas++;
+  }
+  return terminadas;
+}
+
+/** Una canción completó las horas de su fase: pasa a la siguiente (la experimentación con dado). Devuelve true si terminó. */
+function avanzarFase(b: Estado, can: Cancion, r: Reglas): boolean {
+  const c = r.crear;
+  if (can.fase === 'experimentacion') {
+    tocarArea(b, 29);
+    const prob = acotar(c.experimentar.base + (can.energia - 5) * c.experimentar.porEnergia, 0, 100);
+    const t = d100En(b, 'crear');
+    b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `experimentar con «${can.nombre}» (${prob}%)`, elegido: String(t) });
+    if (t <= prob) {
+      can.fase = 'construccion'; can.horas = 0; can.atascada = 0;
+      return false;
+    }
+    // R51 Atención a las sorpresas: lo que no funcionó queda como semilla.
+    can.horas = redondear(can.horas * (1 - c.fracasoPierde));
+    can.atascada += 1;
+    guardarSemilla(b, `un intento fallido de «${can.nombre}»`, can.estilo, r, 51);
+    if (can.atascada >= c.atascoRondas) {
+      tocarArea(b, 34);
+      b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'atascada', texto: `«${can.nombre}» quedó en un loop: no sale de la experimentación.` });
+    }
+    return false;
+  }
+  if (can.fase === 'construccion') {
+    tocarArea(b, 31);
+    can.fase = 'finalizacion'; can.horas = 0;
+    return false;
+  }
+  // R35 Finalización y R45 Esencia: la mezcla y soltarla. El oficio ajusta la energía final.
+  tocarArea(b, 35);
+  const oficio = (nivelDe(b, 'sonido', r) - 5) * c.porOficio;
+  const energia = acotar(Math.round(can.energia + oficio + (dadoEn(b, 'crear', 5) - 3)), 1, 10);
+  b.crear.canciones = b.crear.canciones.filter((x) => x !== can);
+  const t = { nombre: can.nombre, estilo: can.estilo, energia, ronda: b.ronda };
+  b.crear.terminadas.push(t);
+  b.crear.porPublicar.push(t);
+  b.cantidades.cancionesTerminadas += 1;
+  b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'terminada', texto: `Terminaste «${can.nombre}» (${can.estilo}, energía ${energia}).` });
+  tocarArea(b, 68);
+  return true;
+}
+
+/** Soltar una canción: sus ideas vuelven a la vasija (R36 abundancia, R72 Que así sea). */
+export function soltarCancion(b: Estado, id: number, r: Reglas, sinDecidirlo = false): void {
+  const can = b.crear.canciones.find((x) => x.id === id);
+  if (!can) return;
+  b.crear.canciones = b.crear.canciones.filter((x) => x !== can);
+  b.crear.vasija.push({ id: b.crear.siguienteId++, origen: `lo que quedó de «${can.nombre}»`, estilo: can.estilo, energia: Math.max(1, can.energia - 1), ronda: b.ronda });
+  b.registro.eventos.push({
+    ronda: b.ronda, tipo: 'cancion', id: 'soltada',
+    texto: sinDecidirlo ? `«${can.nombre}» se quedó en el cajón: sus ideas vuelven a la vasija.` : `Soltaste «${can.nombre}»: sus ideas vuelven a la vasija.`,
+  });
+  tocarArea(b, 36);
+  tocarArea(b, 72);
+  void r;
+}
+
+/** Una canción atascada que nadie mira termina en el cajón. */
+export function cajon(b: Estado, r: Reglas): void {
+  for (const can of [...b.crear.canciones]) {
+    if (can.atascada >= r.crear.atascoRondas && b.ronda - can.ultima >= r.crear.cajonRondas) soltarCancion(b, can.id, r, true);
+  }
+}
+
+/** Opciones del loop atascado: insistir o soltar (el mazo llega con la parte B). */
+export function opcionesDeAtasco(b: Estado, r: Reglas): OpcionPreparada[] {
+  const can = b.crear.canciones.find((x) => x.atascada >= r.crear.atascoRondas);
+  if (!can) return [];
+  return [
+    {
+      id: `crear_insistir_${can.id}`, texto: `Te encierras con «${can.nombre}» hasta que salga`, prob: r.crear.insistir,
+      costo: {}, exito: { motivacion: 1 }, fracaso: { motivacion: -1 }, horas: 10, origen: 'crear', crear: { cancion: can.id, accion: 'insistir' },
+    },
+    {
+      id: `crear_soltar_${can.id}`, texto: `Sueltas «${can.nombre}»: sus ideas vuelven a la vasija`, prob: 95,
+      costo: {}, exito: {}, fracaso: {}, origen: 'crear', crear: { cancion: can.id, accion: 'soltar' },
+    },
+  ];
+}
+
+/** Resultado de una opción de crear. */
+export function alResolverCrear(b: Estado, o: OpcionPreparada, ok: boolean, r: Reglas): void {
+  if (!o.crear) return;
+  const can = b.crear.canciones.find((x) => x.id === o.crear!.cancion);
+  if (!can) return;
+  if (o.crear.accion === 'soltar') { soltarCancion(b, can.id, r); return; }
+  can.ultima = b.ronda;
+  if (ok) {
+    can.fase = 'construccion'; can.horas = 0; can.atascada = 0;
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'destrabada', texto: `«${can.nombre}» salió del loop.` });
+  }
+}
+
+/** R37 El experimentador y el finalizador: cuál eres, según lo que hiciste en los últimos trimestres. */
+export function rasgoCreativo(b: Estado, r: Reglas): 'experimentador' | 'finalizador' | null {
+  const c = r.crear.rasgo;
+  const desde = b.ronda - c.rondas;
+  const ev = b.registro.eventos.filter((x) => x.tipo === 'cancion' && x.ronda > desde);
+  const empezadas = ev.filter((x) => x.id === 'empezada').length;
+  const terminadas = ev.filter((x) => x.id === 'terminada').length;
+  if (empezadas + terminadas < c.min) return null;
+  if (empezadas >= c.razon * Math.max(1, terminadas)) return 'experimentador';
+  if (terminadas >= empezadas) return 'finalizador';
+  return null;
+}
+
+/** Para "Tu año en la vida": tus canciones del año y tu rasgo. */
+export function crearDelAnio(b: Estado, desde: number, r: Reglas): string[] {
+  const ev = b.registro.eventos.filter((x) => x.tipo === 'cancion' && x.ronda >= desde);
+  const n = (id: string) => ev.filter((x) => x.id === id).length;
+  const frases: string[] = [];
+  const t = b.crear.terminadas.filter((x) => x.ronda >= desde);
+  if (n('empezada') || t.length) {
+    const mejor = [...t].sort((a, z) => z.energia - a.energia)[0];
+    frases.push(`Empezaste ${n('empezada')} ${n('empezada') === 1 ? 'canción' : 'canciones'} y terminaste ${t.length}` +
+      (mejor ? `; la de más energía fue «${mejor.nombre}» (${mejor.energia}).` : '.') +
+      (n('soltada') ? ` Soltaste ${n('soltada')}.` : ''));
+  }
+  const rasgo = rasgoCreativo(b, r);
+  if (rasgo) {
+    tocarArea(b, 37);
+    frases.push(rasgo === 'experimentador'
+      ? 'Este año fuiste más experimentador que finalizador: empiezas mucho y cierras poco.'
+      : 'Este año fuiste finalizador: lo que empiezas, lo terminas.');
+  }
+  return frases;
+}
+
+/** Energía media de las próximas canciones a publicar (las que no tienen registro valen 5). */
+export function energiaPorPublicar(b: Estado, n: number): number[] {
+  const out: number[] = [];
+  const sinRegistro = Math.max(0, b.cantidades.cancionesTerminadas - b.crear.porPublicar.length);
+  for (let i = 0; i < n; i++) out.push(i < sinRegistro ? 5 : b.crear.porPublicar[i - sinRegistro]?.energia ?? 5);
+  return out;
+}
+
+/** Saca de la cola las canciones que se publicaron (primero las que no tienen registro). */
+export function sacarPublicadas(b: Estado, n: number): void {
+  const sinRegistro = Math.max(0, b.cantidades.cancionesTerminadas - b.crear.porPublicar.length);
+  b.crear.porPublicar.splice(0, Math.max(0, n - sinRegistro));
+}
+

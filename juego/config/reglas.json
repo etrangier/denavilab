@@ -732,6 +732,36 @@
       "invitacion.costoPesos"
     ]
   },
+  "crear": {
+    "vasijaMax": 12,
+    "semillaBase": 1,
+    "horasEscuchaPorSemilla": 10,
+    "energiaPorAfinidad": 0.4,
+    "energiaSinSemilla": 3,
+    "energiaOlvido": 1,
+    "fases": {
+      "experimentacion": 12,
+      "construccion": 18,
+      "finalizacion": 10
+    },
+    "experimentar": {
+      "base": 75,
+      "porEnergia": 4
+    },
+    "fracasoPierde": 0.5,
+    "atascoRondas": 2,
+    "cajonRondas": 3,
+    "insistir": 60,
+    "impulso": 0.1,
+    "activasMax": 3,
+    "porOficio": 0.3,
+    "porEnergiaOyentes": 0.06,
+    "rasgo": {
+      "rondas": 8,
+      "min": 3,
+      "razon": 2
+    }
+  },
   "gustos": {
     "porMaqueta": 0.25,
     "tope": 7,

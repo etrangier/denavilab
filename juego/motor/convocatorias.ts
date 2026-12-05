@@ -1,7 +1,7 @@
 // Convocatorias con requisitos (DISENO_CONVOCATORIAS.md): anuncio, ventana y cierre;
 // la carta de respaldo; postular con margen; lo que dejas pasar.
 import type { Reglas } from '../config/reglas.ts';
-import { d100 } from './azar.ts';
+import { d100En } from './azar.ts';
 import { inicioDeRonda, periodoDeRonda } from './calendario.ts';
 import { modificadoresDeFormula } from './carrera.ts';
 import { calcularUmbral } from './reglas.ts';
@@ -96,10 +96,9 @@ export function cartaAlCuidar(b: Estado, r: Reglas): void {
     const o = { convocatoria: { id: c.id, paso: 'carta' as const }, persona: p.id };
     const mods = modificadoresDeConvocatoria(b, o, r);
     const umbral = calcularUmbral(r.convocatorias.carta.base, mods, r);
-    const t = d100(b.azar);
-    b.azar = t.estado;
-    b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `carta al cuidar a ${p.nombre} (${umbral}%)`, elegido: String(t.valor) });
-    if (t.valor > umbral) continue;
+    const t = d100En(b, 'convocatorias');
+    b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `carta al cuidar a ${p.nombre} (${umbral}%)`, elegido: String(t) });
+    if (t > umbral) continue;
     c.carta = { persona: p.id, nombre: p.nombre, aliado: p.vinculo >= r.convocatorias.carta.aliadoMin, ronda: b.ronda };
     anotar(b, 'carrera', 'carta_cuidado', `Se lo contaste a ${p.nombre} en una de sus juntas de la semana, y te mandó la carta de respaldo para ${d.nombre} sin que tuvieras que pedírsela.`);
   }
@@ -218,10 +217,9 @@ export function cerrarConvocatorias(b: Estado, r: Reglas, elegiste: string): voi
     if (c.postulacion !== null && !c.inadmisible) continue;
     if (b.ronda < c.cierra) { siguen.push(c); continue; }
     if (!c.complementaria) {
-      const t = d100(b.azar);
-      b.azar = t.estado;
-      b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `ventana complementaria (${cv.complementaria}%)`, elegido: String(t.valor) });
-      if (t.valor <= cv.complementaria) {
+      const t = d100En(b, 'convocatorias');
+      b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `ventana complementaria (${cv.complementaria}%)`, elegido: String(t) });
+      if (t <= cv.complementaria) {
         c.complementaria = true;
         c.abre = c.cierra = b.ronda + 1;
         c.postulacion = null;

@@ -584,6 +584,40 @@ export const zReglas = z.object({
     genteNueva: z.object({ vinculo: z.number().default(3), confianza: z.number().default(3), tope: z.number().int().default(20) }).prefault({}),
     sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos', 'invitacion.costoPesos']),
   }).prefault({}),
+  // ── Crear: la canción con fases (DISENO_CREAR.md, parte A; Rubin, El acto de crear, R28–R37) ──
+  crear: z.object({
+    vasijaMax: z.number().int().default(12),
+    // Semillas por trimestre: una por vivir (R14), una cada tantas horas de escucha (R9), una por moverte (R10).
+    semillaBase: z.number().int().default(1),
+    horasEscuchaPorSemilla: z.number().default(10),
+    // Energía de una semilla: 1d6 + afinidad con su estilo × esto (tope 10).
+    energiaPorAfinidad: z.number().default(0.4),
+    energiaSinSemilla: z.number().int().default(3),
+    // Cada diciembre, una idea guardada más de un año pierde energía (R36).
+    energiaOlvido: z.number().int().default(1),
+    // Horas de cada fase: suman lo que antes costaba una canción (40).
+    fases: z.object({
+      experimentacion: z.number().default(12),
+      construccion: z.number().default(18),
+      finalizacion: z.number().default(10),
+    }).prefault({}),
+    // Pasar de la experimentación: base + (energía − 5) × porEnergia. Si falla, se pierde esta parte de las horas de la fase.
+    experimentar: z.object({ base: z.number().int().default(75), porEnergia: z.number().default(4) }).prefault({}),
+    fracasoPierde: z.number().default(0.5),
+    // Dos fracasos seguidos: la canción queda en un loop. Si nadie la mira, al cajón tras estas rondas.
+    atascoRondas: z.number().int().default(2),
+    cajonRondas: z.number().int().default(3),
+    insistir: z.number().int().default(60),
+    // R32 Impulso: horas que rinden más si trabajaste la canción el trimestre anterior.
+    impulso: z.number().default(0.1),
+    activasMax: z.number().int().default(3),
+    // Energía final: + (sonido − 5) × porOficio + 1d5 − 3.
+    porOficio: z.number().default(0.3),
+    // Oyentes de una canción publicada: × (1 + (energía − 5) × porEnergiaOyentes).
+    porEnergiaOyentes: z.number().default(0.06),
+    // R37: experimentador si en las últimas `rondas` empezaste `razon` veces lo que terminaste.
+    rasgo: z.object({ rondas: z.number().int().default(8), min: z.number().int().default(3), razon: z.number().default(2) }).prefault({}),
+  }).prefault({}),
   // ── Tus gustos desde DenaviLab (DISENO_GUSTOS.md) ─────────────────────────
   gustos: z.object({
     // Cada maqueta nueva sube la afinidad de su género, como media canción terminada.

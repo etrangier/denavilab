@@ -179,17 +179,10 @@ export function costoClases(plan: Plan, r: Reglas): number {
   return n * r.aprendizaje.claseMensual * r.calendario.mesesPorRonda;
 }
 
-/** Producción → canciones terminadas; difusión → oyentes (si tienes algo publicado). Devuelve las canciones terminadas. */
-export function frutosDelTrimestre(b: Estado, r: Reglas): number {
+/** Difusión → oyentes (si tienes algo publicado). Las canciones las hace producirCanciones (crear.ts). */
+export function frutosDelTrimestre(b: Estado, r: Reglas): void {
   const sem = r.horas.semanasPorRonda;
   const a = b.aprendizaje;
-  a.restoProduccion += b.plan.produccion * sem;
-  const canciones = Math.floor(a.restoProduccion / r.horas.horasPorCancion);
-  if (canciones > 0) {
-    a.restoProduccion -= canciones * r.horas.horasPorCancion;
-    b.cantidades.cancionesTerminadas += canciones;
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'terminada', texto: canciones === 1 ? 'Terminaste una canción' : `Terminaste ${canciones} canciones` });
-  }
   if (b.cantidades.cancionesPublicadas > 0) {
     a.restoDifusion += b.plan.difusion * sem;
     const oyentes = Math.floor(a.restoDifusion / r.horas.horasPorOyente);
@@ -198,7 +191,6 @@ export function frutosDelTrimestre(b: Estado, r: Reglas): number {
       b.cantidades.oyentes += oyentes;
     }
   }
-  return canciones;
 }
 
 // ── Hábitos y salud ─────────────────────────────────────────────────────────

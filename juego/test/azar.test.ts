@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { d100, elegirPonderado, semillaDesdeTexto, tirarDado } from '../motor/azar.ts';
+import { d100, d100En, elegirPonderado, semillaDesdeTexto, tirarDado } from '../motor/azar.ts';
 
 describe('azar con semilla', () => {
   it('la misma semilla da la misma secuencia', () => {
@@ -46,5 +46,17 @@ describe('azar con semilla', () => {
     expect(cuenta[0]! / n).toBeCloseTo(0.1, 1);
     expect(cuenta[1]! / n).toBeCloseTo(0.2, 1);
     expect(cuenta[2]! / n).toBeCloseTo(0.7, 1);
+  });
+});
+
+describe('azar por subsistema', () => {
+  it('cada flujo sale de la semilla y su nombre, y tirar en uno no mueve el azar principal ni otro flujo', () => {
+    const azar = semillaDesdeTexto('x');
+    const b = { semilla: 'x', azar, flujos: {} as Record<string, ReturnType<typeof semillaDesdeTexto>> };
+    const primera = d100En(b, 'crear');
+    expect(primera).toBe(d100(semillaDesdeTexto('x/flujo/crear')).valor);
+    d100En(b, 'crear');
+    expect(b.azar).toBe(azar);
+    expect(d100En(b, 'aprender')).toBe(d100(semillaDesdeTexto('x/flujo/aprender')).valor);
   });
 });
