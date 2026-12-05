@@ -1,7 +1,7 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { AreaRubin, Catalogo, Redes } from '../datos/esquema.ts';
+import type { AreaRubin, Carta, Catalogo, Redes } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
@@ -10,6 +10,8 @@ export type Mundo = {
   redes: Redes;
   /** Las 78 áreas de *El acto de crear*, parafraseadas (DISENO_CREAR.md, parte D). */
   rubin?: AreaRubin[];
+  /** El mazo de desbloqueo: cartas propias con técnicas reales (DISENO_CREAR.md, parte B). */
+  mazo?: Carta[];
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */
@@ -110,7 +112,7 @@ export type OpcionPreparada = {
   /** Un paso de una convocatoria: pedir la carta o postular (DISENO_CONVOCATORIAS.md). */
   convocatoria?: { id: string; paso: 'carta' | 'postular' };
   /** Opciones de una canción (DISENO_CREAR.md): insistir o soltar una canción atascada. */
-  crear?: { cancion: number; accion: 'insistir' | 'soltar' };
+  crear?: { cancion: number; accion: 'insistir' | 'soltar'; via?: ViaAtasco; carta?: string };
   origen: OrigenOpcion;
 };
 
@@ -142,6 +144,8 @@ export type Plan = {
   soltar: string[];
   /** Personas a quienes dedicas tus horas de vínculos (ids, hasta 3). */
   cuidar: string[];
+  /** R47 y R59 Desconectar: para quién haces tus canciones (sin decidir, neutro). */
+  para?: 'ti' | 'algoritmo';
 };
 
 export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number; mesInicio?: number };
@@ -294,6 +298,10 @@ export type Cancion = {
   id: number; nombre: string; estilo: string; energia: number; fase: FaseCancion; horas: number;
   atascada: number; desde: number; ultima: number; origen: string;
 };
+/** Cómo enfrentas una canción atascada (R16 las dos dudas; R21 el mazo). */
+export type ViaAtasco = 'cancion' | 'ti' | 'carta';
+/** La resistencia (Pressfield): racha de trimestres en que cumpliste tus horas de producción. */
+export type Resistencia = { seguidas: number; profesional: boolean; ultima: { plan: number; cumplidas: number } | null };
 export type CancionTerminada = { nombre: string; estilo: string; energia: number; ronda: number };
 export type Crear = {
   vasija: Semilla[];
@@ -304,6 +312,9 @@ export type Crear = {
   /** Tu Cuaderno de Rubin: área → primera ronda en que la viviste (parte D). */
   cuaderno: Record<number, number>;
   siguienteId: number;
+  resistencia: Resistencia;
+  /** Cartas del mazo que ya usaste (su técnica queda en tu Cuaderno). */
+  cartas: string[];
   /** Estilo de lo que viviste este trimestre (una opción con estilo que salió bien): será semilla al cierre. */
   vivido: string | null;
 };

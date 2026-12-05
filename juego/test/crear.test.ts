@@ -89,7 +89,7 @@ describe('la canción en cuatro fases (R28, R29, R31, R35)', () => {
     const atascada = b.crear.canciones.find((x) => x.atascada >= 2)!;
     expect(atascada).toBeDefined();
     expect(b.registro.eventos.some((x) => x.id === 'atascada')).toBe(true);
-    expect(opcionesDeAtasco(b, r).map((o) => o.crear!.accion)).toEqual(['insistir', 'soltar']);
+    expect(opcionesDeAtasco(b, r).map((o) => o.crear!.via ?? o.crear!.accion)).toEqual(['cancion', 'ti', 'soltar']);
     b.ronda++;
     producirCanciones(b, 5, siempre);
     expect(atascada.ultima).toBeLessThan(b.ronda); // las horas fueron a otra canción
@@ -99,7 +99,9 @@ describe('la canción en cuatro fases (R28, R29, R31, R35)', () => {
     const b = nueva();
     const c = empezarCancion(b, r);
     c.atascada = 2;
-    const [insistir, soltar] = opcionesDeAtasco(b, r);
+    const ops = opcionesDeAtasco(b, r);
+    const insistir = ops[0];
+    const soltar = ops.at(-1);
     alResolverCrear(b, insistir!, true, r);
     expect(c).toMatchObject({ fase: 'construccion', atascada: 0 });
     c.atascada = 2;

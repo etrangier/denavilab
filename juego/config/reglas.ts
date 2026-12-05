@@ -617,6 +617,26 @@ export const zReglas = z.object({
     porEnergiaOyentes: z.number().default(0.06),
     // R37: experimentador si en las últimas `rondas` empezaste `razon` veces lo que terminaste.
     rasgo: z.object({ rondas: z.number().int().default(8), min: z.number().int().default(3), razon: z.number().default(2) }).prefault({}),
+    // ── Parte B: lo que traba y lo que destraba ──
+    // La resistencia (Pressfield): prob. de perder parte de las horas de producción del trimestre.
+    resistencia: z.object({
+      base: z.number().default(25),
+      // Más canciones abiertas, más resistencia.
+      porActiva: z.number().default(10),
+      pierde: z.number().default(0.25),
+      // Tras estos trimestres seguidos cumpliendo, te vuelves profesional: la resistencia baja.
+      rondasProfesional: z.number().int().default(4),
+      profesional: z.number().default(-15),
+    }).prefault({}),
+    // R16 Las dos dudas: dudar de la canción ayuda; dudar de ti, no.
+    dudas: z.object({
+      cancion: z.number().int().default(15), horasCancion: z.number().default(14),
+      ti: z.number().int().default(-15), motivacionTi: z.number().int().default(-2),
+    }).prefault({}),
+    // R18 Distracción: una pausa con una canción atascada puede destrabarla.
+    distraccion: z.number().int().default(40),
+    // R47 y R59 Desconectar: para ti (más energía) o para el algoritmo (más oyentes, menos energía).
+    para: z.object({ tiEnergia: z.number().int().default(1), algoritmoOyentes: z.number().default(1.15), algoritmoEnergia: z.number().int().default(-1) }).prefault({}),
   }).prefault({}),
   // ── Tus gustos desde DenaviLab (DISENO_GUSTOS.md) ─────────────────────────
   gustos: z.object({

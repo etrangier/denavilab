@@ -152,6 +152,17 @@ export const zObra = z.object({
 export type Obra = z.infer<typeof zObra>;
 export const zBiblioteca = z.object({ _nota: z.string(), obras: z.array(zObra).min(1) });
 
+export const zCarta = z.object({
+  id: z.string(), texto: z.string(), inspiracion: z.string(), tecnica: z.string(),
+  // Suma a la probabilidad de insistir y a la energía de la canción si sale.
+  mod: z.number().int(), energia: z.number().int(),
+});
+export type Carta = z.infer<typeof zCarta>;
+export const zMazo = z.object({ _nota: z.string(), cartas: z.array(zCarta).min(1) });
+export function cargarMazo(ruta: string | URL): Carta[] {
+  return zMazo.parse(JSON.parse(readFileSync(ruta, 'utf8'))).cartas;
+}
+
 export function cargarRubin(ruta: string | URL): AreaRubin[] {
   return zRubin.parse(JSON.parse(readFileSync(ruta, 'utf8'))).areas;
 }

@@ -217,6 +217,11 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   const ppal = estiloPrincipal(e.direccion)?.nombre ?? '';
   const prod = await preguntar('Estilo en que produces (uno nuevo entra a explorar)', p.estiloProduccion ?? ppal);
   if (prod && prod !== ppal) p.estiloProduccion = prod; else delete p.estiloProduccion;
+  if (p.produccion > 0) {
+    // R47 y R59 Desconectar (DISENO_CREAR.md, parte B).
+    const para = await opcionDe('¿Para quién haces tus canciones? (ti: más energía; algoritmo: más oyentes, menos energía)', ['sin decidir', 'ti', 'algoritmo'] as const, p.para ?? 'sin decidir');
+    if (para === 'sin decidir') delete p.para; else p.para = para;
+  }
   p.escucha.horas = await numero('Horas para escuchar con atención (discos, referentes, análisis)', p.escucha.horas, 0, 40);
   if (p.escucha.horas > 0) p.escucha.estilo = await preguntar('  ¿Qué estilo escuchas?', p.escucha.estilo ?? ppal);
   if (e.finanzas.empleo === 'empleado') p.jornada = await opcionDe('Jornada (renuncia no se deshace)', JORNADAS, p.jornada);
@@ -306,6 +311,13 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
   const rasgo = rasgoCreativo(e, r);
   console.log(`Vasija   ${c.vasija.length} ideas` + (mejores.length ? ` · las más fuertes: ${mejores.map((s) => `${s.origen} (${s.estilo}, ${s.energia})`).join('; ')}` : '') +
     ` · Cuaderno de Rubin ${areasRecorridas(e)}/78` + (rasgo ? ` · eres ${rasgo}` : '') + ' (b = biblioteca y cuaderno)');
+  const rs = c.resistencia;
+  if (rs.ultima) {
+    console.log(`Horas    cumpliste ${dec(rs.ultima.cumplidas)} de ${dec(rs.ultima.plan)} h de producción` +
+      (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas} ${rs.seguidas === 1 ? 'trimestre' : 'trimestres'} seguidos cumpliendo`) +
+      (e.plan.para ? ` · haces canciones para ${e.plan.para === 'ti' ? 'ti' : 'el algoritmo'}` : '') +
+      (c.cartas.length ? ` · cartas del mazo usadas: ${c.cartas.length}/${m.mazo?.length ?? 0}` : ''));
+  }
 }
 
 /** La Biblioteca del músico y tu Cuaderno de Rubin (DISENO_CREAR.md, parte D). */
@@ -317,6 +329,11 @@ function mostrarBiblioteca(e: Estado, m: Mundo): void {
   for (const a of m.rubin ?? []) {
     const visto = a.n in e.crear.cuaderno;
     console.log(`${visto ? '✓' : '·'} R${a.n} ${a.titulo} (p. ${a.pagina})${a.mecanica ? ` — ${a.mecanica}` : ''}${visto ? `: ${a.idea}` : ''}${CITAS.rubin[String(a.n)] ? ` «${CITAS.rubin[String(a.n)]}»` : ''}`);
+  }
+  const usadas = (m.mazo ?? []).filter((x) => e.crear.cartas.includes(x.id));
+  if (usadas.length) {
+    console.log(`\n── Mazo de desbloqueo: ${usadas.length} de ${m.mazo!.length} cartas usadas ──`);
+    for (const x of usadas) console.log(`· «${x.texto}» ${x.tecnica} (inspirada en ${x.inspiracion})`);
   }
 }
 

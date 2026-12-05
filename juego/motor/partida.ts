@@ -20,7 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
-import { alResolverCrear, cajon, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
+import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
   abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
@@ -155,7 +155,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   opciones.push(...opcionesDeConvocatorias(b, r));
   teEscriben(b, r);
   opciones.push(...opcionesDeCuidado(b, r));
-  opciones.push(...opcionesDeAtasco(b, r));
+  opciones.push(...opcionesDeAtasco(b, r, m.mazo));
 
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
@@ -233,6 +233,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   if (jugada.opcion === PAUSA) {
     if (jugada.inversion !== 0) throw new JugadaInvalida('En la pausa no se invierte.');
     aplicarEfectos(b, r.pausa.efectos, 'Pausa: te tomas el trimestre con calma', r);
+    distraccion(b, r);
   } else {
     const o = b.situacion!.opciones.find((x) => x.id === jugada.opcion);
     if (!o) throw new JugadaInvalida(`No existe la opción "${jugada.opcion}".`);
@@ -304,7 +305,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
 
   for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
   if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
-  if (o.crear) alResolverCrear(b, o, esExito(res), r);
+  if (o.crear) alResolverCrear(b, o, esExito(res), r, m.mazo);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
     if (o.estilo) b.crear.vivido = o.estilo;
@@ -429,7 +430,8 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   practicar(b, r);
   frutosDelTrimestre(b, r);
   // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases; lo vivido deja semillas.
-  const terminadas = producirCanciones(b, b.plan.produccion * r.horas.semanasPorRonda, r);
+  // La resistencia (Pressfield) se come una parte de esas horas algunos trimestres.
+  const terminadas = producirCanciones(b, resistencia(b, b.plan.produccion * r.horas.semanasPorRonda, r), r);
   juntarSemillas(b, b.crear.vivido, r);
   cajon(b, r);
   if (tocaRenovacion(b.ronda, r)) envejecerVasija(b, r);

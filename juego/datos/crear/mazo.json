@@ -1,0 +1,325 @@
+{
+ "_nota": "Mazo de desbloqueo (DISENO_CREAR.md, parte B). Cartas propias del juego, inspiradas en ideas (no en textos) de Rubin, DeSantis, Nachmanovitch, Kleon, Werner y el formato de cartas de Eno y Schmidt. Cada carta enseña una técnica real.",
+ "cartas": [
+  {
+   "id": "ep4",
+   "texto": "Solo el EP-133 y cuatro pads, nada más.",
+   "inspiracion": "R38 Reglas provisionales; Nachmanovitch",
+   "tecnica": "Con pocos sonidos, la variación sale del ritmo y la dinámica: cambia velocidades y largos de nota en vez de sumar capas.",
+   "mod": 10,
+   "energia": 1
+  },
+  {
+   "id": "resampleo",
+   "texto": "Resamplea tu propio bounce y córtalo en ocho trozos.",
+   "inspiracion": "DeSantis (resamplear tu material)",
+   "tecnica": "Resamplear: grabas la salida de tu mezcla como audio nuevo y lo tocas como sample; aparecen texturas que no planeaste.",
+   "mod": 10,
+   "energia": 1
+  },
+  {
+   "id": "menos20",
+   "texto": "Baja el tempo 20 bpm y escucha qué pide la canción.",
+   "inspiracion": "R33 Punto de vista",
+   "tecnica": "Bajar el tempo deja espacio entre golpes: el groove se vuelve más pesado y caben notas largas o un swing más marcado.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "relativo",
+   "texto": "Pasa la progresión a su relativo menor (o mayor).",
+   "inspiracion": "R22 Lo contrario es cierto",
+   "tecnica": "El relativo menor comparte notas con su mayor (Do mayor y La menor), así que el cambio de color no rompe la melodía.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "sinbombo",
+   "texto": "Saca el bombo dieciséis compases y vuelve a entrarlo.",
+   "inspiracion": "DeSantis (arreglo por resta)",
+   "tecnica": "Arreglar restando: quitar un elemento y devolverlo crea tensión y alivio sin agregar nada nuevo.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "unanota",
+   "texto": "El bajo toca una sola nota todo el loop.",
+   "inspiracion": "R38 Reglas provisionales",
+   "tecnica": "Un bajo pedal (una nota fija) hace que los acordes de arriba suenen más tensos o más abiertos según se alejen de él.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "ochocompases",
+   "texto": "Termina un arreglo de ocho compases antes de cerrar la sesión.",
+   "inspiracion": "DeSantis (terminar)",
+   "tecnica": "Un loop de 8 compases solo se vuelve canción con estructura: intro, sección A, cambio y vuelta.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "quince",
+   "texto": "Quince minutos con un temporizador: lo que salga, queda.",
+   "inspiracion": "R69 Juego; Werner",
+   "tecnica": "Un límite de tiempo apaga el juicio: decides rápido y comparas después con oídos frescos.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "otrogenero",
+   "texto": "Toma el patrón de batería de un género que no haces.",
+   "inspiracion": "Kleon (robar bien)",
+   "tecnica": "Patrones de batería por género: el four on the floor del house, el boom bap del hip hop, el breakbeat partido del jungle.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "voz",
+   "texto": "Graba una nota de voz tarareando la melodía, sin instrumento.",
+   "inspiracion": "R12 Mira hacia dentro",
+   "tecnica": "Tararear separa la melodía de la armonía: si se sostiene sola, es buena; después la armonizas.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "reverso",
+   "texto": "Da vuelta un sample y úsalo como entrada.",
+   "inspiracion": "R51 Atención a las sorpresas",
+   "tecnica": "Un sonido en reversa crece hacia el golpe: es una manera clásica de anunciar una sección.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "mono",
+   "texto": "Mezcla en mono diez minutos.",
+   "inspiracion": "DeSantis (mezcla)",
+   "tecnica": "En mono se oyen los choques de frecuencias que el estéreo esconde; si funciona en mono, funciona en todos lados.",
+   "mod": 5,
+   "energia": 0
+  },
+  {
+   "id": "referencia",
+   "texto": "Pon una canción de referencia al lado y compara a igual volumen.",
+   "inspiracion": "R9 Inmersión",
+   "tecnica": "Comparar con una referencia a igual volumen evita que «más fuerte» parezca «mejor».",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "sidechain",
+   "texto": "Haz que el pad respire con el bombo.",
+   "inspiracion": "DeSantis (producción)",
+   "tecnica": "Sidechain: un compresor baja el pad cada vez que suena el bombo; da pulso y deja espacio al golpe.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "eq",
+   "texto": "Quita graves a todo lo que no sea bajo ni bombo.",
+   "inspiracion": "DeSantis (mezcla)",
+   "tecnica": "EQ sustractiva: un filtro pasa-altos en pads y voces limpia el barro de los graves y aclara la mezcla.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "silencio",
+   "texto": "Deja un compás entero de silencio antes del coro.",
+   "inspiracion": "R45 Esencia",
+   "tecnica": "Un silencio antes de una sección hace que su entrada pese el doble.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "tercera",
+   "texto": "Cambia la tercera del acorde principal.",
+   "inspiracion": "R22 Lo contrario es cierto",
+   "tecnica": "La tercera define si un acorde es mayor o menor: subirla o bajarla medio tono cambia todo el ánimo.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "modo",
+   "texto": "Toca la melodía en dórico en vez de menor natural.",
+   "inspiracion": "R25 La mente del principiante",
+   "tecnica": "El modo dórico es un menor con la sexta mayor: suena menos triste, más funk o más jazz.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "swing",
+   "texto": "Súbele el swing al hi-hat hasta que incomode, y baja un poco.",
+   "inspiracion": "R58 Tonos y grados",
+   "tecnica": "El swing atrasa las semicorcheas pares: pequeñas diferencias de tiempo cambian el groove por completo.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "ruido",
+   "texto": "Agrega una capa de ruido de vinilo o de calle muy baja.",
+   "inspiracion": "R10 La naturaleza como maestra",
+   "tecnica": "Una capa de ruido de fondo pega los sonidos entre sí y da sensación de lugar.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "reemplazo",
+   "texto": "Cambia el sonido principal por el más feo que tengas.",
+   "inspiracion": "R21 Reglas",
+   "tecnica": "Cambiar el timbre muestra si la idea vale por sí misma o solo por el sonido elegido.",
+   "mod": 0,
+   "energia": 2
+  },
+  {
+   "id": "tomar",
+   "texto": "Sal a caminar sin audífonos y vuelve.",
+   "inspiracion": "R18 Distracción",
+   "tecnica": "Una distracción liviana deja que la cabeza siga resolviendo mientras descansas el oído.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "coro",
+   "texto": "Escribe primero el coro y arma lo demás hacia él.",
+   "inspiracion": "DeSantis (empezar)",
+   "tecnica": "Empezar por la parte más fuerte da un norte: las estrofas se construyen para llegar ahí.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "loop2",
+   "texto": "Duplica el loop y cambia solo una cosa en la copia.",
+   "inspiracion": "DeSantis (desarrollar)",
+   "tecnica": "Variación mínima: repetir con un cambio (una nota, un golpe, un filtro) desarrolla sin perder identidad.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "automatiza",
+   "texto": "Automatiza el filtro de un pad durante toda la sección.",
+   "inspiracion": "DeSantis (producción)",
+   "tecnica": "Automatizar un filtro pasa-bajos que se abre de a poco crea una subida sin agregar instrumentos.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "cuatro",
+   "texto": "Reduce la canción a cuatro pistas.",
+   "inspiracion": "R45 Esencia",
+   "tecnica": "Menos pistas obligan a que cada sonido cumpla una función clara: ritmo, bajo, armonía o melodía.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "antes",
+   "texto": "Retoma una idea vieja de tu vasija y mézclala con esta.",
+   "inspiracion": "R36 La mentalidad de la abundancia",
+   "tecnica": "Combinar ideas: un ritmo de una canción y la armonía de otra suelen encajar mejor de lo que parece.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "pregunta",
+   "texto": "Pregúntale a alguien de tu gente qué escucha en el loop.",
+   "inspiracion": "R19 Colaboración",
+   "tecnica": "Una oreja nueva oye lo que tú ya no puedes: pide observaciones concretas, no juicios.",
+   "mod": 5,
+   "energia": 0
+  },
+  {
+   "id": "tecla",
+   "texto": "Toca el loop en vivo en el teclado, con errores incluidos.",
+   "inspiracion": "R56 Espontaneidad",
+   "tecnica": "Grabar en vivo sin cuantizar conserva el pulso humano; después decides qué corregir.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "polirritmo",
+   "texto": "Pon un patrón de tres contra el de cuatro.",
+   "inspiracion": "R34 Romper la monotonía",
+   "tecnica": "Un patrón de 3 pasos sobre una grilla de 16 se desfasa y vuelve: crea movimiento sin cambiar el tempo.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "octava",
+   "texto": "Sube la melodía una octava y bájale el volumen.",
+   "inspiracion": "R58 Tonos y grados",
+   "tecnica": "Cambiar de octava cambia el rol de una melodía: arriba brilla y se va al fondo; abajo llena.",
+   "mod": 5,
+   "energia": 0
+  },
+  {
+   "id": "kit",
+   "texto": "Cambia todo el kit de batería por otro.",
+   "inspiracion": "R65 Tabula rasa",
+   "tecnica": "El mismo patrón con otro kit suena a otro género: el kit es la mitad del estilo.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "frase",
+   "texto": "Escribe una frase de letra, aunque no la cantes.",
+   "inspiracion": "R13 Recuerdos y el inconsciente",
+   "tecnica": "Una frase da sentido a la música instrumental: orienta el ánimo y el título.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "nada",
+   "texto": "Borra todo menos el sonido que más te gusta, y parte de nuevo.",
+   "inspiracion": "R68 Terminar para volver a empezar",
+   "tecnica": "Volver a un solo elemento muestra qué era lo esencial de la idea.",
+   "mod": 0,
+   "energia": 2
+  },
+  {
+   "id": "dinamica",
+   "texto": "Haz que la segunda vuelta del loop suene más suave que la primera.",
+   "inspiracion": "R58 Tonos y grados",
+   "tecnica": "La dinámica (fuerte y suave) es arreglo: no todo tiene que sonar a todo volumen todo el tiempo.",
+   "mod": 5,
+   "energia": 0
+  },
+  {
+   "id": "cadencia",
+   "texto": "Cierra la sección con una cadencia V–I.",
+   "inspiracion": "R31 Construcción",
+   "tecnica": "La cadencia V–I (dominante a tónica) es la forma más fuerte de cerrar una frase en música tonal.",
+   "mod": 10,
+   "energia": 0
+  },
+  {
+   "id": "ii-v",
+   "texto": "Mete un ii–V antes de volver al acorde principal.",
+   "inspiracion": "R31 Construcción",
+   "tecnica": "El ii–V–I prepara la vuelta a la tónica: es el giro básico del jazz y suena a «llegar a casa».",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "cuatro_cuatro",
+   "texto": "Cambia un compás de 4/4 por uno de 3/4 en el puente.",
+   "inspiracion": "R34 Romper la monotonía",
+   "tecnica": "Un compás distinto en el puente sorprende sin romper la canción, porque vuelve al 4/4 después.",
+   "mod": 5,
+   "energia": 1
+  },
+  {
+   "id": "pausa_larga",
+   "texto": "No toques la canción una semana y vuelve con oídos frescos.",
+   "inspiracion": "R24 Paciencia",
+   "tecnica": "Alejarse de una mezcla resetea el oído: al volver notas lo que sobra o lo que falta.",
+   "mod": 5,
+   "energia": 0
+  },
+  {
+   "id": "publicala",
+   "texto": "Publícala como está, sin más vueltas.",
+   "inspiracion": "R72 Que así sea",
+   "tecnica": "Terminar y publicar enseña más que pulir para siempre: la próxima canción hereda lo aprendido.",
+   "mod": 0,
+   "energia": 0
+  }
+ ]
+}

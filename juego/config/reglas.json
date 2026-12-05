@@ -760,6 +760,25 @@
       "rondas": 8,
       "min": 3,
       "razon": 2
+    },
+    "resistencia": {
+      "base": 25,
+      "porActiva": 10,
+      "pierde": 0.25,
+      "rondasProfesional": 4,
+      "profesional": -15
+    },
+    "dudas": {
+      "cancion": 15,
+      "horasCancion": 14,
+      "ti": -15,
+      "motivacionTi": -2
+    },
+    "distraccion": 40,
+    "para": {
+      "tiEnergia": 1,
+      "algoritmoOyentes": 1.15,
+      "algoritmoEnergia": -1
     }
   },
   "gustos": {

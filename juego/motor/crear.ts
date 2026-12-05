@@ -7,7 +7,7 @@ import type { Reglas } from '../config/reglas.ts';
 import { d100En, dadoEn, elegirEn } from './azar.ts';
 import { principal } from './direccion.ts';
 import { nivelDe } from './horas.ts';
-import type { AreaRubin } from '../datos/esquema.ts';
+import type { AreaRubin, Carta } from '../datos/esquema.ts';
 import type { Cancion, Crear, Estado, FaseCancion, OpcionPreparada, Semilla } from './tipos.ts';
 
 export const NOMBRE_FASE: Record<FaseCancion, string> = {
@@ -15,7 +15,10 @@ export const NOMBRE_FASE: Record<FaseCancion, string> = {
 };
 
 export function crearInicial(): Crear {
-  return { vasija: [], canciones: [], porPublicar: [], terminadas: [], cuaderno: {}, siguienteId: 1, vivido: null };
+  return {
+    vasija: [], canciones: [], porPublicar: [], terminadas: [], cuaderno: {}, siguienteId: 1, vivido: null,
+    resistencia: { seguidas: 0, profesional: false, ultima: null }, cartas: [],
+  };
 }
 
 /** Marca un área de *El acto de crear* en tu Cuaderno (parte D): la primera ronda en que la viviste. */
@@ -161,7 +164,10 @@ function avanzarFase(b: Estado, can: Cancion, r: Reglas): boolean {
   // R35 Finalización y R45 Esencia: la mezcla y soltarla. El oficio ajusta la energía final.
   tocarArea(b, 35);
   const oficio = (nivelDe(b, 'sonido', r) - 5) * c.porOficio;
-  const energia = acotar(Math.round(can.energia + oficio + (dadoEn(b, 'crear', 5) - 3)), 1, 10);
+  // R47 y R59 Desconectar: para ti o para el algoritmo.
+  const para = b.plan.para === 'ti' ? c.para.tiEnergia : b.plan.para === 'algoritmo' ? c.para.algoritmoEnergia : 0;
+  if (b.plan.para) tocarArea(b, b.plan.para === 'ti' ? 47 : 59);
+  const energia = acotar(Math.round(can.energia + oficio + para + (dadoEn(b, 'crear', 5) - 3)), 1, 10);
   b.crear.canciones = b.crear.canciones.filter((x) => x !== can);
   const t = { nombre: can.nombre, estilo: can.estilo, energia, ronda: b.ronda };
   b.crear.terminadas.push(t);
@@ -194,33 +200,108 @@ export function cajon(b: Estado, r: Reglas): void {
   }
 }
 
-/** Opciones del loop atascado: insistir o soltar (el mazo llega con la parte B). */
-export function opcionesDeAtasco(b: Estado, r: Reglas): OpcionPreparada[] {
-  const can = b.crear.canciones.find((x) => x.atascada >= r.crear.atascoRondas);
+/**
+ * Opciones del loop atascado (R16 Las dos dudas, R21 y R38 el mazo): desarmar la canción, encerrarte
+ * a dudar de ti, robar una carta del mazo o soltarla.
+ */
+export function opcionesDeAtasco(b: Estado, r: Reglas, mazo?: Carta[]): OpcionPreparada[] {
+  const c = r.crear;
+  const can = b.crear.canciones.find((x) => x.atascada >= c.atascoRondas);
   if (!can) return [];
-  return [
+  const crear = (accion: 'insistir' | 'soltar', via?: 'cancion' | 'ti' | 'carta', carta?: string) =>
+    ({ cancion: can.id, accion, ...(via ? { via } : {}), ...(carta ? { carta } : {}) });
+  const ops: OpcionPreparada[] = [
     {
-      id: `crear_insistir_${can.id}`, texto: `Te encierras con «${can.nombre}» hasta que salga`, prob: r.crear.insistir,
-      costo: {}, exito: { motivacion: 1 }, fracaso: { motivacion: -1 }, horas: 10, origen: 'crear', crear: { cancion: can.id, accion: 'insistir' },
+      id: `crear_desarmar_${can.id}`, texto: `Desarmas «${can.nombre}» parte por parte (dudas de la canción, no de ti)`,
+      prob: acotar(c.insistir + c.dudas.cancion, 0, 100), costo: {}, exito: { motivacion: 1 }, fracaso: {},
+      horas: c.dudas.horasCancion, origen: 'crear', crear: crear('insistir', 'cancion'),
     },
     {
-      id: `crear_soltar_${can.id}`, texto: `Sueltas «${can.nombre}»: sus ideas vuelven a la vasija`, prob: 95,
-      costo: {}, exito: {}, fracaso: {}, origen: 'crear', crear: { cancion: can.id, accion: 'soltar' },
+      id: `crear_encerrarte_${can.id}`, texto: `Te encierras con «${can.nombre}» preguntándote si sirves para esto`,
+      prob: acotar(c.insistir + c.dudas.ti, 0, 100), costo: {}, exito: { motivacion: 1 }, fracaso: { motivacion: c.dudas.motivacionTi },
+      horas: 10, origen: 'crear', crear: crear('insistir', 'ti'),
     },
   ];
+  // Una carta del mazo, de preferencia una que no hayas usado.
+  if (mazo?.length) {
+    const vistas = new Set(b.crear.cartas);
+    const k = elegirEn(b, 'crear', mazo.map((x) => (vistas.has(x.id) ? 1 : 4)));
+    const carta = mazo[k]!;
+    ops.push({
+      id: `crear_carta_${can.id}`, texto: `Robas una carta del mazo: «${carta.texto}»`,
+      prob: acotar(c.insistir + carta.mod, 0, 100), costo: {}, exito: { motivacion: 1 }, fracaso: {},
+      horas: 10, origen: 'crear', crear: crear('insistir', 'carta', carta.id),
+    });
+  }
+  ops.push({
+    id: `crear_soltar_${can.id}`, texto: `Sueltas «${can.nombre}»: sus ideas vuelven a la vasija`, prob: 95,
+    costo: {}, exito: {}, fracaso: {}, origen: 'crear', crear: crear('soltar'),
+  });
+  return ops;
+}
+
+function destrabar(b: Estado, can: Cancion, como: string): void {
+  can.fase = 'construccion'; can.horas = 0; can.atascada = 0; can.ultima = b.ronda;
+  b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'destrabada', texto: `«${can.nombre}» salió del loop${como}.` });
 }
 
 /** Resultado de una opción de crear. */
-export function alResolverCrear(b: Estado, o: OpcionPreparada, ok: boolean, r: Reglas): void {
+export function alResolverCrear(b: Estado, o: OpcionPreparada, ok: boolean, r: Reglas, mazo?: Carta[]): void {
   if (!o.crear) return;
   const can = b.crear.canciones.find((x) => x.id === o.crear!.cancion);
   if (!can) return;
   if (o.crear.accion === 'soltar') { soltarCancion(b, can.id, r); return; }
   can.ultima = b.ronda;
-  if (ok) {
-    can.fase = 'construccion'; can.horas = 0; can.atascada = 0;
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'destrabada', texto: `«${can.nombre}» salió del loop.` });
+  const via = o.crear.via;
+  if (via === 'cancion' || via === 'ti') tocarArea(b, 16);
+  const carta = via === 'carta' ? mazo?.find((x) => x.id === o.crear!.carta) : undefined;
+  if (carta) {
+    tocarArea(b, 21); tocarArea(b, 38);
+    if (carta.mod <= 0) tocarArea(b, 22);
+    if (!b.crear.cartas.includes(carta.id)) b.crear.cartas.push(carta.id);
   }
+  if (!ok) return;
+  if (carta) can.energia = acotar(can.energia + carta.energia, 1, 10);
+  destrabar(b, can, carta ? ` con la carta «${carta.texto}». La técnica: ${carta.tecnica}` : via === 'cancion' ? ': la desarmaste y encontraste qué sobraba' : '');
+}
+
+/** R18 Distracción: una pausa deja que la cabeza siga trabajando; puede destrabar una canción. */
+export function distraccion(b: Estado, r: Reglas): void {
+  const can = b.crear.canciones.find((x) => x.atascada >= r.crear.atascoRondas);
+  if (!can) return;
+  const t = d100En(b, 'crear');
+  b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `la pausa destraba «${can.nombre}» (${r.crear.distraccion}%)`, elegido: String(t) });
+  if (t > r.crear.distraccion) return;
+  tocarArea(b, 18);
+  destrabar(b, can, ' mientras descansabas: la solución llegó en una caminata');
+}
+
+/**
+ * La resistencia (Pressfield, *La guerra del arte*): algunos trimestres te sientas a producir y no cumples.
+ * Devuelve las horas que de verdad usaste. Cumplir trimestre tras trimestre te vuelve profesional.
+ */
+export function resistencia(b: Estado, horas: number, r: Reglas): number {
+  const c = r.crear.resistencia;
+  const rs = b.crear.resistencia;
+  if (horas <= 0) { rs.ultima = null; return horas; }
+  const abiertas = Math.max(1, b.crear.canciones.length);
+  const prob = acotar(c.base + c.porActiva * (abiertas - 1) + (rs.profesional ? c.profesional : 0), 0, 100);
+  const t = d100En(b, 'resistencia');
+  b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `la resistencia (${prob}%)`, elegido: String(t) });
+  if (t <= prob) {
+    const cumplidas = redondear(horas * (1 - c.pierde));
+    rs.ultima = { plan: horas, cumplidas };
+    rs.seguidas = 0;
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'resistencia', texto: `La resistencia: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, "mañana".` });
+    return cumplidas;
+  }
+  rs.ultima = { plan: horas, cumplidas: horas };
+  rs.seguidas += 1;
+  if (!rs.profesional && rs.seguidas >= c.rondasProfesional) {
+    rs.profesional = true;
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'profesional', texto: `${rs.seguidas} trimestres seguidos cumpliendo tus horas: te sientas a trabajar aunque no tengas ganas. La resistencia baja.` });
+  }
+  return horas;
 }
 
 /** R37 El experimentador y el finalizador: cuál eres, según lo que hiciste en los últimos trimestres. */

@@ -1,6 +1,6 @@
 // Carga el mundo por defecto desde los archivos del proyecto.
 import { cargarReglas } from '../config/reglas.ts';
-import { cargarCatalogo, cargarRedes, cargarRubin, type Catalogo } from '../datos/esquema.ts';
+import { cargarCatalogo, cargarRedes, cargarMazo, cargarRubin, type Catalogo } from '../datos/esquema.ts';
 import type { Mundo } from './tipos.ts';
 
 const raiz = new URL('../', import.meta.url);
@@ -24,6 +24,7 @@ export function mundoPorDefecto(): Mundo {
     catalogo: unirCatalogos(CATALOGOS.map((c) => cargarCatalogo(new URL(`datos/situaciones/${c}`, raiz)))),
     redes: cargarRedes(new URL('datos/redes.json', raiz)),
     rubin: cargarRubin(new URL('datos/crear/rubin.json', raiz)),
+    mazo: cargarMazo(new URL('datos/crear/mazo.json', raiz)),
   };
 }
 

@@ -72,7 +72,9 @@ export function publicar(b: Estado, r: Reglas): number {
   // La energía de cada canción (DISENO_CREAR.md, R67 La energía) mueve sus oyentes.
   const energias = energiaPorPublicar(b, n);
   const factor = energias.reduce((s, x) => s + 1 + (x - 5) * r.crear.porEnergiaOyentes, 0);
-  const nuevos = Math.round(factor * oyentesPorCancion(b, r) * c.multiplicador);
+  // R59: si haces canciones para el algoritmo, llegan a más gente.
+  const algoritmo = b.plan.para === 'algoritmo' ? r.crear.para.algoritmoOyentes : 1;
+  const nuevos = Math.round(factor * algoritmo * oyentesPorCancion(b, r) * c.multiplicador);
   sacarPublicadas(b, n);
   b.cantidades.cancionesTerminadas -= n;
   b.cantidades.cancionesPublicadas += n;

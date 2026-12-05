@@ -27,6 +27,8 @@ export const zPlan = z.object({
   publicar: z.number().int().min(0).max(10).default(0),
   soltar: z.array(z.string()).default([]),
   cuidar: z.array(z.string()).default([]),
+  // R47 y R59 Desconectar (DISENO_CREAR.md, parte B): para quién haces tus canciones. Sin decidir, neutro.
+  para: z.enum(['ti', 'algoritmo']).optional(),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */
