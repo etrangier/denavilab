@@ -7,6 +7,14 @@ import { zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
 
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
+// ── Equipos (DISENO_SETUP.md) ───────────────────────────────────────────────
+export const CAPACIDADES = ['samplear', 'secuenciar', 'sintetizar', 'teclas', 'cuerdas', 'grabar', 'mezclar', 'monitorear', 'en_vivo'] as const;
+export type Capacidad = (typeof CAPACIDADES)[number];
+export const zCapacidad = z.enum(CAPACIDADES);
+export const TIPOS_EQUIPO = ['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'cuerdas', 'bateria', 'voz', 'consola', 'software', 'otro'] as const;
+export type TipoEquipo = (typeof TIPOS_EQUIPO)[number];
+export const zTipoEquipo = z.enum(TIPOS_EQUIPO);
+
 export const zOpcion = z.object({
   // 'pausa' está reservado para la pausa del juego.
   id: z.string().min(1).refine((x) => x !== 'pausa', { message: "El id 'pausa' está reservado." }),
@@ -38,6 +46,8 @@ export const zOpcion = z.object({
   // El dado se tira estas rondas después, con la probabilidad del momento en que eliges.
   diferido: z.object({ rondas: z.number().int().min(1) }).optional(),
   formula: z.enum(['fondo', 'playlist']).optional(),
+  // Capacidad de equipo que pide (DISENO_SETUP.md §3): sin ella, la opción sale como "pides prestado".
+  pide: zCapacidad.optional(),
   multiplicaOyentes: z.number().min(1).optional(),
   // 'fondo': si sale bien, firmas un convenio con hitos.
   especial: z.enum(['fondo']).optional(),
@@ -156,6 +166,7 @@ export const zCarta = z.object({
   id: z.string(), texto: z.string(), inspiracion: z.string(), tecnica: z.string(),
   // Suma a la probabilidad de insistir y a la energía de la canción si sale.
   mod: z.number().int(), energia: z.number().int(),
+  pide: zCapacidad.optional(),
 });
 export type Carta = z.infer<typeof zCarta>;
 export const zMazo = z.object({ _nota: z.string(), cartas: z.array(zCarta).min(1) });
@@ -177,7 +188,7 @@ export const zFicha = z.object({
   temas: z.array(z.object({ artista: z.string(), tema: z.string(), anio: z.number().int(), nota: z.string().optional() })).length(3),
 });
 export type Ficha = z.infer<typeof zFicha>;
-export const zTarea = z.object({ id: z.string(), habilidad: z.string(), texto: z.string() });
+export const zTarea = z.object({ id: z.string(), habilidad: z.string(), texto: z.string(), pide: zCapacidad.optional() });
 export type Tarea = z.infer<typeof zTarea>;
 export type Aprender = { preguntas: Pregunta[]; fichas: Ficha[]; tareas: Tarea[] };
 export function cargarAprender(dir: string | URL): Aprender {
@@ -186,6 +197,29 @@ export function cargarAprender(dir: string | URL): Aprender {
     preguntas: z.object({ preguntas: z.array(zPregunta).min(1) }).parse(leer('preguntas.json')).preguntas,
     fichas: z.object({ fichas: z.array(zFicha).min(1) }).parse(leer('generos.json')).fichas,
     tareas: z.object({ tareas: z.array(zTarea).min(1) }).parse(leer('tareas.json')).tareas,
+  };
+}
+
+export const zDatoFicha = z.object({ dato: z.string(), valor: z.string(), fuente: z.string().min(1), estado: z.enum(['verificado', 'sin_verificar', 'conflicto']) });
+export const zFichaEquipo = z.object({
+  id: z.string(), nombre: z.string(), apodo: z.string(), tipo: zTipoEquipo,
+  capacidades: z.array(zCapacidad).min(1),
+  datos: z.array(zDatoFicha).min(1),
+  documentacion: z.array(z.object({ titulo: z.string(), url: z.string(), oficial: z.boolean() })),
+});
+export type FichaEquipo = z.infer<typeof zFichaEquipo>;
+export const zEquipoCatalogo = z.object({
+  id: z.string(), nombre: z.string(), tipo: zTipoEquipo, capacidades: z.array(zCapacidad).min(1),
+  // Precios de juego hasta tener fuente (DISENO_SETUP.md §4).
+  precioNuevo: z.number().int().min(0), precioUsado: z.number().int().min(0), descripcion: z.string(),
+});
+export type EquipoCatalogo = z.infer<typeof zEquipoCatalogo>;
+export type Equipos = { fichas: FichaEquipo[]; catalogo: EquipoCatalogo[] };
+export function cargarEquipos(dir: string | URL): Equipos {
+  const leer = (n: string) => JSON.parse(readFileSync(new URL(n, dir), 'utf8'));
+  return {
+    fichas: z.object({ equipos: z.array(zFichaEquipo).min(1) }).parse(leer('fichas.json')).equipos,
+    catalogo: z.object({ precios: z.literal('sin_verificar'), equipos: z.array(zEquipoCatalogo).min(1) }).parse(leer('catalogo.json')).equipos,
   };
 }
 
