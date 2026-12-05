@@ -16,6 +16,7 @@ import { CARPETAS_POR_DEFECTO, leerMaquetas } from '../datos/denavilab.ts';
 import { maquetasNuevas, resumenDeGustos } from '../motor/gustos.ts';
 import { areasRecorridas, NOMBRE_FASE, rasgoCreativo } from '../motor/crear.ts';
 import { cargarBiblioteca } from '../datos/esquema.ts';
+import { fichaDe, grillaEnTexto, nivelAbierto, responderEstudio } from '../motor/estudio.ts';
 import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
@@ -309,12 +310,12 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
   }
   const mejores = [...c.vasija].sort((a, b) => b.energia - a.energia).slice(0, 3);
   const rasgo = rasgoCreativo(e, r);
-  console.log(`Vasija   ${c.vasija.length} ideas` + (mejores.length ? ` · las más fuertes: ${mejores.map((s) => `${s.origen} (${s.estilo}, ${s.energia})`).join('; ')}` : '') +
+  console.log(`Vasija   ${c.vasija.length === 1 ? '1 idea' : `${c.vasija.length} ideas`}` + (mejores.length ? ` · las más fuertes: ${mejores.map((s) => `${s.origen} (${s.estilo}, ${s.energia})`).join('; ')}` : '') +
     ` · Cuaderno de Rubin ${areasRecorridas(e)}/78` + (rasgo ? ` · eres ${rasgo}` : '') + ' (b = biblioteca y cuaderno)');
   const rs = c.resistencia;
   if (rs.ultima) {
     console.log(`Horas    cumpliste ${dec(rs.ultima.cumplidas)} de ${dec(rs.ultima.plan)} h de producción` +
-      (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas} ${rs.seguidas === 1 ? 'trimestre' : 'trimestres'} seguidos cumpliendo`) +
+      (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas === 1 ? '1 trimestre cumpliendo' : `${rs.seguidas} trimestres seguidos cumpliendo`}`) +
       (e.plan.para ? ` · haces canciones para ${e.plan.para === 'ti' ? 'ti' : 'el algoritmo'}` : '') +
       (c.cartas.length ? ` · cartas del mazo usadas: ${c.cartas.length}/${m.mazo?.length ?? 0}` : ''));
   }
@@ -324,6 +325,15 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
 function mostrarBiblioteca(e: Estado, m: Mundo): void {
   console.log('\n── Biblioteca del músico ──');
   for (const o of BIBLIOTECA) console.log(`· ${o.autor} (${o.anio}). ${o.titulo}. ${o.edicion}. ${o.enlace}\n    ${o.idea} En el juego: ${o.enElJuego}.`);
+  const es = e.estudio;
+  console.log(`\n── Lo que aprendiste ──\nDesafíos: ${es.aciertos} de ${es.intentos} acertados · nivel ${nivelAbierto(e, m.reglas)} abierto · ${Object.keys(es.cajas).length} preguntas vistas · tareas reales hechas: ${es.tareasHechas}`);
+  for (const nombre of es.fichas) {
+    const f = fichaDe(nombre, m.aprender?.fichas ?? []);
+    if (!f) continue;
+    console.log(`· ${f.estilo}${f.bpm ? ` (${f.bpm[0]}–${f.bpm[1]} bpm)` : ''}: ${f.linaje} ${f.rasgos}`);
+    for (const l of grillaEnTexto(f.grilla)) console.log(`    ${l}`);
+    console.log(`    Para escuchar: ${f.temas.map((x) => `${x.artista}, «${x.tema}» (${x.anio})${x.nota ? ` [${x.nota}]` : ''}`).join('; ')}`);
+  }
   console.log(`\n── Cuaderno de Rubin: ${areasRecorridas(e)} de 78 áreas recorridas ──`);
   console.log('Rubin, Rick (2023). El acto de crear: Una manera de ser. Diana (Planeta). Ideas en palabras del juego; tus citas van en config/citas.local.json.');
   for (const a of m.rubin ?? []) {
@@ -371,6 +381,31 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   mostrarFinanzas(e, m);
   mostrarPlan(e, m);
   mostrarGente(e, m);
+}
+
+/** El desafío del trimestre (si practicas con método) y la tarea real (DISENO_CREAR.md, parte C). */
+async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: number; tarea?: boolean }> {
+  const a = m.aprender;
+  const out: { respuesta?: number; tarea?: boolean } = {};
+  if (!a) return out;
+  const q = a.preguntas.find((x) => x.id === e.estudio.desafio);
+  if (q) {
+    console.log(`\n✎ Desafío de ${q.tema} (nivel ${q.nivel}; acertar suma +${m.reglas.estudio.bono} a tu tirada): ${q.pregunta}`);
+    for (const l of grillaEnTexto(q.grilla)) console.log(`    ${l}`);
+    q.opciones.forEach((o, i) => console.log(`  ${i + 1}) ${o}`));
+    const n = Number(await preguntar('  Tu respuesta (1 a 4; Enter para saltar)', '')) - 1;
+    if (n >= 0 && n < 4) {
+      out.respuesta = n;
+      console.log(`  ${n === q.correcta ? '✓ Correcto.' : `✗ Era: ${q.opciones[q.correcta]}.`} ${q.explica}${q.enlace ? ` Más en ${q.enlace}` : ''}`);
+    }
+  }
+  const t = a.tareas.find((x) => x.id === e.estudio.tarea);
+  if (t) {
+    console.log(`\n✎ Tarea real de este trimestre (${t.habilidad}): ${t.texto}`);
+    const r = (await preguntar('  ¿La hiciste? El juego no lo verifica: es tu bitácora (si/no)', 'no')).toLowerCase();
+    if (r === 'si' || r === 'sí') out.tarea = true;
+  }
+  return out;
 }
 
 function mostrarSituacion(e: Estado, m: Mundo): void {
@@ -476,10 +511,15 @@ async function principal(): Promise<void> {
   };
 
   let planNuevo: Plan | undefined;
+  let estudio: { respuesta?: number; tarea?: boolean; ronda: number } = { ronda: 0 };
   while (!e.fin) {
     releerMaquetas();
     mostrarEstado(e, m);
-    mostrarSituacion(e, m);
+    if (estudio.ronda !== e.ronda) estudio = { ronda: e.ronda, ...(await preguntarEstudio(e, m)) };
+    // Para mostrar las probabilidades con el bono del desafío (responder no tira dados).
+    const vista = structuredClone(e);
+    responderEstudio(vista, estudio, m.aprender, m.reglas);
+    mostrarSituacion(vista, m);
     const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
     if (r === 'h') { planNuevo = await editarPlan({ ...e, plan: planNuevo ?? e.plan }, m); continue; }
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
@@ -499,7 +539,10 @@ async function principal(): Promise<void> {
     try {
       releerMaquetas();
       const nuevas = maquetasNuevas(e, maquetasActuales);
-      e = jugar(e, { opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}), ...(nuevas.length ? { maquetas: nuevas } : {}) }, m);
+      e = jugar(e, {
+        opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}), ...(nuevas.length ? { maquetas: nuevas } : {}),
+        ...(estudio.respuesta !== undefined ? { respuesta: estudio.respuesta } : {}), ...(estudio.tarea ? { tarea: true } : {}),
+      }, m);
       planNuevo = undefined;
       mostrarUltimaTirada(e);
       guardar();

@@ -163,6 +163,32 @@ export function cargarMazo(ruta: string | URL): Carta[] {
   return zMazo.parse(JSON.parse(readFileSync(ruta, 'utf8'))).cartas;
 }
 
+// ── Aprender música de verdad (DISENO_CREAR.md, parte C) ────────────────────
+const zGrilla = z.object({ bombo: z.string().length(16), caja: z.string().length(16), hat: z.string().length(16) }).partial();
+export const zPregunta = z.object({
+  id: z.string(), tema: z.string(), nivel: z.number().int().min(1).max(3), pregunta: z.string(),
+  opciones: z.array(z.string()).length(4), correcta: z.number().int().min(0).max(3), explica: z.string(),
+  grilla: zGrilla.optional(), enlace: z.string().url().optional(),
+});
+export type Pregunta = z.infer<typeof zPregunta>;
+export const zFicha = z.object({
+  estilo: z.string(), alias: z.array(z.string()), linaje: z.string(), rasgos: z.string(),
+  bpm: z.tuple([z.number(), z.number()]).nullable(), grilla: zGrilla.nullable(),
+  temas: z.array(z.object({ artista: z.string(), tema: z.string(), anio: z.number().int(), nota: z.string().optional() })).length(3),
+});
+export type Ficha = z.infer<typeof zFicha>;
+export const zTarea = z.object({ id: z.string(), habilidad: z.string(), texto: z.string() });
+export type Tarea = z.infer<typeof zTarea>;
+export type Aprender = { preguntas: Pregunta[]; fichas: Ficha[]; tareas: Tarea[] };
+export function cargarAprender(dir: string | URL): Aprender {
+  const leer = (n: string) => JSON.parse(readFileSync(new URL(n, dir), 'utf8'));
+  return {
+    preguntas: z.object({ preguntas: z.array(zPregunta).min(1) }).parse(leer('preguntas.json')).preguntas,
+    fichas: z.object({ fichas: z.array(zFicha).min(1) }).parse(leer('generos.json')).fichas,
+    tareas: z.object({ tareas: z.array(zTarea).min(1) }).parse(leer('tareas.json')).tareas,
+  };
+}
+
 export function cargarRubin(ruta: string | URL): AreaRubin[] {
   return zRubin.parse(JSON.parse(readFileSync(ruta, 'utf8'))).areas;
 }

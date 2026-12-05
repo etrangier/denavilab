@@ -781,6 +781,24 @@
       "algoritmoEnergia": -1
     }
   },
+  "estudio": {
+    "bono": 2,
+    "intervalos": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "aciertosPorNivel": 12,
+    "pesos": {
+      "vencida": 3,
+      "nueva": 1,
+      "mismoTema": 0.3,
+      "tuTema": 2
+    },
+    "horasTarea": 4
+  },
   "gustos": {
     "porMaqueta": 0.25,
     "tope": 7,

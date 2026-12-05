@@ -1,0 +1,591 @@
+{
+ "_nota": "Fichas de género (DISENO_CREAR.md, parte C; Rubin R9 Inmersión). Linaje y rasgos en palabras del juego. Los temas son para escuchar fuera del juego; los marcados \"sin verificar\" esperan confirmación del dueño.",
+ "fichas": [
+  {
+   "estilo": "House",
+   "alias": [
+    "deep house",
+    "chicago house"
+   ],
+   "linaje": "Disco → house de Chicago (mediados de los 80) → deep house y sus ramas.",
+   "rasgos": "Bombo en negras, clap en 2 y 4, hat abierto a contratiempo, 118–128 bpm; acordes de piano o pad que se repiten.",
+   "bpm": [
+    118,
+    128
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "....x.......x...",
+    "hat": "..x...x...x...x."
+   },
+   "temas": [
+    {
+     "artista": "Mr. Fingers",
+     "tema": "Can You Feel It",
+     "anio": 1986
+    },
+    {
+     "artista": "Marshall Jefferson",
+     "tema": "Move Your Body",
+     "anio": 1986
+    },
+    {
+     "artista": "Frankie Knuckles y Jamie Principle",
+     "tema": "Your Love",
+     "anio": 1987
+    }
+   ]
+  },
+  {
+   "estilo": "Lofi house",
+   "alias": [
+    "lo-fi house",
+    "lofi-house"
+   ],
+   "linaje": "House de los 90 → lo-fi house (mediados de los 2010): el mismo pulso con texturas sucias, cinta y muestras gastadas.",
+   "rasgos": "Four on the floor a 115–125 bpm, saturación, filtros cerrados, samples de voz cortados.",
+   "bpm": [
+    115,
+    125
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "....x.......x...",
+    "hat": "..x...x...x...x."
+   },
+   "temas": [
+    {
+     "artista": "Ross From Friends",
+     "tema": "Talk to Me You'll Understand",
+     "anio": 2015
+    },
+    {
+     "artista": "DJ Boring",
+     "tema": "Winona",
+     "anio": 2016,
+     "nota": "sin verificar"
+    },
+    {
+     "artista": "Mall Grab",
+     "tema": "Guan Yu",
+     "anio": 2016,
+     "nota": "sin verificar"
+    }
+   ]
+  },
+  {
+   "estilo": "Techno",
+   "alias": [
+    "detroit techno"
+   ],
+   "linaje": "Electro, funk y synth pop europeo → techno de Detroit (mediados de los 80) → techno de Berlín y minimal.",
+   "rasgos": "Bombo en negras, 125–140 bpm, repetición hipnótica, cambios por filtro y capas más que por acordes.",
+   "bpm": [
+    125,
+    140
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "................",
+    "hat": "..x...x...x...x."
+   },
+   "temas": [
+    {
+     "artista": "Model 500",
+     "tema": "No UFO's",
+     "anio": 1985
+    },
+    {
+     "artista": "Rhythim Is Rhythim",
+     "tema": "Strings of Life",
+     "anio": 1987
+    },
+    {
+     "artista": "Jeff Mills",
+     "tema": "The Bells",
+     "anio": 1996
+    }
+   ]
+  },
+  {
+   "estilo": "Electrónica",
+   "alias": [
+    "electronica",
+    "electrónica"
+   ],
+   "linaje": "Música concreta y sintetizadores → Kraftwerk y el disco de Moroder (70) → house, techno y todo lo que vino.",
+   "rasgos": "Sonidos sintéticos y secuenciados, repetición, la producción como instrumento.",
+   "bpm": [
+    100,
+    130
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Kraftwerk",
+     "tema": "Trans-Europe Express",
+     "anio": 1977
+    },
+    {
+     "artista": "Donna Summer",
+     "tema": "I Feel Love",
+     "anio": 1977
+    },
+    {
+     "artista": "Daft Punk",
+     "tema": "Around the World",
+     "anio": 1997
+    }
+   ]
+  },
+  {
+   "estilo": "Synth pop",
+   "alias": [
+    "synthpop",
+    "synth-pop"
+   ],
+   "linaje": "Kraftwerk y el post-punk → synth pop británico (inicios de los 80) → synthwave e indie electrónico.",
+   "rasgos": "Canción pop con sintes al frente, caja de ritmos, bajo secuenciado en corcheas, voz melancólica.",
+   "bpm": [
+    110,
+    130
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "New Order",
+     "tema": "Blue Monday",
+     "anio": 1983
+    },
+    {
+     "artista": "Pet Shop Boys",
+     "tema": "West End Girls",
+     "anio": 1985
+    },
+    {
+     "artista": "Depeche Mode",
+     "tema": "Enjoy the Silence",
+     "anio": 1990
+    }
+   ]
+  },
+  {
+   "estilo": "Trip hop",
+   "alias": [
+    "trip-hop",
+    "bristol"
+   ],
+   "linaje": "Dub y hip hop → sound systems de Bristol → trip hop (inicios de los 90).",
+   "rasgos": "Breaks lentos (70–95 bpm), graves de dub, samples de cine y jazz, voces íntimas.",
+   "bpm": [
+    70,
+    95
+   ],
+   "grilla": {
+    "bombo": "x......x.x......",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Massive Attack",
+     "tema": "Unfinished Sympathy",
+     "anio": 1991
+    },
+    {
+     "artista": "Portishead",
+     "tema": "Glory Box",
+     "anio": 1994
+    },
+    {
+     "artista": "Tricky",
+     "tema": "Overcome",
+     "anio": 1995
+    }
+   ]
+  },
+  {
+   "estilo": "Lo-fi hip hop",
+   "alias": [
+    "lofi hip hop",
+    "lo-fi",
+    "lofi"
+   ],
+   "linaje": "Boom bap de los 90 → beats de J Dilla y Nujabes (2000s) → lo-fi hip hop para estudiar (2010s).",
+   "rasgos": "70–90 bpm, swing marcado, acordes de séptima, ruido de vinilo, muestras filtradas.",
+   "bpm": [
+    70,
+    90
+   ],
+   "grilla": {
+    "bombo": "x......x..x.....",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Nujabes",
+     "tema": "Aruarian Dance",
+     "anio": 2004
+    },
+    {
+     "artista": "Nujabes",
+     "tema": "Feather",
+     "anio": 2005
+    },
+    {
+     "artista": "J Dilla",
+     "tema": "Time: The Donut of the Heart",
+     "anio": 2006
+    }
+   ]
+  },
+  {
+   "estilo": "Hip hop",
+   "alias": [
+    "boom bap",
+    "rap"
+   ],
+   "linaje": "Fiestas del Bronx con breaks de funk (70) → samplers (80) → boom bap (90) → trap.",
+   "rasgos": "Breaks sampleados, caja fuerte en 2 y 4, 85–100 bpm en el boom bap.",
+   "bpm": [
+    85,
+    100
+   ],
+   "grilla": {
+    "bombo": "x......x..x.....",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Eric B. & Rakim",
+     "tema": "Paid in Full",
+     "anio": 1987
+    },
+    {
+     "artista": "A Tribe Called Quest",
+     "tema": "Can I Kick It?",
+     "anio": 1990
+    },
+    {
+     "artista": "Nas",
+     "tema": "N.Y. State of Mind",
+     "anio": 1994
+    }
+   ]
+  },
+  {
+   "estilo": "Ambient",
+   "alias": [
+    "ambiente"
+   ],
+   "linaje": "Satie y la música de mobiliario → Eno y la música ambient (fines de los 70) → ambient house y el chill out (90).",
+   "rasgos": "Sin pulso marcado, texturas largas, poca armonía que cambia despacio; la sala y el silencio como parte de la obra.",
+   "bpm": null,
+   "grilla": null,
+   "temas": [
+    {
+     "artista": "Brian Eno",
+     "tema": "1/1 (Music for Airports)",
+     "anio": 1978
+    },
+    {
+     "artista": "Harold Budd y Brian Eno",
+     "tema": "First Light",
+     "anio": 1980
+    },
+    {
+     "artista": "The Orb",
+     "tema": "Little Fluffy Clouds",
+     "anio": 1990
+    }
+   ]
+  },
+  {
+   "estilo": "IDM",
+   "alias": [
+    "electrónica inteligente"
+   ],
+   "linaje": "Techno y acid house → la electrónica \"para escuchar\" de inicios de los 90 (sello Warp).",
+   "rasgos": "Ritmos rotos y programados al detalle, melodías raras, texturas; rompe la grilla a propósito.",
+   "bpm": [
+    90,
+    140
+   ],
+   "grilla": {
+    "bombo": "x..x..x...x.x...",
+    "caja": "....x..x....x.x.",
+    "hat": "xx.x.xx.x.xxx.x."
+   },
+   "temas": [
+    {
+     "artista": "Aphex Twin",
+     "tema": "Xtal",
+     "anio": 1992
+    },
+    {
+     "artista": "Autechre",
+     "tema": "Bike",
+     "anio": 1993,
+     "nota": "sin verificar"
+    },
+    {
+     "artista": "Boards of Canada",
+     "tema": "Roygbiv",
+     "anio": 1998
+    }
+   ]
+  },
+  {
+   "estilo": "Drum and bass",
+   "alias": [
+    "jungle",
+    "dnb",
+    "drum & bass"
+   ],
+   "linaje": "Dub y sound systems → breakbeat hardcore → jungle (inicios de los 90) → drum and bass.",
+   "rasgos": "160–180 bpm, breaks acelerados (el Amen), bajos de dub profundos.",
+   "bpm": [
+    160,
+    180
+   ],
+   "grilla": {
+    "bombo": "x.........x.....",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Goldie",
+     "tema": "Inner City Life",
+     "anio": 1994
+    },
+    {
+     "artista": "LTJ Bukem",
+     "tema": "Horizons",
+     "anio": 1995
+    },
+    {
+     "artista": "Roni Size / Reprazent",
+     "tema": "Brown Paper Bag",
+     "anio": 1997
+    }
+   ]
+  },
+  {
+   "estilo": "Dub",
+   "alias": [],
+   "linaje": "Reggae jamaiquino → versiones instrumentales de los ingenieros (70) → dub → trip hop, jungle y dub techno.",
+   "rasgos": "La mezcla es la composición: eco, reverb, silencios y bajo al frente; batería en \"one drop\".",
+   "bpm": [
+    60,
+    80
+   ],
+   "grilla": {
+    "bombo": "........x.......",
+    "caja": "........x.......",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "The Upsetters",
+     "tema": "Blackboard Jungle Dub (álbum)",
+     "anio": 1973
+    },
+    {
+     "artista": "Augustus Pablo",
+     "tema": "King Tubby Meets Rockers Uptown",
+     "anio": 1976
+    },
+    {
+     "artista": "Scientist",
+     "tema": "Scientist Rids the World of the Evil Curse of the Vampires (álbum)",
+     "anio": 1981
+    }
+   ]
+  },
+  {
+   "estilo": "Reggaetón",
+   "alias": [
+    "reggaeton",
+    "dembow"
+   ],
+   "linaje": "Dancehall jamaiquino (\"Dem Bow\", 1990) → reggae en español de Panamá → reggaetón de Puerto Rico (90 y 2000s).",
+   "rasgos": "Bombo en negras y la caja del dembow (3+3+2), 88–100 bpm.",
+   "bpm": [
+    88,
+    100
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "...x..x....x..x.",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Shabba Ranks",
+     "tema": "Dem Bow",
+     "anio": 1990
+    },
+    {
+     "artista": "Don Omar",
+     "tema": "Dale Don Dale",
+     "anio": 2003
+    },
+    {
+     "artista": "Daddy Yankee",
+     "tema": "Gasolina",
+     "anio": 2004
+    }
+   ]
+  },
+  {
+   "estilo": "Rock",
+   "alias": [
+    "rock clásico"
+   ],
+   "linaje": "Blues y rock and roll (50) → rock británico (60) → hard rock, punk, grunge.",
+   "rasgos": "Guitarra, bajo y batería en vivo; backbeat en 2 y 4; riffs.",
+   "bpm": [
+    100,
+    140
+   ],
+   "grilla": {
+    "bombo": "x.......x.x.....",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Led Zeppelin",
+     "tema": "Whole Lotta Love",
+     "anio": 1969
+    },
+    {
+     "artista": "Los Prisioneros",
+     "tema": "El baile de los que sobran",
+     "anio": 1986
+    },
+    {
+     "artista": "Nirvana",
+     "tema": "Smells Like Teen Spirit",
+     "anio": 1991
+    }
+   ]
+  },
+  {
+   "estilo": "Alternativo",
+   "alias": [
+    "indie",
+    "alternative"
+   ],
+   "linaje": "Post-punk y college rock (80) → britpop y rock alternativo (90) → indie.",
+   "rasgos": "Formas de canción con texturas raras, guitarras procesadas, producción como parte del sonido.",
+   "bpm": [
+    90,
+    140
+   ],
+   "grilla": {
+    "bombo": "x.......x.x.....",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Talk Talk",
+     "tema": "Life's What You Make It",
+     "anio": 1985
+    },
+    {
+     "artista": "Blur",
+     "tema": "Song 2",
+     "anio": 1997
+    },
+    {
+     "artista": "Radiohead",
+     "tema": "Paranoid Android",
+     "anio": 1997
+    }
+   ]
+  },
+  {
+   "estilo": "Bedroom pop",
+   "alias": [
+    "bedroom-pop"
+   ],
+   "linaje": "Lo-fi indie de los 90 → pop hecho en el dormitorio y subido a internet (2010s).",
+   "rasgos": "Grabación casera, guitarras con chorus, voces suaves, cajas de ritmo simples.",
+   "bpm": [
+    80,
+    120
+   ],
+   "grilla": {
+    "bombo": "x.......x.......",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Mac DeMarco",
+     "tema": "Chamber of Reflection",
+     "anio": 2014
+    },
+    {
+     "artista": "boy pablo",
+     "tema": "Everytime",
+     "anio": 2017
+    },
+    {
+     "artista": "Clairo",
+     "tema": "Pretty Girl",
+     "anio": 2017
+    }
+   ]
+  },
+  {
+   "estilo": "Anime",
+   "alias": [
+    "j-pop",
+    "anime · j-pop",
+    "balada de anime"
+   ],
+   "linaje": "Kayōkyoku y city pop japonés (70–80) → J-pop (90) → temas de anime.",
+   "rasgos": "Armonías ricas con modulaciones, melodías largas, arreglos densos.",
+   "bpm": [
+    90,
+    180
+   ],
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x."
+   },
+   "temas": [
+    {
+     "artista": "Yoko Kanno y The Seatbelts",
+     "tema": "Tank!",
+     "anio": 1998
+    },
+    {
+     "artista": "Hikaru Utada",
+     "tema": "First Love",
+     "anio": 1999
+    },
+    {
+     "artista": "Fujii Kaze",
+     "tema": "Shinunoga E-Wa",
+     "anio": 2020
+    }
+   ]
+  }
+ ]
+}

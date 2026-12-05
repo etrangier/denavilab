@@ -489,3 +489,12 @@ Decidido por el dueño: `DISENO_GUSTOS.md`. El juego queda conectado con el tall
 - Las maquetas viajan en la jugada, así que la partida sigue siendo determinista. Sin maquetas, todo queda igual.
 - 271 tests (`test/gustos.test.ts`).
 
+## 26. El acto de crear y aprender música (2026-12-05)
+
+Aprobado por el dueño: `DISENO_CREAR.md` (detalle y calibración en su §10). Inspirado en Rick Rubin, *El acto de crear* (Diana, 2023), con solo paráfrasis citadas por área y página, y en otra literatura listada en la Biblioteca.
+- **Azar por subsistema** y comparación pareada (`npm run comparar`): las mecánicas nuevas no corren las tiradas del resto.
+- **Parte A:** la canción con fases (experimentación, construcción, finalización), la vasija de semillas, el loop atascado, el cajón y el rasgo experimentador o finalizador. La energía de la canción mueve sus oyentes.
+- **Parte D:** el Cuaderno de Rubin (78 áreas) con una reflexión cada diciembre, y la Biblioteca del músico (`b` en la consola).
+- **Parte B:** la resistencia (pérdida media de 6–7% de las horas de producción), las dos dudas, un mazo propio de 40 cartas con técnicas reales, desconectar (`plan.para`) y la pausa que destraba.
+- **Parte C:** 63 desafíos con repetición espaciada e intercalado (+2 a la tirada si aciertas), la grilla de 16 pasos, 17 fichas de género y 14 tareas reales con autoreporte. El contenido espera la revisión del dueño como curriculista.
+- 320 tests.

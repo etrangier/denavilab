@@ -1,0 +1,75 @@
+{
+ "_nota": "Tareas reales con autoreporte (DISENO_CREAR.md, parte C; Werner, Effortless Mastery; Ericsson y otros 1993, con la crítica de Macnamara y otros 2014). El juego no las verifica: son tu bitácora.",
+ "tareas": [
+  {
+   "id": "escalas",
+   "habilidad": "teclado",
+   "texto": "3 sesiones de 15 minutos de escalas mayores en tu teclado, con metrónomo lento."
+  },
+  {
+   "id": "progresion",
+   "habilidad": "teclado",
+   "texto": "Toca I–V–vi–IV en tres tonalidades distintas, sin mirar las teclas en la última."
+  },
+  {
+   "id": "inversiones",
+   "habilidad": "teclado",
+   "texto": "15 minutos pasando de un acorde a otro con inversiones, moviendo los dedos lo menos posible."
+  },
+  {
+   "id": "four",
+   "habilidad": "produccion",
+   "texto": "Arma en el EP-133 un four on the floor y tres variaciones de hi-hat."
+  },
+  {
+   "id": "dembow",
+   "habilidad": "produccion",
+   "texto": "Programa un dembow en la grilla y cámbiale el kit dos veces."
+  },
+  {
+   "id": "resampleo",
+   "habilidad": "produccion",
+   "texto": "Resamplea un loop tuyo, córtalo en 8 y arma algo nuevo con los trozos."
+  },
+  {
+   "id": "grados",
+   "habilidad": "teoria",
+   "texto": "Saca los grados (I, IV, V…) de los acordes de una canción que te guste."
+  },
+  {
+   "id": "secciones",
+   "habilidad": "teoria",
+   "texto": "Escucha un tema de una ficha de género con audífonos y anota sus secciones y cuándo entra cada instrumento."
+  },
+  {
+   "id": "mono",
+   "habilidad": "mezcla",
+   "texto": "Mezcla 10 minutos en mono una canción tuya y anota qué choca."
+  },
+  {
+   "id": "referencia",
+   "habilidad": "mezcla",
+   "texto": "Compara tu última maqueta con una referencia a igual volumen y anota tres diferencias."
+  },
+  {
+   "id": "versos",
+   "habilidad": "letras",
+   "texto": "Escribe 8 versos seguidos sin corregir ninguno."
+  },
+  {
+   "id": "voz",
+   "habilidad": "canto",
+   "texto": "5 minutos al día cantando una escala mayor en tu registro cómodo."
+  },
+  {
+   "id": "silencio",
+   "habilidad": "difusion",
+   "texto": "Sube un adelanto de 15 segundos y no mires las estadísticas durante 48 horas."
+  },
+  {
+   "id": "enVivo",
+   "habilidad": "directo",
+   "texto": "Toca tu loop en vivo de principio a fin sin parar, y grábalo."
+  }
+ ]
+}

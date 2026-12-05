@@ -36,8 +36,11 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **El acto de crear hecho** (DISENO §26, `DISENO_CREAR.md` §10): canciones con fases y vasija de semillas, Cuaderno de Rubin (78 áreas parafraseadas con página) y Biblioteca, resistencia, las dos dudas, mazo propio de 40 cartas, desconectar, y aprender música de verdad (63 desafíos con repetición espaciada, grilla de 16 pasos, 17 fichas de género, tareas reales). 320 tests.
+  - **Pendiente del dueño:** revisar como curriculista `datos/aprender/preguntas.json` (`"revisado": false`) y confirmar los temas "sin verificar" de `datos/aprender/generos.json` y el área 17 de `rubin.json`.
+  - Copyright: solo paráfrasis con cita; tus citas textuales van en `config/citas.local.json` (ignorado por git). Nunca copiar cartas de Oblique Strategies.
+  - Calibrar con `npm run sim -- --detalle archivo.json` y `npm run comparar -- antes.json despues.json` (comparación pareada; cada subsistema tiene su flujo de azar).
 - **Conexión con DenaviLab hecha** (DISENO §25, `DISENO_GUSTOS.md`): los `.denavi` que descargas del taller (`site/app.html`) suben la afinidad de su género y orientan las situaciones. La carpeta va en el perfil local (`musica.denavilab.carpetas`; por defecto `~/Downloads`). 271 tests.
-- **Propuesta pendiente de aprobación:** `DISENO_CREAR.md` (*El acto de crear* de Rubin y otra literatura: canciones con fases, mazo de desbloqueo y aprender música de verdad).
 - **Convocatorias hechas** (DISENO §24, `DISENO_CONVOCATORIAS.md`):
   - El Fondo y el concurso del instituto tienen anuncio, ventana y cierre, con carta obligatoria y ventana complementaria.
   - La carta llega sola si cuidas en tu semana a quien puede dártela (decisión del dueño).
@@ -67,5 +70,6 @@ npm install
 npm test
 npm run tipos
 npm run motor            # jugar (pregunta perfil y semilla)
-npm run sim              # ~2 minutos con 500 partidas por política (11 políticas)
+npm run sim              # ~4 minutos con 500 partidas por política (11 políticas)
+npm run comparar -- a.json b.json   # comparación pareada de dos --detalle
 ```

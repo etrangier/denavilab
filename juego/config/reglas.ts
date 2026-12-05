@@ -638,6 +638,19 @@ export const zReglas = z.object({
     // R47 y R59 Desconectar: para ti (más energía) o para el algoritmo (más oyentes, menos energía).
     para: z.object({ tiEnergia: z.number().int().default(1), algoritmoOyentes: z.number().default(1.15), algoritmoEnergia: z.number().int().default(-1) }).prefault({}),
   }).prefault({}),
+  // ── Aprender música de verdad (DISENO_CREAR.md, parte C) ──────────────────
+  estudio: z.object({
+    // Acertar el desafío suma esto a la tirada del trimestre (un bono pequeño).
+    bono: z.number().int().default(2),
+    // Repetición espaciada (cajas de Leitner): rondas hasta que vuelve una pregunta según su caja.
+    intervalos: z.array(z.number().int()).length(5).default([1, 2, 4, 8, 16]),
+    // Cada tantos aciertos se abre el nivel siguiente (1 a 3).
+    aciertosPorNivel: z.number().int().default(12),
+    // Pesos al elegir: vencidas, nuevas, del mismo tema que la anterior (intercalado) y del tema que practicas.
+    pesos: z.object({ vencida: z.number().default(3), nueva: z.number().default(1), mismoTema: z.number().default(0.3), tuTema: z.number().default(2) }).prefault({}),
+    // La tarea real hecha suma estas horas de práctica, con método.
+    horasTarea: z.number().default(4),
+  }).prefault({}),
   // ── Tus gustos desde DenaviLab (DISENO_GUSTOS.md) ─────────────────────────
   gustos: z.object({
     // Cada maqueta nueva sube la afinidad de su género, como media canción terminada.

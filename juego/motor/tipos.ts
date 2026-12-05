@@ -1,7 +1,7 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { AreaRubin, Carta, Catalogo, Redes } from '../datos/esquema.ts';
+import type { Aprender, AreaRubin, Carta, Catalogo, Redes } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
@@ -12,6 +12,8 @@ export type Mundo = {
   rubin?: AreaRubin[];
   /** El mazo de desbloqueo: cartas propias con técnicas reales (DISENO_CREAR.md, parte B). */
   mazo?: Carta[];
+  /** Desafíos, fichas de género y tareas reales (DISENO_CREAR.md, parte C). */
+  aprender?: Aprender;
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */
@@ -274,6 +276,10 @@ export type Jugada = {
   plan?: Plan;
   /** Maquetas nuevas de DenaviLab que la consola encontró en tu carpeta (DISENO_GUSTOS.md). */
   maquetas?: Maqueta[];
+  /** Tu respuesta al desafío del trimestre (índice de la opción), si había uno (DISENO_CREAR.md, parte C). */
+  respuesta?: number;
+  /** Si dices que hiciste la tarea real del trimestre. */
+  tarea?: boolean;
 };
 
 /** Lo que el juego lee de un .denavi de DenaviLab: solo la música, nunca la letra ni el título. */
@@ -317,6 +323,24 @@ export type Crear = {
   cartas: string[];
   /** Estilo de lo que viviste este trimestre (una opción con estilo que salió bien): será semilla al cierre. */
   vivido: string | null;
+};
+
+/** Aprender música de verdad (parte C): repetición espaciada por pregunta, la tarea y las fichas vistas. */
+export type Estudio = {
+  /** Pregunta → caja de Leitner (0 a 4) y ronda en que vuelve. */
+  cajas: Record<string, { caja: number; proxima: number }>;
+  /** El desafío de esta ronda (id de pregunta) y la tarea real propuesta. */
+  desafio: string | null;
+  tarea: string | null;
+  /** Bono a la tirada de esta ronda por acertar. */
+  bono: number;
+  aciertos: number;
+  intentos: number;
+  ultimoTema: string | null;
+  tareasHechas: number;
+  /** Horas extra de práctica por la tarea hecha, que se suman al cierre. */
+  horasTarea: { habilidad: string; horas: number } | null;
+  fichas: string[];
 };
 
 export type Gustos = { vistas: string[]; generos: Record<string, number>; bandas: Record<string, number> };
@@ -436,6 +460,7 @@ export type Estado = {
   gustos: Gustos;
   /** Tus canciones, tu vasija de ideas y tu Cuaderno (DISENO_CREAR.md). */
   crear: Crear;
+  estudio: Estudio;
   carrera: Carrera;
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];

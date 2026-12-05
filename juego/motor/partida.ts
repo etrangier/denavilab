@@ -20,6 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
+import { cerrarEstudio, estudioInicial, modificadoresDeEstudio, prepararEstudio, responderEstudio } from './estudio.ts';
 import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
   abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
@@ -90,6 +91,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     direccion: direccionInicial(perfil),
     gustos: gustosIniciales(),
     crear: crearInicial(),
+    estudio: estudioInicial(),
     carrera: carreraInicial(cantidades.oyentes),
     personas,
     crecimiento: crecimientoInicial(),
@@ -156,6 +158,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   teEscriben(b, r);
   opciones.push(...opcionesDeCuidado(b, r));
   opciones.push(...opcionesDeAtasco(b, r, m.mazo));
+  prepararEstudio(b, m.aprender, r);
 
   // Sin trabajo: cada ronda puedes buscar uno.
   const f = b.finanzas;
@@ -207,6 +210,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   mods.push(...modificadoresDeEstilo(e, o, r));
   mods.push(...modificadoresDePersona(e, o, r));
   mods.push(...modificadoresDeRed(e, o, r));
+  mods.push(...modificadoresDeEstudio(e));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -227,6 +231,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   b.jugadas.push(structuredClone(jugada));
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
   if (jugada.maquetas?.length) contarMaquetas(b, jugada.maquetas, r);
+  responderEstudio(b, jugada, m.aprender, r);
   revisarPostergaciones(b, jugada.opcion, r);
   revisarOfertas(b, jugada.opcion, (o) => probabilidadMostrada(b, o, 0, m), r);
 
@@ -428,6 +433,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   cierreDeVinculos(b, r);
   // 2. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
   practicar(b, r);
+  cerrarEstudio(b, m.aprender, r);
   frutosDelTrimestre(b, r);
   // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases; lo vivido deja semillas.
   // La resistencia (Pressfield) se come una parte de esas horas algunos trimestres.

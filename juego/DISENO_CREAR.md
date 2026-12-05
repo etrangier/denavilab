@@ -149,3 +149,50 @@ La literatura es clara: separar el progreso **del personaje** (ficción, horas y
 6. **Orden de implementación:** A → D → B → C, un commit por parte, con simulador antes y después.
    - **Meta de calibración:** Game Over sin cambio de más de 2 puntos y Circuito sin baja de más de 4.
    - **Ojo:** como vimos en el informe de autoentrenamiento, con 500 partidas esas diferencias están en el borde del ruido. Primero daría a cada subsistema su propia semilla, para que las comparaciones antes y después sean pareadas de verdad.
+
+---
+
+## 10. Implementación y calibración (2026-12-05)
+
+Aprobado por el dueño ("Apruebo todo"): la resistencia entra con efecto suave, y yo escribo el primer nivel de preguntas para que el dueño lo revise como curriculista. Orden: azar por subsistema → A → D → B → C, un commit por parte.
+
+### Base: azar por subsistema y comparación pareada
+
+- Cada subsistema nuevo tira de su propio flujo (`d100En`, `dadoEn`, `elegirEn` en `motor/azar.ts`), sembrado con `semilla/flujo/<nombre>`. Flujos en uso: `convocatorias`, `iniciativa`, `crear`, `resistencia` y `aprender`.
+- Así una mecánica nueva no corre las tiradas del resto: las partidas de antes y después son comparables una a una.
+- `npm run sim -- --detalle archivo.json` guarda cada partida y `npm run comparar -- antes.json despues.json` da la diferencia pareada con su intervalo de 95% y cuántas partidas cambian.
+
+### Parte A: la canción con fases (`motor/crear.ts`)
+
+- Vasija de semillas (tope 12), cuatro fases (12 + 18 + 10 h), experimentación con dado (75% + 4 por punto de energía sobre 5), loop atascado tras 2 fracasos, cajón tras 3 rondas sin mirarla, impulso de 10% y rasgo experimentador o finalizador.
+- La energía de la canción mueve sus oyentes al publicarla (±6% por punto).
+- **Calibración (pareada contra la base):** Game Over sin cambios; Circuito igual salvo ambiciosa +4,4 ± 1,9 y renunciar −2,2 ± 1,5; publicadas iguales (cuidadosa 28,3 → 28,2).
+
+### Parte D: el Cuaderno y la Biblioteca
+
+- `datos/crear/rubin.json` con las 78 áreas (número, título, página de la edición en español, paráfrasis propia de 40 palabras o menos, pregunta y mecánica). El área 17 queda marcada "sin verificar".
+- Cada diciembre, "Tu año en la vida" trae una reflexión que calza con tu año, de preferencia de un área no recorrida.
+- `datos/crear/biblioteca.json` con 13 obras; la consola las muestra con `b`. Tus citas, en `config/citas.local.json` (no se sube).
+
+### Parte B: lo que traba y lo que destraba
+
+- **La resistencia** (Pressfield): 25% + 10% por canción abierta de perder un cuarto de las horas de producción del trimestre. Cuatro trimestres seguidos cumpliendo te vuelven profesional (−15). La consola muestra "cumpliste X de Y h". Pérdida media: 6–7%.
+- **Las dos dudas** (R16): una canción atascada ofrece desarmarla (dudas de la canción, 75%), encerrarte a dudar de ti (45%, motivación −2 si falla), robar una carta o soltarla.
+- **El mazo** (`datos/crear/mazo.json`): 40 cartas propias. Cada una cambia la probabilidad, puede subir la energía y enseña una técnica real; las no usadas salen 4 veces más. Ninguna copia una carta de Eno y Schmidt.
+- **Desconectar** (R47, R59): `plan.para` = ti (+1 energía) o algoritmo (oyentes ×1,15, energía −1). Sin decidir, neutro.
+- **La pausa que destraba** (R18): 40%.
+- **Calibración (pareada contra A):** ninguna política cambia fuera del ruido (Game Over entre −1,6 y +1,2; Circuito entre −2,8 ± 2,4 y +1,0); publicadas −2 a −3%.
+
+### Parte C: aprender música de verdad (`motor/estudio.ts`)
+
+- **Desafíos:** 63 preguntas propias en `datos/aprender/preguntas.json` (intervalos, escalas, acordes, funciones, modos, ritmo, producción y síntesis; niveles 1 a 3). Aparecen al practicar con método o profesor. Acertar suma +2 a la tirada del trimestre.
+  - Repetición espaciada con cajas de Leitner (vuelven a 1, 2, 4, 8 o 16 rondas); un error la devuelve a la primera caja.
+  - Intercalado: el tema de la pregunta anterior pesa 0,3; los temas de lo que practicas pesan el doble.
+  - Niveles: se abre uno nuevo cada 12 aciertos.
+  - **Pendiente:** el dueño revisa orden, niveles y redacción (`"revisado": false` en el archivo).
+- **La grilla de 16 pasos:** las preguntas de ritmo y las fichas muestran el patrón en grupos de 4, como el secuenciador del EP-133.
+- **Fichas de género** (`datos/aprender/generos.json`, 17 estilos, incluidos los de DenaviLab): linaje, rasgos, tempo, grilla y 3 temas para escuchar fuera del juego. Llegan la primera vez que escuchas ese estilo. Tres temas están marcados "sin verificar".
+- **Tareas reales** (`datos/aprender/tareas.json`, 14): si dices que la hiciste, suma 4 h de práctica con método. El juego no lo verifica.
+- **Simulador:** las políticas aciertan 70% y hacen la mitad de las tareas, con un dado que sale de la semilla y no toca el azar de la partida.
+- **Calibración (pareada contra B):** solo cambian las políticas que practican con método. Con +3, renunciar bajaba su Game Over 2,4 ± 1,7, sobre la meta de ±2; con +2 queda en −1,6 ± 1,2 (explorar −1,4 ± 1,0) y Circuito sube hasta +3,0 ± 1,9 (explorar). Publicadas sin cambio.
+- **Acumulado de A a C contra la base:** Game Over entre −2,4 ± 1,3 (explorar, que estudia) y +1,6; Circuito entre −4,0 ± 2,7 (renunciar, en el borde del ruido) y +3,2. Ningún paso por separado se salió de las metas.

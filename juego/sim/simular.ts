@@ -56,6 +56,21 @@ export function conPublicar(e: Estado, m: Mundo, j: Jugada): Jugada {
   return { ...j, plan: { ...plan, publicar } };
 }
 
+/**
+ * Las políticas responden los desafíos con un acierto fijo y hacen la mitad de las tareas reales
+ * (DISENO_CREAR.md §7). El "dado" sale de la semilla y la ronda, sin tocar el azar de la partida.
+ */
+export const ACIERTO_SIM = 70;
+export const TAREAS_SIM = 50;
+export function conEstudio(e: Estado, m: Mundo, j: Jugada): Jugada {
+  const q = m.aprender?.preguntas.find((x) => x.id === e.estudio.desafio);
+  const [h1, h2] = semillaDesdeTexto(`${e.semilla}/sim-estudio/${e.ronda}`);
+  const out: Jugada = { ...j };
+  if (q) out.respuesta = (h1 >>> 0) % 100 < ACIERTO_SIM ? q.correcta : (q.correcta + 1) % 4;
+  if (e.estudio.tarea && (h2 >>> 0) % 100 < TAREAS_SIM) out.tarea = true;
+  return out;
+}
+
 function mejor(e: Estado, m: Mundo, puntaje: (o: OpcionPreparada) => number): OpcionPreparada {
   const ops = e.situacion!.opciones;
   return ops.reduce((a, b) => (puntaje(b) > puntaje(a) ? b : a), ops[0]!);
@@ -262,7 +277,7 @@ export function simular(opts: {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
     let anio3: number | null = null;
     while (!e.fin && e.ronda <= maxRondas) {
-      e = jugar(e, conPublicar(e, m, politica.elegir(e, m)), m);
+      e = jugar(e, conEstudio(e, m, conPublicar(e, m, politica.elegir(e, m))), m);
       if (anio3 === null && (e.fin || e.ronda > 12)) anio3 = e.etapa;
     }
     etapa3[anio3 ?? e.etapa] = (etapa3[anio3 ?? e.etapa] ?? 0) + 1;
