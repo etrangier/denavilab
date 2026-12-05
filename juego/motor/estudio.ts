@@ -9,6 +9,7 @@ import { HABILIDADES, type HabilidadId, type Reglas } from '../config/reglas.ts'
 import type { Aprender, Ficha, Pregunta } from '../datos/esquema.ts';
 import { elegirEn } from './azar.ts';
 import { tocarArea } from './crear.ts';
+import { tienes } from './equipo.ts';
 import { avanzarNivel } from './horas.ts';
 import type { Estado, Estudio, Jugada, Modificador } from './tipos.ts';
 
@@ -25,6 +26,7 @@ export const TEMAS_DE: Partial<Record<HabilidadId, string[]>> = {
   teclado: ['escalas', 'acordes', 'funciones'],
   produccion: ['ritmo', 'produccion', 'sintesis'],
   mezcla: ['produccion'],
+  cuerdas: ['acordes', 'funciones'],
 };
 
 const practicadas = (b: Estado) => HABILIDADES.filter((h) => (b.plan.practica[h] ?? 0) > 0);
@@ -62,7 +64,7 @@ export function prepararEstudio(b: Estado, a: Aprender | undefined, r: Reglas): 
   }
   const hs = practicadas(b);
   if (hs.length) {
-    const pesos = a.tareas.map((t) => (hs.includes(t.habilidad as HabilidadId) ? 1 : 0));
+    const pesos = a.tareas.map((t) => (hs.includes(t.habilidad as HabilidadId) && !(t.pide && !tienes(b, t.pide)) ? 1 : 0));
     if (pesos.some((w) => w > 0)) s.tarea = a.tareas[elegirEn(b, 'aprender', pesos)]!.id;
   }
 }

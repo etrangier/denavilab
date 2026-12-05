@@ -1,6 +1,6 @@
-# Tu setup: los instrumentos que tienes, comprar y vender (propuesta)
+# Tu setup: los instrumentos que tienes, comprar y vender
 
-Pedido del dueño (2026-12-05): al empezar, el jugador define su setup (los instrumentos que tiene) y durante la partida puede comprar y vender equipo. Esta propuesta espera aprobación antes de implementarse.
+Pedido del dueño (2026-12-05): al empezar, el jugador define su setup (los instrumentos que tiene) y durante la partida puede comprar y vender equipo. Aprobado el 2026-12-05 ("Apruebo todo"); la implementación y la calibración están en §7.
 
 ## 1. Lo que hay hoy
 
@@ -108,3 +108,36 @@ Cada equipo tiene **capacidades**: samplear, secuenciar, sintetizar, teclas, cue
    - ¿Qué modelo de Xenyx es? (algunos graban por USB).
    - ¿Tienes audífonos, monitores, interfaz o micrófono?
    - ¿Qué bajo es, y de qué tamaño es el ukelele?
+
+---
+
+## 7. Implementación y calibración (2026-12-05)
+
+Aprobado por el dueño con todas las recomendaciones: capacidades en vez de marcas, la habilidad "cuerdas", comprar y vender, precios de juego `sin_verificar`, averías con baja probabilidad, tener vs usar con dominio por equipo, y fichas técnicas con fuente.
+
+### Lo que quedó
+
+- **`motor/equipo.ts`**, con su flujo de azar `equipo`.
+  - `equipoInicial` arma tu setup desde el perfil: cada equipo trae las capacidades de su ficha técnica (`ficha`) o, si no la tiene, las de su tipo (`CAPACIDADES_POR_TIPO`).
+  - `enUso`: lo que usas este trimestre (`plan.equipo`; sin definir, todo). Lo averiado no cuenta.
+  - **Sonido:** `bonoEquipo` = capacidades de producción cubiertas (producir, grabar, mezclar, monitorear) × 0,25, tope 1, más dominio medio × 0,05. El perfil de ejemplo ganó un DAW para quedar en 0,75, lo mismo que antes.
+  - **Dominio (0–10):** las horas de producción se reparten entre lo que usas; del nivel n al n+1 cuestan 20 × (n+1) h. Lo que no usas dos trimestres pierde 0,1 por trimestre.
+  - **Textos con tu equipo:** `{secuenciar}` → "tu K.O. II"; sin equipo para eso, "algo para secuenciar". Las cuatro situaciones que nombraban al EP-133, dos cartas y cuatro tareas usan el marcador.
+  - **Pedir prestado:** una opción que `pide` una capacidad que no usas sale con −10 de probabilidad y +5 h.
+  - **Mazo y tareas con `pide`:** diez cartas y nueve tareas piden una capacidad; sin ella, no salen. Seis tareas nuevas para cuerdas, sinte y grabar.
+  - **Comprar** (`jugada.comprar`, ids del catálogo): pesos de tu caja; el primer trimestre rinde 10% menos (curva); dos trimestres con una semilla extra (luna de miel, área 38). **Vender** (`jugada.vender`): precio usado, semilla "lo último que hiciste con…" (área 72); el software no se vende.
+  - **Averías:** 2% por trimestre; el equipo deja de contar y se repara solo cuando te alcanza (20% de su precio usado), al trimestre siguiente.
+  - **"Tu año en la vida":** dos compras o más en el año quedan como patrón ("¿Compras en vez de terminar?", área 59); lo que lleva un año sin uso pregunta si lo vendes, lo prestas o lo guardas.
+- **Habilidad `cuerdas`:** se practica por horas como las demás; sus temas de desafío son acordes y funciones.
+- **Perfil:** `instrumentos` acepta `apodo`, `ficha` y `capacidades`; tipos nuevos `cuerdas` y `consola`. La consola, al crear una persona, adivina el tipo por el nombre y te lo deja confirmar.
+- **Catálogos:** `datos/equipos/fichas.json` (8 fichas con fuente) y `datos/equipos/catalogo.json` (16 equipos genéricos; precios de juego, `"precios": "sin_verificar"`).
+- **Consola:** comando `e` (tu equipo con fichas y enlaces, qué no puedes hacer, el catálogo, comprar y vender para la jugada); pregunta "¿Qué equipos usas?" en la semana; línea "Equipo" con dominio.
+- **Simulador:** política `compra_equipo` (como cuidadosa; cada 4 rondas compra lo más barato que le sume una capacidad, si tiene 3 veces su precio).
+- **Tests:** `test/equipo.test.ts` (22) y `test/equipos.test.ts` (fichas con fuente).
+
+### Calibración (pareada contra la parte C de DISENO_CREAR)
+
+- **Sin cambios para las políticas de siempre:** Game Over y Circuito se mueven como mucho ±0,8 puntos (ambiciosa, Circuito +0,8 ± 0,8); diez de las once no cambian ni una partida. Es lo esperado: usan todo su equipo, el bono de sonido parte en 0,75 como antes y el dominio suma a lo más +0,3 en diez años.
+- **Habilidad media** baja de 2,63 a 2,34 en la cuidadosa porque `cuerdas` es una habilidad más que parte en 0; no es una pérdida real.
+- **La fiebre del equipo** (`compra_equipo` contra cuidadosa, mismas semillas pero distinta política, así que no es pareada): Game Over 15,6% contra 16,2%; Circuito 12% contra 15%; neto música $3,24 M contra $3,42 M; oyentes 176 contra 173. Comprar un equipo al año cuesta carrera y plata y casi no suma oyentes: el juego muestra la tensión sin castigar de más.
+- **Lo que falta medir:** jugar con un solo equipo (foco). Ninguna política lo hace todavía; queda para cuando el dueño pruebe el foco en su partida.

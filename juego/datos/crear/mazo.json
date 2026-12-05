@@ -3,11 +3,12 @@
  "cartas": [
   {
    "id": "ep4",
-   "texto": "Solo el EP-133 y cuatro pads, nada más.",
+   "texto": "Solo {secuenciar} y cuatro pads, nada más.",
    "inspiracion": "R38 Reglas provisionales; Nachmanovitch",
    "tecnica": "Con pocos sonidos, la variación sale del ritmo y la dinámica: cambia velocidades y largos de nota en vez de sumar capas.",
    "mod": 10,
-   "energia": 1
+   "energia": 1,
+   "pide": "secuenciar"
   },
   {
    "id": "resampleo",
@@ -15,7 +16,8 @@
    "inspiracion": "DeSantis (resamplear tu material)",
    "tecnica": "Resamplear: grabas la salida de tu mezcla como audio nuevo y lo tocas como sample; aparecen texturas que no planeaste.",
    "mod": 10,
-   "energia": 1
+   "energia": 1,
+   "pide": "samplear"
   },
   {
    "id": "menos20",
@@ -79,7 +81,8 @@
    "inspiracion": "R12 Mira hacia dentro",
    "tecnica": "Tararear separa la melodía de la armonía: si se sostiene sola, es buena; después la armonizas.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "grabar"
   },
   {
    "id": "reverso",
@@ -87,7 +90,8 @@
    "inspiracion": "R51 Atención a las sorpresas",
    "tecnica": "Un sonido en reversa crece hacia el golpe: es una manera clásica de anunciar una sección.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "samplear"
   },
   {
    "id": "mono",
@@ -95,7 +99,8 @@
    "inspiracion": "DeSantis (mezcla)",
    "tecnica": "En mono se oyen los choques de frecuencias que el estéreo esconde; si funciona en mono, funciona en todos lados.",
    "mod": 5,
-   "energia": 0
+   "energia": 0,
+   "pide": "mezclar"
   },
   {
    "id": "referencia",
@@ -111,7 +116,8 @@
    "inspiracion": "DeSantis (producción)",
    "tecnica": "Sidechain: un compresor baja el pad cada vez que suena el bombo; da pulso y deja espacio al golpe.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "mezclar"
   },
   {
    "id": "eq",
@@ -159,7 +165,8 @@
    "inspiracion": "R10 La naturaleza como maestra",
    "tecnica": "Una capa de ruido de fondo pega los sonidos entre sí y da sensación de lugar.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "mezclar"
   },
   {
    "id": "reemplazo",
@@ -199,7 +206,8 @@
    "inspiracion": "DeSantis (producción)",
    "tecnica": "Automatizar un filtro pasa-bajos que se abre de a poco crea una subida sin agregar instrumentos.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "mezclar"
   },
   {
    "id": "cuatro",
@@ -227,11 +235,12 @@
   },
   {
    "id": "tecla",
-   "texto": "Toca el loop en vivo en el teclado, con errores incluidos.",
+   "texto": "Toca el loop en vivo en {teclas}, con errores incluidos.",
    "inspiracion": "R56 Espontaneidad",
    "tecnica": "Grabar en vivo sin cuantizar conserva el pulso humano; después decides qué corregir.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "teclas"
   },
   {
    "id": "polirritmo",
@@ -255,7 +264,8 @@
    "inspiracion": "R65 Tabula rasa",
    "tecnica": "El mismo patrón con otro kit suena a otro género: el kit es la mitad del estilo.",
    "mod": 5,
-   "energia": 1
+   "energia": 1,
+   "pide": "secuenciar"
   },
   {
    "id": "frase",

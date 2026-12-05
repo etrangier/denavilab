@@ -155,7 +155,7 @@ describe('hábitos y salud', () => {
 
 describe('sonido y voz', () => {
   it('sonido = promedio de producción y mezcla + equipo', () => {
-    const e = nueva(); // producción 6, mezcla 4, tres tipos de equipo
+    const e = nueva(); // producción 6, mezcla 4; el equipo cubre producir, grabar y mezclar (3 × 0,25), dominio 0
     expect(nivelDe(e, 'sonido', r)).toBeCloseTo(5 + 0.75);
   });
 

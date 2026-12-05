@@ -135,6 +135,21 @@ export const POLITICAS: Politica[] = [
     e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
   conPlan('explorar', 'Como diez_horas, pero produce y escucha un estilo nuevo desde el inicio', (e) =>
     e.ronda === 1 ? { ...diezHoras(e), estiloProduccion: 'Estilo nuevo', escucha: { horas: 2, estilo: 'Estilo nuevo' } } : undefined),
+  // Tu setup (DISENO_SETUP.md §5): como cuidadosa, y una vez al año compra el equipo más barato que le
+  // sume una capacidad nueva, si tiene tres veces su precio. Mide el costo de la fiebre del equipo.
+  {
+    nombre: 'compra_equipo',
+    descripcion: 'Como cuidadosa; cada 4 rondas compra el equipo más barato que le sume una capacidad, si tiene 3 veces su precio',
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(e, m);
+      if (e.ronda % 4 !== 2 || !m.equipos) return j;
+      const tiene = new Set(e.equipo.tengo.flatMap((x) => x.capacidades));
+      const nuevos = m.equipos.catalogo
+        .filter((c) => c.capacidades.some((x) => !tiene.has(x)) && e.finanzas.pesos >= 3 * c.precioNuevo)
+        .sort((a, b) => a.precioNuevo - b.precioNuevo);
+      return nuevos[0] ? { ...j, comprar: [nuevos[0].id] } : j;
+    },
+  },
   // Relaciones (DISENO_RELACIONES.md §9.6): igual que la cuidadosa, cambiando solo cómo trata a su gente.
   {
     nombre: 'cuida_su_gente',

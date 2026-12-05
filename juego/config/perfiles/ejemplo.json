@@ -68,6 +68,10 @@
       {
         "nombre": "Teclado controlador de 25 teclas",
         "tipo": "controlador"
+      },
+      {
+        "nombre": "Software de producción",
+        "tipo": "software"
       }
     ],
     "publicaciones": [

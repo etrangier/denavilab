@@ -17,6 +17,8 @@ import { maquetasNuevas, resumenDeGustos } from '../motor/gustos.ts';
 import { areasRecorridas, NOMBRE_FASE, rasgoCreativo } from '../motor/crear.ts';
 import { cargarBiblioteca } from '../datos/esquema.ts';
 import { fichaDe, grillaEnTexto, nivelAbierto, responderEstudio } from '../motor/estudio.ts';
+import { capacidades, conTuEquipo, enUso, NOMBRE_CAPACIDAD, precioVenta } from '../motor/equipo.ts';
+import { TIPOS_EQUIPO, type TipoEquipo } from '../datos/esquema.ts';
 import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
@@ -50,6 +52,21 @@ async function numero(texto: string, porDefecto: number, min = 0, max = Number.M
     console.log(`  Escribe un número entre ${min} y ${max}.`);
   }
 }
+/** Un tipo probable para un equipo, por su nombre; la persona lo confirma. */
+function adivinarTipo(nombre: string): TipoEquipo {
+  const n = nombre.toLowerCase();
+  if (/sampler|k\.o\.|ep-133|sp-404|mpc/.test(n)) return 'sampler';
+  if (/sinte|synth|b1|minilogue|volca/.test(n)) return 'sintetizador';
+  if (/controlador|mpk|launchkey|midi/.test(n)) return 'controlador';
+  if (/piano|teclado/.test(n)) return 'teclado';
+  if (/bajo|guitarra|ukelele|cuerdas/.test(n)) return 'cuerdas';
+  if (/bater|caja de ritmos|drum|d1|tr-/.test(n)) return 'bateria';
+  if (/consola|mixer|mezclad/.test(n)) return 'consola';
+  if (/logic|ableton|live|fl studio|reaper|daw|software|garage/.test(n)) return 'software';
+  if (/voz|micr/.test(n)) return 'voz';
+  return 'otro';
+}
+
 async function opcionDe<T extends string>(texto: string, opciones: readonly T[], porDefecto: T): Promise<T> {
   for (;;) {
     const v = await preguntar(`${texto} (${opciones.join(' / ')})`, porDefecto);
@@ -95,8 +112,12 @@ async function crearPersona(): Promise<Perfil> {
   const explorando = lista(await preguntar('Estilos que estás probando (separados por coma; Enter si ninguno)', ''));
   const direccion = await preguntar('Hacia dónde quieres llevar tu música, en una frase (Enter para saltar)', '');
   const referentes = lista(await preguntar('Referentes (separados por coma)', ej.musica.referentes.join(', ')));
-  const instrumentos = lista(await preguntar('Instrumentos y equipos que tienes (separados por coma)', ej.musica.instrumentos.map((i) => i.nombre).join(', ')))
-    .map((nombre) => ({ nombre, tipo: 'otro' as const }));
+  const nombresEquipo = lista(await preguntar('Instrumentos y equipos que tienes (separados por coma)', ej.musica.instrumentos.map((i) => i.nombre).join(', ')));
+  const instrumentos: Perfil['musica']['instrumentos'] = [];
+  for (const nombre of nombresEquipo) {
+    const tipo = await opcionDe(`  ¿Qué es "${nombre}"?`, TIPOS_EQUIPO, adivinarTipo(nombre));
+    instrumentos.push({ nombre, tipo });
+  }
   const publicaciones: Perfil['musica']['publicaciones'] = [];
   for (;;) {
     const proyecto = await preguntar('Proyecto con música publicada (Enter si no hay más)', publicaciones.length === 0 ? (ej.musica.publicaciones[0]?.proyecto ?? '') : '');
@@ -218,6 +239,13 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   const ppal = estiloPrincipal(e.direccion)?.nombre ?? '';
   const prod = await preguntar('Estilo en que produces (uno nuevo entra a explorar)', p.estiloProduccion ?? ppal);
   if (prod && prod !== ppal) p.estiloProduccion = prod; else delete p.estiloProduccion;
+  if (e.equipo.tengo.length > 1) {
+    // Tener no es usar (DISENO_SETUP.md §2b): con uno solo lo dominas rápido; con todos, más capacidades.
+    console.log(`  Tu equipo: ${e.equipo.tengo.map((x) => `${x.id} = ${x.apodo}${x.averiado ? ' (averiado)' : ''}`).join(', ')}`);
+    const ids = lista(await preguntar('  ¿Qué equipos usas este trimestre? (ids separados por coma; Enter = todos)', p.equipo?.join(', ') ?? ''))
+      .filter((x) => e.equipo.tengo.some((t) => t.id === x));
+    if (ids.length) p.equipo = ids; else delete p.equipo;
+  }
   if (p.produccion > 0) {
     // R47 y R59 Desconectar (DISENO_CREAR.md, parte B).
     const para = await opcionDe('¿Para quién haces tus canciones? (ti: más energía; algoritmo: más oyentes, menos energía)', ['sin decidir', 'ti', 'algoritmo'] as const, p.para ?? 'sin decidir');
@@ -314,6 +342,8 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
     ` · Cuaderno de Rubin ${areasRecorridas(e)}/78` + (rasgo ? ` · eres ${rasgo}` : '') + ' (b = biblioteca y cuaderno)');
   const rs = c.resistencia;
   if (rs.ultima) {
+    console.log(`Equipo   usas ${enUso(e).map((x) => `${x.apodo} (${dec(e.equipo.dominio[x.id] ?? 0)})`).join(', ') || 'nada'} de ${e.equipo.tengo.length}` +
+      (e.equipo.tengo.some((x) => x.averiado) ? ` · averiado: ${e.equipo.tengo.filter((x) => x.averiado).map((x) => x.apodo).join(', ')}` : '') + ' (e = tu equipo)');
     console.log(`Horas    cumpliste ${dec(rs.ultima.cumplidas)} de ${dec(rs.ultima.plan)} h de producción` +
       (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas === 1 ? '1 trimestre cumpliendo' : `${rs.seguidas} trimestres seguidos cumpliendo`}`) +
       (e.plan.para ? ` · haces canciones para ${e.plan.para === 'ti' ? 'ti' : 'el algoritmo'}` : '') +
@@ -383,6 +413,33 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   mostrarGente(e, m);
 }
 
+/** Tu equipo (DISENO_SETUP.md): lo que tienes y usas, sus fichas técnicas, y comprar o vender para esta jugada. */
+async function menuEquipo(e: Estado, m: Mundo, compras: { comprar: string[]; vender: string[] }): Promise<{ comprar: string[]; vender: string[] }> {
+  const eq = m.equipos;
+  const uso = new Set(enUso(e).map((x) => x.id));
+  console.log('\n── Tu equipo ──');
+  for (const x of e.equipo.tengo) {
+    const ficha = eq?.fichas.find((f) => f.id === x.ficha);
+    console.log(`${uso.has(x.id) ? '✓' : '·'} ${x.id} ${x.nombre} · ${x.capacidades.map((c) => NOMBRE_CAPACIDAD[c]).join(', ')} · dominio ${dec(e.equipo.dominio[x.id] ?? 0)}` +
+      (x.averiado ? ' · AVERIADO' : '') + (x.comprado ? ` · comprado en la ronda ${x.comprado}` : '') + ` · se vende en ${clp(precioVenta(x, eq))}`);
+    if (ficha) {
+      for (const d of ficha.datos) console.log(`    ${d.estado === 'verificado' ? '·' : d.estado === 'conflicto' ? '≠' : '?'} ${d.dato}: ${d.valor}${d.estado !== 'verificado' ? ` [${d.estado}]` : ''}`);
+      for (const doc of ficha.documentacion) console.log(`    ${doc.oficial ? '★' : '·'} ${doc.titulo}: ${doc.url}`);
+    }
+  }
+  const caps = capacidades(e);
+  const faltan = (Object.keys(NOMBRE_CAPACIDAD) as (keyof typeof NOMBRE_CAPACIDAD)[]).filter((c) => !caps.has(c));
+  if (faltan.length) console.log(`Con lo que usas no puedes: ${faltan.map((c) => NOMBRE_CAPACIDAD[c]).join(', ')}.`);
+  if (eq) {
+    console.log(`\n── Catálogo (precios de juego, sin verificar) · tienes ${clp(e.finanzas.pesos)} ──`);
+    for (const c of eq.catalogo) console.log(`  ${c.id}: ${c.nombre} · ${c.capacidades.map((x) => NOMBRE_CAPACIDAD[x]).join(', ')} · nuevo ${clp(c.precioNuevo)}, usado ${clp(c.precioUsado)}. ${c.descripcion}`);
+  }
+  if (compras.comprar.length || compras.vender.length) console.log(`\nPara esta jugada: compras ${compras.comprar.join(', ') || '—'}; vendes ${compras.vender.join(', ') || '—'}.`);
+  const comprar = lista(await preguntar('¿Qué compras este trimestre? (ids del catálogo; Enter para nada)', compras.comprar.join(', '))).filter((x) => eq?.catalogo.some((c) => c.id === x));
+  const vender = lista(await preguntar('¿Qué vendes? (ids de tu equipo; Enter para nada)', compras.vender.join(', '))).filter((x) => e.equipo.tengo.some((t) => t.id === x));
+  return { comprar, vender };
+}
+
 /** El desafío del trimestre (si practicas con método) y la tarea real (DISENO_CREAR.md, parte C). */
 async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: number; tarea?: boolean }> {
   const a = m.aprender;
@@ -401,7 +458,7 @@ async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: numb
   }
   const t = a.tareas.find((x) => x.id === e.estudio.tarea);
   if (t) {
-    console.log(`\n✎ Tarea real de este trimestre (${t.habilidad}): ${t.texto}`);
+    console.log(`\n✎ Tarea real de este trimestre (${t.habilidad}): ${conTuEquipo(t.texto, e)}`);
     const r = (await preguntar('  ¿La hiciste? El juego no lo verifica: es tu bitácora (si/no)', 'no')).toLowerCase();
     if (r === 'si' || r === 'sí') out.tarea = true;
   }
@@ -512,6 +569,7 @@ async function principal(): Promise<void> {
 
   let planNuevo: Plan | undefined;
   let estudio: { respuesta?: number; tarea?: boolean; ronda: number } = { ronda: 0 };
+  let compras: { comprar: string[]; vender: string[] } = { comprar: [], vender: [] };
   while (!e.fin) {
     releerMaquetas();
     mostrarEstado(e, m);
@@ -520,7 +578,7 @@ async function principal(): Promise<void> {
     const vista = structuredClone(e);
     responderEstudio(vista, estudio, m.aprender, m.reglas);
     mostrarSituacion(vista, m);
-    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
+    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, e = tu equipo, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
     if (r === 'h') { planNuevo = await editarPlan({ ...e, plan: planNuevo ?? e.plan }, m); continue; }
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
     if (r === 'c') {
@@ -529,6 +587,7 @@ async function principal(): Promise<void> {
       continue;
     }
     if (r === 'b') { mostrarBiblioteca(e, m); continue; }
+    if (r === 'e') { const c = await menuEquipo(e, m, compras); compras = c; continue; }
     if (r === 'r') {
       for (const c of e.registro.cambios.slice(-15)) console.log(`  R${c.ronda} ${c.variable}: ${c.antes} → ${c.despues} (${c.causa})`);
       continue;
@@ -542,8 +601,10 @@ async function principal(): Promise<void> {
       e = jugar(e, {
         opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}), ...(nuevas.length ? { maquetas: nuevas } : {}),
         ...(estudio.respuesta !== undefined ? { respuesta: estudio.respuesta } : {}), ...(estudio.tarea ? { tarea: true } : {}),
+        ...(compras.comprar.length ? { comprar: compras.comprar } : {}), ...(compras.vender.length ? { vender: compras.vender } : {}),
       }, m);
       planNuevo = undefined;
+      compras = { comprar: [], vender: [] };
       mostrarUltimaTirada(e);
       guardar();
     } catch (err) {

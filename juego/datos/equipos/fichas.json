@@ -65,7 +65,8 @@
      "url": "https://soundonsound.com/reviews/teenage-engineering-ep-133-ko-ii",
      "oficial": false
     }
-   ]
+   ],
+   "apodo": "K.O. II"
   },
   {
    "id": "donner_d1",
@@ -118,7 +119,8 @@
      "url": "https://www.musicradar.com/reviews/donner-essential-d1-beat-machine-review",
      "oficial": false
     }
-   ]
+   ],
+   "apodo": "D1"
   },
   {
    "id": "donner_b1",
@@ -178,7 +180,8 @@
      "url": "https://www.soundonsound.com/reviews/donner-essential-b1",
      "oficial": false
     }
-   ]
+   ],
+   "apodo": "B1"
   },
   {
    "id": "mpk_mini_plus",
@@ -232,7 +235,8 @@
      "url": "https://akaipro.com/mpk-mini-plus",
      "oficial": true
     }
-   ]
+   ],
+   "apodo": "MPK mini"
   },
   {
    "id": "xenyx",
@@ -272,7 +276,8 @@
      "url": "https://libraries.colorado.edu/media/283",
      "oficial": false
     }
-   ]
+   ],
+   "apodo": "Xenyx"
   },
   {
    "id": "logic11",
@@ -321,7 +326,8 @@
      "url": "https://support.apple.com/guide/logicpro/welcome/mac",
      "oficial": true
     }
-   ]
+   ],
+   "apodo": "Logic"
   },
   {
    "id": "bajo",
@@ -345,7 +351,8 @@
      "estado": "sin_verificar"
     }
    ],
-   "documentacion": []
+   "documentacion": [],
+   "apodo": "bajo"
   },
   {
    "id": "ukelele",
@@ -368,7 +375,8 @@
      "estado": "sin_verificar"
     }
    ],
-   "documentacion": []
+   "documentacion": [],
+   "apodo": "ukelele"
   }
  ]
 }

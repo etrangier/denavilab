@@ -12,7 +12,7 @@ export type VarId = (typeof VARIABLES)[number];
 export const zVarId = z.enum(VARIABLES);
 
 export const HABILIDADES = [
-  'produccion', 'teclado', 'teoria', 'mezcla', 'canto', 'letras', 'difusion', 'directo',
+  'produccion', 'teclado', 'teoria', 'mezcla', 'canto', 'letras', 'difusion', 'directo', 'cuerdas',
 ] as const;
 export type HabilidadId = (typeof HABILIDADES)[number];
 export const zHabilidadId = z.enum(HABILIDADES);
@@ -372,10 +372,11 @@ export const zReglas = z.object({
     inviernoRiesgo: z.number().int().default(5),
   }).prefault({}),
   derivadas: z.object({
-    // sonido = (producción + mezcla) / 2 + equipo; cada tipo de equipo distinto suma esto, con tope.
-    equipoPorTipo: z.number().default(0.25),
+    // sonido = (producción + mezcla) / 2 + equipo. El equipo en uso suma por capacidad de producción
+    // cubierta (producir, grabar, mezclar, monitorear), con tope, más tu dominio medio × porDominio (DISENO_SETUP.md §3).
+    equipoPorCapacidad: z.number().default(0.25),
     equipoMax: z.number().default(1),
-    tiposEquipo: z.array(z.string()).default(['sampler', 'sintetizador', 'teclado', 'controlador', 'software']),
+    equipoPorDominio: z.number().default(0.05),
     // voz = la mejor entre tu canto y la de un colaborador vocal declarado (según su interés).
     vozColaborador: z.object({ alto: z.number().default(6), medio: z.number().default(4), bajo: z.number().default(2) }).prefault({}),
     rolesVoz: z.array(z.string()).default(['voz', 'canto', 'vocal']),
@@ -637,6 +638,22 @@ export const zReglas = z.object({
     distraccion: z.number().int().default(40),
     // R47 y R59 Desconectar: para ti (más energía) o para el algoritmo (más oyentes, menos energía).
     para: z.object({ tiEnergia: z.number().int().default(1), algoritmoOyentes: z.number().default(1.15), algoritmoEnergia: z.number().int().default(-1) }).prefault({}),
+  }).prefault({}),
+  // ── Tu setup: tener y usar, comprar y vender (DISENO_SETUP.md) ─────────────
+  equipo: z.object({
+    // Dominio por equipo (0–10): las horas de producción se reparten entre lo que usas.
+    dominio: z.object({ horasPorNivel: z.number().default(20), olvidoPorRonda: z.number().default(0.1), olvidoTrasRondas: z.number().int().default(2) }).prefault({}),
+    // Luna de miel: trimestres con una semilla extra tras comprar. Curva: el primer trimestre rinde menos.
+    lunaDeMiel: z.number().int().default(2),
+    curva: z.number().default(0.1),
+    // Sin la capacidad que pide una opción, la pides prestada: probabilidad y horas extra.
+    prestado: z.object({ prob: z.number().int().default(-10), horas: z.number().int().default(5) }).prefault({}),
+    // Compras por año desde las que el juego lo anota como patrón.
+    patronCompras: z.number().int().default(2),
+    // Averías: probabilidad por trimestre (si tienes equipo); reparar cuesta esta parte del precio usado.
+    averia: z.object({ prob: z.number().int().default(2), reparar: z.number().default(0.2) }).prefault({}),
+    // Equipo sin usar durante estos trimestres: el juego te pregunta por él en diciembre.
+    sinUsarRondas: z.number().int().default(4),
   }).prefault({}),
   // ── Aprender música de verdad (DISENO_CREAR.md, parte C) ──────────────────
   estudio: z.object({

@@ -20,6 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
+import { averias, comprar, conPrestado, EquipoInvalido, equipoDelAnio, equipoInicial, usarEquipo, vender } from './equipo.ts';
 import { cerrarEstudio, estudioInicial, modificadoresDeEstudio, prepararEstudio, responderEstudio } from './estudio.ts';
 import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
@@ -92,6 +93,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     gustos: gustosIniciales(),
     crear: crearInicial(),
     estudio: estudioInicial(),
+    equipo: equipoInicial(perfil, m.equipos),
     carrera: carreraInicial(cantidades.oyentes),
     personas,
     crecimiento: crecimientoInicial(),
@@ -138,7 +140,8 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   if (!b.usadas.includes(s.id)) b.usadas.push(s.id);
 
   const conQuien = personaDeSituacion(b, s)?.id;
-  const opciones: OpcionPreparada[] = s.opciones.map((o) => ({ ...o, ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }));
+  // Lo que pide equipo y no usas, lo pides prestado; los textos nombran tu equipo (DISENO_SETUP.md §3).
+  const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado({ ...o, ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }, b, r));
 
   // Recuperación: la ronda siguiente a quedar en la cuerda trae una opción de ≥55%.
   for (const v of b.cuerda.recuperacionPendiente) {
@@ -232,6 +235,13 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
   if (jugada.maquetas?.length) contarMaquetas(b, jugada.maquetas, r);
   responderEstudio(b, jugada, m.aprender, r);
+  try {
+    if (jugada.vender?.length) vender(b, jugada.vender, m.equipos, r);
+    if (jugada.comprar?.length) comprar(b, jugada.comprar, m.equipos, r);
+  } catch (err) {
+    if (err instanceof EquipoInvalido) throw new JugadaInvalida(err.message);
+    throw err;
+  }
   revisarPostergaciones(b, jugada.opcion, r);
   revisarOfertas(b, jugada.opcion, (o) => probabilidadMostrada(b, o, 0, m), r);
 
@@ -437,7 +447,8 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   frutosDelTrimestre(b, r);
   // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases; lo vivido deja semillas.
   // La resistencia (Pressfield) se come una parte de esas horas algunos trimestres.
-  const terminadas = producirCanciones(b, resistencia(b, b.plan.produccion * r.horas.semanasPorRonda, r), r);
+  // Las horas se reparten entre el equipo que usas (DISENO_SETUP.md §2b) y suben su dominio.
+  const terminadas = producirCanciones(b, usarEquipo(b, resistencia(b, b.plan.produccion * r.horas.semanasPorRonda, r), r), r);
   juntarSemillas(b, b.crear.vivido, r);
   cajon(b, r);
   if (tocaRenovacion(b.ronda, r)) envejecerVasija(b, r);
@@ -453,7 +464,8 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   const ultima = b.jugadas[b.jugadas.length - 1]?.opcion;
   cartaAlCuidar(b, r);
   cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
-  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
+  averias(b, m.equipos, r);
+  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...equipoDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
   if (tocaRenovacion(b.ronda, r)) reflexionDelAnio(b, b.ronda - 3, m.rubin);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);

@@ -145,7 +145,8 @@
     {
       "id": "playlist_pagada",
       "persona": {
-        "nombre": "\"Equipo PlaylistBoost\"", "institucion": true,
+        "nombre": "\"Equipo PlaylistBoost\"",
+        "institucion": true,
         "rol": "correo de una empresa de promoción"
       },
       "texto": "Te ofrecen 10.000 oyentes garantizados en 30 días por 120 dólares. El correo tiene faltas de ortografía y ninguna dirección física.",
@@ -212,7 +213,7 @@
       "opciones": [
         {
           "id": "pista",
-          "texto": "Aceptas y tocas sobre pistas con el EP-133",
+          "texto": "Aceptas y tocas sobre pistas con {secuenciar}",
           "prob": 55,
           "habilidad": "directo",
           "costo": {
@@ -232,7 +233,8 @@
           },
           "cantidades": {
             "oyentes": 5
-          }
+          },
+          "pide": "secuenciar"
         },
         {
           "id": "en_vivo",
@@ -598,7 +600,7 @@
       "opciones": [
         {
           "id": "tocar_pista",
-          "texto": "Te inscribes y tocas un tema tuyo sobre pistas del EP-133",
+          "texto": "Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}",
           "prob": 60,
           "habilidad": "directo",
           "costo": {
@@ -617,7 +619,8 @@
           },
           "cantidades": {
             "oyentes": 2
-          }
+          },
+          "pide": "secuenciar"
         },
         {
           "id": "tocar_acordes",
@@ -725,7 +728,8 @@
     {
       "id": "subir_tema",
       "persona": {
-        "nombre": "Tu propio computador", "institucion": true,
+        "nombre": "Tu propio computador",
+        "institucion": true,
         "rol": "una carpeta con cinco maquetas"
       },
       "texto": "Tienes maquetas que nadie ha escuchado. Subir algo cuesta poco, pero cuesta decidir qué está terminado.",
@@ -810,7 +814,7 @@
       "opciones": [
         {
           "id": "dj_set",
-          "texto": "Armas un set con tus temas y otros, con el EP-133 y el controlador",
+          "texto": "Armas un set con tus temas y otros, con {secuenciar} y {teclas}",
           "prob": 65,
           "habilidad": "produccion",
           "costo": {
@@ -830,7 +834,8 @@
           },
           "cantidades": {
             "oyentes": 3
-          }
+          },
+          "pide": "en_vivo"
         },
         {
           "id": "un_tema",

@@ -3,6 +3,7 @@
 // hábitos, el descanso y los vínculos. También aquí: `sonido` y `voz` derivadas.
 import { z } from 'zod';
 import type { Perfil } from '../config/perfil.ts';
+import { bonoEquipo } from './equipo.ts';
 import {
   HABILIDADES, HABITOS, JORNADAS, zHabilidadId, zHabitoId, zModoAprendizaje,
   type AptitudId, type HabilidadId, type HabitoId, type Reglas,
@@ -29,6 +30,7 @@ export const zPlan = z.object({
   cuidar: z.array(z.string()).default([]),
   // R47 y R59 Desconectar (DISENO_CREAR.md, parte B): para quién haces tus canciones. Sin decidir, neutro.
   para: z.enum(['ti', 'algoritmo']).optional(),
+  equipo: z.array(z.string()).optional(),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */
@@ -233,11 +235,6 @@ export function riesgoDeInvierno(e: Pick<Estado, 'ronda' | 'plan'>, r: Reglas): 
 
 // ── Derivadas ───────────────────────────────────────────────────────────────
 
-export function bonoEquipo(p: Perfil, r: Reglas): number {
-  const tipos = new Set(p.musica.instrumentos.map((i) => i.tipo).filter((t) => r.derivadas.tiposEquipo.includes(t)));
-  return Math.min(r.derivadas.equipoMax, tipos.size * r.derivadas.equipoPorTipo);
-}
-
 export function vozColaborador(p: Perfil, r: Reglas): number {
   let mejor = 0;
   for (const pub of p.musica.publicaciones) {
@@ -251,8 +248,8 @@ export function vozColaborador(p: Perfil, r: Reglas): number {
 }
 
 /** Nivel de una aptitud: una habilidad, o una derivada (sonido, voz). */
-export function nivelDe(e: Pick<Estado, 'habilidades' | 'perfil'>, a: AptitudId, r: Reglas): number {
-  if (a === 'sonido') return Math.min(r.escala.max, (e.habilidades.produccion + e.habilidades.mezcla) / 2 + bonoEquipo(e.perfil, r));
+export function nivelDe(e: Pick<Estado, 'habilidades' | 'perfil' | 'equipo' | 'plan'>, a: AptitudId, r: Reglas): number {
+  if (a === 'sonido') return Math.min(r.escala.max, (e.habilidades.produccion + e.habilidades.mezcla) / 2 + bonoEquipo(e, r));
   if (a === 'voz') return Math.max(e.habilidades.canto, vozColaborador(e.perfil, r));
   return e.habilidades[a];
 }

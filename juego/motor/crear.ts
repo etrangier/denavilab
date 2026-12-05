@@ -7,6 +7,7 @@ import type { Reglas } from '../config/reglas.ts';
 import { d100En, dadoEn, elegirEn } from './azar.ts';
 import { principal } from './direccion.ts';
 import { nivelDe } from './horas.ts';
+import { conTuEquipo, tienes } from './equipo.ts';
 import type { AreaRubin, Carta } from '../datos/esquema.ts';
 import type { Cancion, Crear, Estado, FaseCancion, OpcionPreparada, Semilla } from './tipos.ts';
 
@@ -225,10 +226,11 @@ export function opcionesDeAtasco(b: Estado, r: Reglas, mazo?: Carta[]): OpcionPr
   // Una carta del mazo, de preferencia una que no hayas usado.
   if (mazo?.length) {
     const vistas = new Set(b.crear.cartas);
-    const k = elegirEn(b, 'crear', mazo.map((x) => (vistas.has(x.id) ? 1 : 4)));
-    const carta = mazo[k]!;
-    ops.push({
-      id: `crear_carta_${can.id}`, texto: `Robas una carta del mazo: «${carta.texto}»`,
+    // Solo cartas cuya técnica puedes hacer con tu equipo (DISENO_SETUP.md §3).
+    const pesos = mazo.map((x) => (x.pide && !tienes(b, x.pide) ? 0 : vistas.has(x.id) ? 1 : 4));
+    const carta = pesos.some((w) => w > 0) ? mazo[elegirEn(b, 'crear', pesos)] : undefined;
+    if (carta) ops.push({
+      id: `crear_carta_${can.id}`, texto: `Robas una carta del mazo: «${conTuEquipo(carta.texto, b)}»`,
       prob: acotar(c.insistir + carta.mod, 0, 100), costo: {}, exito: { motivacion: 1 }, fracaso: {},
       horas: 10, origen: 'crear', crear: crear('insistir', 'carta', carta.id),
     });

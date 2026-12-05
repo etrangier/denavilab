@@ -464,15 +464,9 @@
     "inviernoRiesgo": 5
   },
   "derivadas": {
-    "equipoPorTipo": 0.25,
+    "equipoPorCapacidad": 0.25,
     "equipoMax": 1,
-    "tiposEquipo": [
-      "sampler",
-      "sintetizador",
-      "teclado",
-      "controlador",
-      "software"
-    ],
+    "equipoPorDominio": 0.05,
     "vozColaborador": {
       "alto": 6,
       "medio": 4,
@@ -780,6 +774,25 @@
       "algoritmoOyentes": 1.15,
       "algoritmoEnergia": -1
     }
+  },
+  "equipo": {
+    "dominio": {
+      "horasPorNivel": 20,
+      "olvidoPorRonda": 0.1,
+      "olvidoTrasRondas": 2
+    },
+    "lunaDeMiel": 2,
+    "curva": 0.1,
+    "prestado": {
+      "prob": -10,
+      "horas": 5
+    },
+    "patronCompras": 2,
+    "averia": {
+      "prob": 2,
+      "reparar": 0.2
+    },
+    "sinUsarRondas": 4
   },
   "estudio": {
     "bono": 2,

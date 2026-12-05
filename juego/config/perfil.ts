@@ -2,6 +2,7 @@
 // del jugador (lo declara él); el motor deriva de aquí los valores iniciales.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
+import { zCapacidad, zTipoEquipo } from '../datos/esquema.ts';
 import { HABILIDADES, TIPOS_CONTRATO_RENOVABLE, zDerivacion, zHabilidadId, zHabitoId, zModoAprendizaje, type Derivacion, type HabilidadId, type VarId } from './reglas.ts';
 
 const zPesos = z.number().int().min(0);
@@ -98,9 +99,13 @@ export const zPerfil = z.object({
     direccion: z.string().optional(),
     // Estilos que estás probando pero que todavía no son tuyos.
     explorando: z.array(z.string()).default([]),
+    // Tu setup (DISENO_SETUP.md). `ficha` apunta a datos/equipos/fichas.json; sin `capacidades`, salen del tipo.
     instrumentos: z.array(z.object({
       nombre: z.string(),
-      tipo: z.enum(['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'bateria', 'voz', 'software', 'otro']),
+      tipo: zTipoEquipo,
+      apodo: z.string().optional(),
+      ficha: z.string().optional(),
+      capacidades: z.array(zCapacidad).optional(),
     })).default([]),
     publicaciones: z.array(zPublicacion).default([]),
     // La conexión con DenaviLab (DISENO_GUSTOS.md): carpetas donde quedan tus .denavi (por defecto, Descargas).

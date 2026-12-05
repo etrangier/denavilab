@@ -59,7 +59,7 @@ export function modificadoresDeFormula(e: Pick<Estado, 'cantidades' | 'vars' | '
 
 // ── Publicar y oyentes ──────────────────────────────────────────────────────
 
-export function oyentesPorCancion(e: Pick<Estado, 'habilidades' | 'perfil'>, r: Reglas): number {
+export function oyentesPorCancion(e: Pick<Estado, 'habilidades' | 'perfil' | 'equipo' | 'plan'>, r: Reglas): number {
   const p = r.carrera.publicar;
   return p.oyentesBase * (1 + nivelDe(e, 'sonido', r) * p.porSonido + e.habilidades.difusion * p.porDifusion);
 }

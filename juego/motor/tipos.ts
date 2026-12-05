@@ -1,7 +1,7 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { Aprender, AreaRubin, Carta, Catalogo, Redes } from '../datos/esquema.ts';
+import type { Aprender, AreaRubin, Capacidad, Carta, Catalogo, Equipos, Redes, TipoEquipo } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
@@ -14,6 +14,8 @@ export type Mundo = {
   mazo?: Carta[];
   /** Desafíos, fichas de género y tareas reales (DISENO_CREAR.md, parte C). */
   aprender?: Aprender;
+  /** Fichas técnicas y catálogo de equipos (DISENO_SETUP.md). */
+  equipos?: Equipos;
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */
@@ -115,6 +117,9 @@ export type OpcionPreparada = {
   convocatoria?: { id: string; paso: 'carta' | 'postular' };
   /** Opciones de una canción (DISENO_CREAR.md): insistir o soltar una canción atascada. */
   crear?: { cancion: number; accion: 'insistir' | 'soltar'; via?: ViaAtasco; carta?: string };
+  /** Capacidad de equipo que pide; `prestado` si no la tienes en uso y la pides prestada. */
+  pide?: Capacidad;
+  prestado?: boolean;
   origen: OrigenOpcion;
 };
 
@@ -148,6 +153,8 @@ export type Plan = {
   cuidar: string[];
   /** R47 y R59 Desconectar: para quién haces tus canciones (sin decidir, neutro). */
   para?: 'ti' | 'algoritmo';
+  /** Ids de los equipos que usas este trimestre (DISENO_SETUP.md §2b). Sin definir, usas todo. */
+  equipo?: string[];
 };
 
 export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number; mesInicio?: number };
@@ -280,6 +287,9 @@ export type Jugada = {
   respuesta?: number;
   /** Si dices que hiciste la tarea real del trimestre. */
   tarea?: boolean;
+  /** Comprar (ids del catálogo) y vender (ids de tu equipo) este trimestre (DISENO_SETUP.md §4). */
+  comprar?: string[];
+  vender?: string[];
 };
 
 /** Lo que el juego lee de un .denavi de DenaviLab: solo la música, nunca la letra ni el título. */
@@ -341,6 +351,24 @@ export type Estudio = {
   /** Horas extra de práctica por la tarea hecha, que se suman al cierre. */
   horasTarea: { habilidad: string; horas: number } | null;
   fichas: string[];
+};
+
+/** Un equipo tuyo (DISENO_SETUP.md). */
+export type Equipo = {
+  id: string; nombre: string; apodo: string; tipo: TipoEquipo; capacidades: Capacidad[];
+  ficha?: string; catalogo?: string;
+  /** Ronda en que lo compraste (los del perfil no la tienen). */
+  comprado?: number;
+  /** Ronda en que lo usaste por última vez. */
+  ultimoUso: number;
+  averiado: boolean;
+};
+export type EstadoEquipo = {
+  tengo: Equipo[];
+  dominio: Record<string, number>;
+  compras: { ronda: number; id: string; nombre: string }[];
+  ventas: { ronda: number; nombre: string }[];
+  siguienteId: number;
 };
 
 export type Gustos = { vistas: string[]; generos: Record<string, number>; bandas: Record<string, number> };
@@ -461,6 +489,7 @@ export type Estado = {
   /** Tus canciones, tu vasija de ideas y tu Cuaderno (DISENO_CREAR.md). */
   crear: Crear;
   estudio: Estudio;
+  equipo: EstadoEquipo;
   carrera: Carrera;
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];

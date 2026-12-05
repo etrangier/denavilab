@@ -498,3 +498,13 @@ Aprobado por el dueño: `DISENO_CREAR.md` (detalle y calibración en su §10). I
 - **Parte B:** la resistencia (pérdida media de 6–7% de las horas de producción), las dos dudas, un mazo propio de 40 cartas con técnicas reales, desconectar (`plan.para`) y la pausa que destraba.
 - **Parte C:** 63 desafíos con repetición espaciada e intercalado (+2 a la tirada si aciertas), la grilla de 16 pasos, 17 fichas de género y 14 tareas reales con autoreporte. El contenido espera la revisión del dueño como curriculista.
 - 320 tests.
+
+## 27. Tu setup: tener y usar, comprar y vender (2026-12-05)
+
+Aprobado por el dueño: `DISENO_SETUP.md` (implementación y calibración en su §7).
+- **Capacidades en vez de marcas:** el juego mira qué puedes hacer con tu equipo (samplear, secuenciar, sintetizar, teclas, cuerdas, grabar, mezclar, monitorear, en vivo). Los textos nombran tu equipo; lo que pide algo que no usas, lo pides prestado.
+- **Tener no es usar:** cada trimestre eliges qué equipos usas; las horas de producción se reparten entre ellos y suben su dominio (foco contra amplitud).
+- **Comprar y vender** desde la consola (`e`), con luna de miel, curva de aprendizaje, patrón de compras y averías. Precios de juego `sin_verificar` hasta tener fuente.
+- **Fichas técnicas** con fuente, fecha y estado (`datos/equipos/fichas.json`); los manuales se enlazan, no se copian.
+- **Habilidad nueva:** cuerdas.
+
