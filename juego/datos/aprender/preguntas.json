@@ -315,7 +315,7 @@
    "id": "aco_maj7",
    "tema": "acordes",
    "nivel": 3,
-   "pregunta": "¿Qué notas tiene Cmaj7?",
+   "pregunta": "¿Qué notas tiene Domaj7?",
    "opciones": [
     "Do Mi Sol Si",
     "Do Mi♭ Sol Si♭",
@@ -432,10 +432,10 @@
     "Lam–Mi7–Do",
     "Rem–Lam–Do",
     "Fa–Sol–Do",
-    "Rem7–Sol7–Cmaj7"
+    "Rem7–Sol7–Domaj7"
    ],
    "correcta": 3,
-   "explica": "Rem7–Sol7–Cmaj7: el giro básico del jazz. El bajo cae por quintas: Re–Sol–Do."
+   "explica": "Rem7–Sol7–Domaj7: el giro básico del jazz. El bajo cae por quintas: Re–Sol–Do."
   },
   {
    "id": "mod_dor",
