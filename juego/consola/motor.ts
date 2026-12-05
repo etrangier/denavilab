@@ -2,7 +2,7 @@
 // npm run motor -- [--perfil ruta.json] [--semilla texto] [--nueva] [--importar partidas/x.snapshot.local.json]
 // También acepta las órdenes por la entrada estándar (útil para pruebas):
 //   printf 'ejemplo\nsemilla-1\n1\np\ns\n' | npm run -s motor
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { cargarPerfil, ESTADOS_VINCULO, TIPOS_CONTRATO, zPerfil, type Perfil, type PersonaPerfil } from '../config/perfil.ts';
@@ -14,6 +14,8 @@ import { edadEnRonda } from '../motor/calendario.ts';
 import { identidad, NOMBRE_IDENTIDAD, principal as estiloPrincipal } from '../motor/direccion.ts';
 import { CARPETAS_POR_DEFECTO, leerMaquetas } from '../datos/denavilab.ts';
 import { maquetasNuevas, resumenDeGustos } from '../motor/gustos.ts';
+import { areasRecorridas, NOMBRE_FASE, rasgoCreativo } from '../motor/crear.ts';
+import { cargarBiblioteca } from '../datos/esquema.ts';
 import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
@@ -292,6 +294,32 @@ function mostrarGente(e: Estado, m: Mundo): void {
   }
 }
 
+/** Tus canciones (DISENO_CREAR.md, parte A): fase, horas y energía; tu vasija y tu Cuaderno. */
+function mostrarCanciones(e: Estado, m: Mundo): void {
+  const r = m.reglas;
+  const c = e.crear;
+  for (const x of c.canciones) {
+    const atasco = x.atascada >= r.crear.atascoRondas ? ' · en un loop' : '';
+    console.log(`Canción  «${x.nombre}» (${x.estilo}) · ${NOMBRE_FASE[x.fase]} ${dec(x.horas)}/${r.crear.fases[x.fase]} h · energía ${x.energia}${atasco}`);
+  }
+  const mejores = [...c.vasija].sort((a, b) => b.energia - a.energia).slice(0, 3);
+  const rasgo = rasgoCreativo(e, r);
+  console.log(`Vasija   ${c.vasija.length} ideas` + (mejores.length ? ` · las más fuertes: ${mejores.map((s) => `${s.origen} (${s.estilo}, ${s.energia})`).join('; ')}` : '') +
+    ` · Cuaderno de Rubin ${areasRecorridas(e)}/78` + (rasgo ? ` · eres ${rasgo}` : '') + ' (b = biblioteca y cuaderno)');
+}
+
+/** La Biblioteca del músico y tu Cuaderno de Rubin (DISENO_CREAR.md, parte D). */
+function mostrarBiblioteca(e: Estado, m: Mundo): void {
+  console.log('\n── Biblioteca del músico ──');
+  for (const o of BIBLIOTECA) console.log(`· ${o.autor} (${o.anio}). ${o.titulo}. ${o.edicion}. ${o.enlace}\n    ${o.idea} En el juego: ${o.enElJuego}.`);
+  console.log(`\n── Cuaderno de Rubin: ${areasRecorridas(e)} de 78 áreas recorridas ──`);
+  console.log('Rubin, Rick (2023). El acto de crear: Una manera de ser. Diana (Planeta). Ideas en palabras del juego; tus citas van en config/citas.local.json.');
+  for (const a of m.rubin ?? []) {
+    const visto = a.n in e.crear.cuaderno;
+    console.log(`${visto ? '✓' : '·'} R${a.n} ${a.titulo} (p. ${a.pagina})${a.mecanica ? ` — ${a.mecanica}` : ''}${visto ? `: ${a.idea}` : ''}${CITAS.rubin[String(a.n)] ? ` «${CITAS.rubin[String(a.n)]}»` : ''}`);
+  }
+}
+
 function mostrarEstado(e: Estado, m: Mundo): void {
   const r = m.reglas;
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
@@ -299,11 +327,14 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   for (const ev of e.registro.eventos.filter((x) => x.ronda === e.ronda - 1 && x.tipo !== 'final')) {
     const icono = ev.tipo === 'hito' ? '★ Hito:' : ev.tipo === 'etapa' ? '▲' : ev.tipo === 'renovacion' ? '✎' : ev.tipo === 'aviso' ? '⚠' : ev.tipo === 'vinculo' ? '♥' : ev.tipo === 'vida' ? '✎' : '◆';
     console.log(`${icono} ${ev.texto}`);
+    const area = /^rubin_(\d+)$/.exec(ev.id)?.[1];
+    if (area && CITAS.rubin[area]) console.log(`   Tu cita: «${CITAS.rubin[area]}»`);
   }
   const et = r.etapas[e.etapa]!;
   const pend = et.hitos.map((h) => `${h in e.hitos ? '✓' : '·'} ${r.hitos.find((x) => x.id === h)?.nombre ?? h}`);
   console.log(`Etapa ${e.etapa}: ${et.nombre}` + (pend.length ? ` — para avanzar, ${et.requeridos} de: ${pend.join('  ')}` : ''));
   console.log(`Oyentes ${e.cantidades.oyentes} · canciones publicadas ${e.cantidades.cancionesPublicadas} · terminadas sin publicar ${e.cantidades.cancionesTerminadas}`);
+  mostrarCanciones(e, m);
   mostrarCarrera(e, m);
   const ultimos = e.registro.cambios.filter((c) => c.ronda === e.ronda - 1);
   if (ultimos.length) {
@@ -384,6 +415,13 @@ function mostrarImportada(e: Estado, nombre: string, m: Mundo): void {
   }
 }
 
+// ── Tus citas (config/citas.local.json, ignorado por git) y la Biblioteca (DISENO_CREAR.md §1, parte D) ──
+const RUTA_CITAS = new URL('../config/citas.local.json', import.meta.url);
+const CITAS: { rubin: Record<string, string> } = (() => {
+  try { return existsSync(RUTA_CITAS) ? { rubin: {}, ...JSON.parse(readFileSync(RUTA_CITAS, 'utf8')) } : { rubin: {} }; } catch { return { rubin: {} }; }
+})();
+const BIBLIOTECA = cargarBiblioteca(new URL('../datos/crear/biblioteca.json', import.meta.url));
+
 // ── DenaviLab (DISENO_GUSTOS.md): tus .denavi se leen al empezar y antes de cada jugada ──
 let maquetasActuales: Maqueta[] = [];
 let carpetasDenavi: string[] = CARPETAS_POR_DEFECTO;
@@ -425,7 +463,7 @@ async function principal(): Promise<void> {
     releerMaquetas();
     mostrarEstado(e, m);
     mostrarSituacion(e, m);
-    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
+    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
     if (r === 'h') { planNuevo = await editarPlan({ ...e, plan: planNuevo ?? e.plan }, m); continue; }
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
     if (r === 'c') {
@@ -433,6 +471,7 @@ async function principal(): Promise<void> {
       if (ok === 'si' || ok === 'sí') { e = cerrarPartida(e, m); guardar(); }
       continue;
     }
+    if (r === 'b') { mostrarBiblioteca(e, m); continue; }
     if (r === 'r') {
       for (const c of e.registro.cambios.slice(-15)) console.log(`  R${c.ronda} ${c.variable}: ${c.antes} → ${c.despues} (${c.causa})`);
       continue;

@@ -1,13 +1,15 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { Catalogo, Redes } from '../datos/esquema.ts';
+import type { AreaRubin, Catalogo, Redes } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
   reglas: Reglas;
   catalogo: Catalogo;
   redes: Redes;
+  /** Las 78 áreas de *El acto de crear*, parafraseadas (DISENO_CREAR.md, parte D). */
+  rubin?: AreaRubin[];
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */

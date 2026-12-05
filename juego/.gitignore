@@ -4,3 +4,5 @@ partidas/
 .DS_Store
 # Perfiles reales de personas: quedan solo en el computador de cada uno.
 config/perfiles/*.local.json
+# Tus citas textuales de libros (DISENO_CREAR.md §1): solo en tu computador.
+config/citas.local.json

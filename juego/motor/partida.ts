@@ -20,7 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
-import { alResolverCrear, cajon, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones } from './crear.ts';
+import { alResolverCrear, cajon, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
   abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
@@ -446,6 +446,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   cartaAlCuidar(b, r);
   cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
   cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
+  if (tocaRenovacion(b.ronda, r)) reflexionDelAnio(b, b.ronda - 3, m.rubin);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
   ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);

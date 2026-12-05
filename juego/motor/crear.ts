@@ -4,9 +4,10 @@
 // Las ideas están parafraseadas; el libro no se cita textual aquí.
 // Tira de su propio flujo de azar ('crear'), así que no corre las tiradas del resto.
 import type { Reglas } from '../config/reglas.ts';
-import { d100En, dadoEn } from './azar.ts';
+import { d100En, dadoEn, elegirEn } from './azar.ts';
 import { principal } from './direccion.ts';
 import { nivelDe } from './horas.ts';
+import type { AreaRubin } from '../datos/esquema.ts';
 import type { Cancion, Crear, Estado, FaseCancion, OpcionPreparada, Semilla } from './tipos.ts';
 
 export const NOMBRE_FASE: Record<FaseCancion, string> = {
@@ -41,6 +42,7 @@ export function guardarSemilla(b: Estado, origen: string, estilo: string, r: Reg
     const i = b.crear.vasija.reduce((m, x, k, xs) => (x.energia < xs[m]!.energia ? k : m), 0);
     b.crear.vasija.splice(i, 1);
   }
+  tocarArea(b, 5);
   if (area) tocarArea(b, area);
   return s;
 }
@@ -270,3 +272,49 @@ export function sacarPublicadas(b: Estado, n: number): void {
   b.crear.porPublicar.splice(0, Math.max(0, n - sinRegistro));
 }
 
+
+// ── Parte D: el Cuaderno de Rubin ───────────────────────────────────────────
+
+/** Los hechos de tu año que pueden traer una reflexión (las etiquetas `cuando` de rubin.json). */
+export function hechosDelAnio(b: Estado, desde: number): Set<string> {
+  const h = new Set<string>(['siempre']);
+  const ev = b.registro.eventos.filter((x) => x.ronda >= desde);
+  const hay = (f: (x: (typeof ev)[number]) => boolean) => ev.some(f);
+  if (hay((x) => x.tipo === 'hito')) h.add('hitos');
+  if (hay((x) => x.tipo === 'cancion' && x.id === 'terminada')) h.add('canciones');
+  if (hay((x) => x.tipo === 'cancion' && (x.id === 'atascada' || x.id === 'soltada'))) h.add('atasco');
+  if (hay((x) => x.id === 'pelea' || x.id === 'ruptura')) h.add('peleas');
+  if (hay((x) => x.id === 'nuevo_estilo')) h.add('estilo_nuevo');
+  if (hay((x) => x.id === 'gente_nueva')) h.add('gente_nueva');
+  if (hay((x) => x.id === 'publicada')) h.add('publicaste');
+  if (hay((x) => x.id === 'evitacion' || x.id === 'patron')) h.add('patrones');
+  if (b.carrera.dejadas.some((x) => x.ronda >= desde)) h.add('dejaste_pasar');
+  if (b.registro.cambios.some((x) => x.ronda >= desde && x.causa.includes('la escena te olvida'))) h.add('oyentes');
+  const fracasos = b.registro.tiradas.filter((t) => t.ronda >= desde && t.tipo === 'opcion' && (t.resultado === 'fracaso' || t.resultado === 'fracaso_grande')).length;
+  if (fracasos >= 2) h.add('fracasos');
+  if (b.plan.escucha.horas > 0) h.add('escucha');
+  if (b.plan.habitos.length >= 2) h.add('habitos');
+  if (Object.values(b.plan.practica).some((x) => (x ?? 0) > 0)) h.add('practica');
+  if (b.vars.salud <= 4 || b.vars.motivacion <= 4) h.add('vida');
+  return h;
+}
+
+/**
+ * Cada diciembre, "Tu año en la vida" trae una reflexión del Cuaderno: un área que calce con tu año,
+ * de preferencia una que todavía no hayas recorrido. En palabras propias, con su cita (área y página).
+ */
+export function reflexionDelAnio(b: Estado, desde: number, rubin: AreaRubin[] | undefined): void {
+  if (!rubin?.length) return;
+  const hechos = hechosDelAnio(b, desde);
+  const calzan = rubin.filter((a) => a.cuando.some((c) => hechos.has(c)));
+  if (!calzan.length) return;
+  const pesos = calzan.map((a) => (a.n in b.crear.cuaderno ? 1 : 6) * (a.cuando.includes('siempre') ? 1 : 3));
+  const a = calzan[elegirEn(b, 'crear', pesos)]!;
+  tocarArea(b, a.n);
+  b.registro.eventos.push({ ronda: b.ronda, tipo: 'vida', id: `rubin_${a.n}`, texto: `Del Cuaderno, R${a.n} «${a.titulo}» (Rubin, El acto de crear, p. ${a.pagina}): ${a.idea} ${a.pregunta}` });
+}
+
+/** Cuántas de las 78 áreas recorriste. */
+export function areasRecorridas(b: Pick<Estado, 'crear'>): number {
+  return Object.keys(b.crear.cuaderno).length;
+}

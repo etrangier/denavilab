@@ -129,3 +129,32 @@ export function cargarCatalogo(ruta: string | URL): Catalogo {
 export function cargarRedes(ruta: string | URL): Redes {
   return zRedes.parse(JSON.parse(readFileSync(ruta, 'utf8')));
 }
+
+// ── El acto de crear y la Biblioteca (DISENO_CREAR.md, parte D) ─────────────
+export const zAreaRubin = z.object({
+  n: z.number().int().min(1).max(78),
+  titulo: z.string(),
+  pagina: z.number().int(),
+  // Paráfrasis propia, nunca texto del libro (DISENO_CREAR.md §1).
+  idea: z.string(),
+  pregunta: z.string(),
+  mecanica: z.string().nullable(),
+  // Hechos del año que la traen como reflexión de diciembre.
+  cuando: z.array(z.string()),
+});
+export type AreaRubin = z.infer<typeof zAreaRubin>;
+export const zRubin = z.object({ _fuente: z.string(), areas: z.array(zAreaRubin).length(78) });
+
+export const zObra = z.object({
+  autor: z.string(), anio: z.number().int(), titulo: z.string(), edicion: z.string(), enlace: z.string().url(),
+  idea: z.string(), enElJuego: z.string(),
+});
+export type Obra = z.infer<typeof zObra>;
+export const zBiblioteca = z.object({ _nota: z.string(), obras: z.array(zObra).min(1) });
+
+export function cargarRubin(ruta: string | URL): AreaRubin[] {
+  return zRubin.parse(JSON.parse(readFileSync(ruta, 'utf8'))).areas;
+}
+export function cargarBiblioteca(ruta: string | URL): Obra[] {
+  return zBiblioteca.parse(JSON.parse(readFileSync(ruta, 'utf8'))).obras;
+}
