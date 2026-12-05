@@ -1,0 +1,374 @@
+{
+ "_nota": "Fichas técnicas de equipos (DISENO_SETUP.md). Solo datos con fuente; lo que no se pudo confirmar va como sin_verificar o conflicto. Los manuales se enlazan, no se copian.",
+ "consultado": "2026-12-05",
+ "equipos": [
+  {
+   "id": "ep133",
+   "nombre": "Teenage Engineering EP-133 K.O. II (128 MB)",
+   "tipo": "sampler",
+   "capacidades": [
+    "samplear",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "datos": [
+    {
+     "dato": "Muestreo",
+     "valor": "46 kHz, 16 bits; cadena interna de 32 bits",
+     "fuente": "https://teenage.engineering/products/ep-133",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Memoria",
+     "valor": "128 MB y 999 espacios de sample",
+     "fuente": "https://teenage.engineering/products/ep-133",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Memoria (otra fuente)",
+     "valor": "Una tienda indica 64 MB: corresponde a la edición anterior",
+     "fuente": "https://www.pmtonline.co.uk/teenage-engineering-ep-k-o-ii-sampler-sequencer-and-composer",
+     "estado": "conflicto"
+    },
+    {
+     "dato": "Estructura",
+     "valor": "9 proyectos; 4 grupos (A–D) de 12 pads; 99 patrones por grupo; escenas y canción",
+     "fuente": "../site/ko2-manual.json (guía propia del dueño)",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Alimentación",
+     "valor": "4 pilas AAA o USB",
+     "fuente": "https://www.bhphotovideo.com/explora/node/117141",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Otros",
+     "valor": "Micrófono y parlante incorporados, fader dedicado, MIDI, sync y entradas y salidas de audio",
+     "fuente": "https://www.andertons.co.uk/teenage-engineering-ep-133-ko-ii-128mb-edition/",
+     "estado": "verificado"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Página oficial del producto (guía y especificaciones)",
+     "url": "https://teenage.engineering/products/ep-133",
+     "oficial": true
+    },
+    {
+     "titulo": "Guía «K.O. II desde cero» del dueño, en DenaviLab",
+     "url": "../site/ko2-manual.json",
+     "oficial": false
+    },
+    {
+     "titulo": "Reseña de Sound on Sound",
+     "url": "https://soundonsound.com/reviews/teenage-engineering-ep-133-ko-ii",
+     "oficial": false
+    }
+   ]
+  },
+  {
+   "id": "donner_d1",
+   "nombre": "Donner Essential D1",
+   "tipo": "bateria",
+   "capacidades": [
+    "secuenciar",
+    "en_vivo"
+   ],
+   "datos": [
+    {
+     "dato": "Qué es",
+     "valor": "Caja de ritmos de samples, 12 pistas (no es un sintetizador, aunque la tienda de Donner la llame así)",
+     "fuente": "https://synthanatomy.com/2023/04/namm-2023-donner-d1-a-new-12-channel-sample-based-drum-machine.html",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Pads",
+     "valor": "16 pads RGB sensibles a la velocidad; 5 perillas sin fin",
+     "fuente": "https://www.musicradar.com/reviews/donner-essential-d1-beat-machine-review",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Conexiones",
+     "valor": "MIDI DIN de entrada y salida, USB-C, entrada AUX 3,5 mm, audífonos, dos salidas 6,35 mm",
+     "fuente": "https://www.musicradar.com/reviews/donner-essential-d1-beat-machine-review",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Efectos",
+     "valor": "Reverb y delay",
+     "fuente": "https://manuals.plus/asin/B0CDPXHHZR",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Samples propios",
+     "valor": "Se pueden importar samples por pista",
+     "fuente": "https://synthanatomy.com/2023/04/namm-2023-donner-d1-a-new-12-channel-sample-based-drum-machine.html",
+     "estado": "verificado"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Manual del usuario (copia en sitio de terceros; falta el PDF oficial de Donner)",
+     "url": "https://manuals.plus/asin/B0CDPXHHZR",
+     "oficial": false
+    },
+    {
+     "titulo": "Reseña de MusicRadar",
+     "url": "https://www.musicradar.com/reviews/donner-essential-d1-beat-machine-review",
+     "oficial": false
+    }
+   ]
+  },
+  {
+   "id": "donner_b1",
+   "nombre": "Donner Essential B1",
+   "tipo": "sintetizador",
+   "capacidades": [
+    "sintetizar",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "datos": [
+    {
+     "dato": "Qué es",
+     "valor": "Sinte analógico monofónico de bajo, inspirado en el Roland TB-303 (VCO, VCF, VCA)",
+     "fuente": "https://musicradar.com/news/donner-b1-bass-synth",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Teclado",
+     "valor": "26 notas en pads",
+     "fuente": "https://musicradar.com/news/donner-b1-bass-synth",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Secuenciador",
+     "valor": "Memoria de 128 patrones; arpegiador; modo canción y «Live Random» desde el firmware 1.01",
+     "fuente": "https://www.soundonsound.com/news/donners-essential-b1-synth-firmware-updated",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Secuenciador (otra fuente)",
+     "valor": "La reseña de Sound on Sound dice que se secuencia sobre todo desde la app Donner Control",
+     "fuente": "https://www.soundonsound.com/reviews/donner-essential-b1",
+     "estado": "conflicto"
+    },
+    {
+     "dato": "Efectos",
+     "valor": "Saturación y delay",
+     "fuente": "https://musicradar.com/news/donner-b1-bass-synth",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Software",
+     "valor": "Donner Control: macOS 11 o posterior, Windows 7 SP1 o posterior",
+     "fuente": "https://manuals.plus/donner/essential-b1-analog-bass-synthesizer-and-sequencer-manual.pdf",
+     "estado": "verificado"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Manual del usuario (copia en sitio de terceros; falta el PDF oficial de Donner)",
+     "url": "https://manuals.plus/donner/essential-b1-analog-bass-synthesizer-and-sequencer-manual.pdf",
+     "oficial": false
+    },
+    {
+     "titulo": "Reseña de Sound on Sound",
+     "url": "https://www.soundonsound.com/reviews/donner-essential-b1",
+     "oficial": false
+    }
+   ]
+  },
+  {
+   "id": "mpk_mini_plus",
+   "nombre": "Akai Professional MPK mini Plus",
+   "tipo": "controlador",
+   "capacidades": [
+    "teclas",
+    "secuenciar"
+   ],
+   "datos": [
+    {
+     "dato": "Teclas",
+     "valor": "37 teclas mini (3 octavas), sensibles a la velocidad",
+     "fuente": "https://akaipro.com/mpk-mini-plus",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Aftertouch",
+     "valor": "Las tiendas se contradicen",
+     "fuente": "https://kraftmusic.com/products/akai-professional-mpk-mini-plus-37-key-compact-midi-controller",
+     "estado": "conflicto"
+    },
+    {
+     "dato": "Controles",
+     "valor": "8 pads RGB, 8 perillas asignables, ruedas de pitch y modulación, transporte",
+     "fuente": "https://kraftmusic.com/products/akai-professional-mpk-mini-plus-37-key-compact-midi-controller",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Secuenciador",
+     "valor": "2 pistas polifónicas, por pasos o en vivo; arpegiador",
+     "fuente": "https://kraftmusic.com/products/akai-professional-mpk-mini-plus-37-key-compact-midi-controller",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Conexiones",
+     "valor": "USB (MIDI sin drivers), MIDI DIN de entrada y salida, salidas CV y gate 3,5 mm",
+     "fuente": "https://www.andertons.co.uk/akai/akai-mpk-mini-plus-37-key-controller-sequencer",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Ojo",
+     "valor": "El MPK mini Plus II es otro modelo",
+     "fuente": "https://www.guitarcenter.com/Akai-Professional/MPK-Mini-Plus-II-37-Key-MIDI-Keyboard-Controller-Grey-1500000493110.gc",
+     "estado": "verificado"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Página oficial del producto (descargas y guía)",
+     "url": "https://akaipro.com/mpk-mini-plus",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "xenyx",
+   "nombre": "Behringer Xenyx (modelo por confirmar)",
+   "tipo": "consola",
+   "capacidades": [
+    "mezclar",
+    "en_vivo"
+   ],
+   "datos": [
+    {
+     "dato": "Familias",
+     "valor": "Xenyx 502/802/1002/1202 (sin USB) y serie Q con USB (Q502USB, Q802USB, Q1002USB, Q1202USB), que además graba al computador",
+     "fuente": "https://manualmachine.com/behringer/q802usb/5929811-user-manual",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Modelo del dueño",
+     "valor": "Por confirmar: decide si suma la capacidad «grabar»",
+     "fuente": "—",
+     "estado": "sin_verificar"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Soporte oficial de Behringer (buscar el manual del modelo)",
+     "url": "https://www.behringer.com",
+     "oficial": true
+    },
+    {
+     "titulo": "Manual de la serie Q (copia en sitio de terceros)",
+     "url": "https://manualmachine.com/behringer/q802usb/5929811-user-manual",
+     "oficial": false
+    },
+    {
+     "titulo": "Manual de la serie 502/802/1002/1202 (copia en la biblioteca de la Universidad de Colorado)",
+     "url": "https://libraries.colorado.edu/media/283",
+     "oficial": false
+    }
+   ]
+  },
+  {
+   "id": "logic11",
+   "nombre": "Logic Pro 11",
+   "tipo": "software",
+   "capacidades": [
+    "grabar",
+    "mezclar",
+    "secuenciar",
+    "sintetizar",
+    "samplear"
+   ],
+   "datos": [
+    {
+     "dato": "Requisitos",
+     "valor": "macOS 14.4 o posterior; 6 GB libres (72 GB con toda la biblioteca de sonidos)",
+     "fuente": "https://apple.com/logic-pro/specs",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Requisitos (otra fuente)",
+     "valor": "Una página antigua de Apple dice macOS 13.5: no corresponde a la versión 11",
+     "fuente": "https://apple.com/au/logic-pro/specs",
+     "estado": "conflicto"
+    },
+    {
+     "dato": "Novedad 11.2",
+     "valor": "Flashback Capture: recupera lo que tocaste aunque no estuvieras grabando",
+     "fuente": "https://support.apple.com/en-am/126835",
+     "estado": "verificado"
+    }
+   ],
+   "documentacion": [
+    {
+     "titulo": "Especificaciones técnicas (Apple)",
+     "url": "https://apple.com/logic-pro/specs",
+     "oficial": true
+    },
+    {
+     "titulo": "Notas de versión de Logic Pro 11 (Apple)",
+     "url": "https://support.apple.com/en-am/126835",
+     "oficial": true
+    },
+    {
+     "titulo": "Manual de Logic Pro (Apple; enlace por verificar)",
+     "url": "https://support.apple.com/guide/logicpro/welcome/mac",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "bajo",
+   "nombre": "Bajo eléctrico",
+   "tipo": "cuerdas",
+   "capacidades": [
+    "cuerdas",
+    "en_vivo"
+   ],
+   "datos": [
+    {
+     "dato": "Afinación estándar",
+     "valor": "4 cuerdas: Mi La Re Sol (una octava bajo las cuatro graves de la guitarra)",
+     "fuente": "teoría musical",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Modelo del dueño",
+     "valor": "Bajo barato, marca y modelo por confirmar",
+     "fuente": "—",
+     "estado": "sin_verificar"
+    }
+   ],
+   "documentacion": []
+  },
+  {
+   "id": "ukelele",
+   "nombre": "Ukelele",
+   "tipo": "cuerdas",
+   "capacidades": [
+    "cuerdas"
+   ],
+   "datos": [
+    {
+     "dato": "Afinación estándar",
+     "valor": "Sol Do Mi La, con el Sol agudo (afinación reentrante)",
+     "fuente": "teoría musical",
+     "estado": "verificado"
+    },
+    {
+     "dato": "Tamaño del dueño",
+     "valor": "Soprano, concierto, tenor o barítono: por confirmar (el barítono se afina Re Sol Si Mi)",
+     "fuente": "—",
+     "estado": "sin_verificar"
+    }
+   ],
+   "documentacion": []
+  }
+ ]
+}

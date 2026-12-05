@@ -36,7 +36,7 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
-- **Propuesta pendiente de aprobación:** `DISENO_SETUP.md` (tu setup: capacidades de cada equipo, bajo y ukelele, comprar y vender, precios y averías). El setup real del dueño ya está en su perfil local.
+- **Propuesta pendiente de aprobación:** `DISENO_SETUP.md` (tu setup: capacidades de cada equipo, tener y usar con dominio por equipo, fichas técnicas con fuente en `datos/equipos/fichas.json`, bajo y ukelele, comprar y vender, precios y averías). El setup real del dueño ya está en su perfil local. Pendiente del dueño: modelo de la Xenyx, bajo y tamaño del ukelele.
 - **El acto de crear hecho** (DISENO §26, `DISENO_CREAR.md` §10): canciones con fases y vasija de semillas, Cuaderno de Rubin (78 áreas parafraseadas con página) y Biblioteca, resistencia, las dos dudas, mazo propio de 40 cartas, desconectar, y aprender música de verdad (63 desafíos con repetición espaciada, grilla de 16 pasos, 17 fichas de género, tareas reales). 320 tests.
   - **Pendiente del dueño:** revisar como curriculista `datos/aprender/preguntas.json` (`"revisado": false`; notación Do-Re-Mi en todas, pedida por el dueño) y confirmar los temas "sin verificar" de `datos/aprender/generos.json` y el área 17 de `rubin.json`.
   - Copyright: solo paráfrasis con cita; tus citas textuales van en `config/citas.local.json` (ignorado por git). Nunca copiar cartas de Oblique Strategies.
