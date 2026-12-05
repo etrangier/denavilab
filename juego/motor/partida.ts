@@ -19,6 +19,7 @@ import {
   nivelDe, planInicial, practicar, riesgoDeInvierno, zPlan,
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
+import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
 import {
   abrirFuente, carreraInicial, cobrarDistribucion, cobrarFuentes, cumplirHitoConvenio, diferir,
   firmarConvenio, modificadoresDeFormula, olvidoDeOyentes, olvidoDeReputacion, opcionDeConvenio, perderFuente, publicar,
@@ -85,6 +86,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     habitos: { rondas: rondasHabitos, rachaBuena: 0 },
     aprendizaje: aprendizajeInicial(habilidades),
     direccion: direccionInicial(perfil),
+    gustos: gustosIniciales(),
     carrera: carreraInicial(cantidades.oyentes),
     personas,
     crecimiento: crecimientoInicial(),
@@ -113,13 +115,18 @@ function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
 }
 
 /** Elige la situación de la ronda y arma sus opciones (con recuperación y apoyo si corresponde). */
+/** El estilo de una situación: el de la primera opción que lo diga. */
+function estiloDe(s: Situacion): string | undefined {
+  return s.opciones.find((o) => o.estilo)?.estilo;
+}
+
 export function prepararRonda(estado: Estado, m: Mundo): Estado {
   const b = structuredClone(estado);
   const r = m.reglas;
   const validas = m.catalogo.situaciones.filter((s) => cumpleCondiciones(s, b, r));
   let candidatas = validas.filter((s) => s.repetible || !b.usadas.includes(s.id));
   if (candidatas.length === 0) candidatas = validas.length > 0 ? validas : m.catalogo.situaciones;
-  const eleccion = elegirPonderado(b.azar, candidatas.map((s) => s.peso));
+  const eleccion = elegirPonderado(b.azar, candidatas.map((s) => pesoConGustos(s.peso, estiloDe(s), b, r)));
   b.azar = eleccion.estado;
   const s = candidatas[eleccion.indice]!;
   b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: 'situación', elegido: s.id });
@@ -215,6 +222,7 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   const b = structuredClone(estado);
   b.jugadas.push(structuredClone(jugada));
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
+  if (jugada.maquetas?.length) contarMaquetas(b, jugada.maquetas, r);
   revisarPostergaciones(b, jugada.opcion, r);
   revisarOfertas(b, jugada.opcion, (o) => probabilidadMostrada(b, o, 0, m), r);
 

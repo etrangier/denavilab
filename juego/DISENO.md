@@ -479,3 +479,13 @@ Propuesta aprobada: `DISENO_CONVOCATORIAS.md` (las 5 decisiones, más la calibra
   - La cuidadosa llega a Circuito 44,4% de las veces (antes 39,8%), y su Game Over pasa de 14,4% a 15,4%.
   - Postula al Fondo 2,7 veces en 10 años (antes 0,6). La meta era 3, pero ese es el techo con los requisitos de entrada.
 - 262 tests (`test/convocatorias.test.ts`).
+
+## 25. Tus gustos desde DenaviLab (2026-12-04)
+
+Decidido por el dueño: `DISENO_GUSTOS.md`. El juego queda conectado con el taller DenaviLab del mismo repo mediante los `.denavi` que descargas.
+- La consola los lee de tus carpetas (por defecto `~/Downloads`) al empezar y antes de cada jugada.
+- Solo toma la música: género, banda, tempo, modo y ánimo; nunca la letra.
+- Cada maqueta nueva sube la afinidad de su género (+0,25, hasta 7). Las situaciones de los estilos que más usas salen más, y la consola te muestra tu perfil y te sugiere qué escuchar.
+- Las maquetas viajan en la jugada, así que la partida sigue siendo determinista. Sin maquetas, todo queda igual.
+- 271 tests (`test/gustos.test.ts`).
+

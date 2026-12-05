@@ -12,6 +12,9 @@ import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } fr
 import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
 import { edadEnRonda } from '../motor/calendario.ts';
 import { identidad, NOMBRE_IDENTIDAD, principal as estiloPrincipal } from '../motor/direccion.ts';
+import { CARPETAS_POR_DEFECTO, leerMaquetas } from '../datos/denavilab.ts';
+import { maquetasNuevas, resumenDeGustos } from '../motor/gustos.ts';
+import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
@@ -176,6 +179,14 @@ function mostrarPlan(e: Estado, m: Mundo): void {
   const d = e.direccion;
   const orden = [...d.estilos].sort((a, b) => b.afinidad - a.afinidad);
   console.log(`Tu música (${NOMBRE_IDENTIDAD[identidad(d, r)]}) ` + orden.map((x) => `${x.nombre} ${dec(x.afinidad)}${x.tuyo ? '' : ' (explorando)'}`).join(' · '));
+  const g = resumenDeGustos(maquetasActuales);
+  if (g.maquetas > 0) {
+    const sugerido = g.generos.find(([x]) => x !== p.escucha.estilo)?.[0];
+    console.log(`DenaviLab ${g.maquetas === 1 ? '1 maqueta' : `${g.maquetas} maquetas`} · ${g.generos.slice(0, 3).map(([x, n]) => `${x} ${n}`).join(', ')}` +
+      (g.bandas.length ? ` · bandas: ${g.bandas.slice(0, 3).map(([x]) => x).join(', ')}` : '') +
+      (g.bpm ? ` · ~${g.bpm} bpm` : '') + (g.menor !== null ? ` · ${g.menor}% en menor` : '') +
+      (sugerido ? `\n         sugerencia: escuchar ${sugerido} (h → escucha)` : ''));
+  }
   console.log(`         produces ${p.estiloProduccion ?? estiloPrincipal(d)?.nombre ?? '—'}` + (p.escucha.horas > 0 && p.escucha.estilo ? ` · escuchas ${p.escucha.estilo} ${p.escucha.horas} h` : '') + (d.rumbo ? ` · rumbo: "${d.rumbo}"` : ''));
 }
 
@@ -373,6 +384,13 @@ function mostrarImportada(e: Estado, nombre: string, m: Mundo): void {
   }
 }
 
+// ── DenaviLab (DISENO_GUSTOS.md): tus .denavi se leen al empezar y antes de cada jugada ──
+let maquetasActuales: Maqueta[] = [];
+let carpetasDenavi: string[] = CARPETAS_POR_DEFECTO;
+function releerMaquetas(): void {
+  maquetasActuales = leerMaquetas(carpetasDenavi).maquetas;
+}
+
 // ── Partida ─────────────────────────────────────────────────────────────────
 async function principal(): Promise<void> {
   const m = mundoPorDefecto();
@@ -387,6 +405,11 @@ async function principal(): Promise<void> {
   const semilla = values.semilla ?? await preguntar('Semilla de la partida', `partida-${Date.now().toString(36)}`);
   const snap = values.importar ? cargarSnapshot(values.importar) : null;
   let e = snap ? importarPartida(perfil, snap, semilla, m) : nuevaPartida(perfil, semilla, m);
+  carpetasDenavi = perfil.musica.denavilab?.carpetas ?? CARPETAS_POR_DEFECTO;
+  const leidas = leerMaquetas(carpetasDenavi);
+  maquetasActuales = leidas.maquetas;
+  console.log(`\nDenaviLab: ${leidas.maquetas.length === 0 ? 'todavía no hay maquetas' : leidas.maquetas.length === 1 ? '1 maqueta' : `${leidas.maquetas.length} maquetas`} en ${carpetasDenavi.join(', ')}` +
+    `${leidas.ignoradas ? ` (${leidas.ignoradas} .denavi no se pudieron leer)` : ''}. Descarga tus maquetas del taller («⤓ Descargar la maqueta») y el juego las cuenta.`);
   if (snap) mostrarImportada(e, snap.nombre, m);
   console.log(`\nPartida con semilla "${semilla}". Con la misma semilla y las mismas jugadas, la partida se repite igual.`);
 
@@ -399,6 +422,7 @@ async function principal(): Promise<void> {
 
   let planNuevo: Plan | undefined;
   while (!e.fin) {
+    releerMaquetas();
     mostrarEstado(e, m);
     mostrarSituacion(e, m);
     const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
@@ -417,7 +441,9 @@ async function principal(): Promise<void> {
     const opcion = eleccion === 'p' ? PAUSA : e.situacion!.opciones[Number(eleccion) - 1]?.id;
     if (!opcion) { console.log('  No entendí esa opción.'); continue; }
     try {
-      e = jugar(e, { opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}) }, m);
+      releerMaquetas();
+      const nuevas = maquetasNuevas(e, maquetasActuales);
+      e = jugar(e, { opcion, inversion: invTxt ? Number(invTxt) : 0, ...(planNuevo ? { plan: planNuevo } : {}), ...(nuevas.length ? { maquetas: nuevas } : {}) }, m);
       planNuevo = undefined;
       mostrarUltimaTirada(e);
       guardar();

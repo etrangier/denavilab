@@ -264,7 +264,25 @@ export type Jugada = {
   inversion: number;
   /** Plan semanal nuevo desde esta ronda (si no viene, sigue el anterior). */
   plan?: Plan;
+  /** Maquetas nuevas de DenaviLab que la consola encontró en tu carpeta (DISENO_GUSTOS.md). */
+  maquetas?: Maqueta[];
 };
+
+/** Lo que el juego lee de un .denavi de DenaviLab: solo la música, nunca la letra ni el título. */
+export type Maqueta = {
+  /** Identificador estable: archivo + fecha de guardado. */
+  id: string;
+  guardado: string;
+  genero: string;
+  banda: string;
+  bpm: number;
+  /** Modo de la tonalidad: mayor o menor. */
+  modo: 'mayor' | 'menor';
+  animo?: string;
+};
+
+/** Tus gustos detectados en DenaviLab: qué maquetas ya contó la partida y cuánto usas cada género y banda. */
+export type Gustos = { vistas: string[]; generos: Record<string, number>; bandas: Record<string, number> };
 
 export type Deuda = {
   id: string;
@@ -375,6 +393,8 @@ export type Estado = {
   aprendizaje: Aprendizaje;
   /** Tu dirección musical: estilos con su afinidad (0–10) y el rumbo que declaras. Evoluciona (ver DISENO_DIRECCION_MUSICAL.md). */
   direccion: Direccion;
+  /** Tus gustos detectados en tus maquetas de DenaviLab (DISENO_GUSTOS.md). */
+  gustos: Gustos;
   carrera: Carrera;
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];

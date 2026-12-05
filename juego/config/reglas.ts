@@ -584,6 +584,15 @@ export const zReglas = z.object({
     genteNueva: z.object({ vinculo: z.number().default(3), confianza: z.number().default(3), tope: z.number().int().default(20) }).prefault({}),
     sinVerificar: z.array(z.string()).default(['visita.costoPesos', 'cena.costoPesos', 'invitacion.costoPesos']),
   }).prefault({}),
+  // ── Tus gustos desde DenaviLab (DISENO_GUSTOS.md) ─────────────────────────
+  gustos: z.object({
+    // Cada maqueta nueva sube la afinidad de su género, como media canción terminada.
+    porMaqueta: z.number().default(0.25),
+    // Las maquetas no suben un estilo más allá de esto: el resto lo ganas produciendo y escuchando.
+    tope: z.number().default(7),
+    // Las situaciones de un estilo que usas en DenaviLab salen más: peso × (1 + pesoSituacion × tu parte de ese género).
+    pesoSituacion: z.number().default(1),
+  }).prefault({}),
   // ── Convocatorias con requisitos (DISENO_CONVOCATORIAS.md) ──────────────────
   convocatorias: z.object({
     // A: la carta de respaldo. La pides a alguien de tu red con vínculo 3 o más (si no hay nadie, a una institución que te conoce).

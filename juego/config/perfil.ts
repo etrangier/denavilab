@@ -103,6 +103,8 @@ export const zPerfil = z.object({
       tipo: z.enum(['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'bateria', 'voz', 'software', 'otro']),
     })).default([]),
     publicaciones: z.array(zPublicacion).default([]),
+    // La conexión con DenaviLab (DISENO_GUSTOS.md): carpetas donde quedan tus .denavi (por defecto, Descargas).
+    denavilab: z.object({ carpetas: z.array(z.string()).min(1) }).optional(),
     // Cómo aprendes cada habilidad hoy (a tu pinta si no se dice).
     aprendizaje: z.partialRecord(zHabilidadId, zModoAprendizaje).default({}),
   }),

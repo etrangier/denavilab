@@ -36,6 +36,8 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **Conexión con DenaviLab hecha** (DISENO §25, `DISENO_GUSTOS.md`): los `.denavi` que descargas del taller (`site/app.html`) suben la afinidad de su género y orientan las situaciones. La carpeta va en el perfil local (`musica.denavilab.carpetas`; por defecto `~/Downloads`). 271 tests.
+- **Propuesta pendiente de aprobación:** `DISENO_CREAR.md` (*El acto de crear* de Rubin y otra literatura: canciones con fases, mazo de desbloqueo y aprender música de verdad).
 - **Convocatorias hechas** (DISENO §24, `DISENO_CONVOCATORIAS.md`):
   - El Fondo y el concurso del instituto tienen anuncio, ventana y cierre, con carta obligatoria y ventana complementaria.
   - La carta llega sola si cuidas en tu semana a quien puede dártela (decisión del dueño).

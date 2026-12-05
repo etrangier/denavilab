@@ -732,6 +732,11 @@
       "invitacion.costoPesos"
     ]
   },
+  "gustos": {
+    "porMaqueta": 0.25,
+    "tope": 7,
+    "pesoSituacion": 1
+  },
   "convocatorias": {
     "carta": {
       "vinculoMin": 3,
