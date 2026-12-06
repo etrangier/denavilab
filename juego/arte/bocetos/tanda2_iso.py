@@ -398,7 +398,11 @@ def e39(f):
 def e40(f):
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 2, 10, 16)
     CX, CY = acostado_en_cama(im, LADO - 12, 2, 10, 16, yo(q), dz=q['bob'], pano=True); d = ImageDraw.Draw(im)
-    X2, Y2 = iso(1, 12); ukelele(d, X2 - 10, Y2 - 9)       # el ukelele apoyado en el piso contra la pared izquierda
+    # el home studio a lo largo de la pared izquierda: parlante, escritorio con notebook, EP-133 y mezcladora en fila,
+    # parlante al otro extremo y la silla delante
+    parlante(d, 6, 1, 12, 3, 3); escritorio(d, 1, 5, 8, 18, 11)
+    equipo(d, 1, 5, 11, 'notebook'); equipo(d, 2, 12, 11, 'ep133'); equipo(d, 2, 18, 11, 'xenyx')
+    parlante(d, 5, 24, 12, 3, 3); silla(d, 10, 11, mirando='izq')
     zeta(d, CX + 10, CY - 14 + q['fl']); gota(d, CX - 10, CY - 6 - q['fl']); return im
 
 

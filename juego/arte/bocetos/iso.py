@@ -274,8 +274,8 @@ def alfombra(d, x, y, w, h, ox=OX, oy=OY):
 def zapatillas(d, x, y, ox=OX, oy=OY):
     """Un par de zapatillas en el piso, una al lado de la otra."""
     for k in (0, 1):
-        prisma(d, x + k * 2, y, 0, 1, 3, 2, ((70, 70, 84), (36, 36, 46), (52, 52, 64)), ox, oy)
-        X, Y = iso(x + k * 2, y + 2, ox, oy); d.point((X + 1, Y - 2), fill=P['crema'])
+        prisma(d, x + k * 3, y, 0, 2, 4, 2, (P['crema'], (120, 120, 140), (160, 160, 176)), ox, oy)
+        X, Y = iso(x + k * 3 + 1, y + 3, ox, oy); d.point((X, Y - 2), fill=P['coral'])
 
 
 def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
@@ -288,9 +288,9 @@ def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
     afiche(d, 'izq', 3, 22, 6, 14, ox=ox, oy=oy)
     repisa(d, 'izq', 11, 34, 9, ox=ox, oy=oy)
     alfombra(d, 8, 14, 9, 8, ox=ox, oy=oy)                      # al centro de la pieza, antes de los muebles
-    estante(d, 9, 4, ox=ox, oy=oy)                               # contra el muro del fondo, junto a la ventana, donde nadie se para
+    estante(d, 8, 4, ox=ox, oy=oy)                               # contra el muro del fondo, entre el escritorio y la ventana, donde nadie se para
     velador(d, LADO - 3, 0, noche=noche, ox=ox, oy=oy)           # en el rincón derecho, junto a la cabecera de la cama
-    zapatillas(d, LADO - 16, 11, ox=ox, oy=oy)                   # al lado de la cama
+    zapatillas(d, LADO - 15, 12, ox=ox, oy=oy)                   # al lado de la cama
     planta(d, 1, LADO - 5, ox=ox, oy=oy)
     im.info['noche'] = noche
     return im, d
@@ -398,6 +398,7 @@ def silla(d, x, y, mirando='der'):
 
 
 def cama(d, x, y, w=9, h=15, mat=TELA):
+    prisma(d, x, y, 0, w, 1, 14, MADERA_OSC)         # respaldo en la cabecera
     prisma(d, x, y, 0, w, h, 5, MADERA_OSC)
     prisma(d, x, y, 5, w, h, 3, CREMA)
     prisma(d, x, y + 5, 8, w, h - 5, 2, mat)        # frazada
@@ -766,14 +767,12 @@ def manos_tocando(d, sp, X, Y, f=0):
 def cabeza_perfil(sp, pano=False):
     """La cabeza del sprite para alguien acostado boca arriba. La cámara isométrica mira desde arriba, así que a quien está
     boca arriba se le ve la cara de frente (de perfil se vería a alguien de lado): se usa la cabeza frontal del propio
-    sprite con los ojos cerrados, un cuello de piel que entra en la frazada y una leve inclinación hacia la almohada.
-    Con pano, un paño claro cruzado sobre la frente."""
+    sprite con los ojos cerrados, un cuello de piel que entra en la frazada y la cabeza reclinada hacia la almohada."""
     px = sp.load()
     piel = px[12, 13][:3]
     cab = sp.crop((0, 0, 32, 17)).copy()                       # la cabeza hasta el mentón
     d = ImageDraw.Draw(cab)
-    if pano:
-        d.rectangle([10, 6, 21, 7], fill=P['crema'])                  # el paño sobre la frente, sin contorno
+    # (el paño en la frente se probó y el dueño lo quitó: a esta escala era una línea blanca sobre el pelo)
     # el cuello: piel bajo el mentón, con contorno, para que se vea que la cabeza sale de la frazada
     base = Image.new('RGBA', (32, 21), (0, 0, 0, 0))
     base.alpha_composite(cab, (0, 0))
@@ -795,8 +794,7 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     la cabeza va de perfil, boca arriba, apoyada en la almohada, con el cuello saliendo de la frazada.
     Devuelve el centro de la cabeza en pantalla para colgar emotes."""
     d = ImageDraw.Draw(im)
-    r = prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)      # el cuerpo bajo la frazada
-    prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
+    r = prisma(d, x + 2, y + 4, 8, w - 4, h - 5, 4, mat)      # el cuerpo bajo la frazada: un solo bulto, de los hombros a los pies
     (ax, ay), (bx, by) = r['At'], r['Bt']                     # la sábana doblada sobre el borde de la frazada
     d.polygon([(ax, ay), (bx, by), (bx, by + 3), (ax, ay + 3)], fill=P['crema'])
     d.line([(ax, ay + 3), (bx, by + 3)], fill=LINEA)
@@ -804,8 +802,6 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     X, Y = iso(x + w // 2, y + 4)                             # donde empieza la frazada, al centro de la cama
     ox, oy = X - cab.width // 2, Y - 7 - dz - cab.height      # el cuello entra en la frazada; la cabeza, sobre la almohada
     im.alpha_composite(cab, (ox, oy))
-    # un bulto bajo la frazada a la altura del pecho (los brazos van tapados): un poco más alto que el cuerpo
-    prisma(d, x + 2, y + 6, 8, w - 4, 3, 4, mat)
     return ox + cab.width // 2, oy + cab.height // 2
 
 
