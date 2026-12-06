@@ -40,7 +40,7 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
   .ronda { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 2.5em; align-items: start; }
   .ronda .izquierda { position: sticky; top: 1.6em; }
   .ronda.bajo-encabezado .izquierda { top: 5.2em; }
-  .ronda .izquierda .escena img, .ronda .izquierda .escena .sin-imagen { width: min(640px, 100%, calc(100vh - 7em)); left: auto; transform: none; margin: 0 auto; }
+  .ronda .izquierda .escena .marco, .ronda .izquierda .escena .sin-imagen { width: min(640px, 100%, calc(100vh - 7em)); left: auto; transform: none; margin: 0 auto; }
   .ronda .derecha { max-width: 34em; }
   .ronda .derecha .dialogo { margin-left: 0; }
 }
@@ -73,8 +73,12 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .escena { display: block; margin-bottom: .8em; text-align: left; }
 /* La ilustración se sale de la columna de texto hasta su tamaño natural (640 px) o el ancho de la pantalla. */
 /* …pero sin pasar de un 58 % del alto de la ventana (la ilustración es cuadrada), para que el relato empiece sin hacer scroll. */
-.escena img, .escena .sin-imagen { display: block; width: min(640px, 100vw, 58vh); max-width: none; margin: 0 auto .8em; position: relative; left: 50%; transform: translateX(-50%); }
-.escena img { image-rendering: pixelated; }
+.escena .marco, .escena .sin-imagen { display: block; width: min(640px, 100vw, 58vh); max-width: none; margin: 0 auto .8em; position: relative; left: 50%; transform: translateX(-50%); }
+.escena .marco img { display: block; width: 100%; image-rendering: pixelated; }
+/* Emotes del resultado, superpuestos a la escena recién jugada (arte/bocetos/emotes_resultado.py). */
+.escena .marco .emote { position: absolute; top: 6%; right: 7%; width: 11%; height: auto; image-rendering: pixelated; animation: flota 1.6s ease-in-out infinite; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35)); }
+.escena .marco .emote + .emote { right: auto; left: 7%; animation-delay: .4s; }
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
 .escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
 
@@ -501,7 +505,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   });
   function pintarEscena(out, esc) {
     var caja = el('div', 'escena');
-    if (esc.imagen) { var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; caja.appendChild(img); setup.fondoDeImagen(img); }
+    if (esc.imagen) { var marco = el('span', 'marco'); var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; marco.appendChild(img); caja.appendChild(marco); setup.fondoDeImagen(img); }
     else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
     // Sin título ni texto bajo el dibujo (DISENO_ORIENTACION §3): el relato de la situación se escribe desde la escena,
     // así que dos textos competirían. El título queda en el alt y en el catálogo (arte/escenas.json).
@@ -715,6 +719,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
+        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = false;
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -723,7 +728,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    $(pausa).ariaClick(function () { if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
@@ -770,7 +775,25 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     mostrar();
     out.appendChild(caja);
   }
+  // Qué emotes van sobre la escena según cómo salió el trimestre (DISENO_ORIENTACION: no perder el hilo visual).
+  function emotesDelResultado(v) {
+    var lista = [];
+    v.tiradas.forEach(function (t) {
+      if (t.tipo === 'opcion') lista.push({ exito_grande: 'muy_bien', exito: 'bien', fracaso: 'mal', fracaso_grande: 'muy_mal' }[t.resultado]);
+      else if (t.tipo === 'riesgo' && !/sin_evento/.test(t.resultado)) lista.push('roto');
+    });
+    if (!lista.length && State.variables.pausaJugada) lista.push('pausa');
+    return lista.filter(Boolean).slice(0, 2);
+  }
   function pintarResultado(out, v) {
+    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
+    pintarEscena(izq, setup.escena(State.variables.escenaJugada || 'pieza'));
+    var marco = izq.querySelector('.marco');
+    if (marco) emotesDelResultado(v).forEach(function (nombre) {
+      var e = el('img', 'emote'); e.src = setup.ruta('arte/bocetos/vinetas/emotes/' + nombre + '.png'); e.alt = ''; marco.appendChild(e);
+    });
+    out = der;
     var caja = el('div', 'resultado');
     var FRASES = { exito_grande: 'Salió muy bien', exito: 'Salió bien', fracaso: 'No salió', fracaso_grande: 'Salió muy mal' };
     v.tiradas.forEach(function (t) {
@@ -961,7 +984,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
-<div class="ronda"><div class="izquierda"><div class="escena"><<if _esc.imagen>><img @src="setup.ruta(_esc.imagen)" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>></div></div><div class="derecha">
+<div class="ronda"><div class="izquierda"><div class="escena"><<if _esc.imagen>><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="La pieza"></span><<else>><div class="sin-imagen">La pieza</div><</if>></div></div><div class="derecha">
 !Denavi: Life
 Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
 
@@ -982,7 +1005,7 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 
 :: Prólogo
 /* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
-<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
+<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></span></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
 
 Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
 

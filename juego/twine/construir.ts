@@ -74,7 +74,8 @@ writeFileSync(join(BUILD, 'denavi-life.html'), html);
 const escenas = JSON.parse(readFileSync(join(JUEGO, 'arte', 'escenas.json'), 'utf8')) as { escenas: { imagen: string | null; musica: string | null }[] };
 const retratos = JSON.parse(readFileSync(join(JUEGO, 'arte', 'retratos.json'), 'utf8')) as { retratos: { imagen: string }[] };
 let copiados = 0, faltan: string[] = [];
-const rutas = ['arte/bocetos/vinetas/portada.gif', ...escenas.escenas.flatMap((x) => [x.imagen, x.musica]), ...retratos.retratos.map((r) => r.imagen)];  // la portada (pantalla de entrada) también
+const EMOTES = ['bien', 'muy_bien', 'mal', 'muy_mal', 'roto', 'pausa'].map((n) => `arte/bocetos/vinetas/emotes/${n}.png`);  // «Qué pasó»
+const rutas = ['arte/bocetos/vinetas/portada.gif', ...EMOTES, ...escenas.escenas.flatMap((x) => [x.imagen, x.musica]), ...retratos.retratos.map((r) => r.imagen)];  // la portada (pantalla de entrada) también
 for (const ruta of rutas.filter((x): x is string => !!x)) {
   const origen = join(JUEGO, ruta);
   if (!existsSync(origen)) { faltan.push(ruta); continue; }
