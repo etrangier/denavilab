@@ -210,6 +210,13 @@ de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-
 del dueño); el neutro va con Schair, el socio de Concepción; los otros tres y el de
 Alex están en `retratos.json` sin persona. La asignación de las seis mujeres la confirmó el dueño.
 
+### Emotes con contorno (dic. 2026)
+Referencia: hojas de iconos RPG de 16×16 (contorno oscuro de 1 px y un píxel de brillo). Todos los emotes (nota, nota
+chueca, pregunta, exclamación, gota, zeta, rayo, nube, reloj, corazón, moneda) se dibujan con contorno LINEA
+(`_con_contorno` en iso.py) y los principales con un píxel más claro; antes eran glifos de un color y se perdían contra
+los muros (la gota teal sobre el muro azul, la nube gris sobre el gris). Los equipos quedaron como estaban (ya a escala).
+Muestra en `arte/previsualizacion/emotes-muestra.png`.
+
 ### Afinado de animación (dic. 2026)
 Referencia: hojas de ciclo de caminata de 4 cuadros (contacto–paso–contacto–paso, el cuerpo sube 1 px en los de paso).
 - Cuadros casi parejos: `DURACIONES = [400, 400, 250, 400]` (antes 520/380/120/380, y el cuadro corto del pestañeo hacía

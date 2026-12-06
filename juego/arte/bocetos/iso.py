@@ -1061,11 +1061,62 @@ def corazon(d, x, y, c=None):
     d.point((x + 3, y + 5), fill=c)
 
 
-def moneda(d, x, y, tachada=False):
+def _claro(c):
+    return tuple(min(255, int(v * 1.25) + 24) for v in c)
+
+
+def _con_contorno(fn, brillo=None):
+    """Envuelve un emote: lo dibuja ocho veces en LINEA alrededor (contorno de 1 px, como los iconos RPG de 16x16 que
+    sirvieron de referencia) y después en su color; brillo = (dx, dy) de un píxel más claro."""
+    def envuelta(d, x, y, *a, **k):
+        if a:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx or dy: fn(d, x + dx, y + dy, LINEA, *a[1:], **k)
+            fn(d, x, y, *a, **k); c = a[0]
+        else:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx or dy: fn(d, x + dx, y + dy, **dict(k, c=LINEA))
+            fn(d, x, y, **k); c = k.get('c')
+        if brillo and c is not None:
+            d.point((x + brillo[0], y + brillo[1]), fill=_claro(c))
+    envuelta.__name__ = fn.__name__
+    return envuelta
+
+
+def _colores_por_defecto(fn, c):
+    def envuelta(d, x, y, *a, **k):
+        if not a and k.get('c') is None: k['c'] = c
+        return fn(d, x, y, *a, **k)
+    envuelta.__name__ = fn.__name__
+    return envuelta
+
+
+# los emotes con contorno; el color por defecto se resuelve antes para que el brillo sepa de qué color es
+nota = _con_contorno(nota, brillo=(1, 5))
+nota_chueca = _con_contorno(_colores_por_defecto(nota_chueca, P['gris']))
+pregunta = _con_contorno(_colores_por_defecto(pregunta, P['coral']))
+exclamacion = _con_contorno(_colores_por_defecto(exclamacion, P['coral']))
+gota = _con_contorno(gota, brillo=(-1, 1))
+zeta = _con_contorno(zeta)
+rayo = _con_contorno(_colores_por_defecto(rayo, P['amarillo']))
+nube = _con_contorno(_colores_por_defecto(nube, P['gris']), brillo=(2, 1))
+reloj = _con_contorno(_colores_por_defecto(reloj, P['crema']))
+corazon = _con_contorno(_colores_por_defecto(corazon, P['rojo']), brillo=(1, 1))
+
+
+def _moneda_sin_contorno(d, x, y, tachada=False):
     d.ellipse([x, y, x + 5, y + 5], fill=P['amarillo'], outline=P['coral_osc'])
     d.point((x + 2, y + 2), fill=P['coral_osc'])
     if tachada:
         d.line([(x - 1, y + 6), (x + 6, y - 1)], fill=P['rojo'])
+
+
+def moneda(d, x, y, tachada=False):
+    d.ellipse([x - 1, y - 1, x + 6, y + 6], outline=LINEA)
+    _moneda_sin_contorno(d, x, y, tachada)
+    d.point((x + 1, y + 1), fill=_claro(P['amarillo']))
 
 
 def viento(d, X, Y, f=0, n=3):
