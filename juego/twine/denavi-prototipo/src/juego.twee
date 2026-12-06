@@ -6,7 +6,7 @@ Denavi: Life
   "ifid": "7B2E6D3A-1C7E-4F4B-9B6D-0DE1AB100001",
   "format": "SugarCube",
   "format-version": "2.37.3",
-  "start": "Inicio",
+  "start": "Portada",
   "zoom": 0.6
 }
 
@@ -39,6 +39,16 @@ input:focus, select:focus { outline: none; border-bottom-color: var(--enlace); }
 button.sc, .boton { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .35em 1em; font: inherit; cursor: pointer; }
 button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
 .nota { color: var(--suave); font-size: .85em; }
+
+/* Portada: pantalla de entrada (decisión del dueño, dic. 2026): la ilustración unos segundos con el título encima,
+   y pasa sola a Inicio; un clic la salta. El título en Pixelify, inclinado apenas, como letra a mano pixelada. */
+.portada { position: relative; max-width: 400px; margin: 0 auto; cursor: pointer; }
+.portada img { display: block; width: 100%; image-rendering: pixelated; }
+.portada .titulo { position: absolute; left: 6%; top: 6%; margin: 0; font-family: var(--pixel); font-weight: 700; font-size: 2.6em; line-height: 1; color: #f4eac8; transform: skewX(-6deg); text-shadow: 2px 2px 0 #141c2b, 3px 3px 0 #141c2b, 0 0 12px rgba(20,28,43,.6); }
+.portada .creditos { position: absolute; left: 6%; right: 4%; bottom: 5%; margin: 0; font-family: var(--pixel); font-size: .72em; line-height: 1.35; color: #ece2c4; text-shadow: 1px 1px 0 #141c2b, 0 0 8px rgba(20,28,43,.8); }
+.portada .aviso { text-align: center; margin-top: .8em; }
+@keyframes portada-entra { from { opacity: 0; } to { opacity: 1; } }
+.portada { animation: portada-entra 1.2s ease-out; }
 
 /* Escena */
 .escena { display: block; margin-bottom: 1.4em; text-align: left; }
@@ -780,6 +790,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 :: StoryCaption
 <<if $partida>><span class="semilla">Mundo: <<= $partida.semilla>> · <<= $partida.jugadas.length>> trimestres</span><</if>>
 
+:: Portada
+<<run SimpleAudio.stop()>><div class="portada" onclick="SugarCube.Engine.play('Inicio')"><img @src="setup.ruta('arte/bocetos/vinetas/portada.gif')" alt="Portada: alguien de espaldas en una orilla de piedras, mirando el lago al atardecer"><h1 class="titulo">Denavi: Life</h1><p class="creditos">Escrito y programado por Rolando Chaparro Gehren<br>Música original de Rolando Chaparro Gehren<br>Versión prototipo en desarrollo · diciembre 2026</p></div><p class="nota aviso">Cargando… (toca la imagen para entrar)</p><<timed 5s>><<goto "Inicio">><</timed>>
+
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
 <div class="escena"><<if _esc.imagen>><img @src="setup.ruta(_esc.imagen)" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
@@ -793,7 +806,7 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 
 :: Créditos
 !!Créditos y licencias
-''Denavi: Life'' es un prototipo en desarrollo. Diseño, textos, arte («Noche austral») y motor: el autor del proyecto. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
+''Denavi: Life'' es un prototipo en desarrollo (diciembre 2026). Escrito y programado por Rolando Chaparro Gehren; música original de Rolando Chaparro Gehren. Diseño, textos, arte («Noche austral») y motor: el mismo autor. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
 
 * Motor de historia: [[SugarCube 2.37.3|https://www.motoslave.net/sugarcube/2/]] © Thomas Michael Edwards, licencia BSD-2-Clause.
 * Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`); [[Pixelify Sans|https://github.com/eifetx/Pixelify-Sans]] © 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1 (`twine/fuentes/OFL-pixelify-sans.txt`).

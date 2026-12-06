@@ -210,6 +210,15 @@ de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-
 del dueño); el neutro va con Schair, el socio de Concepción; los otros tres y el de
 Alex están en `retratos.json` sin persona. La asignación de las seis mujeres la confirmó el dueño.
 
+### Portada (dic. 2026)
+`arte/bocetos/portada.py` dibuja la pantalla de entrada a partir de una imagen de referencia del dueño: alguien de
+espaldas en una orilla de piedras al atardecer mirando un lago con el reflejo del sol, cerro nevado a la izquierda (nieve
+que sigue el pico con borde dentado, líneas de cresta), lomas a la derecha, luna chica arriba y pájaros. Misma paleta y
+protagonista (`pose_de_espaldas`), cuatro cuadros (agua, pájaros, respiración). Salida `vinetas/portada.gif` sin texto:
+el título «Denavi: Life» y la autoría los pone el pasaje `Portada` con CSS (Pixelify inclinada, sombra dura), se ve
+unos segundos y pasa sola a `Inicio`; la autoría también queda en `Créditos`. `previsualizacion/portada.png` es un
+cuadro con el texto pegado, para compartir.
+
 ### Emotes con contorno (dic. 2026)
 Referencia: hojas de iconos RPG de 16×16 (contorno oscuro de 1 px y un píxel de brillo). Todos los emotes (nota, nota
 chueca, pregunta, exclamación, gota, zeta, rayo, nube, reloj, corazón, moneda) se dibujan con contorno LINEA
