@@ -46,7 +46,9 @@ button.sc, .boton { background: transparent; color: var(--enlace); border: 1px s
 button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
 .nota { color: var(--suave); font-size: .85em; }
 .botones button { margin: .4em .6em .4em 0; }
-#ui-bar, #ui-bar-toggle { display: none; }
+/* Sin la barra lateral de SugarCube: se destruye en el script y además se oculta por CSS por si un formato viejo la pinta. */
+#ui-bar, #ui-bar-toggle, #ui-bar-tray, #ui-bar-history { display: none !important; }
+#story { margin-left: auto !important; }
 
 /* Portada: pantalla de entrada (decisión del dueño, dic. 2026): la ilustración unos segundos con el título encima,
    y pasa sola a Inicio; un clic la salta. El título en Pixelify, inclinado apenas, como letra a mano pixelada. */
@@ -60,7 +62,8 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
 /* Escena */
 .escena { display: block; margin-bottom: 1.4em; text-align: left; }
-.escena img, .escena .sin-imagen { display: block; width: 100%; max-width: 100%; margin: 0 auto 1em; }
+/* La ilustración se sale de la columna de texto hasta su tamaño natural (640 px) o el ancho de la pantalla. */
+.escena img, .escena .sin-imagen { display: block; width: min(640px, 100vw); max-width: none; margin: 0 auto 1em; position: relative; left: 50%; transform: translateX(-50%); }
 .escena img { image-rendering: pixelated; }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
 .escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
@@ -88,11 +91,19 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .hud .falta { color: var(--rojo); }
 
 /* Cabecera mínima y menú */
-.cabecera { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; color: var(--suave); font-size: .9em; padding: .8em 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.encabezado { margin: -1.2em 0 1em; font-size: .78em; opacity: .8; transition: opacity .25s; }
+.encabezado:hover { opacity: 1; }
+.cabecera { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; color: var(--suave); padding: .5em 0; border-bottom: 1px solid var(--borde); }
+.cabecera > span, .cabecera .etapa { display: inline-flex; align-items: center; gap: .45em; }
+.cabecera > span:hover, .cabecera .etapa:hover { color: var(--texto); }
+.icono { width: 1em; height: 1em; fill: currentColor; shape-rendering: crispEdges; flex: 0 0 auto; vertical-align: -.12em; }
+.menu .item .icono { margin-right: .4em; }
+html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e6b63; --borde: rgba(0, 0, 0, .25); }
 .cabecera .puntaje b { color: var(--texto); font-weight: 400; }
-.cabecera .progreso { flex: 1 1 14em; display: flex; flex-direction: column; gap: .3em; min-width: 12em; }
-.menu { display: flex; flex-wrap: wrap; gap: .2em 1.2em; font-size: .85em; margin: .6em 0 1.6em; }
-.menu .item { color: var(--suave); border-bottom: 1px solid transparent; }
+.cabecera .progreso { flex: 1 1 auto; display: flex; flex-direction: column; gap: .3em; min-width: 0; }
+.cabecera .etapa { white-space: nowrap; }
+.menu { display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin: .5em 0 0; }
+.menu .item { color: var(--suave); border-bottom: 1px solid transparent; display: inline-flex; align-items: center; padding: .15em 0; }
 .menu .item:hover { color: var(--enlace); border-bottom-color: var(--enlace); }
 #ui-dialog.denavi #ui-dialog-body { font-family: Lato, system-ui, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
 #ui-dialog.denavi #ui-dialog-titlebar { background: var(--panel); color: var(--suave); }
@@ -183,7 +194,6 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .inicio label.arquetipo:first-of-type { border-top: 1px solid var(--borde); }
 .inicio input[type=text] { width: 9em; }
 .fin h2 { color: var(--ambar); }
-#story-caption .semilla { color: var(--suave); font-size: .85em; }
 
 :: Puente [script]
 /* El puente entre SugarCube y el motor. El motor (twine/build/denavi.js, armado por twine/construir.ts) va pegado
@@ -221,6 +231,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   /* Sin la barra lateral de SugarCube (decisión del dueño, dic. 2026): guardar, cargar y reiniciar viven en el
      menú «Partida» de la pantalla de ronda. Y los textos del diálogo de guardado en español. */
   try { UIBar.destroy(); } catch (e) { /* ya no estaba */ }
+  $(document).one(':storyready', function () { try { UIBar.destroy(); } catch (e) { /* ya no estaba */ } });
   Object.assign(l10nStrings, {
     textIdentity: 'juego', textAbort: 'Cancelar', textAborting: 'Cancelando', textCancel: 'Cancelar', textClear: 'Borrar',
     textClose: 'Cerrar', textDelete: 'Borrar', textExport: 'Exportar', textImport: 'Importar', textLoad: 'Cargar',
@@ -456,6 +467,8 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
         raiz.style.setProperty('--fondo', 'rgb(' + abajo.join(', ') + ')');
         raiz.style.setProperty('--cielo', 'rgb(' + arriba.join(', ') + ')');
         raiz.classList.toggle('claro', luz > 0.42);
+        var luzCielo = (0.2126 * arriba[0] + 0.7152 * arriba[1] + 0.0722 * arriba[2]) / 255;
+        raiz.classList.toggle('cielo-claro', luzCielo > 0.42);
         setup._imagenDeFondo = img;
         altura();
       } catch (e) { /* lienzo manchado (file://) u otra cosa: se queda el fondo por defecto */ }
@@ -473,7 +486,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     if (document.querySelector('#passages .portada')) {
       var raiz = document.documentElement;
       ['--fondo', '--cielo', '--alto-cielo'].forEach(function (v) { raiz.style.removeProperty(v); });
-      raiz.classList.remove('claro'); setup._imagenDeFondo = null;
+      raiz.classList.remove('claro'); raiz.classList.remove('cielo-claro'); setup._imagenDeFondo = null;
     }
   });
   function pintarEscena(out, esc) {
@@ -529,11 +542,11 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
   function cabecera(out, v) {
     var c = el('div', 'cabecera');
-    c.appendChild(el('span', 'fecha', 'Trimestre ' + v.ronda + ' · ' + v.periodo));
-    c.appendChild(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"));
+    c.appendChild(conIcono(el('span', 'fecha', 'Trimestre ' + v.ronda + ' · ' + v.periodo), 'fecha'));
+    c.appendChild(conIcono(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"), 'puntaje'));
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
-    prog.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10'));
+    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10')); prog.appendChild(conIcono(linea, 'progreso'));
     var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(100 * Math.min(1, (v.ronda - 1) / RONDAS)) + '%'; b.appendChild(f); prog.appendChild(b);
     c.appendChild(prog);
     out.appendChild(c);
@@ -546,18 +559,44 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     if (Dialog.create) Dialog.create(titulo, 'denavi').append(cont).open();
     else { Dialog.setup(titulo, 'denavi'); Dialog.append(cont); Dialog.open(); }
   }
+  // Iconos de 9x9 píxeles en el color del texto (DISENO_ORIENTACION, pedido del dueño: encabezado chico con iconos).
+  var ICONOS = {
+    fecha:    ['.#######.', '#########', '#.......#', '#.##.##.#', '#.......#', '#.##.##.#', '#.......#', '#########', '.........'],
+    puntaje:  ['....#....', '...###...', '...###...', '#########', '.#######.', '..#####..', '..##.##..', '.##...##.', '.........'],
+    progreso: ['.#.......', '.#######.', '.#..#####', '.#######.', '.#.......', '.#.......', '.#.......', '.#.......', '.#.......'],
+    estado:   ['.........', '.##...##.', '#..#.#..#', '#...#...#', '#.......#', '.#.....#.', '..#...#..', '...#.#...', '....#....'],
+    semana:   ['.#######.', '#########', '#.......#', '#.##.#..#', '#.......#', '#.#..##.#', '#.......#', '#########', '.........'],
+    detalle:  ['..#####..', '.#.....#.', '#.......#', '#.......#', '#.......#', '.#.....#.', '..#####.#', '.......##', '........#'],
+    desafio:  ['..#####..', '.#.....#.', '#.....#..', '.....#...', '....#....', '....#....', '.........', '....#....', '.........'],
+    maquetas: ['....##...', '....#.#..', '....#..#.', '....#....', '....#....', '..###....', '.####....', '.####....', '..##.....'],
+    partida:  ['########.', '#.####.##', '#.####..#', '#.......#', '#.......#', '#.#####.#', '#.#...#.#', '#.#...#.#', '#########'],
+    creditos: ['..#####..', '.#.....#.', '#..###..#', '#....#..#', '#...#...#', '#...#...#', '.#.....#.', '..#####..', '....#....']
+  };
+  function icono(nombre) {
+    var filas = ICONOS[nombre]; if (!filas) return null;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 9 9'); svg.setAttribute('class', 'icono'); svg.setAttribute('aria-hidden', 'true');
+    filas.forEach(function (fila, y) {
+      for (var x = 0; x < fila.length; x++) if (fila[x] === '#') {
+        var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 1); r.setAttribute('height', 1); svg.appendChild(r);
+      }
+    });
+    return svg;
+  }
+  function conIcono(nodo, nombre) { var i = icono(nombre); if (i) nodo.insertBefore(i, nodo.firstChild); return nodo; }
   function menu(out, v) {
     var m = el('nav', 'menu');
-    function item(texto, accion) {
-      var a = el('a', 'item', texto); a.href = 'javascript:void 0';
+    function item(texto, accion, ico) {
+      var a = el('a', 'item', texto); a.href = 'javascript:void 0'; conIcono(a, ico);
       a.addEventListener('click', function (ev) { ev.preventDefault(); accion(); });
       m.appendChild(a);
     }
-    item('Estado', function () { dialogo('Estado', function (d) { pintarHud(d, v); pintarCaja(d, v); }); });
-    item('Mi semana' + (State.variables.planPendiente ? ' •' : ''), function () { Engine.play('Semana'); });
-    item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); });
-    if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); });
-    if (State.variables.denavilab) item('Maquetas', function () { dialogo('Maquetas de DenaviLab', function (d) { pintarMaquetas(d, v); }); });
+    item('Estado', function () { dialogo('Estado', function (d) { pintarHud(d, v); pintarCaja(d, v); }); }, 'estado');
+    item('Mi semana' + (State.variables.planPendiente ? ' •' : ''), function () { Engine.play('Semana'); }, 'semana');
+    item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); }, 'detalle');
+    if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); }, 'desafio');
+    if (State.variables.denavilab) item('Maquetas', function () { dialogo('Maquetas de DenaviLab', function (d) { pintarMaquetas(d, v); }); }, 'maquetas');
     item('Partida', function () {
       dialogo('Partida', function (d) {
         d.appendChild(el('p', 'nota', 'La partida se guarda sola en este navegador después de cada decisión. Aquí puedes guardarla en una casilla o en un archivo, cargar otra, o empezar de nuevo.'));
@@ -566,8 +605,8 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
         var b2 = el('button', 'sc', 'Reiniciar'); b2.addEventListener('click', function () { Dialog.close(); UI.restart(); }); fila.appendChild(b2);
         d.appendChild(fila);
       });
-    });
-    item('Créditos', function () { Engine.play('Créditos'); });
+    }, 'partida');
+    item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
     out.appendChild(m);
   }
   function pintarCaja(out, v) {
@@ -633,9 +672,12 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   function pintarRonda(out, v) {
     var s = v.situacion;
     if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    // Encabezado y menú arriba de la ilustración, chicos (pedido del dueño, 2026-12-06).
+    var enc = el('header', 'encabezado');
+    cabecera(enc, v);
+    menu(enc, v);
+    out.appendChild(enc);
     pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
-    cabecera(out, v);
-    menu(out, v);
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -899,9 +941,6 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
   setup.html = { get version() { return D && D.version; } };
 })();
-
-:: StoryCaption
-<<if $partida>><span class="semilla">Mundo: <<= $partida.semilla>> · <<= $partida.jugadas.length>> trimestres</span><</if>>
 
 :: Portada
 <<run SimpleAudio.stop()>><div class="portada" onclick="SugarCube.Engine.play('Inicio')"><img @src="setup.ruta('arte/bocetos/vinetas/portada.gif')" alt="Portada: alguien de espaldas en una orilla de piedras, mirando el lago al atardecer"><h1 class="titulo">Denavi: Life</h1><p class="creditos">Escrito y programado por Rolando Chaparro Gehren<br>Música original de Rolando Chaparro Gehren<br>Versión prototipo en desarrollo · diciembre 2026</p></div><p class="nota aviso">Cargando… (toca la imagen para entrar)</p><<timed 5s>><<goto "Inicio">><</timed>>
