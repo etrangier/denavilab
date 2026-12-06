@@ -23,7 +23,7 @@ def yo(q, *mods):
 # cuadro de diálogo). En las escenas de VARIANTES el acompañante genérico (rol) se reemplaza por el personaje con
 # sprite propio que diga ACOMPANANTE, y la escena se guarda además como escena_NN--<personaje>.gif.
 VARIANTES = {'escena_16': 'musico', 'escena_26': 'barman', 'escena_30': 'amiga', 'escena_34': 'amiga', 'escena_35': 'amiga',
-             'escena_36': 'amiga', 'escena_44': 'mayor', 'escena_49': 'mayor', 'escena_66': 'musico'}
+             'escena_36': 'amiga', 'escena_44': 'mayor', 'escena_49': 'mayor', 'escena_66': 'musico', 'escena_70': 'amiga'}
 PERSONAJES_CON_SPRITE = ['pelirroja', 'morena', 'rizada', 'rubia', 'molly', 'alejandra', 'schair']
 ACOMPANANTE = {'rol': None, 'quien': None}
 
@@ -402,15 +402,41 @@ def e37(f):
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); nube(d, cx - 10, cy - 24 - q['fl'], P['crema_osc']); return im
 
 
+def copa(d, X, Y):
+    """Una copa en la mano: pie, tallo y cuerpo claro con el vino adentro. (X, Y) es la base del pie."""
+    d.line([(X - 1, Y), (X + 1, Y)], fill=P['plata'])
+    d.point((X, Y - 1), fill=P['plata'])
+    d.rectangle([X - 1, Y - 4, X + 1, Y - 2], fill=P['crema'], outline=None)
+    d.rectangle([X - 1, Y - 3, X + 1, Y - 2], fill=(150, 50, 70))
+
+
+def picoteo(d, x, y):
+    """Mesita baja con cosas para picar: platos, un bol y una botella."""
+    escritorio(d, x, y, 5, 4, 8)
+    X, Y = iso(x + 1, y + 1); Y -= 8
+    d.ellipse([X - 1, Y - 1, X + 4, Y + 1], fill=P['crema'], outline=P['gris'])          # plato
+    d.ellipse([X + 6, Y - 1, X + 10, Y + 2], fill=(190, 120, 60), outline=LINEA)        # bol con papas
+    d.point((X + 7, Y - 1), fill=P['amarillo']); d.point((X + 9, Y), fill=P['amarillo'])
+    d.ellipse([X + 1, Y + 3, X + 5, Y + 5], fill=P['verde'], outline=P['gris'])          # plato con aceitunas
+    d.rectangle([X + 11, Y - 5, X + 12, Y + 1], fill=(40, 90, 60), outline=LINEA)       # botella
+    d.point((X + 11, Y - 6), fill=LINEA)
+
+
 def e38(f):
+    # Carrete en casa de un amigo (pedido del dueño, 2026-12-06): el protagonista poniendo música en una mesita con la
+    # tornamesa, los demás con una copa en la mano, y una mesita baja con picoteo.
     q = cuadro(f); q['f'] = f; im, d = bar(f); meson(d, 2, 2, 12, 4, 12)
-    gente = (('yo', 12, 14), ('amiga', 18, 10), ('musico', 20, 18), ('publico2', 12, 22))
+    d, X0, Y0, _ = al_escritorio(im, q, 20, 7, w=7, h=6, alt=10, equipos=[('tornamesa', 0, 0)])
+    picoteo(d, 12, 22)   # la mesita del picoteo al centro, y la gente alrededor
+    gente = (('amiga', 7, 18), ('musico', 22, 18), ('publico2', 23, 27))
     for k, (quien, x, y) in enumerate(gente):
-        sp = yo(q) if quien == 'yo' else otro(quien, q if k % 2 else None)
-        poner(im, sp, x, y, dz=0)
+        sp = otro(quien, q if k % 2 else None)
+        X, Y = poner(im, sp, x, y, dz=0); d = ImageDraw.Draw(im)
+        copa(d, X + 7, Y - 8)
     d = ImageDraw.Draw(im)
+    ex, ey = cabeza(X0, Y0)
     for k, c in enumerate((P['teal'], P['coral'], P['verde'], P['amarillo'], P['rojo'])):
-        X, Y = iso(10 + k * 3, 10 + (k % 2) * 6); nota(d, X - 2, Y - 48 + ((k + f) % 3) * 2, c)
+        nota(d, ex - 14 + k * 7, ey - 6 + ((k + f) % 3) * 3, c)
     return im
 
 
