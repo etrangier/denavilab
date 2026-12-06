@@ -159,6 +159,14 @@ detrás de la tarima** (`telon`, granate con pliegues) que separa el escenario d
 tarima iluminado**; **repisas de botellas** en el muro del bar (`botellas`, en todos los `bar()`); parlantes a ambos lados
 y luces desde arriba (ya estaban).
 
+### Exteriores y pose de espaldas (afinado del 6 de diciembre de 2026, con referencias)
+Referencias miradas: plazas y calles isométricas en pixel art, y hojas de sprites con vista de espaldas. `exterior()`:
+el suelo es continuo (pasto hasta abajo, o mar) y la losa de vereda va encima, en vez de flotar sobre el cielo; los
+cerros llevan nieve en las cumbres; de día hay dos árboles de dos tonos y dos arbustos detrás de la losa (`arbol`,
+`arbusto`, se apagan con `arboles=False`); de noche luna y estrellas; las bandas del cielo se derivan del color de
+cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: la cabeza es todo pelo
+con un brillo arriba y la nuca más oscura, y entre el pelo y el cuello asoma piel, como en las hojas de sprites.
+
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
 partir de las caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png`, `caras-2.png` y `caras-3-schair.png`):

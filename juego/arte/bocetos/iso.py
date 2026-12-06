@@ -361,21 +361,50 @@ def tienda(f=0):
     return im, d
 
 
-def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False):
-    """Sin muros: cielo, una franja de mar o cerros al fondo, y una losa de vereda."""
-    im, d = lienzo(cielo or (NOCHE if noche else P['cielo_dia']))
+def arbol(d, x, y, noche=False, alto=10, ox=OX, oy=OY):
+    """Árbol chico de dos tonos (referencias de plazas isométricas): tronco y copa redonda con brillo arriba."""
+    X, Y = iso(x, y, ox, oy)
+    d.rectangle([X - 1, Y - alto, X + 1, Y], fill=(70, 46, 34), outline=LINEA)
+    claro, osc = ((82, 120, 90), (44, 70, 52)) if not noche else ((40, 62, 48), (22, 36, 28))
+    d.ellipse([X - 8, Y - alto - 12, X + 8, Y - alto + 2], fill=osc, outline=LINEA)
+    d.ellipse([X - 6, Y - alto - 12, X + 4, Y - alto - 5], fill=claro)
+
+
+def arbusto(d, x, y, noche=False, ox=OX, oy=OY):
+    X, Y = iso(x, y, ox, oy)
+    claro, osc = ((82, 120, 90), (44, 70, 52)) if not noche else ((40, 62, 48), (22, 36, 28))
+    d.ellipse([X - 5, Y - 5, X + 5, Y + 1], fill=osc, outline=LINEA)
+    d.ellipse([X - 3, Y - 5, X + 2, Y - 2], fill=claro)
+
+
+def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False, arboles=True):
+    """Sin muros: cielo con bandas, mar o cerros nevados al fondo, suelo continuo (pasto, o mar) y una losa de vereda
+    encima; de día árboles y arbustos detrás de la losa, de noche luna y estrellas."""
+    cielo = cielo or (NOCHE if noche else P['cielo_dia'])
+    im, d = lienzo(cielo)
+    if noche and not lluvia:
+        for k in range(14):
+            d.point(((k * 37 + 11) % N, (k * 23 + 5) % 40), fill=(150, 160, 190) if (k + f) % 4 else (90, 100, 130))
+        d.ellipse([128, 14, 138, 24], fill=(226, 222, 200)); d.ellipse([131, 12, 140, 21], fill=cielo)
     if not noche:
-        for k, c in enumerate(((66, 100, 132), (58, 90, 122), (50, 80, 112))):
-            d.rectangle([0, 20 + k * 8, N, 28 + k * 8], fill=c)
+        for k, m in enumerate((0.9, 0.82, 0.74)):
+            d.rectangle([0, 20 + k * 8, N, 28 + k * 8], fill=tuple(int(c * m) for c in cielo))
     if mar:
-        d.rectangle([0, 44, N, 96], fill=P['mar'])
-        for k in range(8):
+        d.rectangle([0, 44, N, N], fill=P['mar'] if not noche else (20, 34, 56))
+        for k in range(10):
             x = (k * 23 + f * 3) % N
-            y = 50 + (k * 7) % 40
-            d.line([(x, y), (x + 5, y)], fill=P['mar_claro'])
+            y = 50 + (k * 11) % 90
+            d.line([(x, y), (x + 5, y)], fill=P['mar_claro'] if not noche else (50, 74, 110))
     else:
-        # cerros
-        d.polygon([(0, 60), (40, 38), (80, 56), (120, 34), (N, 54), (N, 70), (0, 70)], fill=(40, 58, 70) if not noche else (18, 24, 36))
+        # cerros con nieve en las cumbres, y pasto hasta abajo
+        cerro = (40, 58, 70) if not noche else (18, 24, 36)
+        d.polygon([(0, 60), (40, 38), (80, 56), (120, 34), (N, 54), (N, 70), (0, 70)], fill=cerro)
+        nieve = (200, 206, 214) if not noche else (70, 80, 100)
+        d.polygon([(35, 41), (40, 38), (45, 41)], fill=nieve); d.polygon([(114, 37), (120, 34), (126, 37)], fill=nieve)
+        d.rectangle([0, 70, N, N], fill=(48, 74, 56) if not noche else (20, 32, 30))
+        if arboles:
+            arbol(d, -3, 6, noche); arbol(d, 23, -4, noche, alto=8)
+            arbusto(d, -2, 14, noche); arbusto(d, 30, -2, noche)
     a, b = suelo or (P['vereda'], P['vereda_b'])
     piso(d, a=a, b=b, baldosa=5)
     if lluvia:
@@ -750,17 +779,26 @@ def _pierna(d, c, x0, y0, largo, zapato=True):
 
 
 def pose_de_espaldas(sp):
-    """De espaldas (el público mira al escenario, como en las referencias): la cara se cubre con el pelo, más oscuro abajo
-    en la nuca; el cuerpo queda igual, que a esta escala se lee lo mismo por delante que por detrás."""
+    """De espaldas (el público mira al escenario). Convención de las hojas de sprites de referencia: la cabeza es todo
+    pelo, con un brillo arriba y la nuca más oscura, y entre el pelo y el cuello asoma un poco de piel; el cuerpo queda
+    igual, que a esta escala se lee lo mismo por delante que por detrás."""
     s = sp.copy(); px = s.load()
     from collections import Counter
     cuenta = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if px[x, y][3] and px[x, y][:3] != TRAZO)
     pelo = cuenta.most_common(1)[0][0] if cuenta else (80, 60, 70)
-    nuca = tuple(int(c * 0.78) for c in pelo)
+    brillo = tuple(min(255, int(c * 1.18) + 6) for c in pelo)
+    nuca = tuple(int(c * 0.76) for c in pelo)
+    piel = _colores(s)['piel']
     for y in range(5, 17):
         for x in range(32):
             if px[x, y][3] and px[x, y][:3] != TRAZO:
-                px[x, y] = (nuca if y >= 12 else pelo) + (255,)
+                if y >= 15 and 14 <= x <= 18:
+                    c = piel                                  # la nuca de piel entre el pelo y el cuello
+                elif y <= 7 and 11 <= x <= 20:
+                    c = brillo                                # brillo arriba
+                else:
+                    c = nuca if y >= 13 else pelo
+                px[x, y] = c + (255,)
     return s
 
 
