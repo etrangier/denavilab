@@ -511,7 +511,9 @@ Lecturas:
   nombre y rol de quien habla y, si tiene retrato (`arte/retratos.json`), su cara adaptada a píxel a la izquierda. Sin
   retrato, el recuadro sale igual, solo con el nombre. Asignación propuesta, a confirmar por el dueño: Rosario Almonacid →
   molly, Valentina Oyarzo → alejandra, Francisca Soto → pelirroja, Carolina Bahamonde → morena, Teresa Aguilar → rizada,
-  Paula Henríquez → rubia.
+  Paula Henríquez → rubia. **Confirmada por el dueño** («Usar la propuesta», 6 de diciembre de 2026). Schair, el socio
+  del dúo, lleva su retrato neutro en las dos personas que hoy cumplen ese papel (Matías Arancibia en `provisional.json`
+  y «Tu amigo de Concepción» en `escalera.json`); sus otras expresiones esperan una regla que las use.
 - Personajes básicos (decisión del dueño, 6 de diciembre de 2026, todavía sin aplicar a los datos): «Alex (protagonista,
   profesor de Historia y músico aficionado, hoy residiendo en Porvenir, Magallanes), Schair (socio original del dúo Denavi
   que ambos tienen juntos y empezaron en Concepción), Alejandra, novia inicial de Alex. El resto de personajes no tiene
@@ -523,8 +525,8 @@ Lecturas:
   (`alex`) y retrato; pero **el sprite del protagonista en las escenas sigue siendo el original** («el sprite de Alex
   dejarlo como estaba antes con el protagonista»). Pendiente de resolver con el dueño antes de tocar `datos/situaciones`
   y el perfil: que Alex sea profesor de Historia cambia el trabajo del perfil (§14 lo tiene como administrativo y §4b
-  acota los trabajos del juego); si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja); y qué
-  personas de las situaciones son Molly, Alejandra y Schair (o si se renombran con la lista de nombres).
+  acota los trabajos del juego); si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja); y si
+  las personas se renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y Valentina).
 
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 
