@@ -210,6 +210,15 @@ de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-
 del dueño); el neutro va con Schair, el socio de Concepción; los otros tres y el de
 Alex están en `retratos.json` sin persona. La asignación de las seis mujeres la confirmó el dueño.
 
+### Afinado de animación (dic. 2026)
+Referencia: hojas de ciclo de caminata de 4 cuadros (contacto–paso–contacto–paso, el cuerpo sube 1 px en los de paso).
+- Cuadros casi parejos: `DURACIONES = [400, 400, 250, 400]` (antes 520/380/120/380, y el cuadro corto del pestañeo hacía
+  tartamudear los ciclos de manos, baile y caminata). El pestañeo sigue en el cuadro 2.
+- El emote flota 2 px en onda (`fl` = 0, −1, −2, −1) en vez de 1 px.
+- Caminata: el personaje oscila en el lugar (`dx` −1, 0, 1, 0) y sube 1 px en los cuadros de paso en vez de avanzar 1 px
+  por cuadro y saltar 3 px al cerrar el ciclo.
+- Canto (`pose_cantando(sp, f)`): la boca abre y cierra cuadro por medio.
+
 ## Reglas para que se vea unificado
 - Escala por el cuerpo, no por la cabeza: hombros ~12 px ≈ 45 cm (~27 px por metro). Medidas reales en
   `datos/equipos/fichas.json` (dato "Medidas", con fuente): EP-133 240×176 mm → 7×5 px; D1 270×130 → 8×4;

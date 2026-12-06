@@ -204,7 +204,7 @@ def e18(f):
 def e19(f):
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17)
     prisma(d, 0, 14, 14, 1, 7, 9, CREMA)  # la almohada contra el muro, a la altura de la boca
-    X, Y = poner(im, pose_cantando(yo(q)), 5, 14, dz=0); d = ImageDraw.Draw(im)
+    X, Y = poner(im, pose_cantando(yo(q), f), 5, 14, dz=0); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); gota(d, ex + 12, ey + 10 - q['fl']); return im
 
 

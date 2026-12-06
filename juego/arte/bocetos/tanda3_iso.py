@@ -80,7 +80,8 @@ def gente(im, q, lista):
         if im.info.get('escenario') and modo != 'camina' and quien not in ('yo', 'barman'):
             sp = pose_de_espaldas(sp)                                  # todo el público mira al escenario (decisión del dueño)
         if modo == 'baila': sp = pose_bailando(sp, (q['f'] + k) // 2)
-        if modo == 'camina': sp = pose_caminando(sp, q['f'] + k); dx = ((q['f'] + k) % 4) - 2
+        if modo == 'camina':                                             # oscila en el lugar y rebota en los cuadros de paso
+            sp = pose_caminando(sp, q['f'] + k); dx = (-1, 0, 1, 0)[(q['f'] + k) % 4]; dz = (0, 1, 0, 1)[(q['f'] + k) % 4]
         X, Y = poner(im, sp, x, y, dz=dz, dx=dx)
         salida.append((k, quien, X, Y - dz))
     return [(quien, X, Y) for _, quien, X, Y in sorted(salida)]

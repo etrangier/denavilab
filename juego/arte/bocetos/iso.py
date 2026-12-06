@@ -846,7 +846,9 @@ def pose_sentado(sp):
 
 
 def pose_caminando(sp, paso=0):
-    """Caminando: una pierna adelante (entera) y la otra atrás (más corta), brazos que se cruzan al revés."""
+    """Caminando: una pierna adelante (entera) y la otra atrás (más corta), brazos que se cruzan al revés. Quien la usa
+    debe oscilar en el lugar (dx -1, 0, 1, 0) y subir 1 px en los cuadros de paso (dz 0, 1, 0, 1): en un ciclo de 4
+    cuadros no se puede avanzar sin saltar al volver al primero (convención de las hojas de ciclo de caminata)."""
     s = sp.copy(); c = _colores(s); d = ImageDraw.Draw(s)
     _borrar(s, (0, 27, 32, 32))
     if paso % 2 == 0:
@@ -877,9 +879,9 @@ def pose_bailando(sp, tiempo=0):
     return s
 
 
-def pose_cantando(sp):
-    """Cantando: boca abierta y el micrófono en la mano, a la altura de la boca."""
-    s = boca_abierta(sp); c = _colores(s); d = ImageDraw.Draw(s)
+def pose_cantando(sp, f=0):
+    """Cantando: la boca abre y cierra cuadro por medio, y el micrófono en la mano, a la altura de la boca."""
+    s = boca_abierta(sp) if f % 2 == 0 else sp.copy(); c = _colores(s); d = ImageDraw.Draw(s)
     d.rectangle([22, 17, 23, 22], fill=c['manga'])                 # el antebrazo sube por fuera del torso
     d.rectangle([22, 14, 24, 16], fill=c['piel'], outline=None)   # la mano
     d.rectangle([20, 12, 21, 14], fill=P['gris'], outline=TRAZO)  # la cabeza del micrófono, frente a la boca
@@ -1074,12 +1076,13 @@ def viento(d, X, Y, f=0, n=3):
 
 
 # ---------- animación ----------
-DURACIONES = [520, 380, 120, 380]
+# cuadros casi parejos: los ciclos (caminar, bailar, manos, emote) no tartamudean; el 2 es el pestañeo, un poco más corto
+DURACIONES = [400, 400, 250, 400]
 
 
 def cuadro(f):
     """Parámetros del cuadro f: respiración del personaje, pestañeo, flote del emote."""
-    return dict(bob=(0, 1, 1, 0)[f], cerrado=(f == 2), fl=(0, -1, -1, 0)[f])
+    return dict(bob=(0, 1, 1, 0)[f], cerrado=(f == 2), fl=(0, -1, -2, -1)[f])  # el emote flota 2 px, en onda
 
 
 def guardar(nombre, frames, carpeta, escala=ESCALA, png=False):
