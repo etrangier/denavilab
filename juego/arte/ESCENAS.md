@@ -211,13 +211,18 @@ del dueño); el neutro va con Schair, el socio de Concepción; los otros tres y 
 Alex están en `retratos.json` sin persona. La asignación de las seis mujeres la confirmó el dueño.
 
 ### Portada (dic. 2026)
-`arte/bocetos/portada.py` dibuja la pantalla de entrada a partir de una imagen de referencia del dueño: alguien de
-espaldas en una orilla de piedras al atardecer mirando un lago con el reflejo del sol, cerro nevado a la izquierda (nieve
-que sigue el pico con borde dentado, líneas de cresta), lomas a la derecha, luna chica arriba y pájaros. Misma paleta y
-protagonista (`pose_de_espaldas`), cuatro cuadros (agua, pájaros, respiración). Salida `vinetas/portada.gif` sin texto:
-el título «Denavi: Life» y la autoría los pone el pasaje `Portada` con CSS (Pixelify inclinada, sombra dura), se ve
-unos segundos y pasa sola a `Inicio`; la autoría también queda en `Créditos`. `previsualizacion/portada.png` es un
-cuadro con el texto pegado, para compartir.
+`arte/bocetos/portada.py` dibuja la pantalla de entrada a partir de una imagen de referencia del dueño (alguien de
+espaldas en una orilla de piedras al atardecer, mirando un lago con el reflejo del sol, cerro nevado, luna y pájaros).
+Segunda versión tras su revisión («más detalle, aire nostálgico, isométrica de verdad, letra más chica»): la orilla es
+una losa isométrica con borde escalonado (`BORDE`, ix de tierra por cada iy) y franja de arena mojada, piedras como
+prismas (algunas asomando del agua), tronco varado, pasto seco, un muelle de tablas sobre postes, el protagonista
+(`pose_de_espaldas` + `mochila_espalda`, el sampler asomando) con la bolsa de equipos al lado; el cielo en bandas con
+tramado de tablero (degradé retro), estrellas, luna con halo, nubes largas, bandada; los cerros se reflejan invertidos
+en el agua, bote lejano a vela, camino del sol que se abre hacia el que mira; paleta desaturada y cálida, grano y
+viñeta (`grano_y_vineta`). Cuatro cuadros: agua, pájaros, respiración. Salida `vinetas/portada.gif` sin texto; el
+pasaje `Portada` pone el título (Pixelify 1.5em, inclinada, discreta) y la autoría (0.6em) con CSS, se ve 5 s y pasa
+sola a `Inicio` (un toque la salta); la autoría también está en `Créditos`. `previsualizacion/portada.png` lleva el
+texto pegado, para compartir.
 
 ### Emotes con contorno (dic. 2026)
 Referencia: hojas de iconos RPG de 16×16 (contorno oscuro de 1 px y un píxel de brillo). Todos los emotes (nota, nota

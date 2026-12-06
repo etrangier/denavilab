@@ -44,8 +44,8 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
    y pasa sola a Inicio; un clic la salta. El título en Pixelify, inclinado apenas, como letra a mano pixelada. */
 .portada { position: relative; max-width: 400px; margin: 0 auto; cursor: pointer; }
 .portada img { display: block; width: 100%; image-rendering: pixelated; }
-.portada .titulo { position: absolute; left: 6%; top: 6%; margin: 0; font-family: var(--pixel); font-weight: 700; font-size: 2.6em; line-height: 1; color: #f4eac8; transform: skewX(-6deg); text-shadow: 2px 2px 0 #141c2b, 3px 3px 0 #141c2b, 0 0 12px rgba(20,28,43,.6); }
-.portada .creditos { position: absolute; left: 6%; right: 4%; bottom: 5%; margin: 0; font-family: var(--pixel); font-size: .72em; line-height: 1.35; color: #ece2c4; text-shadow: 1px 1px 0 #141c2b, 0 0 8px rgba(20,28,43,.8); }
+.portada .titulo { position: absolute; left: 5%; top: 4%; margin: 0; font-family: var(--pixel); font-weight: 500; font-size: 1.5em; line-height: 1; color: #eee4c4; transform: skewX(-5deg); text-shadow: 1px 1px 0 #141c2b, 0 0 8px rgba(20,28,43,.5); opacity: .92; }
+.portada .creditos { position: absolute; left: 5%; right: 4%; bottom: 4%; margin: 0; font-family: var(--pixel); font-size: .6em; line-height: 1.35; color: #d6ccb0; text-shadow: 1px 1px 0 #141c2b; opacity: .9; }
 .portada .aviso { text-align: center; margin-top: .8em; }
 @keyframes portada-entra { from { opacity: 0; } to { opacity: 1; } }
 .portada { animation: portada-entra 1.2s ease-out; }
