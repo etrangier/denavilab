@@ -549,7 +549,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.",
+      "texto": "En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.",
       "etapaMin": 2,
       "repetible": true,
       "opciones": [
@@ -631,7 +631,7 @@
         "institucion": true,
         "rol": "micro sello independiente de Santiago"
       },
-      "texto": "Escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Responden en un par de meses.",
+      "texto": "Noche en la pieza, el correo abierto. Entre la publicidad hay uno de Faro Negro, un micro sello independiente de Santiago: escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Avisan que responden en un par de meses.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -795,7 +795,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.",
+      "texto": "Los ojos cerrados sobre la mezcla final, los audífonos puestos, y al abrirlos un mensaje de Carla, documentalista de Tierra del Fuego: está terminando una película sobre la estancia ganadera y busca música original. Tiene cuatrocientos mil para eso.",
       "etapaMin": 2,
       "opciones": [
         {

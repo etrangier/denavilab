@@ -319,7 +319,7 @@ Aprovechas el verano para producir
 
 :: fecha_concepcion [situacion escalera]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_45 */
-Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.
+En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.
 
 /* opciones: [[fecha_concepcion/viajar]] [[fecha_concepcion/pistas]] [[fecha_concepcion/streaming]] [[fecha_concepcion/postergar]] · [[Situaciones]] */
 
@@ -353,7 +353,7 @@ Le pides dejarlo para cuando tengas más ahorros
 
 :: micro_sello [situacion escalera]
 /* Sello Faro Negro, micro sello independiente de Santiago · escena: escena_50 */
-Escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Responden en un par de meses.
+Noche en la pieza, el correo abierto. Entre la publicidad hay uno de Faro Negro, un micro sello independiente de Santiago: escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Avisan que responden en un par de meses.
 
 /* opciones: [[micro_sello/firmar]] [[micro_sello/anticipo]] [[micro_sello/autoeditar]] [[micro_sello/no]] · [[Situaciones]] */
 
@@ -421,7 +421,7 @@ No mandas nada: no tienes un tema listo
 
 :: documental [situacion escalera]
 /* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_22 */
-Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.
+Los ojos cerrados sobre la mezcla final, los audífonos puestos, y al abrirlos un mensaje de Carla, documentalista de Tierra del Fuego: está terminando una película sobre la estancia ganadera y busca música original. Tiene cuatrocientos mil para eso.
 
 /* opciones: [[documental/encargo]] [[documental/tus_temas]] [[documental/con_amigo]] [[documental/no]] · [[Situaciones]] */
 
@@ -863,7 +863,7 @@ Le dices que en vivo todavía no
 
 :: carolina_estreno [situacion etapas]
 /* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_38 */
-El documental con tu música se estrena en un festival en Valdivia. Carla te invita a tocar la banda sonora en vivo después de la función. "Te pagan el pasaje; el resto lo vemos."
+Celebrando con amigos después de un toque, Carla te aparta un momento: el documental con tu música se estrena en un festival en Valdivia y quiere que toques la banda sonora en vivo después de la función. «Te pagan el pasaje; el resto lo vemos.»
 
 /* opciones: [[carolina_estreno/en_vivo]] [[carolina_estreno/grabado]] [[carolina_estreno/video]] [[carolina_estreno/no]] · [[Situaciones]] */
 
@@ -897,7 +897,7 @@ No puedes viajar ahora
 
 :: hugo_cierra [situacion etapas]
 /* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
-Julio cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. "Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras."
+La tienda de Julio, tú pagando un disco y mirando la billetera, cuando te lo dice: cierra. El arriendo subió y ya no da. Te llamó antes que a nadie. «Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.»
 
 /* opciones: [[hugo_cierra/comprar]] [[hugo_cierra/sesion]] [[hugo_cierra/ayudar]] [[hugo_cierra/no]] · [[Situaciones]] */
 
@@ -931,7 +931,7 @@ No alcanzas a ir
 
 :: valentina_podcast [situacion etapas]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_51 */
-Alejandra arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. "Sale en todas las plataformas; no paga, pero se escucha."
+La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra: arma un pódcast de música hecha en el sur y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»
 
 /* opciones: [[valentina_podcast/ir]] [[valentina_podcast/estrenar]] [[valentina_podcast/musica]] [[valentina_podcast/no]] · [[Situaciones]] */
 
@@ -999,7 +999,7 @@ No puedes ese sábado
 
 :: rodrigo_estudio_cierra [situacion etapas]
 /* David Vera, productor con estudio en Punta Arenas · escena: escena_30 */
-David cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
+El estudio de David a medio desarmar, cajas en el suelo y una mano que entrega billetes por un equipo. Se va a Santiago. Antes de cerrar te ofrece dos cosas: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
 
 /* opciones: [[rodrigo_estudio_cierra/grabar]] [[rodrigo_estudio_cierra/monitores]] [[rodrigo_estudio_cierra/ayudar]] [[rodrigo_estudio_cierra/no]] · [[Situaciones]] */
 
@@ -1033,7 +1033,7 @@ No alcanzas a despedirte
 
 :: francisca_disco [situacion etapas]
 /* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_19 */
-Carolyn quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. "Si lo hacemos, lo hacemos bien. Y lo firmamos los dos."
+Grabando voz en la pieza con la almohada contra la pared, como siempre, cuando Carolyn te manda el mensaje: quiere grabar un EP de verdad. Su voz y tu electrónica, cuatro temas, con nombre propio. «Si lo hacemos, lo hacemos bien. Y lo firmamos los dos.»
 
 /* opciones: [[francisca_disco/ep]] [[francisca_disco/single]] [[francisca_disco/producir]] [[francisca_disco/no]] · [[Situaciones]] */
 
@@ -1066,8 +1066,8 @@ Le dices que no es tu momento
 /* [[francisca_disco]] */
 
 :: matias_jingle [situacion etapas]
-/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_23 */
-Brian te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. "Les mostré tu música. Tienen plata y poco tiempo."
+/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_12 */
+Contando compases con los dedos para ver cuánto cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle para radio y redes. «Les mostré tu música. Tienen plata y poco tiempo.»
 
 /* opciones: [[matias_jingle/hacerlo]] [[matias_jingle/licenciar]] [[matias_jingle/mas]] [[matias_jingle/no]] · [[Situaciones]] */
 
@@ -1101,7 +1101,7 @@ No haces publicidad
 
 :: ignacio_despedida [situacion etapas]
 /* Jonathan Barrientos, programador de un bar con música en vivo · escena: escena_26 */
-Jonathan deja el bar: se va a vivir al norte. "Alguien tiene que seguir armando los viernes. Pensé en ti."
+Un martes flojo en el bar, tocando para nadie y el barman mirando el celular. Al terminar, Jonathan te lo cuenta: deja el bar, se va a vivir al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»
 
 /* opciones: [[ignacio_despedida/programar]] [[ignacio_despedida/ultima]] [[ignacio_despedida/despedir]] [[ignacio_despedida/no]] · [[Situaciones]] */
 
@@ -1645,7 +1645,7 @@ Le dices que otro día
 
 :: vinilo_corto [situacion etapas]
 /* Una planta de prensado, ofrece tiradas cortas de vinilo · escena: escena_48 */
-Una planta ofrece tiradas cortas: cien vinilos de siete pulgadas con dos temas tuyos. Es plata que no vuelve entera, y es un objeto que existe.
+La aguja baja sobre un disco ajeno y escuchas con los ojos cerrados, pensando en el correo de la mañana: una planta ofrece tiradas cortas, cien vinilos de siete pulgadas con dos temas tuyos. Es plata que no vuelve entera, y es un objeto que existe.
 
 /* opciones: [[vinilo_corto/prensar]] [[vinilo_corto/casete]] [[vinilo_corto/preventa]] [[vinilo_corto/no]] · [[Situaciones]] */
 
@@ -1679,7 +1679,7 @@ Lo digital basta por ahora
 
 :: festival_nacional [situacion etapas]
 /* La convocatoria de un festival grande del país, abre postulaciones para artistas emergentes · escena: escena_23 */
-Un festival grande del país abre cupos para artistas emergentes de regiones. Piden material en vivo, una ficha y una razón.
+El formulario abierto y el reloj encima. Un festival grande del país abrió cupos para artistas emergentes de regiones: piden material en vivo, una ficha y una razón. La razón es lo que llevas más rato sin escribir.
 
 /* opciones: [[festival_nacional/postular]] [[festival_nacional/duo]] [[festival_nacional/publico]] [[festival_nacional/no]] · [[Situaciones]] */
 
@@ -1713,7 +1713,7 @@ Este año no
 
 :: remix_para_otro [situacion etapas]
 /* El equipo de un artista de Santiago, busca remixes para su próximo single · escena: escena_07 */
-El equipo de un artista con más público que tú te pide un remix de su próximo single. Pagan poco; la escucha es mucha.
+Trasnochando frente al programa, la ventana oscura y la taza fría. En la pantalla, las pistas de otro: el equipo de un artista de Santiago, con más público que tú, te pidió un remix de su próximo single. Pagan poco; la escucha es mucha.
 
 /* opciones: [[remix_para_otro/pagado]] [[remix_para_otro/credito]] [[remix_para_otro/colaborar]] [[remix_para_otro/no]] · [[Situaciones]] */
 
@@ -1747,7 +1747,7 @@ No remezclas música que no te gusta
 
 :: nicolas_manager [situacion etapas]
 /* Jaime Mansilla, amigo de Porvenir · escena: escena_34 */
-Jaime te lo dice en serio: "Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata."
+Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»
 
 /* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */
 
@@ -1781,7 +1781,7 @@ Le dices que prefieres seguir siendo amigos
 
 :: prensa_nacional [situacion etapas]
 /* Un medio nacional, te pide una entrevista por correo · escena: escena_24 */
-Un medio nacional te manda ocho preguntas por correo para una nota sobre música de regiones. "Para el viernes, si puedes."
+Refrescando el correo por costumbre, cuando entra uno distinto: un medio nacional te manda ocho preguntas para una nota sobre música de regiones. «Para el viernes, si puedes.» Es la primera vez que te preguntan desde fuera del sur.
 
 /* opciones: [[prensa_nacional/cuidado]] [[prensa_nacional/video]] [[prensa_nacional/rapido]] [[prensa_nacional/no]] · [[Situaciones]] */
 
@@ -1815,7 +1815,7 @@ No alcanzas para el viernes
 
 :: lanzamiento_en_vivo [situacion etapas]
 /* Tu disco terminado, pide una fecha de lanzamiento · escena: escena_25 */
-El disco está listo y falta lanzarlo. Una fecha en vivo en la ciudad cuesta plata y semanas; subirlo un jueves sin más, nada.
+Te acuerdas del primer toque: un escenario chico y tres personas de público. Ahora el disco está terminado y falta lanzarlo. Una fecha en vivo en la ciudad cuesta plata y semanas; subirlo un jueves sin más, nada.
 
 /* opciones: [[lanzamiento_en_vivo/show]] [[lanzamiento_en_vivo/chico]] [[lanzamiento_en_vivo/digital]] [[lanzamiento_en_vivo/postergar]] · [[Situaciones]] */
 
@@ -1849,7 +1849,7 @@ Postergas el lanzamiento un trimestre más
 
 :: distribuidora_digital [situacion etapas]
 /* Tu distribuidora digital, sube la tarifa y baja lo que paga · escena: escena_50 */
-Tu distribuidora cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse significa mover todo el catálogo.
+Noche en la pieza, el correo abierto: tu distribuidora digital cambia las condiciones. Cobra más por año y paga menos por reproducción. Cambiarse significa mover todo el catálogo, tema por tema.
 
 /* opciones: [[distribuidora_digital/migrar]] [[distribuidora_digital/quedarte]] [[distribuidora_digital/anticipo]] [[distribuidora_digital/propia]] · [[Situaciones]] */
 
@@ -1883,7 +1883,7 @@ Vendes directo desde tu página y dejas solo lo mínimo en plataformas
 
 :: intercambio_fechas [situacion etapas]
 /* Un colectivo de otra región, propone un intercambio de fechas · escena: escena_45 */
-Un colectivo de otra región propone un intercambio: tú tocas tres fechas allá, ellos tres fechas acá. Cada uno pone la cama y la comida del otro.
+En el ferry, con el grabador en alto y el viento en contra, lees la propuesta de un colectivo de otra región: tú tocas tres fechas allá, ellos tres fechas acá. Cada uno pone la cama y la comida del otro.
 
 /* opciones: [[intercambio_fechas/ir]] [[intercambio_fechas/recibir]] [[intercambio_fechas/una]] [[intercambio_fechas/no]] · [[Situaciones]] */
 
@@ -1917,7 +1917,7 @@ No puedes salir de la región ahora
 
 :: manos_cansadas [situacion etapas]
 /* Tus manos, después de un mes de fechas · escena: escena_42 */
-Después de un mes de fechas y mezclas, la muñeca derecha duele al tocar. No es grave todavía. Lo sabes porque ya te pasó antes.
+Tres de la mañana, los audífonos puestos y la ventana oscura, rezongando porque la muñeca derecha duele al tocar. Fue un mes de fechas y mezclas. No es grave todavía. Lo sabes porque ya te pasó antes.
 
 /* opciones: [[manos_cansadas/parar]] [[manos_cansadas/kine]] [[manos_cansadas/tecnica]] [[manos_cansadas/seguir]] · [[Situaciones]] */
 
@@ -1951,7 +1951,7 @@ Sigues; hay fechas comprometidas
 
 :: sello_mediano [situacion etapas]
 /* Un sello mediano de Santiago, ofrece un contrato por tres discos · escena: escena_28 */
-Un sello mediano ofrece contrato por tres discos: ellos ponen la plata y la prensa, y se quedan con una parte de todo, fechas incluidas.
+Un afiche con tu nombre, pegado chueco en un poste de la ciudad. Lo fotografías y el mismo día llega el correo de un sello mediano de Santiago: contrato por tres discos. Ellos ponen la plata y la prensa, y se quedan con una parte de todo, fechas incluidas.
 
 /* opciones: [[sello_mediano/firmar]] [[sello_mediano/distribucion]] [[sello_mediano/independiente]] [[sello_mediano/consejo]] · [[Situaciones]] */
 
