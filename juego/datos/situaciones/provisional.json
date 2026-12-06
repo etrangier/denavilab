@@ -215,7 +215,7 @@
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
-      "texto": "Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.",
+      "texto": "Terminal del ferry, el viento doblándote la chaqueta, mirando el horario de los cruces. Jonathan, que programa un bar con música en vivo en Punta Arenas, te escribió: le llegó tu tema por un conocido y te ofrece abrir un viernes. Treinta minutos, sin pago, solo consumo. Y el cruce corre por tu cuenta.",
       "condiciones": [
         {
           "variable": "contactos",
@@ -298,7 +298,7 @@
       ],
       "etapaMin": 1,
       "etapaMax": 2,
-      "escena": "escena_58"
+      "escena": "escena_68"
     },
     {
       "id": "deuda_banco",
@@ -556,7 +556,7 @@
         "nombre": "Benjamin Gallardo",
         "rol": "locutor de una radio comunitaria de Punta Arenas"
       },
-      "texto": "Tiene un programa de música local y busca artistas nuevos de la región. Te escribe por Instagram.",
+      "texto": "Imagínate la cabina: audífonos puestos, una locutora al frente y tu tema sonando en vivo para quien ande con la radio encendida. Benjamín, de una radio comunitaria de Punta Arenas, tiene un programa de música local y te escribe por Instagram: busca artistas nuevos de la región.",
       "opciones": [
         {
           "id": "mandar_tema",

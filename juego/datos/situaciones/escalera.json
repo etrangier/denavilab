@@ -214,7 +214,7 @@
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
-      "texto": "Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.",
+      "texto": "El bar de Jonathan un viernes: por primera vez la gente deja la barra y se pone a bailar con un tema tuyo. Eso te ofrece para la otra semana, en plata: sesenta mil más una cena. El ferry va por tu cuenta y el pronóstico anuncia viento.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -312,7 +312,7 @@
         "nombre": "Javiera Uribe",
         "rol": "apoderada de un liceo de Porvenir"
       },
-      "texto": "Su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.",
+      "texto": "Un taller chico, de dos o tres, cada uno con su notebook y tú mostrando dónde se aprieta. Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador y pregunta si harías clases.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -371,7 +371,7 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_16"
+      "escena": "escena_65"
     },
     {
       "id": "ciclo_electronica",
@@ -380,7 +380,7 @@
         "institucion": true,
         "rol": "ciclo mensual de música electrónica en Punta Arenas"
       },
-      "texto": "Buscan residentes para el próximo año: una fecha al mes, pago fijo y difusión en sus redes.",
+      "texto": "El bar lleno, el último tema, los aplausos. Cuando bajas, los del colectivo Pulso Austral te esperan al lado del escenario: arman el ciclo mensual de electrónica en Punta Arenas y buscan residentes para el próximo año. Una fecha al mes, pago fijo y difusión en sus redes.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -469,7 +469,7 @@
         "institucion": true,
         "rol": "organiza un festival de verano en la costanera"
       },
-      "texto": "Abrieron la convocatoria para el escenario de artistas locales del festival de verano.",
+      "texto": "La costanera de noche, el escenario mediano con luces de colores y el público que baila: así se ve el festival de verano todos los años, desde abajo. La corporación cultural acaba de abrir la convocatoria para el escenario de artistas locales. Este año podrías mirarlo desde arriba.",
       "etapaMin": 1,
       "repetible": true,
       "meses": [
@@ -716,7 +716,7 @@
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
-      "texto": "Abrió el envío de temas para la próxima renovación de su playlist de música electrónica del sur.",
+      "texto": "Noche en la pieza, el correo abierto y el dedo en «actualizar» sin razón. Jonathan, que además cura la playlist «Sur Sintético», abrió el envío de temas para la próxima renovación de su lista de electrónica del sur. Tú todavía no mandas nada.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.6,

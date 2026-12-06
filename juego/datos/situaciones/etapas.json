@@ -207,7 +207,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Te escribe Alejandra: está armando una nota sobre música nueva en el sur y quiere entrevistarte. \"Veinte minutos por videollamada, y me mandas dos fotos.\"",
+      "texto": "Refrescas el correo esperando otra respuesta cuando entra una que no esperabas: Alejandra, periodista de un medio digital de la región, está armando una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada, y me mandas dos fotos.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -299,7 +299,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Carolyn te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. \"Tenemos seis semanas y cero presupuesto, pero el teatro se llena.\"",
+      "texto": "La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn: un arreglo para el concierto de fin de año del coro, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -381,7 +381,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "David te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. \"Trae las pistas sueltas. Yo pongo los monitores, tú el café.\"",
+      "texto": "Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -462,7 +462,7 @@
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Brian organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: \"Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.\"",
+      "texto": "La plaza de Porvenir un sábado de feria, un parlante con cumbia y tú con el grabador escondido en la chaqueta, cazando sonidos. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza artesanal aquí mismo y quiere música en vivo. «Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -791,7 +791,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Julio quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. \"Caben quince personas paradas. Nunca lo he hecho.\"",
+      "texto": "La tienda de Julio, un sábado cerca del cierre. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -1790,7 +1790,7 @@
         "rol": "trae a una banda conocida del país a la región",
         "institucion": true
       },
-      "texto": "Una banda conocida del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.",
+      "texto": "Un escenario grande, con luces, la banda principal esperando al costado y el público todavía en la barra: así se ve abrir para alguien conocido. Una banda del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -1869,7 +1869,7 @@
         "rol": "buscan quien ponga música en la fiesta",
         "institucion": true
       },
-      "texto": "Te ofrecen poner música en un matrimonio: cinco horas, lo que pida la gente, y pagan bien. No es tu música; es plata.",
+      "texto": "Después de un toque, celebrando con amigos, alguien te presenta a una pareja que se casa en dos meses. Buscan quien ponga música en la fiesta: cinco horas, lo que pida la gente, y pagan bien. No es tu música; es plata.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1933,7 +1933,7 @@
         "rol": "una sala de ensayo compartida entre varios proyectos",
         "institucion": true
       },
-      "texto": "Un colectivo arma una sala de ensayo compartida: se paga entre todos, hay horario y una regla de no dejar nada botado. Te ofrecen un cupo.",
+      "texto": "Una sala de ensayo en Punta Arenas, con una banda a medio llegar y uno que entra tarde pidiendo disculpas. El colectivo Sala Común la arma entre varios proyectos: se paga entre todos, hay horario y una regla de no dejar nada botado. Te ofrecen un cupo.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1998,7 +1998,7 @@
         "rol": "usó tu tema de fondo en un video que se comparte",
         "institucion": true
       },
-      "texto": "Un video de alguien que no conoces, con un tema tuyo de fondo, se está compartiendo. Tiene más vistas que todo lo que subiste junto.",
+      "texto": "Estás tocando en la pieza y el celular no para de vibrar sobre la mesa. Lo miras al final: un video de alguien que no conoces, con un tema tuyo de fondo, se está compartiendo. Tiene más vistas que todo lo que subiste junto.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -2069,7 +2069,7 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_28"
+      "escena": "escena_37"
     },
     {
       "id": "fonda_fiestas_patrias",
@@ -2078,7 +2078,7 @@
         "rol": "busca música en vivo para septiembre",
         "institucion": true
       },
-      "texto": "La fonda del barrio quiere música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.",
+      "texto": "Septiembre, bajo el toldo de la fonda del barrio: la gente pasa con bolsas, el olor a parrilla y una sola persona bailando. Quieren música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "meses": [
@@ -2157,7 +2157,7 @@
         "rol": "músico de toda la vida de la ciudad",
         "id": "armando"
       },
-      "texto": "Julian lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, \"y te digo la verdad\".",
+      "texto": "La casa de Julián, lleno de cassettes y recortes. Lleva cuarenta años tocando en la ciudad y te pasa una caja de cintas sin decir nada. Después, la invitación: escuchar tu disco completo con él, de corrido, «y te digo la verdad».",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [

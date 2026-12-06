@@ -87,8 +87,8 @@ dado, después qué significó) → siguiente trimestre, con los paneles Estado 
 de consola, y SugarCube retoma la partida al recargar. Las escenas 01–53 de `arte/escenas.json` llevan título y texto
 para el jugador (sin jerga de producción: nada de «sprites» ni nombres de emotes); el boceto original quedó en `notas`.
 El título de la escena ya no se muestra bajo la ilustración (queda en el `alt` y en el catálogo). Los relatos de la
-tanda Maquetas (22 situaciones: `provisional.json`, `escalera.json` y las de etapa 0 de `etapas.json`) están reescritos
-desde el dibujo; faltan Escena local, Circuito y Media jornada (DISENO_ORIENTACION §3). Para publicar en el sitio: el
+tanda Maquetas (22 situaciones: `provisional.json`, `escalera.json` y las de etapa 0 de `etapas.json`) y los de la tanda Escena local (18 situaciones de etapa 1) están
+reescritos desde el dibujo; faltan Circuito y Media jornada (DISENO_ORIENTACION §3). Para publicar en el sitio: el
 proyecto se llamará «life» (decisión del dueño) y el HTML sale de `npm run twine:build`.
 
 ## Qué puede hacer el jugador en Twine (y qué todavía no)
