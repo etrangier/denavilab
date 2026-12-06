@@ -39,7 +39,8 @@ Sirven `site/` en el puerto 4173 y prueban en Chromium (`tests/taller.spec.js`):
 En un pull request sólo corren las pruebas; publicar, sólo desde `main`.
 - **life** (`site/life/`): el prototipo jugable de Denavi: Life (`juego/`). No se edita a mano: se regenera con
   `npm run twine:sitio` dentro de `juego/` (index.html con el motor pegado, ilustraciones y fuentes; la música queda
-  fuera) y se commitea el resultado para que el workflow lo suba junto con el resto del sitio. La prueba
+  fuera) y se commitea el resultado para que el workflow lo suba junto con el resto del sitio. El índice del sitio lo enlaza
+  como una «puerta» más («Denavi: Life · Jugar»). La prueba
   «life: el prototipo carga…» de `tests/taller.spec.js` lo revisa.
 
 - Neocities va con `cleanup: false`: un archivo borrado de `site/` sigue vivo allá y hay que quitarlo a mano.
