@@ -113,7 +113,9 @@ del juego y redibujan piernas y brazos con sus propios colores, así sirven para
 `pose_sentado` (muslos hacia el frente, canillas cortas, zapatos adelante), `pose_caminando(sp, paso)` (una pierna
 adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp, tiempo)` (un brazo arriba, el pie
 contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
-sobre los pads, alternando con el cuadro) y `acostado_en_cama` (`cabeza_perfil`: la cabeza frontal del propio sprite con los ojos cerrados, cuello de piel que entra en
+sobre los pads, alternando con el cuadro), `respira(sp, b)` (la respiración del idle: en los cuadros 2 y 3 la cabeza sube un
+píxel y la fila del cuello se repite, en vez de levantar el cuerpo entero, que hacía que los de pie parecieran saltar;
+`yo()` y `otro()` la aplican y `dz` queda solo para la altura del escenario) y `acostado_en_cama` (`cabeza_perfil`: la cabeza frontal del propio sprite con los ojos cerrados, cuello de piel que entra en
 la frazada y la cabeza reclinada hacia la almohada; el cuerpo es un solo bulto bajo la frazada, con la sábana doblada
 sobre el borde; sin brazos afuera ni paño en la frente, por pedido del dueño). Se probaron dos versiones de perfil (mapa rotado, mapa inclinado) y ninguna se entendía a esta escala;
 el dueño pidió buscar referencias de pixel art de gente durmiendo, y la convención es clara: la cámara isométrica mira
@@ -124,13 +126,17 @@ antes de una pose o situación nueva, mirar referencias de pixel art de esa situ
 Por pedido del dueño, con una referencia isométrica de dormitorio como modelo de detalle: además de muros, piso, ventana
 con cortinas, afiche, repisa con libros y planta, la pieza tiene alfombra con borde y rombos al centro, estante de piso
 lleno de libros junto a la ventana (`estante`, en un tramo donde ningún personaje se para), velador angosto con cajón y
-lámpara en el rincón de la cabecera (`velador`, lámpara encendida de noche), zapatillas al lado de la cama, y cama con
-respaldo y colcha a cuadros (`cama`). Las 37 escenas de la tanda 2 que usan `pieza()` la heredan. En la escena 40 el ukelele se reemplazó, por pedido
+lámpara en el rincón de la cabecera (`velador`, lámpara encendida de noche), zapatillas a los pies de la cama (suela crema,
+empeine oscuro y franja coral: a la escala anterior, claras y junto a la alfombra, se leían como un papel), y cama con
+respaldo y colcha a cuadros (`cama`). El estante va en `x=10`: más a la izquierda chocaba con la cabecera en la escena 40 y
+más a la derecha quedaba detrás de la cabeza en las escenas de escritorio. Silla, por decisión del dueño: una sola silla
+chica y negra (`silla`, asiento 4×3 y respaldo delgado); en las escenas de escritorio va detrás del personaje, un poco a su
+derecha para que el respaldo asome tras el hombro (`al_escritorio` la dibuja antes del sprite). Las 37 escenas de la tanda 2 que usan `pieza()` la heredan. En la escena 40 el ukelele se reemplazó, por pedido
 del dueño, por un home studio chico contra la pared de la ventana (pedido del dueño): escritorio de 6×4 con el notebook de
-espaldas a la pared, EP-133 y audífonos **a la escala del cuerpo** (`notebook_chico` 4×3 celdas y `ep133_chico` 3×3,
-porque `notebook` y `ep133` están al doble de la escala de la tabla de abajo), silla mirando al muro (`silla(...,
-'frente')`) y el bajo eléctrico colgado en la pared izquierda (`bajo_colgado`: gancho, clavijero, mástil con trastes,
-cuerpo negro con pastillas). Pendiente: llevar los demás equipos de `equipo()` a esa misma escala. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+espaldas a la pared, EP-133 y audífonos a la escala del cuerpo, la misma silla negra chica mirando al muro (`silla(..., 'frente')`) y el bajo
+eléctrico colgado en la pared izquierda (`bajo_colgado`: gancho, clavijero, mástil con trastes, cuerpo negro con pastillas).
+Todos los equipos de `equipo()` están a la escala de la tabla de abajo (`TAMANOS` en iso.py: EP-133 3×3 celdas, D1 y B1 4×2,
+MPK 6×3, Xenyx 3×3, notebook 4×3); las manos y la pantalla encendida se centran con ese tamaño. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos

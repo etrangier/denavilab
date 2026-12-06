@@ -280,8 +280,10 @@ def alfombra(d, x, y, w, h, ox=OX, oy=OY):
 def zapatillas(d, x, y, ox=OX, oy=OY):
     """Un par de zapatillas en el piso, una al lado de la otra."""
     for k in (0, 1):
-        prisma(d, x + k * 3, y, 0, 2, 4, 2, (P['crema'], (120, 120, 140), (160, 160, 176)), ox, oy)
-        X, Y = iso(x + k * 3 + 1, y + 3, ox, oy); d.point((X, Y - 2), fill=P['coral'])
+        # suela crema abajo, empeine oscuro con una franja coral: se lee como zapatilla y no como un papel
+        prisma(d, x + k * 3, y, 0, 2, 4, 1, (P['crema'], (200, 196, 180), (214, 210, 196)), ox, oy)
+        prisma(d, x + k * 3, y, 1, 2, 3, 2, ((60, 62, 80), (44, 46, 60), (76, 78, 98)), ox, oy)
+        X, Y = iso(x + k * 3 + 1, y + 2, ox, oy); d.line([(X - 1, Y - 2), (X + 1, Y - 1)], fill=P['coral'])
 
 
 def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
@@ -294,9 +296,9 @@ def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
     afiche(d, 'izq', 3, 22, 6, 14, ox=ox, oy=oy)
     repisa(d, 'izq', 11, 34, 9, ox=ox, oy=oy)
     alfombra(d, 8, 14, 9, 8, ox=ox, oy=oy)                      # al centro de la pieza, antes de los muebles
-    estante(d, 8, 4, ox=ox, oy=oy)                               # contra el muro del fondo, entre el escritorio y la ventana, donde nadie se para
+    estante(d, 10, 4, ox=ox, oy=oy)                              # contra el muro del fondo, corrido a la derecha para no quedar detrás de la cabeza en el escritorio
     velador(d, LADO - 3, 0, noche=noche, ox=ox, oy=oy)           # en el rincón derecho, junto a la cabecera de la cama
-    zapatillas(d, LADO - 15, 12, ox=ox, oy=oy)                   # al lado de la cama
+    zapatillas(d, LADO - 8, 18, ox=ox, oy=oy)                    # a los pies de la cama
     planta(d, 1, LADO - 5, ox=ox, oy=oy)
     im.info['noche'] = noche
     return im, d
@@ -395,14 +397,16 @@ def mesa_chica(d, x, y, w=6, h=6, alt=9):
         prisma(d, px, py, 0, 1, 1, alt - 2, MADERA_OSC, contorno=None)
 
 
-def silla(d, x, y, mirando='der'):
-    prisma(d, x, y, 0, 4, 4, 7, MADERA_OSC)
+def silla(d, x, y, mirando='der', ox=OX, oy=OY):
+    """Silla chica y negra (decisión del dueño): asiento 3×3 y respaldo delgado. 'der': respaldo al lado izquierdo (mira
+    a la derecha); 'frente': respaldo hacia la pieza (mira al muro del fondo); otro: respaldo atrás (mira al frente)."""
+    prisma(d, x, y, 0, 4, 3, 6, NEGRO, ox, oy)
     if mirando == 'der':
-        prisma(d, x, y, 7, 1, 4, 9, MADERA_OSC)
-    elif mirando == 'frente':                       # respaldo hacia la pieza: la silla mira al muro del fondo
-        prisma(d, x, y + 3, 7, 4, 1, 9, MADERA_OSC)
+        prisma(d, x, y, 6, 1, 3, 9, NEGRO, ox, oy)
+    elif mirando == 'frente':
+        prisma(d, x, y + 2, 6, 4, 1, 9, NEGRO, ox, oy)
     else:
-        prisma(d, x, y, 7, 4, 1, 9, MADERA_OSC)
+        prisma(d, x, y, 6, 4, 1, 9, NEGRO, ox, oy)
 
 
 def cama(d, x, y, w=9, h=15, mat=TELA):
@@ -668,6 +672,16 @@ def mochila(sp):
     d = ImageDraw.Draw(s)
     d.rectangle([4, 17, 7, 25], fill=(60, 90, 80), outline=LINEA)
     d.rectangle([5, 15, 6, 17], fill=P['crema'])   # el EP-133 asomando
+    return s
+
+
+def respira(sp, b=0):
+    """Respiración sin saltar: con b=1 la cabeza (filas 0-17) sube un píxel y la fila del cuello se repite, así los pies
+    no se despegan del piso (convención del pixel art para el idle)."""
+    if not b:
+        return sp
+    s = sp.copy()
+    s.paste(sp.crop((0, 0, sp.width, 18)), (0, -b))
     return s
 
 
