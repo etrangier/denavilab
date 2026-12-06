@@ -36,7 +36,7 @@ describe('twee', () => {
     const s = lector.situacion('microfono_abierto')!;
     expect(s.texto.length).toBeGreaterThan(20);
     expect(s.texto).not.toContain('/*');
-    expect(s.escena).toBe('pieza');
+    expect(s.escena).toMatch(/^escena_\d\d$/); // cada situación tiene su escena (fase 2, tanda de arte)
     const pasajes = leerTwee(twee).filter((p) => p.etiquetas.includes('opcion'));
     expect(pasajes.length).toBe(276);
     const esc = leerEscena(leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/escenas.twee'), 'utf8')).find((p) => p.nombre === 'pieza')!.texto);

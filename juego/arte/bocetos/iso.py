@@ -1,0 +1,741 @@
+# Biblioteca isométrica para las escenas del juego (tanda 2): todo en la misma proyección que la pieza
+# (2:1, unidades de 2x1 px), lienzo nativo de 160x160 escalado x4, paleta propia Noche austral.
+# Mejoras respecto de pieza.py: prismas con contorno y tres tonos, piso embaldosado, muros con zócalo,
+# utilería reutilizable (cama, escritorio, parlantes, escenario, mesón, poste, micro, tornamesa...),
+# otras personas a partir del sprite del protagonista, emotes, y animación de cuatro cuadros
+# (respiración, pestañeo, emote que flota y utilería que se mueve: lluvia, viento, olas, pantallas).
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+AQUI = Path(__file__).parent
+ESCALA = 4
+N = 160
+OX, OY = 80, 64        # esquina trasera del piso en pantalla
+LADO = 30              # lado del piso en unidades iso
+ALTO = 52              # alto de los muros en px
+
+# Paleta Noche austral (pieza.py) más algunos tonos de sombra; nada de la paleta de Nanopesos.
+FONDO = (20, 28, 43)
+NOCHE = (10, 14, 24)
+TEXTO = (232, 220, 192)
+ENLACE = (111, 211, 199)
+LINEA = (14, 18, 28)
+P = {
+    'muro_izq': (46, 64, 87), 'muro_der': (59, 81, 114), 'muro_borde': (92, 118, 152), 'zocalo': (30, 40, 56),
+    'piso_a': (74, 59, 53), 'piso_b': (66, 52, 47), 'piso_linea': (52, 40, 36),
+    'coral': (242, 180, 90), 'coral_osc': (186, 124, 58), 'crema': (232, 220, 192), 'crema_osc': (176, 160, 132),
+    'blanco': (246, 242, 230), 'madera': (132, 92, 66), 'madera_osc': (92, 62, 46), 'madera_clara': (164, 118, 86),
+    'negro': (14, 18, 28), 'rosa': (86, 132, 126), 'teal': (73, 179, 163), 'azul': (63, 114, 214),
+    'rojo': (224, 72, 72), 'amarillo': (255, 210, 74), 'verde': (67, 197, 110), 'gris': (86, 81, 95),
+    'gris_osc': (59, 56, 70), 'plata': (179, 185, 195), 'piel': (240, 184, 138), 'pantalla': (29, 43, 77),
+    'mar': (36, 62, 96), 'mar_claro': (62, 98, 140), 'cielo_dia': (74, 110, 142), 'cielo_tarde': (214, 150, 110),
+    'pasto': (62, 94, 70), 'vereda': (96, 96, 104), 'vereda_b': (84, 84, 92), 'tela': (122, 70, 84),
+    'tela_osc': (86, 48, 60), 'metal': (120, 126, 138),
+}
+# Materiales: (cara superior, cara izquierda, cara derecha)
+MADERA = (P['madera_clara'], P['madera_osc'], P['madera'])
+MADERA_OSC = (P['madera'], (70, 46, 34), P['madera_osc'])
+NEGRO = ((70, 68, 82), (24, 24, 32), (44, 42, 54))
+GRIS = ((150, 154, 164), P['gris_osc'], P['gris'])
+CREMA = (P['blanco'], P['crema_osc'], P['crema'])
+TELA = ((150, 92, 108), P['tela_osc'], P['tela'])
+ROSA = ((120, 170, 160), (58, 92, 88), P['rosa'])
+METAL = ((200, 206, 214), (84, 90, 100), P['metal'])
+PASTO = ((82, 120, 90), (44, 70, 52), P['pasto'])
+
+ABIERTO = Image.open(AQUI / 'sprite/protagonista-001.png').convert('RGBA')
+CERRADO = Image.open(AQUI / 'sprite/protagonista-002.png').convert('RGBA')
+# colores del sprite: pelo (3), ropa (3), pantalón (2)
+PELO = [(43, 27, 46), (74, 52, 80), (110, 79, 116)]
+ROPA = [(79, 46, 52), (120, 70, 63), (156, 96, 80)]
+PANTALON = [(46, 62, 98), (72, 96, 140)]
+OTROS = {  # otras personas: pelo, ropa, pantalón
+    'amiga': ([(120, 80, 50), (160, 112, 70), (196, 150, 100)], [(34, 58, 96), (52, 86, 136), (80, 120, 176)], [(40, 40, 50), (70, 70, 84)]),
+    'musico': ([(24, 24, 30), (50, 50, 60), (90, 90, 100)], [(40, 90, 80), (60, 130, 118), (96, 170, 156)], [(46, 40, 60), (80, 70, 100)]),
+    'mayor': ([(170, 170, 170), (205, 205, 205), (235, 235, 235)], [(96, 70, 50), (140, 104, 72), (180, 140, 100)], [(60, 50, 44), (96, 80, 70)]),
+    'barman': ([(60, 30, 20), (110, 60, 36), (150, 90, 60)], [(30, 30, 36), (52, 52, 62), (84, 84, 96)], [(30, 30, 36), (52, 52, 62)]),
+    'publico': ([(90, 40, 30), (150, 70, 50), (200, 110, 80)], [(44, 44, 52), (78, 78, 90), (112, 112, 126)], [(40, 48, 70), (64, 78, 110)]),
+    'publico2': ([(200, 170, 90), (230, 200, 120), (245, 225, 160)], [(40, 80, 60), (60, 120, 90), (90, 160, 120)], [(30, 30, 36), (52, 52, 62)]),
+    'publico3': ([(24, 24, 30), (50, 50, 60), (90, 90, 100)], [(120, 60, 90), (160, 90, 130), (200, 130, 170)], [(46, 40, 60), (80, 70, 100)]),
+}
+
+
+# ---------- proyección y prismas ----------
+def iso(ix, iy, ox=OX, oy=OY):
+    return ox + round((ix - iy) * 2), oy + round(ix + iy)
+
+
+def prisma(d, x0, y0, z0, w, h, alt, mat, ox=OX, oy=OY, contorno=LINEA, aristas=True):
+    """Prisma isométrico con contorno. (x0,y0) esquina trasera en el piso (unidades iso), z0 alto de la base en px,
+    w hacia la derecha-abajo, h hacia la izquierda-abajo, alt en px. mat = (top, izq, der)."""
+    top, izq, der = mat
+    def p(ix, iy, z):
+        X, Y = iso(ix, iy, ox, oy)
+        return X, Y - z
+    A, B, C, D = p(x0, y0, z0), p(x0 + w, y0, z0), p(x0 + w, y0 + h, z0), p(x0, y0 + h, z0)
+    At, Bt, Ct, Dt = p(x0, y0, z0 + alt), p(x0 + w, y0, z0 + alt), p(x0 + w, y0 + h, z0 + alt), p(x0, y0 + h, z0 + alt)
+    if alt > 0:
+        d.polygon([Dt, Ct, C, D], fill=izq)
+        d.polygon([Ct, Bt, B, C], fill=der)
+    d.polygon([At, Bt, Ct, Dt], fill=top)
+    if contorno:
+        d.line([At, Bt, B, C, D, Dt, At], fill=contorno)
+        if aristas and alt > 0:
+            d.line([Dt, Ct, Bt], fill=contorno)
+            d.line([Ct, C], fill=contorno)
+    return dict(A=A, B=B, C=C, D=D, At=At, Bt=Bt, Ct=Ct, Dt=Dt)
+
+
+def celda(At, c, r):
+    """Pantalla de la celda (c, r) de la cara superior de un prisma cuyo vértice trasero es At:
+    c avanza hacia la derecha-abajo, r hacia la izquierda-abajo. Devuelve el píxel izquierdo del par."""
+    return At[0] + 2 * c - 2 * r, At[1] + c + r + 1
+
+
+def par(d, At, c, r, color, color2=None):
+    x, y = celda(At, c, r)
+    d.point((x, y), fill=color); d.point((x + 1, y), fill=color2 or color)
+
+
+def losa(d, x0, y0, z0, w, h, color, ox=OX, oy=OY, contorno=None):
+    """Rombo plano (sin alto)."""
+    pts = [iso(x0, y0, ox, oy), iso(x0 + w, y0, ox, oy), iso(x0 + w, y0 + h, ox, oy), iso(x0, y0 + h, ox, oy)]
+    pts = [(x, y - z0) for x, y in pts]
+    d.polygon(pts, fill=color, outline=contorno)
+    return pts
+
+
+def en_muro(d, muro, a, z, w, alt, color, contorno=None, ox=OX, oy=OY):
+    """Paralelogramo pegado a un muro: muro 'izq' (corre por iy) o 'der' (corre por ix); a = desde la esquina,
+    z = alto desde el piso, w = ancho en unidades iso, alt = alto en px. Devuelve los cuatro puntos."""
+    if muro == 'der':
+        p0, p1 = iso(a, 0, ox, oy), iso(a + w, 0, ox, oy)
+    else:
+        p0, p1 = iso(0, a, ox, oy), iso(0, a + w, ox, oy)
+    pts = [(p0[0], p0[1] - z - alt), (p1[0], p1[1] - z - alt), (p1[0], p1[1] - z), (p0[0], p0[1] - z)]
+    d.polygon(pts, fill=color, outline=contorno)
+    return pts
+
+
+# ---------- escenarios ----------
+def lienzo(fondo=FONDO):
+    im = Image.new('RGBA', (N, N), fondo)
+    return im, ImageDraw.Draw(im)
+
+
+def piso(d, lado=LADO, a=None, b=None, baldosa=3, ox=OX, oy=OY):
+    a, b = a or P['piso_a'], b or P['piso_b']
+    for i in range(0, lado, baldosa):
+        for j in range(0, lado, baldosa):
+            losa(d, i, j, 0, min(baldosa, lado - i), min(baldosa, lado - j), a if (i // baldosa + j // baldosa) % 2 == 0 else b, ox, oy)
+    A, B, C, D = iso(0, 0, ox, oy), iso(lado, 0, ox, oy), iso(lado, lado, ox, oy), iso(0, lado, ox, oy)
+    d.line([D, C, B], fill=LINEA)
+    return A, B, C, D
+
+
+def muros(d, lado=LADO, alto=ALTO, izq=None, der=None, ox=OX, oy=OY):
+    izq, der = izq or P['muro_izq'], der or P['muro_der']
+    A, B, D = iso(0, 0, ox, oy), iso(lado, 0, ox, oy), iso(0, lado, ox, oy)
+    d.polygon([(A[0], A[1] - alto), (B[0], B[1] - alto), B, A], fill=der)
+    d.polygon([(A[0], A[1] - alto), (D[0], D[1] - alto), D, A], fill=izq)
+    # zócalo
+    d.line([(D[0], D[1] - 3), (A[0], A[1] - 3), (B[0], B[1] - 3)], fill=P['zocalo'])
+    d.line([(D[0], D[1] - 2), (A[0], A[1] - 2), (B[0], B[1] - 2)], fill=P['zocalo'])
+    # aristas
+    d.line([D, A, B], fill=LINEA)
+    d.line([(A[0], A[1] - alto), A], fill=LINEA)
+    d.line([(D[0], D[1] - alto), (A[0], A[1] - alto), (B[0], B[1] - alto)], fill=P['muro_borde'])
+    d.line([(D[0], D[1] - alto), D], fill=LINEA)
+    d.line([(B[0], B[1] - alto), B], fill=LINEA)
+
+
+def ventana(d, muro='der', a=12, z=24, w=9, alt=18, noche=False, abierta=False, lluvia=False, f=0, ox=OX, oy=OY):
+    cielo = NOCHE if noche else P['cielo_dia']
+    pts = en_muro(d, muro, a, z, w, alt, cielo, P['madera_osc'], ox, oy)
+    (x0, y0), (x1, y1) = pts[0], pts[2]
+    # travesaños
+    mx = (x0 + x1) // 2
+    d.line([(mx, (pts[0][1] + pts[1][1]) // 2), (mx, (pts[3][1] + pts[2][1]) // 2)], fill=P['madera_osc'])
+    dy = (pts[1][1] - pts[0][1]) / max(1, (pts[1][0] - pts[0][0]))
+    d.line([(x0, y0 + alt // 2), (pts[1][0], pts[1][1] + alt // 2)], fill=P['madera_osc'])
+    if noche:
+        for k, (sx, sy) in enumerate(((2, 3), (w * 2 - 3, 5), (4, 11), (w * 2 - 5, 13))):
+            if (k + f) % 4 != 1:
+                d.point((x0 + sx, y0 + sy + int(sx * dy)), fill=P['crema'])
+    elif abierta:
+        d.line([(x0 + 2, y0 + 2 + int(2 * dy)), (x0 + 4, y0 + 2 + int(4 * dy))], fill=P['blanco'])
+    if lluvia:
+        for k in range(3):
+            sx = 2 + k * 5 + (f * 2) % 5
+            sy = 2 + (f * 3 + k * 4) % (alt - 6)
+            if sx < w * 2 - 1:
+                d.line([(x0 + sx, y0 + sy + int(sx * dy)), (x0 + sx, y0 + sy + 3 + int(sx * dy))], fill=(150, 190, 220))
+    return pts
+
+
+def afiche(d, muro='izq', a=4, z=26, w=6, alt=14, color=None, ox=OX, oy=OY):
+    pts = en_muro(d, muro, a, z, w, alt, color or P['rosa'], P['coral_osc'], ox, oy)
+    (x0, y0) = pts[0]
+    dy = 1 if muro == 'der' else -1
+    cx, cy = sum(p[0] for p in pts) // 4, sum(p[1] for p in pts) // 4
+    d.line([(cx + 1, cy - 4), (cx + 1, cy + 1)], fill=P['crema']); d.line([(cx + 1, cy - 4), (cx + 3, cy - 3)], fill=P['crema'])
+    d.rectangle([cx - 1, cy, cx + 1, cy + 2], fill=P['crema'])  # una nota grande
+    (bx0, by0), (bx1, by1) = pts[3], pts[2]
+    d.line([(bx0 + (2 if bx1 > bx0 else -2), by0 - 3), (bx1 - (2 if bx1 > bx0 else -2), by1 - 3)], fill=P['crema_osc'])  # texto del afiche
+    return pts
+
+
+def repisa(d, muro='izq', a=12, z=36, w=8, ox=OX, oy=OY):
+    """Tabla en el muro con libros de lomos de colores y una planta chica."""
+    pts = en_muro(d, muro, a, z, w, 2, P['madera_osc'], LINEA, ox, oy)
+    (x0, y0), (x1, y1) = sorted([pts[3], pts[2]])
+    n = (x1 - x0) // 2 - 1
+    for k in range(n):
+        t = (k * 2 + 2) / max(1, x1 - x0); x = x0 + 2 + k * 2; y = round(y0 + (y1 - y0) * t)
+        c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'], P['verde'])[(k * 5) % 7]
+        alto = 7 + (k % 3)
+        d.line([(x, y - 2), (x, y - alto)], fill=c); d.point((x, y - alto), fill=LINEA)
+    d.rectangle([x1 - 3, y1 - 5, x1 - 1, y1 - 3], fill=P['coral_osc'])        # macetero
+    d.point([(x1 - 3, y1 - 7), (x1 - 1, y1 - 7), (x1 - 2, y1 - 6), (x1 - 2, y1 - 8)], fill=P['pasto'])
+
+
+def planta(d, x, y, alto=14, ox=OX, oy=OY):
+    """Planta de piso en un macetero."""
+    r = prisma(d, x, y, 0, 3, 3, 5, ((200, 140, 90), (120, 80, 50), (160, 110, 70)), ox, oy)
+    X, Y = r['At']; X += 2; Y += 1
+    d.line([(X, Y), (X, Y - alto)], fill=(44, 70, 52))
+    for k, (dx, dy) in enumerate(((-4, -6), (4, -8), (-3, -11), (3, -13), (0, -alto - 2))):
+        d.ellipse([X + dx - 2, Y + dy - 1, X + dx + 2, Y + dy + 1], fill=P['pasto'] if k % 2 else (82, 120, 90), outline=(44, 70, 52))
+
+
+def cortinas(d, pts, color=None):
+    """Dos paños a los lados de una ventana (pts: los cuatro puntos de la ventana)."""
+    color = color or P['tela']
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+    dy = (y1 - y0) / max(1, (x1 - x0))
+    for sx in (-3, x1 - x0 + 1):
+        x = x0 + sx; yt = y0 + int(sx * dy) - 2; yb = y3 + int(sx * dy) + 3
+        d.rectangle([x - 1, yt, x + 1, yb], fill=color, outline=P['tela_osc'])
+    d.line([(x0 - 4, y0 - 3), (x1 + 3, y1 - 3)], fill=P['madera_osc'])  # barra
+
+
+def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY):
+    X, Y = iso(x, y, ox, oy); Y -= z
+    d.line([(X, Y), (X, Y - 6)], fill=P['metal'])
+    d.polygon([(X - 3, Y - 6), (X + 3, Y - 6), (X + 2, Y - 10), (X - 2, Y - 10)], fill=P['coral'] if encendida else P['crema_osc'], outline=LINEA)
+    if encendida:
+        d.point([(X - 4, Y - 4), (X + 4, Y - 4), (X, Y - 2)], fill=P['amarillo'])
+
+
+def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
+    im, d = lienzo(NOCHE if noche else FONDO)
+    muros(d, izq=(32, 44, 62) if noche else None, der=(42, 58, 84) if noche else None, ox=ox, oy=oy)
+    piso(d, a=(58, 46, 42) if noche else None, b=(52, 41, 37) if noche else None, ox=ox, oy=oy)
+    if ventana_en:
+        pts = ventana(d, ventana_en, 14, 22, 9, 18, noche=noche, lluvia=lluvia, f=f, ox=ox, oy=oy)
+        cortinas(d, pts)
+    afiche(d, 'izq', 3, 22, 6, 14, ox=ox, oy=oy)
+    repisa(d, 'izq', 11, 34, 9, ox=ox, oy=oy)
+    planta(d, 1, LADO - 5, ox=ox, oy=oy)
+    im.info['noche'] = noche
+    return im, d
+
+
+def sala_ensayo(f=0):
+    im, d = lienzo((16, 20, 30))
+    muros(d, izq=(54, 50, 62), der=(66, 62, 76))
+    # paneles de espuma en los muros
+    for a in range(2, LADO - 4, 6):
+        en_muro(d, 'der', a, 20, 5, 10, (52, 48, 60), (40, 36, 46))
+        en_muro(d, 'izq', a, 20, 5, 10, (44, 40, 52), (36, 32, 42))
+    piso(d, a=(60, 58, 66), b=(54, 52, 60))
+    return im, d
+
+
+def bar(f=0):
+    im, d = lienzo((18, 14, 22))
+    muros(d, izq=(70, 40, 48), der=(86, 50, 58))
+    piso(d, a=(50, 36, 34), b=(44, 32, 30))
+    # guirnalda de ampolletas en el muro derecho
+    for k in range(6):
+        x, y = iso(3 + k * 4, 0)
+        c = P['amarillo'] if (k + f) % 3 else P['coral_osc']
+        d.point((x, y - ALTO + 8 + (k % 2) * 2), fill=c)
+        d.line([(x, y - ALTO + 5), (x, y - ALTO + 7 + (k % 2) * 2)], fill=LINEA)
+    return im, d
+
+
+def oficina(f=0):
+    im, d = lienzo((26, 30, 40))
+    muros(d, izq=(78, 84, 98), der=(96, 104, 120))
+    piso(d, a=(110, 112, 118), b=(100, 102, 108))
+    # persiana en el muro derecho
+    pts = en_muro(d, 'der', 10, 20, 12, 22, (140, 150, 160), (90, 96, 106))
+    for k in range(2, 22, 3):
+        d.line([(pts[0][0], pts[0][1] + k), (pts[1][0], pts[1][1] + k)], fill=(96, 104, 116))
+    return im, d
+
+
+def tienda(f=0):
+    im, d = lienzo((22, 20, 30))
+    muros(d, izq=(70, 58, 56), der=(88, 72, 68))
+    piso(d, a=(80, 66, 56), b=(70, 58, 50))
+    # repisas con discos en ambos muros
+    for muro in ('izq', 'der'):
+        for z in (14, 32):
+            pts = en_muro(d, muro, 2, z, LADO - 6, 2, P['madera_osc'], LINEA)
+            x0, y0 = pts[3]
+            x1, y1 = pts[2]
+            n = (x1 - x0) // 2
+            for k in range(n):
+                t = k / max(1, n)
+                x = x0 + k * 2
+                y = round(y0 + (y1 - y0) * t)
+                c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'])[(k * 7 + z) % 6]
+                d.line([(x, y - 2), (x, y - 10)], fill=c)
+                d.point((x, y - 10), fill=LINEA)
+    return im, d
+
+
+def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False):
+    """Sin muros: cielo, una franja de mar o cerros al fondo, y una losa de vereda."""
+    im, d = lienzo(cielo or (NOCHE if noche else P['cielo_dia']))
+    if not noche:
+        for k, c in enumerate(((66, 100, 132), (58, 90, 122), (50, 80, 112))):
+            d.rectangle([0, 20 + k * 8, N, 28 + k * 8], fill=c)
+    if mar:
+        d.rectangle([0, 44, N, 96], fill=P['mar'])
+        for k in range(8):
+            x = (k * 23 + f * 3) % N
+            y = 50 + (k * 7) % 40
+            d.line([(x, y), (x + 5, y)], fill=P['mar_claro'])
+    else:
+        # cerros
+        d.polygon([(0, 60), (40, 38), (80, 56), (120, 34), (N, 54), (N, 70), (0, 70)], fill=(40, 58, 70) if not noche else (18, 24, 36))
+    a, b = suelo or (P['vereda'], P['vereda_b'])
+    piso(d, a=a, b=b, baldosa=5)
+    if lluvia:
+        for k in range(26):
+            x = (k * 13 + f * 4) % N
+            y = (k * 29 + f * 9) % N
+            d.line([(x, y), (x - 1, y + 4)], fill=(150, 180, 210))
+    return im, d
+
+
+# ---------- utilería ----------
+def escritorio(d, x, y, w=12, h=6, alt=11, mat=MADERA):
+    prisma(d, x, y, 0, w, h, alt, mat)
+    # patas visibles como sombra: nada más (el prisma macizo lee bien a esta escala)
+
+
+def mesa_chica(d, x, y, w=6, h=6, alt=9):
+    prisma(d, x, y, alt - 2, w, h, 2, MADERA)
+    for px, py in ((x, y), (x + w - 1, y), (x, y + h - 1), (x + w - 1, y + h - 1)):
+        prisma(d, px, py, 0, 1, 1, alt - 2, MADERA_OSC, contorno=None)
+
+
+def silla(d, x, y, mirando='der'):
+    prisma(d, x, y, 0, 4, 4, 7, MADERA_OSC)
+    if mirando == 'der':
+        prisma(d, x, y, 7, 1, 4, 9, MADERA_OSC)
+    else:
+        prisma(d, x, y, 7, 4, 1, 9, MADERA_OSC)
+
+
+def cama(d, x, y, w=9, h=15, mat=TELA):
+    prisma(d, x, y, 0, w, h, 5, MADERA_OSC)
+    prisma(d, x, y, 5, w, h, 3, CREMA)
+    prisma(d, x, y + 5, 8, w, h - 5, 2, mat)        # frazada
+    prisma(d, x + 1, y + 1, 8, w - 2, 3, 2, CREMA)   # almohada
+
+
+def parlante(d, x, y, alt=16, w=4, h=4):
+    r = prisma(d, x, y, 0, w, h, alt, NEGRO)
+    # cono en la cara derecha (frente)
+    cx = (r['Ct'][0] + r['Bt'][0]) // 2
+    cy = (r['C'][1] + r['Ct'][1]) // 2 + 1
+    d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(28, 28, 36), outline=P['gris'])
+    d.point((cx, cy), fill=P['plata'])
+    d.point((cx, cy - 6), fill=P['verde'])
+
+
+def amplificador(d, x, y):
+    r = prisma(d, x, y, 0, 6, 4, 9, NEGRO)
+    cx = (r['Ct'][0] + r['Bt'][0]) // 2
+    cy = (r['C'][1] + r['Ct'][1]) // 2 + 1
+    d.rectangle([cx - 3, cy - 1, cx + 3, cy + 2], fill=(50, 48, 60))
+    for k in range(3):
+        d.point((cx - 2 + k * 2, cy - 4), fill=P['plata'])
+    d.point((cx + 3, cy - 4), fill=P['rojo'])
+
+
+def microfono(d, x, y, alt=28):
+    X, Y = iso(x, y)
+    d.line([(X - 3, Y), (X + 3, Y)], fill=LINEA)
+    d.line([(X, Y), (X, Y - alt)], fill=P['metal'])
+    d.rectangle([X - 1, Y - alt - 3, X + 1, Y - alt], fill=P['gris'], outline=LINEA)
+
+
+def escenario(d, x, y, w, h, alt=6):
+    prisma(d, x, y, 0, w, h, alt, MADERA_OSC)
+
+
+def meson(d, x, y, w, h=4, alt=12):
+    prisma(d, x, y, 0, w, h, alt, MADERA)
+    X, Y = iso(x + 1, y + 1)
+    for k, c in enumerate((P['teal'], P['coral'], P['verde'], P['crema'])):
+        d.line([(X + k * 4, Y - alt - 4), (X + k * 4, Y - alt - 1)], fill=c)
+
+
+def poste(d, x, y, alt=46, luz=True):
+    X, Y = iso(x, y)
+    prisma(d, x, y, 0, 1, 1, alt, METAL)
+    if luz:
+        d.rectangle([X - 3, Y - alt - 4, X + 3, Y - alt - 1], fill=P['amarillo'], outline=LINEA)
+    return X, Y
+
+
+def equipo(d, x, y, z, tipo):
+    """Equipos chicos sobre una superficie (z = alto de la superficie)."""
+    if tipo == 'ep133':
+        # sampler de bolsillo: caja crema, pantalla atrás a la izquierda, 3x4 pads naranjos, fader y salida
+        r = prisma(d, x, y, z, 6, 5, 2, CREMA)
+        A = r['At']
+        for c in (0, 1): par(d, A, c, 0, P['negro'], P['pantalla'])
+        d.point(celda(A, 0, 0), fill=P['teal'])
+        for rr in range(1, 4):
+            for c in range(1, 5): par(d, A, c, rr, P['coral'], P['coral_osc'])
+        par(d, A, 5, 1, P['gris'], P['negro']); par(d, A, 5, 2, P['gris'], P['gris'])   # fader
+        par(d, A, 0, 4, P['negro'])                                                     # salida de audífonos
+    elif tipo == 'd1':
+        # groovebox negra: 4x4 pads de colores, pantalla y perillas a la derecha
+        r = prisma(d, x, y, z, 7, 4, 1, NEGRO)
+        A = r['At']
+        cols = (P['rojo'], P['amarillo'], P['verde'], P['teal'])
+        for rr in range(4):
+            for c in range(4): par(d, A, c, rr, cols[(c + rr) % 4])
+        for c in (5, 6): par(d, A, c, 0, P['pantalla'])
+        d.point(celda(A, 5, 0), fill=P['teal'])
+        par(d, A, 5, 2, P['plata'], P['gris']); par(d, A, 6, 3, P['plata'], P['gris'])
+    elif tipo == 'mpk':
+        # controlador: pads 2x4 y cuatro perillas atrás, teclas blancas y negras adelante
+        r = prisma(d, x, y, z, 11, 4, 1, NEGRO)
+        A = r['At']
+        for rr in (0, 1):
+            for c in range(4): par(d, A, c, rr, (P['rojo'], P['amarillo'], P['verde'], P['teal'])[c])
+        for c in range(6, 10): par(d, A, c, 0, P['plata'], P['gris'])
+        for c in range(11): par(d, A, c, 3, P['blanco'], P['crema'])
+        for c in range(11):
+            if c % 7 not in (2, 6): d.point(celda(A, c, 2), fill=P['blanco']); d.point((celda(A, c, 2)[0] + 1, celda(A, c, 2)[1]), fill=LINEA)
+    elif tipo == 'b1':
+        # sintetizador de bajo: perillas plateadas atrás, pads-nota blancos y grises adelante, luz roja
+        r = prisma(d, x, y, z, 8, 4, 1, NEGRO)
+        A = r['At']
+        for c in range(0, 7, 2): par(d, A, c, 0, P['plata'], P['gris'])
+        for c in range(1, 7, 2): par(d, A, c, 1, P['plata'], P['gris'])
+        for c in range(8): par(d, A, c, 3, P['crema'] if c % 2 == 0 else P['gris'], P['crema_osc'] if c % 2 == 0 else P['gris_osc'])
+        d.point(celda(A, 7, 0), fill=P['rojo'])
+    elif tipo == 'xenyx':
+        # mezcladora chica: dos columnas de perillas, faders adelante, luz de encendido y entradas
+        r = prisma(d, x, y, z, 5, 5, 2, METAL)
+        A = r['At']
+        for rr in range(3):
+            for c in (0, 2): par(d, A, c, rr, LINEA, P['gris'])
+        par(d, A, 0, 4, P['gris_osc'], P['blanco']); par(d, A, 1, 4, P['gris_osc'], P['gris_osc'])  # fader
+        d.point(celda(A, 4, 0), fill=P['rojo'])
+        par(d, A, 4, 3, P['negro']); par(d, A, 4, 4, P['negro'])
+    elif tipo == 'notebook':
+        # notebook abierto: base con teclado y trackpad, pantalla levantada sobre el borde de atrás
+        r = prisma(d, x, y, z, 6, 5, 1, METAL)
+        A = r['At']
+        for rr in (1, 2):
+            for c in range(5): par(d, A, c, rr, P['gris_osc'], P['gris'])
+        par(d, A, 2, 4, P['gris'])
+        B = r['Bt']
+        pts = [(A[0], A[1]), (B[0], B[1]), (B[0], B[1] - 11), (A[0], A[1] - 11)]
+        d.polygon(pts, fill=P['pantalla'], outline=LINEA)
+        d.line([(A[0] + 1, A[1] - 10), (B[0] - 1, B[1] - 10)], fill=(44, 62, 104))
+        return pts
+    elif tipo == 'tornamesa':
+        r = prisma(d, x, y, z, 6, 6, 2, GRIS)
+        X, Y = r['At']
+        cx, cy = X + 5, Y + 6
+        d.ellipse([cx - 4, cy - 2, cx + 4, cy + 2], fill=(24, 24, 30), outline=LINEA)
+        d.point((cx, cy), fill=P['coral'])
+        d.line([(X + 10, Y + 4), (cx + 2, cy - 1)], fill=P['plata'])
+    elif tipo == 'radio':
+        r = prisma(d, x, y, z, 5, 3, 4, MADERA_OSC)
+        X, Y = r['Ct']
+        d.ellipse([X + 1, Y - 2, X + 4, Y + 1], fill=P['crema'], outline=LINEA)
+        d.line([(r['At'][0], r['At'][1]), (r['At'][0] + 4, r['At'][1] - 8)], fill=P['plata'])
+    elif tipo == 'grabador':
+        r = prisma(d, x, y, z, 2, 3, 2, NEGRO)
+        d.point((r['At'][0], r['At'][1] - 1), fill=P['rojo'])
+    elif tipo == 'celular':
+        prisma(d, x, y, z, 2, 1, 0, NEGRO)
+    elif tipo == 'taza':
+        r = prisma(d, x, y, z, 2, 2, 3, CREMA)
+        d.point((r['Bt'][0] + 1, r['Bt'][1] + 1), fill=P['crema_osc'])
+    elif tipo == 'libreta':
+        r = prisma(d, x, y, z, 4, 3, 1, CREMA)
+        X, Y = r['At']
+        for k in range(3):
+            d.point((X + 2 + k * 2, Y + 2 + k), fill=LINEA)
+    elif tipo == 'caja_discos':
+        r = prisma(d, x, y, z, 8, 5, 6, MADERA_OSC)
+        X, Y = r['At']
+        for k in range(7):
+            c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'], P['verde'])[k]
+            d.line([(X + 2 + k * 2, Y + 1 + k), (X + 2 + k * 2 + 6, Y - 2 + k)], fill=c)
+    elif tipo == 'vinilo':
+        X, Y = iso(x, y)
+        Y -= z
+        d.ellipse([X - 4, Y - 2, X + 4, Y + 2], fill=(24, 24, 30), outline=LINEA)
+        d.point((X, Y), fill=P['coral'])
+    elif tipo == 'cassettes':
+        r = prisma(d, x, y, z, 5, 3, 3, MADERA_OSC)
+        X, Y = r['At']
+        for k in range(4):
+            d.line([(X + 1 + k * 2, Y + 1 + k), (X + 1 + k * 2 + 4, Y - 1 + k)], fill=(P['crema'], P['gris'])[k % 2])
+    elif tipo == 'bolsa':
+        prisma(d, x, y, z, 3, 3, 7, (P['gris'], (40, 40, 48), P['gris_osc']))
+    elif tipo == 'caja':
+        prisma(d, x, y, z, 5, 4, 5, ((190, 150, 100), (120, 90, 56), (160, 120, 78)))
+    elif tipo == 'billetera':
+        prisma(d, x, y, z, 2, 2, 1, MADERA_OSC)
+    elif tipo == 'formulario':
+        r = prisma(d, x, y, z, 4, 5, 0, CREMA)
+        X, Y = r['At']
+        for k in range(3):
+            d.line([(X - 1 - k * 2, Y + 2 + k), (X + 4 - k * 2, Y + 5 + k)], fill=P['gris'])
+
+
+def pantalla_encendida(d, pts, f=0, tipo='logic'):
+    """Dibuja regiones de Logic (o un correo) dentro del paralelogramo de un notebook."""
+    (x0, y0), (x1, y1) = pts[3], pts[1]
+    if tipo == 'logic':
+        for k, c in enumerate((P['verde'], P['amarillo'], P['rojo'], P['teal'])):
+            y = y0 + 2 + k * 2
+            d.line([(x0 + 2 + k, y + 1 + k), (x0 + 6 + k + (f % 2) * 2, y + 3 + k)], fill=c)
+        cx = x0 + 7 + (f % 4); cy = y0 + (cx - x0) // 2
+        d.line([(cx, cy + 2), (cx, cy + 8)], fill=P['crema_osc'])  # cursor de reproducción
+    elif tipo == 'correo':
+        d.rectangle([x0 + 2, y0 + 1, x0 + 9, y0 + 8], fill=P['crema'])
+        d.line([(x0 + 2, y0 + 1), (x0 + 5, y0 + 5), (x0 + 9, y0 + 1)], fill=P['gris'])
+        d.point((x0 + 9, y0 + 1), fill=P['rojo'] if f % 2 else P['gris'])
+    elif tipo == 'video':
+        d.rectangle([x0 + 2, y0 + 1, x0 + 9, y0 + 7], fill=(40, 60, 90))
+        d.polygon([(x0 + 4, y0 + 2), (x0 + 4, y0 + 6), (x0 + 8, y0 + 4 + (f % 2))], fill=P['blanco'])
+        d.line([(x0 + 2, y0 + 9), (x0 + 3 + f, y0 + 9)], fill=P['coral'])  # barra de avance
+
+
+def cables(d, puntos, color=None):
+    d.line(puntos, fill=color or LINEA)
+
+
+# ---------- personas ----------
+def recolorear(sp, pelo, ropa, pantalon):
+    s = sp.copy()
+    px = s.load()
+    mapa = {**dict(zip(PELO, pelo)), **dict(zip(ROPA, ropa)), **dict(zip(PANTALON, pantalon))}
+    for yy in range(s.height):
+        for xx in range(s.width):
+            r, g, b, a = px[xx, yy]
+            if (r, g, b) in mapa:
+                px[xx, yy] = (*mapa[(r, g, b)], a)
+    return s
+
+
+def persona(quien='yo', cerrado=False):
+    sp = CERRADO if cerrado else ABIERTO
+    return sp if quien == 'yo' else recolorear(sp, *OTROS[quien])
+
+
+def audifonos(sp):
+    s = sp.copy()
+    d = ImageDraw.Draw(s)
+    d.line([(9, 4), (10, 2), (12, 0), (19, 0), (21, 2), (22, 4)], fill=LINEA, width=2)
+    d.line([(12, 1), (19, 1)], fill=P['plata'])
+    for x in (6, 23):
+        d.rectangle([x, 7, x + 2, 12], fill=LINEA)
+        d.rectangle([x + 1, 8, x + 1, 11], fill=P['plata'])
+    d.line([(8, 4), (8, 7)], fill=LINEA)
+    d.line([(23, 4), (23, 7)], fill=LINEA)
+    return s
+
+
+def lengua(sp):
+    s = sp.copy()
+    ImageDraw.Draw(s).rectangle([16, 15, 17, 16], fill=(214, 126, 140))
+    return s
+
+
+def boca_abierta(sp):
+    s = sp.copy()
+    ImageDraw.Draw(s).rectangle([15, 14, 17, 15], fill=(58, 28, 30))
+    return s
+
+
+def gorro(sp, color=(60, 60, 72)):
+    s = sp.copy()
+    d = ImageDraw.Draw(s)
+    d.rectangle([8, 0, 23, 4], fill=color)
+    d.line([(8, 5), (23, 5)], fill=LINEA)
+    return s
+
+
+def mochila(sp):
+    s = sp.copy()
+    d = ImageDraw.Draw(s)
+    d.rectangle([4, 17, 7, 25], fill=(60, 90, 80), outline=LINEA)
+    d.rectangle([5, 15, 6, 17], fill=P['crema'])   # el EP-133 asomando
+    return s
+
+
+def poner(im, sp, ix, iy, dz=0, dx=0, ox=OX, oy=OY):
+    """Pega un sprite con los pies en (ix, iy)."""
+    X, Y = iso(ix, iy, ox, oy)
+    im.alpha_composite(sp, (X - sp.width // 2 + dx, Y - sp.height - dz))
+    return X, Y
+
+
+def acostado(sp):
+    return sp.rotate(90, expand=True)
+
+
+def sentado(sp):
+    """El sprite sin las piernas (de la cintura para abajo transparente): queda detrás de un escritorio o sobre una silla."""
+    s = sp.copy()
+    s.paste((0, 0, 0, 0), (0, 27, s.width, s.height))
+    return s
+
+
+def mano(d, X, Y, w=2):
+    d.rectangle([X, Y, X + w - 1, Y + 1], fill=P['piel'])
+
+
+# ---------- instrumentos en mano ----------
+def bajo(d, X, Y):
+    """Bajo cruzado al cuerpo: (X, Y) es el clavijero, arriba a la izquierda del personaje."""
+    largo = 20
+    for k in range(largo):
+        px, py = X + k, Y + k // 2
+        d.point((px, py), fill=LINEA)
+        d.point((px, py + 1), fill=(235, 225, 205) if k % 3 else (120, 100, 80))
+        d.point((px, py + 2), fill=LINEA)
+    cx, cy = X + largo + 3, Y + largo // 2 + 2
+    d.ellipse([cx - 4, cy - 3, cx + 4, cy + 4], fill=(24, 24, 32), outline=P['gris'])
+    d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=P['gris'])
+    d.rectangle([X - 4, Y - 2, X - 1, Y + 2], fill=(24, 24, 32), outline=P['gris'])
+    mano(d, X + 6, Y + 3)
+    mano(d, cx - 2, cy - 2)
+
+
+def ukelele(d, X, Y):
+    largo = 8
+    cx, cy = X + largo + 2, Y + largo // 2 + 1
+    d.ellipse([cx - 2, cy - 3, cx + 3, cy + 3], fill=P['madera'], outline=LINEA)
+    d.point((cx, cy), fill=LINEA)
+    for k in range(largo):
+        px, py = X + k, Y + k // 2
+        d.point((px, py), fill=LINEA)
+        d.point((px, py + 1), fill=(220, 200, 170))
+        d.point((px, py + 2), fill=LINEA)
+    d.rectangle([X - 2, Y - 1, X - 1, Y + 2], fill=LINEA)
+    mano(d, X + 3, Y + 1)
+    d.point((cx + 1, cy - 2), fill=P['piel'])
+
+
+# ---------- emotes (a la altura de la cabeza, flotan con f) ----------
+def nota(d, x, y, c=ENLACE):
+    d.line([(x + 3, y), (x + 3, y + 5)], fill=c)
+    d.line([(x + 3, y), (x + 5, y + 1)], fill=c)
+    d.rectangle([x, y + 4, x + 2, y + 6], fill=c)
+
+
+def nota_chueca(d, x, y, c=None):
+    c = c or P['gris']
+    d.line([(x + 3, y + 1), (x + 4, y + 5)], fill=c)
+    d.line([(x + 3, y + 1), (x + 5, y + 2)], fill=c)
+    d.rectangle([x + 1, y + 4, x + 3, y + 6], fill=c)
+
+
+def pregunta(d, x, y, c=None):
+    c = c or P['coral']
+    d.line([(x, y + 1), (x + 1, y), (x + 3, y), (x + 4, y + 1), (x + 4, y + 2), (x + 2, y + 4)], fill=c)
+    d.point((x + 2, y + 6), fill=c)
+
+
+def exclamacion(d, x, y, c=None):
+    c = c or P['coral']
+    d.line([(x, y), (x, y + 4)], fill=c)
+    d.point((x, y + 6), fill=c)
+
+
+def gota(d, x, y, c=ENLACE):
+    d.point((x, y), fill=c)
+    d.rectangle([x - 1, y + 1, x + 1, y + 3], fill=c)
+
+
+def zeta(d, x, y, c=TEXTO):
+    d.line([(x, y), (x + 3, y), (x, y + 3), (x + 3, y + 3)], fill=c)
+
+
+def rayo(d, x, y, c=None):
+    c = c or P['amarillo']
+    d.line([(x + 3, y), (x + 1, y + 3), (x + 3, y + 3), (x + 1, y + 7)], fill=c)
+
+
+def nube(d, x, y, c=None):
+    c = c or P['gris']
+    d.rectangle([x + 1, y + 1, x + 6, y + 3], fill=c)
+    d.rectangle([x + 2, y, x + 4, y + 1], fill=c)
+    d.point((x, y + 2), fill=c)
+    d.point((x + 7, y + 2), fill=c)
+
+
+def reloj(d, x, y, c=None, f=0):
+    c = c or P['crema']
+    d.ellipse([x, y, x + 6, y + 6], outline=c)
+    d.line([(x + 3, y + 1), (x + 3, y + 3)], fill=c)
+    d.line([(x + 3, y + 3), ((x + 5, y + 3), (x + 3, y + 5), (x + 1, y + 3), (x + 3, y + 1))[f % 4]], fill=c)
+
+
+def corazon(d, x, y, c=None):
+    c = c or P['rojo']
+    d.point([(x + 1, y), (x + 2, y), (x + 4, y), (x + 5, y)], fill=c)
+    d.rectangle([x, y + 1, x + 6, y + 2], fill=c)
+    d.line([(x + 1, y + 3), (x + 5, y + 3)], fill=c)
+    d.line([(x + 2, y + 4), (x + 4, y + 4)], fill=c)
+    d.point((x + 3, y + 5), fill=c)
+
+
+def moneda(d, x, y, tachada=False):
+    d.ellipse([x, y, x + 5, y + 5], fill=P['amarillo'], outline=P['coral_osc'])
+    d.point((x + 2, y + 2), fill=P['coral_osc'])
+    if tachada:
+        d.line([(x - 1, y + 6), (x + 6, y - 1)], fill=P['rojo'])
+
+
+def viento(d, X, Y, f=0, n=3):
+    for k in range(n):
+        x = X + ((k * 9 + f * 3) % 18) - 4
+        y = Y + k * 5
+        d.line([(x, y), (x + 5, y)], fill=P['crema_osc'])
+
+
+# ---------- animación ----------
+DURACIONES = [520, 380, 120, 380]
+
+
+def cuadro(f):
+    """Parámetros del cuadro f: respiración del personaje, pestañeo, flote del emote."""
+    return dict(bob=(0, 1, 1, 0)[f], cerrado=(f == 2), fl=(0, -1, -1, 0)[f])
+
+
+def guardar(nombre, frames, carpeta, escala=ESCALA, png=False):
+    """GIF animado (y PNG del primer cuadro si png=True) escalado sin suavizar."""
+    carpeta.mkdir(parents=True, exist_ok=True)
+    grandes = [fr.resize((fr.width * escala, fr.height * escala), Image.NEAREST).convert('RGB') for fr in frames]
+    if png: grandes[0].save(carpeta / f'{nombre}.png')
+    grandes[0].save(carpeta / f'{nombre}.gif', save_all=True, append_images=grandes[1:], duration=DURACIONES[:len(frames)], loop=0)

@@ -485,3 +485,64 @@ Lecturas:
 - La ambiciosa baja su Game Over 9,6 puntos: las opciones caras de Circuito pagan y le sostienen la caja.
 - Oyentes al final suben (cuidadosa 182 → 197; ambiciosa 260 → 386) y las fuentes por partida vuelven a 0,54.
 - Sin cambio en Maquetas ni Escena local. Suite: 28 archivos, 391 tests; Twine con 418 pasajes.
+
+### 13j. Tanda de arte y prototipo en Twine (2026-12-06, "Sí, los dos")
+
+- **Escenas**: las 53 escenas de `arte/ESCENAS.md` más la pieza, redibujadas isométricas con cuatro cuadros
+  (`arte/bocetos/iso.py` + `arte/bocetos/tanda2_iso.py`, salida en `arte/bocetos/vinetas/tanda2/`). Pedido del dueño:
+  "mejora las animaciones y calidad de dibujo, manteniendo en todos lo isométrico". Las 69 situaciones tienen `escena`
+  asignada (34 escenas distintas en uso); la pieza sigue siendo la pantalla fija del inicio.
+- **Modo Twine** (`twine/README.md`): la historia importada en la app de Twine se puede reproducir con motor, imágenes,
+  música y fuentes desde `npm run twine:servir` (puerto 8767, con CORS). `npm run twine:exportar` deja un solo
+  `denavi-life.twee` para importar; `npm run twine:importar` lo parte de vuelta por etiquetas.
+- **Texto animado**: el relato de la ronda aparece letra a letra; clic o tecla lo completa; con "reducir movimiento"
+  se muestra entero. Las opciones aparecen al terminar.
+- Pendiente: fuente vintage levemente pixelada para el relato (elección del dueño y permiso para descargarla).
+
+## 14. Protagonista único (decisión del dueño, 2026-12-06)
+
+"Para darle más margen al personaje y al mismo tiempo reducir la complejidad del prototipo, por ahora dejémoslo en un
+protagonista hombre, 40 años, sin hijos, trabajo estable, endeudado y que quiere vivir de la música pero sabe tocar
+poco o nada."
+
+- `config/perfiles/arquetipos/protagonista.json` ("Cuarenta y empezando"): 40 años, sin hijos ni pareja, administrativo
+  con contrato indefinido (45 h, $950.000 líquidos), deuda de $9.000.000 con cuota de $260.000 por 42 meses, $250.000 de
+  ahorro, arriendo $330.000; conocimiento musical 0 a 1 en todo, un controlador usado y software gratis; dos personas
+  cercanas (hermana y un colega que tocó en bandas). Datos de ficción, no del dueño.
+- La pantalla de inicio presenta al protagonista sin elegir (el puente solo ofrece este arquetipo); los otros tres
+  JSON quedan en reserva en la misma carpeta, sin cargarse. Las partidas guardadas con otro arquetipo siguen con su
+  propio perfil.
+- Las situaciones ya están pensadas para un protagonista sin hijos (ninguna depende de hijos ni de pareja).
+
+Principio del dueño (mismo día): "si bien la situación económica y laboral es una realidad en el juego y una eventual
+amenaza, el juego no debe perder el foco principal, que es la música y el crecimiento personal". La calibración se lee
+con ese lente: la plata y el trabajo amenazan a quien los descuida, pero no deciden la partida de quien juega con
+cabeza; lo que mueve la historia es aprender, tocar y la gente.
+
+### Calibración del protagonista único (2026-12-06)
+
+`npm run sim -- --perfil config/perfiles/arquetipos/protagonista.json --partidas 500 --dificultad realista`, 40 rondas.
+Primer hallazgo: sin hábitos de partida, la salud bajaba 1 por trimestre (regla `maxParaBajar`) y todas las políticas
+que no agregan hábitos morían por salud en el año 3. Se le dieron dos hábitos de base (dormir y comer bien, como a los
+arquetipos en reserva); le falta moverse, así que el invierno le pega.
+
+| Política | Game Over | Causa | Circuito o más | Media jornada |
+|---|---|---|---|---|
+| cuidadosa | 0,4 % | motivación | 34,4 % | 0,0 % |
+| diez_horas | 0,8 % | motivación | 56,0 % | 5,6 % |
+| todo_sonido | 0,0 % | — | 51,0 % | 3,0 % |
+| valor_esperado | 9,8 % | motivación | 34,0 % | 0,0 % |
+| segura | 26,2 % | salud | 0,0 % | 0,0 % |
+| ambiciosa | 73,6 % | salud | 40,8 % | 0,0 % |
+| media_jornada | 100 % | caja | 0,0 % | 0,0 % |
+| renunciar | 99,0 % | caja | 0,0 % | 0,2 % |
+
+Lecturas:
+- Quien aprende y toca con cabeza (cuidadosa, diez_horas, todo_sonido) casi nunca pierde y llega a Circuito en un
+  tercio a la mitad de las vidas, partiendo de cero: el foco está en la música, como pidió el dueño.
+- La deuda es la amenaza real: bajar a media jornada o renunciar con esa cuota es caja cero en menos de dos años.
+  Es el "eventual" del principio: pasa solo si el jugador lo decide.
+- La segura (no arriesga nunca) no avanza y se enferma de aburrida; la ambiciosa quema la salud. Son los extremos.
+- Vivir de la música 0 % con todas las políticas fijas (los otros arquetipos llegaban a 2–5 %): partir sabiendo poco
+  o nada cuesta esos puntos de oficio. Queda como observación, no se tocan las reglas.
+- Suite: 28 archivos, 393 tests.

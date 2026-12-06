@@ -73,7 +73,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_20"
     },
     {
       "id": "voz_coro",
@@ -141,7 +142,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_34"
     },
     {
       "id": "video_emprendimiento",
@@ -202,7 +204,8 @@
             "vinculos": -1
           }
         }
-      ]
+      ],
+      "escena": "escena_22"
     },
     {
       "id": "bar_viernes",
@@ -300,7 +303,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_26"
     },
     {
       "id": "alumnos_produccion",
@@ -366,7 +370,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_16"
     },
     {
       "id": "ciclo_electronica",
@@ -454,7 +459,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_23"
     },
     {
       "id": "festival_verano",
@@ -533,7 +539,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_23"
     },
     {
       "id": "fecha_concepcion",
@@ -614,7 +621,8 @@
           }
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_45"
     },
     {
       "id": "micro_sello",
@@ -698,7 +706,8 @@
           "fracaso": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_50"
     },
     {
       "id": "playlist_sur_sintetico",
@@ -776,7 +785,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_24"
     },
     {
       "id": "documental",
@@ -849,7 +859,8 @@
           }
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_22"
     },
     {
       "id": "gira_sur",
@@ -934,7 +945,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_27"
     },
     {
       "id": "beats_productora",
@@ -1002,7 +1014,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_07"
     },
     {
       "id": "sincronizacion",
@@ -1070,7 +1083,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_50"
     },
     {
       "id": "agotamiento",
@@ -1127,7 +1141,8 @@
             "salud": -2
           }
         }
-      ]
+      ],
+      "escena": "escena_42"
     },
     {
       "id": "mentoria",
@@ -1191,7 +1206,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_16"
     }
   ]
 }

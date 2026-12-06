@@ -12,8 +12,8 @@ const ARQ = join(RAIZ, 'config/perfiles/arquetipos');
 const arquetipos = readdirSync(ARQ).filter((f) => f.endsWith('.json')).sort();
 
 describe('arquetipos de inicio (§3)', () => {
-  it('hay tres, válidos contra el esquema del perfil, cada uno con nombre y descripción, y sin carrera previa', () => {
-    expect(arquetipos).toEqual(['con_plata.json', 'con_tiempo.json', 'volver.json']);
+  it('hay cuatro (tres en reserva y el protagonista único), válidos contra el esquema del perfil, cada uno con nombre y descripción, y sin carrera previa', () => {
+    expect(arquetipos).toEqual(['con_plata.json', 'con_tiempo.json', 'protagonista.json', 'volver.json']);
     for (const f of arquetipos) {
       const json = JSON.parse(readFileSync(join(ARQ, f), 'utf8'));
       expect(json._arquetipo.nombre.length).toBeGreaterThan(3);
@@ -25,11 +25,20 @@ describe('arquetipos de inicio (§3)', () => {
       expect(Object.keys(e.hitos)).toEqual([]);
     }
   });
-  it('los tres parten distinto en tiempo libre y plata (son elecciones de verdad)', () => {
+  it('los tres de reserva parten distinto en tiempo libre y plata (son elecciones de verdad)', () => {
     const m = mundoPorDefecto();
-    const horas = arquetipos.map((f) => nuevaPartida(zPerfil.parse(JSON.parse(readFileSync(join(ARQ, f), 'utf8'))), 'p', m)).map((e) => [e.vars.trabajo, e.finanzas.pesos]);
+    const reserva = arquetipos.filter((f) => f !== 'protagonista.json');
+    const horas = reserva.map((f) => nuevaPartida(zPerfil.parse(JSON.parse(readFileSync(join(ARQ, f), 'utf8'))), 'p', m)).map((e) => [e.vars.trabajo, e.finanzas.pesos]);
     expect(new Set(horas.map((x) => x[0])).size).toBe(3);
     expect(new Set(horas.map((x) => x[1])).size).toBe(3);
+  });
+  it('el protagonista único (§14): hombre de 40, sin hijos, trabajo estable, endeudado y sabe poco o nada', () => {
+    const p = zPerfil.parse(JSON.parse(readFileSync(join(ARQ, 'protagonista.json'), 'utf8')));
+    expect(p.persona.edad).toBe(40);
+    expect(p.persona.hijos).toBe(0);
+    expect(p.trabajo.tipoContrato).toBe('indefinido');
+    expect(p.finanzas.deuda).toBeGreaterThan(p.trabajo.ingresoMensual * 6);
+    expect(Math.max(...Object.values(p.musica.conocimiento))).toBeLessThanOrEqual(1);
   });
 });
 

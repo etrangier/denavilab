@@ -1,5 +1,14 @@
 # Escenas en viñetas (propuesta, para aprobar)
 
+**Tanda 2 (2026-12-06, pedido del dueño: "mejora las animaciones y calidad de dibujo, manteniendo en todos lo
+isométrico")**: las 53 escenas más la pieza se redibujaron con `bocetos/iso.py` (biblioteca isométrica: prismas con
+contorno y tres tonos, piso embaldosado, muros con zócalo, utilería, otras personas a partir del sprite, emotes) y
+`bocetos/tanda2_iso.py` (una función por escena). Todas en la misma proyección 2:1 que la pieza, lienzo de 160×160
+escalado ×4 (640 px, se muestra a 400), **cuatro cuadros** por GIF: respiración del personaje, pestañeo, emote que
+flota y utilería que se mueve (lluvia, viento, olas, pantallas, ampolletas). Salida en `bocetos/vinetas/tanda2/` y la
+hoja de contacto `bocetos/vinetas/tanda2-hoja.png`; `arte/escenas.json` apunta ahí. La tanda 1 (64×48 de frente)
+queda como boceto histórico. Las 69 situaciones tienen escena asignada (`escena` en `datos/situaciones/*.json`).
+
 Idea: muchas escenas chicas y baratas del protagonista con sus equipos, en vez de pocas ilustraciones grandes.
 Cada viñeta es de 64×48 píxeles nativos, dos cuadros (pestañeo), paleta Noche austral, y se arma con piezas
 reutilizables: el sprite (32×32), una variante con audífonos, los ocho equipos ya dibujados, una mesa o cama,

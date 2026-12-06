@@ -71,7 +71,8 @@
             "trabajo": -1
           }
         }
-      ]
+      ],
+      "escena": "escena_32"
     },
     {
       "id": "amigo_letra",
@@ -146,7 +147,8 @@
             "cancionesTerminadas": 1
           }
         }
-      ]
+      ],
+      "escena": "escena_34"
     },
     {
       "id": "playlist_pagada",
@@ -202,7 +204,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_50"
     },
     {
       "id": "telonero",
@@ -293,7 +296,8 @@
         }
       ],
       "etapaMin": 1,
-      "etapaMax": 2
+      "etapaMax": 2,
+      "escena": "escena_25"
     },
     {
       "id": "deuda_banco",
@@ -361,7 +365,8 @@
             "caja": -1
           }
         }
-      ]
+      ],
+      "escena": "escena_31"
     },
     {
       "id": "control_salud",
@@ -423,7 +428,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_40"
     },
     {
       "id": "clases_teclado",
@@ -477,7 +483,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_16"
     },
     {
       "id": "carrete",
@@ -539,7 +546,8 @@
             "salud": -1
           }
         }
-      ]
+      ],
+      "escena": "escena_38"
     },
     {
       "id": "radio",
@@ -614,7 +622,8 @@
       ],
       "condiciones": [],
       "etapaMin": 1,
-      "etapaMax": 2
+      "etapaMax": 2,
+      "escena": "escena_51"
     },
     {
       "id": "microfono_abierto",
@@ -692,7 +701,8 @@
           "fracaso": {}
         }
       ],
-      "etapaMax": 1
+      "etapaMax": 1,
+      "escena": "escena_25"
     },
     {
       "id": "mostrar_tema",
@@ -757,7 +767,8 @@
           }
         }
       ],
-      "etapaMax": 0
+      "etapaMax": 0,
+      "escena": "escena_34"
     },
     {
       "id": "subir_tema",
@@ -838,7 +849,8 @@
           "fracaso": {}
         }
       ],
-      "etapaMax": 1
+      "etapaMax": 1,
+      "escena": "escena_22"
     },
     {
       "id": "aniversario_instituto",
@@ -914,7 +926,8 @@
           "fracaso": {}
         }
       ],
-      "etapaMax": 1
+      "etapaMax": 1,
+      "escena": "escena_32"
     }
   ]
 }

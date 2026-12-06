@@ -36,6 +36,7 @@ El dueño jugó 15 rondas a mano (dic. 2026 – sep. 2030 en la ficción) con es
 
 ## Dónde quedó y qué sigue
 
+- **Protagonista único y tanda de arte** (`DISENO_PUBLICO.md` §13j y §14): por decisión del dueño el prototipo tiene un solo protagonista (`config/perfiles/arquetipos/protagonista.json`: hombre de 40, sin hijos, trabajo estable, endeudado, sabe poco o nada); los otros tres arquetipos quedan en reserva sin cargarse. Las 54 escenas están redibujadas isométricas con cuatro cuadros (`arte/bocetos/iso.py`, `tanda2_iso.py`) y las 69 situaciones tienen escena. Twine: modo Twine (motor, imágenes y fuentes desde `twine:servir`), `denavi-life.twee` único para importar (juntar/partir), texto animado en el relato. Pendiente: fuente vintage pixelada (elección y permiso del dueño).
 - **Fase 2 del juego para cualquiera, tandas 1 a 4 hechas** (`DISENO_PUBLICO.md` §13): seis finales nombrados de cierre en
   `finales.cierres` (lista ordenada con condiciones: meta, etapa, canciones publicadas, sano), `finalDeCierre` en el motor;
   catálogo nuevo `datos/situaciones/etapas.json` con diez situaciones acotadas por etapa o condición y siete personas con

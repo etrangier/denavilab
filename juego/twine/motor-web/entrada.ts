@@ -13,6 +13,7 @@ import perfilJson from '../../config/perfiles/ejemplo.json' with { type: 'json' 
 import conTiempoJson from '../../config/perfiles/arquetipos/con_tiempo.json' with { type: 'json' };
 import conPlataJson from '../../config/perfiles/arquetipos/con_plata.json' with { type: 'json' };
 import volverJson from '../../config/perfiles/arquetipos/volver.json' with { type: 'json' };
+import protagonistaJson from '../../config/perfiles/arquetipos/protagonista.json' with { type: 'json' };
 import provisionalJson from '../../datos/situaciones/provisional.json' with { type: 'json' };
 import escaleraJson from '../../datos/situaciones/escalera.json' with { type: 'json' };
 import etapasJson from '../../datos/situaciones/etapas.json' with { type: 'json' };
@@ -73,15 +74,14 @@ export function desdeCero(p: unknown): Perfil {
   const base = zPerfil.parse(p);
   return { ...base, musica: { ...base.musica, publicaciones: [] } };
 }
-/** Arquetipos de inicio (DISENO_PUBLICO.md §3): quién eres al empezar, sin ver un JSON. */
+/** Arquetipos de inicio (DISENO_PUBLICO.md §3 y §14). Decisión del dueño (2026-12-06): por ahora un solo protagonista
+ *  (hombre de 40, sin hijos, trabajo estable, endeudado, sabe poco o nada); los otros tres quedan en reserva. */
 const ARQUETIPOS = [
-  { id: 'con_tiempo', json: conTiempoJson },
-  { id: 'con_plata', json: conPlataJson },
-  { id: 'volver', json: volverJson },
+  { id: 'protagonista', json: protagonistaJson },
 ].map((a) => ({ id: a.id, nombre: a.json._arquetipo.nombre, descripcion: a.json._arquetipo.descripcion, perfil: desdeCero(a.json) }));
-void perfilJson; // el perfil de ejemplo sigue siendo el de la consola y el simulador
+void perfilJson; void conTiempoJson; void conPlataJson; void volverJson; // en reserva; el perfil de ejemplo sigue siendo el de la consola y el simulador
 /** El perfil para las partidas nuevas; una partida cargada usa el suyo sin tocar este. */
-let perfilNuevo: Perfil = ARQUETIPOS[2]!.perfil;
+let perfilNuevo: Perfil = ARQUETIPOS[0]!.perfil;
 let perfil: Perfil = perfilNuevo;
 let estado: Estado | null = null;
 let semilla = '';

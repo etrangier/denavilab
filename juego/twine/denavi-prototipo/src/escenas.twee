@@ -24,52 +24,52 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_17]] ✓
 
 ''Crear''
-* [[escena_18]]
-* [[escena_19]]
-* [[escena_20]]
-* [[escena_21]]
-* [[escena_22]]
+* [[escena_18]] ✓
+* [[escena_19]] ✓
+* [[escena_20]] ✓
+* [[escena_21]] ✓
+* [[escena_22]] ✓
 
 ''Convocatorias y escenario''
-* [[escena_23]]
-* [[escena_24]]
-* [[escena_25]]
-* [[escena_26]]
-* [[escena_27]]
-* [[escena_28]]
+* [[escena_23]] ✓
+* [[escena_24]] ✓
+* [[escena_25]] ✓
+* [[escena_26]] ✓
+* [[escena_27]] ✓
+* [[escena_28]] ✓
 
 ''Plata y horas''
-* [[escena_29]]
-* [[escena_30]]
-* [[escena_31]]
-* [[escena_32]]
-* [[escena_33]]
+* [[escena_29]] ✓
+* [[escena_30]] ✓
+* [[escena_31]] ✓
+* [[escena_32]] ✓
+* [[escena_33]] ✓
 
 ''Relaciones''
-* [[escena_34]]
-* [[escena_35]]
-* [[escena_36]]
-* [[escena_37]]
-* [[escena_38]]
+* [[escena_34]] ✓
+* [[escena_35]] ✓
+* [[escena_36]] ✓
+* [[escena_37]] ✓
+* [[escena_38]] ✓
 
 ''Salud y descanso''
-* [[escena_39]]
-* [[escena_40]]
-* [[escena_41]]
-* [[escena_42]]
+* [[escena_39]] ✓
+* [[escena_40]] ✓
+* [[escena_41]] ✓
+* [[escena_42]] ✓
 
 ''Sampledelia''
 * [[escena_43]] ✓
-* [[escena_44]]
-* [[escena_45]]
+* [[escena_44]] ✓
+* [[escena_45]] ✓
 * [[escena_46]] ✓
 * [[escena_47]] ✓
 * [[escena_48]] ✓
-* [[escena_49]]
-* [[escena_50]]
-* [[escena_51]]
-* [[escena_52]]
-* [[escena_53]]
+* [[escena_49]] ✓
+* [[escena_50]] ✓
+* [[escena_51]] ✓
+* [[escena_52]] ✓
+* [[escena_53]] ✓
 
 ''Pantalla''
 * [[pieza]] ✓
@@ -78,7 +78,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 
 :: escena_01 [escena tocar-y-practicar]
 título: Tocando el EP-133 con audífonos de noche
-imagen: arte/bocetos/vinetas/tanda1/01-ep133-noche.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_01.gif
 musica: 
 notas: 
 
@@ -88,7 +88,7 @@ Tocando el EP-133 con audífonos de noche (nota). Práctica normal.
 
 :: escena_02 [escena tocar-y-practicar]
 título: Golpeando pads del D1 con la lengua afuera
-imagen: arte/bocetos/vinetas/tanda1/02-d1-lengua.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_02.gif
 musica: 
 notas: 
 
@@ -98,7 +98,7 @@ Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena.
 
 :: escena_03 [escena tocar-y-practicar]
 título: Bajo con audífonos, pie marcando
-imagen: arte/bocetos/vinetas/tanda1/03-bajo-pie.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_03.gif
 musica: 
 notas: 
 
@@ -108,7 +108,7 @@ Bajo con audífonos, pie marcando (nota). Práctica de bajo.
 
 :: escena_04 [escena tocar-y-practicar]
 título: Ukelele en la cama, con partitura en Do-Re-Mi al lado
-imagen: arte/bocetos/vinetas/tanda1/04-ukelele-cama.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_04.gif
 musica: 
 notas: 
 
@@ -118,7 +118,7 @@ Ukelele en la cama, con partitura en Do-Re-Mi al lado (nota).
 
 :: escena_05 [escena tocar-y-practicar]
 título: Probando el B1 con cara de "¿qué hace esta perilla?"
-imagen: arte/bocetos/vinetas/tanda1/05-b1-perilla.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_05.gif
 musica: 
 notas: 
 
@@ -128,7 +128,7 @@ Probando el B1 con cara de "¿qué hace esta perilla?" (?).
 
 :: escena_06 [escena tocar-y-practicar]
 título: Mezclando en la Xenyx con un cable desenchufado
-imagen: arte/bocetos/vinetas/tanda1/06-xenyx-cable.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_06.gif
 musica: 
 notas: 
 
@@ -138,7 +138,7 @@ Mezclando en la Xenyx con un cable desenchufado (gota).
 
 :: escena_07 [escena tocar-y-practicar]
 título: Trasnochando en Logic, ventana oscura, taza
-imagen: arte/bocetos/vinetas/tanda1/07-logic-taza.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_07.gif
 musica: 
 notas: 
 
@@ -148,7 +148,7 @@ Trasnochando en Logic, ventana oscura, taza (nota azul). Sesión larga.
 
 :: escena_08 [escena tocar-y-practicar]
 título: Dormido encima del D1 con audífonos puestos
-imagen: arte/bocetos/vinetas/tanda1/08-dormido-d1.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_08.gif
 musica: 
 notas: 
 
@@ -158,7 +158,7 @@ Dormido encima del D1 con audífonos puestos (Zz). Práctica con poca energía.
 
 :: escena_09 [escena tocar-y-practicar]
 título: Tocando feliz mientras el gato/vecino golpea la pared
-imagen: arte/bocetos/vinetas/tanda1/09-vecino.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_09.gif
 musica: 
 notas: 
 
@@ -168,7 +168,7 @@ Tocando feliz mientras el gato/vecino golpea la pared (nota + nube).
 
 :: escena_10 [escena tocar-y-practicar]
 título: Dos equipos conectados a la vez, cables por todos lados
-imagen: arte/bocetos/vinetas/tanda1/10-setup-completo.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_10.gif
 musica: 
 notas: 
 
@@ -178,7 +178,7 @@ Dos equipos conectados a la vez, cables por todos lados (rayo). Primer setup com
 
 :: escena_11 [escena aprender-de-verdad]
 título: Frente al MPK con dos signos de pregunta
-imagen: arte/bocetos/vinetas/tanda1/11-mpk-perdido.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_11.gif
 musica: 
 notas: 
 
@@ -188,7 +188,7 @@ Frente al MPK con dos signos de pregunta (??). Desafío fallado.
 
 :: escena_12 [escena aprender-de-verdad]
 título: Contando compases con los dedos
-imagen: arte/bocetos/vinetas/tanda1/12-compases.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_12.gif
 musica: 
 notas: 
 
@@ -198,7 +198,7 @@ Contando compases con los dedos (reloj). Ritmo.
 
 :: escena_13 [escena aprender-de-verdad]
 título: Cara de "¡ahí está!" cuando sale un acorde
-imagen: arte/bocetos/vinetas/tanda1/13-ahi-esta.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_13.gif
 musica: 
 notas: 
 
@@ -208,7 +208,7 @@ Cara de "¡ahí está!" cuando sale un acorde (rayo). Desafío superado.
 
 :: escena_14 [escena aprender-de-verdad]
 título: Repitiendo lo mismo por décima vez
-imagen: arte/bocetos/vinetas/tanda1/14-repetir.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_14.gif
 musica: 
 notas: 
 
@@ -218,7 +218,7 @@ Repitiendo lo mismo por décima vez (nota chueca ×3, gota).
 
 :: escena_15 [escena aprender-de-verdad]
 título: Video tutorial en el notebook, él imitando con el ukelele
-imagen: arte/bocetos/vinetas/tanda1/15-tutorial.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_15.gif
 musica: 
 notas: 
 
@@ -228,7 +228,7 @@ Video tutorial en el notebook, él imitando con el ukelele (?).
 
 :: escena_16 [escena aprender-de-verdad]
 título: Clase con alguien que sabe más: dos sprites, uno señala el bajo
-imagen: arte/bocetos/vinetas/tanda1/16-clase.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_16.gif
 musica: 
 notas: 
 
@@ -238,7 +238,7 @@ Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).
 
 :: escena_17 [escena aprender-de-verdad]
 título: Libreta con "Do Re Mi" escrito, lápiz en la boca
-imagen: arte/bocetos/vinetas/tanda1/17-libreta.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_17.gif
 musica: 
 notas: 
 
@@ -248,7 +248,7 @@ Libreta con "Do Re Mi" escrito, lápiz en la boca.
 
 :: escena_18 [escena crear]
 título: Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_18.gif
 musica: 
 notas: 
 
@@ -258,7 +258,7 @@ Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza.
 
 :: escena_19 [escena crear]
 título: Grabando voz con la almohada contra la pared
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_19.gif
 musica: 
 notas: 
 
@@ -268,7 +268,7 @@ Grabando voz con la almohada contra la pared (nota, gota).
 
 :: escena_20 [escena crear]
 título: Pantalla de Logic llena de regiones, él con la cabeza entre las manos
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_20.gif
 musica: 
 notas: 
 
@@ -278,7 +278,7 @@ Pantalla de Logic llena de regiones, él con la cabeza entre las manos (nube).
 
 :: escena_21 [escena crear]
 título: Borrando todo y empezando de nuevo
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_21.gif
 musica: 
 notas: 
 
@@ -288,7 +288,7 @@ Borrando todo y empezando de nuevo (nube → rayo, dos cuadros).
 
 :: escena_22 [escena crear]
 título: Escuchando la mezcla final con los ojos cerrados
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_22.gif
 musica: 
 notas: 
 
@@ -298,7 +298,7 @@ Escuchando la mezcla final con los ojos cerrados (nota + corazón).
 
 :: escena_23 [escena convocatorias-y-escenario]
 título: Llenando un formulario con el reloj encima
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_23.gif
 musica: 
 notas: 
 
@@ -308,7 +308,7 @@ Llenando un formulario con el reloj encima (reloj). Plazo que vence.
 
 :: escena_24 [escena convocatorias-y-escenario]
 título: Esperando el correo de respuesta, refrescando
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_24.gif
 musica: 
 notas: 
 
@@ -318,7 +318,7 @@ Esperando el correo de respuesta, refrescando (?, ?, ?).
 
 :: escena_25 [escena convocatorias-y-escenario]
 título: Tocando en un escenario chico con tres personas de público
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_25.gif
 musica: 
 notas: 
 
@@ -328,7 +328,7 @@ Tocando en un escenario chico con tres personas de público (nota).
 
 :: escena_26 [escena convocatorias-y-escenario]
 título: Tocando para nadie, el barman mirando el celular
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_26.gif
 musica: 
 notas: 
 
@@ -338,7 +338,7 @@ Tocando para nadie, el barman mirando el celular (nota chueca).
 
 :: escena_27 [escena convocatorias-y-escenario]
 título: Cargando el setup en bolsas bajo la lluvia
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_27.gif
 musica: 
 notas: 
 
@@ -348,7 +348,7 @@ Cargando el setup en bolsas bajo la lluvia (gota).
 
 :: escena_28 [escena convocatorias-y-escenario]
 título: Afiche con su nombre pegado chueco en un poste
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_28.gif
 musica: 
 notas: 
 
@@ -358,7 +358,7 @@ Afiche con su nombre pegado chueco en un poste (corazón).
 
 :: escena_29 [escena plata-y-horas]
 título: Mirando la vitrina de una tienda de instrumentos
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_29.gif
 musica: 
 notas: 
 
@@ -368,7 +368,7 @@ Mirando la vitrina de una tienda de instrumentos (moneda tachada).
 
 :: escena_30 [escena plata-y-horas]
 título: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_30.gif
 musica: 
 notas: 
 
@@ -378,7 +378,7 @@ Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).
 
 :: escena_31 [escena plata-y-horas]
 título: Cuerdas rotas del bajo, billetera vacía
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_31.gif
 musica: 
 notas: 
 
@@ -388,7 +388,7 @@ Cuerdas rotas del bajo, billetera vacía (gota + moneda tachada).
 
 :: escena_32 [escena plata-y-horas]
 título: Trabajando de día
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_32.gif
 musica: 
 notas: 
 
@@ -398,7 +398,7 @@ Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj).
 
 :: escena_33 [escena plata-y-horas]
 título: Pagando el pasaje para ir al ensayo, pensando en el almuerzo
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_33.gif
 musica: 
 notas: 
 
@@ -408,7 +408,7 @@ Pagando el pasaje para ir al ensayo, pensando en el almuerzo (moneda).
 
 :: escena_34 [escena relaciones]
 título: Mostrándole una canción a alguien, los dos con un audífono cada uno
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_34.gif
 musica: 
 notas: 
 
@@ -418,7 +418,7 @@ Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón
 
 :: escena_35 [escena relaciones]
 título: Alguien se aburre mientras él no suelta el MPK
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_35.gif
 musica: 
 notas: 
 
@@ -428,7 +428,7 @@ Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
 
 :: escena_36 [escena relaciones]
 título: Ensayo con banda: tres sprites, uno llega tarde
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_36.gif
 musica: 
 notas: 
 
@@ -438,7 +438,7 @@ Ensayo con banda: tres sprites, uno llega tarde (reloj).
 
 :: escena_37 [escena relaciones]
 título: Mensaje sin responder en el celular, él tocando igual
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_37.gif
 musica: 
 notas: 
 
@@ -448,7 +448,7 @@ Mensaje sin responder en el celular, él tocando igual (nube).
 
 :: escena_38 [escena relaciones]
 título: Celebrando con amigos después de tocar
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_38.gif
 musica: 
 notas: 
 
@@ -458,7 +458,7 @@ Celebrando con amigos después de tocar (notas de colores).
 
 :: escena_39 [escena salud-y-descanso]
 título: Caminando sin audífonos por la costanera
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_39.gif
 musica: 
 notas: 
 
@@ -468,7 +468,7 @@ Caminando sin audífonos por la costanera (sin emote, solo viento).
 
 :: escena_40 [escena salud-y-descanso]
 título: Enfermo en cama, el ukelele apoyado en la pared
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_40.gif
 musica: 
 notas: 
 
@@ -478,7 +478,7 @@ Enfermo en cama, el ukelele apoyado en la pared (gota, Zz).
 
 :: escena_41 [escena salud-y-descanso]
 título: Mañana de sol, ventana abierta, equipos apagados
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_41.gif
 musica: 
 notas: 
 
@@ -488,7 +488,7 @@ Mañana de sol, ventana abierta, equipos apagados (sin emote).
 
 :: escena_42 [escena salud-y-descanso]
 título: Rezongando con audífonos puestos a las 3 am, ventana oscura
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_42.gif
 musica: 
 notas: 
 
@@ -498,7 +498,7 @@ Rezongando con audífonos puestos a las 3 am, ventana oscura (Zz chueco).
 
 :: escena_43 [escena sampledelia]
 título: Tienda de vinilos, revisando una caja de discos con la cabeza ladeada
-imagen: arte/bocetos/vinetas/sampledelia/43-tienda-vinilos.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_43.gif
 musica: 
 notas: 
 
@@ -508,7 +508,7 @@ Tienda de vinilos, revisando una caja de discos con la cabeza ladeada (nota).
 
 :: escena_44 [escena sampledelia]
 título: Pagando un disco y mirando la billetera
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_44.gif
 musica: 
 notas: 
 
@@ -518,7 +518,7 @@ Pagando un disco y mirando la billetera (moneda).
 
 :: escena_45 [escena sampledelia]
 título: En el ferry con el grabador en alto, viento
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_45.gif
 musica: 
 notas: 
 
@@ -528,7 +528,7 @@ En el ferry con el grabador en alto, viento (rayas de viento, sin emote).
 
 :: escena_46 [escena sampledelia]
 título: Costanera con audífonos, grabando el viento
-imagen: arte/bocetos/vinetas/sampledelia/46-costanera-viento.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_46.gif
 musica: 
 notas: 
 
@@ -538,7 +538,7 @@ Costanera con audífonos, grabando el viento (nota + rayas de viento).
 
 :: escena_47 [escena sampledelia]
 título: Chopeando en el EP-133 con el vinilo al lado y audífonos
-imagen: arte/bocetos/vinetas/sampledelia/47-chopeando-ep133.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_47.gif
 musica: 
 notas: 
 
@@ -548,7 +548,7 @@ Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en tro
 
 :: escena_48 [escena sampledelia]
 título: La aguja sobre el disco, él escuchando con los ojos cerrados
-imagen: arte/bocetos/vinetas/sampledelia/48-aguja-vinilo.gif
+imagen: arte/bocetos/vinetas/tanda2/escena_48.gif
 musica: 
 notas: 
 
@@ -558,7 +558,7 @@ La aguja sobre el disco, él escuchando con los ojos cerrados (nota).
 
 :: escena_49 [escena sampledelia]
 título: Alguien mayor le pasa una caja de cassettes
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_49.gif
 musica: 
 notas: 
 
@@ -568,7 +568,7 @@ Alguien mayor le pasa una caja de cassettes (corazón).
 
 :: escena_50 [escena sampledelia]
 título: Correo "te escribieron por el sample" en el notebook
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_50.gif
 musica: 
 notas: 
 
@@ -578,7 +578,7 @@ Correo "te escribieron por el sample" en el notebook (gota, nube).
 
 :: escena_51 [escena sampledelia]
 título: Radio vieja sintonizada, grabador al frente
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_51.gif
 musica: 
 notas: 
 
@@ -588,7 +588,7 @@ Radio vieja sintonizada, grabador al frente (nota chueca).
 
 :: escena_52 [escena sampledelia]
 título: Lluvia en el zinc, micrófono apoyado en la ventana
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_52.gif
 musica: 
 notas: 
 
@@ -598,7 +598,7 @@ Lluvia en el zinc, micrófono apoyado en la ventana (gotas).
 
 :: escena_53 [escena sampledelia]
 título: Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta
-imagen: 
+imagen: arte/bocetos/vinetas/tanda2/escena_53.gif
 musica: 
 notas: 
 

@@ -62,7 +62,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_43"
     },
     {
       "id": "comentario_lejano",
@@ -134,7 +135,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_50"
     },
     {
       "id": "vecino_ruido",
@@ -195,7 +197,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_09"
     },
     {
       "id": "nota_medio",
@@ -286,7 +289,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_24"
     },
     {
       "id": "francisca_arreglo",
@@ -367,7 +371,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_17"
     },
     {
       "id": "rodrigo_mezcla",
@@ -447,7 +452,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_06"
     },
     {
       "id": "matias_festival_cerveza",
@@ -530,7 +536,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_53"
     },
     {
       "id": "carolina_estreno",
@@ -621,7 +628,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_38"
     },
     {
       "id": "hugo_cierra",
@@ -697,7 +705,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_44"
     },
     {
       "id": "valentina_podcast",
@@ -772,7 +781,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_51"
     },
     {
       "id": "hugo_sesion",
@@ -846,7 +856,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_48"
     },
     {
       "id": "rodrigo_estudio_cierra",
@@ -921,7 +932,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_30"
     },
     {
       "id": "francisca_disco",
@@ -1002,7 +1014,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_19"
     },
     {
       "id": "matias_jingle",
@@ -1073,7 +1086,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_23"
     },
     {
       "id": "ignacio_despedida",
@@ -1149,7 +1163,8 @@
           "exito": {}
         }
       ],
-      "etapaMax": 3
+      "etapaMax": 3,
+      "escena": "escena_26"
     },
     {
       "id": "carolina_serie",
@@ -1225,7 +1240,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_20"
     },
     {
       "id": "valentina_critica",
@@ -1296,7 +1312,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_37"
     },
     {
       "id": "agencia_management",
@@ -1360,7 +1377,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_24"
     },
     {
       "id": "derechos_autor",
@@ -1431,7 +1449,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_33"
     },
     {
       "id": "taller_produccion",
@@ -1502,7 +1521,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_16"
     },
     {
       "id": "tema_que_no_terminas",
@@ -1573,7 +1593,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_21"
     },
     {
       "id": "jam_garage",
@@ -1638,7 +1659,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_36"
     },
     {
       "id": "tutorial_nocturno",
@@ -1697,7 +1719,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_15"
     },
     {
       "id": "nombre_artistico",
@@ -1757,7 +1780,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_23"
     },
     {
       "id": "telonear_banda_nacional",
@@ -1835,7 +1859,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_25"
     },
     {
       "id": "matrimonio_dj",
@@ -1898,7 +1923,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_38"
     },
     {
       "id": "sala_ensayo_colectivo",
@@ -1962,7 +1988,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_36"
     },
     {
       "id": "video_que_se_comparte",
@@ -2041,7 +2068,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_28"
     },
     {
       "id": "fonda_fiestas_patrias",
@@ -2119,7 +2147,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_53"
     },
     {
       "id": "musico_mayor",
@@ -2193,7 +2222,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_49"
     },
     {
       "id": "vinilo_corto",
@@ -2263,7 +2293,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_48"
     },
     {
       "id": "festival_nacional",
@@ -2354,7 +2385,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_23"
     },
     {
       "id": "remix_para_otro",
@@ -2431,7 +2463,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_07"
     },
     {
       "id": "nicolas_manager",
@@ -2501,7 +2534,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_34"
     },
     {
       "id": "prensa_nacional",
@@ -2592,7 +2626,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_24"
     },
     {
       "id": "lanzamiento_en_vivo",
@@ -2678,7 +2713,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_25"
     },
     {
       "id": "distribuidora_digital",
@@ -2746,7 +2782,8 @@
             "reputacion": -1
           }
         }
-      ]
+      ],
+      "escena": "escena_50"
     },
     {
       "id": "intercambio_fechas",
@@ -2828,7 +2865,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_45"
     },
     {
       "id": "manos_cansadas",
@@ -2889,7 +2927,8 @@
           },
           "exito": {}
         }
-      ]
+      ],
+      "escena": "escena_42"
     },
     {
       "id": "sello_mediano",
@@ -2976,7 +3015,8 @@
           },
           "fracaso": {}
         }
-      ]
+      ],
+      "escena": "escena_28"
     }
   ]
 }

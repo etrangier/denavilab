@@ -236,7 +236,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   setup.nueva = function (semilla, arquetipo) {
     semilla = (semilla || '').trim() || ('denavi-' + Math.random().toString(36).slice(2, 8));
     D.nueva(semilla, arquetipo || State.variables.arquetipo);
-    State.variables.arquetipo = arquetipo || State.variables.arquetipo || 'volver';
+    State.variables.arquetipo = arquetipo || State.variables.arquetipo || 'protagonista';
     State.variables.partida = D.guardable();
     State.variables.cerrada = false;
     State.temporary.plan = null;
@@ -684,11 +684,18 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   function pintarInicio(out) {
     var caja = el('div', 'inicio');
     caja.appendChild(el('h2', '', 'Quién eres al empezar'));
-    var elegido = State.variables.arquetipo || 'volver';
-    D.arquetipos().forEach(function (a) {
-      var lab = el('label', 'arquetipo'); var r = el('input'); r.type = 'radio'; r.name = 'arquetipo'; r.value = a.id; r.checked = a.id === elegido;
-      r.addEventListener('change', function () { State.variables.arquetipo = a.id; });
-      lab.appendChild(r); lab.appendChild(wiki('span', '', " ''" + a.nombre + "''")); lab.appendChild(el('div', 'nota', a.descripcion));
+    var arquetipos = D.arquetipos();
+    var elegido = State.variables.arquetipo || arquetipos[0].id;
+    if (!arquetipos.some(function (a) { return a.id === elegido; })) elegido = arquetipos[0].id;
+    State.variables.arquetipo = elegido;
+    arquetipos.forEach(function (a) {
+      var lab = el('label', 'arquetipo');
+      if (arquetipos.length > 1) {  /* con un solo protagonista no hay nada que elegir: solo se presenta */
+        var r = el('input'); r.type = 'radio'; r.name = 'arquetipo'; r.value = a.id; r.checked = a.id === elegido;
+        r.addEventListener('change', function () { State.variables.arquetipo = a.id; });
+        lab.appendChild(r);
+      }
+      lab.appendChild(wiki('span', '', (arquetipos.length > 1 ? ' ' : '') + "''" + a.nombre + "''")); lab.appendChild(el('div', 'nota', a.descripcion));
       caja.appendChild(lab);
     });
     var sem = el('p'); sem.appendChild(document.createTextNode('Una palabra para tu mundo (la misma palabra, el mismo mundo): '));
