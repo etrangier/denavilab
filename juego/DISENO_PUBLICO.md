@@ -526,9 +526,9 @@ Lecturas:
   dejarlo como estaba antes con el protagonista»). Confirmado también «Sí, profesor»: el perfil pasa a profesor de
   Historia en un liceo (44 h, mismo sueldo de ficción). Las situaciones del trabajo no cambian: §4b las exige
   transversales a cualquier oficio y una prueba vigila que no nombren asignaturas ni alumnos, así que sirven igual
-  para un profesor. Pendiente con el dueño: si «novia inicial» significa pareja al empezar la partida (§14 parte sin
-  pareja); y si las personas se renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y
-  Valentina).
+  para un profesor. «No, soltero» (dueño, 6 de diciembre de 2026): la partida parte sin pareja, como ya estaba en §14;
+  «novia inicial» queda como historia previa de Alex, no como estado inicial. Pendiente con el dueño: si las personas se
+  renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y Valentina).
 
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 
