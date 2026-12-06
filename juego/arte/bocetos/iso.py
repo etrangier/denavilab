@@ -789,15 +789,18 @@ def pose_de_espaldas(sp):
     brillo = tuple(min(255, int(c * 1.18) + 6) for c in pelo)
     nuca = tuple(int(c * 0.76) for c in pelo)
     piel = _colores(s)['piel']
+    reflejo = {5: range(13, 19), 6: range(12, 15), 7: range(12, 13)}   # una curva chica de luz, sin franjas horizontales
     for y in range(5, 17):
         for x in range(32):
             if px[x, y][3] and px[x, y][:3] != TRAZO:
                 if y >= 15 and 14 <= x <= 18:
                     c = piel                                  # la nuca de piel entre el pelo y el cuello
-                elif y <= 7 and 11 <= x <= 20:
-                    c = brillo                                # brillo arriba
+                elif x in reflejo.get(y, ()):
+                    c = brillo
+                elif y >= 14 and (x <= 12 or x >= 20):
+                    c = nuca                                  # sombra solo en las puntas de abajo, no una franja
                 else:
-                    c = nuca if y >= 13 else pelo
+                    c = pelo
                 px[x, y] = c + (255,)
     return s
 

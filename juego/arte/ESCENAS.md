@@ -165,7 +165,8 @@ el suelo es continuo (pasto hasta abajo, o mar) y la losa de vereda va encima, e
 cerros llevan nieve en las cumbres; de día hay dos árboles de dos tonos y dos arbustos detrás de la losa (`arbol`,
 `arbusto`, se apagan con `arboles=False`); de noche luna y estrellas; las bandas del cielo se derivan del color de
 cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: la cabeza es todo pelo
-con un brillo arriba y la nuca más oscura, y entre el pelo y el cuello asoma piel, como en las hojas de sprites.
+de un solo tono, con un reflejo curvo chico arriba y sombra solo en las puntas de abajo (las franjas horizontales de
+brillo y nuca se veían como un corte al medio, y el dueño las rechazó), y entre el pelo y el cuello asoma piel.
 
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
