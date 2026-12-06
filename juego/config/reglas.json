@@ -1,0 +1,1014 @@
+{
+  "version": 1,
+  "dificultad": "suave",
+  "escala": {
+    "min": 0,
+    "max": 10
+  },
+  "variables": {
+    "caja": {
+      "nombre": "Caja",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Tu liquidez, contando la deuda.",
+      "siLlegaACero": "No alcanzas a pagar arriendo ni cuotas."
+    },
+    "trabajo": {
+      "nombre": "Trabajo",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Estabilidad laboral y relación con la jefatura.",
+      "siLlegaACero": "Pierdes el trabajo sin un ingreso que lo reemplace."
+    },
+    "salud": {
+      "nombre": "Salud",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Energía, sueño, condición física y hábitos.",
+      "siLlegaACero": "Una crisis de salud te obliga a parar."
+    },
+    "motivacion": {
+      "nombre": "Motivación",
+      "grupo": "vida",
+      "critica": true,
+      "explicacion": "Ganas de seguir con la música.",
+      "siLlegaACero": "Dejas la música."
+    },
+    "vinculos": {
+      "nombre": "Vínculos",
+      "grupo": "vida",
+      "critica": false,
+      "explicacion": "Amistades, familia, pareja."
+    },
+    "reputacion": {
+      "nombre": "Reputación",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Cuánto te conoce la escena. Sube con hitos."
+    },
+    "credibilidad": {
+      "nombre": "Credibilidad",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Si te toman en serio quienes deciden."
+    },
+    "contactos": {
+      "nombre": "Contactos",
+      "grupo": "carrera",
+      "critica": false,
+      "explicacion": "Tu red en la escena."
+    }
+  },
+  "alertas": {
+    "amarilla": 3,
+    "roja": 2
+  },
+  "dado": {
+    "exitoGrandeHasta": 10,
+    "fracasoGrandeDesde": 91,
+    "umbralMin": 10,
+    "umbralMax": 90
+  },
+  "fracasoGrande": {
+    "motivacion": -2,
+    "reputacion": -1,
+    "credibilidad": -1
+  },
+  "perdonGranFracaso": {
+    "desdeNivel": 7
+  },
+  "exitoGrandeExtra": {
+    "motivacion": 2
+  },
+  "exitoGrande": {
+    "duplicaPositivos": true,
+    "duplicaIngreso": true,
+    "reputacionCarrera": 2
+  },
+  "impulso": {
+    "variables": [
+      "motivacion"
+    ],
+    "tope": 3
+  },
+  "olvidoReputacion": {
+    "rondasSinPublicar": 8,
+    "cadaRondas": 4,
+    "baja": -1,
+    "piso": 3
+  },
+  "racha": {
+    "fracasosParaActivar": 2
+  },
+  "compromiso": {
+    "desdeFracasoSeguido": 2,
+    "motivacionPorFracasoSeguido": -1
+  },
+  "riesgo": {
+    "base": 10,
+    "porCriticaRoja": 5,
+    "tope": 25,
+    "magnitud": -1,
+    "blancos": [
+      {
+        "variable": "caja",
+        "peso": 50,
+        "causa": "Un gasto imprevisto (arreglo, médico, cuenta atrasada)"
+      },
+      {
+        "variable": "salud",
+        "peso": 50,
+        "causa": "Una gripe fuerte o una mala racha de sueño"
+      }
+    ]
+  },
+  "cuerda": {
+    "umbralPrevio": 2,
+    "quedaEn": 1,
+    "salidaEn": 3,
+    "probRecuperacionMin": 55
+  },
+  "apoyo": {
+    "minCriticasRojas": 2,
+    "fracasosSeguidos": 3
+  },
+  "inversion": {
+    "porPunto": 10,
+    "maximo": 3,
+    "fraccionSueldoPorPunto": 0.05
+  },
+  "habilidad": {
+    "nivelMedio": 5,
+    "porNivel": 4
+  },
+  "pausa": {
+    "efectos": {
+      "motivacion": 1
+    }
+  },
+  "meta": {
+    "rondasSeguidas": 4
+  },
+  "derivacion": {
+    "trabajoPorContrato": {
+      "indefinido": 7,
+      "plazo_fijo_anual": 6,
+      "honorarios": 4,
+      "sin_trabajo": 2
+    },
+    "credibilidadBase": 1,
+    "credibilidadSiPublico": 1,
+    "credibilidadSiDomina": 1,
+    "nivelDominio": 6,
+    "contactosBase": 1,
+    "contactosMaxPorColaboradores": 3
+  },
+  "calendario": {
+    "anioInicio": 2026,
+    "mesInicio": 12,
+    "mesesPorRonda": 3
+  },
+  "renovacion": {
+    "mes": 12,
+    "base": 90,
+    "porNivelTrabajo": 2,
+    "porNivelSalud": 1,
+    "exito": {
+      "trabajo": 1
+    },
+    "fracaso": {
+      "trabajo": -5
+    },
+    "aplicaA": [
+      "plazo_fijo_anual"
+    ]
+  },
+  "reputacionPorHito": 1,
+  "hitos": [
+    {
+      "id": "primer_tema_publicado",
+      "nombre": "Primer tema publicado",
+      "tipo": "evento"
+    },
+    {
+      "id": "primera_vez_en_vivo",
+      "nombre": "Primera vez en vivo",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_10",
+      "nombre": "10 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 10
+    },
+    {
+      "id": "critica_externa",
+      "nombre": "Una opinión de alguien que no es tu amigo",
+      "tipo": "evento"
+    },
+    {
+      "id": "colaborador",
+      "nombre": "Un colaborador comprometido",
+      "tipo": "evento"
+    },
+    {
+      "id": "primer_concierto_pagado",
+      "nombre": "Primer concierto con pago",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_100",
+      "nombre": "100 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 100
+    },
+    {
+      "id": "canciones_publicadas_5",
+      "nombre": "5 canciones publicadas",
+      "tipo": "umbral",
+      "cantidad": "cancionesPublicadas",
+      "min": 5
+    },
+    {
+      "id": "nota_en_medio",
+      "nombre": "Una nota o entrevista en un medio",
+      "tipo": "evento"
+    },
+    {
+      "id": "postular_fondo",
+      "nombre": "Postular a un fondo",
+      "tipo": "evento"
+    },
+    {
+      "id": "fondo_ganado",
+      "nombre": "Ganar un fondo",
+      "tipo": "evento"
+    },
+    {
+      "id": "oyentes_1000",
+      "nombre": "1.000 oyentes mensuales",
+      "tipo": "umbral",
+      "cantidad": "oyentes",
+      "min": 1000
+    },
+    {
+      "id": "fecha_fuera_region",
+      "nombre": "Una fecha fuera de la región",
+      "tipo": "evento"
+    },
+    {
+      "id": "lanzamiento_con_sello",
+      "nombre": "Un lanzamiento con sello",
+      "tipo": "evento"
+    },
+    {
+      "id": "ingreso_25",
+      "nombre": "Ingreso musical del 25% de tu gasto",
+      "tipo": "ingreso"
+    },
+    {
+      "id": "ingreso_75_dos_rondas",
+      "nombre": "Ingreso musical del 75% de tu gasto, dos rondas seguidas",
+      "tipo": "ingreso"
+    },
+    {
+      "id": "libre_de_deuda",
+      "nombre": "Libre de la deuda",
+      "tipo": "evento"
+    }
+  ],
+  "etapas": [
+    {
+      "nombre": "Maquetas",
+      "descripcion": "Terminar temas, mostrarlos, micrófonos abiertos, aprender.",
+      "hitos": [
+        "primer_tema_publicado",
+        "primera_vez_en_vivo",
+        "oyentes_10",
+        "critica_externa",
+        "colaborador"
+      ],
+      "requeridos": 3,
+      "oficio": 0
+    },
+    {
+      "nombre": "Escena local",
+      "descripcion": "Bares de la región, radio comunitaria, ciclos, primeros colaboradores.",
+      "hitos": [
+        "primer_concierto_pagado",
+        "oyentes_100",
+        "canciones_publicadas_5",
+        "nota_en_medio",
+        "postular_fondo"
+      ],
+      "requeridos": 4,
+      "oficio": 4
+    },
+    {
+      "nombre": "Circuito emergente",
+      "descripcion": "Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.",
+      "hitos": [
+        "fondo_ganado",
+        "oyentes_1000",
+        "fecha_fuera_region",
+        "lanzamiento_con_sello",
+        "ingreso_25"
+      ],
+      "requeridos": 3,
+      "oficio": 5
+    },
+    {
+      "nombre": "Media jornada",
+      "descripcion": "Reducir el trabajo, giras cortas, clases, encargos.",
+      "hitos": [
+        "ingreso_75_dos_rondas"
+      ],
+      "requeridos": 1,
+      "oficio": 6
+    },
+    {
+      "nombre": "Vivir de la música",
+      "descripcion": "Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.",
+      "hitos": [],
+      "requeridos": 1,
+      "oficio": 7
+    }
+  ],
+  "finales": {
+    "game_over": {
+      "caja": "Quiebre",
+      "salud": "El cuerpo dijo basta",
+      "motivacion": "Quemado",
+      "trabajo": "Sin red",
+      "vinculos": "Solo",
+      "reputacion": "Olvidado",
+      "credibilidad": "Sin crédito",
+      "contactos": "Aislado"
+    },
+    "cierres": [
+      {
+        "id": "vivir",
+        "nombre": "Vivir de la música",
+        "texto": "Cerraste la partida después de vivir de la música.",
+        "cuando": {
+          "meta": true
+        }
+      },
+      {
+        "id": "medio_camino",
+        "nombre": "A medio camino",
+        "texto": "Reduciste tu jornada y la música ya paga una parte de tu vida. No llegaste a vivir de ella; estás más cerca de lo que estabas.",
+        "cuando": {
+          "etapaMin": 3
+        }
+      },
+      {
+        "id": "disco",
+        "nombre": "Un disco en la mano",
+        "texto": "No vives de la música, pero existe un disco tuyo. Eso ya no te lo quita nadie.",
+        "cuando": {
+          "publicadasMin": 5,
+          "sano": true
+        }
+      },
+      {
+        "id": "fin_de_semana",
+        "nombre": "Músico de fin de semana",
+        "texto": "Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota.",
+        "cuando": {
+          "publicadasMin": 1,
+          "sano": true
+        }
+      },
+      {
+        "id": "cajon",
+        "nombre": "Lo que quedó en el cajón",
+        "texto": "Aprendiste, tocaste, grabaste. Nada salió al mundo. Lo que hiciste sigue en tu computador, esperando.",
+        "cuando": {
+          "publicadasMax": 0,
+          "sano": true
+        }
+      },
+      {
+        "id": "a_tiempo",
+        "nombre": "Te bajaste a tiempo",
+        "texto": "Te bajaste antes de que el costo fuera mayor.",
+        "cuando": {}
+      }
+    ],
+    "umbralSano": 5,
+    "preguntas": [
+      "¿Qué te dio la música en este tiempo que no te dio otra cosa?",
+      "¿Qué harías distinto si partieras mañana?",
+      "¿A quién le debes un agradecimiento?",
+      "¿Qué aprendiste que te sirva fuera de la música?"
+    ]
+  },
+  "finanzas": {
+    "mesesPorPuntoCaja": 0.5,
+    "cajaPorColchon": [
+      {
+        "hastaMeses": 0.5,
+        "caja": 2
+      },
+      {
+        "hastaMeses": 1,
+        "caja": 3
+      },
+      {
+        "hastaMeses": 2,
+        "caja": 4
+      },
+      {
+        "hastaMeses": 3,
+        "caja": 5
+      },
+      {
+        "hastaMeses": 6,
+        "caja": 6
+      },
+      {
+        "hastaMeses": 12,
+        "caja": 7
+      },
+      {
+        "hastaMeses": 24,
+        "caja": 8
+      }
+    ],
+    "cajaSobreTramos": 9,
+    "cajaEnSobregiro": 1,
+    "flujo": 1,
+    "limiteSobregiroSueldos": 1,
+    "tasaDeudaPorDefecto": 0.015,
+    "tasaSobregiro": 0.025,
+    "plazoPorDefecto": 48,
+    "plazoCreditoEmergencia": 24,
+    "sinVerificar": [
+      "tasaDeudaPorDefecto",
+      "tasaSobregiro",
+      "limiteSobregiroSueldos"
+    ]
+  },
+  "empleo": {
+    "cesantiaRondas": 2,
+    "cesantiaFraccion": 0.5,
+    "buscarBase": 45,
+    "buscarPorNivelTrabajo": 3,
+    "buscarPorNivelCredibilidad": 2,
+    "buscarHoras": 20,
+    "buscarExito": {
+      "trabajo": 3
+    },
+    "mediaJornada": {
+      "trabajo": -1
+    },
+    "sinVerificar": [
+      "cesantiaFraccion"
+    ]
+  },
+  "horas": {
+    "semana": 168,
+    "semanasPorRonda": 13,
+    "descansoMin": 14,
+    "sobreLibrePorSalud": 5,
+    "vinculosMin": 4,
+    "vinculosBueno": 10,
+    "vinculosTecho": 7,
+    "horasPorCancion": 40,
+    "horasPorOyente": 10
+  },
+  "aprendizaje": {
+    "horasPorNivel": 30,
+    "nivelMinimoCurva": 0.5,
+    "factor": {
+      "pinta": 2,
+      "metodo": 1,
+      "profesor": 0.7
+    },
+    "claseMensual": 60000,
+    "aprenderHaciendo": 0.5,
+    "olvidoTrasRondas": 4,
+    "olvidoPorRonda": 0.1
+  },
+  "habitos": {
+    "costoHoras": {
+      "sueno": 3,
+      "movimiento": 3,
+      "alimentacion": 3,
+      "alcohol": 0,
+      "pantallas": 2
+    },
+    "nombres": {
+      "sueno": "Dormir bien",
+      "movimiento": "Moverte",
+      "alimentacion": "Comer bien",
+      "alcohol": "Poco alcohol",
+      "pantallas": "Sin pantallas de noche"
+    },
+    "paraSubir": 3,
+    "rondasParaSubir": 2,
+    "maxParaBajar": 1,
+    "abandonoTrasRondas": 2,
+    "inviernoMeses": [
+      6,
+      7,
+      8
+    ],
+    "inviernoRiesgo": 5
+  },
+  "derivadas": {
+    "equipoPorCapacidad": 0.25,
+    "equipoMax": 1,
+    "equipoPorDominio": 0.05,
+    "vozColaborador": {
+      "alto": 6,
+      "medio": 4,
+      "bajo": 2
+    },
+    "rolesVoz": [
+      "voz",
+      "canto",
+      "vocal"
+    ]
+  },
+  "ingresos": {
+    "reproduccionesPorOyenteMes": 3,
+    "usdPorReproduccion": 0.004,
+    "clpPorUsd": 950,
+    "corte25": 0.25,
+    "corte75": 0.75,
+    "rondas75": 2,
+    "sinVerificar": [
+      "reproduccionesPorOyenteMes",
+      "usdPorReproduccion",
+      "clpPorUsd"
+    ]
+  },
+  "carrera": {
+    "publicar": {
+      "horasPorCancion": 2,
+      "maximoPorRonda": 3,
+      "distribucionAnual": 25000,
+      "oyentesBase": 3,
+      "porSonido": 0.1,
+      "porDifusion": 0.1
+    },
+    "oyentes": {
+      "rondasSinPublicar": 2,
+      "caida": 0.1,
+      "piso": 0.3
+    },
+    "audienciaPorDecada": 2,
+    "cancionesPorPuntoCatalogo": 3,
+    "fuentes": {
+      "perderConRiesgo": 25
+    },
+    "fondo": {
+      "porCatalogo": 3,
+      "sobreCatalogo": 5,
+      "porContactos": 2,
+      "sobreContactos": 4,
+      "penalizacionIncumplir": -10,
+      "monto": 6000000,
+      "fraccionHonorarios": 0.15,
+      "hitos": 2,
+      "rondasPorHito": 2,
+      "probHito": 60,
+      "horasHito": 30,
+      "sinVerificar": [
+        "monto",
+        "fraccionHonorarios"
+      ]
+    },
+    "playlist": {
+      "porAudiencia": 3,
+      "sobreAudiencia": 4,
+      "porCatalogo": 3,
+      "sobreCatalogo": 6
+    }
+  },
+  "direccion": {
+    "porCancion": 0.5,
+    "escuchaHoras": 10,
+    "porEscucha": 0.25,
+    "porOpcion": 0.25,
+    "olvidoTrasRondas": 4,
+    "olvidoPorRonda": 0.25,
+    "piso": 1,
+    "pasaATuyo": 5,
+    "afinidadNuevo": 2,
+    "claraMin": 7,
+    "claraOtrosMin": 6,
+    "claraOtros": 1,
+    "versatilMin": 5,
+    "versatilCantidad": 4,
+    "bonoIdentidad": 3,
+    "nivelMedio": 5,
+    "porNivel": 1,
+    "estilosSugeridos": [
+      "Electrónica",
+      "Synth pop",
+      "Indie",
+      "Ambient",
+      "House",
+      "Techno",
+      "French touch",
+      "Hip hop",
+      "Trap",
+      "Pop",
+      "Rock",
+      "Folk",
+      "Cumbia",
+      "Música chilena de raíz",
+      "Jazz",
+      "Instrumental",
+      "Lo-fi",
+      "Bandas sonoras"
+    ],
+    "preguntasPorEdad": {
+      "menos40": [
+        "¿Qué parte de este camino quieres que siga contigo a los 50?",
+        "¿Qué sonido tuyo todavía no te atreves a mostrar?"
+      ],
+      "de40a49": [
+        "¿Qué le dirías a quien eras cuando empezaste a hacer música?",
+        "¿Qué estilo dejaste en el camino y por qué?",
+        "¿A quién le podrías enseñar lo que aprendiste?"
+      ],
+      "desde50": [
+        "¿Qué música quieres dejar hecha?",
+        "¿Qué te sigue sorprendiendo de hacer música a esta edad?"
+      ]
+    }
+  },
+  "vinculos": {
+    "escala": {
+      "min": 0,
+      "max": 10
+    },
+    "maxCuidar": 3,
+    "horasPorPersona": 2,
+    "subePorCuidado": 0.5,
+    "olvidoTrasRondas": 4,
+    "olvido": 0.25,
+    "pisoPorConfianza": 0.5,
+    "pausaTrasRondas": 8,
+    "confianza": {
+      "rondasPorPunto": 4,
+      "minVinculo": 6
+    },
+    "porOpcionExito": 0.5,
+    "porOpcionFracaso": -0.5,
+    "nivelMedio": 5,
+    "porNivel": 1,
+    "pelea": {
+      "vinculo": -2,
+      "confianza": -1,
+      "confianzaAguanta": 5,
+      "evitarRondas": 2,
+      "vinculoMin": 5,
+      "enfriar": -1
+    },
+    "ruptura": {
+      "confianza": -2,
+      "motivacion": -1
+    },
+    "conversacion": {
+      "base": 40,
+      "porConfianza": 4,
+      "vinculo": 1
+    },
+    "reparacion": {
+      "base": 25,
+      "porConfianza": 4,
+      "vinculoAlReparar": 3,
+      "cadaRondas": 4
+    },
+    "retomar": {
+      "base": 50,
+      "porConfianza": 3
+    },
+    "visita": {
+      "sinVerTrasRondas": 4,
+      "prob": 70,
+      "vinculo": 1,
+      "costoPesos": 60000,
+      "horas": 12
+    },
+    "cena": {
+      "vinculoMin": 7,
+      "ayudaUltimasRondas": 4,
+      "prob": 80,
+      "vinculo": 1,
+      "motivacion": 1,
+      "costoPesos": 30000
+    },
+    "apoyo": {
+      "vinculoMin": 6,
+      "porPunto": 2,
+      "repetirSinCuidar": -1
+    },
+    "promedioDe": 3,
+    "diario": {
+      "entradasPorResiliencia": 3,
+      "habitosRondas": 4,
+      "calmaHoras": 20,
+      "calmaRondas": 4,
+      "factorAfinidad": 2
+    },
+    "descansoCompartido": {
+      "fraccion": 0.5,
+      "vinculoMin": 5
+    },
+    "red": {
+      "cercanaMin": 7,
+      "minCercanas": 2,
+      "base": 30,
+      "porCercana": 10,
+      "tope": 60,
+      "recuperacionPorCercana": 3,
+      "recuperacionTope": 9
+    },
+    "soledad": {
+      "rondas": 4,
+      "motivacion": -1
+    },
+    "iniciativa": {
+      "vinculoMin": 5,
+      "sinVerRondas": 2,
+      "base": 15,
+      "porPunto": 5,
+      "tope": 40,
+      "mensajesMax": 2,
+      "modificador": 10,
+      "responder": {
+        "prob": 60,
+        "horas": 2,
+        "vinculo": 1
+      }
+    },
+    "invitacion": {
+      "prob": 60,
+      "costoPesos": 30000,
+      "vinculo": 1,
+      "motivacion": 1
+    },
+    "postergacion": {
+      "porVez": -5,
+      "tope": -20,
+      "cadaParaVinculo": 3,
+      "vinculo": -1
+    },
+    "postura": {
+      "sinJustificar": 15,
+      "razones": -15
+    },
+    "patrones": {
+      "evitacionMin": 3,
+      "controlarVinculo": 7,
+      "romperMin": 3
+    },
+    "genteNueva": {
+      "vinculo": 3,
+      "confianza": 3,
+      "tope": 20
+    },
+    "sinVerificar": [
+      "visita.costoPesos",
+      "cena.costoPesos",
+      "invitacion.costoPesos"
+    ]
+  },
+  "crear": {
+    "vasijaMax": 12,
+    "semillaBase": 1,
+    "horasEscuchaPorSemilla": 10,
+    "energiaPorAfinidad": 0.4,
+    "energiaSinSemilla": 3,
+    "energiaOlvido": 1,
+    "fases": {
+      "experimentacion": 12,
+      "construccion": 18,
+      "finalizacion": 10
+    },
+    "experimentar": {
+      "base": 75,
+      "porEnergia": 4
+    },
+    "fracasoPierde": 0.5,
+    "atascoRondas": 2,
+    "cajonRondas": 3,
+    "insistir": 60,
+    "impulso": 0.1,
+    "activasMax": 3,
+    "porOficio": 0.3,
+    "porEnergiaOyentes": 0.06,
+    "rasgo": {
+      "rondas": 8,
+      "min": 3,
+      "razon": 2
+    },
+    "resistencia": {
+      "base": 25,
+      "porActiva": 10,
+      "pierde": 0.25,
+      "rondasProfesional": 4,
+      "profesional": -15
+    },
+    "dudas": {
+      "cancion": 15,
+      "horasCancion": 14,
+      "ti": -15,
+      "motivacionTi": -2
+    },
+    "distraccion": 40,
+    "para": {
+      "tiEnergia": 1,
+      "algoritmoOyentes": 1.15,
+      "algoritmoEnergia": -1
+    }
+  },
+  "equipo": {
+    "dominio": {
+      "horasPorNivel": 20,
+      "olvidoPorRonda": 0.1,
+      "olvidoTrasRondas": 2
+    },
+    "lunaDeMiel": 2,
+    "curva": 0.1,
+    "prestado": {
+      "prob": -10,
+      "horas": 5
+    },
+    "patronCompras": 2,
+    "averia": {
+      "prob": 2,
+      "reparar": 0.2
+    },
+    "sinUsarRondas": 4
+  },
+  "estudio": {
+    "bono": 2,
+    "intervalos": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "aciertosPorNivel": 12,
+    "pesos": {
+      "vencida": 3,
+      "nueva": 1,
+      "mismoTema": 0.3,
+      "tuTema": 2
+    },
+    "horasTarea": 4
+  },
+  "sampledelia": {
+    "energiaJoya": 3,
+    "energiaPrestado": 2,
+    "afinidadCaptura": 0.3,
+    "mezclaProb": 5,
+    "reclamo": {
+      "base": 5,
+      "porEtapa": 8,
+      "rondas": 2,
+      "bajarOyentes": 0.1,
+      "negociarPesos": 60000,
+      "negociarProb": 50,
+      "reemplazarHoras": 12,
+      "reemplazarProb": 70
+    }
+  },
+  "gustos": {
+    "porMaqueta": 0.25,
+    "tope": 7,
+    "pesoSituacion": 1
+  },
+  "convocatorias": {
+    "carta": {
+      "vinculoMin": 3,
+      "base": 50,
+      "porVinculo": 5,
+      "porConfianza": 1,
+      "horas": 2,
+      "aliadoMin": 7,
+      "sinRed": 40,
+      "alCuidar": true
+    },
+    "complementaria": 30,
+    "instituto": {
+      "porReputacion": 3,
+      "sobreReputacion": 6,
+      "cartaAliado": 5
+    },
+    "margen": 5,
+    "ofertaNoVuelve": 4,
+    "lista": [
+      {
+        "id": "fondo",
+        "nombre": "el Fondo de la Música",
+        "ventana": [
+          5,
+          6
+        ],
+        "etapaMin": 1,
+        "credibilidadMin": 3,
+        "requiereEmpleo": false,
+        "resultadoEn": 2,
+        "formula": "fondo",
+        "postular": {
+          "texto": "Postulas al Fondo: formulas el proyecto y el anexo, de noche, durante tres semanas",
+          "prob": 30,
+          "horas": 30,
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "credibilidad": 1
+          }
+        },
+        "ayuda": {
+          "texto": "Postulas al Fondo con Daniela, que formula contigo el proyecto y el anexo ($150.000)",
+          "prob": 35,
+          "horas": 12,
+          "costoPesos": 150000,
+          "exito": {
+            "credibilidad": 1,
+            "contactos": 1
+          }
+        },
+        "convenio": true,
+        "hitos": {
+          "alElegir": [
+            "postular_fondo"
+          ],
+          "exito": [
+            "fondo_ganado"
+          ]
+        }
+      },
+      {
+        "id": "instituto",
+        "nombre": "el concurso de talleres del instituto",
+        "ventana": [
+          8,
+          9
+        ],
+        "etapaMin": 2,
+        "requiereEmpleo": true,
+        "resultadoEn": 1,
+        "formula": "instituto",
+        "postular": {
+          "texto": "Postulas al concurso de talleres con el programa del taller (el anexo)",
+          "prob": 50,
+          "horas": 10,
+          "costo": {},
+          "exito": {
+            "credibilidad": 1
+          }
+        },
+        "convenio": false,
+        "fuente": {
+          "id": "taller_instituto",
+          "nombre": "Taller en el instituto",
+          "pesosMes": 250000,
+          "horasSemana": 4,
+          "rondas": 2,
+          "mesInicio": 3
+        },
+        "hitos": {
+          "alElegir": [],
+          "exito": []
+        }
+      }
+    ],
+    "sinVerificar": [
+      "lista.fondo.ventana",
+      "lista.instituto.ventana",
+      "lista.instituto.fuente.pesosMes",
+      "lista.fondo.ayuda.costoPesos"
+    ]
+  },
+  "dificultades": {
+    "suave": {
+      "penalizacionRacha": -3,
+      "usosCuerda": 2,
+      "apoyoCadaRondas": 2
+    },
+    "realista": {
+      "penalizacionRacha": -5,
+      "usosCuerda": 1,
+      "apoyoCadaRondas": 3
+    },
+    "extrema": {
+      "penalizacionRacha": -7,
+      "usosCuerda": 0,
+      "apoyoCadaRondas": 4
+    }
+  }
+}

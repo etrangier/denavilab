@@ -1,0 +1,342 @@
+# Tanda 3: tocar en vivo con público y lugares variados (16 escenas, 54 a 69), isométricas con iso.py, cuatro cuadros.
+# Micro abierto con público indiferente o atento, bar lleno, plaza, telonero, prueba de sonido, living, baile, alguien que
+# se acerca, guardar cables, radio, taller, jam, fonda, terminal del ferry y festival de noche.
+# Usa las seis mujeres de personajes.py (pelirroja, morena, rizada, castana, azul, rubia) para los públicos.
+# Salida: vinetas/tanda3/escena_NN.gif y vinetas/tanda3-hoja.png.
+# Uso: python3 tanda3_iso.py [--json]   (--json agrega o actualiza las escenas 54 a 69 en arte/escenas.json)
+import json
+import sys
+from PIL import Image, ImageDraw
+from iso import *  # noqa: F401,F403
+from tanda2_iso import yo, otro, cabeza
+
+SALIDA = AQUI / 'vinetas' / 'tanda3'
+GRUPO = 'Tocar en vivo: público y lugares'
+
+
+# ---------- piezas de esta tanda ----------
+def puntos(d, x, y, c=None):
+    """Emote de silencio incómodo: tres puntos."""
+    for k in range(3):
+        d.point((x + k * 3, y), fill=c or TEXTO)
+
+
+def celular(d, X, Y):
+    """Alguien mirando el celular: la pantallita a la altura del pecho."""
+    d.rectangle([X + 6, Y - 22, X + 8, Y - 19], fill=P['pantalla'], outline=LINEA)
+    d.point((X + 7, Y - 21), fill=P['teal'])
+
+
+def manos_arriba(d, X, Y, bob):
+    """Aplauso: las dos manos sobre la cabeza."""
+    d.rectangle([X - 9, Y - 33 - bob, X - 7, Y - 31 - bob], fill=P['piel'])
+    d.rectangle([X + 7, Y - 33 - bob, X + 9, Y - 31 - bob], fill=P['piel'])
+
+
+def mesa_sampler(d, x, y, z=6, equipos=('ep133',)):
+    """Mesita plegable sobre el escenario (o el piso, z=0): cubierta gris delgada sobre dos patas, para que no se funda con
+    los parlantes negros. Devuelve el centro en pantalla de la cara superior del primer equipo, para las manos."""
+    for cx, cy in ((x + 1, y + 1), (x + 4, y + 3)):                       # patas: dos líneas desde el piso
+        X, Y = iso(cx, cy); d.line([(X, Y - z), (X, Y - z - 6)], fill=P['metal'])
+    prisma(d, x, y, z + 6, 5, 4, 1, ((96, 96, 112), (60, 60, 74), (76, 76, 92)))
+    for k, t in enumerate(equipos):
+        equipo(d, x + 1 + k * 3, y + 1, z + 7, t)
+    tw, th = TAMANOS.get(equipos[0], (3, 3))
+    ex, ey = iso(x + 1 + tw / 2, y + 1 + th / 2)
+    return round(ex), round(ey) - z - 8
+
+
+def banca(d, x, y, w=8):
+    prisma(d, x, y, 0, w, 3, 5, MADERA)
+
+
+def luces_escenario(im, x, y, f, colores=(P['teal'], P['coral'], P['verde'], P['rojo'])):
+    """Haces de luz que caen del techo sobre el escenario: conos translúcidos que se abren hacia abajo y terminan en un
+    charco de luz sobre la tarima; cambian de color con el cuadro."""
+    capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
+    for k, c in enumerate(colores):
+        X, Y = iso(x + 2 + k * 4, y + 1)
+        cc = colores[(k + f) % len(colores)]
+        Xb, Yb = X - 2 + k, Y - 20
+        d.polygon([(X - 1, Y - 62), (X + 1, Y - 62), (Xb + 6, Yb), (Xb - 6, Yb)], fill=cc + (56,))
+        d.ellipse([Xb - 6, Yb - 2, Xb + 6, Yb + 2], fill=cc + (70,))
+    im.alpha_composite(capa); d = ImageDraw.Draw(im)
+    for k in range(len(colores)):
+        X, Y = iso(x + 2 + k * 4, y + 1)
+        d.rectangle([X - 1, Y - 64, X + 1, Y - 61], fill=P['gris'], outline=LINEA)
+    return d
+
+
+def gente(im, q, lista):
+    """Coloca varias personas: (quien, x, y, modo) con modo 'bob', 'quieto', 'baila' o 'camina'. Devuelve [(quien, X, Y)]."""
+    salida = []
+    # de atrás hacia adelante (x + y menor primero) para que nadie quede dibujado encima de quien tiene delante
+    orden = sorted(range(len(lista)), key=lambda k: lista[k][1] + lista[k][2])
+    for k in orden:
+        quien, x, y, modo = lista[k]
+        dz, dx = 0, 0
+        if modo == 'baila': dz = (0, 1, 0, 1)[(q['f'] + k) % 4]
+        sp = yo(q) if quien == 'yo' else otro(quien, q if k % 2 == 0 else dict(q, bob=1 - q['bob']))  # respiran alternados
+        if im.info.get('escenario') and modo != 'camina' and quien not in ('yo', 'barman'):
+            sp = pose_de_espaldas(sp)                                  # todo el público mira al escenario (decisión del dueño)
+        if modo == 'baila': sp = pose_bailando(sp, (q['f'] + k) // 2)
+        if modo == 'camina':                                             # oscila en el lugar y rebota en los cuadros de paso
+            sp = pose_caminando(sp, q['f'] + k); dx = (-1, 0, 1, 0)[(q['f'] + k) % 4]; dz = (0, 1, 0, 1)[(q['f'] + k) % 4]
+        X, Y = poner(im, sp, x, y, dz=dz, dx=dx)
+        salida.append((k, quien, X, Y - dz))
+    return [(quien, X, Y) for _, quien, X, Y in sorted(salida)]
+
+
+def cuadro3(f):
+    q = cuadro(f); q['f'] = f
+    return q
+
+
+def bar_con_escenario(f, w=12, h=10):
+    im, d = bar(f); im.info['escenario'] = True
+    telon(d, 'izq', 1, h + 1); telon(d, 'der', 1, w + 1)             # cortina detrás de la tarima
+    escenario(d, 2, 2, w, h); parlante(d, 2, h - 2, 14); microfono(d, w + 1, 5, 20, z=6)   # delante y a la derecha del cantante, la cápsula a la altura de la boca
+    return im, d
+
+
+# ---------- escenas ----------
+def e54(f):  # micro abierto, solo con el sampler, público indiferente mirando el celular en la barra
+    q = cuadro3(f); im, d = bar_con_escenario(f)
+    hm = mesa_sampler(d, 8, 5)
+    X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    meson(d, 16, 22, 12, 4, 12)
+    g = gente(im, q, [('barman', 18, 20, 'quieto'), ('publico', 18, 26, 'quieto'), ('publico3', 24, 27, 'bob'), ('rizada', 27, 22, 'quieto')])
+    d = ImageDraw.Draw(im)
+    for quien, gx, gy in g[1:]: celular(d, gx, gy)
+    ex, ey = cabeza(X, Y); puntos(d, ex, ey + q['fl']); return im
+
+
+def e55(f):  # micro abierto con público pequeño pero interesado, pegado al escenario
+    q = cuadro3(f); im, d = bar_con_escenario(f)
+    hm = mesa_sampler(d, 8, 5)
+    X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    g = gente(im, q, [('rubia', 14, 14, 'bob'), ('mayor', 19, 9, 'bob'), ('musico', 12, 20, 'bob')])
+    d = ImageDraw.Draw(im)
+    manos_arriba(d, g[0][1], g[0][2], q['bob'])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'])
+    ex, ey = cabeza(g[1][1], g[1][2]); corazon(d, ex, ey - q['fl']); return im
+
+
+def e56(f):  # bar lleno que aplaude
+    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12)
+    hm = mesa_sampler(d, 8, 5)
+    X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    # en dos filas: dentro de una fila la gente va 6 a 8 celdas aparte en (x - y), o sea 12 a 16 píxeles, y entre filas
+    # 20 celdas de profundidad (x + y), el alto de una cabeza, para que la cara de atrás quede a la vista
+    g = gente(im, q, [('pelirroja', 8, 18, 'bob'), ('publico', 11, 15, 'bob'), ('morena', 15, 11, 'bob'), ('musico', 18, 8, 'bob'),
+                      ('alejandra', 19, 27, 'bob'), ('molly', 23, 23, 'bob'), ('mayor', 27, 19, 'bob')])
+    d = ImageDraw.Draw(im)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 2 == 0: manos_arriba(d, gx, gy, q['bob'])
+        else:
+            ex, ey = cabeza(gx, gy); nota(d, ex - 6, ey + ((k + f) % 3) * 2, (P['teal'], P['coral'], P['amarillo'], P['verde'])[k % 4])
+    ex, ey = cabeza(X, Y); exclamacion(d, ex + 2, ey + q['fl']); return im
+
+
+def e57(f):  # en la plaza con el sampler a pilas: una señora y una niña se detienen, el resto pasa
+    q = cuadro3(f); im, d = exterior(f=f); poste(d, 24, 4)
+    banca(d, 6, 10)
+    X, Y = poner(im, pose_sentado(yo(q)), 9, 12, dz=5); d = ImageDraw.Draw(im)
+    mesa_sampler(d, 8, 14, 0, ('ep133',))
+    # separación: 6 celdas en (x - y) o 28 de profundidad respecto del sentado, para que nadie lo tape
+    g = gente(im, q, [('mayor', 18, 12, 'bob'), ('rubia', 22, 10, 'bob'), ('publico', 3, 27, 'camina'), ('molly', 28, 28, 'camina')])
+    d = ImageDraw.Draw(im)
+    for quien, gx, gy in g[2:]:
+        d.rectangle([gx + 5, gy - 14, gx + 8, gy - 9], fill=P['crema'], outline=LINEA)  # bolsas de las compras
+    viento(d, 40, 70, f=f); ex, ey = cabeza(g[1][1], g[1][2]); nota(d, ex, ey - q['fl']); return im
+
+
+def e58(f):  # telonero: escenario grande, la banda principal espera al costado y el público todavía está en la barra
+    q = cuadro3(f); im, d = bar(f); im.info['escenario'] = True; telon(d, 'izq', 1, 13); telon(d, 'der', 1, 19); escenario(d, 2, 2, 18, 12, 7); parlante(d, 2, 11, 16); parlante(d, 17, 2, 16); microfono(d, 14, 4, 22, z=7)
+    d = luces_escenario(im, 2, 2, f)
+    hm = mesa_sampler(d, 9, 6, 7)
+    X, Y = poner(im, yo(q), 8, 5, dz=7); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    equipo(d, 24, 3, 0, 'caja'); equipo(d, 24, 6, 0, 'caja')
+    g = gente(im, q, [('musico', 26, 4, 'quieto'), ('alejandra', 26, 8, 'bob'), ('publico2', 22, 22, 'quieto'), ('publico3', 26, 20, 'quieto'), ('mayor', 18, 26, 'bob')])
+    d = ImageDraw.Draw(im); meson(d, 16, 24, 12, 4, 12)
+    celular(d, g[2][1], g[2][2]); ex, ey = cabeza(X, Y); gota(d, ex + 2, ey + 8 + q['fl']); return im
+
+
+def e59(f):  # prueba de sonido: bar vacío, el sonidista mira el reloj
+    q = cuadro3(f); im, d = bar_con_escenario(f)
+    hm = mesa_sampler(d, 8, 5)
+    X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    meson(d, 18, 20, 8, 4, 12); equipo(d, 19, 21, 12, 'xenyx'); cables(d, [iso(18, 20), iso(12, 14), iso(8, 8)])
+    g = gente(im, q, [('musico', 20, 18, 'bob')]); d = ImageDraw.Draw(im)
+    ex, ey = cabeza(g[0][1], g[0][2]); reloj(d, ex, ey + q['fl'], f=f)
+    ex, ey = cabeza(X, Y); pregunta(d, ex + 2, ey + q['fl']); return im
+
+
+def e60(f):  # tocando en el living de la hermana para la familia
+    q = cuadro3(f); im, d = pieza(f=f, ventana_en='izq')
+    banca(d, 13, 24, 14)                                   # el sofá bien adelante: así la mesita del piso no queda tras una cabeza
+    X, Y = poner(im, yo(q), 3, 3, dz=0); d = ImageDraw.Draw(im)
+    hm = mesa_sampler(d, 2, 5, 0); manos_tocando(d, yo(q), *hm, f)   # la mesa delante de él: queda de pie detrás, con las manos en los pads
+    for k, quien in enumerate(('molly', 'mayor', 'publico2')):   # en el sofá, seis celdas aparte para que se vean
+        Xk, Yk = poner(im, pose_sentado(otro(quien, q if k == 1 else None)), 14 + k * 6, 24, dz=5); d = ImageDraw.Draw(im)
+        if k == 0: ex, ey = cabeza(Xk, Yk); corazon(d, ex, ey - q['fl'])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e61(f):  # el primer tema con el que la gente baila
+    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12)
+    hm = mesa_sampler(d, 8, 5)
+    X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    g = gente(im, q, [('pelirroja', 12, 18, 'baila'), ('musico', 16, 14, 'baila'), ('morena', 20, 10, 'baila'), ('publico', 20, 28, 'baila'), ('rubia', 27, 21, 'baila')])
+    d = ImageDraw.Draw(im)
+    for k, c in enumerate((P['teal'], P['coral'], P['verde'], P['amarillo'], P['rojo'])):
+        gx, gy = iso(12 + k * 3, 8 + (k % 2) * 6); nota(d, gx - 2, gy - 50 + ((k + f) % 3) * 2, c)
+    return im
+
+
+def e62(f):  # después del toque alguien se acerca a conversar
+    q = cuadro3(f); im, d = bar_con_escenario(f); im.info['escenario'] = False   # aquí conversan, nadie mira la tarima
+    mesa_sampler(d, 5, 5)
+    meson(d, 16, 22, 12, 4, 12)
+    g = gente(im, q, [('yo', 10, 14, 'bob'), ('molly', 14, 12, 'bob'), ('barman', 18, 20, 'quieto')])
+    d = ImageDraw.Draw(im)
+    ex, ey = cabeza(g[1][1], g[1][2]); nota(d, ex, ey - q['fl'])
+    ex, ey = cabeza(g[0][1], g[0][2]); exclamacion(d, ex + 2, ey + q['fl']); return im
+
+
+def e63(f):  # guardando los cables solo, con el bar ya vacío
+    q = cuadro3(f); im, d = bar(f); escenario(d, 2, 2, 12, 10); parlante(d, 2, 8, 14)
+    cables(d, [iso(10, 10), iso(8, 6), iso(5, 9), iso(7, 12)])
+    equipo(d, 4, 4, 6, 'caja'); equipo(d, 8, 4, 6, 'ep133')
+    X, Y = poner(im, pose_sentado(yo(q)), 10, 13, dz=6); d = ImageDraw.Draw(im)
+    meson(d, 16, 22, 12, 4, 12)
+    ex, ey = cabeza(X, Y); nube(d, ex, ey + q['fl']); return im
+
+
+def e64(f):  # entrevista y tema en vivo en una radio
+    q = cuadro3(f); im, d = oficina(f)
+    afiche(d, 'izq', 4, 30, 8, 5, color=P['rojo'])  # el letrero de "al aire"
+    X, Y = poner(im, yo(q, audifonos), 5, 7, dz=0); d = ImageDraw.Draw(im)
+    X2, Y2 = poner(im, otro('alejandra', q, audifonos), 11, 7, dz=0); d = ImageDraw.Draw(im)
+    escritorio(d, 2, 8, 14, 6, 11); equipo(d, 3, 9, 11, 'ep133'); equipo(d, 10, 9, 11, 'notebook')
+    microfono(d, 6, 10, 7, z=11); microfono(d, 12, 10, 7, z=11)   # micros de mesa cortos: la cápsula bajo el mentón, no sobre la cara
+    ex, ey = cabeza(X2, Y2); pregunta(d, ex, ey - q['fl']); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e65(f):  # taller: enseñando el sampler a un grupo chico
+    q = cuadro3(f); im, d = sala_ensayo(f)
+    X, Y = poner(im, yo(q), 7, 4, dz=0); d = ImageDraw.Draw(im)
+    escritorio(d, 2, 6, 12, 6, 11); equipo(d, 3, 7, 11, 'ep133'); equipo(d, 8, 7, 11, 'd1')
+    g = gente(im, q, [('rubia', 3, 17, 'bob'), ('morena', 9, 18, 'bob'), ('publico2', 15, 15, 'bob')])
+    d = ImageDraw.Draw(im)
+    ex, ey = cabeza(g[0][1], g[0][2]); pregunta(d, ex - 4, ey + q['fl'])
+    ex, ey = cabeza(g[1][1], g[1][2]); nota(d, ex, ey - q['fl']); return im
+
+
+def e66(f):  # jam en el garage: bajo, teclado y sampler
+    q = cuadro3(f); im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14)
+    X, Y = poner(im, otro('musico', q), 8, 10, dz=0); d = ImageDraw.Draw(im); bajo(d, X - 18, Y - 16)
+    X2, Y2 = poner(im, otro('rizada'), 18, 8, dz=0); d = ImageDraw.Draw(im)
+    mesa_chica(d, 16, 10); equipo(d, 17, 11, 9, 'mpk')
+    X3, Y3 = poner(im, yo(q), 14, 18, dz=0); d = ImageDraw.Draw(im)
+    mesa_sampler(d, 12, 20, 0)
+    for k, (gx, gy) in enumerate(((X, Y), (X2, Y2), (X3, Y3))):
+        ex, ey = cabeza(gx, gy); nota(d, ex, ey + ((k + f) % 3) * 2 - 2, (P['teal'], P['coral'], P['amarillo'])[k])
+    return im
+
+
+def e67(f):  # fonda: la gente pasa con bolsas, una sola baila
+    q = cuadro3(f); im, d = exterior(cielo=P['cielo_tarde'], f=f)
+    meson(d, 2, 2, 9, 4, 10)
+    for px, py in ((1, 1), (11, 1), (1, 7), (11, 7)):
+        a = iso(px, py); d.line([(a[0], a[1]), (a[0], a[1] - 22)], fill=P['metal'])
+    prisma(d, 1, 1, 22, 11, 7, 2, ROSA, contorno=LINEA)
+    im.info['escenario'] = True; escenario(d, 14, 2, 10, 8); parlante(d, 22, 2, 12); mesa_sampler(d, 17, 5)
+    X, Y = poner(im, yo(q), 16, 4, dz=6); d = ImageDraw.Draw(im)
+    g = gente(im, q, [('morena', 18, 14, 'baila'), ('publico', 8, 18, 'camina'), ('pelirroja', 14, 24, 'camina'), ('mayor', 24, 22, 'quieto')])
+    d = ImageDraw.Draw(im)
+    for quien, gx, gy in g[1:]:
+        d.rectangle([gx + 5, gy - 14, gx + 8, gy - 9], fill=P['crema'], outline=LINEA)
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e68(f):  # en el terminal del ferry, con viento y dos personas que esperan
+    q = cuadro3(f); im, d = exterior(f=f, mar=True); poste(d, 26, 2, luz=False)
+    banca(d, 4, 12, 10)
+    X, Y = poner(im, pose_sentado(yo(q)), 8, 14, dz=5); d = ImageDraw.Draw(im)
+    mesa_sampler(d, 7, 16, 0)
+    g = gente(im, q, [('mayor', 18, 20, 'quieto'), ('morena', 22, 16, 'bob')])
+    d = ImageDraw.Draw(im); equipo(d, 17, 22, 0, 'bolsa')
+    viento(d, 30, 60, f=f, n=4); ex, ey = cabeza(X, Y); gota(d, ex + 2, ey + 8 + q['fl']); return im
+
+
+def e69(f):  # festival de noche: escenario mediano, luces y público grande
+    q = cuadro3(f); im, d = exterior(f=f, noche=True)
+    im.info['escenario'] = True; escenario(d, 2, 2, 18, 10, 8); parlante(d, 2, 9, 18); parlante(d, 17, 2, 18); d = luces_escenario(im, 2, 2, f)
+    hm = mesa_sampler(d, 8, 5, 8)
+    X, Y = poner(im, yo(q), 7, 4, dz=8); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    g = gente(im, q, [('pelirroja', 10, 20, 'baila'), ('publico', 13, 17, 'bob'), ('alejandra', 17, 13, 'baila'), ('musico', 20, 10, 'bob'),
+                      ('mayor', 28, 14, 'quieto'), ('rubia', 21, 29, 'bob'), ('publico3', 25, 25, 'baila'), ('morena', 29, 21, 'baila')])
+    d = ImageDraw.Draw(im)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 3 == 0: manos_arriba(d, gx, gy, 0)
+        if k % 3 == 1:
+            ex, ey = cabeza(gx, gy); nota(d, ex - 6, ey + ((k + f) % 3) * 2, (P['teal'], P['coral'], P['amarillo'], P['verde'])[k % 4])
+    ex, ey = cabeza(X, Y); exclamacion(d, ex + 2, ey + q['fl']); return im
+
+
+ESCENAS = {
+    'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
+    'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
+    'escena_56': (e56, 'Bar lleno que aplaude', 'El bar lleno aplaude al final del tema. Toque que salió bien.'),
+    'escena_57': (e57, 'Tocando en la plaza con el sampler a pilas', 'En una banca de la plaza con el sampler a pilas: una señora y una niña se detienen, el resto pasa con bolsas.'),
+    'escena_58': (e58, 'Telonero en un escenario grande', 'Telonero: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.'),
+    'escena_59': (e59, 'Prueba de sonido con el sonidista mirando el reloj', 'Prueba de sonido en el bar vacío; el sonidista mira el reloj.'),
+    'escena_60': (e60, 'Tocando en el living de la hermana', 'Tocando en el living para la hermana y la familia, sentados en el sofá.'),
+    'escena_61': (e61, 'El primer tema con el que bailan', 'El primer tema con el que la gente se pone a bailar.'),
+    'escena_62': (e62, 'Alguien se acerca después del toque', 'Después del toque alguien se acerca a conversar mientras el barman ordena.'),
+    'escena_63': (e63, 'Guardando los cables solo', 'Guardando los cables sentado en el borde del escenario, con el bar vacío.'),
+    'escena_64': (e64, 'Tema en vivo en una radio', 'En la cabina de una radio con audífonos, la locutora pregunta y el tema suena en vivo.'),
+    'escena_65': (e65, 'Taller del sampler para un grupo chico', 'Enseñando el sampler y el controlador a tres personas alrededor de la mesa.'),
+    'escena_66': (e66, 'Jam en el garage con bajo y teclado', 'Jam en el garage: bajo, teclado y sampler, cada uno con su nota.'),
+    'escena_67': (e67, 'Fonda: la gente pasa y una sola baila', 'En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.'),
+    'escena_68': (e68, 'En el terminal del ferry con viento', 'En una banca del terminal del ferry, con viento y dos personas que esperan.'),
+    'escena_69': (e69, 'Festival de noche con luces y público grande', 'Festival de noche: escenario mediano, luces de colores y público grande que baila.'),
+}
+
+
+def main():
+    cols = 4
+    filas = (len(ESCENAS) + cols - 1) // cols
+    hoja = Image.new('RGB', (cols * (N * ESCALA // 2 + 8), filas * (N * ESCALA // 2 + 8)), FONDO)
+    for i, (nombre, (fn, titulo, texto)) in enumerate(ESCENAS.items()):
+        frames = [fn(f) for f in range(4)]
+        guardar(nombre, frames, SALIDA)
+        chica = frames[0].resize((N * ESCALA // 2, N * ESCALA // 2), Image.NEAREST).convert('RGB')
+        hoja.paste(chica, ((i % cols) * (N * ESCALA // 2 + 8), (i // cols) * (N * ESCALA // 2 + 8)))
+    hoja.save(AQUI / 'vinetas' / 'tanda3-hoja.png')
+    if '--json' in sys.argv:
+        ruta = AQUI.parent / 'escenas.json'
+        datos = json.loads(ruta.read_text())
+        por_id = {e['id']: e for e in datos['escenas']}
+        for nombre, (fn, titulo, texto) in ESCENAS.items():
+            e = por_id.get(nombre)
+            if e is None:
+                e = {'id': nombre, 'numero': int(nombre[-2:]), 'grupo': GRUPO, 'titulo': titulo, 'texto': texto,
+                     'imagen': None, 'musica': None, 'notas': ''}
+                datos['escenas'].append(e)
+            e['imagen'] = f'arte/bocetos/vinetas/tanda3/{nombre}.gif'
+        datos['escenas'].sort(key=lambda e: e['numero'])
+        ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + '\n')
+    print('listo', len(ESCENAS), 'escenas en', SALIDA)
+
+
+if __name__ == '__main__':
+    main()

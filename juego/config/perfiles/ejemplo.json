@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "persona": {
+    "alias": "Tú",
+    "edad": 38,
+    "ciudad": "Ciudad de ejemplo",
+    "region": "Magallanes y de la Antártica Chilena",
+    "hijos": 0,
+    "pareja": false
+  },
+  "trabajo": {
+    "profesion": "Docente",
+    "cargo": "Trabajo administrativo en un instituto",
+    "tipoContrato": "plazo_fijo_anual",
+    "ingresoMensual": 1000000,
+    "ingresoEs": "liquido",
+    "horasSemana": 44
+  },
+  "finanzas": {
+    "deuda": 5000000,
+    "cuotaMensual": 200000,
+    "cuotasRestantes": 36,
+    "ahorros": 400000,
+    "vivienda": "arriendo",
+    "arriendo": 300000,
+    "otrosGastosMensuales": 350000
+  },
+  "tiempo": {
+    "horasMusicaSemana": 2,
+    "horasSueno": 7,
+    "horasFijas": 25,
+    "horasVinculos": 6
+  },
+  "salud": {
+    "energia": 5
+  },
+  "musica": {
+    "conocimiento": {
+      "produccion": 6,
+      "teclado": 2,
+      "teoria": 3,
+      "mezcla": 4,
+      "canto": 0,
+      "letras": 0,
+      "difusion": 2,
+      "directo": 1
+    },
+    "estilos": [
+      "Electrónica",
+      "Synth pop",
+      "Indie",
+      "Ambient"
+    ],
+    "referentes": [
+      "Pet Shop Boys",
+      "Depeche Mode",
+      "Radiohead"
+    ],
+    "instrumentos": [
+      {
+        "nombre": "Sampler de bolsillo",
+        "tipo": "sampler"
+      },
+      {
+        "nombre": "Sintetizador de bajo",
+        "tipo": "sintetizador"
+      },
+      {
+        "nombre": "Teclado controlador de 25 teclas",
+        "tipo": "controlador"
+      },
+      {
+        "nombre": "Software de producción",
+        "tipo": "software"
+      }
+    ],
+    "publicaciones": [
+      {
+        "proyecto": "Proyecto de ejemplo",
+        "canciones": 4,
+        "oyentesMensuales": 2,
+        "plataformas": [],
+        "colaboradores": [
+          {
+            "rol": "voz y letras",
+            "interesEnFormalizar": "bajo"
+          }
+        ]
+      }
+    ],
+    "aprendizaje": {}
+  },
+  "personas": [
+    {
+      "id": "hermana",
+      "nombre": "Carla",
+      "rol": "tu hermana",
+      "desde": 1988,
+      "vinculo": 7,
+      "confianza": 9
+    },
+    {
+      "id": "amigo_concepcion",
+      "nombre": "Schair",
+      "rol": "tu socio del dúo Denavi, en Concepción",
+      "desde": 2008,
+      "vinculo": 5,
+      "confianza": 8
+    },
+    {
+      "id": "matias",
+      "nombre": "Brian Cárcamo",
+      "rol": "amigo con un emprendimiento en Porvenir",
+      "desde": 2014,
+      "vinculo": 6,
+      "confianza": 6
+    },
+    {
+      "id": "ignacio",
+      "nombre": "Jonathan Barrientos",
+      "rol": "programador de un bar en Punta Arenas",
+      "desde": 2026,
+      "vinculo": 3,
+      "confianza": 3
+    }
+  ],
+  "motivacionInicial": 7,
+  "vinculosIniciales": 5,
+  "meta": {
+    "creado": "2026-12-03",
+    "fuente": "jugador"
+  },
+  "habitos": [
+    "sueno",
+    "alimentacion"
+  ]
+}

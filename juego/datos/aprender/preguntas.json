@@ -1,0 +1,1010 @@
+{
+ "_nota": "Desafíos de teoría y producción (DISENO_CREAR.md, parte C). Escritos para el juego; teoría musical sin dueño. Pendiente de revisión del dueño como curriculista: orden, niveles y redacción.",
+ "revisado": false,
+ "preguntas": [
+  {
+   "id": "int_3M",
+   "tema": "intervalos",
+   "nivel": 1,
+   "pregunta": "¿Cuántos semitonos tiene una tercera mayor?",
+   "opciones": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "correcta": 1,
+   "explica": "Do–Mi: 4 semitonos. La tercera menor (Do–Mi♭) tiene 3; esa diferencia decide si un acorde es mayor o menor."
+  },
+  {
+   "id": "int_5J",
+   "tema": "intervalos",
+   "nivel": 1,
+   "pregunta": "¿Qué intervalo hay entre Do y Sol, subiendo?",
+   "opciones": [
+    "Cuarta justa",
+    "Sexta mayor",
+    "Quinta justa",
+    "Tercera mayor"
+   ],
+   "correcta": 2,
+   "explica": "Do–Sol son 7 semitonos: una quinta justa, el intervalo más estable después de la octava."
+  },
+  {
+   "id": "int_8",
+   "tema": "intervalos",
+   "nivel": 1,
+   "pregunta": "¿Cuántos semitonos tiene una octava?",
+   "opciones": [
+    "8",
+    "10",
+    "12",
+    "7"
+   ],
+   "correcta": 2,
+   "explica": "Una octava son 12 semitonos: la misma nota, al doble de frecuencia."
+  },
+  {
+   "id": "int_3m",
+   "tema": "intervalos",
+   "nivel": 2,
+   "pregunta": "¿Qué intervalo hay entre La y Do, subiendo?",
+   "opciones": [
+    "Segunda mayor",
+    "Tercera menor",
+    "Cuarta justa",
+    "Tercera mayor"
+   ],
+   "correcta": 1,
+   "explica": "La–Si♭–Si–Do: 3 semitonos, una tercera menor. Por eso La menor empieza con La–Do."
+  },
+  {
+   "id": "int_inv",
+   "tema": "intervalos",
+   "nivel": 2,
+   "pregunta": "Si inviertes una tercera mayor (la nota de abajo pasa arriba), ¿qué intervalo queda?",
+   "opciones": [
+    "Sexta mayor",
+    "Cuarta justa",
+    "Quinta justa",
+    "Sexta menor"
+   ],
+   "correcta": 3,
+   "explica": "Al invertir, los números suman 9 (3 + 6) y lo mayor se vuelve menor: tercera mayor → sexta menor. Do–Mi (4) y Mi–Do (8) suman 12."
+  },
+  {
+   "id": "int_tri",
+   "tema": "intervalos",
+   "nivel": 2,
+   "pregunta": "¿Cuántos semitonos tiene el tritono?",
+   "opciones": [
+    "5",
+    "6",
+    "7",
+    "4"
+   ],
+   "correcta": 1,
+   "explica": "6 semitonos (Fa–Si): parte la octava por la mitad. Es la tensión del acorde de dominante, que pide resolver."
+  },
+  {
+   "id": "int_6m",
+   "tema": "intervalos",
+   "nivel": 3,
+   "pregunta": "¿Qué intervalo hay entre Mi y Do, subiendo?",
+   "opciones": [
+    "Sexta menor",
+    "Sexta mayor",
+    "Séptima menor",
+    "Quinta aumentada"
+   ],
+   "correcta": 0,
+   "explica": "Mi a Do son 8 semitonos: sexta menor (es la inversión de Do–Mi, una tercera mayor)."
+  },
+  {
+   "id": "int_suma",
+   "tema": "intervalos",
+   "nivel": 3,
+   "pregunta": "Una quinta justa más una cuarta justa, apiladas, forman...",
+   "opciones": [
+    "Una novena",
+    "Una sexta",
+    "Una octava",
+    "Una séptima"
+   ],
+   "correcta": 2,
+   "explica": "7 + 5 = 12 semitonos: una octava. Do–Sol–Do."
+  },
+  {
+   "id": "esc_mayor",
+   "tema": "escalas",
+   "nivel": 1,
+   "pregunta": "¿Cuál es la fórmula de la escala mayor (T = tono, S = semitono)?",
+   "opciones": [
+    "T T S T T T S",
+    "T S T T S T T",
+    "T T T S T T S",
+    "S T T T S T T"
+   ],
+   "correcta": 0,
+   "explica": "Mayor: T T S T T T S (Do Re Mi Fa Sol La Si Do, solo teclas blancas).",
+   "enlace": "https://learningmusic.ableton.com/"
+  },
+  {
+   "id": "esc_sol",
+   "tema": "escalas",
+   "nivel": 1,
+   "pregunta": "¿Qué alteración tiene Sol mayor?",
+   "opciones": [
+    "Si bemol",
+    "Fa y Do sostenidos",
+    "Ninguna",
+    "Fa sostenido"
+   ],
+   "correcta": 3,
+   "explica": "Sol mayor tiene un sostenido, Fa♯: así se mantiene la fórmula T T S T T T S desde Sol."
+  },
+  {
+   "id": "esc_rel_do",
+   "tema": "escalas",
+   "nivel": 1,
+   "pregunta": "¿Cuál es el relativo menor de Do mayor?",
+   "opciones": [
+    "Re menor",
+    "Do menor",
+    "Mi menor",
+    "La menor"
+   ],
+   "correcta": 3,
+   "explica": "La menor: mismas notas que Do mayor, partiendo del 6.º grado."
+  },
+  {
+   "id": "esc_rel_fa",
+   "tema": "escalas",
+   "nivel": 2,
+   "pregunta": "¿Cuál es el relativo menor de Fa mayor?",
+   "opciones": [
+    "La menor",
+    "Re menor",
+    "Si♭ menor",
+    "Do menor"
+   ],
+   "correcta": 1,
+   "explica": "El 6.º grado de Fa mayor es Re: Re menor comparte el Si♭."
+  },
+  {
+   "id": "esc_penta",
+   "tema": "escalas",
+   "nivel": 2,
+   "pregunta": "¿Cuántas notas tiene la escala pentatónica?",
+   "opciones": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "correcta": 0,
+   "explica": "Cinco. La pentatónica menor de La: La Do Re Mi Sol. Sin semitonos, casi nada suena \"mal\" sobre ella."
+  },
+  {
+   "id": "esc_arm",
+   "tema": "escalas",
+   "nivel": 2,
+   "pregunta": "¿Qué cambia la escala menor armónica respecto de la menor natural?",
+   "opciones": [
+    "Sube medio tono el 7.º grado",
+    "Sube el 2.º grado",
+    "Sube el 3.er grado",
+    "Baja el 6.º grado"
+   ],
+   "correcta": 0,
+   "explica": "Sube el 7.º grado (Sol♯ en La menor): aparece la sensible y el acorde de dominante pasa a ser mayor (Mi mayor)."
+  },
+  {
+   "id": "esc_mib",
+   "tema": "escalas",
+   "nivel": 3,
+   "pregunta": "¿Cuántos bemoles tiene Mi♭ mayor?",
+   "opciones": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correcta": 2,
+   "explica": "Tres: Si♭, Mi♭ y La♭."
+  },
+  {
+   "id": "esc_blues",
+   "tema": "escalas",
+   "nivel": 3,
+   "pregunta": "¿Qué nota agrega la escala de blues a la pentatónica menor?",
+   "opciones": [
+    "La sexta mayor",
+    "La segunda mayor",
+    "La séptima mayor",
+    "La quinta disminuida (blue note)"
+   ],
+   "correcta": 3,
+   "explica": "La ♭5 (Mi♭ en La): la \"blue note\", una nota de paso que da el color del blues."
+  },
+  {
+   "id": "aco_triada",
+   "tema": "acordes",
+   "nivel": 1,
+   "pregunta": "Una tríada mayor se forma con...",
+   "opciones": [
+    "Fundamental, tercera mayor y quinta aumentada",
+    "Fundamental, cuarta y quinta",
+    "Fundamental, tercera menor y quinta justa",
+    "Fundamental, tercera mayor y quinta justa"
+   ],
+   "correcta": 3,
+   "explica": "Tercera mayor (4 semitonos) + tercera menor (3) = quinta justa. Si cambias la tercera, es menor; si subes la quinta, aumentada."
+  },
+  {
+   "id": "aco_do",
+   "tema": "acordes",
+   "nivel": 1,
+   "pregunta": "¿Qué notas tiene Do mayor?",
+   "opciones": [
+    "Do Mi♭ Sol",
+    "Do Fa La",
+    "Do Mi Sol",
+    "Do Mi Sol♯"
+   ],
+   "correcta": 2,
+   "explica": "Do Mi Sol. Con Mi♭ sería Do menor; con Sol♯, Do aumentado."
+  },
+  {
+   "id": "aco_lam",
+   "tema": "acordes",
+   "nivel": 1,
+   "pregunta": "¿Qué notas tiene La menor?",
+   "opciones": [
+    "La Re Mi",
+    "La Do Mi",
+    "La Do♯ Mi",
+    "La Do Mi♭"
+   ],
+   "correcta": 1,
+   "explica": "La Do Mi: tercera menor (La–Do) y quinta justa (La–Mi)."
+  },
+  {
+   "id": "aco_ii",
+   "tema": "acordes",
+   "nivel": 2,
+   "pregunta": "En Do mayor, ¿qué acorde se forma sobre el 2.º grado?",
+   "opciones": [
+    "Re disminuido",
+    "Re mayor",
+    "Re aumentado",
+    "Re menor"
+   ],
+   "correcta": 3,
+   "explica": "Re Fa La: Re menor (el ii). En una tonalidad mayor, ii, iii y vi son menores."
+  },
+  {
+   "id": "aco_v7",
+   "tema": "acordes",
+   "nivel": 2,
+   "pregunta": "Un acorde de séptima de dominante (como Sol7) es...",
+   "opciones": [
+    "Tríada mayor + séptima menor",
+    "Tríada mayor + séptima mayor",
+    "Tríada menor + séptima menor",
+    "Tríada disminuida + séptima disminuida"
+   ],
+   "correcta": 0,
+   "explica": "Sol Si Re Fa: entre Si y Fa hay un tritono, la tensión que resuelve a Do."
+  },
+  {
+   "id": "aco_dis",
+   "tema": "acordes",
+   "nivel": 2,
+   "pregunta": "En una tonalidad mayor, ¿qué grado da un acorde disminuido?",
+   "opciones": [
+    "vii",
+    "ii",
+    "iii",
+    "vi"
+   ],
+   "correcta": 0,
+   "explica": "El vii (Si Re Fa en Do mayor): dos terceras menores apiladas."
+  },
+  {
+   "id": "aco_maj7",
+   "tema": "acordes",
+   "nivel": 3,
+   "pregunta": "¿Qué notas tiene Domaj7?",
+   "opciones": [
+    "Do Mi Sol Si",
+    "Do Mi♭ Sol Si♭",
+    "Do Mi Sol Si♭",
+    "Do Mi Sol La"
+   ],
+   "correcta": 0,
+   "explica": "Do Mi Sol Si: tríada mayor + séptima mayor. Suena abierto y suave, muy usado en neo soul y lo-fi."
+  },
+  {
+   "id": "aco_inv",
+   "tema": "acordes",
+   "nivel": 3,
+   "pregunta": "En la primera inversión de Do mayor, ¿qué nota queda en el bajo?",
+   "opciones": [
+    "Do",
+    "Sol",
+    "Si",
+    "Mi"
+   ],
+   "correcta": 3,
+   "explica": "Mi Sol Do: la tercera va abajo. Las inversiones suavizan el paso de un acorde al siguiente."
+  },
+  {
+   "id": "fun_dom",
+   "tema": "funciones",
+   "nivel": 1,
+   "pregunta": "En Do mayor, ¿cuál es el acorde de dominante (V)?",
+   "opciones": [
+    "Fa",
+    "Re menor",
+    "La menor",
+    "Sol"
+   ],
+   "correcta": 3,
+   "explica": "Sol (el 5.º grado). La dominante crea tensión que pide volver a Do, la tónica."
+  },
+  {
+   "id": "fun_pop",
+   "tema": "funciones",
+   "nivel": 1,
+   "pregunta": "¿Cómo queda la progresión I–V–vi–IV en Do mayor?",
+   "opciones": [
+    "Do–Sol–Lam–Fa",
+    "Do–Lam–Fa–Sol",
+    "Do–Fa–Sol–Lam",
+    "Do–Sol–Fa–Lam"
+   ],
+   "correcta": 0,
+   "explica": "Do–Sol–Lam–Fa: la progresión más usada del pop. Pruébala en tu teclado en otras tonalidades."
+  },
+  {
+   "id": "fun_semi",
+   "tema": "funciones",
+   "nivel": 2,
+   "pregunta": "Una frase que termina en el V, sin resolver, es una...",
+   "opciones": [
+    "Semicadencia",
+    "Cadencia auténtica",
+    "Cadencia plagal",
+    "Cadencia rota"
+   ],
+   "correcta": 0,
+   "explica": "Semicadencia: deja la pregunta abierta. Útil al final de una estrofa antes del coro."
+  },
+  {
+   "id": "fun_plagal",
+   "tema": "funciones",
+   "nivel": 2,
+   "pregunta": "IV–I (el \"amén\" de los himnos) es una cadencia...",
+   "opciones": [
+    "Frigia",
+    "Auténtica",
+    "Rota",
+    "Plagal"
+   ],
+   "correcta": 3,
+   "explica": "Plagal: cierre suave, sin la tensión de la dominante."
+  },
+  {
+   "id": "fun_rota",
+   "tema": "funciones",
+   "nivel": 2,
+   "pregunta": "V–vi en vez de V–I es una cadencia...",
+   "opciones": [
+    "Plagal",
+    "Semicadencia",
+    "Rota (o engañosa)",
+    "Auténtica"
+   ],
+   "correcta": 2,
+   "explica": "Rota: el oído espera la tónica y llega el vi. Sirve para alargar una sección o sorprender."
+  },
+  {
+   "id": "fun_dom_m",
+   "tema": "funciones",
+   "nivel": 3,
+   "pregunta": "En La menor, con la sensible, el acorde de dominante es...",
+   "opciones": [
+    "Mi mayor",
+    "Sol mayor",
+    "Re menor",
+    "Mi menor"
+   ],
+   "correcta": 0,
+   "explica": "Mi mayor (Mi Sol♯ Si), de la menor armónica: resuelve con más fuerza a La menor."
+  },
+  {
+   "id": "fun_iiVI",
+   "tema": "funciones",
+   "nivel": 3,
+   "pregunta": "¿Cómo es un ii–V–I en Do mayor?",
+   "opciones": [
+    "Lam–Mi7–Do",
+    "Rem–Lam–Do",
+    "Fa–Sol–Do",
+    "Rem7–Sol7–Domaj7"
+   ],
+   "correcta": 3,
+   "explica": "Rem7–Sol7–Domaj7: el giro básico del jazz. El bajo cae por quintas: Re–Sol–Do."
+  },
+  {
+   "id": "mod_dor",
+   "tema": "modos",
+   "nivel": 2,
+   "pregunta": "El modo dórico es como el menor natural, pero con...",
+   "opciones": [
+    "La 2.ª menor",
+    "La 4.ª aumentada",
+    "La 6.ª mayor",
+    "La 7.ª mayor"
+   ],
+   "correcta": 2,
+   "explica": "La 6.ª mayor lo hace menos triste: suena a funk, jazz o \"So What\"."
+  },
+  {
+   "id": "mod_mix",
+   "tema": "modos",
+   "nivel": 2,
+   "pregunta": "El modo mixolidio es como el mayor, pero con...",
+   "opciones": [
+    "La 3.ª menor",
+    "La 7.ª menor",
+    "La 6.ª menor",
+    "La 4.ª aumentada"
+   ],
+   "correcta": 1,
+   "explica": "7.ª menor: el color del rock y del blues mayor."
+  },
+  {
+   "id": "mod_lid",
+   "tema": "modos",
+   "nivel": 2,
+   "pregunta": "El modo lidio es como el mayor, pero con...",
+   "opciones": [
+    "La 4.ª aumentada",
+    "La 3.ª menor",
+    "La 7.ª menor",
+    "La 2.ª menor"
+   ],
+   "correcta": 0,
+   "explica": "La 4.ª aumentada le da un aire suspendido, de bandas sonoras y sueños."
+  },
+  {
+   "id": "mod_fri",
+   "tema": "modos",
+   "nivel": 3,
+   "pregunta": "El modo frigio suena oscuro sobre todo por su...",
+   "opciones": [
+    "7.ª mayor",
+    "4.ª aumentada",
+    "6.ª mayor",
+    "2.ª menor"
+   ],
+   "correcta": 3,
+   "explica": "La 2.ª menor, medio tono sobre la tónica: típica del flamenco y del metal."
+  },
+  {
+   "id": "mod_re",
+   "tema": "modos",
+   "nivel": 3,
+   "pregunta": "Si tocas solo teclas blancas de Re a Re, estás en...",
+   "opciones": [
+    "Dórico",
+    "Eólico",
+    "Frigio",
+    "Jónico"
+   ],
+   "correcta": 0,
+   "explica": "Dórico: el 2.º modo de la escala mayor."
+  },
+  {
+   "id": "mod_sol",
+   "tema": "modos",
+   "nivel": 3,
+   "pregunta": "Solo teclas blancas de Sol a Sol es el modo...",
+   "opciones": [
+    "Lidio",
+    "Eólico",
+    "Locrio",
+    "Mixolidio"
+   ],
+   "correcta": 3,
+   "explica": "Mixolidio: el 5.º modo."
+  },
+  {
+   "id": "rit_4f",
+   "tema": "ritmo",
+   "nivel": 1,
+   "pregunta": "¿Cómo se llama este patrón de bombo?",
+   "opciones": [
+    "Half time",
+    "Breakbeat",
+    "Boom bap",
+    "Four on the floor"
+   ],
+   "correcta": 3,
+   "explica": "Bombo en cada negra (pasos 1, 5, 9 y 13): la base del disco, el house y el techno.",
+   "grilla": {
+    "bombo": "x...x...x...x..."
+   },
+   "enlace": "https://learningmusic.ableton.com/"
+  },
+  {
+   "id": "rit_paso",
+   "tema": "ritmo",
+   "nivel": 1,
+   "pregunta": "En una grilla de 16 pasos en 4/4, ¿cuánto dura cada paso?",
+   "opciones": [
+    "Una corchea",
+    "Una blanca",
+    "Una semicorchea",
+    "Una negra"
+   ],
+   "correcta": 2,
+   "explica": "16 pasos = 16 semicorcheas = un compás de 4/4. Como los pads del secuenciador del EP-133."
+  },
+  {
+   "id": "rit_back",
+   "tema": "ritmo",
+   "nivel": 1,
+   "pregunta": "En la grilla de 16, ¿en qué pasos suena la caja de un backbeat?",
+   "opciones": [
+    "1 y 9",
+    "5 y 13",
+    "3 y 11",
+    "4 y 12"
+   ],
+   "correcta": 1,
+   "explica": "Pasos 5 y 13: los tiempos 2 y 4. Es el backbeat del rock, el pop y el hip hop."
+  },
+  {
+   "id": "rit_8",
+   "tema": "ritmo",
+   "nivel": 2,
+   "pregunta": "Este hi-hat va en...",
+   "opciones": [
+    "Negras",
+    "Tresillos",
+    "Semicorcheas",
+    "Corcheas"
+   ],
+   "correcta": 3,
+   "explica": "Un golpe cada dos pasos: corcheas.",
+   "grilla": {
+    "hat": "x.x.x.x.x.x.x.x."
+   }
+  },
+  {
+   "id": "rit_dembow",
+   "tema": "ritmo",
+   "nivel": 2,
+   "pregunta": "Esta caja sobre un bombo en negras es el patrón de...",
+   "opciones": [
+    "Dembow (reggaetón)",
+    "Rock",
+    "House",
+    "Bossa nova"
+   ],
+   "correcta": 0,
+   "explica": "El dembow: la caja dibuja un 3+3+2 sobre el bombo en negras. Viene del dancehall jamaiquino.",
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "caja": "...x..x....x..x."
+   }
+  },
+  {
+   "id": "rit_off",
+   "tema": "ritmo",
+   "nivel": 2,
+   "pregunta": "Un hi-hat abierto justo entre los bombos (pasos 3, 7, 11 y 15) es típico de...",
+   "opciones": [
+    "Vals",
+    "House y disco",
+    "Trap",
+    "Boom bap"
+   ],
+   "correcta": 1,
+   "explica": "El \"off-beat\" del house: el hat entre cada bombo da el empuje para bailar.",
+   "grilla": {
+    "bombo": "x...x...x...x...",
+    "hat": "..x...x...x...x."
+   }
+  },
+  {
+   "id": "rit_half",
+   "tema": "ritmo",
+   "nivel": 3,
+   "pregunta": "¿Qué sensación da esta grilla?",
+   "opciones": [
+    "Shuffle",
+    "Double time",
+    "Four on the floor",
+    "Half time"
+   ],
+   "correcta": 3,
+   "explica": "Con la caja solo en el paso 9 (tiempo 3), el pulso se siente a la mitad: half time, como en el trap o el dubstep.",
+   "grilla": {
+    "bombo": "x.........x.....",
+    "caja": "........x......."
+   }
+  },
+  {
+   "id": "rit_swing",
+   "tema": "ritmo",
+   "nivel": 3,
+   "pregunta": "¿Qué hace el swing en un secuenciador?",
+   "opciones": [
+    "Sube el tempo",
+    "Adelanta el bombo",
+    "Cuantiza todo",
+    "Atrasa las semicorcheas pares"
+   ],
+   "correcta": 3,
+   "explica": "Atrasa los pasos pares: el groove deja de ser rígido. El lo-fi y el boom bap lo usan mucho."
+  },
+  {
+   "id": "rit_bpm",
+   "tema": "ritmo",
+   "nivel": 2,
+   "pregunta": "A 120 bpm, ¿cuánto dura un compás de 4/4?",
+   "opciones": [
+    "1 segundo",
+    "Medio segundo",
+    "4 segundos",
+    "2 segundos"
+   ],
+   "correcta": 3,
+   "explica": "120 negras por minuto = 2 por segundo; 4 negras = 2 segundos."
+  },
+  {
+   "id": "pro_comp",
+   "tema": "produccion",
+   "nivel": 1,
+   "pregunta": "Un compresor sirve para...",
+   "opciones": [
+    "Cambiar el tempo",
+    "Agregar reverberación",
+    "Cambiar la afinación",
+    "Reducir el rango dinámico"
+   ],
+   "correcta": 3,
+   "explica": "Baja lo que pasa del umbral: lo fuerte y lo suave quedan más cerca."
+  },
+  {
+   "id": "pro_hpf",
+   "tema": "produccion",
+   "nivel": 1,
+   "pregunta": "Un filtro pasa-altos...",
+   "opciones": [
+    "Corta los agudos",
+    "Deja pasar los agudos y corta los graves",
+    "Sube el volumen",
+    "Agrega distorsión"
+   ],
+   "correcta": 1,
+   "explica": "Pasa-altos = pasan los altos. En pads y voces limpia el barro de los graves."
+  },
+  {
+   "id": "pro_side",
+   "tema": "produccion",
+   "nivel": 1,
+   "pregunta": "El sidechain clásico de la electrónica baja...",
+   "opciones": [
+    "El pad o el bajo cada vez que suena el bombo",
+    "El máster al final",
+    "La reverb",
+    "El bombo cuando suena la voz"
+   ],
+   "correcta": 0,
+   "explica": "El bombo \"empuja\" a los demás: da pulso y espacio en los graves."
+  },
+  {
+   "id": "pro_ratio",
+   "tema": "produccion",
+   "nivel": 2,
+   "pregunta": "En un compresor, un ratio 4:1 significa...",
+   "opciones": [
+    "Baja 4 dB todo",
+    "Sube 4 dB",
+    "Por cada 4 dB sobre el umbral sale 1 dB",
+    "Ataque de 4 ms"
+   ],
+   "correcta": 2,
+   "explica": "Solo afecta lo que pasa del umbral: 8 dB sobre él salen como 2."
+  },
+  {
+   "id": "pro_bombo",
+   "tema": "produccion",
+   "nivel": 2,
+   "pregunta": "¿Dónde está el cuerpo del bombo?",
+   "opciones": [
+    "Sobre 10 kHz",
+    "Entre 50 y 100 Hz",
+    "En 1 kHz",
+    "Entre 2 y 5 kHz"
+   ],
+   "correcta": 1,
+   "explica": "Entre 50 y 100 Hz el cuerpo; el \"click\" del golpe, entre 2 y 5 kHz."
+  },
+  {
+   "id": "pro_pan",
+   "tema": "produccion",
+   "nivel": 2,
+   "pregunta": "Panear un sonido es...",
+   "opciones": [
+    "Cambiar su tono",
+    "Ubicarlo entre izquierda y derecha",
+    "Alargarlo",
+    "Subirle el volumen"
+   ],
+   "correcta": 1,
+   "explica": "El paneo abre espacio: bombo, bajo y voz al centro; lo demás, a los lados."
+  },
+  {
+   "id": "pro_predelay",
+   "tema": "produccion",
+   "nivel": 2,
+   "pregunta": "Una reverb con más pre-delay...",
+   "opciones": [
+    "Vuelve todo mono",
+    "Oscurece el sonido",
+    "Separa el golpe original de la cola de la sala",
+    "Acorta la cola"
+   ],
+   "correcta": 2,
+   "explica": "El golpe queda nítido y la sala llega después: la voz no se ahoga."
+  },
+  {
+   "id": "pro_ataque",
+   "tema": "produccion",
+   "nivel": 3,
+   "pregunta": "Un ataque lento en un compresor deja pasar...",
+   "opciones": [
+    "El transiente inicial",
+    "Solo la cola",
+    "Nada",
+    "Solo los graves"
+   ],
+   "correcta": 0,
+   "explica": "El golpe entra antes de que comprima: más pegada en baterías."
+  },
+  {
+   "id": "pro_ref",
+   "tema": "produccion",
+   "nivel": 3,
+   "pregunta": "¿Por qué se compara con una referencia a igual volumen?",
+   "opciones": [
+    "Para ahorrar CPU",
+    "Porque la referencia es mono",
+    "Porque lo más fuerte parece mejor",
+    "Para cambiar el tempo"
+   ],
+   "correcta": 2,
+   "explica": "El oído prefiere lo más fuerte; igualando el volumen comparas lo que importa."
+  },
+  {
+   "id": "pro_resample",
+   "tema": "produccion",
+   "nivel": 1,
+   "pregunta": "Resamplear es...",
+   "opciones": [
+    "Borrar un sample",
+    "Cuantizar",
+    "Cambiar la frecuencia de muestreo",
+    "Grabar la salida de audio y usarla como sample nuevo"
+   ],
+   "correcta": 3,
+   "explica": "En el EP-133 puedes samplear lo que suena y volver a tocarlo: aparecen texturas nuevas."
+  },
+  {
+   "id": "sin_osc",
+   "tema": "sintesis",
+   "nivel": 1,
+   "pregunta": "En un sintetizador, el oscilador...",
+   "opciones": [
+    "Genera la onda inicial",
+    "Filtra frecuencias",
+    "Controla el volumen en el tiempo",
+    "Agrega eco"
+   ],
+   "correcta": 0,
+   "explica": "Oscilador → filtro → amplificador: el camino básico de la síntesis sustractiva.",
+   "enlace": "https://learningsynths.ableton.com/"
+  },
+  {
+   "id": "sin_adsr",
+   "tema": "sintesis",
+   "nivel": 1,
+   "pregunta": "ADSR son las etapas de...",
+   "opciones": [
+    "Audio, delay, swing y reverb",
+    "Ataque, decaimiento, sostenimiento y relajación",
+    "Amplitud, distorsión, saturación y ruido",
+    "Arpegio, delay, secuencia y ritmo"
+   ],
+   "correcta": 1,
+   "explica": "La envolvente: cómo nace, cae, se sostiene y se apaga un sonido.",
+   "enlace": "https://learningsynths.ableton.com/"
+  },
+  {
+   "id": "sin_saw",
+   "tema": "sintesis",
+   "nivel": 2,
+   "pregunta": "La onda diente de sierra...",
+   "opciones": [
+    "Tiene todos los armónicos y suena brillante",
+    "Es ruido",
+    "Tiene solo armónicos pares",
+    "Tiene solo la fundamental"
+   ],
+   "correcta": 0,
+   "explica": "Rica en armónicos: ideal para filtrar. La base de pads y bajos clásicos.",
+   "enlace": "https://learningsynths.ableton.com/"
+  },
+  {
+   "id": "sin_sine",
+   "tema": "sintesis",
+   "nivel": 2,
+   "pregunta": "La onda senoidal tiene...",
+   "opciones": [
+    "Todos los armónicos",
+    "Solo armónicos impares",
+    "Ruido blanco",
+    "Solo la fundamental"
+   ],
+   "correcta": 3,
+   "explica": "Pura: sin armónicos. Útil para subgraves y bombos 808."
+  },
+  {
+   "id": "sin_lfo",
+   "tema": "sintesis",
+   "nivel": 2,
+   "pregunta": "Un LFO sirve para...",
+   "opciones": [
+    "Panear fijo",
+    "Generar el sonido principal",
+    "Mover un parámetro de forma cíclica y lenta",
+    "Comprimir"
+   ],
+   "correcta": 2,
+   "explica": "Un oscilador lento que no se oye: mueve el filtro, el tono o el paneo.",
+   "enlace": "https://learningsynths.ableton.com/"
+  },
+  {
+   "id": "sin_square",
+   "tema": "sintesis",
+   "nivel": 3,
+   "pregunta": "La onda cuadrada tiene...",
+   "opciones": [
+    "Ningún armónico",
+    "Solo armónicos impares",
+    "Solo armónicos pares",
+    "Todos los armónicos"
+   ],
+   "correcta": 1,
+   "explica": "Armónicos impares: suena hueca, como un clarinete o un videojuego antiguo."
+  },
+  {
+   "id": "sin_res",
+   "tema": "sintesis",
+   "nivel": 3,
+   "pregunta": "Subir la resonancia de un filtro...",
+   "opciones": [
+    "Quita los armónicos impares",
+    "Realza las frecuencias en torno al corte",
+    "Baja el volumen",
+    "Corta todos los graves"
+   ],
+   "correcta": 1,
+   "explica": "Un pico en la frecuencia de corte: el \"chillido\" del acid al moverla."
+  },
+  {
+   "id": "smp_uno",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Cortaste un loop de un disco, pero al repetirlo tropieza. ¿Dónde suele estar el problema?",
+   "opciones": [
+    "En el volumen del sample",
+    "En que el corte no empieza en el uno del compás",
+    "En la afinación del disco",
+    "En el tipo de pad que usas"
+   ],
+   "correcta": 1,
+   "explica": "El uno es el primer tiempo del compás. Si el corte empieza un poco antes o después, cada repetición acumula ese desfase y el loop tropieza. Busca el golpe de bombo más fuerte y corta justo ahí."
+  },
+  {
+   "id": "smp_8",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Cortas un compás de 4/4 en 8 trozos iguales. ¿Qué dura cada trozo?",
+   "opciones": [
+    "Una negra",
+    "Una corchea",
+    "Una semicorchea",
+    "Un compás"
+   ],
+   "correcta": 1,
+   "explica": "Un compás de 4/4 tiene 4 negras; en 8 trozos iguales cada uno dura una corchea (media negra). En 16 trozos serían semicorcheas: el corte típico de los pads."
+  },
+  {
+   "id": "smp_transientes",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "¿Qué gana cortar un sample por transientes (donde empieza cada golpe) en vez de en trozos iguales?",
+   "opciones": [
+    "Trozos más cortos",
+    "Que cada pad dispare un golpe completo, sin colas de otro",
+    "Más volumen",
+    "Que el sample quede afinado"
+   ],
+   "correcta": 1,
+   "explica": "Cortar en los transientes deja cada golpe entero en su pad: el bombo, la caja, el acorde. Con trozos iguales un pad puede empezar a mitad de un sonido. Los samplers detectan transientes; después se ajusta a mano."
+  },
+  {
+   "id": "smp_afinar",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "El disco está en Do y tu tema en Re. ¿Cuántos semitonos subes el sample?",
+   "opciones": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "correcta": 1,
+   "explica": "De Do a Re hay un tono, es decir 2 semitonos (Do–Do♯–Re). Al subir el tono sin corregir el tiempo, el sample también se acelera y se acorta: por eso a veces conviene bajar 10 semitonos en vez de subir 2, si el sampler lo permite."
+  },
+  {
+   "id": "smp_tempo",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "Subes un sample 12 semitonos (una octava) en un sampler clásico sin corrección de tiempo. ¿Qué pasa con su duración?",
+   "opciones": [
+    "Queda igual",
+    "Dura la mitad",
+    "Dura el doble",
+    "Depende de la tonalidad"
+   ],
+   "correcta": 1,
+   "explica": "Sin corrección, afinar es cambiar la velocidad de lectura: una octava arriba es el doble de velocidad, así que dura la mitad. Ese efecto es parte del sonido del sampleo de los noventa."
+  },
+  {
+   "id": "smp_reordenar",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Tienes 4 trozos de un sample que tocados en orden suenan Do–Mi–Sol–Do. ¿Cuál es la forma más barata de sacar una frase nueva?",
+   "opciones": [
+    "Comprar otro disco",
+    "Tocar los mismos trozos en otro orden y con otros silencios",
+    "Subir el volumen del tercero",
+    "Grabar el sample de nuevo"
+   ],
+   "correcta": 1,
+   "explica": "Reordenar y dejar silencios ya es componer: Sol–Do–Mi–Do, o Do–(silencio)–Mi–Sol, es otra frase con el mismo material. La idea viene del chopeo clásico de hip hop: el disco es la paleta, el orden es tuyo."
+  },
+  {
+   "id": "smp_capas",
+   "tema": "sampleo",
+   "nivel": 3,
+   "pregunta": "Pones un sample de vinilo con ruido debajo de una captura limpia de la costanera. ¿Qué cuidas primero para que convivan?",
+   "opciones": [
+    "Que el ruido del vinilo tape la captura",
+    "Las frecuencias que comparten, recortando graves al vinilo o agudos al viento",
+    "Que ambos estén al mismo volumen",
+    "Que las dos capas estén en Do"
+   ],
+   "correcta": 1,
+   "explica": "Dos capas pelean donde comparten frecuencias. El viento llena los graves y los medios; el vinilo suma ruido en agudos. Un recorte suave a cada una deja espacio sin perder el carácter de ninguna."
+  }
+ ]
+}

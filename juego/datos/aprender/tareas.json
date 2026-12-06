@@ -1,0 +1,144 @@
+{
+ "_nota": "Tareas reales con autoreporte (DISENO_CREAR.md, parte C; Werner, Effortless Mastery; Ericsson y otros 1993, con la crítica de Macnamara y otros 2014). El juego no las verifica: son tu bitácora.",
+ "tareas": [
+  {
+   "id": "escalas",
+   "habilidad": "teclado",
+   "texto": "3 sesiones de 15 minutos de escalas mayores en {teclas}, con metrónomo lento.",
+   "pide": "teclas"
+  },
+  {
+   "id": "progresion",
+   "habilidad": "teclado",
+   "texto": "Toca I–V–vi–IV en tres tonalidades distintas, sin mirar las teclas en la última.",
+   "pide": "teclas"
+  },
+  {
+   "id": "inversiones",
+   "habilidad": "teclado",
+   "texto": "15 minutos pasando de un acorde a otro con inversiones, moviendo los dedos lo menos posible.",
+   "pide": "teclas"
+  },
+  {
+   "id": "four",
+   "habilidad": "produccion",
+   "texto": "Arma en {secuenciar} un four on the floor y tres variaciones de hi-hat.",
+   "pide": "secuenciar"
+  },
+  {
+   "id": "dembow",
+   "habilidad": "produccion",
+   "texto": "Programa un dembow en {secuenciar} y cámbiale el kit dos veces.",
+   "pide": "secuenciar"
+  },
+  {
+   "id": "resampleo",
+   "habilidad": "produccion",
+   "texto": "Resamplea un loop tuyo en {samplear}, córtalo en 8 y arma algo nuevo con los trozos.",
+   "pide": "samplear"
+  },
+  {
+   "id": "grados",
+   "habilidad": "teoria",
+   "texto": "Saca los grados (I, IV, V…) de los acordes de una canción que te guste."
+  },
+  {
+   "id": "secciones",
+   "habilidad": "teoria",
+   "texto": "Escucha un tema de una ficha de género con audífonos y anota sus secciones y cuándo entra cada instrumento."
+  },
+  {
+   "id": "mono",
+   "habilidad": "mezcla",
+   "texto": "Mezcla 10 minutos en mono una canción tuya y anota qué choca.",
+   "pide": "mezclar"
+  },
+  {
+   "id": "referencia",
+   "habilidad": "mezcla",
+   "texto": "Compara tu última maqueta con una referencia a igual volumen y anota tres diferencias.",
+   "pide": "monitorear"
+  },
+  {
+   "id": "versos",
+   "habilidad": "letras",
+   "texto": "Escribe 8 versos seguidos sin corregir ninguno."
+  },
+  {
+   "id": "voz",
+   "habilidad": "canto",
+   "texto": "5 minutos al día cantando una escala mayor en tu registro cómodo."
+  },
+  {
+   "id": "silencio",
+   "habilidad": "difusion",
+   "texto": "Sube un adelanto de 15 segundos y no mires las estadísticas durante 48 horas."
+  },
+  {
+   "id": "enVivo",
+   "habilidad": "directo",
+   "texto": "Toca tu loop en vivo de principio a fin sin parar, y grábalo.",
+   "pide": "en_vivo"
+  },
+  {
+   "id": "cuerdas_progresion",
+   "habilidad": "cuerdas",
+   "texto": "Toca I–V–vi–IV en {cuerdas} hasta cambiar de acorde sin mirar.",
+   "pide": "cuerdas"
+  },
+  {
+   "id": "cuerdas_bombo",
+   "habilidad": "cuerdas",
+   "texto": "Sigue al bombo de un tema tuyo con {cuerdas}: solo la fundamental, una nota por golpe.",
+   "pide": "cuerdas"
+  },
+  {
+   "id": "cuerdas_escala",
+   "habilidad": "cuerdas",
+   "texto": "10 minutos al día de la escala mayor en {cuerdas}, subiendo y bajando, con metrónomo.",
+   "pide": "cuerdas"
+  },
+  {
+   "id": "sinte_acid",
+   "habilidad": "produccion",
+   "texto": "Programa una línea de 16 pasos en {sintetizar} y muévele el filtro y la resonancia mientras suena.",
+   "pide": "sintetizar"
+  },
+  {
+   "id": "sinte_envolvente",
+   "habilidad": "produccion",
+   "texto": "Con {sintetizar}, arma el mismo bajo con ataque corto y largo, y anota cuál pide la canción.",
+   "pide": "sintetizar"
+  },
+  {
+   "id": "grabar_toma",
+   "habilidad": "produccion",
+   "texto": "Graba una toma de {cuerdas} o de voz con {grabar}, sin corregir nada, y úsala tal cual en un loop.",
+   "pide": "grabar"
+  },
+  {
+   "id": "chop_uno",
+   "habilidad": "produccion",
+   "texto": "Toma un loop de cualquier disco o grabación, encuentra el uno a oído y córtalo en {samplear} para que repita sin tropezar.",
+   "pide": "samplear"
+  },
+  {
+   "id": "chop_16",
+   "habilidad": "produccion",
+   "texto": "Corta un compás en 16 trozos en {samplear} y toca los pads en otro orden hasta que salga una frase que te guste.",
+   "pide": "samplear"
+  },
+  {
+   "id": "chop_afinar",
+   "habilidad": "produccion",
+   "texto": "Afina un sample que esté en Do para que calce con un tema en Re, y anota qué le pasó al tempo.",
+   "pide": "samplear"
+  },
+  {
+   "id": "captura",
+   "habilidad": "produccion",
+   "texto": "Graba 2 minutos afuera (viento, micro, lluvia) y usa un trozo como capa debajo de un beat en {samplear}.",
+   "pide": "samplear"
+  }
+ ]
+}

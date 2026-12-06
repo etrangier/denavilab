@@ -1,0 +1,831 @@
+{
+ "_fuente": "Rubin, Rick (2023). El acto de crear: Una manera de ser. Trad. Victoria Simó Perales. Barcelona: Diana (Planeta). ISBN 978-84-1119-106-7. Original: The Creative Act: A Way of Being, Penguin Press, 2023. Las páginas son de la edición en español; títulos del índice. Las ideas y preguntas son paráfrasis y preguntas propias, no texto del libro (DISENO_CREAR.md §1).",
+ "areas": [
+  {
+   "n": 1,
+   "titulo": "Todos somos creadores",
+   "pagina": 15,
+   "idea": "Crear no es un talento de unos pocos: mirar el mundo y armar tu versión de él ya es crear.",
+   "pregunta": "¿En qué momento de este año te sentiste creador, aunque no estuvieras haciendo música?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Sintonización",
+   "pagina": 19,
+   "idea": "Más que perseguir ideas, se trata de hacer espacio para que lleguen, como una antena despejada.",
+   "pregunta": "¿Qué ruido de tu semana no dejó llegar ideas?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "La fuente de la creatividad",
+   "pagina": 27,
+   "idea": "Las ideas vienen de algo más grande que uno; se llega a ellas con apertura, no a la fuerza.",
+   "pregunta": "¿Alguna idea de este año te llegó sin buscarla?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Consciencia",
+   "pagina": 31,
+   "idea": "Prestar atención al presente, sin juzgar, se entrena como cualquier músculo.",
+   "pregunta": "¿Qué escuchaste este año con atención de verdad?",
+   "mecanica": null,
+   "cuando": [
+    "escucha"
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "La vasija y el filtro",
+   "pagina": 37,
+   "idea": "Lo que percibes se junta adentro, y tus creencias recortan qué pasa. Conviene sostenerlas con suavidad.",
+   "pregunta": "¿Qué idea dejaste fuera este año porque «no era tu estilo»?",
+   "mecanica": "Tu vasija de semillas",
+   "cuando": []
+  },
+  {
+   "n": 6,
+   "titulo": "Lo invisible",
+   "pagina": 43,
+   "idea": "Confiar en lo que no se puede demostrar también es parte del oficio.",
+   "pregunta": "¿Qué decisión musical tomaste por intuición este año?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 7,
+   "titulo": "Busca pistas",
+   "pagina": 49,
+   "idea": "Las coincidencias y señales del entorno pueden tratarse como pistas para la obra.",
+   "pregunta": "¿Qué coincidencia de este año podría ser una canción?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 8,
+   "titulo": "En la práctica",
+   "pagina": 55,
+   "idea": "Crear es una práctica diaria, no un evento que espera la inspiración.",
+   "pregunta": "¿Cuántas semanas de este año hiciste música sin esperar ganas?",
+   "mecanica": "Los desafíos al practicar con método",
+   "cuando": [
+    "practica"
+   ]
+  },
+  {
+   "n": 9,
+   "titulo": "Inmersión",
+   "pagina": 61,
+   "idea": "Exponerse a obras grandes de muchas disciplinas afina el gusto; no es para copiarlas.",
+   "pregunta": "¿Qué obra fuera de la música te movió este año?",
+   "mecanica": "Semillas que llegan al escuchar",
+   "cuando": [
+    "escucha"
+   ]
+  },
+  {
+   "n": 10,
+   "titulo": "La naturaleza como maestra",
+   "pagina": 63,
+   "idea": "La naturaleza enseña ritmo y paciencia: lo que madura no se apura.",
+   "pregunta": "¿Cuándo saliste a caminar y volviste con algo?",
+   "mecanica": "Semillas que llegan al moverte",
+   "cuando": [
+    "habitos"
+   ]
+  },
+  {
+   "n": 11,
+   "titulo": "Nada es estático",
+   "pagina": 67,
+   "idea": "Uno cambia y la obra cambia: la misma canción suena distinta con los años.",
+   "pregunta": "¿Qué canción tuya suena distinta hoy que cuando la terminaste?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 12,
+   "titulo": "Mira hacia dentro",
+   "pagina": 71,
+   "idea": "El mundo interior es tan amplio como el de afuera.",
+   "pregunta": "¿Qué sentiste este año que todavía no se volvió música?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 13,
+   "titulo": "Recuerdos y el inconsciente",
+   "pagina": 75,
+   "idea": "La memoria y lo que no controlamos son materia prima.",
+   "pregunta": "¿Qué recuerdo te visitó este año?",
+   "mecanica": "Semillas de lo que viviste",
+   "cuando": []
+  },
+  {
+   "n": 14,
+   "titulo": "Siempre está ahí",
+   "pagina": 79,
+   "idea": "El material está disponible siempre para quien lo atiende.",
+   "pregunta": "¿Qué idea tenías a mano y no la usaste?",
+   "mecanica": "Una semilla cada trimestre",
+   "cuando": []
+  },
+  {
+   "n": 15,
+   "titulo": "Escenario",
+   "pagina": 81,
+   "idea": "El lugar de trabajo influye y cambiarlo destraba, pero esperar condiciones perfectas es una trampa.",
+   "pregunta": "¿Esperaste el momento ideal para algo este año?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 16,
+   "titulo": "Inseguridad",
+   "pagina": 85,
+   "idea": "Hay dos dudas: la que es sobre ti paraliza; la que es sobre la obra la mejora.",
+   "pregunta": "Cuando algo salió mal, ¿dudaste de ti o de la obra?",
+   "mecanica": "Las dos dudas",
+   "cuando": [
+    "fracasos"
+   ]
+  },
+  {
+   "n": 17,
+   "titulo": "Compensar",
+   "pagina": 89,
+   "idea": "(Área por revisar en tu ejemplar: no la pude contrastar en fuentes abiertas.)",
+   "pregunta": "¿Qué dice esta área en tu ejemplar? Puedes guardar tu cita en config/citas.local.json.",
+   "mecanica": null,
+   "cuando": []
+  },
+  {
+   "n": 18,
+   "titulo": "Distracción",
+   "pagina": 97,
+   "idea": "Una distracción liviana y elegida deja trabajar a la cabeza por debajo.",
+   "pregunta": "¿Qué pausa de este año destrabó algo?",
+   "mecanica": "La pausa que destraba",
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 19,
+   "titulo": "Colaboración",
+   "pagina": 101,
+   "idea": "Hablar de lo concreto le quita peso emocional a las críticas.",
+   "pregunta": "¿Cómo recibiste la crítica más dura de este año?",
+   "mecanica": null,
+   "cuando": [
+    "peleas"
+   ]
+  },
+  {
+   "n": 20,
+   "titulo": "Intención",
+   "pagina": 105,
+   "idea": "La energía con que se hace algo pesa más que la técnica.",
+   "pregunta": "¿Con qué intención hiciste tu mejor canción del año?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 21,
+   "titulo": "Reglas",
+   "pagina": 109,
+   "idea": "Toda regla, propia o heredada del género, merece sospecha.",
+   "pregunta": "¿Qué regla de tu género rompiste este año?",
+   "mecanica": "El mazo de desbloqueo",
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 22,
+   "titulo": "Lo contrario es cierto",
+   "pagina": 119,
+   "idea": "Probar lo opuesto de cualquier consejo es parte del método.",
+   "pregunta": "¿Qué consejo te sirvió más al darlo vuelta?",
+   "mecanica": "El mazo de desbloqueo",
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 23,
+   "titulo": "Escuchar",
+   "pagina": 121,
+   "idea": "Escuchar sin preparar la respuesta.",
+   "pregunta": "¿A quién escuchaste de verdad este año?",
+   "mecanica": null,
+   "cuando": [
+    "escucha"
+   ]
+  },
+  {
+   "n": 24,
+   "titulo": "Paciencia",
+   "pagina": 125,
+   "idea": "La paciencia es de las reglas más durables del oficio.",
+   "pregunta": "¿Qué estás esperando que madure?",
+   "mecanica": null,
+   "cuando": [
+    "fracasos"
+   ]
+  },
+  {
+   "n": 25,
+   "titulo": "La mente del principiante",
+   "pagina": 129,
+   "idea": "Mantener la apertura del que empieza evita repetir fórmulas.",
+   "pregunta": "¿Qué aprendiste este año desde cero?",
+   "mecanica": null,
+   "cuando": [
+    "estilo_nuevo"
+   ]
+  },
+  {
+   "n": 26,
+   "titulo": "Inspiración",
+   "pagina": 139,
+   "idea": "La inspiración no se agenda, pero los rituales le preparan el terreno.",
+   "pregunta": "¿Cuál fue tu ritual de trabajo este año?",
+   "mecanica": null,
+   "cuando": [
+    "habitos"
+   ]
+  },
+  {
+   "n": 27,
+   "titulo": "Hábitos",
+   "pagina": 145,
+   "idea": "Los horarios y hábitos fijos sostienen el trabajo cuando no hay ganas.",
+   "pregunta": "¿Qué hábito sostuviste todo el año?",
+   "mecanica": null,
+   "cuando": [
+    "habitos"
+   ]
+  },
+  {
+   "n": 28,
+   "titulo": "Semillas",
+   "pagina": 155,
+   "idea": "Juntar ideas sin juzgarlas ni comprometerse todavía.",
+   "pregunta": "¿Cuántas ideas guardaste sin juzgarlas?",
+   "mecanica": "Empezar una canción",
+   "cuando": []
+  },
+  {
+   "n": 29,
+   "titulo": "Experimentación",
+   "pagina": 161,
+   "idea": "Combinar y probar sin exigir coherencia todavía.",
+   "pregunta": "¿Qué probaste que no esperabas que funcionara?",
+   "mecanica": "La experimentación con dado",
+   "cuando": []
+  },
+  {
+   "n": 30,
+   "titulo": "Pruébalo todo",
+   "pagina": 169,
+   "idea": "Las ideas se juzgan haciéndolas, no imaginándolas.",
+   "pregunta": "¿Qué idea descartaste sin probarla?",
+   "mecanica": null,
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 31,
+   "titulo": "Construcción",
+   "pagina": 175,
+   "idea": "Dar forma al material elegido: más oficio que inspiración.",
+   "pregunta": "¿Qué parte del oficio te costó más este año?",
+   "mecanica": "La construcción",
+   "cuando": []
+  },
+  {
+   "n": 32,
+   "titulo": "Impulso",
+   "pagina": 181,
+   "idea": "Cuidar la inercia de un proyecto: retomarlo pronto lo mantiene vivo.",
+   "pregunta": "¿Qué canción dejaste enfriar?",
+   "mecanica": "El impulso",
+   "cuando": []
+  },
+  {
+   "n": 33,
+   "titulo": "Punto de vista",
+   "pagina": 189,
+   "idea": "Cambiar el ángulo desde donde miras una obra estancada.",
+   "pregunta": "¿Desde dónde no has mirado tu música?",
+   "mecanica": null,
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 34,
+   "titulo": "Romper la monotonía",
+   "pagina": 195,
+   "idea": "Ante el estancamiento, cambiar el método, el lugar o lo que está en juego.",
+   "pregunta": "¿Qué cambiaste cuando te estancaste?",
+   "mecanica": "El loop atascado",
+   "cuando": []
+  },
+  {
+   "n": 35,
+   "titulo": "Finalización",
+   "pagina": 203,
+   "idea": "Saber cuándo parar, recortar a lo esencial y aceptar que la perfección no llega.",
+   "pregunta": "¿Qué te costó soltar al terminar?",
+   "mecanica": "Terminar una canción",
+   "cuando": []
+  },
+  {
+   "n": 36,
+   "titulo": "La mentalidad de la abundancia",
+   "pagina": 213,
+   "idea": "No guardarse las mejores ideas para después: la energía creativa se renueva.",
+   "pregunta": "¿Qué idea estás guardando para «algún día»?",
+   "mecanica": "Las ideas guardadas pierden fuerza",
+   "cuando": []
+  },
+  {
+   "n": 37,
+   "titulo": "El experimentador y el finalizador",
+   "pagina": 217,
+   "idea": "Hay quien brilla explorando y quien brilla cerrando; la obra necesita las dos cosas.",
+   "pregunta": "¿Eres más de empezar o de terminar?",
+   "mecanica": "Tu rasgo creativo",
+   "cuando": []
+  },
+  {
+   "n": 38,
+   "titulo": "Reglas provisionales",
+   "pagina": 219,
+   "idea": "Ponerse restricciones temporales, como un juego, abre caminos.",
+   "pregunta": "¿Qué límite te inventaste y te sirvió?",
+   "mecanica": "Las cartas de restricción",
+   "cuando": [
+    "atasco"
+   ]
+  },
+  {
+   "n": 39,
+   "titulo": "Grandeza",
+   "pagina": 227,
+   "idea": "Apuntar alto sin que eso aplaste el trabajo de cada día.",
+   "pregunta": "¿Qué querías que fuera grande este año?",
+   "mecanica": null,
+   "cuando": [
+    "hitos"
+   ]
+  },
+  {
+   "n": 40,
+   "titulo": "Éxito",
+   "pagina": 231,
+   "idea": "El éxito de verdad es interno: haber hecho algo fiel a uno mismo.",
+   "pregunta": "Más allá de los números, ¿qué hiciste fiel a ti?",
+   "mecanica": null,
+   "cuando": [
+    "hitos"
+   ]
+  },
+  {
+   "n": 41,
+   "titulo": "Desapego conectado",
+   "pagina": 237,
+   "idea": "Entregarse a fondo sin aferrarse al resultado.",
+   "pregunta": "¿Qué resultado te costó soltar?",
+   "mecanica": null,
+   "cuando": [
+    "dejaste_pasar"
+   ]
+  },
+  {
+   "n": 42,
+   "titulo": "El arrebato",
+   "pagina": 239,
+   "idea": "El entusiasmo intenso sirve de brújula: señala hacia dónde ir.",
+   "pregunta": "¿Qué te entusiasmó tanto que perdiste la hora?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 43,
+   "titulo": "Punto de referencia",
+   "pagina": 245,
+   "idea": "Compararse con otros desvía; la referencia útil es la propia obra.",
+   "pregunta": "¿Con quién te comparaste este año?",
+   "mecanica": null,
+   "cuando": [
+    "oyentes"
+   ]
+  },
+  {
+   "n": 44,
+   "titulo": "Espíritu no competitivo",
+   "pagina": 247,
+   "idea": "El arte no es una carrera contra nadie: es mostrar quién eres hoy.",
+   "pregunta": "¿Qué harías si nadie llevara la cuenta de tus oyentes?",
+   "mecanica": null,
+   "cuando": [
+    "oyentes"
+   ]
+  },
+  {
+   "n": 45,
+   "titulo": "Esencia",
+   "pagina": 251,
+   "idea": "Reducir la obra a lo indispensable.",
+   "pregunta": "¿Qué le sobraba a tu última canción?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 46,
+   "titulo": "Apócrifos",
+   "pagina": 257,
+   "idea": "Las historias de origen de los artistas son en buena parte leyenda: no son receta.",
+   "pregunta": "¿Qué historia de otro artista te estás contando como receta?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 47,
+   "titulo": "Desconectar",
+   "pagina": 264,
+   "idea": "Plazos, métricas y opiniones ajenas tapan la voz propia; hay que bajarles el volumen.",
+   "pregunta": "¿Qué opinión ajena pesó demasiado este año?",
+   "mecanica": "Hacer una canción para ti",
+   "cuando": [
+    "oyentes"
+   ]
+  },
+  {
+   "n": 48,
+   "titulo": "Autoconsciencia",
+   "pagina": 267,
+   "idea": "Conocerse ayuda a ver qué filtros pones entre la idea y la obra.",
+   "pregunta": "¿Qué patrón tuyo viste este año?",
+   "mecanica": null,
+   "cuando": [
+    "patrones"
+   ]
+  },
+  {
+   "n": 49,
+   "titulo": "Delante de tus ojos",
+   "pagina": 273,
+   "idea": "Lo valioso suele estar a la vista.",
+   "pregunta": "¿Qué tenías delante y tardaste en ver?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 50,
+   "titulo": "Un susurro atemporal",
+   "pagina": 279,
+   "idea": "Algunas ideas parecen venir de fuera del tiempo.",
+   "pregunta": "¿Qué canción tuya podría haber existido hace 30 años?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 51,
+   "titulo": "Atención a las sorpresas",
+   "pagina": 283,
+   "idea": "Dejar que la obra sorprenda a su autor.",
+   "pregunta": "¿Qué error terminó siendo lo mejor de una canción?",
+   "mecanica": "Un fracaso se vuelve semilla",
+   "cuando": []
+  },
+  {
+   "n": 52,
+   "titulo": "Grandes esperanzas",
+   "pagina": 287,
+   "idea": "Soltar la idea de cómo «debería» salir algo deja descubrir más.",
+   "pregunta": "¿Qué esperabas de este año que no pasó?",
+   "mecanica": null,
+   "cuando": [
+    "dejaste_pasar"
+   ]
+  },
+  {
+   "n": 53,
+   "titulo": "Apertura",
+   "pagina": 293,
+   "idea": "Mantenerse abierto a lo que llega, aunque no calce con el plan.",
+   "pregunta": "¿Qué llegó este año que no estaba en tu plan?",
+   "mecanica": null,
+   "cuando": [
+    "gente_nueva"
+   ]
+  },
+  {
+   "n": 54,
+   "titulo": "Alrededor del rayo",
+   "pagina": 299,
+   "idea": "La revelación ocurre, pero se prepara con trabajo antes y después.",
+   "pregunta": "¿Qué momento de claridad tuviste, y qué trabajo lo preparó?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 55,
+   "titulo": "24/7",
+   "pagina": 305,
+   "idea": "Estar «en eso» todo el tiempo, atento como quien espera la ola.",
+   "pregunta": "¿En qué momentos del día te llegan las ideas?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 56,
+   "titulo": "Espontaneidad",
+   "pagina": 309,
+   "idea": "Los momentos especiales no se repiten: conviene registrarlos.",
+   "pregunta": "¿Grabaste las ideas cuando llegaron?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 57,
+   "titulo": "Cómo escoger",
+   "pagina": 315,
+   "idea": "Elegir entre versiones probándolas de verdad y confiando en la intuición.",
+   "pregunta": "¿Cómo elegiste entre dos versiones de algo?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 58,
+   "titulo": "Tonos y grados",
+   "pagina": 319,
+   "idea": "Las diferencias pequeñas importan.",
+   "pregunta": "¿Qué detalle mínimo cambió todo en una canción?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 59,
+   "titulo": "Consecuencias",
+   "pagina": 323,
+   "idea": "Crear con un fin externo fijado de antemano empobrece la obra; el sentido aparece al explorar.",
+   "pregunta": "¿Para quién hiciste música este año?",
+   "mecanica": "Desconectar",
+   "cuando": [
+    "dejaste_pasar"
+   ]
+  },
+  {
+   "n": 60,
+   "titulo": "Libertad",
+   "pagina": 327,
+   "idea": "Los métodos de otros nacieron de sus caminos: son experimentos posibles, no reglas.",
+   "pregunta": "¿Qué método ajeno adoptaste y cuál descartaste?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 61,
+   "titulo": "Los poseídos",
+   "pagina": 333,
+   "idea": "Algunos artistas trabajan como poseídos; no es el único camino.",
+   "pregunta": "¿Cuándo trabajaste sin poder parar?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 62,
+   "titulo": "Lo que te funcione mejor",
+   "pagina": 335,
+   "idea": "Quedarse con lo que sirva, aunque contradiga lo que funciona a otros.",
+   "pregunta": "¿Qué te funciona a ti y a nadie más?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 63,
+   "titulo": "Adaptación",
+   "pagina": 337,
+   "idea": "La visión nunca pasa intacta a la materia, y esa brecha es normal.",
+   "pregunta": "¿Qué canción quedó distinta de como la imaginaste?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 64,
+   "titulo": "Traducción",
+   "pagina": 341,
+   "idea": "Entre el yo inspirado y el artesano hay un choque que hay que aceptar.",
+   "pregunta": "¿Dónde se perdió algo entre la idea y la canción?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 65,
+   "titulo": "Tabula rasa",
+   "pagina": 345,
+   "idea": "Volver a mirar sin prejuicios.",
+   "pregunta": "¿Qué estilo escuchaste este año por primera vez?",
+   "mecanica": null,
+   "cuando": [
+    "estilo_nuevo"
+   ]
+  },
+  {
+   "n": 66,
+   "titulo": "Contexto",
+   "pagina": 349,
+   "idea": "El contexto cambia cómo se recibe una obra.",
+   "pregunta": "¿Dónde sonaría mejor tu música?",
+   "mecanica": null,
+   "cuando": [
+    "publicaste"
+   ]
+  },
+  {
+   "n": 67,
+   "titulo": "La energía",
+   "pagina": 353,
+   "idea": "La energía que transmite una pieza es el criterio para saber si funciona.",
+   "pregunta": "¿Cuál de tus canciones tiene más energía, y por qué?",
+   "mecanica": "La energía de cada canción",
+   "cuando": []
+  },
+  {
+   "n": 68,
+   "titulo": "Terminar para volver a empezar",
+   "pagina": 359,
+   "idea": "Cada obra es un paso hacia la siguiente; eso le quita presión a la perfección.",
+   "pregunta": "¿Qué aprendiste de tu última canción para la próxima?",
+   "mecanica": "Terminar una canción",
+   "cuando": []
+  },
+  {
+   "n": 69,
+   "titulo": "Juego",
+   "pagina": 363,
+   "idea": "El arte no tiene una forma correcta, y abordarlo como juego lo mejora.",
+   "pregunta": "¿Cuándo hiciste música jugando este año?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 70,
+   "titulo": "La adicción al arte",
+   "pagina": 369,
+   "idea": "Rodearse de una comunidad de gente que crea.",
+   "pregunta": "¿Quién de tu gente crea contigo?",
+   "mecanica": null,
+   "cuando": [
+    "gente_nueva"
+   ]
+  },
+  {
+   "n": 71,
+   "titulo": "El prisma del yo",
+   "pagina": 373,
+   "idea": "Cada persona descompone la luz a su manera.",
+   "pregunta": "¿Qué parte de tu música solo podría venir de ti?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 72,
+   "titulo": "Que así sea",
+   "pagina": 379,
+   "idea": "A veces lo mejor es dejar la obra como está.",
+   "pregunta": "¿Qué canción dejaste ir este año?",
+   "mecanica": "Soltar una canción",
+   "cuando": []
+  },
+  {
+   "n": 73,
+   "titulo": "Cooperación",
+   "pagina": 381,
+   "idea": "Trabajar con otros pide poner la obra por sobre el ego.",
+   "pregunta": "¿Cuándo pusiste la canción antes que tu idea?",
+   "mecanica": null,
+   "cuando": [
+    "peleas"
+   ]
+  },
+  {
+   "n": 74,
+   "titulo": "El dilema de la sinceridad",
+   "pagina": 389,
+   "idea": "Querer capturar «la verdad» exacta suele dar obras rígidas.",
+   "pregunta": "¿Qué canción te salió rígida por querer decirlo todo?",
+   "mecanica": null,
+   "cuando": [
+    "canciones"
+   ]
+  },
+  {
+   "n": 75,
+   "titulo": "El guardián",
+   "pagina": 395,
+   "idea": "El artista decide qué deja pasar y qué no.",
+   "pregunta": "¿Qué decidiste no publicar?",
+   "mecanica": null,
+   "cuando": [
+    "publicaste"
+   ]
+  },
+  {
+   "n": 76,
+   "titulo": "¿Por qué creamos arte?",
+   "pagina": 401,
+   "idea": "Se crea para expresarse y conectar con algo mayor, no por comercio.",
+   "pregunta": "¿Por qué haces música, hoy?",
+   "mecanica": null,
+   "cuando": [
+    "siempre"
+   ]
+  },
+  {
+   "n": 77,
+   "titulo": "Armonía",
+   "pagina": 407,
+   "idea": "Buscar equilibrio entre la obra, la vida y la gente.",
+   "pregunta": "¿Qué se desequilibró este año entre tu música y tu vida?",
+   "mecanica": null,
+   "cuando": [
+    "vida"
+   ]
+  },
+  {
+   "n": 78,
+   "titulo": "Lo que nos contamos",
+   "pagina": 413,
+   "idea": "Las historias que nos contamos sobre nosotros moldean lo que creemos posible.",
+   "pregunta": "¿Qué historia sobre ti cambió este año?",
+   "mecanica": null,
+   "cuando": [
+    "patrones"
+   ]
+  }
+ ]
+}

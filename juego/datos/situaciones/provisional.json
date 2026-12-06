@@ -1,0 +1,934 @@
+{
+  "nombre": "Catálogo provisional (H1 + etapas)",
+  "ficticio": true,
+  "provisional": true,
+  "situaciones": [
+    {
+      "id": "acreditacion",
+      "persona": {
+        "nombre": "Paula Henríquez",
+        "rol": "tu jefa"
+      },
+      "texto": "Sala de profesores, media mañana, con el sampler en la mochila porque pensabas quedarte un rato después de clases. Paula se sienta al frente: se viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar la mezcla de un tema.",
+      "peso": 2,
+      "repetible": true,
+      "opciones": [
+        {
+          "id": "quedarse",
+          "texto": "Te quedas hasta tarde en el trabajo y dejas la música este mes",
+          "prob": 80,
+          "habilidad": null,
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "trabajo": 1
+          },
+          "fracaso": {
+            "trabajo": -1
+          }
+        },
+        {
+          "id": "repartir",
+          "texto": "Cumples justo en el trabajo y produces de noche",
+          "prob": 55,
+          "habilidad": "sonido",
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "trabajo": 1,
+            "motivacion": 1
+          },
+          "fracaso": {
+            "trabajo": -1
+          }
+        },
+        {
+          "id": "dias",
+          "texto": "Pides dos días administrativos para terminar el tema",
+          "prob": 50,
+          "habilidad": "sonido",
+          "exito": {
+            "motivacion": 1,
+            "salud": 1
+          },
+          "fracaso": {
+            "trabajo": -1
+          }
+        },
+        {
+          "id": "taller",
+          "texto": "Le propones un taller de producción musical para la gente de tu trabajo",
+          "prob": 40,
+          "habilidad": "produccion",
+          "exito": {
+            "trabajo": 1,
+            "credibilidad": 1,
+            "contactos": 1
+          },
+          "fracaso": {
+            "trabajo": -1
+          }
+        }
+      ],
+      "escena": "escena_32"
+    },
+    {
+      "id": "amigo_letra",
+      "persona": {
+        "nombre": "Schair",
+        "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
+        "id": "amigo_concepcion"
+      },
+      "texto": "Volviendo a la casa, con un audífono puesto. Es un audio de Schair, desde Concepción: una letra nueva, leída despacio, con el ruido de su cocina detrás. Le gusta. Pero dice lo de siempre: nada de fechas ni compromisos, «cuando salga, sale».",
+      "repetible": true,
+      "opciones": [
+        {
+          "id": "hobby",
+          "texto": "Lo produces igual, sin fecha, como siempre",
+          "prob": 75,
+          "habilidad": "sonido",
+          "exito": {
+            "vinculos": 1,
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
+        },
+        {
+          "id": "plan",
+          "texto": "Le propones un plan: un single cada trimestre",
+          "prob": 30,
+          "habilidad": "sonido",
+          "exito": {
+            "credibilidad": 1,
+            "motivacion": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          },
+          "hitos": {
+            "exito": [
+              "colaborador"
+            ]
+          },
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
+        },
+        {
+          "id": "otra_voz",
+          "texto": "Le cuentas que vas a buscar otra voz para tus temas",
+          "prob": 50,
+          "habilidad": null,
+          "costo": {
+            "vinculos": -1
+          },
+          "exito": {
+            "contactos": 1,
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          }
+        },
+        {
+          "id": "instrumental",
+          "texto": "Haces una versión instrumental tuya, sin voz",
+          "prob": 60,
+          "habilidad": "produccion",
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
+        }
+      ],
+      "escena": "escena_34"
+    },
+    {
+      "id": "playlist_pagada",
+      "persona": {
+        "nombre": "\"Equipo PlaylistBoost\"",
+        "institucion": true,
+        "rol": "correo de una empresa de promoción"
+      },
+      "texto": "Noche en la pieza, el notebook abierto para subir una maqueta. Antes de cerrar el correo aparece uno nuevo: «Equipo PlaylistBoost» te ofrece diez mil oyentes garantizados en treinta días por ciento veinte dólares. Tiene faltas de ortografía y ninguna dirección.",
+      "opciones": [
+        {
+          "id": "pagar",
+          "texto": "Pagas: necesitas que alguien te escuche",
+          "prob": 20,
+          "habilidad": null,
+          "costo": {
+            "caja": -1
+          },
+          "exito": {},
+          "fracaso": {
+            "credibilidad": -2
+          },
+          "consecuencia": "Las reproducciones artificiales no traen oyentes reales y pueden hacer que retiren tu música."
+        },
+        {
+          "id": "investigar",
+          "texto": "Investigas la empresa antes de responder",
+          "prob": 70,
+          "habilidad": "difusion",
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "editoriales",
+          "texto": "Lo ignoras y postulas tu tema a playlists editoriales, que son gratis",
+          "prob": 35,
+          "habilidad": "difusion",
+          "exito": {},
+          "fracaso": {},
+          "cantidades": {
+            "oyentes": 5
+          }
+        },
+        {
+          "id": "preguntar",
+          "texto": "Preguntas en un grupo de músicos si alguien los conoce",
+          "prob": 65,
+          "habilidad": "difusion",
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        }
+      ],
+      "escena": "escena_50"
+    },
+    {
+      "id": "telonero",
+      "persona": {
+        "nombre": "Jonathan Barrientos",
+        "rol": "programador de un bar con música en vivo en Punta Arenas",
+        "id": "ignacio"
+      },
+      "texto": "Terminal del ferry, el viento doblándote la chaqueta, mirando el horario de los cruces. Jonathan, que programa un bar con música en vivo en Punta Arenas, te escribió: le llegó tu tema por un conocido y te ofrece abrir un viernes. Treinta minutos, sin pago, solo consumo. Y el cruce corre por tu cuenta.",
+      "condiciones": [
+        {
+          "variable": "contactos",
+          "min": 2
+        }
+      ],
+      "opciones": [
+        {
+          "id": "pista",
+          "texto": "Aceptas y tocas sobre pistas con {secuenciar}",
+          "prob": 55,
+          "habilidad": "directo",
+          "costo": {
+            "caja": -1,
+            "salud": -1
+          },
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 5
+          },
+          "pide": "secuenciar"
+        },
+        {
+          "id": "en_vivo",
+          "texto": "Aceptas y ensayas para tocar todo en vivo con teclado",
+          "prob": 35,
+          "habilidad": "teclado",
+          "costo": {
+            "caja": -1,
+            "salud": -1
+          },
+          "exito": {
+            "contactos": 1,
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 8
+          }
+        },
+        {
+          "id": "reprogramar",
+          "texto": "Le pides otra fecha, para cuando estés listo",
+          "prob": 50,
+          "habilidad": null,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {
+            "contactos": -1
+          }
+        },
+        {
+          "id": "rechazar",
+          "texto": "Rechazas: no es el momento",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {
+            "contactos": -1
+          }
+        }
+      ],
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "escena": "escena_68"
+    },
+    {
+      "id": "deuda_banco",
+      "persona": {
+        "nombre": "Carolina Soto",
+        "rol": "ejecutiva de tu banco"
+      },
+      "texto": "Fin de mes. El bajo con una cuerda cortada que no has repuesto y la billetera con lo justo. Suena el teléfono: Carolina, del banco. Te ofrece juntar todas las deudas en un solo crédito, con una cuota más baja y más años por delante.",
+      "condiciones": [
+        {
+          "variable": "caja",
+          "max": 5
+        }
+      ],
+      "repetible": true,
+      "opciones": [
+        {
+          "id": "consolidar",
+          "texto": "Consolidas: cuota más baja, más años pagando",
+          "prob": 70,
+          "habilidad": null,
+          "exito": {
+            "caja": 1
+          },
+          "fracaso": {
+            "caja": -1
+          },
+          "consecuencia": "Pagas más intereses en total."
+        },
+        {
+          "id": "credito_equipo",
+          "texto": "Pides además un crédito para comprar equipo",
+          "prob": 60,
+          "habilidad": null,
+          "costo": {
+            "caja": -1
+          },
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {
+            "caja": -1
+          }
+        },
+        {
+          "id": "plan_agresivo",
+          "texto": "Rechazas y armas un plan de pago agresivo, sin gastar en música",
+          "prob": 55,
+          "habilidad": null,
+          "costo": {
+            "motivacion": -1
+          },
+          "exito": {
+            "caja": 2
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "nada",
+          "texto": "No haces nada por ahora",
+          "prob": 80,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {
+            "caja": -1
+          }
+        }
+      ],
+      "escena": "escena_31"
+    },
+    {
+      "id": "control_salud",
+      "persona": {
+        "nombre": "Dr. Felipe Muñoz",
+        "rol": "médico del CESFAM"
+      },
+      "texto": "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el doctor Muñoz revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
+      "condiciones": [
+        {
+          "variable": "salud",
+          "max": 6
+        }
+      ],
+      "repetible": true,
+      "opciones": [
+        {
+          "id": "caminar",
+          "texto": "Caminas 30 minutos diarios por la costanera",
+          "prob": 55,
+          "habilidad": null,
+          "exito": {
+            "salud": 2
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "gimnasio",
+          "texto": "Te inscribes en un gimnasio y pagas tres meses",
+          "prob": 45,
+          "habilidad": null,
+          "costo": {
+            "caja": -1
+          },
+          "exito": {
+            "salud": 2,
+            "motivacion": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "postergar",
+          "texto": "Lo dejas para después del próximo lanzamiento",
+          "prob": 70,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {
+            "salud": -1
+          }
+        },
+        {
+          "id": "dormir",
+          "texto": "Cambias el trasnoche por dormir y produces de mañana",
+          "prob": 50,
+          "habilidad": null,
+          "exito": {
+            "salud": 1,
+            "motivacion": 1
+          },
+          "fracaso": {}
+        }
+      ],
+      "escena": "escena_40"
+    },
+    {
+      "id": "clases_teclado",
+      "persona": {
+        "nombre": "Javiera Contreras",
+        "rol": "profesora de piano online"
+      },
+      "texto": "Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda que no te sale. En el teléfono aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero, una vez por semana. Alguien que sabe más, al otro lado de la pantalla.",
+      "opciones": [
+        {
+          "id": "pagar_clases",
+          "texto": "Tomas clases semanales pagadas",
+          "prob": 70,
+          "costo": {
+            "caja": -1
+          },
+          "habilidad": "teclado",
+          "exito": {
+            "credibilidad": 1,
+            "motivacion": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "youtube",
+          "texto": "Aprendes con videos gratis, tres veces por semana",
+          "prob": 45,
+          "habilidad": "teclado",
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "solo_tus_temas",
+          "texto": "Aprendes solo los acordes de tus propios temas",
+          "prob": 75,
+          "habilidad": "teclado",
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "postergar_clases",
+          "texto": "Lo postergas: ahora no tienes cabeza",
+          "prob": 85,
+          "habilidad": null,
+          "exito": {
+            "salud": 1
+          },
+          "fracaso": {}
+        }
+      ],
+      "escena": "escena_16"
+    },
+    {
+      "id": "carrete",
+      "persona": {
+        "nombre": "Jaime Mansilla",
+        "rol": "amigo de Porvenir",
+        "id": "nicolas"
+      },
+      "texto": "Sales de clases y Jaime te escribe: asado el viernes en su casa, con los de siempre. Hace semanas que no los ves. Tenías el fin de semana reservado para cerrar la mezcla de un tema, y lo sabes.",
+      "repetible": true,
+      "opciones": [
+        {
+          "id": "ir_temprano",
+          "texto": "Vas y vuelves temprano",
+          "prob": 60,
+          "habilidad": null,
+          "exito": {
+            "vinculos": 1
+          },
+          "fracaso": {
+            "salud": -1
+          }
+        },
+        {
+          "id": "quedarse_tema",
+          "texto": "Te quedas en casa terminando el tema",
+          "prob": 65,
+          "habilidad": "produccion",
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          }
+        },
+        {
+          "id": "invitarlo",
+          "texto": "Lo invitas a escuchar el tema en tu casa",
+          "prob": 50,
+          "habilidad": "difusion",
+          "exito": {
+            "vinculos": 1,
+            "motivacion": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "ir_tarde",
+          "texto": "Vas y te quedas hasta tarde",
+          "prob": 80,
+          "habilidad": null,
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "vinculos": 2
+          },
+          "fracaso": {
+            "salud": -1
+          }
+        }
+      ],
+      "escena": "escena_38"
+    },
+    {
+      "id": "radio",
+      "persona": {
+        "nombre": "Benjamin Gallardo",
+        "rol": "locutor de una radio comunitaria de Punta Arenas"
+      },
+      "texto": "Imagínate la cabina: audífonos puestos, una locutora al frente y tu tema sonando en vivo para quien ande con la radio encendida. Benjamín, de una radio comunitaria de Punta Arenas, tiene un programa de música local y te escribe por Instagram: busca artistas nuevos de la región.",
+      "opciones": [
+        {
+          "id": "mandar_tema",
+          "texto": "Le mandas tu tema más pulido",
+          "prob": 45,
+          "habilidad": "mezcla",
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 5
+          }
+        },
+        {
+          "id": "entrevista",
+          "texto": "Cruzas a Punta Arenas para una entrevista en vivo",
+          "prob": 50,
+          "costo": {
+            "caja": -1
+          },
+          "habilidad": "directo",
+          "exito": {
+            "contactos": 1,
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 8
+          }
+        },
+        {
+          "id": "contactos_radio",
+          "texto": "Le pides contactos de otros músicos de la región",
+          "prob": 60,
+          "habilidad": "difusion",
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no_responder",
+          "texto": "Te da vergüenza y no respondes",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {
+            "contactos": -1
+          }
+        }
+      ],
+      "condiciones": [],
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "escena": "escena_64"
+    },
+    {
+      "id": "microfono_abierto",
+      "persona": {
+        "nombre": "Molly",
+        "rol": "profesora de música en Porvenir, organiza un micrófono abierto"
+      },
+      "texto": "Centro cultural de Porvenir, una vez al mes: unas veinte sillas, casi todos conocidos, un micrófono y cinco minutos por persona. Molly, que lo organiza, te ve mirando desde la puerta y te pregunta si esta vez te anotas.",
+      "peso": 3,
+      "repetible": true,
+      "condiciones": [],
+      "opciones": [
+        {
+          "id": "tocar_pista",
+          "texto": "Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}",
+          "prob": 60,
+          "habilidad": "directo",
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
+          },
+          "pide": "secuenciar"
+        },
+        {
+          "id": "tocar_acordes",
+          "texto": "Tocas una versión simple, tres acordes en el teclado, sin pista",
+          "prob": 45,
+          "habilidad": "teclado",
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
+          }
+        },
+        {
+          "id": "ir_mirar",
+          "texto": "Vas solo a mirar y conversar con los que tocan",
+          "prob": 80,
+          "habilidad": "difusion",
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no_ir",
+          "texto": "No vas: hace frío y mañana trabajas",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {
+            "salud": 1
+          },
+          "fracaso": {}
+        }
+      ],
+      "etapaMax": 1,
+      "escena": "escena_55"
+    },
+    {
+      "id": "mostrar_tema",
+      "persona": {
+        "nombre": "Eli Aguilar",
+        "rol": "colega del trabajo que escucha mucha música"
+      },
+      "texto": "Hora de almuerzo en el trabajo, cada uno con un audífono. Eli, que escucha de todo, te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.",
+      "repetible": true,
+      "condiciones": [],
+      "opciones": [
+        {
+          "id": "mostrarlo",
+          "texto": "Le muestras el tema y le pides una opinión honesta",
+          "prob": 65,
+          "habilidad": "sonido",
+          "exito": {
+            "motivacion": 1,
+            "vinculos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "mostrar_y_pedir",
+          "texto": "Se lo muestras y le pides que lo comparta con conocidos",
+          "prob": 40,
+          "habilidad": "difusion",
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "critica_externa"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 2
+          }
+        },
+        {
+          "id": "guardarlo",
+          "texto": "Le dices que todavía no está listo",
+          "prob": 85,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        },
+        {
+          "id": "foro",
+          "texto": "Mejor lo subes a un foro de productores para recibir críticas de desconocidos",
+          "prob": 50,
+          "habilidad": "produccion",
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "critica_externa"
+            ]
+          }
+        }
+      ],
+      "etapaMax": 0,
+      "escena": "escena_34"
+    },
+    {
+      "id": "subir_tema",
+      "persona": {
+        "nombre": "Tu propio computador",
+        "institucion": true,
+        "rol": "una carpeta con cinco maquetas"
+      },
+      "texto": "Noche en la pieza, los audífonos puestos, los ojos cerrados escuchando la mezcla final por quinta vez. En la carpeta hay cinco maquetas que nadie ha escuchado. Subir una cuesta poco. Decidir cuál está terminada, no.",
+      "repetible": true,
+      "condiciones": [],
+      "opciones": [
+        {
+          "id": "bandcamp",
+          "texto": "Subes una maqueta a Bandcamp o SoundCloud tal cual está",
+          "prob": 75,
+          "habilidad": "difusion",
+          "exito": {},
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "consecuencia": "Lo que subes queda ahí; una maqueta floja también habla de ti.",
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 3
+          }
+        },
+        {
+          "id": "terminar_uno",
+          "texto": "Dedicas el trimestre a terminar y mezclar bien un solo tema",
+          "prob": 55,
+          "habilidad": "mezcla",
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "credibilidad": 1,
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          }
+        },
+        {
+          "id": "distribuidora",
+          "texto": "Pagas una distribuidora para tenerlo en Spotify y las demás plataformas",
+          "prob": 60,
+          "habilidad": "difusion",
+          "costo": {
+            "caja": -1
+          },
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {},
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 5
+          }
+        },
+        {
+          "id": "seguir_guardando",
+          "texto": "Sigues puliendo en privado",
+          "prob": 85,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        }
+      ],
+      "etapaMax": 1,
+      "escena": "escena_22"
+    },
+    {
+      "id": "aniversario_instituto",
+      "persona": {
+        "nombre": "Eli Aguilar",
+        "rol": "colega del trabajo, organiza el aniversario"
+      },
+      "texto": "Pasillo del trabajo, un cartel del aniversario recién pegado. Eli lo está organizando y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",
+      "condiciones": [],
+      "opciones": [
+        {
+          "id": "dj_set",
+          "texto": "Armas un set con tus temas y otros, con {secuenciar} y {teclas}",
+          "prob": 65,
+          "habilidad": "produccion",
+          "costo": {
+            "salud": -1
+          },
+          "exito": {
+            "trabajo": 1,
+            "vinculos": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 3
+          },
+          "pide": "en_vivo"
+        },
+        {
+          "id": "un_tema",
+          "texto": "Tocas solo un tema tuyo, corto",
+          "prob": 55,
+          "habilidad": "directo",
+          "exito": {
+            "trabajo": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 3
+          }
+        },
+        {
+          "id": "sonido",
+          "texto": "Te ofreces a hacer el sonido, no a tocar",
+          "prob": 80,
+          "habilidad": "mezcla",
+          "exito": {
+            "trabajo": 1,
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "decir_no",
+          "texto": "Dices que no: prefieres no mezclar el trabajo con la música",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        }
+      ],
+      "etapaMax": 1,
+      "escena": "escena_32"
+    }
+  ]
+}

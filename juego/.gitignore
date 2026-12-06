@@ -1,0 +1,15 @@
+node_modules/
+*.sqlite
+partidas/
+.DS_Store
+# Perfiles reales de personas: quedan solo en el computador de cada uno.
+config/perfiles/*.local.json
+# Tus citas textuales de libros (DISENO_CREAR.md §1): solo en tu computador.
+config/citas.local.json
+# Tu música para las escenas (arte/musica/README.md): queda en tu computador salvo que decidas subirla.
+arte/musica/*
+!arte/musica/README.md
+# Compilado de Twine y formato descargado.
+twine/build/
+twine/denavi-prototipo/denavi-life.twee
+twine/formatos/

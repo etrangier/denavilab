@@ -1,0 +1,82 @@
+:: Lugares [hub]
+Sampledelia: a dónde sales a buscar discos y dónde grabas afuera. En cada pasaje se edita el nombre (`nombre:`) y el texto
+que se lee al volver; horas, pesos y estilos siguen en datos/sampledelia/lugares.json.
+
+''Buscar discos''
+* [[lugar_tienda_vinilos]]
+* [[lugar_feria]]
+* [[lugar_caja_regalada]]
+* [[lugar_tu_gente]]
+
+''Grabar afuera''
+* [[lugar_costanera]]
+* [[lugar_ferry]]
+* [[lugar_micro]]
+* [[lugar_lluvia_zinc]]
+* [[lugar_conversacion]]
+
+[[Inicio]]
+
+:: lugar_tienda_vinilos [lugar buscar]
+nombre: una tienda de vinilos en Punta Arenas
+/* 10 h, $15.000, 2 discos, comercial, estilos: Folclor, Bandas sonoras, Cumbia, Música docta */
+Cruzas en el ferry y te pasas la tarde revisando cajas: folclor, bandas sonoras, discos de radio que nadie quiso.
+
+/* [[Lugares]] */
+
+:: lugar_feria [lugar buscar]
+nombre: la feria del domingo
+/* 5 h, $4.000, 2 discos, comercial, estilos: Cumbia, Folclor, Bolero, Rock chileno */
+Entre ropa usada y herramientas, una caja de discos rayados a mil pesos. El vendedor te deja escuchar con el oído pegado a la funda.
+
+/* [[Lugares]] */
+
+:: lugar_caja_regalada [lugar buscar]
+nombre: una caja que te regalaron
+/* 2 h, 3 discos, estilos: Grabaciones caseras, Música de iglesia, Radio local, Folclor */
+Alguien limpió la bodega y te dejó una caja: cassettes de radio, un disco de iglesia, grabaciones caseras sin etiqueta.
+
+/* [[Lugares]] */
+
+:: lugar_tu_gente [lugar buscar]
+nombre: los discos de tu gente
+/* 3 h, 1 discos, prestado, estilos: Folclor, Bolero, Grabaciones caseras */
+Le pides a alguien cercano los discos o cassettes de su familia. Te los presta con una historia por cada uno.
+
+/* [[Lugares]] */
+
+:: lugar_costanera [lugar grabar]
+nombre: la costanera con viento
+/* 3 h, estilos: Ambient, Experimental */
+El viento tapa todo y a la vez lo ordena: gaviotas, un motor lejos, tu propia respiración en el micrófono.
+
+/* [[Lugares]] */
+
+:: lugar_ferry [lugar grabar]
+nombre: el ferry
+/* 3 h, estilos: Ambient, Experimental */
+Motor grave, cadenas, la radio del puente. Veinte minutos de cruce que suenan a una canción entera.
+
+/* [[Lugares]] */
+
+:: lugar_micro [lugar grabar]
+nombre: la micro
+/* 2 h, estilos: Cumbia, Experimental */
+Frenos, monedas, la cumbia del chofer y un timbre que suena en Si. Grabas disimulando con el celular.
+
+/* [[Lugares]] */
+
+:: lugar_lluvia_zinc [lugar grabar]
+nombre: la lluvia en el techo de zinc
+/* 2 h, estilos: Ambient */
+Dejas el micrófono en la ventana y te acuestas a escuchar. A la media hora cambia el ritmo.
+
+/* [[Lugares]] */
+
+:: lugar_conversacion [lugar grabar]
+nombre: una conversación, con permiso
+/* 3 h, prestado, estilos: Ambient, Experimental */
+Le pides a alguien que te cuente algo mientras grabas. Las pausas valen más que las palabras.
+
+/* [[Lugares]] */
+

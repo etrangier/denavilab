@@ -1,0 +1,6 @@
+{
+  "_nota": "Copia este archivo como config/citas.local.json (ignorado por git) y anota, de tu propio ejemplar, una cita breve por área de El acto de crear (Rubin, 2023), con el número de área como clave. El juego la muestra junto a la reflexión y en el Cuaderno. No subas citas al repo: es público.",
+  "rubin": {
+    "28": "(tu cita del área Semillas, p. 155)"
+  }
+}

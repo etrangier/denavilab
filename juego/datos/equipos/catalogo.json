@@ -1,0 +1,200 @@
+{
+ "_nota": "Catálogo de equipos para comprar y vender (DISENO_SETUP.md §4). Equipos genéricos; los precios son valores de juego en pesos chilenos, marcados sin_verificar hasta tener precios de tiendas con fuente y fecha (decisión 4 del dueño).",
+ "precios": "sin_verificar",
+ "equipos": [
+  {
+   "id": "audifonos",
+   "nombre": "Audífonos de estudio",
+   "tipo": "otro",
+   "capacidades": [
+    "monitorear"
+   ],
+   "precioNuevo": 60000,
+   "precioUsado": 35000,
+   "descripcion": "Cerrados, respuesta plana: para mezclar sin molestar a nadie."
+  },
+  {
+   "id": "monitores",
+   "nombre": "Par de monitores de estudio",
+   "tipo": "otro",
+   "capacidades": [
+    "monitorear"
+   ],
+   "precioNuevo": 250000,
+   "precioUsado": 150000,
+   "descripcion": "Mezclar en parlantes muestra lo que los audífonos esconden."
+  },
+  {
+   "id": "interfaz",
+   "nombre": "Interfaz de audio de 2 entradas",
+   "tipo": "otro",
+   "capacidades": [
+    "grabar"
+   ],
+   "precioNuevo": 120000,
+   "precioUsado": 70000,
+   "descripcion": "Graba voz, bajo y sintes al computador con buena señal."
+  },
+  {
+   "id": "microfono",
+   "nombre": "Micrófono dinámico",
+   "tipo": "otro",
+   "capacidades": [
+    "grabar"
+   ],
+   "precioNuevo": 80000,
+   "precioUsado": 45000,
+   "descripcion": "Para voz y amplificadores; perdona las salas sin tratar."
+  },
+  {
+   "id": "sampler",
+   "nombre": "Sampler con secuenciador",
+   "tipo": "sampler",
+   "capacidades": [
+    "samplear",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "precioNuevo": 280000,
+   "precioUsado": 180000,
+   "descripcion": "Samplear y secuenciar en un aparato."
+  },
+  {
+   "id": "caja_ritmos",
+   "nombre": "Caja de ritmos",
+   "tipo": "bateria",
+   "capacidades": [
+    "secuenciar",
+    "en_vivo"
+   ],
+   "precioNuevo": 250000,
+   "precioUsado": 150000,
+   "descripcion": "Baterías programadas por pasos o tocadas en pads."
+  },
+  {
+   "id": "sinte_bajo",
+   "nombre": "Sintetizador de bajo",
+   "tipo": "sintetizador",
+   "capacidades": [
+    "sintetizar",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "precioNuevo": 150000,
+   "precioUsado": 90000,
+   "descripcion": "Un monofónico analógico para bajos y líneas."
+  },
+  {
+   "id": "sinte_poli",
+   "nombre": "Sintetizador polifónico",
+   "tipo": "sintetizador",
+   "capacidades": [
+    "sintetizar",
+    "teclas",
+    "en_vivo"
+   ],
+   "precioNuevo": 550000,
+   "precioUsado": 350000,
+   "descripcion": "Acordes y pads con un teclado propio."
+  },
+  {
+   "id": "controlador",
+   "nombre": "Teclado controlador MIDI",
+   "tipo": "controlador",
+   "capacidades": [
+    "teclas",
+    "secuenciar"
+   ],
+   "precioNuevo": 140000,
+   "precioUsado": 80000,
+   "descripcion": "Teclas y pads para el DAW; no suena solo."
+  },
+  {
+   "id": "piano_digital",
+   "nombre": "Piano digital de 88 teclas",
+   "tipo": "teclado",
+   "capacidades": [
+    "teclas",
+    "en_vivo"
+   ],
+   "precioNuevo": 450000,
+   "precioUsado": 280000,
+   "descripcion": "Teclas pesadas: para estudiar en serio."
+  },
+  {
+   "id": "bajo",
+   "nombre": "Bajo eléctrico",
+   "tipo": "cuerdas",
+   "capacidades": [
+    "cuerdas",
+    "en_vivo"
+   ],
+   "precioNuevo": 180000,
+   "precioUsado": 100000,
+   "descripcion": "Cuatro cuerdas y un amplificador pequeño."
+  },
+  {
+   "id": "guitarra",
+   "nombre": "Guitarra eléctrica",
+   "tipo": "cuerdas",
+   "capacidades": [
+    "cuerdas",
+    "en_vivo"
+   ],
+   "precioNuevo": 200000,
+   "precioUsado": 110000,
+   "descripcion": "Acordes y riffs; pide amplificador o interfaz."
+  },
+  {
+   "id": "ukelele",
+   "nombre": "Ukelele",
+   "tipo": "cuerdas",
+   "capacidades": [
+    "cuerdas"
+   ],
+   "precioNuevo": 40000,
+   "precioUsado": 20000,
+   "descripcion": "Acordes en cualquier parte; viaja contigo."
+  },
+  {
+   "id": "consola",
+   "nombre": "Consola de mezcla pequeña",
+   "tipo": "consola",
+   "capacidades": [
+    "mezclar",
+    "en_vivo"
+   ],
+   "precioNuevo": 120000,
+   "precioUsado": 70000,
+   "descripcion": "Junta varias fuentes en vivo."
+  },
+  {
+   "id": "consola_usb",
+   "nombre": "Consola de mezcla con USB",
+   "tipo": "consola",
+   "capacidades": [
+    "mezclar",
+    "grabar",
+    "en_vivo"
+   ],
+   "precioNuevo": 180000,
+   "precioUsado": 100000,
+   "descripcion": "Como la anterior, y además graba al computador."
+  },
+  {
+   "id": "daw",
+   "nombre": "Software de producción (DAW)",
+   "tipo": "software",
+   "capacidades": [
+    "grabar",
+    "mezclar",
+    "secuenciar",
+    "sintetizar",
+    "samplear"
+   ],
+   "precioNuevo": 200000,
+   "precioUsado": 200000,
+   "descripcion": "El estudio completo en el computador. No se vende usado."
+  }
+ ]
+}

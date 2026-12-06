@@ -37,6 +37,11 @@ Sirven `site/` en el puerto 4173 y prueban en Chromium (`tests/taller.spec.js`):
 3. `.github/workflows/publicar.yml` corre las pruebas. Si pasan, sube `site/` a Neocities (secreto `NEOCITIES_API_TOKEN`) y deja en GitHub Pages sólo una redirección a Neocities (`tools/pages-redirect/`), que antes ofrece descargar las maquetas guardadas en esa dirección.
 
 En un pull request sólo corren las pruebas; publicar, sólo desde `main`.
+- **life** (`site/life/`): el prototipo jugable de Denavi: Life (`juego/`). No se edita a mano: se regenera con
+  `npm run twine:sitio` dentro de `juego/` (index.html con el motor pegado, ilustraciones y fuentes; la música queda
+  fuera) y se commitea el resultado para que el workflow lo suba junto con el resto del sitio. La prueba
+  «life: el prototipo carga…» de `tests/taller.spec.js` lo revisa.
+
 - Neocities va con `cleanup: false`: un archivo borrado de `site/` sigue vivo allá y hay que quitarlo a mano.
 - **Caché:** las páginas piden `estilo.css?v=…` y `acceso.js?v=…`. Si cambias alguno, sube la versión en `index.html`, `guia.html`, `archivo.html` y `estadisticas.html`.
 
@@ -87,3 +92,7 @@ Capturador de sonidos para sampling: graba con el micrófono, guarda por carpeta
 ## Licencia
 
 DenaviLab: Sounds es de uso libre y gratuito (también para publicar música propia), pero el código, el nombre y el diseño son de Rolando Chaparro Gehren y no se pueden copiar, vender ni redistribuir sin permiso. El texto completo está en [LICENSE](LICENSE) y dentro de la app, en Inicio → Licencia de uso.
+
+## `juego/`: simulador "entrar a la música"
+
+Un juego de consola, separado del sitio: no está en `site/`, así que no se publica. Ver `juego/README.md`, el diseño en `juego/DISENO.md` y el contexto para retomarlo en `juego/CLAUDE.md`.

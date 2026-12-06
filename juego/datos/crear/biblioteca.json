@@ -1,0 +1,122 @@
+{
+ "_nota": "Biblioteca del músico (DISENO_CREAR.md, parte D). Ideas en palabras propias; leer los originales es el aprendizaje de verdad.",
+ "obras": [
+  {
+   "autor": "Rick Rubin",
+   "anio": 2023,
+   "titulo": "El acto de crear: Una manera de ser",
+   "edicion": "Diana (Planeta), trad. Victoria Simó Perales. Original: The Creative Act, Penguin Press",
+   "enlace": "https://www.planetadelibros.com/libro-el-acto-de-crear/383698",
+   "idea": "Crear es una manera de prestar atención; la obra pasa por semillas, experimentación, construcción y finalización.",
+   "enElJuego": "Las fases de tus canciones, la vasija, las dos dudas, las reglas provisionales, desconectar y las reflexiones del Cuaderno"
+  },
+  {
+   "autor": "Dennis DeSantis",
+   "anio": 2015,
+   "titulo": "Making Music: 74 Creative Strategies for Electronic Music Producers",
+   "edicion": "Ableton AG (capítulos seleccionados gratis en el sitio oficial)",
+   "enlace": "https://makingmusic.ableton.com/",
+   "idea": "Los problemas de un productor son de empezar, de desarrollar y de terminar, y cada uno tiene estrategias concretas.",
+   "enElJuego": "El loop atascado y las cartas de productor del mazo"
+  },
+  {
+   "autor": "Brian Eno y Peter Schmidt",
+   "anio": 1975,
+   "titulo": "Oblique Strategies",
+   "edicion": "Mazo de cartas (tienda oficial de Eno)",
+   "enlace": "https://www.enoshop.co.uk/product/oblique-strategies",
+   "idea": "Una instrucción lateral al azar puede destrabar una sesión.",
+   "enElJuego": "Solo el formato del mazo de desbloqueo; las cartas del juego son propias"
+  },
+  {
+   "autor": "Stephen Nachmanovitch",
+   "anio": 1990,
+   "titulo": "Free Play: Improvisation in Life and Art",
+   "edicion": "Tarcher/Putnam",
+   "enlace": "https://www.penguinrandomhouse.com/books/349583/free-play-by-stephen-nachmanovitch/",
+   "idea": "Los límites y los errores son material de la improvisación.",
+   "enElJuego": "Las restricciones del mazo y el error que se vuelve semilla"
+  },
+  {
+   "autor": "Barry Green y W. Timothy Gallwey",
+   "anio": 1986,
+   "titulo": "The Inner Game of Music",
+   "edicion": "Doubleday; hoy GIA Publications",
+   "enlace": "https://www.giamusic.com/resource/inner-game-of-music-book-g3598",
+   "idea": "Tocar bien es tu potencial menos la interferencia de la cabeza.",
+   "enElJuego": "La presión al tocar en vivo (cuerpo y oído, más adelante)"
+  },
+  {
+   "autor": "Kenny Werner",
+   "anio": 1996,
+   "titulo": "Effortless Mastery",
+   "edicion": "Jamey Aebersold Jazz",
+   "enlace": "https://www.jazzbooks.com/jazz/product/EM",
+   "idea": "Practicar poco material, sin juicio, hasta dominarlo.",
+   "enElJuego": "Las tareas reales cortas"
+  },
+  {
+   "autor": "Steven Pressfield",
+   "anio": 2002,
+   "titulo": "The War of Art",
+   "edicion": "Black Irish Books",
+   "enlace": "https://en.wikipedia.org/wiki/The_War_of_Art_(book)",
+   "idea": "Hay una fuerza que te aleja del trabajo creativo; se vence presentándose cada día, como profesional.",
+   "enElJuego": "La resistencia y el rasgo profesional"
+  },
+  {
+   "autor": "Twyla Tharp",
+   "anio": 2003,
+   "titulo": "The Creative Habit",
+   "edicion": "Simon & Schuster",
+   "enlace": "https://www.simonandschuster.com/books/The-Creative-Habit/Twyla-Tharp/9781439106563",
+   "idea": "La creatividad se sostiene con rituales y hábitos.",
+   "enElJuego": "Hábitos y semillas"
+  },
+  {
+   "autor": "Austin Kleon",
+   "anio": 2012,
+   "titulo": "Steal Like an Artist",
+   "edicion": "Workman",
+   "enlace": "https://austinkleon.com/steal/",
+   "idea": "Las influencias se roban bien cuando se transforman.",
+   "enElJuego": "Tus estilos e influencias"
+  },
+  {
+   "autor": "David Byrne",
+   "anio": 2012,
+   "titulo": "How Music Works",
+   "edicion": "McSweeney's",
+   "enlace": "https://en.wikipedia.org/wiki/How_Music_Works",
+   "idea": "El lugar, la tecnología y la plata moldean la música que se hace.",
+   "enElJuego": "El contexto y el lado económico de la carrera"
+  },
+  {
+   "autor": "Ableton",
+   "anio": 2017,
+   "titulo": "Learning Music y Learning Synths",
+   "edicion": "Lecciones gratis en el navegador",
+   "enlace": "https://learningmusic.ableton.com/",
+   "idea": "Ritmo, melodía, acordes, bajo y síntesis, tocando.",
+   "enElJuego": "Enlace desde los desafíos de teoría y producción"
+  },
+  {
+   "autor": "K. Anders Ericsson, Ralf Krampe y Clemens Tesch-Römer",
+   "anio": 1993,
+   "titulo": "The role of deliberate practice in the acquisition of expert performance",
+   "edicion": "Psychological Review 100(3)",
+   "enlace": "https://lirias.kuleuven.be/316700",
+   "idea": "La práctica deliberada explica buena parte del dominio.",
+   "enElJuego": "Practicar con método rinde más que a tu pinta"
+  },
+  {
+   "autor": "Brooke Macnamara, David Hambrick y Frederick Oswald",
+   "anio": 2014,
+   "titulo": "Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis",
+   "edicion": "Psychological Science 25(8)",
+   "enlace": "https://pubmed.ncbi.nlm.nih.gov/24986855/",
+   "idea": "La práctica pesa, pero explica cerca de un quinto de las diferencias en música.",
+   "enElJuego": "Las horas no garantizan la maestría: el dado sigue"
+  }
+ ]
+}

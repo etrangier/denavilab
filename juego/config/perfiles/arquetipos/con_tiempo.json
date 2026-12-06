@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "meta": {
+    "creado": "2026-12-06",
+    "fuente": "jugador"
+  },
+  "musica": {
+    "referentes": [],
+    "publicaciones": [],
+    "aprendizaje": {},
+    "conocimiento": {
+      "produccion": 2,
+      "teclado": 1,
+      "teoria": 1,
+      "mezcla": 1,
+      "canto": 2,
+      "letras": 3,
+      "difusion": 3,
+      "directo": 1
+    },
+    "estilos": [
+      "Indie",
+      "Pop",
+      "Electrónica"
+    ],
+    "instrumentos": [
+      {
+        "nombre": "Software de producción",
+        "tipo": "software"
+      },
+      {
+        "nombre": "Guitarra acústica",
+        "tipo": "guitarra"
+      },
+      {
+        "nombre": "Audífonos y micrófono de celular",
+        "tipo": "otro"
+      }
+    ]
+  },
+  "_arquetipo": {
+    "nombre": "Con tiempo y sin plata",
+    "descripcion": "24 años, turnos de medio tiempo y estudios. Sin deuda, poco ahorro, muchas horas libres y todo por aprender."
+  },
+  "persona": {
+    "alias": "Tú",
+    "edad": 24,
+    "ciudad": "Una ciudad chica del sur",
+    "region": "Magallanes y de la Antártica Chilena",
+    "hijos": 0,
+    "pareja": false
+  },
+  "trabajo": {
+    "profesion": "Estudiante",
+    "cargo": "Turnos de medio tiempo en una cafetería",
+    "tipoContrato": "honorarios",
+    "ingresoMensual": 350000,
+    "ingresoEs": "liquido",
+    "horasSemana": 20
+  },
+  "finanzas": {
+    "deuda": 0,
+    "ahorros": 100000,
+    "vivienda": "familia",
+    "otrosGastosMensuales": 120000
+  },
+  "tiempo": {
+    "horasMusicaSemana": 10,
+    "horasSueno": 8,
+    "horasFijas": 22,
+    "horasVinculos": 8
+  },
+  "salud": {
+    "energia": 7
+  },
+  "personas": [
+    {
+      "id": "mama",
+      "nombre": "Rosa",
+      "rol": "tu mamá, con quien vives",
+      "desde": 2002,
+      "vinculo": 7,
+      "confianza": 8
+    },
+    {
+      "id": "amiga_u",
+      "nombre": "Dani",
+      "rol": "tu amiga de la universidad, canta",
+      "desde": 2021,
+      "vinculo": 6,
+      "confianza": 7
+    },
+    {
+      "id": "primo",
+      "nombre": "Seba",
+      "rol": "tu primo, toca batería en una banda de covers",
+      "desde": 2010,
+      "vinculo": 4,
+      "confianza": 6
+    }
+  ],
+  "motivacionInicial": 8,
+  "vinculosIniciales": 6,
+  "habitos": [
+    "sueno",
+    "alimentacion"
+  ]
+}

@@ -3,7 +3,11 @@
   "private": true,
   "description": "Pruebas del sitio DenaviLAB (el sitio en sí vive en site/ y no usa dependencias)",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "twine:exportar": "npm --prefix juego run twine:exportar",
+    "twine:importar": "npm --prefix juego run twine:importar",
+    "twine:escribir": "cd juego && node twine/twee_a_situaciones.ts --escribir && node twine/twee_a_escenas.ts --escribir && node twine/twee_a_lugares.ts --escribir",
+    "twine:sitio": "npm --prefix juego run twine:sitio"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"
