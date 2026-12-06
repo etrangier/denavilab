@@ -992,14 +992,14 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       lab.appendChild(wiki('span', '', (arquetipos.length > 1 ? ' ' : '') + "''" + a.nombre + "''")); lab.appendChild(el('div', 'nota', a.descripcion));
       caja.appendChild(lab);
     });
-    var sem = el('p'); sem.appendChild(document.createTextNode('Una palabra para tu mundo (la misma palabra, el mismo mundo): '));
-    var input = el('input'); input.type = 'text'; input.value = State.variables.semillaTexto || 'denavi';
+    // El nombre del jugador hace de semilla del mundo (pedido del dueño, 2026-12-06: pedir el nombre en vez de «una
+    // palabra para tu mundo»; la casilla de DenaviLab salió de la pantalla de inicio).
+    var sem = el('p'); sem.appendChild(document.createTextNode('Tu nombre: '));
+    var input = el('input'); input.type = 'text'; input.value = State.variables.semillaTexto || ''; input.placeholder = 'escríbelo aquí';
+    input.setAttribute('autocomplete', 'off'); input.setAttribute('maxlength', '40');
     input.addEventListener('input', function () { State.variables.semillaTexto = input.value; });
     sem.appendChild(input); caja.appendChild(sem);
-    var dl = el('label', 'nota'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!State.variables.denavilab;
-    cb.addEventListener('change', function () { State.variables.denavilab = cb.checked; });
-    dl.appendChild(cb); dl.appendChild(document.createTextNode(' Uso DenaviLab (el taller de maquetas): podré agregar mis .denavi y el juego los tendrá en cuenta.'));
-    caja.appendChild(dl);
+    caja.appendChild(el('p', 'nota', 'Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
     var ir = el('p'); var btn = el('button', 'sc', 'Empezar una vida');
     btn.addEventListener('click', function () { setup.nueva(input.value, State.variables.arquetipo); Engine.play('Prólogo'); });
     ir.appendChild(btn);
@@ -1012,7 +1012,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
-    caja.appendChild(el('p', 'nota', 'Mundo: ' + D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con la misma palabra y las mismas decisiones, la historia se repite igual.'));
+    caja.appendChild(el('p', 'nota', D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
     caja.appendChild(wiki('p', '', '[[Empezar otra vida|Inicio]]'));
     out.appendChild(caja);
   }
