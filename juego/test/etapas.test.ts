@@ -18,11 +18,15 @@ const TANDA_3 = [
   'tema_que_no_terminas', 'jam_garage', 'tutorial_nocturno', 'nombre_artistico', 'telonear_banda_nacional', 'matrimonio_dj',
   'sala_ensayo_colectivo', 'video_que_se_comparte', 'fonda_fiestas_patrias', 'musico_mayor',
 ];
-const TODAS = [...TANDA_1, ...TANDA_2, ...TANDA_3];
+const TANDA_4 = [
+  'vinilo_corto', 'festival_nacional', 'remix_para_otro', 'nicolas_manager', 'prensa_nacional', 'lanzamiento_en_vivo',
+  'distribuidora_digital', 'intercambio_fechas', 'manos_cansadas', 'sello_mediano',
+];
+const TODAS = [...TANDA_1, ...TANDA_2, ...TANDA_3, ...TANDA_4];
 const hitos = new Set(m.reglas.hitos.map((h) => h.id));
 
 describe('tanda 1 de la fase 2', () => {
-  it('las treinta situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
+  it('las cuarenta situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
     for (const id of TODAS) {
       const x = s(id);
       expect(x, id).toBeDefined();
@@ -57,6 +61,17 @@ describe('tanda 1 de la fase 2', () => {
     const e = { ...estadoCon(mundo()), etapa: 1 };
     expect(cumpleCondiciones(fonda, { ...e, ronda: 1 }, m.reglas)).toBe(false); // dic–feb
     expect(cumpleCondiciones(fonda, { ...e, ronda: 4 }, m.reglas)).toBe(true); // sep–nov
+  });
+
+  // Tanda 4 (§13c): Circuito con al menos 12 exclusivas; lo grande pide reputación; Nicolás vuelve como manager.
+  it('Circuito tiene al menos 12 situaciones exclusivas; el sello y el festival piden reputación', () => {
+    expect(m.catalogo.situaciones.filter((x) => x.etapaMin === 2 && x.etapaMax <= 3).length).toBeGreaterThanOrEqual(12);
+    expect(s('sello_mediano').condiciones).toEqual([{ variable: 'reputacion', min: 5 }]);
+    expect(s('festival_nacional').condiciones).toEqual([{ variable: 'reputacion', min: 4 }]);
+    expect(s('sello_mediano').opciones.filter((o) => o.hitos.exito.includes('lanzamiento_con_sello'))).toHaveLength(2);
+    expect(s('carrete').persona.id).toBe('nicolas');
+    expect(s('nicolas_manager').persona.nombre).toBe(s('carrete').persona.nombre);
+    expect(s('manos_cansadas').repetible).toBe(true);
   });
 
   // Tanda 2 (§13c): cada arco cierra con tres situaciones y el cierre pide haber conocido a la persona.

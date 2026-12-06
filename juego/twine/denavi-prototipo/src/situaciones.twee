@@ -51,6 +51,16 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[video_que_se_comparte]]
 * [[fonda_fiestas_patrias]]
 * [[musico_mayor]]
+* [[vinilo_corto]]
+* [[festival_nacional]]
+* [[remix_para_otro]]
+* [[nicolas_manager]]
+* [[prensa_nacional]]
+* [[lanzamiento_en_vivo]]
+* [[distribuidora_digital]]
+* [[intercambio_fechas]]
+* [[manos_cansadas]]
+* [[sello_mediano]]
 
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
@@ -1632,6 +1642,346 @@ Le dices que otro día
 (sin consecuencia escrita todavía)
 
 /* [[musico_mayor]] */
+
+:: vinilo_corto [situacion etapas]
+/* Una planta de prensado, ofrece tiradas cortas de vinilo · escena: pieza */
+Una planta ofrece tiradas cortas: cien vinilos de siete pulgadas con dos temas tuyos. Es plata que no vuelve entera, y es un objeto que existe.
+
+/* opciones: [[vinilo_corto/prensar]] [[vinilo_corto/casete]] [[vinilo_corto/preventa]] [[vinilo_corto/no]] · [[Situaciones]] */
+
+:: vinilo_corto/prensar [opcion]
+Prensas cien copias y las vendes en tus fechas
+/* 55% de éxito, 10 h, $450.000, oficio: difusion */
+La caja llega un martes. Abres una y la pones. Nadie te lo puede quitar.
+
+/* [[vinilo_corto]] */
+
+:: vinilo_corto/casete [opcion]
+Haces casetes a mano, treinta, y los regalas a quien importa
+/* 75% de éxito, 8 h, $40.000, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[vinilo_corto]] */
+
+:: vinilo_corto/preventa [opcion]
+Abres una preventa y prensas solo si se junta la plata
+/* 50% de éxito, 12 h, oficio: difusion */
+Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo.
+
+/* [[vinilo_corto]] */
+
+:: vinilo_corto/no [opcion]
+Lo digital basta por ahora
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[vinilo_corto]] */
+
+:: festival_nacional [situacion etapas]
+/* La convocatoria de un festival grande del país, abre postulaciones para artistas emergentes · escena: pieza */
+Un festival grande del país abre cupos para artistas emergentes de regiones. Piden material en vivo, una ficha y una razón.
+
+/* opciones: [[festival_nacional/postular]] [[festival_nacional/duo]] [[festival_nacional/publico]] [[festival_nacional/no]] · [[Situaciones]] */
+
+:: festival_nacional/postular [opcion]
+Postulas con tu mejor set grabado en vivo
+/* 40% de éxito, 16 h, $60.000, oficio: directo */
+Un escenario chico de un festival grande, a las cuatro de la tarde. Hay cien personas y dos te buscan después.
+
+/* [[festival_nacional]] */
+
+:: festival_nacional/duo [opcion]
+Postulas con alguien de tu red, como dúo
+/* 50% de éxito, 16 h, $60.000, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[festival_nacional]] */
+
+:: festival_nacional/publico [opcion]
+Vas de público, con tus tarjetas y tus discos
+/* 75% de éxito, 6 h, $120.000, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[festival_nacional]] */
+
+:: festival_nacional/no [opcion]
+Este año no
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[festival_nacional]] */
+
+:: remix_para_otro [situacion etapas]
+/* El equipo de un artista de Santiago, busca remixes para su próximo single · escena: pieza */
+El equipo de un artista con más público que tú te pide un remix de su próximo single. Pagan poco; la escucha es mucha.
+
+/* opciones: [[remix_para_otro/pagado]] [[remix_para_otro/credito]] [[remix_para_otro/colaborar]] [[remix_para_otro/no]] · [[Situaciones]] */
+
+:: remix_para_otro/pagado [opcion]
+Lo haces y cobras lo que corresponde
+/* 60% de éxito, 12 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[remix_para_otro]] */
+
+:: remix_para_otro/credito [opcion]
+Lo haces por el crédito y la escucha
+/* 70% de éxito, 12 h, oficio: produccion */
+Tu nombre después del suyo en todas las plataformas. Entra gente que no sabía que existías.
+
+/* [[remix_para_otro]] */
+
+:: remix_para_otro/colaborar [opcion]
+Propones un tema juntos en vez de un remix
+/* 40% de éxito, 4 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[remix_para_otro]] */
+
+:: remix_para_otro/no [opcion]
+No remezclas música que no te gusta
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[remix_para_otro]] */
+
+:: nicolas_manager [situacion etapas]
+/* Nicolás Mansilla, amigo de Porvenir · escena: pieza */
+Nicolás te lo dice en serio: "Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata."
+
+/* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */
+
+:: nicolas_manager/aceptar [opcion]
+Aceptas y le das acceso a todo
+/* 55% de éxito, 4 h, sin oficio */
+Un amigo que te cobra o un socio que te quiere: depende del mes.
+
+/* [[nicolas_manager]] */
+
+:: nicolas_manager/prueba [opcion]
+Tres meses de prueba, solo las fechas
+/* 65% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[nicolas_manager]] */
+
+:: nicolas_manager/porcentaje [opcion]
+Le propones un porcentaje por escrito
+/* 50% de éxito, 3 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[nicolas_manager]] */
+
+:: nicolas_manager/no [opcion]
+Le dices que prefieres seguir siendo amigos
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[nicolas_manager]] */
+
+:: prensa_nacional [situacion etapas]
+/* Un medio nacional, te pide una entrevista por correo · escena: pieza */
+Un medio nacional te manda ocho preguntas por correo para una nota sobre música de regiones. "Para el viernes, si puedes."
+
+/* opciones: [[prensa_nacional/cuidado]] [[prensa_nacional/video]] [[prensa_nacional/rapido]] [[prensa_nacional/no]] · [[Situaciones]] */
+
+:: prensa_nacional/cuidado [opcion]
+Respondes con cuidado, releyendo cada respuesta
+/* 70% de éxito, 5 h, oficio: letras */
+(sin consecuencia escrita todavía)
+
+/* [[prensa_nacional]] */
+
+:: prensa_nacional/video [opcion]
+Pides una videollamada en vez del correo
+/* 55% de éxito, 2 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[prensa_nacional]] */
+
+:: prensa_nacional/rapido [opcion]
+Respondes rápido, lo primero que sale
+/* 60% de éxito, 1 h, oficio: letras */
+(sin consecuencia escrita todavía)
+
+/* [[prensa_nacional]] */
+
+:: prensa_nacional/no [opcion]
+No alcanzas para el viernes
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[prensa_nacional]] */
+
+:: lanzamiento_en_vivo [situacion etapas]
+/* Tu disco terminado, pide una fecha de lanzamiento · escena: pieza */
+El disco está listo y falta lanzarlo. Una fecha en vivo en la ciudad cuesta plata y semanas; subirlo un jueves sin más, nada.
+
+/* opciones: [[lanzamiento_en_vivo/show]] [[lanzamiento_en_vivo/chico]] [[lanzamiento_en_vivo/digital]] [[lanzamiento_en_vivo/postergar]] · [[Situaciones]] */
+
+:: lanzamiento_en_vivo/show [opcion]
+Produces el lanzamiento en vivo tú mismo
+/* 50% de éxito, 24 h, $150.000, oficio: directo */
+Sala llena a medias, sonido justo, y la gente cantando una que no sabías que conocían.
+
+/* [[lanzamiento_en_vivo]] */
+
+:: lanzamiento_en_vivo/chico [opcion]
+Un lanzamiento chico, en la sala de ensayo, para cincuenta
+/* 65% de éxito, 12 h, $40.000, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[lanzamiento_en_vivo]] */
+
+:: lanzamiento_en_vivo/digital [opcion]
+Solo digital, con un video de un tema
+/* 70% de éxito, 10 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[lanzamiento_en_vivo]] */
+
+:: lanzamiento_en_vivo/postergar [opcion]
+Postergas el lanzamiento un trimestre más
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[lanzamiento_en_vivo]] */
+
+:: distribuidora_digital [situacion etapas]
+/* Tu distribuidora digital, sube la tarifa y baja lo que paga · escena: pieza */
+Tu distribuidora cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse significa mover todo el catálogo.
+
+/* opciones: [[distribuidora_digital/migrar]] [[distribuidora_digital/quedarte]] [[distribuidora_digital/anticipo]] [[distribuidora_digital/propia]] · [[Situaciones]] */
+
+:: distribuidora_digital/migrar [opcion]
+Migras todo el catálogo a una que paga mejor
+/* 75% de éxito, 8 h, oficio: difusion */
+Una semana de planillas y códigos. Desde ahí cada mes entra un poco más.
+
+/* [[distribuidora_digital]] */
+
+:: distribuidora_digital/quedarte [opcion]
+Te quedas; no vale la pena el lío
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[distribuidora_digital]] */
+
+:: distribuidora_digital/anticipo [opcion]
+Firmas con un agregador que da anticipo
+/* 55% de éxito, 4 h, oficio: difusion */
+Plata ahora, menos por tres años. Lo sabías al firmar.
+
+/* [[distribuidora_digital]] */
+
+:: distribuidora_digital/propia [opcion]
+Vendes directo desde tu página y dejas solo lo mínimo en plataformas
+/* 45% de éxito, 12 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[distribuidora_digital]] */
+
+:: intercambio_fechas [situacion etapas]
+/* Un colectivo de otra región, propone un intercambio de fechas · escena: pieza */
+Un colectivo de otra región propone un intercambio: tú tocas tres fechas allá, ellos tres fechas acá. Cada uno pone la cama y la comida del otro.
+
+/* opciones: [[intercambio_fechas/ir]] [[intercambio_fechas/recibir]] [[intercambio_fechas/una]] [[intercambio_fechas/no]] · [[Situaciones]] */
+
+:: intercambio_fechas/ir [opcion]
+Vas las tres fechas
+/* 55% de éxito, 24 h, $120.000, oficio: directo */
+Tres ciudades en cinco días, durmiendo en sillones. Vuelves cansado y con tres lugares donde volver.
+
+/* [[intercambio_fechas]] */
+
+:: intercambio_fechas/recibir [opcion]
+Los recibes acá primero y ves cómo resulta
+/* 75% de éxito, 10 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[intercambio_fechas]] */
+
+:: intercambio_fechas/una [opcion]
+Vas a una sola fecha, la más grande
+/* 65% de éxito, 10 h, $60.000, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[intercambio_fechas]] */
+
+:: intercambio_fechas/no [opcion]
+No puedes salir de la región ahora
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[intercambio_fechas]] */
+
+:: manos_cansadas [situacion etapas]
+/* Tus manos, después de un mes de fechas · escena: pieza */
+Después de un mes de fechas y mezclas, la muñeca derecha duele al tocar. No es grave todavía. Lo sabes porque ya te pasó antes.
+
+/* opciones: [[manos_cansadas/parar]] [[manos_cansadas/kine]] [[manos_cansadas/tecnica]] [[manos_cansadas/seguir]] · [[Situaciones]] */
+
+:: manos_cansadas/parar [opcion]
+Paras dos semanas de verdad
+/* 70% de éxito, sin oficio */
+Dos semanas sin tocar. Escuchas más. Vuelves con menos dolor y más ideas.
+
+/* [[manos_cansadas]] */
+
+:: manos_cansadas/kine [opcion]
+Vas al kinesiólogo y haces los ejercicios
+/* 75% de éxito, 4 h, $60.000, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[manos_cansadas]] */
+
+:: manos_cansadas/tecnica [opcion]
+Cambias la técnica: postura, altura del teclado, pausas
+/* 55% de éxito, 8 h, oficio: teclado */
+Bajas el teclado cinco centímetros. Aprendes a soltar el hombro.
+
+/* [[manos_cansadas]] */
+
+:: manos_cansadas/seguir [opcion]
+Sigues; hay fechas comprometidas
+/* 50% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[manos_cansadas]] */
+
+:: sello_mediano [situacion etapas]
+/* Un sello mediano de Santiago, ofrece un contrato por tres discos · escena: pieza */
+Un sello mediano ofrece contrato por tres discos: ellos ponen la plata y la prensa, y se quedan con una parte de todo, fechas incluidas.
+
+/* opciones: [[sello_mediano/firmar]] [[sello_mediano/distribucion]] [[sello_mediano/independiente]] [[sello_mediano/consejo]] · [[Situaciones]] */
+
+:: sello_mediano/firmar [opcion]
+Firmas los tres discos
+/* 55% de éxito, 8 h, oficio: difusion */
+Por primera vez alguien más pone la plata. También opina.
+
+/* [[sello_mediano]] */
+
+:: sello_mediano/distribucion [opcion]
+Negocias solo un disco y solo distribución
+/* 45% de éxito, 8 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[sello_mediano]] */
+
+:: sello_mediano/independiente [opcion]
+Rechazas y sigues independiente
+/* 85% de éxito, 1 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[sello_mediano]] */
+
+:: sello_mediano/consejo [opcion]
+Pides consejo a alguien que ya firmó
+/* 80% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[sello_mediano]] */
 
 :: acreditacion [situacion provisional]
 /* Paula Henríquez, tu jefa · escena: pieza */

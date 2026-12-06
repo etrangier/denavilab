@@ -613,7 +613,8 @@
             "vinculos": -1
           }
         }
-      ]
+      ],
+      "etapaMax": 3
     },
     {
       "id": "micro_sello",
@@ -696,7 +697,8 @@
           "exito": {},
           "fracaso": {}
         }
-      ]
+      ],
+      "etapaMax": 3
     },
     {
       "id": "playlist_sur_sintetico",
@@ -846,7 +848,8 @@
             "contactos": -1
           }
         }
-      ]
+      ],
+      "etapaMax": 3
     },
     {
       "id": "gira_sur",

@@ -483,7 +483,8 @@
       "id": "carrete",
       "persona": {
         "nombre": "Nicolás Mansilla",
-        "rol": "amigo de Porvenir"
+        "rol": "amigo de Porvenir",
+        "id": "nicolas"
       },
       "texto": "Te invita a un asado el viernes. Tenías planeado cerrar la mezcla de un tema ese fin de semana.",
       "repetible": true,

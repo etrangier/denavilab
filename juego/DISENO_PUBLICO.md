@@ -323,8 +323,25 @@ circuito.
 | Escena local (1–2) | fonda_fiestas_patrias | solo en septiembre (`meses`) | La fonda del barrio quiere música en vivo. |
 | Escena local (1–2) | musico_mayor | — | Armando Vidal (`armando`), músico de toda la vida, escucha tu disco y te dice la verdad. |
 
-Tandas siguientes (propuesta, no implementadas): 4 suma situaciones de Circuito hasta las 12 exclusivas y una política
-del simulador que llegue seguido a Media jornada; 5 agrega situaciones de cuerpo y edad (DISENO §24 pendiente).
+**Tanda 4 (diez, hecha 2026-12-06):** Circuito llega a 20 situaciones exclusivas (etapa 2–3). Las nueve que ya eran de
+Circuito con etapa abierta (`fecha_concepcion`, `micro_sello`, `documental` y los seis cierres de arco) pasan a
+`etapaMax` 3; el amigo del carrete, Nicolás Mansilla, recibe id `nicolas` y vuelve como manager.
+
+| Etapa | Situación | Condición | Qué pasa |
+|---|---|---|---|
+| Circuito (2–3) | vinilo_corto | — | Cien vinilos de siete pulgadas: prensar, casetes a mano o preventa. |
+| Circuito (2–3) | festival_nacional | reputación ≥ 4 | Un festival grande del país abre cupos para regiones. |
+| Circuito (2–3) | remix_para_otro | credibilidad ≥ 4 | Un artista con más público te pide un remix. |
+| Circuito (2–3) | nicolas_manager | nicolas ≥ 3 | Nicolás se ofrece a manejar tus fechas y correos. |
+| Circuito (2–3) | prensa_nacional | reputación ≥ 3 | Un medio nacional manda ocho preguntas por correo. |
+| Circuito (2–3) | lanzamiento_en_vivo | credibilidad ≥ 3 | El disco está listo: lanzamiento en vivo, chico o solo digital. |
+| Circuito (2–3) | distribuidora_digital | — | La distribuidora cambia las condiciones: migrar, quedarse, anticipo o venta directa. |
+| Circuito (2–3) | intercambio_fechas | — | Tres fechas allá por tres fechas acá, con un colectivo de otra región. |
+| Circuito (2–3) | manos_cansadas | repetible | La muñeca duele después de un mes de fechas (cuerpo, DISENO §24). |
+| Circuito (2–3) | sello_mediano | reputación ≥ 5 | Un sello mediano ofrece contrato por tres discos. |
+
+Tandas siguientes (propuesta, no implementadas): 5 agrega situaciones de cuerpo y edad (DISENO §24 pendiente) y una
+política del simulador que llegue seguido a Media jornada, para medir esa etapa.
 
 ### 13d. Escenas y música
 
@@ -447,3 +464,24 @@ cuidadosa queda igual (51 %). Escalera: Fondo ganado sube en la cuidadosa de 57 
 mientras las fuentes bajan de 0,58 a 0,49 por partida (hay más situaciones compitiendo con las que abren fuentes). Las
 34 situaciones acotadas de Maquetas y Escena local (12 + 12, más las de etapa abierta) se reparten el sorteo de los
 primeros años sin cambiar el balance. Suite: 28 archivos, 390 tests; Twine con 368 pasajes.
+
+### 13i. Calibración de la tanda 4 (2026-12-06)
+
+Sim pareado contra la tanda 3 (mismas semillas, 500 partidas, 40 rondas). Llegar a Circuito no cambia en ninguna
+política (0 partidas cambian: las situaciones nuevas empiezan en Circuito). Lo que se mueve es **lo que pasa después**:
+
+| Política | Media jornada o más | Game Over |
+|---|---|---|
+| ambiciosa | 31,8 % → 39,8 % (+8,0 ± 4,2) | −9,6 ± 4,0 |
+| valor_esperado | 6,8 % → 11,8 % (+5,0 ± 3,2) | +0,4 |
+| diez_horas | 5,6 % → 11,6 % (+6,0 ± 3,5) | +0,6 |
+| todo_sonido | 7,8 % → 13,4 % (+5,6 ± 3,5) | +0,2 |
+| cuidadosa | 4,2 % → 5,2 % (+1,0 ± 2,6) | 0,0 |
+
+Lecturas:
+- Con 20 situaciones propias, Circuito deja de ser un pasillo vacío: hay plata (vinilo, remix, lanzamiento, festival,
+  intercambio) y por eso el hito de ingreso y la media jornada llegan más seguido (+5 a +8 puntos en las políticas que
+  invierten horas). La cuidadosa, que no arriesga, casi no lo nota.
+- La ambiciosa baja su Game Over 9,6 puntos: las opciones caras de Circuito pagan y le sostienen la caja.
+- Oyentes al final suben (cuidadosa 182 → 197; ambiciosa 260 → 386) y las fuentes por partida vuelven a 0,54.
+- Sin cambio en Maquetas ni Escena local. Suite: 28 archivos, 391 tests; Twine con 418 pasajes.
