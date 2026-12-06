@@ -50,7 +50,7 @@ describe('prototipo en Twine (§3, §6, §7)', () => {
     expect(script).toContain("if (State.variables.denavilab) item('Maquetas'");
   });
   it('la fuente va empaquetada con su licencia y el juego no carga nada de la red', () => {
-    for (const f of ['lato-400.woff2', 'lato-700.woff2', 'lato-400-italic.woff2', 'OFL.txt']) expect(existsSync(join(RAIZ, 'twine/fuentes', f))).toBe(true);
+    for (const f of ['lato-400.woff2', 'lato-700.woff2', 'lato-400-italic.woff2', 'OFL.txt', 'pixelify-sans.ttf', 'OFL-pixelify-sans.txt']) expect(existsSync(join(RAIZ, 'twine/fuentes', f))).toBe(true);
     expect(juego).not.toMatch(/https?:\/\/fonts\./);
     expect(leerTwee(juego).some((p) => p.nombre === 'Créditos' && /BSD-2|Open Font License/.test(p.texto))).toBe(true);
   });

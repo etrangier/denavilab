@@ -497,7 +497,8 @@ Lecturas:
   `denavi-life.twee` para importar; `npm run twine:importar` lo parte de vuelta por etiquetas.
 - **Texto animado**: el relato de la ronda aparece letra a letra; clic o tecla lo completa; con "reducir movimiento"
   se muestra entero. Las opciones aparecen al terminar.
-- Pendiente: fuente vintage levemente pixelada para el relato (elección del dueño y permiso para descargarla).
+- Fuente: el dueño eligió **Pixelify Sans** (OFL 1.1, `twine/fuentes/pixelify-sans.ttf`, licencia junto al archivo). Va en el título, el relato de la ronda, las opciones y los títulos de escena; Lato sigue en notas, menús y fichas. Al aplicarla apareció un error del compilador: escapaba `>` dentro de la hoja de estilo y las reglas con selector hijo (`.opcion > div`) no se aplicaban; ahora la hoja va sin escapar (solo se protege `</style`).
+- Revisión de dibujo tras la tanda: el personaje sentado quedaba dentro del escritorio y los equipos le tapaban la cara (ahora se dibuja detrás del mueble), el bajo cruzaba la cara, las guitarras de la vitrina parecían péndulos, la almohada del cantante quedaba oculta, los rayos de sol eran azules, y `persona()` devolvía el sprite base sin copiar, así que las manos que una escena dibujaba sobre él quedaban pegadas junto a las orejas en todas las escenas siguientes.
 
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 

@@ -28,16 +28,17 @@ def otro(quien, q=None, *mods):
 
 def al_escritorio(im, q, x, y, sp=None, w=12, h=6, alt=11, equipos=(), mat=MADERA):
     """Personaje sentado detrás de un escritorio (x, y esquina trasera), equipos encima: lista de (tipo, dx, dy)."""
+    # El personaje queda DETRÁS del escritorio (pies en el borde trasero) y el mueble, dibujado después, le tapa las
+    # piernas: la cara queda libre y los equipos sobre la cubierta no la cruzan.
+    X, Y = poner(im, sp if sp is not None else yo(q), x + w // 2, y, dz=q['bob'])
     d = ImageDraw.Draw(im)
     escritorio(d, x, y, w, h, alt, mat)
-    X, Y = poner(im, sentado(sp if sp is not None else yo(q)), x + w // 2 + 1, y + h - 1, dz=2 + q['bob'])
-    d = ImageDraw.Draw(im)
     salidas = {}
     if im.info.get('noche') and not any(t == 'notebook' and dx + dy > 7 for t, dx, dy in equipos):
         lampara(d, x + w - 2, y + 1, alt)
     for tipo, dx, dy in equipos:
         salidas[tipo] = equipo(d, x + dx, y + dy, alt, tipo)
-    return d, X, Y - 2 - q['bob'], salidas
+    return d, X, Y - q['bob'], salidas
 
 
 def cabeza(X, Y):
@@ -64,7 +65,7 @@ def e02(f):
 def e03(f):
     q = cuadro(f); im, d = pieza(f=f); cama(d, LADO - 10, 1); amplificador(d, 2, 10)
     X, Y = poner(im, yo(q, audifonos), 14, 16, dz=q['bob']); d = ImageDraw.Draw(im)
-    bajo(d, X - 14, Y - 24 - q['bob'])
+    bajo(d, X - 18, Y - 16 - q['bob'])
     if f % 2: d.rectangle([X + 2, Y - 1, X + 4, Y], fill=P['coral_osc'])  # el pie marcando
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); nota(d, ex + 8, ey + 8 - q['fl'], P['coral']); return im
 
@@ -167,7 +168,7 @@ def e16(f):
     X, Y = poner(im, otro('musico', q), 10, 10, dz=q['bob']); d = ImageDraw.Draw(im)
     d.rectangle([X + 8, Y - 20 + (f % 2), X + 11, Y - 19 + (f % 2)], fill=P['piel'])  # señala
     X2, Y2 = poner(im, yo(q), 18, 16, dz=q['bob']); d = ImageDraw.Draw(im)
-    bajo(d, X2 - 14, Y2 - 24 - q['bob'])
+    bajo(d, X2 - 18, Y2 - 16 - q['bob'])
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
 
 
@@ -193,15 +194,18 @@ def e18(f):
 
 def e19(f):
     q = cuadro(f); im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17)
-    prisma(d, 0, 4, 12, 1, 7, 9, CREMA)  # la almohada contra el muro, a la altura de la boca
-    X, Y = poner(im, yo(q, boca_abierta), 5, 12, dz=q['bob']); d = ImageDraw.Draw(im)
-    microfono(d, 8, 16, 26)
+    prisma(d, 0, 14, 14, 1, 7, 9, CREMA)  # la almohada contra el muro, a la altura de la boca
+    X, Y = poner(im, yo(q, boca_abierta), 5, 14, dz=q['bob']); d = ImageDraw.Draw(im)
+    microfono(d, 8, 18, 26)
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); gota(d, ex + 12, ey + 10 - q['fl']); return im
 
 
 def e20(f):
     q = cuadro(f); im, d = pieza(noche=True, f=f); cama(d, LADO - 10, 1)
-    sp = yo(q); dd = ImageDraw.Draw(sp); dd.rectangle([6, 9, 9, 15], fill=P['piel']); dd.rectangle([22, 9, 25, 15], fill=P['piel'])  # manos en la cabeza
+    sp = yo(q); dd = ImageDraw.Draw(sp)
+    for x0 in (5, 23):  # manos en la cabeza: manga levantada y mano con contorno, separadas de la cara
+        dd.rectangle([x0, 12, x0 + 3, 19], fill=(120, 70, 63), outline=LINEA)   # la manga
+        dd.rectangle([x0, 8, x0 + 3, 12], fill=P['piel'], outline=LINEA)        # la mano
     d, X, Y, s = al_escritorio(im, q, 1, 8, sp, equipos=[('notebook', 4, 1)])
     pantalla_encendida(d, s['notebook'], f, 'logic'); pantalla_encendida(d, [(p[0], p[1] + 3) for p in s['notebook']], f + 1, 'logic')
     ex, ey = cabeza(X, Y); nube(d, ex, ey + q['fl']); return im
@@ -285,8 +289,13 @@ def e29(f):
     pts = en_muro(d, 'der', 4, 10, 18, 34, (90, 110, 130), P['madera_osc'])
     x0, y0 = pts[0]
     for k in range(3):
-        bx = x0 + 6 + k * 11; by = y0 + 10 + k * 5
-        d.line([(bx, by), (bx, by + 14)], fill=P['madera_osc']); d.ellipse([bx - 3, by + 12, bx + 3, by + 18], fill=(P['coral'], P['teal'], P['crema'])[k], outline=LINEA)
+        bx = x0 + 6 + k * 11; by = y0 + 6 + k * 5
+        c = (P['coral'], P['teal'], P['crema'])[k]
+        d.rectangle([bx - 1, by, bx + 1, by + 2], fill=LINEA)                                    # clavijero
+        d.line([(bx, by + 3), (bx, by + 11)], fill=P['madera_osc']); d.point((bx, by + 6), fill=P['crema_osc'])  # mástil
+        d.ellipse([bx - 3, by + 10, bx + 3, by + 18], fill=c, outline=LINEA)                     # caja
+        d.point((bx, by + 13), fill=LINEA)                                                      # boca
+        d.line([(bx, by - 2), (bx, by)], fill=P['plata'])                                       # gancho
     X, Y = poner(im, yo(q), 14, 18, dz=q['bob']); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X, Y); moneda(d, ex + 2, ey + q['fl'], tachada=True); return im
 
@@ -303,7 +312,7 @@ def e30(f):
 def e31(f):
     q = cuadro(f); im, d = pieza(f=f); cama(d, LADO - 10, 1)
     X, Y = poner(im, yo(q), 12, 18, dz=q['bob']); d = ImageDraw.Draw(im)
-    bajo(d, X - 14, Y - 24 - q['bob'])
+    bajo(d, X - 18, Y - 16 - q['bob'])
     d.line([(X - 6, Y - 20), (X - 10, Y - 26)], fill=P['crema']); d.line([(X - 2, Y - 18), (X - 4, Y - 25)], fill=P['crema'])  # cuerdas sueltas
     equipo(d, 16, 20, 0, 'billetera')
     ex, ey = cabeza(X, Y); gota(d, ex, ey + 4 + q['fl']); moneda(d, ex + 8, ey - 2 - q['fl'], tachada=True); return im
@@ -349,7 +358,7 @@ def e35(f):
 
 def e36(f):
     q = cuadro(f); im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14)
-    X, Y = poner(im, otro('musico', q), 10, 10, dz=q['bob']); d = ImageDraw.Draw(im); bajo(d, X - 14, Y - 22 - q['bob'])
+    X, Y = poner(im, otro('musico', q), 10, 10, dz=q['bob']); d = ImageDraw.Draw(im); bajo(d, X - 18, Y - 16 - q['bob'])
     X2, Y2 = poner(im, yo(q), 18, 14, dz=q['bob']); d = ImageDraw.Draw(im)
     X3, Y3 = poner(im, otro('amiga'), 24, 26, dz=q['bob'], dx=-(3 - f) * 2); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X3, Y3); reloj(d, ex - (3 - f) * 2, ey + q['fl'], f=f); return im
@@ -394,11 +403,12 @@ def e40(f):
 def e41(f):
     q = cuadro(f); im, d = pieza(f=f); cama(d, LADO - 10, 1)
     ventana(d, 'der', 14, 22, 9, 18, abierta=True, f=f)
-    wx, wy = iso(18, 0)
-    for k in range(3): d.line([(wx - 4 + k * 3, wy - 20 + k * 2), (wx - 14 + k * 3, wy + 2 + k * 2)], fill=(60, 80, 104) if k % 2 else (66, 88, 112))  # rayos de sol
+    losa(d, 12, 2, 0, 9, 7, (84, 68, 60))  # la mancha de sol en el piso, bajo la ventana
     escritorio(d, 1, 8, 12, 6, 11); equipo(d, 6, 9, 11, 'ep133'); equipo(d, 2, 9, 11, 'd1')
     X, Y = poner(im, yo(q), 14, 20, dz=q['bob']); d = ImageDraw.Draw(im)
-    d.rectangle([X - 10, Y - 26, X - 8, Y - 25], fill=P['piel']); d.rectangle([X + 8, Y - 26, X + 10, Y - 25], fill=P['piel'])  # estirándose
+    for x0 in (X - 11, X + 8):  # estirándose: brazos arriba con manga y mano con contorno
+        d.rectangle([x0, Y - 26, x0 + 3, Y - 18], fill=(120, 70, 63), outline=LINEA)
+        d.rectangle([x0, Y - 30, x0 + 3, Y - 26], fill=P['piel'], outline=LINEA)
     return im
 
 

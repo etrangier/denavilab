@@ -48,7 +48,8 @@ const indiceInicio = contenido.findIndex((p) => p.nombre === inicio);
 if (indiceInicio < 0) throw new Error(`No existe el pasaje de inicio "${inicio}".`);
 
 let cuerpo = `<tw-storydata name="${esc(titulo)}" startnode="${indiceInicio + 1}" creator="denavi/construir.ts" creator-version="0.1" ifid="${esc(datos.ifid ?? '00000000-0000-4000-8000-000000000000')}" zoom="${datos.zoom ?? 1}" format="SugarCube" format-version="2.37.3" options="" hidden>`;
-cuerpo += `<style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">${esc(estilos)}</style>`;
+// La hoja va cruda (es un elemento <style>: su texto no se decodifica, así que un `>` escapado rompería los selectores).
+cuerpo += `<style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">${estilos.replace(/<\/style/gi, '<\\/style')}</style>`;
 cuerpo += `<script role="script" id="twine-user-script" type="text/twine-javascript">${(motor + '\n;\n' + guion).replace(/<\/script/gi, '<\\/script')}</script>`;
 contenido.forEach((p, i) => {
   const pos = (p.meta?.position as string | undefined) ?? `${100 + (i % 8) * 150},${100 + Math.floor(i / 8) * 150}`;
@@ -76,7 +77,7 @@ for (const ruta of escenas.escenas.flatMap((x) => [x.imagen, x.musica]).filter((
   mkdirSync(dirname(join(BUILD, ruta)), { recursive: true });
   copyFileSync(origen, join(BUILD, ruta)); copiados++;
 }
-// Fuentes empaquetadas (Lato, OFL): el juego no necesita red.
+// Fuentes empaquetadas (Lato y Pixelify Sans, OFL): el juego no necesita red.
 const FUENTES = join(AQUI, 'fuentes');
 mkdirSync(join(BUILD, 'fuentes'), { recursive: true });
 for (const f of readdirSync(FUENTES)) copyFileSync(join(FUENTES, f), join(BUILD, 'fuentes', f));

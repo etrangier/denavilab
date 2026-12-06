@@ -12,12 +12,16 @@ Denavi: Life
 
 :: Estilos [stylesheet]
 /* Paleta propia «Noche austral». UX minimalista: una columna de lectura, separadores finos en vez de cajas,
-   los números grandes solo donde se decide (la probabilidad y el dado). Lato empaquetada (twine/fuentes, OFL). */
+   los números grandes solo donde se decide (la probabilidad y el dado). Lato empaquetada (twine/fuentes, OFL) para
+   las notas y los menús; Pixelify Sans (OFL, elegida por el dueño el 2026-12-06) para lo que se lee como juego:
+   título, cabeceras, el relato y las opciones. Un aire vintage, levemente pixelado. */
+@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url('fuentes/pixelify-sans.ttf') format('truetype'); }
 @font-face { font-family: Lato; font-style: normal; font-weight: 400; src: url('fuentes/lato-400.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: normal; font-weight: 700; src: url('fuentes/lato-700.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: italic; font-weight: 400; src: url('fuentes/lato-400-italic.woff2') format('woff2'); }
 :root { --fondo:#141c2b; --panel:#1b2536; --borde:#26364b; --texto:#e8dcc0; --suave:#9a927f; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
 html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+:root { --pixel: 'Pixelify Sans', Lato, system-ui, sans-serif; }
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
 #story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 27em; box-sizing: border-box; }
@@ -27,8 +31,8 @@ html, body, #story { background: var(--fondo); color: var(--texto); font-family:
 #ui-bar.stowed ~ #story, #ui-bar ~ #story { margin-left: auto; }
 a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
 a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
-h1 { font-weight: 700; font-size: 1.9em; margin: 0 0 .3em; }
-h2, h3 { font-weight: 700; font-size: 1.15em; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; margin: 1.6em 0 .6em; }
+h1 { font-family: var(--pixel); font-weight: 700; font-size: 2.1em; margin: 0 0 .3em; }
+h2, h3 { font-family: var(--pixel); font-weight: 500; font-size: 1.2em; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; margin: 1.6em 0 .6em; }
 hr { border: 0; border-top: 1px solid var(--borde); }
 input[type=text], input[type=number], select { background: transparent; color: var(--texto); border: 0; border-bottom: 1px solid var(--suave); padding: .15em .2em; font: inherit; }
 input:focus, select:focus { outline: none; border-bottom-color: var(--enlace); }
@@ -79,7 +83,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
 /* Situación y opciones */
 .persona { color: var(--suave); font-size: .85em; }
-.situacion { font-size: 1.1em; margin: .2em 0 1.4em; }
+.situacion { font-family: var(--pixel); font-size: 1.3em; line-height: 1.5; margin: .2em 0 1.4em; }
+.opcion > div { font-family: var(--pixel); font-size: 1.15em; }
+.escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
 .situacion.tecleando { cursor: pointer; }
@@ -149,7 +155,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     var hoja = document.createElement('style');
     hoja.textContent = ['400', '700', '400-italic'].map(function (v) {
       return "@font-face { font-family: Lato; font-style: " + (v.indexOf('italic') > 0 ? 'italic' : 'normal') + "; font-weight: " + v.slice(0, 3) + "; src: url('" + BASE + "/fuentes/lato-" + v + ".woff2') format('woff2'); }";
-    }).join('\n');
+    }).join('\n') + "\n@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url('" + BASE + "/fuentes/pixelify-sans.ttf') format('truetype'); }";
     document.head.appendChild(hoja);
     importScripts(BASE + '/denavi.js').then(function () {
       D = window.Denavi;
@@ -760,7 +766,7 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 ''Denavi: Life'' es un prototipo en desarrollo. Diseño, textos, arte («Noche austral») y motor: el autor del proyecto. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
 
 * Motor de historia: [[SugarCube 2.37.3|https://www.motoslave.net/sugarcube/2/]] © Thomas Michael Edwards, licencia BSD-2-Clause.
-* Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`).
+* Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`); [[Pixelify Sans|https://github.com/eifetx/Pixelify-Sans]] © 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1 (`twine/fuentes/OFL-pixelify-sans.txt`).
 * Compilado con esbuild (MIT); validación de datos con zod (MIT).
 
 [[Volver|Inicio]]

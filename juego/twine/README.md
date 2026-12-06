@@ -22,7 +22,7 @@ descarga: https://videlais.github.io/story-formats-archive/official/twine2/sugar
 `twine/construir.ts` compila por su cuenta.
 
 La pantalla de inicio elige uno de tres arquetipos (`config/perfiles/arquetipos/`, DISENO_PUBLICO.md §3), la semilla y si
-usas DenaviLab (sin marcarlo, el botón de maquetas no aparece). La fuente Lato va empaquetada en `twine/fuentes/` (OFL).
+usas DenaviLab (sin marcarlo, el botón de maquetas no aparece). Las fuentes van empaquetadas en `twine/fuentes/` (OFL): Lato para notas y menús, Pixelify Sans para título, cabeceras, relato y opciones (aire vintage, levemente pixelado; elección del dueño).
 
 El relato empieza desde cero: el perfil de ejemplo aporta persona, trabajo, finanzas y conocimiento musical, pero la
 partida parte sin canciones publicadas, sin oyentes y sin hitos logrados (`desdeCero` en `motor-web/entrada.ts`).
@@ -57,7 +57,7 @@ raíz `juego/twine`).
 
 ## Archivos de `src/`
 
-- `juego.twee`: la historia jugable. `StoryTitle`, `StoryData`, el `[stylesheet]` (paleta «Noche austral», Lato),
+- `juego.twee`: la historia jugable. `StoryTitle`, `StoryData`, el `[stylesheet]` (paleta «Noche austral», Lato y Pixelify Sans),
   el `[script]` puente (`setup.*`, macro `<<denavi "ronda|resultado|semana|fin">>`) y los pasajes `Inicio`, `Ronda`,
   `Resultado`, `Semana`, `Fin`. El puente lee los pasajes de abajo en tiempo de juego; si falta uno, usa el JSON.
 - `situaciones.twee` (generado): hub `Situaciones`; un pasaje por situación (nombre = `id`), primera línea

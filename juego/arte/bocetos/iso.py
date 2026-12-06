@@ -548,7 +548,8 @@ def recolorear(sp, pelo, ropa, pantalon):
 
 def persona(quien='yo', cerrado=False):
     sp = CERRADO if cerrado else ABIERTO
-    return sp if quien == 'yo' else recolorear(sp, *OTROS[quien])
+    # Siempre una copia: los modificadores (manos, gorro, audífonos) dibujan encima y no deben tocar el sprite base.
+    return sp.copy() if quien == 'yo' else recolorear(sp, *OTROS[quien])
 
 
 def audifonos(sp):
