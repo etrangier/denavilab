@@ -247,8 +247,11 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: pixelated; }
 .dialogo .habla { flex: 1 1 auto; min-width: 0; }
 .dialogo .persona { margin-bottom: .3em; }
-.situacion { font-family: var(--pixel); font-size: 1.3em; line-height: 1.5; margin: .2em 0 1.4em; }
-.opcion > div { font-family: var(--pixel); font-size: 1.15em; }
+/* La letra pixel de los relatos, más fina (pedido del dueño, 2026-12-06): Pixelify Sans no baja de 400, así que se
+   dibuja un poco más chica y con un trazo del color del fondo que le come medio píxel al borde. */
+.situacion { font-family: var(--pixel); font-weight: 400; font-size: 1.2em; line-height: 1.55; margin: .2em 0 1.4em; -webkit-text-stroke: .35px var(--fondo); }
+.opcion > div { font-family: var(--pixel); font-weight: 400; font-size: 1.08em; -webkit-text-stroke: .3px var(--fondo); }
+.opcion .mueve { -webkit-text-stroke: 0; }
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
@@ -22333,7 +22336,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "acreditacion",
         persona: {
-          nombre: "Paula Henríquez",
+          nombre: "Paula",
           rol: "tu jefa"
         },
         texto: "Sala de profesores, media mañana, con el sampler en la mochila porque pensabas quedarte un rato después de clases. Paula se sienta al frente: se viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar la mezcla de un tema.",
@@ -22538,7 +22541,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "telonero",
         persona: {
-          nombre: "Jonathan Barrientos",
+          nombre: "Jonathan",
           rol: "programador de un bar con música en vivo en Punta Arenas",
           id: "ignacio"
         },
@@ -22630,8 +22633,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "deuda_banco",
         persona: {
-          nombre: "Carolina Soto",
-          rol: "ejecutiva de tu banco"
+          nombre: "Carolina",
+          rol: "ejecutiva de tu banco",
+          id: "carolina_banco"
         },
         texto: "Fin de mes. El bajo con una cuerda cortada que no has repuesto y la billetera con lo justo. Suena el teléfono: Carolina, del banco. Te ofrece juntar todas las deudas en un solo crédito, con una cuota más baja y más años por delante.",
         condiciones: [
@@ -22699,10 +22703,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "control_salud",
         persona: {
-          nombre: "Dr. Felipe Muñoz",
+          nombre: "Felipe",
           rol: "médico del CESFAM"
         },
-        texto: "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el doctor Muñoz revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
+        texto: "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el Felipe revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
         condiciones: [
           {
             variable: "salud",
@@ -22762,7 +22766,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "clases_teclado",
         persona: {
-          nombre: "Javiera Contreras",
+          nombre: "Javiera",
           rol: "profesora de piano online"
         },
         texto: "Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda que no te sale. En el teléfono aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero, una vez por semana. Alguien que sabe más, al otro lado de la pantalla.",
@@ -22812,12 +22816,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             fracaso: {}
           }
         ],
-        escena: "escena_16"
+        escena: "escena_11"
       },
       {
         id: "carrete",
         persona: {
-          nombre: "Jaime Mansilla",
+          nombre: "Jaime",
           rol: "amigo de Porvenir",
           id: "nicolas"
         },
@@ -22880,7 +22884,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "radio",
         persona: {
-          nombre: "Benjamin Gallardo",
+          nombre: "Benjamín",
           rol: "locutor de una radio comunitaria de Punta Arenas"
         },
         texto: "Imagínate la cabina: audífonos puestos, una locutora al frente y tu tema sonando en vivo para quien ande con la radio encendida. Benjamín, de una radio comunitaria de Punta Arenas, tiene un programa de música local y te escribe por Instagram: busca artistas nuevos de la región.",
@@ -23035,7 +23039,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "mostrar_tema",
         persona: {
-          nombre: "Eli Aguilar",
+          nombre: "Eli",
           rol: "colega del trabajo que escucha mucha música"
         },
         texto: "Hora de almuerzo en el trabajo, cada uno con un audífono. Eli, que escucha de todo, te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.",
@@ -23183,7 +23187,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "aniversario_instituto",
         persona: {
-          nombre: "Eli Aguilar",
+          nombre: "Eli",
           rol: "colega del trabajo, organiza el aniversario"
         },
         texto: "Pasillo del trabajo, un cartel del aniversario recién pegado. Eli lo está organizando y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",
@@ -23269,11 +23273,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "productor_opinion",
         persona: {
-          nombre: "David Vera",
+          nombre: "David",
           rol: "productor con estudio en Punta Arenas",
           id: "rodrigo"
         },
-        texto: "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David Vera, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
+        texto: "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
         etapaMax: 1,
         opciones: [
           {
@@ -23342,11 +23346,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "voz_coro",
         persona: {
-          nombre: "Carolyn Soto",
+          nombre: "Carolyn",
           rol: "soprano de un coro de la ciudad",
           id: "francisca"
         },
-        texto: "Afuera del centro cultural, después de un ensayo del coro, cada uno con un audífono escuchando un pedazo de tu tema. Carolyn, soprano, lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
+        texto: "Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella sentada en el borde de la cama con el tema sonando. Lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
         etapaMax: 2,
         opciones: [
           {
@@ -23411,7 +23415,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "video_emprendimiento",
         persona: {
-          nombre: "Brian Cárcamo",
+          nombre: "Brian",
           rol: "amigo con un emprendimiento de cerveza artesanal en Porvenir",
           id: "matias"
         },
@@ -23473,7 +23477,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "bar_viernes",
         persona: {
-          nombre: "Jonathan Barrientos",
+          nombre: "Jonathan",
           rol: "programador de un bar con música en vivo en Punta Arenas",
           id: "ignacio"
         },
@@ -23572,8 +23576,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "alumnos_produccion",
         persona: {
-          nombre: "Javiera Uribe",
-          rol: "apoderada de un liceo de Porvenir"
+          nombre: "Javiera",
+          rol: "apoderada de un liceo de Porvenir",
+          id: "javiera_apoderada"
         },
         texto: "Un taller chico, de dos o tres, cada uno con su notebook y tú mostrando dónde se aprieta. Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador y pregunta si harías clases.",
         etapaMin: 1,
@@ -23975,7 +23980,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "playlist_sur_sintetico",
         persona: {
-          nombre: "Jonathan Barrientos",
+          nombre: "Jonathan",
           rol: 'curador de la playlist "Sur Sintético"',
           id: "ignacio"
         },
@@ -24054,7 +24059,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "documental",
         persona: {
-          nombre: "Carla Bahamonde",
+          nombre: "Carla",
           rol: "documentalista de Tierra del Fuego",
           id: "carolina"
         },
@@ -24128,7 +24133,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "gira_sur",
         persona: {
-          nombre: "Thomas Leiva",
+          nombre: "Thomas",
           rol: "productor de giras en el sur de Chile"
         },
         texto: "Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.",
@@ -24484,7 +24489,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "hugo_caja",
         persona: {
-          nombre: "Julio Ampuero",
+          nombre: "Julio",
           rol: "dueño de una tienda de discos usados en Punta Arenas",
           id: "hugo"
         },
@@ -24773,7 +24778,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "francisca_arreglo",
         persona: {
-          nombre: "Carolyn Soto",
+          nombre: "Carolyn",
           rol: "soprano de un coro de la ciudad",
           id: "francisca"
         },
@@ -24855,7 +24860,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "rodrigo_mezcla",
         persona: {
-          nombre: "David Vera",
+          nombre: "David",
           rol: "productor con estudio en Punta Arenas",
           id: "rodrigo"
         },
@@ -24936,7 +24941,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "matias_festival_cerveza",
         persona: {
-          nombre: "Brian Cárcamo",
+          nombre: "Brian",
           rol: "amigo con una cervecería en Porvenir",
           id: "matias"
         },
@@ -25020,7 +25025,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "carolina_estreno",
         persona: {
-          nombre: "Carla Bahamonde",
+          nombre: "Carla",
           rol: "documentalista de Tierra del Fuego",
           id: "carolina"
         },
@@ -25112,7 +25117,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "hugo_cierra",
         persona: {
-          nombre: "Julio Ampuero",
+          nombre: "Julio",
           rol: "dueño de una tienda de discos usados en Punta Arenas",
           id: "hugo"
         },
@@ -25265,7 +25270,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "hugo_sesion",
         persona: {
-          nombre: "Julio Ampuero",
+          nombre: "Julio",
           rol: "dueño de una tienda de discos usados en Punta Arenas",
           id: "hugo"
         },
@@ -25340,7 +25345,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "rodrigo_estudio_cierra",
         persona: {
-          nombre: "David Vera",
+          nombre: "David",
           rol: "productor con estudio en Punta Arenas",
           id: "rodrigo"
         },
@@ -25416,7 +25421,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "francisca_disco",
         persona: {
-          nombre: "Carolyn Soto",
+          nombre: "Carolyn",
           rol: "soprano de un coro de la ciudad",
           id: "francisca"
         },
@@ -25498,7 +25503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "matias_jingle",
         persona: {
-          nombre: "Brian Cárcamo",
+          nombre: "Brian",
           rol: "amigo con una cervecería en Porvenir",
           id: "matias"
         },
@@ -25570,7 +25575,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "ignacio_despedida",
         persona: {
-          nombre: "Jonathan Barrientos",
+          nombre: "Jonathan",
           rol: "programador de un bar con música en vivo",
           id: "ignacio"
         },
@@ -25647,7 +25652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "carolina_serie",
         persona: {
-          nombre: "Carla Bahamonde",
+          nombre: "Carla",
           rol: "documentalista de Tierra del Fuego",
           id: "carolina"
         },
@@ -26631,7 +26636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "musico_mayor",
         persona: {
-          nombre: "Julian Vidal",
+          nombre: "Julián",
           rol: "músico de toda la vida de la ciudad",
           id: "armando"
         },
@@ -26947,7 +26952,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "nicolas_manager",
         persona: {
-          nombre: "Jaime Mansilla",
+          nombre: "Jaime",
           rol: "amigo de Porvenir",
           id: "nicolas"
         },
@@ -34780,14 +34785,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   setup.escena = function (id) {
     var p = pasaje(id);
     if (!p) return { id: id, titulo: id, imagen: '', musica: '', notas: '', texto: '' };
-    var campos = { titulo: '', imagen: '', musica: '', notas: '' }, resto = [], enCampos = true;
+    var campos = { titulo: '', imagen: '', musica: '', notas: '', variantes: '' }, resto = [], enCampos = true;
     p.texto.split('\n').forEach(function (l) {
-      var m = enCampos && /^(título|titulo|imagen|musica|notas):\s*(.*)$/.exec(l.trim());
+      var m = enCampos && /^(título|titulo|imagen|musica|notas|variantes):\s*(.*)$/.exec(l.trim());
       if (m) campos[m[1] === 'título' ? 'titulo' : m[1]] = m[2].trim();
       else { if (l.trim()) enCampos = false; resto.push(l); }
     });
     campos.id = id; campos.texto = resto.join('\n').trim();
     return campos;
+  };
+  // La escena con el acompañante del retrato de quien habla (pedido del dueño, 2026-12-06: el sprite de la escena es el
+  // del cuadro de diálogo). «variantes: schair=ruta; pelirroja=ruta» en el pasaje de la escena; si la persona tiene
+  // retrato y la escena tiene esa variante, se usa esa imagen; si no, la escena de siempre.
+  setup.varianteDe = function (persona) {
+    var r = persona && setup.retrato(persona.nombre);
+    var m = r && /([a-z0-9_-]+)\.png$/i.exec(r);
+    return m ? m[1] : '';
+  };
+  setup.escenaCon = function (id, variante) {
+    var e = setup.escena(id);
+    if (variante && e.variantes) {
+      var partes = e.variantes.split(';');
+      for (var i = 0; i < partes.length; i++) {
+        var kv = partes[i].split('='); if (kv.length === 2 && kv[0].trim() === variante) { e.imagen = kv[1].trim(); break; }
+      }
+    }
+    return e;
   };
 
   setup.retrato = function (nombre) {
@@ -35191,19 +35214,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
 
-  function pintarRonda(out, v) {
-    var s = v.situacion;
-    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
-    // Encabezado y menú arriba de la ilustración, chicos (pedido del dueño, 2026-12-06).
+  // El encabezado fijo (trimestre, puntaje, etapa y menú) va en todas las pantallas de la partida, no solo en la
+  // decisión (pedido del dueño, 2026-12-06).
+  function encabezado(out, v) {
     var enc = el('header', 'encabezado');
     cabecera(enc, v);
     menu(enc, v);
     out.appendChild(enc);
+  }
+  function pintarRonda(out, v) {
+    var s = v.situacion;
+    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    encabezado(out, v);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
     var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
+    var variante = setup.varianteDe(s.persona);
+    pintarEscena(izq, setup.escenaCon(setup.escenaDeSituacion(s), variante));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -35227,7 +35255,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
-        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = false;
+        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = false;
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -35236,7 +35264,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
@@ -35294,9 +35322,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return lista.filter(Boolean).slice(0, 2);
   }
   function pintarResultado(out, v) {
-    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    encabezado(out, v);
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(State.variables.escenaJugada || 'pieza'));
+    pintarEscena(izq, setup.escenaCon(State.variables.escenaJugada || 'pieza', State.variables.varianteJugada));
     var marco = izq.querySelector('.marco');
     if (marco) emotesDelResultado(v).forEach(function (nombre) {
       var e = el('img', 'emote'); e.src = setup.ruta('arte/bocetos/vinetas/emotes/' + nombre + '.png'); e.alt = ''; marco.appendChild(e);
@@ -35352,6 +35381,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     completa: 'jornada completa', media: 'media jornada', renuncia: 'renunciar' };
   var nombre = function (id) { return NOMBRES[id] || id; };
   function pintarSemana(out, v) {
+    encabezado(out, v);
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
     var proy = el('div', 'proyeccion');
@@ -35460,6 +35490,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     out.appendChild(caja);
   }
   function pintarFin(out, v) {
+    encabezado(out, v);
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
@@ -35693,6 +35724,7 @@ Un tutorial en el notebook y tú imitando con el ukelele, medio compás atrás.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="18" name="escena_16" tags="escena aprender-de-verdad" position="250,400" size="100,100">título: Clase con alguien que sabe más
 imagen: arte/bocetos/vinetas/tanda2/escena_16.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_16--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_16--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_16--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_16--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_16--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_16--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_16--schair.gif
 notas: Boceto: Clase con alguien que sabe más: dos sprites, uno señala el bajo. Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).
 
 Alguien que sabe más te muestra dónde poner los dedos.
@@ -35763,6 +35795,7 @@ Un escenario chico y tres personas de público.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="28" name="escena_26" tags="escena convocatorias-y-escenario" position="550,550" size="100,100">título: Tocando para nadie, el barman mirando el celular
 imagen: arte/bocetos/vinetas/tanda2/escena_26.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_26--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_26--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_26--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_26--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_26--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_26--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_26--schair.gif
 notas: Boceto: Tocando para nadie, el barman mirando el celular. Tocando para nadie, el barman mirando el celular (nota chueca).
 
 Tocas para nadie; el barman mira el celular.
@@ -35791,6 +35824,7 @@ Miras la vitrina de la tienda de instrumentos. Solo miras.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="32" name="escena_30" tags="escena plata-y-horas" position="1150,550" size="100,100">título: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes
 imagen: arte/bocetos/vinetas/tanda2/escena_30.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_30--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_30--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_30--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_30--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_30--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_30--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_30--schair.gif
 notas: Boceto: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes. Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).
 
 Entregas el equipo en su caja y recibes los billetes.
@@ -35819,6 +35853,7 @@ Pagas el pasaje para ir al ensayo pensando en el almuerzo.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="36" name="escena_34" tags="escena relaciones" position="550,700" size="100,100">título: Mostrándole una canción a alguien, los dos con un audífono cada uno
 imagen: arte/bocetos/vinetas/tanda2/escena_34.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_34--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_34--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_34--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_34--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_34--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_34--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_34--schair.gif
 notas: Boceto: Mostrándole una canción a alguien, los dos con un audífono cada uno. Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).
 
 Le muestras una canción a alguien, un audífono cada uno.
@@ -35826,6 +35861,7 @@ Le muestras una canción a alguien, un audífono cada uno.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="37" name="escena_35" tags="escena relaciones" position="700,700" size="100,100">título: Alguien se aburre mientras él no suelta el MPK
 imagen: arte/bocetos/vinetas/tanda2/escena_35.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_35--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_35--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_35--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_35--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_35--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_35--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_35--schair.gif
 notas: Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
 
 Alguien se aburre mientras tú no sueltas el controlador.
@@ -35833,6 +35869,7 @@ Alguien se aburre mientras tú no sueltas el controlador.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="38" name="escena_36" tags="escena relaciones" position="850,700" size="100,100">título: Ensayo con banda, uno llega tarde
 imagen: arte/bocetos/vinetas/tanda2/escena_36.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_36--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_36--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_36--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_36--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_36--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_36--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_36--schair.gif
 notas: Boceto: Ensayo con banda: tres sprites, uno llega tarde. Ensayo con banda: tres sprites, uno llega tarde (reloj).
 
 Ensayo con la banda; uno llega tarde.
@@ -35889,6 +35926,7 @@ En la tienda de vinilos, revisando una caja de discos con la cabeza ladeada.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="46" name="escena_44" tags="escena sampledelia" position="850,850" size="100,100">título: Pagando un disco y mirando la billetera
 imagen: arte/bocetos/vinetas/tanda2/escena_44.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_44--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_44--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_44--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_44--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_44--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_44--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_44--schair.gif
 notas: Boceto: Pagando un disco y mirando la billetera. Pagando un disco y mirando la billetera (moneda).
 
 Pagas un disco y miras la billetera.
@@ -35924,6 +35962,7 @@ La aguja baja sobre el disco y escuchas con los ojos cerrados.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="51" name="escena_49" tags="escena sampledelia" position="400,1000" size="100,100">título: Alguien mayor le pasa una caja de cassettes
 imagen: arte/bocetos/vinetas/tanda2/escena_49.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_49--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_49--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_49--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_49--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_49--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_49--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_49--schair.gif
 notas: Boceto: Alguien mayor le pasa una caja de cassettes. Alguien mayor le pasa una caja de cassettes (corazón).
 
 Alguien mayor te pasa una caja de cassettes.
@@ -36043,6 +36082,7 @@ Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="68" name="escena_66" tags="escena tocar-en-vivo-publico-y-lugares" position="550,1300" size="100,100">título: Jam en el garage con bajo y teclado
 imagen: arte/bocetos/vinetas/tanda3/escena_66.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_66--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_66--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_66--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_66--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_66--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_66--schair.gif
 notas: 
 
 Jam en el garage: bajo, teclado y sampler, cada uno con su nota.
@@ -36151,10 +36191,10 @@ Se genera desde arte/retratos.json (npm run twine:exportar); los retratos salen 
 
 Molly | arte/retratos/molly.png
 Alejandra | arte/retratos/alejandra.png
-Carolyn Soto | arte/retratos/pelirroja.png
-Carla Bahamonde | arte/retratos/morena.png
-Eli Aguilar | arte/retratos/rizada.png
-Paula Henríquez | arte/retratos/rubia.png
+Carolyn | arte/retratos/pelirroja.png
+Carla | arte/retratos/morena.png
+Eli | arte/retratos/rizada.png
+Paula | arte/retratos/rubia.png
 Schair | arte/retratos/schair.png
 
 /* [[Inicio]] */</tw-passagedata><tw-passagedata pid="91" name="Situaciones" tags="hub" position="400,1750" size="100,100">Las situaciones del catálogo. Cada pasaje es lo que se lee en el juego; cada opción tiene su pasaje con lo que dice y lo que pasa después.
@@ -36235,8 +36275,8 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[subir_tema]]
 * [[aniversario_instituto]]
 
-[[Inicio]]</tw-passagedata><tw-passagedata pid="92" name="productor_opinion" tags="situacion escalera" position="550,1750" size="100,100">/* David Vera, productor con estudio en Punta Arenas · escena: escena_20 */
-Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David Vera, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»
+[[Inicio]]</tw-passagedata><tw-passagedata pid="92" name="productor_opinion" tags="situacion escalera" position="550,1750" size="100,100">/* David, productor con estudio en Punta Arenas · escena: escena_20 */
+Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»
 
 /* opciones: [[productor_opinion/mandar]] [[productor_opinion/sesion]] [[productor_opinion/tres]] [[productor_opinion/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="93" name="productor_opinion/mandar" tags="opcion" position="700,1750" size="100,100">Le dices que sí y le mandas tu tema más terminado
 /* 55% de éxito, 4 h, oficio: sonido */
@@ -36254,8 +36294,8 @@ Una crítica dura también enseña, si la escuchas.
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[productor_opinion]] */</tw-passagedata><tw-passagedata pid="97" name="voz_coro" tags="situacion escalera" position="100,1900" size="100,100">/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_34 */
-Afuera del centro cultural, después de un ensayo del coro, cada uno con un audífono escuchando un pedazo de tu tema. Carolyn, soprano, lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.
+/* [[productor_opinion]] */</tw-passagedata><tw-passagedata pid="97" name="voz_coro" tags="situacion escalera" position="100,1900" size="100,100">/* Carolyn, soprano de un coro de la ciudad · escena: escena_34 */
+Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella sentada en el borde de la cama con el tema sonando. Lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.
 
 /* opciones: [[voz_coro/grabar]] [[voz_coro/proyecto]] [[voz_coro/cantar_tu]] [[voz_coro/instrumental]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="98" name="voz_coro/grabar" tags="opcion" position="250,1900" size="100,100">La invitas a grabar la voz de un tema
 /* 50% de éxito, 10 h, oficio: sonido */
@@ -36273,7 +36313,7 @@ Las colaboraciones sin compromiso se enfrían; con calendario, también pesan.
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[voz_coro]] */</tw-passagedata><tw-passagedata pid="102" name="video_emprendimiento" tags="situacion escalera" position="850,1900" size="100,100">/* Brian Cárcamo, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: escena_22 */
+/* [[voz_coro]] */</tw-passagedata><tw-passagedata pid="102" name="video_emprendimiento" tags="situacion escalera" position="850,1900" size="100,100">/* Brian, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: escena_22 */
 Noche en la pieza, los ojos cerrados sobre la mezcla, cuando te escribe Brian: está grabando un video para la cervecería y necesita música de fondo. «¿Cuánto me cobrarías?». Nunca le has puesto precio a nada tuyo.
 
 /* opciones: [[video_emprendimiento/cobrar]] [[video_emprendimiento/gratis]] [[video_emprendimiento/licencia]] [[video_emprendimiento/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="103" name="video_emprendimiento/cobrar" tags="opcion" position="1000,1900" size="100,100">Le cobras $40.000 y haces algo a medida
@@ -36292,7 +36332,7 @@ Noche en la pieza, los ojos cerrados sobre la mezcla, cuando te escribe Brian: e
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[video_emprendimiento]] */</tw-passagedata><tw-passagedata pid="107" name="bar_viernes" tags="situacion escalera" position="400,2050" size="100,100">/* Jonathan Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
+/* [[video_emprendimiento]] */</tw-passagedata><tw-passagedata pid="107" name="bar_viernes" tags="situacion escalera" position="400,2050" size="100,100">/* Jonathan, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
 El bar de Jonathan un viernes: por primera vez la gente deja la barra y se pone a bailar con un tema tuyo. Eso te ofrece para la otra semana, en plata: sesenta mil más una cena. El ferry va por tu cuenta y el pronóstico anuncia viento.
 
 /* opciones: [[bar_viernes/set_ep]] [[bar_viernes/teclado]] [[bar_viernes/negociar]] [[bar_viernes/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="108" name="bar_viernes/set_ep" tags="opcion" position="550,2050" size="100,100">Tocas un set con {secuenciar}
@@ -36311,7 +36351,7 @@ El bar de Jonathan un viernes: por primera vez la gente deja la barra y se pone 
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[bar_viernes]] */</tw-passagedata><tw-passagedata pid="112" name="alumnos_produccion" tags="situacion escalera" position="1150,2050" size="100,100">/* Javiera Uribe, apoderada de un liceo de Porvenir · escena: escena_65 */
+/* [[bar_viernes]] */</tw-passagedata><tw-passagedata pid="112" name="alumnos_produccion" tags="situacion escalera" position="1150,2050" size="100,100">/* Javiera, apoderada de un liceo de Porvenir · escena: escena_65 */
 Un taller chico, de dos o tres, cada uno con su notebook y tú mostrando dónde se aprieta. Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador y pregunta si harías clases.
 
 /* opciones: [[alumnos_produccion/dos]] [[alumnos_produccion/uno]] [[alumnos_produccion/taller]] [[alumnos_produccion/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="113" name="alumnos_produccion/dos" tags="opcion" position="100,2200" size="100,100">Aceptas a los dos: $50.000 al mes cada uno, 3 horas a la semana
@@ -36406,7 +36446,7 @@ Noche en la pieza, el correo abierto. Entre la publicidad hay uno de Faro Negro,
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[micro_sello]] */</tw-passagedata><tw-passagedata pid="137" name="playlist_sur_sintetico" tags="situacion escalera" position="100,2650" size="100,100">/* Jonathan Barrientos, curador de la playlist &quot;Sur Sintético&quot; · escena: escena_24 */
+/* [[micro_sello]] */</tw-passagedata><tw-passagedata pid="137" name="playlist_sur_sintetico" tags="situacion escalera" position="100,2650" size="100,100">/* Jonathan, curador de la playlist &quot;Sur Sintético&quot; · escena: escena_24 */
 Noche en la pieza, el correo abierto y el dedo en «actualizar» sin razón. Jonathan, que además cura la playlist «Sur Sintético», abrió el envío de temas para la próxima renovación de su lista de electrónica del sur. Tú todavía no mandas nada.
 
 /* opciones: [[playlist_sur_sintetico/postular]] [[playlist_sur_sintetico/nota]] [[playlist_sur_sintetico/feedback]] [[playlist_sur_sintetico/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="138" name="playlist_sur_sintetico/postular" tags="opcion" position="250,2650" size="100,100">Le mandas el tema que vas a publicar
@@ -36425,7 +36465,7 @@ Noche en la pieza, el correo abierto y el dedo en «actualizar» sin razón. Jon
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[playlist_sur_sintetico]] */</tw-passagedata><tw-passagedata pid="142" name="documental" tags="situacion escalera" position="850,2650" size="100,100">/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_22 */
+/* [[playlist_sur_sintetico]] */</tw-passagedata><tw-passagedata pid="142" name="documental" tags="situacion escalera" position="850,2650" size="100,100">/* Carla, documentalista de Tierra del Fuego · escena: escena_22 */
 Los ojos cerrados sobre la mezcla final, los audífonos puestos, y al abrirlos un mensaje de Carla, documentalista de Tierra del Fuego: está terminando una película sobre la estancia ganadera y busca música original. Tiene cuatrocientos mil para eso.
 
 /* opciones: [[documental/encargo]] [[documental/tus_temas]] [[documental/con_amigo]] [[documental/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="143" name="documental/encargo" tags="opcion" position="1000,2650" size="100,100">Aceptas el encargo completo
@@ -36444,7 +36484,7 @@ Los ojos cerrados sobre la mezcla final, los audífonos puestos, y al abrirlos u
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[documental]] */</tw-passagedata><tw-passagedata pid="147" name="gira_sur" tags="situacion escalera" position="400,2800" size="100,100">/* Thomas Leiva, productor de giras en el sur de Chile · escena: escena_27 */
+/* [[documental]] */</tw-passagedata><tw-passagedata pid="147" name="gira_sur" tags="situacion escalera" position="400,2800" size="100,100">/* Thomas, productor de giras en el sur de Chile · escena: escena_27 */
 Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.
 
 /* opciones: [[gira_sur/completa]] [[gira_sur/dos]] [[gira_sur/online]] [[gira_sur/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="148" name="gira_sur/completa" tags="opcion" position="550,2800" size="100,100">Haces las cinco fechas
@@ -36539,7 +36579,7 @@ Escuchar música nueva también te cambia a ti.
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[mentoria]] */</tw-passagedata><tw-passagedata pid="172" name="hugo_caja" tags="situacion etapas" position="550,3250" size="100,100">/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_43 */
+/* [[mentoria]] */</tw-passagedata><tw-passagedata pid="172" name="hugo_caja" tags="situacion etapas" position="550,3250" size="100,100">/* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_43 */
 Tienda de discos usados en Punta Arenas, una tarde de sábado. Julio te muestra una caja que llegó de una casa que vaciaron y te deja mirar con la cabeza ladeada. «Llévatela por quince lucas. Ni yo sé qué hay adentro.»
 
 /* opciones: [[hugo_caja/comprar]] [[hugo_caja/revisar]] [[hugo_caja/mitad]] [[hugo_caja/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="173" name="hugo_caja/comprar" tags="opcion" position="700,3250" size="100,100">Le compras la caja sin mirar
@@ -36615,7 +36655,7 @@ Refrescas el correo esperando otra respuesta cuando entra una que no esperabas: 
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[nota_medio]] */</tw-passagedata><tw-passagedata pid="192" name="francisca_arreglo" tags="situacion etapas" position="1150,3550" size="100,100">/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_17 */
+/* [[nota_medio]] */</tw-passagedata><tw-passagedata pid="192" name="francisca_arreglo" tags="situacion etapas" position="1150,3550" size="100,100">/* Carolyn, soprano de un coro de la ciudad · escena: escena_17 */
 La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn. Desde que te dijo a la salida del coro que le gustaría cantar algo tuyo, la idea creció: un arreglo para el concierto de fin de año, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»
 
 /* opciones: [[francisca_arreglo/arreglo]] [[francisca_arreglo/base]] [[francisca_arreglo/cobrar]] [[francisca_arreglo/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="193" name="francisca_arreglo/arreglo" tags="opcion" position="100,3700" size="100,100">Escribes el arreglo y vas a los ensayos
@@ -36634,7 +36674,7 @@ El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirl
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[francisca_arreglo]] */</tw-passagedata><tw-passagedata pid="197" name="rodrigo_mezcla" tags="situacion etapas" position="700,3700" size="100,100">/* David Vera, productor con estudio en Punta Arenas · escena: escena_06 */
+/* [[francisca_arreglo]] */</tw-passagedata><tw-passagedata pid="197" name="rodrigo_mezcla" tags="situacion etapas" position="700,3700" size="100,100">/* David, productor con estudio en Punta Arenas · escena: escena_06 */
 Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David, el que te dio su opinión honesta sobre la maqueta: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»
 
 /* opciones: [[rodrigo_mezcla/ir]] [[rodrigo_mezcla/publicar]] [[rodrigo_mezcla/pagar]] [[rodrigo_mezcla/otro_dia]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="198" name="rodrigo_mezcla/ir" tags="opcion" position="850,3700" size="100,100">Vas con las pistas y aprendes mirando
@@ -36653,7 +36693,7 @@ Queda bien. Pero no sabes qué hizo, y la próxima vez vas a tener que pagar de 
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[rodrigo_mezcla]] */</tw-passagedata><tw-passagedata pid="202" name="matias_festival_cerveza" tags="situacion etapas" position="250,3850" size="100,100">/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_53 */
+/* [[rodrigo_mezcla]] */</tw-passagedata><tw-passagedata pid="202" name="matias_festival_cerveza" tags="situacion etapas" position="250,3850" size="100,100">/* Brian, amigo con una cervecería en Porvenir · escena: escena_53 */
 La plaza de Porvenir un sábado de feria, un parlante con cumbia y tú con el grabador escondido en la chaqueta, cazando sonidos. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza artesanal aquí mismo y quiere música en vivo. «Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.»
 
 /* opciones: [[matias_festival_cerveza/set]] [[matias_festival_cerveza/corto]] [[matias_festival_cerveza/dj]] [[matias_festival_cerveza/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="203" name="matias_festival_cerveza/set" tags="opcion" position="400,3850" size="100,100">Preparas un set de una hora
@@ -36672,7 +36712,7 @@ Viento, frío y gente bailando con parka. Una hora que se te pasa en diez minuto
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[matias_festival_cerveza]] */</tw-passagedata><tw-passagedata pid="207" name="carolina_estreno" tags="situacion etapas" position="1000,3850" size="100,100">/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_38 */
+/* [[matias_festival_cerveza]] */</tw-passagedata><tw-passagedata pid="207" name="carolina_estreno" tags="situacion etapas" position="1000,3850" size="100,100">/* Carla, documentalista de Tierra del Fuego · escena: escena_38 */
 Celebrando con amigos después de un toque, Carla te aparta un momento: el documental con tu música se estrena en un festival en Valdivia y quiere que toques la banda sonora en vivo después de la función. «Te pagan el pasaje; el resto lo vemos.»
 
 /* opciones: [[carolina_estreno/en_vivo]] [[carolina_estreno/grabado]] [[carolina_estreno/video]] [[carolina_estreno/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="208" name="carolina_estreno/en_vivo" tags="opcion" position="1150,3850" size="100,100">Viajas y tocas en vivo
@@ -36691,7 +36731,7 @@ La sala a oscuras, la pantalla arriba y tú abajo. Cuando prenden la luz, hay ge
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[carolina_estreno]] */</tw-passagedata><tw-passagedata pid="212" name="hugo_cierra" tags="situacion etapas" position="550,4000" size="100,100">/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
+/* [[carolina_estreno]] */</tw-passagedata><tw-passagedata pid="212" name="hugo_cierra" tags="situacion etapas" position="550,4000" size="100,100">/* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
 La tienda de Julio, tú pagando un disco y mirando la billetera, cuando te lo dice: cierra. El arriendo subió y ya no da. Te llamó antes que a nadie. «Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.»
 
 /* opciones: [[hugo_cierra/comprar]] [[hugo_cierra/sesion]] [[hugo_cierra/ayudar]] [[hugo_cierra/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="213" name="hugo_cierra/comprar" tags="opcion" position="700,4000" size="100,100">Le compras una selección a precio justo
@@ -36729,7 +36769,7 @@ La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[valentina_podcast]] */</tw-passagedata><tw-passagedata pid="222" name="hugo_sesion" tags="situacion etapas" position="850,4150" size="100,100">/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
+/* [[valentina_podcast]] */</tw-passagedata><tw-passagedata pid="222" name="hugo_sesion" tags="situacion etapas" position="850,4150" size="100,100">/* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
 La tienda de Julio, un sábado cerca del cierre, meses después de la caja que te vendió a ciegas. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»
 
 /* opciones: [[hugo_sesion/tocar]] [[hugo_sesion/escuchar]] [[hugo_sesion/grabar]] [[hugo_sesion/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="223" name="hugo_sesion/tocar" tags="opcion" position="1000,4150" size="100,100">Llevas tus temas y los mezclas con sus discos
@@ -36748,7 +36788,7 @@ Quince personas que escuchan de verdad. Alguien pregunta de quién era el tercer
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[hugo_sesion]] */</tw-passagedata><tw-passagedata pid="227" name="rodrigo_estudio_cierra" tags="situacion etapas" position="400,4300" size="100,100">/* David Vera, productor con estudio en Punta Arenas · escena: escena_30 */
+/* [[hugo_sesion]] */</tw-passagedata><tw-passagedata pid="227" name="rodrigo_estudio_cierra" tags="situacion etapas" position="400,4300" size="100,100">/* David, productor con estudio en Punta Arenas · escena: escena_30 */
 El estudio de David a medio desarmar, cajas en el suelo y una mano que entrega billetes por un equipo. Se va a Santiago. Antes de cerrar te ofrece dos cosas: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
 
 /* opciones: [[rodrigo_estudio_cierra/grabar]] [[rodrigo_estudio_cierra/monitores]] [[rodrigo_estudio_cierra/ayudar]] [[rodrigo_estudio_cierra/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="228" name="rodrigo_estudio_cierra/grabar" tags="opcion" position="550,4300" size="100,100">Te tomas la semana y grabas tu EP con él
@@ -36767,7 +36807,7 @@ Te regala la silla del estudio. &quot;Para que te sientes a terminar las cosas.&
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[rodrigo_estudio_cierra]] */</tw-passagedata><tw-passagedata pid="232" name="francisca_disco" tags="situacion etapas" position="1150,4300" size="100,100">/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_19 */
+/* [[rodrigo_estudio_cierra]] */</tw-passagedata><tw-passagedata pid="232" name="francisca_disco" tags="situacion etapas" position="1150,4300" size="100,100">/* Carolyn, soprano de un coro de la ciudad · escena: escena_19 */
 Grabando voz en la pieza con la almohada contra la pared, como siempre, cuando Carolyn te manda el mensaje: quiere grabar un EP de verdad. Su voz y tu electrónica, cuatro temas, con nombre propio. «Si lo hacemos, lo hacemos bien. Y lo firmamos los dos.»
 
 /* opciones: [[francisca_disco/ep]] [[francisca_disco/single]] [[francisca_disco/producir]] [[francisca_disco/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="233" name="francisca_disco/ep" tags="opcion" position="100,4450" size="100,100">Graban el EP a medias y lo publican
@@ -36786,7 +36826,7 @@ Cuatro temas con dos nombres en la portada. Lo escuchas en la radio del taxi y n
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[francisca_disco]] */</tw-passagedata><tw-passagedata pid="237" name="matias_jingle" tags="situacion etapas" position="700,4450" size="100,100">/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_12 */
+/* [[francisca_disco]] */</tw-passagedata><tw-passagedata pid="237" name="matias_jingle" tags="situacion etapas" position="700,4450" size="100,100">/* Brian, amigo con una cervecería en Porvenir · escena: escena_12 */
 Contando compases con los dedos para ver cuánto cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle para radio y redes. «Les mostré tu música. Tienen plata y poco tiempo.»
 
 /* opciones: [[matias_jingle/hacerlo]] [[matias_jingle/licenciar]] [[matias_jingle/mas]] [[matias_jingle/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="238" name="matias_jingle/hacerlo" tags="opcion" position="850,4450" size="100,100">Haces el jingle a medida
@@ -36805,7 +36845,7 @@ Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos.
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[matias_jingle]] */</tw-passagedata><tw-passagedata pid="242" name="ignacio_despedida" tags="situacion etapas" position="250,4600" size="100,100">/* Jonathan Barrientos, programador de un bar con música en vivo · escena: escena_26 */
+/* [[matias_jingle]] */</tw-passagedata><tw-passagedata pid="242" name="ignacio_despedida" tags="situacion etapas" position="250,4600" size="100,100">/* Jonathan, programador de un bar con música en vivo · escena: escena_26 */
 Un martes flojo en el bar, tocando para nadie y el barman mirando el celular. Al terminar, Jonathan te lo cuenta: deja el bar, se va a vivir al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»
 
 /* opciones: [[ignacio_despedida/programar]] [[ignacio_despedida/ultima]] [[ignacio_despedida/despedir]] [[ignacio_despedida/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="243" name="ignacio_despedida/programar" tags="opcion" position="400,4600" size="100,100">Tomas la programación de los viernes
@@ -36824,7 +36864,7 @@ Ahora eres tú quien le dice que sí o que no a los que empiezan.
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[ignacio_despedida]] */</tw-passagedata><tw-passagedata pid="247" name="carolina_serie" tags="situacion etapas" position="1000,4600" size="100,100">/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_20 */
+/* [[ignacio_despedida]] */</tw-passagedata><tw-passagedata pid="247" name="carolina_serie" tags="situacion etapas" position="1000,4600" size="100,100">/* Carla, documentalista de Tierra del Fuego · escena: escena_20 */
 La pantalla llena de regiones y tú con la cabeza entre las manos: así te pilla el mensaje de Carla. Después del documental, firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. «Son nueve meses. Pagan por mes. Y es mucho.»
 
 /* opciones: [[carolina_serie/toda]] [[carolina_serie/tema]] [[carolina_serie/recomendar]] [[carolina_serie/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="248" name="carolina_serie/toda" tags="opcion" position="1150,4600" size="100,100">Tomas la serie completa
@@ -37090,7 +37130,7 @@ Cumbias, cuecas y un par de clásicos. Te pagan y te piden para el próximo año
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[fonda_fiestas_patrias]] */</tw-passagedata><tw-passagedata pid="317" name="musico_mayor" tags="situacion etapas" position="700,5950" size="100,100">/* Julian Vidal, músico de toda la vida de la ciudad · escena: escena_49 */
+/* [[fonda_fiestas_patrias]] */</tw-passagedata><tw-passagedata pid="317" name="musico_mayor" tags="situacion etapas" position="700,5950" size="100,100">/* Julián, músico de toda la vida de la ciudad · escena: escena_49 */
 La casa de Julián, lleno de cassettes y recortes. Lleva cuarenta años tocando en la ciudad y te pasa una caja de cintas sin decir nada. Después, la invitación: escuchar tu disco completo con él, de corrido, «y te digo la verdad».
 
 /* opciones: [[musico_mayor/escuchar]] [[musico_mayor/discutir]] [[musico_mayor/tocar]] [[musico_mayor/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="318" name="musico_mayor/escuchar" tags="opcion" position="850,5950" size="100,100">Escuchas todo sin defenderte
@@ -37166,7 +37206,7 @@ Tu nombre después del suyo en todas las plataformas. Entra gente que no sabía 
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[remix_para_otro]] */</tw-passagedata><tw-passagedata pid="337" name="nicolas_manager" tags="situacion etapas" position="100,6400" size="100,100">/* Jaime Mansilla, amigo de Porvenir · escena: escena_34 */
+/* [[remix_para_otro]] */</tw-passagedata><tw-passagedata pid="337" name="nicolas_manager" tags="situacion etapas" position="100,6400" size="100,100">/* Jaime, amigo de Porvenir · escena: escena_34 */
 Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime, el del asado de los viernes. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»
 
 /* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="338" name="nicolas_manager/aceptar" tags="opcion" position="250,6400" size="100,100">Aceptas y le das acceso a todo
@@ -37299,7 +37339,7 @@ Por primera vez alguien más pone la plata. También opina.
 /* 80% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[sello_mediano]] */</tw-passagedata><tw-passagedata pid="372" name="acreditacion" tags="situacion provisional" position="550,7000" size="100,100">/* Paula Henríquez, tu jefa · escena: escena_32 */
+/* [[sello_mediano]] */</tw-passagedata><tw-passagedata pid="372" name="acreditacion" tags="situacion provisional" position="550,7000" size="100,100">/* Paula, tu jefa · escena: escena_32 */
 Sala de profesores, media mañana, con el sampler en la mochila porque pensabas quedarte un rato después de clases. Paula se sienta al frente: se viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar la mezcla de un tema.
 
 /* opciones: [[acreditacion/quedarse]] [[acreditacion/repartir]] [[acreditacion/dias]] [[acreditacion/taller]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="373" name="acreditacion/quedarse" tags="opcion" position="700,7000" size="100,100">Te quedas hasta tarde en el trabajo y dejas la música este mes
@@ -37356,7 +37396,7 @@ Las reproducciones artificiales no traen oyentes reales y pueden hacer que retir
 /* 65% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-/* [[playlist_pagada]] */</tw-passagedata><tw-passagedata pid="387" name="telonero" tags="situacion provisional" position="400,7300" size="100,100">/* Jonathan Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_68 */
+/* [[playlist_pagada]] */</tw-passagedata><tw-passagedata pid="387" name="telonero" tags="situacion provisional" position="400,7300" size="100,100">/* Jonathan, programador de un bar con música en vivo en Punta Arenas · escena: escena_68 */
 Terminal del ferry, el viento doblándote la chaqueta, mirando el horario de los cruces. Jonathan, que programa un bar con música en vivo en Punta Arenas, te escribió: le llegó tu tema por un conocido y te ofrece abrir un viernes. Treinta minutos, sin pago, solo consumo. Y el cruce corre por tu cuenta.
 
 /* opciones: [[telonero/pista]] [[telonero/en_vivo]] [[telonero/reprogramar]] [[telonero/rechazar]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="388" name="telonero/pista" tags="opcion" position="550,7300" size="100,100">Aceptas y tocas sobre pistas con {secuenciar}
@@ -37375,7 +37415,7 @@ Terminal del ferry, el viento doblándote la chaqueta, mirando el horario de los
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[telonero]] */</tw-passagedata><tw-passagedata pid="392" name="deuda_banco" tags="situacion provisional" position="1150,7300" size="100,100">/* Carolina Soto, ejecutiva de tu banco · escena: escena_31 */
+/* [[telonero]] */</tw-passagedata><tw-passagedata pid="392" name="deuda_banco" tags="situacion provisional" position="1150,7300" size="100,100">/* Carolina, ejecutiva de tu banco · escena: escena_31 */
 Fin de mes. El bajo con una cuerda cortada que no has repuesto y la billetera con lo justo. Suena el teléfono: Carolina, del banco. Te ofrece juntar todas las deudas en un solo crédito, con una cuota más baja y más años por delante.
 
 /* opciones: [[deuda_banco/consolidar]] [[deuda_banco/credito_equipo]] [[deuda_banco/plan_agresivo]] [[deuda_banco/nada]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="393" name="deuda_banco/consolidar" tags="opcion" position="100,7450" size="100,100">Consolidas: cuota más baja, más años pagando
@@ -37394,8 +37434,8 @@ Pagas más intereses en total.
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[deuda_banco]] */</tw-passagedata><tw-passagedata pid="397" name="control_salud" tags="situacion provisional" position="700,7450" size="100,100">/* Dr. Felipe Muñoz, médico del CESFAM · escena: escena_40 */
-Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el doctor Muñoz revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.
+/* [[deuda_banco]] */</tw-passagedata><tw-passagedata pid="397" name="control_salud" tags="situacion provisional" position="700,7450" size="100,100">/* Felipe, médico del CESFAM · escena: escena_40 */
+Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el Felipe revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.
 
 /* opciones: [[control_salud/caminar]] [[control_salud/gimnasio]] [[control_salud/postergar]] [[control_salud/dormir]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="398" name="control_salud/caminar" tags="opcion" position="850,7450" size="100,100">Caminas 30 minutos diarios por la costanera
 /* 55% de éxito, sin oficio */
@@ -37413,7 +37453,7 @@ Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el 
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[control_salud]] */</tw-passagedata><tw-passagedata pid="402" name="clases_teclado" tags="situacion provisional" position="250,7600" size="100,100">/* Javiera Contreras, profesora de piano online · escena: escena_16 */
+/* [[control_salud]] */</tw-passagedata><tw-passagedata pid="402" name="clases_teclado" tags="situacion provisional" position="250,7600" size="100,100">/* Javiera, profesora de piano online · escena: escena_11 */
 Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda que no te sale. En el teléfono aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero, una vez por semana. Alguien que sabe más, al otro lado de la pantalla.
 
 /* opciones: [[clases_teclado/pagar_clases]] [[clases_teclado/youtube]] [[clases_teclado/solo_tus_temas]] [[clases_teclado/postergar_clases]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="403" name="clases_teclado/pagar_clases" tags="opcion" position="400,7600" size="100,100">Tomas clases semanales pagadas
@@ -37432,7 +37472,7 @@ Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[clases_teclado]] */</tw-passagedata><tw-passagedata pid="407" name="carrete" tags="situacion provisional" position="1000,7600" size="100,100">/* Jaime Mansilla, amigo de Porvenir · escena: escena_38 */
+/* [[clases_teclado]] */</tw-passagedata><tw-passagedata pid="407" name="carrete" tags="situacion provisional" position="1000,7600" size="100,100">/* Jaime, amigo de Porvenir · escena: escena_38 */
 Sales de clases y Jaime te escribe: asado el viernes en su casa, con los de siempre. Hace semanas que no los ves. Tenías el fin de semana reservado para cerrar la mezcla de un tema, y lo sabes.
 
 /* opciones: [[carrete/ir_temprano]] [[carrete/quedarse_tema]] [[carrete/invitarlo]] [[carrete/ir_tarde]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="408" name="carrete/ir_temprano" tags="opcion" position="1150,7600" size="100,100">Vas y vuelves temprano
@@ -37451,7 +37491,7 @@ Sales de clases y Jaime te escribe: asado el viernes en su casa, con los de siem
 /* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[carrete]] */</tw-passagedata><tw-passagedata pid="412" name="radio" tags="situacion provisional" position="550,7750" size="100,100">/* Benjamin Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
+/* [[carrete]] */</tw-passagedata><tw-passagedata pid="412" name="radio" tags="situacion provisional" position="550,7750" size="100,100">/* Benjamín, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
 Imagínate la cabina: audífonos puestos, una locutora al frente y tu tema sonando en vivo para quien ande con la radio encendida. Benjamín, de una radio comunitaria de Punta Arenas, tiene un programa de música local y te escribe por Instagram: busca artistas nuevos de la región.
 
 /* opciones: [[radio/mandar_tema]] [[radio/entrevista]] [[radio/contactos_radio]] [[radio/no_responder]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="413" name="radio/mandar_tema" tags="opcion" position="700,7750" size="100,100">Le mandas tu tema más pulido
@@ -37489,7 +37529,7 @@ Centro cultural de Porvenir, una vez al mes: unas veinte sillas, casi todos cono
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[microfono_abierto]] */</tw-passagedata><tw-passagedata pid="422" name="mostrar_tema" tags="situacion provisional" position="850,7900" size="100,100">/* Eli Aguilar, colega del trabajo que escucha mucha música · escena: escena_34 */
+/* [[microfono_abierto]] */</tw-passagedata><tw-passagedata pid="422" name="mostrar_tema" tags="situacion provisional" position="850,7900" size="100,100">/* Eli, colega del trabajo que escucha mucha música · escena: escena_34 */
 Hora de almuerzo en el trabajo, cada uno con un audífono. Eli, que escucha de todo, te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.
 
 /* opciones: [[mostrar_tema/mostrarlo]] [[mostrar_tema/mostrar_y_pedir]] [[mostrar_tema/guardarlo]] [[mostrar_tema/foro]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="423" name="mostrar_tema/mostrarlo" tags="opcion" position="1000,7900" size="100,100">Le muestras el tema y le pides una opinión honesta
@@ -37527,7 +37567,7 @@ Lo que subes queda ahí; una maqueta floja también habla de ti.
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-/* [[subir_tema]] */</tw-passagedata><tw-passagedata pid="432" name="aniversario_instituto" tags="situacion provisional" position="1150,8050" size="100,100">/* Eli Aguilar, colega del trabajo, organiza el aniversario · escena: escena_32 */
+/* [[subir_tema]] */</tw-passagedata><tw-passagedata pid="432" name="aniversario_instituto" tags="situacion provisional" position="1150,8050" size="100,100">/* Eli, colega del trabajo, organiza el aniversario · escena: escena_32 */
 Pasillo del trabajo, un cartel del aniversario recién pegado. Eli lo está organizando y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.
 
 /* opciones: [[aniversario_instituto/dj_set]] [[aniversario_instituto/un_tema]] [[aniversario_instituto/sonido]] [[aniversario_instituto/decir_no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="433" name="aniversario_instituto/dj_set" tags="opcion" position="100,8200" size="100,100">Armas un set con tus temas y otros, con {secuenciar} y {teclas}

@@ -6,7 +6,7 @@
     {
       "id": "acreditacion",
       "persona": {
-        "nombre": "Paula Henríquez",
+        "nombre": "Paula",
         "rol": "tu jefa"
       },
       "texto": "Sala de profesores, media mañana, con el sampler en la mochila porque pensabas quedarte un rato después de clases. Paula se sienta al frente: se viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar la mezcla de un tema.",
@@ -211,7 +211,7 @@
     {
       "id": "telonero",
       "persona": {
-        "nombre": "Jonathan Barrientos",
+        "nombre": "Jonathan",
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
@@ -303,8 +303,9 @@
     {
       "id": "deuda_banco",
       "persona": {
-        "nombre": "Carolina Soto",
-        "rol": "ejecutiva de tu banco"
+        "nombre": "Carolina",
+        "rol": "ejecutiva de tu banco",
+        "id": "carolina_banco"
       },
       "texto": "Fin de mes. El bajo con una cuerda cortada que no has repuesto y la billetera con lo justo. Suena el teléfono: Carolina, del banco. Te ofrece juntar todas las deudas en un solo crédito, con una cuota más baja y más años por delante.",
       "condiciones": [
@@ -372,10 +373,10 @@
     {
       "id": "control_salud",
       "persona": {
-        "nombre": "Dr. Felipe Muñoz",
+        "nombre": "Felipe",
         "rol": "médico del CESFAM"
       },
-      "texto": "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el doctor Muñoz revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
+      "texto": "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el Felipe revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
       "condiciones": [
         {
           "variable": "salud",
@@ -435,7 +436,7 @@
     {
       "id": "clases_teclado",
       "persona": {
-        "nombre": "Javiera Contreras",
+        "nombre": "Javiera",
         "rol": "profesora de piano online"
       },
       "texto": "Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda que no te sale. En el teléfono aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero, una vez por semana. Alguien que sabe más, al otro lado de la pantalla.",
@@ -485,12 +486,12 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_16"
+      "escena": "escena_11"
     },
     {
       "id": "carrete",
       "persona": {
-        "nombre": "Jaime Mansilla",
+        "nombre": "Jaime",
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
@@ -553,7 +554,7 @@
     {
       "id": "radio",
       "persona": {
-        "nombre": "Benjamin Gallardo",
+        "nombre": "Benjamín",
         "rol": "locutor de una radio comunitaria de Punta Arenas"
       },
       "texto": "Imagínate la cabina: audífonos puestos, una locutora al frente y tu tema sonando en vivo para quien ande con la radio encendida. Benjamín, de una radio comunitaria de Punta Arenas, tiene un programa de música local y te escribe por Instagram: busca artistas nuevos de la región.",
@@ -708,7 +709,7 @@
     {
       "id": "mostrar_tema",
       "persona": {
-        "nombre": "Eli Aguilar",
+        "nombre": "Eli",
         "rol": "colega del trabajo que escucha mucha música"
       },
       "texto": "Hora de almuerzo en el trabajo, cada uno con un audífono. Eli, que escucha de todo, te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.",
@@ -856,7 +857,7 @@
     {
       "id": "aniversario_instituto",
       "persona": {
-        "nombre": "Eli Aguilar",
+        "nombre": "Eli",
         "rol": "colega del trabajo, organiza el aniversario"
       },
       "texto": "Pasillo del trabajo, un cartel del aniversario recién pegado. Eli lo está organizando y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",

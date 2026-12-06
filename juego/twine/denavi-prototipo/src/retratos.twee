@@ -5,10 +5,10 @@ Se genera desde arte/retratos.json (npm run twine:exportar); los retratos salen 
 
 Molly | arte/retratos/molly.png
 Alejandra | arte/retratos/alejandra.png
-Carolyn Soto | arte/retratos/pelirroja.png
-Carla Bahamonde | arte/retratos/morena.png
-Eli Aguilar | arte/retratos/rizada.png
-Paula Henríquez | arte/retratos/rubia.png
+Carolyn | arte/retratos/pelirroja.png
+Carla | arte/retratos/morena.png
+Eli | arte/retratos/rizada.png
+Paula | arte/retratos/rubia.png
 Schair | arte/retratos/schair.png
 
 /* [[Inicio]] */

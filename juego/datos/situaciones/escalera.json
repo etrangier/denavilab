@@ -6,11 +6,11 @@
     {
       "id": "productor_opinion",
       "persona": {
-        "nombre": "David Vera",
+        "nombre": "David",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David Vera, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
+      "texto": "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
       "etapaMax": 1,
       "opciones": [
         {
@@ -79,11 +79,11 @@
     {
       "id": "voz_coro",
       "persona": {
-        "nombre": "Carolyn Soto",
+        "nombre": "Carolyn",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Afuera del centro cultural, después de un ensayo del coro, cada uno con un audífono escuchando un pedazo de tu tema. Carolyn, soprano, lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
+      "texto": "Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella sentada en el borde de la cama con el tema sonando. Lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
       "opciones": [
         {
@@ -148,7 +148,7 @@
     {
       "id": "video_emprendimiento",
       "persona": {
-        "nombre": "Brian Cárcamo",
+        "nombre": "Brian",
         "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir",
         "id": "matias"
       },
@@ -210,7 +210,7 @@
     {
       "id": "bar_viernes",
       "persona": {
-        "nombre": "Jonathan Barrientos",
+        "nombre": "Jonathan",
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
@@ -309,8 +309,9 @@
     {
       "id": "alumnos_produccion",
       "persona": {
-        "nombre": "Javiera Uribe",
-        "rol": "apoderada de un liceo de Porvenir"
+        "nombre": "Javiera",
+        "rol": "apoderada de un liceo de Porvenir",
+        "id": "javiera_apoderada"
       },
       "texto": "Un taller chico, de dos o tres, cada uno con su notebook y tú mostrando dónde se aprieta. Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador y pregunta si harías clases.",
       "etapaMin": 1,
@@ -712,7 +713,7 @@
     {
       "id": "playlist_sur_sintetico",
       "persona": {
-        "nombre": "Jonathan Barrientos",
+        "nombre": "Jonathan",
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
@@ -791,7 +792,7 @@
     {
       "id": "documental",
       "persona": {
-        "nombre": "Carla Bahamonde",
+        "nombre": "Carla",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
@@ -865,7 +866,7 @@
     {
       "id": "gira_sur",
       "persona": {
-        "nombre": "Thomas Leiva",
+        "nombre": "Thomas",
         "rol": "productor de giras en el sur de Chile"
       },
       "texto": "Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.",

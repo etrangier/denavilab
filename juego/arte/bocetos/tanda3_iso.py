@@ -8,7 +8,7 @@ import json
 import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
-from tanda2_iso import yo, otro, cabeza
+from tanda2_iso import yo, otro, cabeza, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
 GRUPO = 'Tocar en vivo: público y lugares'
@@ -316,9 +316,17 @@ def main():
     cols = 4
     filas = (len(ESCENAS) + cols - 1) // cols
     hoja = Image.new('RGB', (cols * (N * ESCALA // 2 + 8), filas * (N * ESCALA // 2 + 8)), FONDO)
+    variantes = {}
     for i, (nombre, (fn, titulo, texto)) in enumerate(ESCENAS.items()):
         frames = [fn(f) for f in range(4)]
         guardar(nombre, frames, SALIDA)
+        if nombre in VARIANTES:  # el acompañante según el retrato de quien habla (ver tanda2_iso.VARIANTES)
+            variantes[nombre] = {}
+            for quien in PERSONAJES_CON_SPRITE:
+                ACOMPANANTE['rol'], ACOMPANANTE['quien'] = VARIANTES[nombre], quien
+                guardar(f'{nombre}--{quien}', [fn(f) for f in range(4)], SALIDA)
+                variantes[nombre][quien] = f'arte/bocetos/vinetas/tanda3/{nombre}--{quien}.gif'
+            ACOMPANANTE['rol'] = ACOMPANANTE['quien'] = None
         chica = frames[0].resize((N * ESCALA // 2, N * ESCALA // 2), Image.NEAREST).convert('RGB')
         hoja.paste(chica, ((i % cols) * (N * ESCALA // 2 + 8), (i // cols) * (N * ESCALA // 2 + 8)))
     hoja.save(AQUI / 'vinetas' / 'tanda3-hoja.png')
@@ -333,6 +341,7 @@ def main():
                      'imagen': None, 'musica': None, 'notas': ''}
                 datos['escenas'].append(e)
             e['imagen'] = f'arte/bocetos/vinetas/tanda3/{nombre}.gif'
+            if nombre in variantes: e['variantes'] = variantes[nombre]
         datos['escenas'].sort(key=lambda e: e['numero'])
         ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + '\n')
     print('listo', len(ESCENAS), 'escenas en', SALIDA)

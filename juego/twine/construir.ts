@@ -71,11 +71,11 @@ const html = formato.source.replace(/\{\{STORY_NAME\}\}/g, esc(titulo)).replace(
 writeFileSync(join(BUILD, 'denavi-life.html'), html);
 
 // Imágenes y música que nombran las escenas, y los retratos, con la misma ruta relativa a juego/.
-const escenas = JSON.parse(readFileSync(join(JUEGO, 'arte', 'escenas.json'), 'utf8')) as { escenas: { imagen: string | null; musica: string | null }[] };
+const escenas = JSON.parse(readFileSync(join(JUEGO, 'arte', 'escenas.json'), 'utf8')) as { escenas: { imagen: string | null; musica: string | null; variantes?: Record<string, string> }[] };
 const retratos = JSON.parse(readFileSync(join(JUEGO, 'arte', 'retratos.json'), 'utf8')) as { retratos: { imagen: string }[] };
 let copiados = 0, faltan: string[] = [];
 const EMOTES = ['bien', 'muy_bien', 'mal', 'muy_mal', 'roto', 'pausa'].map((n) => `arte/bocetos/vinetas/emotes/${n}.png`);  // «Qué pasó»
-const rutas = ['arte/bocetos/vinetas/portada.gif', ...EMOTES, ...escenas.escenas.flatMap((x) => [x.imagen, x.musica]), ...retratos.retratos.map((r) => r.imagen)];  // la portada (pantalla de entrada) también
+const rutas = ['arte/bocetos/vinetas/portada.gif', ...EMOTES, ...escenas.escenas.flatMap((x) => [x.imagen, x.musica, ...Object.values(x.variantes ?? {})]), ...retratos.retratos.map((r) => r.imagen)];  // la portada (pantalla de entrada) también
 for (const ruta of rutas.filter((x): x is string => !!x)) {
   const origen = join(JUEGO, ruta);
   if (!existsSync(origen)) { faltan.push(ruta); continue; }

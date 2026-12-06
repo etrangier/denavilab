@@ -154,8 +154,11 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: pixelated; }
 .dialogo .habla { flex: 1 1 auto; min-width: 0; }
 .dialogo .persona { margin-bottom: .3em; }
-.situacion { font-family: var(--pixel); font-size: 1.3em; line-height: 1.5; margin: .2em 0 1.4em; }
-.opcion > div { font-family: var(--pixel); font-size: 1.15em; }
+/* La letra pixel de los relatos, más fina (pedido del dueño, 2026-12-06): Pixelify Sans no baja de 400, así que se
+   dibuja un poco más chica y con un trazo del color del fondo que le come medio píxel al borde. */
+.situacion { font-family: var(--pixel); font-weight: 400; font-size: 1.2em; line-height: 1.55; margin: .2em 0 1.4em; -webkit-text-stroke: .35px var(--fondo); }
+.opcion > div { font-family: var(--pixel); font-weight: 400; font-size: 1.08em; -webkit-text-stroke: .3px var(--fondo); }
+.opcion .mueve { -webkit-text-stroke: 0; }
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
@@ -300,14 +303,32 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   setup.escena = function (id) {
     var p = pasaje(id);
     if (!p) return { id: id, titulo: id, imagen: '', musica: '', notas: '', texto: '' };
-    var campos = { titulo: '', imagen: '', musica: '', notas: '' }, resto = [], enCampos = true;
+    var campos = { titulo: '', imagen: '', musica: '', notas: '', variantes: '' }, resto = [], enCampos = true;
     p.texto.split('\n').forEach(function (l) {
-      var m = enCampos && /^(título|titulo|imagen|musica|notas):\s*(.*)$/.exec(l.trim());
+      var m = enCampos && /^(título|titulo|imagen|musica|notas|variantes):\s*(.*)$/.exec(l.trim());
       if (m) campos[m[1] === 'título' ? 'titulo' : m[1]] = m[2].trim();
       else { if (l.trim()) enCampos = false; resto.push(l); }
     });
     campos.id = id; campos.texto = resto.join('\n').trim();
     return campos;
+  };
+  // La escena con el acompañante del retrato de quien habla (pedido del dueño, 2026-12-06: el sprite de la escena es el
+  // del cuadro de diálogo). «variantes: schair=ruta; pelirroja=ruta» en el pasaje de la escena; si la persona tiene
+  // retrato y la escena tiene esa variante, se usa esa imagen; si no, la escena de siempre.
+  setup.varianteDe = function (persona) {
+    var r = persona && setup.retrato(persona.nombre);
+    var m = r && /([a-z0-9_-]+)\.png$/i.exec(r);
+    return m ? m[1] : '';
+  };
+  setup.escenaCon = function (id, variante) {
+    var e = setup.escena(id);
+    if (variante && e.variantes) {
+      var partes = e.variantes.split(';');
+      for (var i = 0; i < partes.length; i++) {
+        var kv = partes[i].split('='); if (kv.length === 2 && kv[0].trim() === variante) { e.imagen = kv[1].trim(); break; }
+      }
+    }
+    return e;
   };
 
   setup.retrato = function (nombre) {
@@ -711,19 +732,24 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     }
   }
 
-  function pintarRonda(out, v) {
-    var s = v.situacion;
-    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
-    // Encabezado y menú arriba de la ilustración, chicos (pedido del dueño, 2026-12-06).
+  // El encabezado fijo (trimestre, puntaje, etapa y menú) va en todas las pantallas de la partida, no solo en la
+  // decisión (pedido del dueño, 2026-12-06).
+  function encabezado(out, v) {
     var enc = el('header', 'encabezado');
     cabecera(enc, v);
     menu(enc, v);
     out.appendChild(enc);
+  }
+  function pintarRonda(out, v) {
+    var s = v.situacion;
+    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    encabezado(out, v);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
     var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
+    var variante = setup.varianteDe(s.persona);
+    pintarEscena(izq, setup.escenaCon(setup.escenaDeSituacion(s), variante));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -747,7 +773,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
-        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = false;
+        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = false;
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -756,7 +782,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
@@ -814,9 +840,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     return lista.filter(Boolean).slice(0, 2);
   }
   function pintarResultado(out, v) {
-    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    encabezado(out, v);
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(State.variables.escenaJugada || 'pieza'));
+    pintarEscena(izq, setup.escenaCon(State.variables.escenaJugada || 'pieza', State.variables.varianteJugada));
     var marco = izq.querySelector('.marco');
     if (marco) emotesDelResultado(v).forEach(function (nombre) {
       var e = el('img', 'emote'); e.src = setup.ruta('arte/bocetos/vinetas/emotes/' + nombre + '.png'); e.alt = ''; marco.appendChild(e);
@@ -872,6 +899,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     completa: 'jornada completa', media: 'media jornada', renuncia: 'renunciar' };
   var nombre = function (id) { return NOMBRES[id] || id; };
   function pintarSemana(out, v) {
+    encabezado(out, v);
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
     var proy = el('div', 'proyeccion');
@@ -980,6 +1008,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     out.appendChild(caja);
   }
   function pintarFin(out, v) {
+    encabezado(out, v);
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });

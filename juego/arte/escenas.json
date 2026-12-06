@@ -169,7 +169,16 @@
       "texto": "Alguien que sabe más te muestra dónde poner los dedos.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_16.gif",
       "musica": null,
-      "notas": "Boceto: Clase con alguien que sabe más: dos sprites, uno señala el bajo. Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota)."
+      "notas": "Boceto: Clase con alguien que sabe más: dos sprites, uno señala el bajo. Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_16--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_16--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_16--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_16--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_16--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_16--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_16--schair.gif"
+      }
     },
     {
       "id": "escena_17",
@@ -269,7 +278,16 @@
       "texto": "Tocas para nadie; el barman mira el celular.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_26.gif",
       "musica": null,
-      "notas": "Boceto: Tocando para nadie, el barman mirando el celular. Tocando para nadie, el barman mirando el celular (nota chueca)."
+      "notas": "Boceto: Tocando para nadie, el barman mirando el celular. Tocando para nadie, el barman mirando el celular (nota chueca).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_26--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_26--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_26--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_26--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_26--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_26--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_26--schair.gif"
+      }
     },
     {
       "id": "escena_27",
@@ -309,7 +327,16 @@
       "texto": "Entregas el equipo en su caja y recibes los billetes.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_30.gif",
       "musica": null,
-      "notas": "Boceto: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes. Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda)."
+      "notas": "Boceto: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes. Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_30--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_30--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_30--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_30--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_30--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_30--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_30--schair.gif"
+      }
     },
     {
       "id": "escena_31",
@@ -349,7 +376,16 @@
       "texto": "Le muestras una canción a alguien, un audífono cada uno.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_34.gif",
       "musica": null,
-      "notas": "Boceto: Mostrándole una canción a alguien, los dos con un audífono cada uno. Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón)."
+      "notas": "Boceto: Mostrándole una canción a alguien, los dos con un audífono cada uno. Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_34--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_34--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_34--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_34--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_34--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_34--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_34--schair.gif"
+      }
     },
     {
       "id": "escena_35",
@@ -359,7 +395,16 @@
       "texto": "Alguien se aburre mientras tú no sueltas el controlador.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_35.gif",
       "musica": null,
-      "notas": "Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro)."
+      "notas": "Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_35--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_35--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_35--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_35--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_35--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_35--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_35--schair.gif"
+      }
     },
     {
       "id": "escena_36",
@@ -369,7 +414,16 @@
       "texto": "Ensayo con la banda; uno llega tarde.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_36.gif",
       "musica": null,
-      "notas": "Boceto: Ensayo con banda: tres sprites, uno llega tarde. Ensayo con banda: tres sprites, uno llega tarde (reloj)."
+      "notas": "Boceto: Ensayo con banda: tres sprites, uno llega tarde. Ensayo con banda: tres sprites, uno llega tarde (reloj).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_36--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_36--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_36--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_36--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_36--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_36--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_36--schair.gif"
+      }
     },
     {
       "id": "escena_37",
@@ -449,7 +503,16 @@
       "texto": "Pagas un disco y miras la billetera.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_44.gif",
       "musica": null,
-      "notas": "Boceto: Pagando un disco y mirando la billetera. Pagando un disco y mirando la billetera (moneda)."
+      "notas": "Boceto: Pagando un disco y mirando la billetera. Pagando un disco y mirando la billetera (moneda).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_44--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_44--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_44--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_44--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_44--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_44--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_44--schair.gif"
+      }
     },
     {
       "id": "escena_45",
@@ -499,7 +562,16 @@
       "texto": "Alguien mayor te pasa una caja de cassettes.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_49.gif",
       "musica": null,
-      "notas": "Boceto: Alguien mayor le pasa una caja de cassettes. Alguien mayor le pasa una caja de cassettes (corazón)."
+      "notas": "Boceto: Alguien mayor le pasa una caja de cassettes. Alguien mayor le pasa una caja de cassettes (corazón).",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda2/escena_49--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda2/escena_49--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda2/escena_49--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda2/escena_49--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda2/escena_49--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda2/escena_49--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda2/escena_49--schair.gif"
+      }
     },
     {
       "id": "escena_50",
@@ -669,7 +741,16 @@
       "texto": "Jam en el garage: bajo, teclado y sampler, cada uno con su nota.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_66.gif",
       "musica": null,
-      "notas": ""
+      "notas": "",
+      "variantes": {
+        "pelirroja": "arte/bocetos/vinetas/tanda3/escena_66--pelirroja.gif",
+        "morena": "arte/bocetos/vinetas/tanda3/escena_66--morena.gif",
+        "rizada": "arte/bocetos/vinetas/tanda3/escena_66--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/tanda3/escena_66--rubia.gif",
+        "molly": "arte/bocetos/vinetas/tanda3/escena_66--molly.gif",
+        "alejandra": "arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif",
+        "schair": "arte/bocetos/vinetas/tanda3/escena_66--schair.gif"
+      }
     },
     {
       "id": "escena_67",
