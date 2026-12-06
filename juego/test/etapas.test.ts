@@ -14,11 +14,16 @@ const TANDA_2 = [
   'hugo_sesion', 'rodrigo_estudio_cierra', 'francisca_disco', 'matias_jingle', 'ignacio_despedida', 'carolina_serie',
   'valentina_critica', 'agencia_management', 'derechos_autor', 'taller_produccion',
 ];
+const TANDA_3 = [
+  'tema_que_no_terminas', 'jam_garage', 'tutorial_nocturno', 'nombre_artistico', 'telonear_banda_nacional', 'matrimonio_dj',
+  'sala_ensayo_colectivo', 'video_que_se_comparte', 'fonda_fiestas_patrias', 'musico_mayor',
+];
+const TODAS = [...TANDA_1, ...TANDA_2, ...TANDA_3];
 const hitos = new Set(m.reglas.hitos.map((h) => h.id));
 
 describe('tanda 1 de la fase 2', () => {
-  it('las veinte situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
-    for (const id of [...TANDA_1, ...TANDA_2]) {
+  it('las treinta situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
+    for (const id of TODAS) {
       const x = s(id);
       expect(x, id).toBeDefined();
       expect(x.opciones, id).toHaveLength(4);
@@ -30,7 +35,7 @@ describe('tanda 1 de la fase 2', () => {
   });
 
   it('cada situación nueva tiene etapa acotada o una condición: el catálogo cambia con la vida', () => {
-    for (const id of [...TANDA_1, ...TANDA_2]) {
+    for (const id of TODAS) {
       const x = s(id);
       const acotada = x.etapaMin > 0 || x.etapaMax < 99 || x.condiciones.length > 0;
       expect(acotada, id).toBe(true);
@@ -40,6 +45,18 @@ describe('tanda 1 de la fase 2', () => {
     expect(exclusivas(1)).toBeGreaterThanOrEqual(8);
     expect(exclusivas(2)).toBeGreaterThanOrEqual(6);
     expect(exclusivas(3)).toBeGreaterThanOrEqual(7);
+  });
+
+  // Tanda 3 (§13c): Maquetas y Escena local con al menos 12 situaciones exclusivas cada una (meta de §5).
+  it('Maquetas y Escena local tienen al menos 12 situaciones exclusivas cada una, y la fonda solo sale en septiembre', () => {
+    const todas = m.catalogo.situaciones;
+    expect(todas.filter((x) => x.etapaMin === 0 && x.etapaMax <= 1).length).toBeGreaterThanOrEqual(12);
+    expect(todas.filter((x) => x.etapaMin === 1 && x.etapaMax <= 2).length).toBeGreaterThanOrEqual(12);
+    const fonda = s('fonda_fiestas_patrias');
+    expect(fonda.meses).toEqual([9]);
+    const e = { ...estadoCon(mundo()), etapa: 1 };
+    expect(cumpleCondiciones(fonda, { ...e, ronda: 1 }, m.reglas)).toBe(false); // dic–feb
+    expect(cumpleCondiciones(fonda, { ...e, ronda: 4 }, m.reglas)).toBe(true); // sep–nov
   });
 
   // Tanda 2 (§13c): cada arco cierra con tres situaciones y el cierre pide haber conocido a la persona.

@@ -41,6 +41,16 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[agencia_management]]
 * [[derechos_autor]]
 * [[taller_produccion]]
+* [[tema_que_no_terminas]]
+* [[jam_garage]]
+* [[tutorial_nocturno]]
+* [[nombre_artistico]]
+* [[telonear_banda_nacional]]
+* [[matrimonio_dj]]
+* [[sala_ensayo_colectivo]]
+* [[video_que_se_comparte]]
+* [[fonda_fiestas_patrias]]
+* [[musico_mayor]]
 
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
@@ -1282,6 +1292,346 @@ Enseñar no es lo tuyo; les recomiendas a alguien
 (sin consecuencia escrita todavía)
 
 /* [[taller_produccion]] */
+
+:: tema_que_no_terminas [situacion etapas]
+/* Tu carpeta de proyectos, un tema con cuarenta versiones · escena: pieza */
+Abres el tema más viejo que tienes: cuarenta versiones, ninguna final. Lleva ocho meses "casi listo". Hoy toca decidir qué pasa con él.
+
+/* opciones: [[tema_que_no_terminas/publicar]] [[tema_que_no_terminas/semana]] [[tema_que_no_terminas/oido]] [[tema_que_no_terminas/archivar]] · [[Situaciones]] */
+
+:: tema_que_no_terminas/publicar [opcion]
+Lo publicas como está
+/* 70% de éxito, 2 h, oficio: difusion */
+Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías.
+
+/* [[tema_que_no_terminas]] */
+
+:: tema_que_no_terminas/semana [opcion]
+Una semana más, con una lista de tres cosas y nada más
+/* 60% de éxito, 8 h, oficio: produccion */
+Tres cosas. Las haces. Está terminado porque dijiste que estaba terminado.
+
+/* [[tema_que_no_terminas]] */
+
+:: tema_que_no_terminas/oido [opcion]
+Se lo mandas a alguien de confianza para que te diga qué le falta
+/* 75% de éxito, 1 h, sin oficio */
+Te responde con una sola frase. Era eso.
+
+/* [[tema_que_no_terminas]] */
+
+:: tema_que_no_terminas/archivar [opcion]
+Lo archivas y empiezas otro
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[tema_que_no_terminas]] */
+
+:: jam_garage [situacion etapas]
+/* Unos conocidos con una banda de garaje, tocan los sábados en una casa de Porvenir · escena: pieza */
+Te invitan a una junta a tocar: una batería, dos guitarras y un garaje helado. "Trae lo que tengas, aquí nadie sabe mucho."
+
+/* opciones: [[jam_garage/tocar]] [[jam_garage/mirar]] [[jam_garage/grabar]] [[jam_garage/no]] · [[Situaciones]] */
+
+:: jam_garage/tocar [opcion]
+Vas con tu teclado y te sumas
+/* 60% de éxito, 4 h, oficio: directo */
+Tocan mal y fuerte durante tres horas. Te duelen las manos y te ríes.
+
+/* [[jam_garage]] */
+
+:: jam_garage/mirar [opcion]
+Vas a mirar y a conversar
+/* 85% de éxito, 3 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[jam_garage]] */
+
+:: jam_garage/grabar [opcion]
+Les propones grabarlos con lo que tienes
+/* 55% de éxito, 6 h, oficio: produccion */
+Dos micrófonos mal puestos y una grabación que a ellos les parece un disco.
+
+/* [[jam_garage]] */
+
+:: jam_garage/no [opcion]
+Prefieres quedarte produciendo
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[jam_garage]] */
+
+:: tutorial_nocturno [situacion etapas]
+/* Tu pantalla a las tres de la mañana, un tutorial lleva a otro · escena: pieza */
+Son las tres de la mañana y vas en el séptimo tutorial. Sabes más de compresores que hace dos horas y no has tocado una nota.
+
+/* opciones: [[tutorial_nocturno/aplicar]] [[tutorial_nocturno/dormir]] [[tutorial_nocturno/copiar]] [[tutorial_nocturno/seguir]] · [[Situaciones]] */
+
+:: tutorial_nocturno/aplicar [opcion]
+Cierras todo y aplicas uno solo en un tema tuyo
+/* 65% de éxito, 4 h, oficio: produccion */
+Aprendes más en la media hora de probarlo que en las dos de mirar.
+
+/* [[tutorial_nocturno]] */
+
+:: tutorial_nocturno/dormir [opcion]
+Te vas a dormir; mañana sigues
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[tutorial_nocturno]] */
+
+:: tutorial_nocturno/copiar [opcion]
+Copias un tema que te gusta de principio a fin, para entenderlo
+/* 55% de éxito, 10 h, oficio: teoria */
+Al terminar la copia entiendes por qué funciona. No se la muestras a nadie.
+
+/* [[tutorial_nocturno]] */
+
+:: tutorial_nocturno/seguir [opcion]
+Sigues hasta que amanece
+/* 50% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[tutorial_nocturno]] */
+
+:: nombre_artistico [situacion etapas]
+/* La plataforma, pide un nombre de artista y una foto antes de subir · escena: pieza */
+Vas a subir tu primer tema y el formulario pide un nombre de artista y una imagen. Llevas tres días con el cursor ahí.
+
+/* opciones: [[nombre_artistico/propio]] [[nombre_artistico/alias]] [[nombre_artistico/portada]] [[nombre_artistico/postergar]] · [[Situaciones]] */
+
+:: nombre_artistico/propio [opcion]
+Usas tu nombre y una foto tuya
+/* 80% de éxito, 1 h, oficio: difusion */
+Es tu nombre el que aparece. Da más miedo y más orgullo.
+
+/* [[nombre_artistico]] */
+
+:: nombre_artistico/alias [opcion]
+Inventas un alias y haces la portada tú
+/* 70% de éxito, 4 h, oficio: difusion */
+Un nombre que nadie va a saber pronunciar. Te gusta igual.
+
+/* [[nombre_artistico]] */
+
+:: nombre_artistico/portada [opcion]
+Le pides a alguien que dibuje la portada
+/* 65% de éxito, 1 h, $20.000, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[nombre_artistico]] */
+
+:: nombre_artistico/postergar [opcion]
+Cierras el formulario; otro día
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[nombre_artistico]] */
+
+:: telonear_banda_nacional [situacion etapas]
+/* La productora del show, trae a una banda conocida del país a la región · escena: pieza */
+Una banda conocida del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.
+
+/* opciones: [[telonear_banda_nacional/postular]] [[telonear_banda_nacional/adentro]] [[telonear_banda_nacional/publico]] [[telonear_banda_nacional/no]] · [[Situaciones]] */
+
+:: telonear_banda_nacional/postular [opcion]
+Postulas con tu mejor set grabado
+/* 45% de éxito, 10 h, oficio: directo */
+Treinta minutos frente a gente que vino a ver a otros. Algunos se quedan escuchando.
+
+/* [[telonear_banda_nacional]] */
+
+:: telonear_banda_nacional/adentro [opcion]
+Te ofreces para trabajar en el show y ver desde adentro
+/* 80% de éxito, 8 h, sin oficio */
+Cargas cajas, miras la prueba de sonido, aprendes cómo se arma una fecha grande.
+
+/* [[telonear_banda_nacional]] */
+
+:: telonear_banda_nacional/publico [opcion]
+Vas de público y saludas a la banda después
+/* 70% de éxito, 3 h, $15.000, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[telonear_banda_nacional]] */
+
+:: telonear_banda_nacional/no [opcion]
+No postulas; no te sientes listo
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[telonear_banda_nacional]] */
+
+:: matrimonio_dj [situacion etapas]
+/* Una pareja que se casa, buscan quien ponga música en la fiesta · escena: pieza */
+Te ofrecen poner música en un matrimonio: cinco horas, lo que pida la gente, y pagan bien. No es tu música; es plata.
+
+/* opciones: [[matrimonio_dj/aceptar]] [[matrimonio_dj/colar]] [[matrimonio_dj/recomendar]] [[matrimonio_dj/no]] · [[Situaciones]] */
+
+:: matrimonio_dj/aceptar [opcion]
+Aceptas y preparas cinco horas de lo que pidan
+/* 75% de éxito, 10 h, oficio: difusion */
+A las dos de la mañana pide la cumbia la abuela. La pones. Es un oficio también.
+
+/* [[matrimonio_dj]] */
+
+:: matrimonio_dj/colar [opcion]
+Aceptas y cuelas tus temas entre medio
+/* 50% de éxito, 10 h, oficio: directo */
+Si funciona, alguien pregunta de quién era. Si no, la pista se vacía y lo sabes.
+
+/* [[matrimonio_dj]] */
+
+:: matrimonio_dj/recomendar [opcion]
+Recomiendas a otro DJ y te quedas con el contacto
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[matrimonio_dj]] */
+
+:: matrimonio_dj/no [opcion]
+No pones música de otros
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[matrimonio_dj]] */
+
+:: sala_ensayo_colectivo [situacion etapas]
+/* Colectivo Sala Común, una sala de ensayo compartida entre varios proyectos · escena: pieza */
+Un colectivo arma una sala de ensayo compartida: se paga entre todos, hay horario y una regla de no dejar nada botado. Te ofrecen un cupo.
+
+/* opciones: [[sala_ensayo_colectivo/entrar]] [[sala_ensayo_colectivo/abiertos]] [[sala_ensayo_colectivo/canje]] [[sala_ensayo_colectivo/no]] · [[Situaciones]] */
+
+:: sala_ensayo_colectivo/entrar [opcion]
+Entras y pagas tu parte
+/* 80% de éxito, 6 h, $90.000, oficio: directo */
+Un lugar donde sonar fuerte. Y gente al lado que escucha lo que haces.
+
+/* [[sala_ensayo_colectivo]] */
+
+:: sala_ensayo_colectivo/abiertos [opcion]
+Vas solo a los ensayos abiertos de los viernes
+/* 65% de éxito, 6 h, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[sala_ensayo_colectivo]] */
+
+:: sala_ensayo_colectivo/canje [opcion]
+Ofreces clases de producción a cambio del cupo
+/* 55% de éxito, 8 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[sala_ensayo_colectivo]] */
+
+:: sala_ensayo_colectivo/no [opcion]
+Prefieres tu pieza
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[sala_ensayo_colectivo]] */
+
+:: video_que_se_comparte [situacion etapas]
+/* Una cuenta que no conoces, usó tu tema de fondo en un video que se comparte · escena: pieza */
+Un video de alguien que no conoces, con un tema tuyo de fondo, se está compartiendo. Tiene más vistas que todo lo que subiste junto.
+
+/* opciones: [[video_que_se_comparte/empujar]] [[video_que_se_comparte/publicar]] [[video_que_se_comparte/credito]] [[video_que_se_comparte/mirar]] · [[Situaciones]] */
+
+:: video_que_se_comparte/empujar [opcion]
+Subes contenido toda la semana para aprovechar el envión
+/* 60% de éxito, 8 h, oficio: difusion */
+Una semana de publicar todos los días. Agotador, y se nota en los números.
+
+/* [[video_que_se_comparte]] */
+
+:: video_que_se_comparte/publicar [opcion]
+Publicas el tema completo esa misma semana
+/* 65% de éxito, 6 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[video_que_se_comparte]] */
+
+:: video_que_se_comparte/credito [opcion]
+Le escribes a la cuenta para que te nombre
+/* 55% de éxito, 1 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[video_que_se_comparte]] */
+
+:: video_que_se_comparte/mirar [opcion]
+Lo miras pasar
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[video_que_se_comparte]] */
+
+:: fonda_fiestas_patrias [situacion etapas]
+/* La fonda del barrio, busca música en vivo para septiembre · escena: pieza */
+La fonda del barrio quiere música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.
+
+/* opciones: [[fonda_fiestas_patrias/tuyo]] [[fonda_fiestas_patrias/repertorio]] [[fonda_fiestas_patrias/grabada]] [[fonda_fiestas_patrias/no]] · [[Situaciones]] */
+
+:: fonda_fiestas_patrias/tuyo [opcion]
+Tocas lo tuyo y que bailen como puedan
+/* 50% de éxito, 10 h, oficio: directo */
+Cueca no es. Pero a la tercera canción hay gente moviéndose.
+
+/* [[fonda_fiestas_patrias]] */
+
+:: fonda_fiestas_patrias/repertorio [opcion]
+Armas un repertorio de lo que sabe todo el mundo
+/* 70% de éxito, 12 h, oficio: directo */
+Cumbias, cuecas y un par de clásicos. Te pagan y te piden para el próximo año.
+
+/* [[fonda_fiestas_patrias]] */
+
+:: fonda_fiestas_patrias/grabada [opcion]
+Pones música grabada y te llevas algo
+/* 80% de éxito, 5 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[fonda_fiestas_patrias]] */
+
+:: fonda_fiestas_patrias/no [opcion]
+Pasas; el dieciocho es para descansar
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[fonda_fiestas_patrias]] */
+
+:: musico_mayor [situacion etapas]
+/* Armando Vidal, músico de toda la vida de la ciudad · escena: pieza */
+Armando lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, "y te digo la verdad".
+
+/* opciones: [[musico_mayor/escuchar]] [[musico_mayor/discutir]] [[musico_mayor/tocar]] [[musico_mayor/no]] · [[Situaciones]] */
+
+:: musico_mayor/escuchar [opcion]
+Escuchas todo sin defenderte
+/* 70% de éxito, 3 h, sin oficio */
+Te dice dos cosas duras y una que no olvidas: "Esto es tuyo. Lo demás se aprende."
+
+/* [[musico_mayor]] */
+
+:: musico_mayor/discutir [opcion]
+Le discutes punto por punto
+/* 40% de éxito, 3 h, oficio: letras */
+(sin consecuencia escrita todavía)
+
+/* [[musico_mayor]] */
+
+:: musico_mayor/tocar [opcion]
+Le propones tocar algo juntos
+/* 45% de éxito, 8 h, oficio: directo */
+Su guitarra sobre tu base. Te pregunta si puede grabarlo para él.
+
+/* [[musico_mayor]] */
+
+:: musico_mayor/no [opcion]
+Le dices que otro día
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[musico_mayor]] */
 
 :: acreditacion [situacion provisional]
 /* Paula Henríquez, tu jefa · escena: pieza */

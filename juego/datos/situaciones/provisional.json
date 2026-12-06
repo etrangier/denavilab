@@ -292,7 +292,8 @@
           }
         }
       ],
-      "etapaMin": 1
+      "etapaMin": 1,
+      "etapaMax": 2
     },
     {
       "id": "deuda_banco",
@@ -611,7 +612,8 @@
         }
       ],
       "condiciones": [],
-      "etapaMin": 1
+      "etapaMin": 1,
+      "etapaMax": 2
     },
     {
       "id": "microfono_abierto",

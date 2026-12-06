@@ -1497,6 +1497,697 @@
           "fracaso": {}
         }
       ]
+    },
+    {
+      "id": "tema_que_no_terminas",
+      "persona": {
+        "nombre": "Tu carpeta de proyectos",
+        "rol": "un tema con cuarenta versiones",
+        "institucion": true
+      },
+      "texto": "Abres el tema más viejo que tienes: cuarenta versiones, ninguna final. Lleva ocho meses \"casi listo\". Hoy toca decidir qué pasa con él.",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "opciones": [
+        {
+          "id": "publicar",
+          "texto": "Lo publicas como está",
+          "prob": 70,
+          "habilidad": "difusion",
+          "horas": 2,
+          "exito": {
+            "credibilidad": 1
+          },
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 5
+          },
+          "consecuencia": "Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías.",
+          "fracaso": {}
+        },
+        {
+          "id": "semana",
+          "texto": "Una semana más, con una lista de tres cosas y nada más",
+          "prob": 60,
+          "habilidad": "produccion",
+          "horas": 8,
+          "exito": {
+            "credibilidad": 1
+          },
+          "cantidades": {
+            "cancionesTerminadas": 1
+          },
+          "consecuencia": "Tres cosas. Las haces. Está terminado porque dijiste que estaba terminado.",
+          "fracaso": {}
+        },
+        {
+          "id": "oido",
+          "texto": "Se lo mandas a alguien de confianza para que te diga qué le falta",
+          "prob": 75,
+          "habilidad": null,
+          "horas": 1,
+          "exito": {
+            "vinculos": 1
+          },
+          "consecuencia": "Te responde con una sola frase. Era eso.",
+          "fracaso": {}
+        },
+        {
+          "id": "archivar",
+          "texto": "Lo archivas y empiezas otro",
+          "prob": 85,
+          "habilidad": null,
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "jam_garage",
+      "persona": {
+        "nombre": "Unos conocidos con una banda de garaje",
+        "rol": "tocan los sábados en una casa de Porvenir",
+        "institucion": true
+      },
+      "texto": "Te invitan a una junta a tocar: una batería, dos guitarras y un garaje helado. \"Trae lo que tengas, aquí nadie sabe mucho.\"",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "opciones": [
+        {
+          "id": "tocar",
+          "texto": "Vas con tu teclado y te sumas",
+          "prob": 60,
+          "habilidad": "directo",
+          "horas": 4,
+          "exito": {
+            "contactos": 1,
+            "vinculos": 1
+          },
+          "hitos": {
+            "exito": [
+              "primera_vez_en_vivo"
+            ]
+          },
+          "consecuencia": "Tocan mal y fuerte durante tres horas. Te duelen las manos y te ríes.",
+          "fracaso": {}
+        },
+        {
+          "id": "mirar",
+          "texto": "Vas a mirar y a conversar",
+          "prob": 85,
+          "habilidad": null,
+          "horas": 3,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "grabar",
+          "texto": "Les propones grabarlos con lo que tienes",
+          "prob": 55,
+          "habilidad": "produccion",
+          "horas": 6,
+          "exito": {
+            "credibilidad": 1,
+            "contactos": 1
+          },
+          "consecuencia": "Dos micrófonos mal puestos y una grabación que a ellos les parece un disco.",
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "Prefieres quedarte produciendo",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "tutorial_nocturno",
+      "persona": {
+        "nombre": "Tu pantalla a las tres de la mañana",
+        "rol": "un tutorial lleva a otro",
+        "institucion": true
+      },
+      "texto": "Son las tres de la mañana y vas en el séptimo tutorial. Sabes más de compresores que hace dos horas y no has tocado una nota.",
+      "etapaMin": 0,
+      "etapaMax": 0,
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        {
+          "id": "aplicar",
+          "texto": "Cierras todo y aplicas uno solo en un tema tuyo",
+          "prob": 65,
+          "habilidad": "produccion",
+          "horas": 4,
+          "exito": {
+            "credibilidad": 1
+          },
+          "consecuencia": "Aprendes más en la media hora de probarlo que en las dos de mirar.",
+          "fracaso": {}
+        },
+        {
+          "id": "dormir",
+          "texto": "Te vas a dormir; mañana sigues",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {
+            "salud": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "copiar",
+          "texto": "Copias un tema que te gusta de principio a fin, para entenderlo",
+          "prob": 55,
+          "habilidad": "teoria",
+          "horas": 10,
+          "exito": {
+            "credibilidad": 1
+          },
+          "consecuencia": "Al terminar la copia entiendes por qué funciona. No se la muestras a nadie.",
+          "fracaso": {}
+        },
+        {
+          "id": "seguir",
+          "texto": "Sigues hasta que amanece",
+          "prob": 50,
+          "habilidad": null,
+          "fracaso": {
+            "salud": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "nombre_artistico",
+      "persona": {
+        "nombre": "La plataforma",
+        "rol": "pide un nombre de artista y una foto antes de subir",
+        "institucion": true
+      },
+      "texto": "Vas a subir tu primer tema y el formulario pide un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
+      "etapaMin": 0,
+      "etapaMax": 0,
+      "opciones": [
+        {
+          "id": "propio",
+          "texto": "Usas tu nombre y una foto tuya",
+          "prob": 80,
+          "habilidad": "difusion",
+          "horas": 1,
+          "exito": {
+            "credibilidad": 1
+          },
+          "consecuencia": "Es tu nombre el que aparece. Da más miedo y más orgullo.",
+          "fracaso": {}
+        },
+        {
+          "id": "alias",
+          "texto": "Inventas un alias y haces la portada tú",
+          "prob": 70,
+          "habilidad": "difusion",
+          "horas": 4,
+          "cantidades": {
+            "oyentes": 3
+          },
+          "consecuencia": "Un nombre que nadie va a saber pronunciar. Te gusta igual.",
+          "exito": {},
+          "fracaso": {}
+        },
+        {
+          "id": "portada",
+          "texto": "Le pides a alguien que dibuje la portada",
+          "prob": 65,
+          "habilidad": null,
+          "costoPesos": 20000,
+          "horas": 1,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "postergar",
+          "texto": "Cierras el formulario; otro día",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "telonear_banda_nacional",
+      "persona": {
+        "nombre": "La productora del show",
+        "rol": "trae a una banda conocida del país a la región",
+        "institucion": true
+      },
+      "texto": "Una banda conocida del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "condiciones": [
+        {
+          "variable": "reputacion",
+          "min": 2
+        }
+      ],
+      "opciones": [
+        {
+          "id": "postular",
+          "texto": "Postulas con tu mejor set grabado",
+          "prob": 45,
+          "habilidad": "directo",
+          "horas": 10,
+          "ingreso": 40000,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "exitoGrande": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primer_concierto_pagado"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 40
+          },
+          "consecuencia": "Treinta minutos frente a gente que vino a ver a otros. Algunos se quedan escuchando."
+        },
+        {
+          "id": "adentro",
+          "texto": "Te ofreces para trabajar en el show y ver desde adentro",
+          "prob": 80,
+          "habilidad": null,
+          "horas": 8,
+          "exito": {
+            "contactos": 1
+          },
+          "consecuencia": "Cargas cajas, miras la prueba de sonido, aprendes cómo se arma una fecha grande.",
+          "fracaso": {}
+        },
+        {
+          "id": "publico",
+          "texto": "Vas de público y saludas a la banda después",
+          "prob": 70,
+          "habilidad": "difusion",
+          "costoPesos": 15000,
+          "horas": 3,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "No postulas; no te sientes listo",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        }
+      ]
+    },
+    {
+      "id": "matrimonio_dj",
+      "persona": {
+        "nombre": "Una pareja que se casa",
+        "rol": "buscan quien ponga música en la fiesta",
+        "institucion": true
+      },
+      "texto": "Te ofrecen poner música en un matrimonio: cinco horas, lo que pida la gente, y pagan bien. No es tu música; es plata.",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "opciones": [
+        {
+          "id": "aceptar",
+          "texto": "Aceptas y preparas cinco horas de lo que pidan",
+          "prob": 75,
+          "habilidad": "difusion",
+          "horas": 10,
+          "ingreso": 150000,
+          "versatil": true,
+          "consecuencia": "A las dos de la mañana pide la cumbia la abuela. La pones. Es un oficio también.",
+          "exito": {},
+          "fracaso": {}
+        },
+        {
+          "id": "colar",
+          "texto": "Aceptas y cuelas tus temas entre medio",
+          "prob": 50,
+          "habilidad": "directo",
+          "horas": 10,
+          "ingreso": 150000,
+          "exito": {
+            "reputacion": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "cantidades": {
+            "oyentes": 10
+          },
+          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista se vacía y lo sabes."
+        },
+        {
+          "id": "recomendar",
+          "texto": "Recomiendas a otro DJ y te quedas con el contacto",
+          "prob": 85,
+          "habilidad": null,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "No pones música de otros",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "contactos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "sala_ensayo_colectivo",
+      "persona": {
+        "nombre": "Colectivo Sala Común",
+        "rol": "una sala de ensayo compartida entre varios proyectos",
+        "institucion": true
+      },
+      "texto": "Un colectivo arma una sala de ensayo compartida: se paga entre todos, hay horario y una regla de no dejar nada botado. Te ofrecen un cupo.",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "opciones": [
+        {
+          "id": "entrar",
+          "texto": "Entras y pagas tu parte",
+          "prob": 80,
+          "habilidad": "directo",
+          "costoPesos": 90000,
+          "horas": 6,
+          "exito": {
+            "contactos": 1,
+            "credibilidad": 1
+          },
+          "consecuencia": "Un lugar donde sonar fuerte. Y gente al lado que escucha lo que haces.",
+          "fracaso": {}
+        },
+        {
+          "id": "abiertos",
+          "texto": "Vas solo a los ensayos abiertos de los viernes",
+          "prob": 65,
+          "habilidad": "directo",
+          "horas": 6,
+          "exito": {
+            "contactos": 1
+          },
+          "cantidades": {
+            "oyentes": 5
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "canje",
+          "texto": "Ofreces clases de producción a cambio del cupo",
+          "prob": 55,
+          "habilidad": "produccion",
+          "horas": 8,
+          "versatil": true,
+          "exito": {
+            "contactos": 1,
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "contactos": -1
+          }
+        },
+        {
+          "id": "no",
+          "texto": "Prefieres tu pieza",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        }
+      ]
+    },
+    {
+      "id": "video_que_se_comparte",
+      "persona": {
+        "nombre": "Una cuenta que no conoces",
+        "rol": "usó tu tema de fondo en un video que se comparte",
+        "institucion": true
+      },
+      "texto": "Un video de alguien que no conoces, con un tema tuyo de fondo, se está compartiendo. Tiene más vistas que todo lo que subiste junto.",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "condiciones": [
+        {
+          "variable": "credibilidad",
+          "min": 2
+        }
+      ],
+      "opciones": [
+        {
+          "id": "empujar",
+          "texto": "Subes contenido toda la semana para aprovechar el envión",
+          "prob": 60,
+          "habilidad": "difusion",
+          "horas": 8,
+          "exito": {
+            "reputacion": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "cantidades": {
+            "oyentes": 80
+          },
+          "consecuencia": "Una semana de publicar todos los días. Agotador, y se nota en los números."
+        },
+        {
+          "id": "publicar",
+          "texto": "Publicas el tema completo esa misma semana",
+          "prob": 65,
+          "habilidad": "produccion",
+          "horas": 6,
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 40
+          },
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          },
+          "exito": {},
+          "fracaso": {}
+        },
+        {
+          "id": "credito",
+          "texto": "Le escribes a la cuenta para que te nombre",
+          "prob": 55,
+          "habilidad": "difusion",
+          "horas": 1,
+          "exito": {
+            "contactos": 1
+          },
+          "cantidades": {
+            "oyentes": 30
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "mirar",
+          "texto": "Lo miras pasar",
+          "prob": 90,
+          "habilidad": null,
+          "cantidades": {
+            "oyentes": 10
+          },
+          "exito": {},
+          "fracaso": {}
+        }
+      ]
+    },
+    {
+      "id": "fonda_fiestas_patrias",
+      "persona": {
+        "nombre": "La fonda del barrio",
+        "rol": "busca música en vivo para septiembre",
+        "institucion": true
+      },
+      "texto": "La fonda del barrio quiere música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "meses": [
+        9
+      ],
+      "opciones": [
+        {
+          "id": "tuyo",
+          "texto": "Tocas lo tuyo y que bailen como puedan",
+          "prob": 50,
+          "habilidad": "directo",
+          "horas": 10,
+          "ingreso": 50000,
+          "exito": {
+            "reputacion": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primer_concierto_pagado"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 20
+          },
+          "consecuencia": "Cueca no es. Pero a la tercera canción hay gente moviéndose."
+        },
+        {
+          "id": "repertorio",
+          "texto": "Armas un repertorio de lo que sabe todo el mundo",
+          "prob": 70,
+          "habilidad": "directo",
+          "horas": 12,
+          "ingreso": 80000,
+          "versatil": true,
+          "exito": {
+            "contactos": 1
+          },
+          "hitos": {
+            "exito": [
+              "primer_concierto_pagado"
+            ]
+          },
+          "consecuencia": "Cumbias, cuecas y un par de clásicos. Te pagan y te piden para el próximo año.",
+          "fracaso": {}
+        },
+        {
+          "id": "grabada",
+          "texto": "Pones música grabada y te llevas algo",
+          "prob": 80,
+          "habilidad": "difusion",
+          "horas": 5,
+          "ingreso": 40000,
+          "exito": {},
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "Pasas; el dieciocho es para descansar",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {
+            "salud": 1
+          },
+          "fracaso": {}
+        }
+      ]
+    },
+    {
+      "id": "musico_mayor",
+      "persona": {
+        "nombre": "Armando Vidal",
+        "rol": "músico de toda la vida de la ciudad",
+        "id": "armando"
+      },
+      "texto": "Armando lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, \"y te digo la verdad\".",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "opciones": [
+        {
+          "id": "escuchar",
+          "texto": "Escuchas todo sin defenderte",
+          "prob": 70,
+          "habilidad": null,
+          "horas": 3,
+          "exito": {
+            "credibilidad": 1,
+            "vinculos": 1
+          },
+          "consecuencia": "Te dice dos cosas duras y una que no olvidas: \"Esto es tuyo. Lo demás se aprende.\"",
+          "fracaso": {}
+        },
+        {
+          "id": "discutir",
+          "texto": "Le discutes punto por punto",
+          "prob": 40,
+          "habilidad": "letras",
+          "horas": 3,
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "vinculos": -1,
+            "contactos": -1
+          }
+        },
+        {
+          "id": "tocar",
+          "texto": "Le propones tocar algo juntos",
+          "prob": 45,
+          "habilidad": "directo",
+          "horas": 8,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "exitoGrande": {
+            "credibilidad": 1
+          },
+          "hitos": {
+            "exito": [
+              "colaborador"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 15
+          },
+          "consecuencia": "Su guitarra sobre tu base. Te pregunta si puede grabarlo para él.",
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "Le dices que otro día",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
     }
   ]
 }

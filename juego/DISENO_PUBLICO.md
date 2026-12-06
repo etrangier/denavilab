@@ -305,8 +305,26 @@ Todas giran en torno a la música; las del trabajo, solo las tres de §4b. Catá
 | Media jornada (3+) | derechos_autor | — | La primera liquidación de derechos; inscribir el catálogo (fuente). |
 | Media jornada (3+) | taller_produccion | — | Un centro cultural te pide un taller de producción (ingreso o fuente). |
 
-Tandas siguientes (propuesta, no implementadas): 3 y 4 llenan Maquetas y Escena local hasta las 12 exclusivas por
-etapa; 5 agrega situaciones de cuerpo y edad (DISENO §24 pendiente).
+**Tanda 3 (diez, hecha 2026-12-06):** Maquetas y Escena local llegan a 12 situaciones exclusivas cada una (meta de
+§5). "Exclusiva" = `etapaMin` en la etapa y `etapaMax` a lo más una etapa después. Además, `radio` y `telonero`
+(provisional) pasan a `etapaMax` 2: una radio comunitaria y telonear en un bar son cosas de la escena local, no del
+circuito.
+
+| Etapa | Situación | Condición | Qué pasa |
+|---|---|---|---|
+| Maquetas (0–1) | tema_que_no_terminas | — | El tema con cuarenta versiones: publicarlo, una semana más, pedir oído o archivarlo. |
+| Maquetas (0–1) | jam_garage | — | Una junta a tocar en un garaje helado. |
+| Maquetas (0, solo ahí) | tutorial_nocturno | repetible | Las tres de la mañana y el séptimo tutorial. |
+| Maquetas (0, solo ahí) | nombre_artistico | — | La plataforma pide nombre y foto antes de subir. |
+| Escena local (1–2) | telonear_banda_nacional | reputación ≥ 2 | Una banda conocida del país busca telonero local. |
+| Escena local (1–2) | matrimonio_dj | — | Poner música en un matrimonio: plata, no tu música. |
+| Escena local (1–2) | sala_ensayo_colectivo | — | Un cupo en una sala de ensayo compartida. |
+| Escena local (1–2) | video_que_se_comparte | credibilidad ≥ 2 | Un video ajeno con tu tema de fondo se comparte. |
+| Escena local (1–2) | fonda_fiestas_patrias | solo en septiembre (`meses`) | La fonda del barrio quiere música en vivo. |
+| Escena local (1–2) | musico_mayor | — | Armando Vidal (`armando`), músico de toda la vida, escucha tu disco y te dice la verdad. |
+
+Tandas siguientes (propuesta, no implementadas): 4 suma situaciones de Circuito hasta las 12 exclusivas y una política
+del simulador que llegue seguido a Media jornada; 5 agrega situaciones de cuerpo y edad (DISENO §24 pendiente).
 
 ### 13d. Escenas y música
 
@@ -419,3 +437,13 @@ y neto musical $2,3 M contra $4,2 M. Dos causas: hereda de `cuida_su_gente` eleg
 escribe (y con más gente cercana escriben más, así que juega menos opciones de carrera), y al cuidar a los nuevos deja
 de cuidar a quien manda la carta del Fondo. No es un problema del contenido: es el costo real de repartir seis horas
 entre gente nueva, y la política existe para medir los arcos, no para ganar.
+
+### 13h. Calibración de la tanda 3 (2026-12-06)
+
+Sim pareado contra la tanda 2 (con `cuida_nuevos`; mismas semillas, 500 partidas, 40 rondas). Game Over entre −4,2 y
++3,4 puntos y Circuito entre −5,4 y +7,8: casi todo dentro del intervalo. Las dos salidas: la ambiciosa sube Circuito
+7,8 ± 4,1 (más oportunidades tempranas que puede tomar con todo) y valor_esperado baja 5,4 ± 5,2, en el borde. La
+cuidadosa queda igual (51 %). Escalera: Fondo ganado sube en la cuidadosa de 57 a 68 % (llega antes a Escena local)
+mientras las fuentes bajan de 0,58 a 0,49 por partida (hay más situaciones compitiendo con las que abren fuentes). Las
+34 situaciones acotadas de Maquetas y Escena local (12 + 12, más las de etapa abierta) se reparten el sorteo de los
+primeros años sin cambiar el balance. Suite: 28 archivos, 390 tests; Twine con 368 pasajes.
