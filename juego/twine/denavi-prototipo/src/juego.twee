@@ -34,7 +34,15 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
 #story { margin: 0 auto; padding: 1.6em 1em 4em; max-width: 32em; box-sizing: border-box; }
-@media (max-width: 560px) { #story { padding-left: 3.4em; } }
+/* Ronda a dos columnas desde 62 em de ancho: escena a la izquierda (fija al hacer scroll), relato y opciones a la derecha. */
+@media (min-width: 62em) {
+  #story:has(.ronda) { max-width: 76em; }
+  .ronda { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 2.5em; align-items: start; }
+  .ronda .izquierda { position: sticky; top: 5.2em; }
+  .ronda .izquierda .escena img, .ronda .izquierda .escena .sin-imagen { width: min(640px, 100%, calc(100vh - 7em)); left: auto; transform: none; margin: 0 auto; }
+  .ronda .derecha { max-width: 34em; }
+  .ronda .derecha .dialogo { margin-left: 0; }
+}
 a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
 a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
 h1 { font-family: var(--pixel); font-weight: 700; font-size: 2.1em; margin: 0 0 .3em; }
@@ -92,7 +100,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .hud .falta { color: var(--rojo); }
 
 /* Cabecera mínima y menú */
-.encabezado { margin: -.6em 0 .8em; font-size: .78em; opacity: .8; transition: opacity .25s; }
+.encabezado { position: sticky; top: 0; z-index: 3; margin: -1.6em -1em .8em; padding: .9em 1em .4em; font-size: .78em; opacity: .9; transition: opacity .25s; background: var(--fondo); box-shadow: 0 .4em .6em -.4em rgba(0, 0, 0, .5); }
 .encabezado:hover { opacity: 1; }
 .cabecera { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; color: var(--suave); padding: .5em 0; border-bottom: 1px solid var(--borde); }
 .cabecera > span, .cabecera .etapa { display: inline-flex; align-items: center; gap: .45em; }
@@ -678,7 +686,11 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     cabecera(enc, v);
     menu(enc, v);
     out.appendChild(enc);
-    pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
+    // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
+    // derecha. En pantallas angostas el CSS las apila.
+    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
+    pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -689,8 +701,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       habla.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
       habla.appendChild(relato);
       dialogo.appendChild(habla);
-      out.appendChild(dialogo);
-    } else out.appendChild(relato);
+      der.appendChild(dialogo);
+    } else der.appendChild(relato);
     var ul = el('ul', 'opciones esperando');
     teclear(relato, function () { ul.classList.remove('esperando'); });
     s.opciones.forEach(function (o, i) {
@@ -712,8 +724,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
     $(pausa).ariaClick(function () { if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
-    out.appendChild(ul);
-    if (v.desafio && State.temporary.respuesta == null) out.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
+    der.appendChild(ul);
+    if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
     document.addEventListener('keydown', function teclas(ev) {
       if (!document.body.contains(ul)) { document.removeEventListener('keydown', teclas); return; }
       if (ev.target.tagName === 'INPUT' || Dialog.isOpen()) return;
