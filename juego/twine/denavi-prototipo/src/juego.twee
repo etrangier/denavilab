@@ -11,84 +11,117 @@ Denavi: Life
 }
 
 :: Estilos [stylesheet]
-/* Paleta propia «Noche austral» (arte/README). Lato para leer; nada de fuente pixel fuera de las ilustraciones. */
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap');
-:root { --fondo:#141c2b; --panel:#1b2536; --borde:#2e4057; --texto:#e8dcc0; --suave:#a89f8c; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
-html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
-#story { margin-left: 4.5em; max-width: 62em; }
-#ui-bar { background: var(--panel); border-right: 1px solid var(--borde); }
-#ui-bar a, #ui-bar button { color: var(--enlace); }
-a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px dotted var(--enlace); }
-a:hover, .link-internal:hover { color: var(--ambar); border-bottom-color: var(--ambar); }
-h1, h2, h3 { font-weight: 700; color: var(--texto); margin: .6em 0 .3em; }
+/* Paleta propia «Noche austral». UX minimalista: una columna de lectura, separadores finos en vez de cajas,
+   los números grandes solo donde se decide (la probabilidad y el dado). Lato empaquetada (twine/fuentes, OFL). */
+@font-face { font-family: Lato; font-style: normal; font-weight: 400; src: url('fuentes/lato-400.woff2') format('woff2'); }
+@font-face { font-family: Lato; font-style: normal; font-weight: 700; src: url('fuentes/lato-700.woff2') format('woff2'); }
+@font-face { font-family: Lato; font-style: italic; font-weight: 400; src: url('fuentes/lato-400-italic.woff2') format('woff2'); }
+:root { --fondo:#141c2b; --panel:#1b2536; --borde:#26364b; --texto:#e8dcc0; --suave:#9a927f; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
+html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+#story { margin: 0 auto; padding: 2.5em 1.5em 4em 4.5em; max-width: 46em; box-sizing: border-box; }
+#ui-bar { background: var(--fondo); border-right: 1px solid var(--borde); }
+#ui-bar a, #ui-bar button { color: var(--suave); }
+#ui-bar.stowed ~ #story, #ui-bar ~ #story { margin-left: auto; }
+a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
+h1 { font-weight: 700; font-size: 1.9em; margin: 0 0 .3em; }
+h2, h3 { font-weight: 700; font-size: 1.15em; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; margin: 1.6em 0 .6em; }
 hr { border: 0; border-top: 1px solid var(--borde); }
-input[type=text], input[type=number], select { background: var(--fondo); color: var(--texto); border: 1px solid var(--borde); padding: .25em .4em; font: inherit; }
-button.sc, .boton { background: var(--panel); color: var(--enlace); border: 1px solid var(--enlace); border-radius: 4px; padding: .3em .8em; font: inherit; cursor: pointer; }
+input[type=text], input[type=number], select { background: transparent; color: var(--texto); border: 0; border-bottom: 1px solid var(--suave); padding: .15em .2em; font: inherit; }
+input:focus, select:focus { outline: none; border-bottom-color: var(--enlace); }
+button.sc, .boton { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .35em 1em; font: inherit; cursor: pointer; }
 button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
+.nota { color: var(--suave); font-size: .85em; }
 
-.escena { display: grid; grid-template-columns: 320px 1fr; gap: 1.2em; align-items: start; margin-bottom: 1em; }
-.escena img { width: 100%; image-rendering: pixelated; border: 1px solid var(--borde); background: #000; }
+/* Escena */
+.escena { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.4em; align-items: start; margin-bottom: 1.6em; }
+@media (max-width: 760px) { .escena { grid-template-columns: 1fr; } .escena img, .escena .sin-imagen { max-width: 260px; } }
+.escena img { width: 100%; image-rendering: pixelated; }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
-.escena .titulo { color: var(--suave); font-size: .9em; text-transform: uppercase; letter-spacing: .06em; }
+.escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
 
-.hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: .4em 1.4em; background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin-bottom: 1em; font-size: .95em; }
-.hud .periodo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.4em; color: var(--suave); }
-.hud .periodo b { color: var(--texto); }
-.var { display: grid; grid-template-columns: 7.5em 1fr 1.6em; gap: .5em; align-items: center; }
+/* HUD: dos columnas de nombre, barra fina y número; nada de cajas */
+.hud { margin: 0 0 1.6em; padding: 1em 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); font-size: .9em; }
+.hud .periodo { display: flex; flex-wrap: wrap; gap: .3em 1.2em; color: var(--suave); margin-bottom: .6em; }
+.hud .periodo b { color: var(--texto); font-weight: 400; }
+.hud details { display: inline; }
+.hud summary { cursor: pointer; list-style: none; }
+.hud summary::-webkit-details-marker { display: none; }
+.hud summary::after { content: ' ▸'; color: var(--suave); }
+.hud details[open] summary::after { content: ' ▾'; }
+.hud .hitos { margin: .2em 0 .4em; padding-left: 1em; color: var(--suave); }
+.vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: .15em 2em; }
+.var { display: grid; grid-template-columns: 6.5em 1fr 1.6em; gap: .6em; align-items: center; }
 .var .nombre { color: var(--suave); }
 .var .valor { text-align: right; font-variant-numeric: tabular-nums; }
-.barra { display: flex; gap: 2px; height: 9px; }
-.barra i { flex: 1; background: var(--borde); border-radius: 1px; }
-.barra i.on { background: var(--enlace); }
-.barra.ambar i.on { background: var(--ambar); }
-.barra.rojo i.on { background: var(--rojo); }
-.hud .cantidades { grid-column: 1 / -1; color: var(--suave); display: flex; flex-wrap: wrap; gap: 1.4em; }
-.hud .cantidades b { color: var(--texto); }
+.barra { height: 2px; background: var(--borde); position: relative; }
+.barra i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--texto); }
+.barra.ambar i { background: var(--ambar); }
+.barra.rojo i { background: var(--rojo); }
+.hud .cantidades { color: var(--suave); display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin-top: .6em; }
+.hud .cantidades b { color: var(--texto); font-weight: 400; }
+.hud .falta { color: var(--rojo); }
 
-.persona { color: var(--suave); font-size: .9em; margin-bottom: .2em; }
-.situacion { font-size: 1.1em; margin-bottom: 1em; }
-.opciones { list-style: none; padding: 0; margin: 0; }
-.opcion { display: grid; grid-template-columns: 2em 1fr 4.5em; gap: .6em; align-items: baseline; padding: .55em .7em; border: 1px solid var(--borde); border-radius: 6px; margin-bottom: .5em; cursor: pointer; }
-.opcion:hover { border-color: var(--enlace); background: var(--panel); }
-.opcion .n { color: var(--suave); }
-.opcion .prob { text-align: right; font-size: 1.3em; font-weight: 700; color: var(--enlace); font-variant-numeric: tabular-nums; }
+/* Cabecera mínima y menú */
+.cabecera { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; color: var(--suave); font-size: .9em; padding: .8em 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.cabecera .puntaje b { color: var(--texto); font-weight: 400; }
+.cabecera .progreso { flex: 1 1 14em; display: flex; flex-direction: column; gap: .3em; min-width: 12em; }
+.menu { display: flex; flex-wrap: wrap; gap: .2em 1.2em; font-size: .85em; margin: .6em 0 1.6em; }
+.menu .item { color: var(--suave); border-bottom: 1px solid transparent; }
+.menu .item:hover { color: var(--enlace); border-bottom-color: var(--enlace); }
+#ui-dialog.denavi #ui-dialog-body { font-family: Lato, system-ui, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
+#ui-dialog.denavi #ui-dialog-titlebar { background: var(--panel); color: var(--suave); }
+#ui-dialog.denavi .hud { border: 0; padding: 0; }
+.caja ul { padding-left: 1.2em; }
+
+/* Situación y opciones */
+.persona { color: var(--suave); font-size: .85em; }
+.situacion { font-size: 1.1em; margin: .2em 0 1.4em; }
+.opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); }
+.opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
+.opcion:hover { color: var(--enlace); }
+.opcion .n { color: var(--suave); font-variant-numeric: tabular-nums; }
+.opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .opcion .prob.baja { color: var(--ambar); }
 .opcion .prob.muy-baja { color: var(--rojo); }
-.opcion .prob.sin { color: var(--suave); font-size: .9em; font-weight: 400; }
-.opcion .fichas { display: flex; flex-wrap: wrap; gap: .4em .8em; font-size: .85em; color: var(--suave); margin-top: .2em; }
+.opcion .prob.sin { color: var(--suave); font-size: .85em; font-weight: 400; }
+.opcion .fichas { display: flex; flex-wrap: wrap; gap: .2em .9em; font-size: .82em; color: var(--suave); margin-top: .15em; }
 .opcion .fichas .falta { color: var(--rojo); }
-.opcion .mods { font-size: .8em; color: var(--suave); margin-top: .15em; }
+.opcion .mods { font-size: .78em; color: var(--suave); margin-top: .1em; }
 .pausa { color: var(--suave); }
+.inversion { margin: .6em 0 1em; color: var(--suave); font-size: .85em; }
+.inversion input { width: 3em; text-align: center; }
+.desafio { margin: 1.2em 0; padding: .8em 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.desafio pre { font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
+.desafio label { display: block; padding: .1em 0; cursor: pointer; }
+.tarea { display: block; margin: .6em 0; color: var(--suave); font-size: .9em; }
+.maquetas { margin: .6em 0 1em; font-size: .9em; }
+.pendientes { color: var(--suave); font-size: .85em; margin-top: 1em; }
 
-.inversion { margin: .8em 0; color: var(--suave); font-size: .95em; }
-.inversion input { width: 4em; }
-.desafio { background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; padding: .7em .9em; margin: 1em 0; }
-.desafio pre { font-family: ui-monospace, Menlo, monospace; font-size: .95em; color: var(--texto); }
-.desafio label { display: block; padding: .15em 0; cursor: pointer; }
-.tarea { margin: .6em 0; color: var(--suave); }
-
-.resultado .tirada { font-size: 1.15em; margin: .4em 0; }
-.resultado .tirada b { font-size: 1.5em; color: var(--ambar); }
+/* Resultado */
+.resultado .tirada { font-size: 1.05em; margin: .3em 0; }
+.resultado .tirada b { font-size: 1.6em; color: var(--ambar); font-variant-numeric: tabular-nums; }
 .resultado .ok { color: var(--verde); }
 .resultado .mal { color: var(--rojo); }
-.eventos { list-style: none; padding: 0; }
-.eventos li { padding: .3em 0; border-bottom: 1px solid var(--borde); }
-.eventos li .tipo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; margin-right: .5em; }
-.cambios { display: flex; flex-wrap: wrap; gap: .4em .9em; margin: .6em 0; font-size: .95em; }
+.cambios { display: flex; flex-wrap: wrap; gap: .3em 1em; margin: .8em 0; font-size: .9em; color: var(--suave); }
 .cambios .sube { color: var(--verde); }
 .cambios .baja { color: var(--rojo); }
-.pendientes { color: var(--suave); font-size: .9em; }
+.eventos { list-style: none; padding: 0; margin: 1em 0; border-top: 1px solid var(--borde); }
+.eventos li { padding: .5em 0; border-bottom: 1px solid var(--borde); }
+.eventos li .tipo { display: none; }
 
-.plan table { border-collapse: collapse; }
-.plan td, .plan th { padding: .2em .6em; text-align: left; border-bottom: 1px solid var(--borde); }
-.plan input[type=number] { width: 4.5em; }
-.proyeccion { background: var(--panel); border-left: 3px solid var(--enlace); padding: .5em .9em; margin: .8em 0; color: var(--suave); }
-.nota { color: var(--suave); font-size: .9em; }
-.maquetas { margin: .6em 0 1em; }
-.maquetas label.boton { display: inline-block; }
-.lugares { margin: 1em 0; }
+/* Semana */
+.plan table { border-collapse: collapse; width: 100%; }
+.plan td, .plan th { padding: .35em .6em .35em 0; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: baseline; }
+.plan input[type=number] { width: 3em; text-align: center; }
+.proyeccion { margin: 1em 0; color: var(--suave); font-size: .9em; }
+.lugares { margin: 1.2em 0; }
 .lugares label { display: block; padding: .15em 0; cursor: pointer; }
-.hud .falta { color: var(--rojo); }
+
+/* Inicio y fin */
+.inicio label.arquetipo { display: block; padding: .7em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
+.inicio label.arquetipo:first-of-type { border-top: 1px solid var(--borde); }
+.inicio input[type=text] { width: 9em; }
 .fin h2 { color: var(--ambar); }
 #story-caption .semilla { color: var(--suave); font-size: .85em; }
 
@@ -105,6 +138,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
   try { Config.saves.maxAutoSaves = 1; } catch (e) { /* SugarCube más viejo */ }
   Config.history.maxStates = 8;
+  Config.ui.stowBarInitially = true;
   Config.passages.nobr = false;
 
   /* ── Lectura de pasajes ─────────────────────────────────────────── */
@@ -173,9 +207,10 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   };
 
   /* ── Partida: lo que se guarda es {semilla, jugadas, perfil}; el motor la reconstruye ─ */
-  setup.nueva = function (semilla) {
+  setup.nueva = function (semilla, arquetipo) {
     semilla = (semilla || '').trim() || ('denavi-' + Math.random().toString(36).slice(2, 8));
-    D.nueva(semilla);
+    D.nueva(semilla, arquetipo || State.variables.arquetipo);
+    State.variables.arquetipo = arquetipo || State.variables.arquetipo || 'volver';
     State.variables.partida = D.guardable();
     State.variables.cerrada = false;
     State.temporary.plan = null;
@@ -213,24 +248,32 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   function barra(v) {
     var n = Math.max(0, Math.min(10, Math.round(v.valor)));
     var b = el('span', 'barra' + (n <= 3 ? ' rojo' : n <= 5 ? ' ambar' : ''));
-    for (var i = 0; i < 10; i++) b.appendChild(el('i', i < n ? 'on' : ''));
+    var f = el('i'); f.style.width = (n * 10) + '%'; b.appendChild(f);
     return b;
   }
   function pintarHud(out, v) {
     var hud = el('div', 'hud');
     var per = el('div', 'periodo');
     per.appendChild(wiki('span', '', "Trimestre ''" + v.ronda + "'' · " + v.periodo + ' · ' + v.edad + ' años'));
-    var hitos = v.etapa.hitos.map(function (h) { return (h.logrado ? '✓ ' : '· ') + h.nombre; }).join(', ');
-    per.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "''" + (hitos ? ' (' + hitos + ')' : '')));
-    if (v.etapa.oficio && v.etapa.oficio.falta > 0) per.appendChild(el('span', '', 'Para ' + v.etapa.oficio.siguiente + ' falta oficio: ' + v.etapa.oficio.mejor.aptitud + ' ' + v.etapa.oficio.mejor.nivel + ' de ' + v.etapa.oficio.pide));
+    var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
+    var det = el('details'); var sum = el('summary');
+    sum.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "'' · " + logrados + ' de ' + v.etapa.hitos.length + ' hitos'));
+    det.appendChild(sum);
+    var ul = el('ul', 'hitos');
+    v.etapa.hitos.forEach(function (h) { ul.appendChild(el('li', '', (h.logrado ? '✓ ' : '') + h.nombre)); });
+    det.appendChild(ul);
+    per.appendChild(det);
+    if (v.etapa.oficio && v.etapa.oficio.falta > 0) per.appendChild(el('span', '', 'Para llegar a ' + v.etapa.oficio.siguiente + ' te falta oficio: ' + v.etapa.oficio.mejor.aptitud + ' ' + v.etapa.oficio.mejor.nivel + ' de ' + v.etapa.oficio.pide));
     hud.appendChild(per);
+    var vars = el('div', 'vars');
     v.vida.concat(v.carrera).forEach(function (x) {
       var fila = el('div', 'var');
       fila.appendChild(el('span', 'nombre', x.nombre));
       fila.appendChild(barra(x));
       fila.appendChild(el('span', 'valor', String(x.valor) + (x.impulso ? '+' : '')));
-      hud.appendChild(fila);
+      vars.appendChild(fila);
     });
+    hud.appendChild(vars);
     var c = el('div', 'cantidades');
     c.appendChild(wiki('span', '', "''" + v.cantidades.pesosTexto + "''"));
     c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
@@ -276,47 +319,122 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     if (nuevas.length) j.maquetas = nuevas;
     return j;
   }
-  function pintarRonda(out, v) {
+  /* Puntaje provisional para la pantalla: la suma de las ocho variables (0 a 80). El motor no define un puntaje;
+     el detalle está en el menú «Estado». */
+  function puntaje(v) { return v.vida.concat(v.carrera).reduce(function (s, x) { return s + x.valor; }, 0); }
+  var RONDAS = 40;
+
+  function cabecera(out, v) {
+    var c = el('div', 'cabecera');
+    c.appendChild(el('span', 'fecha', 'Trimestre ' + v.ronda + ' · ' + v.periodo));
+    c.appendChild(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"));
+    var prog = el('span', 'progreso');
+    var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
+    prog.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10'));
+    var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(100 * Math.min(1, (v.ronda - 1) / RONDAS)) + '%'; b.appendChild(f); prog.appendChild(b);
+    c.appendChild(prog);
+    out.appendChild(c);
+  }
+
+  /* El menú: lo que no hace falta ver en cada decisión, para consultar cuando se requiera. */
+  function dialogo(titulo, pintar) {
+    var cont = el('div', 'dialogo');
+    pintar(cont);
+    if (Dialog.create) Dialog.create(titulo, 'denavi').append(cont).open();
+    else { Dialog.setup(titulo, 'denavi'); Dialog.append(cont); Dialog.open(); }
+  }
+  function menu(out, v) {
+    var m = el('nav', 'menu');
+    function item(texto, accion) {
+      var a = el('a', 'item', texto); a.href = 'javascript:void 0';
+      a.addEventListener('click', function (ev) { ev.preventDefault(); accion(); });
+      m.appendChild(a);
+    }
+    item('Estado', function () { dialogo('Estado', function (d) { pintarHud(d, v); pintarCaja(d, v); }); });
+    item('Mi semana' + (State.variables.planPendiente ? ' •' : ''), function () { Engine.play('Semana'); });
+    item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); });
+    if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); });
+    if (State.variables.denavilab) item('Maquetas', function () { dialogo('Maquetas de DenaviLab', function (d) { pintarMaquetas(d, v); }); });
+    item('Partida', function () { UI.saves(); });
+    item('Créditos', function () { Engine.play('Créditos'); });
+    out.appendChild(m);
+  }
+  function pintarCaja(out, v) {
+    var sd = v.sampledelia;
+    if (!sd.caja.length && !sd.capturas && !v.pendientes.length) return;
+    var caja = el('div', 'caja');
+    if (sd.caja.length) {
+      caja.appendChild(el('h3', '', 'Tu caja de discos'));
+      var ul = el('ul');
+      sd.caja.forEach(function (d) { ul.appendChild(el('li', d.usado ? 'nota' : '', d.nombre + ' · ' + d.estilo + ' · energía ' + d.energia + (d.usado ? ' · usado' : '') + (d.comercial ? ' · comercial' : ''))); });
+      caja.appendChild(ul);
+    }
+    if (sd.capturas) caja.appendChild(el('p', 'nota', sd.capturas + (sd.capturas === 1 ? ' captura grabada afuera.' : ' capturas grabadas afuera.')));
+    if (v.pendientes.length) caja.appendChild(el('p', 'nota', 'Esperando respuesta: ' + v.pendientes.map(function (p) { return p.texto + ' (' + p.cuando + ')'; }).join(' · ')));
+    out.appendChild(caja);
+  }
+  function pintarDetalleOpciones(out, v) {
     var s = v.situacion;
-    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
-    pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
-    pintarHud(out, v);
-    if (s.persona) out.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
-    out.appendChild(wiki('div', 'situacion', setup.textoSituacion(s)));
+    var inv = State.temporary.inversion || 0;
+    var caja = el('div', 'inversion');
+    caja.appendChild(document.createTextNode('Cuánto te la juegas en la opción que elijas: '));
+    var num = el('input'); num.type = 'number'; num.min = 0; num.value = inv;
+    num.addEventListener('input', function () { State.temporary.inversion = parseInt(num.value, 10) || 0; });
+    caja.appendChild(num);
+    caja.appendChild(document.createTextNode(' (cada punto cuesta ' + s.pesosPorPunto + ' y suma ' + s.porPunto + ' a tu favor; cada opción tiene su tope)'));
+    out.appendChild(caja);
+    var ul = el('ul', 'opciones detalle');
+    s.opciones.forEach(function (o, i) {
+      var li = el('li', 'opcion');
+      li.appendChild(el('span', 'n', String(i + 1)));
+      var centro = el('div');
+      centro.appendChild(wiki('div', '', setup.textoOpcion(s, o).texto));
+      centro.appendChild(fichas(o, v));
+      if (o.mods && o.mods.length) centro.appendChild(el('div', 'mods', 'A favor o en contra: ' + o.mods.join(' · ')));
+      if (o.inversionMax) centro.appendChild(el('div', 'mods', 'Tope para jugártela: ' + o.inversionMax));
+      li.appendChild(centro);
+      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
+      ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  }
+  function pintarDesafio(out, v) {
     if (v.desafio) {
       var d = el('div', 'desafio');
-      d.appendChild(wiki('div', '', "''Desafío del trimestre'' (" + v.desafio.tema + ", nivel " + v.desafio.nivel + '; si aciertas: ' + v.desafio.bono + ')'));
-      d.appendChild(el('div', '', v.desafio.pregunta));
+      d.appendChild(wiki('div', '', v.desafio.tema + ', nivel ' + v.desafio.nivel + ' · si aciertas: ' + v.desafio.bono));
+      d.appendChild(el('p', '', v.desafio.pregunta));
       if (v.desafio.grilla && v.desafio.grilla.length) d.appendChild(el('pre', '', v.desafio.grilla.join('\n')));
       v.desafio.opciones.forEach(function (op, i) {
-        var lab = el('label'); var r = el('input'); r.type = 'radio'; r.name = 'respuesta'; r.value = i;
+        var lab = el('label'); var r = el('input'); r.type = 'radio'; r.name = 'respuesta'; r.value = i; r.checked = State.temporary.respuesta === i;
         r.addEventListener('change', function () { State.temporary.respuesta = i; });
         lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + op)); d.appendChild(lab);
       });
       out.appendChild(d);
     }
     if (v.tarea) {
-      var t = el('label', 'tarea'); var cb = el('input'); cb.type = 'checkbox';
+      var t = el('label', 'tarea'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!State.temporary.tarea;
       cb.addEventListener('change', function () { State.temporary.tarea = cb.checked; });
-      t.appendChild(cb); t.appendChild(document.createTextNode(' Tarea real de ' + v.tarea.habilidad + ': ' + v.tarea.texto + ' (marca si la hiciste)'));
+      t.appendChild(cb); t.appendChild(document.createTextNode(' Tarea real de ' + nombre(v.tarea.habilidad) + ': ' + v.tarea.texto + ' (marca si la hiciste)'));
       out.appendChild(t);
     }
-    pintarMaquetas(out, v);
-    var inv = 0;
+  }
+
+  function pintarRonda(out, v) {
+    var s = v.situacion;
+    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
+    cabecera(out, v);
+    menu(out, v);
+    if (s.persona) out.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
+    out.appendChild(wiki('div', 'situacion', setup.textoSituacion(s)));
     var ul = el('ul', 'opciones');
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));
-      var centro = el('div');
-      var txt = setup.textoOpcion(s, o);
-      centro.appendChild(wiki('div', '', txt.texto));
-      centro.appendChild(fichas(o, v));
-      if (o.mods && o.mods.length) centro.appendChild(el('div', 'mods', 'Modificadores: ' + o.mods.join(' · ')));
-      li.appendChild(centro);
-      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'sin dado' : o.prob + '%'));
+      li.appendChild(wiki('div', '', setup.textoOpcion(s, o).texto));
+      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
       $(li).ariaClick(function () {
-        var max = o.inversionMax || 0;
-        var puntos = Math.max(0, Math.min(max, inv));
+        var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -324,28 +442,14 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     var pausa = el('li', 'opcion pausa');
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
-    pausa.appendChild(el('span', 'prob sin', 'sin dado'));
+    pausa.appendChild(el('span', 'prob sin', 'seguro'));
     $(pausa).ariaClick(function () { if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
-    var caja = el('div', 'inversion');
-    caja.appendChild(document.createTextNode('Inversión personal en la opción que elijas: '));
-    var num = el('input'); num.type = 'number'; num.min = 0; num.value = 0;
-    num.addEventListener('input', function () { inv = parseInt(num.value, 10) || 0; });
-    caja.appendChild(num);
-    caja.appendChild(document.createTextNode(' puntos (' + v.situacion.pesosPorPunto + ' y ' + v.situacion.porPunto + ' por punto; cada opción tiene su máximo)'));
-    out.appendChild(caja);
     out.appendChild(ul);
-    if (v.pendientes.length) {
-      var pend = el('div', 'pendientes');
-      pend.appendChild(document.createTextNode('Esperando respuesta: ' + v.pendientes.map(function (p) { return p.texto + ' (' + p.cuando + ')'; }).join(' · ')));
-      out.appendChild(pend);
-    }
-    var nav = el('p');
-    nav.appendChild(wiki('span', '', '[[Cambiar mi semana|Semana]]' + (State.variables.planPendiente ? ' (hay un plan nuevo listo para este trimestre)' : '')));
-    out.appendChild(nav);
+    if (v.desafio && State.temporary.respuesta == null) out.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
     document.addEventListener('keydown', function teclas(ev) {
       if (!document.body.contains(ul)) { document.removeEventListener('keydown', teclas); return; }
-      if (ev.target.tagName === 'INPUT') return;
+      if (ev.target.tagName === 'INPUT' || Dialog.isOpen()) return;
       var n = parseInt(ev.key, 10);
       if (ev.key === '0') $(pausa).trigger('click');
       else if (n >= 1 && n <= s.opciones.length) $(ul.children[n - 1]).trigger('click');
@@ -388,16 +492,29 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   }
   function pintarResultado(out, v) {
     var caja = el('div', 'resultado');
+    var FRASES = { exito_grande: 'Salió muy bien', exito: 'Salió bien', fracaso: 'No salió', fracaso_grande: 'Salió muy mal' };
     v.tiradas.forEach(function (t) {
       var p = el('p', 'tirada');
-      var que = t.tipo === 'opcion' ? 'Tu tirada' : t.tipo === 'renovacion' ? 'Renovación' : 'Riesgo';
-      p.appendChild(document.createTextNode(que + ': d100 = '));
-      p.appendChild(el('b', '', String(t.dado)));
-      p.appendChild(document.createTextNode(' contra ' + t.umbral + ' → '));
-      p.appendChild(el('span', /exito/.test(t.resultado) ? 'ok' : /fracaso/.test(t.resultado) ? 'mal' : '', String(t.resultado).replace('_', ' ')));
+      var bien = /exito|renovado|sin_evento/.test(t.resultado);
+      if (t.tipo === 'opcion') {
+        p.appendChild(el('span', bien ? 'ok' : 'mal', FRASES[t.resultado] || t.resultado));
+        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(el('b', '', String(t.dado)));
+        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos.'));
+      } else if (t.tipo === 'renovacion') {
+        p.appendChild(el('span', bien ? 'ok' : 'mal', bien ? 'Te renovaron el contrato' : 'No te renovaron el contrato'));
+        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(el('b', '', String(t.dado)));
+        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos.'));
+      } else {
+        p.appendChild(el('span', bien ? '' : 'mal', bien ? 'Nada se rompió' : 'Algo se rompió'));
+        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(el('b', '', String(t.dado)));
+        p.appendChild(document.createTextNode(bien ? ' y se rompía con ' + t.umbral + ' o menos.' : ' y con ' + t.umbral + ' o menos se rompía.'));
+      }
       caja.appendChild(p);
     });
-    if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Sin dado este trimestre.'));
+    if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Este trimestre nada dependió de la suerte.'));
     if (v.cambios.length) {
       var c = el('div', 'cambios');
       v.cambios.forEach(function (x) {
@@ -417,6 +534,11 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     out.appendChild(caja);
     out.appendChild(wiki('p', '', v.fin ? '[[Ver cómo termina|Fin]]' : '[[Siguiente trimestre|Ronda]]'));
   }
+  var NOMBRES = { produccion: 'producción', teclado: 'teclado', teoria: 'teoría', mezcla: 'mezcla', canto: 'canto', letras: 'letras', difusion: 'difusión', directo: 'directo', cuerdas: 'cuerdas',
+    pinta: 'a tu pinta', metodo: 'con método', profesor: 'con profesor',
+    sueno: 'dormir bien', movimiento: 'moverte', alimentacion: 'comer bien', alcohol: 'poco alcohol', pantallas: 'menos pantallas',
+    completa: 'jornada completa', media: 'media jornada', renuncia: 'renunciar' };
+  var nombre = function (id) { return NOMBRES[id] || id; };
   function pintarSemana(out, v) {
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
@@ -435,10 +557,10 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
       var cont = el('span');
       cont.appendChild(numero(plan.practica[h], function (x) { plan.practica[h] = x; }));
       var sel = el('select');
-      D.MODOS.forEach(function (m) { var o = el('option', '', m); o.value = m; if ((plan.modos[h] || 'pinta') === m) o.selected = true; sel.appendChild(o); });
+      D.MODOS.forEach(function (m) { var o = el('option', '', nombre(m)); o.value = m; if ((plan.modos[h] || 'pinta') === m) o.selected = true; sel.appendChild(o); });
       sel.addEventListener('change', function () { plan.modos[h] = sel.value; refrescar(); });
-      cont.appendChild(document.createTextNode(' h/semana, aprendiendo ')); cont.appendChild(sel);
-      fila('Practicar ' + h, cont, 'nivel ' + D.dec(v.habilidades[h]));
+      cont.appendChild(document.createTextNode(' h a la semana, ')); cont.appendChild(sel);
+      fila('Practicar ' + nombre(h), cont, 'nivel ' + D.dec(v.habilidades[h]));
     });
     fila('Producir', numero(plan.produccion, function (x) { plan.produccion = x; }), 'horas a la semana en tus canciones');
     fila('Difundir', numero(plan.difusion, function (x) { plan.difusion = x; }), 'redes, contactos, mandar música');
@@ -446,14 +568,14 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     fila('Escuchar con atención', numero(plan.escucha.horas, function (x) { plan.escucha.horas = x; }), 'horas a la semana');
     fila('Publicar', numero(plan.publicar, function (x) { plan.publicar = x; }), 'canciones terminadas que subes este trimestre (tienes ' + v.cantidades.terminadas + ')');
     var jor = el('select');
-    ['completa', 'media', 'renuncia'].forEach(function (j) { var o = el('option', '', j); o.value = j; if (plan.jornada === j) o.selected = true; jor.appendChild(o); });
+    ['completa', 'media', 'renuncia'].forEach(function (j) { var o = el('option', '', nombre(j)); o.value = j; if (plan.jornada === j) o.selected = true; jor.appendChild(o); });
     jor.addEventListener('change', function () { plan.jornada = jor.value; refrescar(); });
-    fila('Jornada del trabajo', jor, 'completa, media o renunciar');
+    fila('Tu trabajo', jor, '');
     var habs = el('span');
     D.HABITOS.forEach(function (h) {
       var lab = el('label'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = plan.habitos.indexOf(h) >= 0;
       cb.addEventListener('change', function () { plan.habitos = cb.checked ? plan.habitos.concat([h]) : plan.habitos.filter(function (x) { return x !== h; }); refrescar(); });
-      lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + h + '  ')); habs.appendChild(lab);
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + nombre(h) + '  ')); habs.appendChild(lab);
     });
     fila('Hábitos que cuidas', habs, '');
     caja.appendChild(tabla);
@@ -492,11 +614,37 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     caja.appendChild(wiki('span', '', '[[Volver sin cambiar|Ronda]]'));
     out.appendChild(caja);
   }
+  /* Pantalla de inicio: quién eres (arquetipo), la semilla y si usas DenaviLab. */
+  function pintarInicio(out) {
+    var caja = el('div', 'inicio');
+    caja.appendChild(el('h2', '', 'Quién eres al empezar'));
+    var elegido = State.variables.arquetipo || 'volver';
+    D.arquetipos().forEach(function (a) {
+      var lab = el('label', 'arquetipo'); var r = el('input'); r.type = 'radio'; r.name = 'arquetipo'; r.value = a.id; r.checked = a.id === elegido;
+      r.addEventListener('change', function () { State.variables.arquetipo = a.id; });
+      lab.appendChild(r); lab.appendChild(wiki('span', '', " ''" + a.nombre + "''")); lab.appendChild(el('div', 'nota', a.descripcion));
+      caja.appendChild(lab);
+    });
+    var sem = el('p'); sem.appendChild(document.createTextNode('Una palabra para tu mundo (la misma palabra, el mismo mundo): '));
+    var input = el('input'); input.type = 'text'; input.value = State.variables.semillaTexto || 'denavi';
+    input.addEventListener('input', function () { State.variables.semillaTexto = input.value; });
+    sem.appendChild(input); caja.appendChild(sem);
+    var dl = el('label', 'nota'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!State.variables.denavilab;
+    cb.addEventListener('change', function () { State.variables.denavilab = cb.checked; });
+    dl.appendChild(cb); dl.appendChild(document.createTextNode(' Uso DenaviLab (el taller de maquetas): podré agregar mis .denavi y el juego los tendrá en cuenta.'));
+    caja.appendChild(dl);
+    var ir = el('p'); var btn = el('button', 'sc', 'Empezar una vida');
+    btn.addEventListener('click', function () { setup.nueva(input.value, State.variables.arquetipo); Engine.play('Ronda'); });
+    ir.appendChild(btn);
+    if (State.variables.partida) { ir.appendChild(document.createTextNode(' ')); ir.appendChild(wiki('span', '', '[[Seguir la partida que venía|Ronda]]')); }
+    caja.appendChild(ir);
+    out.appendChild(caja);
+  }
   function pintarFin(out, v) {
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
-    caja.appendChild(el('p', 'nota', 'Semilla: ' + D.semilla() + ' · ' + v.jugadas + ' trimestres jugados. Con la misma semilla y las mismas decisiones, la partida se repite igual.'));
+    caja.appendChild(el('p', 'nota', 'Mundo: ' + D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con la misma palabra y las mismas decisiones, la historia se repite igual.'));
     caja.appendChild(wiki('p', '', '[[Empezar otra vida|Inicio]]'));
     out.appendChild(caja);
   }
@@ -505,6 +653,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     handler: function () {
       var que = this.args[0];
       var out = this.output;
+      if (que === 'inicio') return pintarInicio(out);
       var v = setup.sincronizar();
       if (!v) { $(out).wiki('No hay partida. [[Volver al inicio|Inicio]]'); return; }
       if (que === 'ronda') { if (v.fin) Engine.play('Fin'); else pintarRonda(out, v); }
@@ -520,21 +669,28 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 })();
 
 :: StoryCaption
-<<if $partida>><span class="semilla">Semilla: <<= $partida.semilla>> · <<= $partida.jugadas.length>> trimestres</span><</if>>
+<<if $partida>><span class="semilla">Mundo: <<= $partida.semilla>> · <<= $partida.jugadas.length>> trimestres</span><</if>>
 
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
 <div class="escena"><<if _esc.imagen>><img @src="_esc.imagen" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
 !Denavi: Life
-Diez años, trimestre a trimestre, para intentar vivir de la música sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
+Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
 
-Semilla (una palabra cualquiera; con la misma semilla, el mismo mundo): <<textbox "_semilla" "denavi">>
-
-<<link "Empezar una vida">><<run setup.nueva(State.temporary.semilla)>><<goto "Ronda">><</link>>
-<<if $partida>> · [[Seguir la partida que venía|Ronda]]<</if>>
+<<denavi "inicio">>
 </div></div>
 
-<span class="nota">Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] */ los pasajes ''Situaciones'' y ''Escenas'' (abiertos solo en el editor). Guardar y cargar: menú de la izquierda.</span>
+<span class="nota">Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] · [[Lugares]] */ los pasajes ''Situaciones'', ''Escenas'' y ''Lugares'' (abiertos solo en el editor). Guardar y cargar: menú de la izquierda. [[Créditos y licencias|Créditos]]</span>
+
+:: Créditos
+!!Créditos y licencias
+''Denavi: Life'' es un prototipo en desarrollo. Diseño, textos, arte («Noche austral») y motor: el autor del proyecto. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
+
+* Motor de historia: [[SugarCube 2.37.3|https://www.motoslave.net/sugarcube/2/]] © Thomas Michael Edwards, licencia BSD-2-Clause.
+* Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`).
+* Compilado con esbuild (MIT); validación de datos con zod (MIT).
+
+[[Volver|Inicio]]
 
 :: Ronda
 <<denavi "ronda">>

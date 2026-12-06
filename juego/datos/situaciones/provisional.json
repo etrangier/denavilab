@@ -7,15 +7,15 @@
       "id": "acreditacion",
       "persona": {
         "nombre": "Paula Henríquez",
-        "rol": "jefa académica del instituto"
+        "rol": "tu jefa"
       },
-      "texto": "Se viene la acreditación y te pide revisar todos los programas de asignatura antes de fin de mes. Justo querías terminar la mezcla de un tema.",
+      "texto": "Se viene un cierre pesado y te pide sacar todo lo pendiente antes de fin de mes. Justo querías terminar la mezcla de un tema.",
       "peso": 2,
       "repetible": true,
       "opciones": [
         {
           "id": "quedarse",
-          "texto": "Te quedas hasta tarde en el instituto y dejas la música este mes",
+          "texto": "Te quedas hasta tarde en el trabajo y dejas la música este mes",
           "prob": 80,
           "habilidad": null,
           "costo": {
@@ -30,7 +30,7 @@
         },
         {
           "id": "repartir",
-          "texto": "Cumples justo en el instituto y produces de noche",
+          "texto": "Cumples justo en el trabajo y produces de noche",
           "prob": 55,
           "habilidad": "sonido",
           "costo": {
@@ -59,7 +59,7 @@
         },
         {
           "id": "taller",
-          "texto": "Le propones un taller de producción musical para estudiantes del instituto",
+          "texto": "Le propones un taller de producción musical para la gente de tu trabajo",
           "prob": 40,
           "habilidad": "produccion",
           "exito": {
@@ -695,7 +695,7 @@
       "id": "mostrar_tema",
       "persona": {
         "nombre": "Teresa Aguilar",
-        "rol": "colega del instituto que escucha mucha música"
+        "rol": "colega del trabajo que escucha mucha música"
       },
       "texto": "Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.",
       "repetible": true,
@@ -841,9 +841,9 @@
       "id": "aniversario_instituto",
       "persona": {
         "nombre": "Teresa Aguilar",
-        "rol": "colega del instituto, organiza el aniversario"
+        "rol": "colega del trabajo, organiza el aniversario"
       },
-      "texto": "Para el aniversario del instituto buscan a alguien que ponga música o toque algo en el acto. Sin pago.",
+      "texto": "Para el aniversario de donde trabajas buscan a alguien que ponga música o toque algo en el acto. Sin pago.",
       "condiciones": [],
       "opciones": [
         {

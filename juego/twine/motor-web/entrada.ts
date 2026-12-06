@@ -10,6 +10,9 @@ import {
 } from '../../datos/esquema.ts';
 import reglasJson from '../../config/reglas.json' with { type: 'json' };
 import perfilJson from '../../config/perfiles/ejemplo.json' with { type: 'json' };
+import conTiempoJson from '../../config/perfiles/arquetipos/con_tiempo.json' with { type: 'json' };
+import conPlataJson from '../../config/perfiles/arquetipos/con_plata.json' with { type: 'json' };
+import volverJson from '../../config/perfiles/arquetipos/volver.json' with { type: 'json' };
 import provisionalJson from '../../datos/situaciones/provisional.json' with { type: 'json' };
 import escaleraJson from '../../datos/situaciones/escalera.json' with { type: 'json' };
 import redesJson from '../../datos/redes.json' with { type: 'json' };
@@ -63,13 +66,29 @@ const mundo: Mundo = {
   lugares: z.object({ lugares: z.array(zLugar) }).parse(lugaresJson).lugares,
 };
 
-let perfil: Perfil = zPerfil.parse(perfilJson);
+/** El relato en Twine empieza desde cero (decisión del dueño, 2026-12-06): el perfil de ejemplo aporta la persona,
+ *  el trabajo, las finanzas y el conocimiento musical, pero sin canciones publicadas ni oyentes previos. */
+export function desdeCero(p: unknown): Perfil {
+  const base = zPerfil.parse(p);
+  return { ...base, musica: { ...base.musica, publicaciones: [] } };
+}
+/** Arquetipos de inicio (DISENO_PUBLICO.md §3): quién eres al empezar, sin ver un JSON. */
+const ARQUETIPOS = [
+  { id: 'con_tiempo', json: conTiempoJson },
+  { id: 'con_plata', json: conPlataJson },
+  { id: 'volver', json: volverJson },
+].map((a) => ({ id: a.id, nombre: a.json._arquetipo.nombre, descripcion: a.json._arquetipo.descripcion, perfil: desdeCero(a.json) }));
+void perfilJson; // el perfil de ejemplo sigue siendo el de la consola y el simulador
+/** El perfil para las partidas nuevas; una partida cargada usa el suyo sin tocar este. */
+let perfilNuevo: Perfil = ARQUETIPOS[2]!.perfil;
+let perfil: Perfil = perfilNuevo;
 let estado: Estado | null = null;
 let semilla = '';
 
 const clp = (n: number) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
 const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('es-CL');
-const fmtEfectos = (ef: Record<string, number | undefined>) => Object.entries(ef).filter(([, v]) => v).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ');
+const nombreVar = (k: string) => (k in mundo.reglas.variables ? mundo.reglas.variables[k as VarId].nombre.toLowerCase() : k);
+const fmtEfectos = (ef: Record<string, number | undefined>) => Object.entries(ef).filter(([, v]) => v).map(([k, v]) => `${nombreVar(k)} ${v! > 0 ? '+' : ''}${v}`).join(', ');
 
 function exigir(): Estado {
   if (!estado) throw new Error('No hay partida: llama a Denavi.nueva(semilla) o Denavi.cargar(guardado).');
@@ -124,7 +143,7 @@ export function vista() {
         diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.rondas, r).texto : '',
         inversionMax: inversionMaxima(e, o, r),
       })),
-      pausa: { id: PAUSA, texto: `Pausa (${fmtEfectos(r.pausa.efectos)}, sin dado)` },
+      pausa: { id: PAUSA, texto: `Te tomas el trimestre con calma (${fmtEfectos(r.pausa.efectos)})` },
       pesosPorPunto: clp(pesosPorPuntoInversion(e, r)), porPunto: r.inversion.porPunto,
     } : null,
     desafio: desafio ? { id: desafio.id, tema: desafio.tema, nivel: desafio.nivel, pregunta: desafio.pregunta, grilla: grillaEnTexto(desafio.grilla), opciones: desafio.opciones, correcta: desafio.correcta, explica: desafio.explica, enlace: desafio.enlace ?? '', bono: r.estudio.bono } : null,
@@ -161,7 +180,7 @@ export function proyectar(plan: Plan): string[] {
   const prueba = { ...e, plan };
   const lineas = [`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana (tienes ${dec(tiempoLibre(e, r))} h libres).`];
   lineas.push(partes.length ? `Este trimestre: ${partes.join(' · ')}.` : 'Este plan no mueve ninguna habilidad este trimestre.');
-  if (umbrales.length) lineas.push(`En tus tiradas: ${umbrales.join(' · ')}.`);
+  if (umbrales.length) lineas.push(`Te irá mejor cuando dependa de ti: ${umbrales.join(' · ')}.`);
   return lineas;
 }
 
@@ -170,10 +189,15 @@ export const Denavi = {
   HABILIDADES, HABITOS, MODOS: MODOS_APRENDIZAJE,
   nombresVariables: Object.fromEntries(VARIABLES.map((v) => [v, mundo.reglas.variables[v].nombre])),
   /** Carga un perfil (JSON con la forma de config/perfiles/ejemplo.json) para las partidas nuevas. */
-  perfil(p?: unknown) { if (p !== undefined) perfil = zPerfil.parse(p); return perfil; },
-  nueva(s: string) { semilla = s || 'denavi'; estado = nuevaPartida(perfil, semilla, mundo); return vista(); },
+  perfil(p?: unknown) { if (p !== undefined) perfilNuevo = desdeCero(p); return perfilNuevo; },
+  arquetipos: () => ARQUETIPOS.map((a) => ({ id: a.id, nombre: a.nombre, descripcion: a.descripcion, edad: a.perfil.persona.edad, cargo: a.perfil.trabajo.cargo ?? a.perfil.trabajo.profesion })),
+  nueva(s: string, arquetipo?: string) {
+    const a = ARQUETIPOS.find((x) => x.id === arquetipo);
+    perfil = a ? a.perfil : perfilNuevo;
+    semilla = s || 'denavi'; estado = nuevaPartida(perfil, semilla, mundo); return vista();
+  },
   cargar(g: { semilla: string; jugadas: Jugada[]; perfil?: unknown }) {
-    if (g.perfil) perfil = zPerfil.parse(g.perfil);
+    perfil = g.perfil ? zPerfil.parse(g.perfil) : perfilNuevo;
     semilla = g.semilla; estado = reconstruir(perfil, g.semilla, g.jugadas, mundo); return vista();
   },
   guardable() { const e = exigir(); return { semilla, jugadas: e.jugadas, perfil }; },

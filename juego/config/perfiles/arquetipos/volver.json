@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "meta": {
+    "creado": "2026-12-06",
+    "fuente": "jugador"
+  },
+  "musica": {
+    "referentes": [],
+    "publicaciones": [],
+    "aprendizaje": {},
+    "conocimiento": {
+      "produccion": 6,
+      "teclado": 2,
+      "teoria": 3,
+      "mezcla": 4,
+      "canto": 0,
+      "letras": 0,
+      "difusion": 2,
+      "directo": 1
+    },
+    "estilos": [
+      "Electrónica",
+      "Synth pop",
+      "Ambient"
+    ],
+    "instrumentos": [
+      {
+        "nombre": "Sampler de bolsillo",
+        "tipo": "sampler"
+      },
+      {
+        "nombre": "Sintetizador de bajo",
+        "tipo": "sintetizador"
+      },
+      {
+        "nombre": "Teclado controlador de 25 teclas",
+        "tipo": "controlador"
+      },
+      {
+        "nombre": "Software de producción",
+        "tipo": "software"
+      }
+    ]
+  },
+  "_arquetipo": {
+    "nombre": "Volver a empezar",
+    "descripcion": "42 años, trabajo estable, una hija. Sabes producir desde hace años y lo dejaste; algo de ahorro, una deuda que se paga y poco tiempo."
+  },
+  "persona": {
+    "alias": "Tú",
+    "edad": 42,
+    "ciudad": "Una ciudad chica del sur",
+    "region": "Magallanes y de la Antártica Chilena",
+    "hijos": 1,
+    "pareja": true
+  },
+  "trabajo": {
+    "profesion": "Docente",
+    "cargo": "Profesor de enseñanza media",
+    "tipoContrato": "plazo_fijo_anual",
+    "ingresoMensual": 1100000,
+    "ingresoEs": "liquido",
+    "horasSemana": 44
+  },
+  "finanzas": {
+    "deuda": 4000000,
+    "cuotaMensual": 180000,
+    "cuotasRestantes": 30,
+    "ahorros": 600000,
+    "vivienda": "arriendo",
+    "arriendo": 320000,
+    "otrosGastosMensuales": 450000
+  },
+  "tiempo": {
+    "horasMusicaSemana": 2,
+    "horasSueno": 7,
+    "horasFijas": 30,
+    "horasVinculos": 8
+  },
+  "salud": {
+    "energia": 5
+  },
+  "personas": [
+    {
+      "id": "pareja",
+      "nombre": "Caro",
+      "rol": "tu pareja",
+      "desde": 2012,
+      "vinculo": 7,
+      "confianza": 9
+    },
+    {
+      "id": "socio",
+      "nombre": "Tomás",
+      "rol": "tu antiguo socio musical, en otra ciudad",
+      "desde": 2008,
+      "vinculo": 5,
+      "confianza": 8
+    },
+    {
+      "id": "amigo_bar",
+      "nombre": "Ignacio",
+      "rol": "programador de un bar con música en vivo",
+      "desde": 2026,
+      "vinculo": 3,
+      "confianza": 3
+    }
+  ],
+  "motivacionInicial": 7,
+  "vinculosIniciales": 5,
+  "habitos": [
+    "sueno",
+    "alimentacion"
+  ]
+}

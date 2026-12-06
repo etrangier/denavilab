@@ -607,12 +607,12 @@ Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta 
 /* [[Escenas]] */
 
 :: pieza [escena pantalla]
-título: Tu pieza (isométrica)
+título: Tu pieza
 imagen: arte/previsualizacion/img/pieza-sentado.gif
 musica: 
-notas: 
+notas: Vista isométrica; escena fija de la pantalla de ronda.
 
-La pieza del protagonista en isométrica: mesa con el EP-133, cama y ventana. Es la escena fija de la pantalla de ronda.
+Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.
 
 /* [[Escenas]] */
 

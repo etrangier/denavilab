@@ -76,4 +76,8 @@ for (const ruta of escenas.escenas.flatMap((x) => [x.imagen, x.musica]).filter((
   mkdirSync(dirname(join(BUILD, ruta)), { recursive: true });
   copyFileSync(origen, join(BUILD, ruta)); copiados++;
 }
+// Fuentes empaquetadas (Lato, OFL): el juego no necesita red.
+const FUENTES = join(AQUI, 'fuentes');
+mkdirSync(join(BUILD, 'fuentes'), { recursive: true });
+for (const f of readdirSync(FUENTES)) copyFileSync(join(FUENTES, f), join(BUILD, 'fuentes', f));
 console.log(`juego en twine/build/denavi-life.html · ${contenido.length} pasajes · formato ${formato.name} ${formato.version} · ${copiados} archivos de escenas copiados${faltan.length ? ` · faltan: ${faltan.join(', ')}` : ''}`);

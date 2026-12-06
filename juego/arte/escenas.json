@@ -535,11 +535,11 @@
       "id": "pieza",
       "numero": 0,
       "grupo": "Pantalla",
-      "titulo": "Tu pieza (isométrica)",
-      "texto": "La pieza del protagonista en isométrica: mesa con el EP-133, cama y ventana. Es la escena fija de la pantalla de ronda.",
+      "titulo": "Tu pieza",
+      "texto": "Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.",
       "imagen": "arte/previsualizacion/img/pieza-sentado.gif",
       "musica": null,
-      "notas": ""
+      "notas": "Vista isométrica; escena fija de la pantalla de ronda."
     }
   ]
 }

@@ -72,7 +72,7 @@ Le agradeces, pero todavía no te sientes listo
 /* [[productor_opinion]] */
 
 :: voz_coro [situacion escalera]
-/* Francisca Soto, soprano del coro del instituto · escena: pieza */
+/* Francisca Soto, soprano de un coro de la ciudad · escena: pieza */
 En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.
 
 /* opciones: [[voz_coro/grabar]] [[voz_coro/proyecto]] [[voz_coro/cantar_tu]] [[voz_coro/instrumental]] · [[Situaciones]] */
@@ -242,7 +242,7 @@ No te ves tocando de noche todos los meses
 /* [[ciclo_electronica]] */
 
 :: festival_verano [situacion escalera]
-/* Corporación Cultural de Magallanes, organiza un festival de verano en la costanera · escena: pieza */
+/* corporación cultural de la región, organiza un festival de verano en la costanera · escena: pieza */
 Abrieron la convocatoria para el escenario de artistas locales del festival de verano.
 
 /* opciones: [[festival_verano/escenario]] [[festival_verano/after]] [[festival_verano/publico]] [[festival_verano/producir]] · [[Situaciones]] */
@@ -582,20 +582,20 @@ Todavía te sientes aprendiz
 /* [[mentoria]] */
 
 :: acreditacion [situacion provisional]
-/* Paula Henríquez, jefa académica del instituto · escena: pieza */
-Se viene la acreditación y te pide revisar todos los programas de asignatura antes de fin de mes. Justo querías terminar la mezcla de un tema.
+/* Paula Henríquez, tu jefa · escena: pieza */
+Se viene un cierre pesado y te pide sacar todo lo pendiente antes de fin de mes. Justo querías terminar la mezcla de un tema.
 
 /* opciones: [[acreditacion/quedarse]] [[acreditacion/repartir]] [[acreditacion/dias]] [[acreditacion/taller]] · [[Situaciones]] */
 
 :: acreditacion/quedarse [opcion]
-Te quedas hasta tarde en el instituto y dejas la música este mes
+Te quedas hasta tarde en el trabajo y dejas la música este mes
 /* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[acreditacion]] */
 
 :: acreditacion/repartir [opcion]
-Cumples justo en el instituto y produces de noche
+Cumples justo en el trabajo y produces de noche
 /* 55% de éxito, salud -1, oficio: sonido */
 (sin consecuencia escrita todavía)
 
@@ -609,7 +609,7 @@ Pides dos días administrativos para terminar el tema
 /* [[acreditacion]] */
 
 :: acreditacion/taller [opcion]
-Le propones un taller de producción musical para estudiantes del instituto
+Le propones un taller de producción musical para la gente de tu trabajo
 /* 40% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
@@ -922,7 +922,7 @@ No vas: hace frío y mañana trabajas
 /* [[microfono_abierto]] */
 
 :: mostrar_tema [situacion provisional]
-/* Teresa Aguilar, colega del instituto que escucha mucha música · escena: pieza */
+/* Teresa Aguilar, colega del trabajo que escucha mucha música · escena: pieza */
 Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.
 
 /* opciones: [[mostrar_tema/mostrarlo]] [[mostrar_tema/mostrar_y_pedir]] [[mostrar_tema/guardarlo]] [[mostrar_tema/foro]] · [[Situaciones]] */
@@ -990,8 +990,8 @@ Sigues puliendo en privado
 /* [[subir_tema]] */
 
 :: aniversario_instituto [situacion provisional]
-/* Teresa Aguilar, colega del instituto, organiza el aniversario · escena: pieza */
-Para el aniversario del instituto buscan a alguien que ponga música o toque algo en el acto. Sin pago.
+/* Teresa Aguilar, colega del trabajo, organiza el aniversario · escena: pieza */
+Para el aniversario de donde trabajas buscan a alguien que ponga música o toque algo en el acto. Sin pago.
 
 /* opciones: [[aniversario_instituto/dj_set]] [[aniversario_instituto/un_tema]] [[aniversario_instituto/sonido]] [[aniversario_instituto/decir_no]] · [[Situaciones]] */
 

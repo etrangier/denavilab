@@ -21,6 +21,12 @@ descarga: https://videlais.github.io/story-formats-archive/official/twine2/sugar
 `twine/formatos/` y `twine/build/` están ignoradas por git. Sin Tweego (no tiene binario para Apple Silicon):
 `twine/construir.ts` compila por su cuenta.
 
+La pantalla de inicio elige uno de tres arquetipos (`config/perfiles/arquetipos/`, DISENO_PUBLICO.md §3), la semilla y si
+usas DenaviLab (sin marcarlo, el botón de maquetas no aparece). La fuente Lato va empaquetada en `twine/fuentes/` (OFL).
+
+El relato empieza desde cero: el perfil de ejemplo aporta persona, trabajo, finanzas y conocimiento musical, pero la
+partida parte sin canciones publicadas, sin oyentes y sin hitos logrados (`desdeCero` en `motor-web/entrada.ts`).
+
 Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar y cargar partidas: menú de la izquierda de SugarCube;
 lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
 
@@ -50,6 +56,14 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
   que se lee al volver; horas, pesos y estilos siguen en `datos/sampledelia/lugares.json`.
 - `escenas.twee` (generado): hub `Escenas`; un pasaje por escena (`escena_NN` y `pieza`) con las líneas
   `título:`, `imagen:`, `musica:`, `notas:` y el texto debajo. La música se asigna aquí (`arte/musica/README.md`).
+
+## La pantalla de ronda (UX minimalista, decisión del dueño 2026-12-06)
+
+Solo la escena, una cabecera (trimestre y fecha, puntaje, etapa con hitos logrados y año de diez), el relato (quién
+habla, qué pasa) y las opciones con su probabilidad. Todo lo demás vive en el menú: **Estado** (las ocho variables,
+plata, horas, oyentes, caja de discos, pendientes), **Mi semana** (el plan), **Opciones en detalle** (costos, horas,
+modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar
+y cargar) y **Créditos**. El puntaje es provisional: la suma de las ocho variables (0 a 80); el motor no define uno.
 
 ## Qué puede hacer el jugador en Twine (y qué todavía no)
 

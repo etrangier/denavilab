@@ -78,7 +78,7 @@
       "id": "voz_coro",
       "persona": {
         "nombre": "Francisca Soto",
-        "rol": "soprano del coro del instituto"
+        "rol": "soprano de un coro de la ciudad"
       },
       "texto": "En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
@@ -457,7 +457,7 @@
     {
       "id": "festival_verano",
       "persona": {
-        "nombre": "Corporación Cultural de Magallanes",
+        "nombre": "corporación cultural de la región",
         "institucion": true,
         "rol": "organiza un festival de verano en la costanera"
       },
