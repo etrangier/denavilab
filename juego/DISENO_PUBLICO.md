@@ -215,5 +215,5 @@ Lecturas:
 - Hallazgo de la primera corrida: el joven sin el hábito de comer bien moría de salud en el 100 % de las partidas sin
   plan. Se le dio el hábito (vive con su mamá); el dueño decide si eso es un ajuste de perfil o si la salud castiga
   demasiado rápido la falta de un hábito a los 24 años.
-- Pendiente del dueño: si quiere que Volver a empezar sea tan jugable como los otros, bajar su deuda o su arriendo en
-  el arquetipo; las reglas no se tocan por esto.
+- Decisión del dueño (2026-12-06): Volver a empezar se queda así. Es el arquetipo más duro a propósito: la plata
+  aprieta de verdad a los cuarenta con una hija, y esa es parte de la historia que cuenta.
