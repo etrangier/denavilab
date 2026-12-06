@@ -43,8 +43,11 @@ ROSA = ((120, 170, 160), (58, 92, 88), P['rosa'])
 METAL = ((200, 206, 214), (84, 90, 100), P['metal'])
 PASTO = ((82, 120, 90), (44, 70, 52), P['pasto'])
 
-ABIERTO = Image.open(AQUI / 'sprite/protagonista-001.png').convert('RGBA')
-CERRADO = Image.open(AQUI / 'sprite/protagonista-002.png').convert('RGBA')
+# El protagonista (ojos abiertos y cerrados), dibujado a mano: persona('yo') lo devuelve tal cual y de él sale también el
+# cuerpo de todos los demás personajes (personajes.py). Decisión del dueño: el protagonista se queda con este sprite;
+# el generado desde la cara de Alex está aparte en sprite/alex-00x.png.
+ABIERTO = Image.open(AQUI / 'sprite/base-001.png').convert('RGBA')
+CERRADO = Image.open(AQUI / 'sprite/base-002.png').convert('RGBA')
 # colores del sprite: pelo (3), ropa (3), pantalón (2)
 PELO = [(43, 27, 46), (74, 52, 80), (110, 79, 116)]
 ROPA = [(79, 46, 52), (120, 70, 63), (156, 96, 80)]
@@ -550,15 +553,16 @@ _SPRITES = {}
 
 
 def persona(quien='yo', cerrado=False):
-    if quien != 'yo' and quien not in OTROS:
+    # Siempre una copia: los modificadores (manos, gorro, audífonos) dibujan encima y no deben tocar el sprite original.
+    if quien == 'yo':
+        return (CERRADO if cerrado else ABIERTO).copy()
+    if quien not in OTROS:
         # personajes con sprite propio (arte/bocetos/sprite/<quien>-001.png y -002.png, ver personajes.py)
         clave = (quien, cerrado)
         if clave not in _SPRITES:
             _SPRITES[clave] = Image.open(AQUI / 'sprite' / f"{quien}-{'002' if cerrado else '001'}.png").convert('RGBA')
         return _SPRITES[clave].copy()
-    sp = CERRADO if cerrado else ABIERTO
-    # Siempre una copia: los modificadores (manos, gorro, audífonos) dibujan encima y no deben tocar el sprite base.
-    return sp.copy() if quien == 'yo' else recolorear(sp, *OTROS[quien])
+    return recolorear(CERRADO if cerrado else ABIERTO, *OTROS[quien])
 
 
 def audifonos(sp):
@@ -700,45 +704,43 @@ def manos_tocando(d, sp, X, Y, f=0):
     d.rectangle([X + 2 - dx, Y - 2, X + 4 - dx, Y - 1], fill=piel, outline=None)
 
 
-PERFIL = [  # cabeza de perfil mirando a la izquierda, con cuello; se gira para que la cara quede hacia arriba
-    "....#########......",
-    "...#HHHHHHHHHH#....",
-    "..#HHHHHHHHHHHH#...",
-    ".#HHHHHHHHHHHHHH#..",
-    ".#HHppppHHHHHHHH#..",
-    "#HppppppppHHHHHH#..",
-    "#ssssssssssHHHHH#..",
-    "#ssssssssssHHHHH#..",
-    "#sEEEssssssHHHHH#..",
-    ".#sssssssssHHHHH#..",
-    "#sssssssssssHHHH#..",
-    "#sssssssssssHHH#...",
-    ".#ssssssssss#HH#...",
-    ".#mssssssss#.##....",
-    "..#sssssss#........",
-    "...#ssss#..........",
-    "....#sss#..........",
-    "....#sss#..........",
-    "....#####..........",
+PERFIL = [  # cabeza acostada boca arriba, vista de perfil: mentón a la izquierda, nariz hacia arriba, coronilla a la derecha,
+    # pelo cubriendo la nuca (abajo) y el cuello saliendo abajo a la izquierda hacia el cuerpo
+    "......#..........",
+    ".....#s#..#####..",
+    "..###spppHHHHHH#.",
+    ".#sssEEpsHHHHHHH#",
+    "#msssssssHHHHHHH#",
+    "#ssssssssHHHHHHH#",
+    ".#ssssssHHHHHHHH#",
+    "..#NNN##HHHHHHH#.",
+    "..#NNN#.#HHHHH#..",
+    "...###...#####...",
 ]
 
 
 def cabeza_perfil(sp, pano=False):
-    """La cabeza del sprite de perfil, boca arriba (la cara hacia el techo, la coronilla hacia la derecha), con el cuello
-    hacia la izquierda: para alguien acostado. Usa el pelo, la piel y el contorno del propio sprite."""
+    """La cabeza del sprite acostada boca arriba, de perfil (la nariz apunta al techo, la coronilla hacia la almohada,
+    el cuello sale hacia el cuerpo). Usa el pelo y la piel del propio sprite; con pano, un paño claro en la frente."""
     px = sp.load()
-    pelo = px[16, 4][:3]; piel = px[12, 13][:3]
-    pelo_osc = tuple(int(v * 0.7) for v in pelo)
-    col = {'#': TRAZO, 'H': pelo, 's': piel, 'E': TRAZO, 'm': (150, 70, 80), 'p': P['crema'] if pano else piel}
+    piel = px[12, 13][:3]
+    from collections import Counter                            # el tono de pelo más frecuente en la parte alta de la cabeza
+    pelo = Counter(px[x, y][:3] for y in range(1, 7) for x in range(8, 24) if px[x, y][3] and px[x, y][:3] != TRAZO).most_common(1)[0][0]
+    pelo_osc = tuple(int(v * 0.7) for v in pelo); pelo_luz = tuple(min(255, int(v * 1.35) + 10) for v in pelo)
+    piel_som = tuple(int(v * 0.82) for v in piel)
+    col = {'#': TRAZO, 'H': pelo, 's': piel, 'N': piel_som, 'E': TRAZO, 'm': (150, 70, 80), 'p': P['crema'] if pano else piel}
     im = Image.new('RGBA', (len(PERFIL[0]), len(PERFIL)), (0, 0, 0, 0))
     q = im.load()
     for y, fila in enumerate(PERFIL):
         for x, ch in enumerate(fila):
             if ch in col:
                 c = col[ch]
-                if ch == 'H' and (x > 12 or y > 9): c = pelo_osc   # la nuca y el pelo de atrás, más oscuros
+                if ch == 'H':
+                    if y >= 6 or x >= 15: c = pelo_osc           # la nuca contra la almohada y la coronilla, en sombra
+                    elif y <= 2 and x <= 13: c = pelo_luz        # luz en lo alto del pelo
+                if ch == 's' and y >= 6: c = piel_som            # la mandíbula, en sombra
                 q[x, y] = (*c, 255)
-    return im.rotate(-90, expand=True)
+    return im
 
 
 def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
@@ -749,10 +751,10 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)          # el cuerpo bajo la frazada
     prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
     cab = cabeza_perfil(sp, pano)
-    X, Y = iso(x + w // 2, y + 2)
-    arriba = Y - 10 - cab.height - dz + 6                     # la nuca sobre la almohada
-    im.alpha_composite(cab, (X - cab.width // 2 - 2, arriba))
-    return X - 2, arriba + cab.height // 2
+    X, Y = iso(x + w // 2, y + 4)                             # donde empieza la frazada, al centro de la cama
+    ox, oy = X + 1, Y - 6 - dz - cab.height                   # el cuello (abajo a la izquierda) toca la frazada
+    im.alpha_composite(cab, (ox, oy))
+    return ox + cab.width // 2, oy + cab.height // 2
 
 
 def sentado(sp):

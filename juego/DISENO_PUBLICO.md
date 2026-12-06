@@ -510,15 +510,21 @@ Lecturas:
 - Cuadro de diálogo bajo la escena (idea del dueño): cuando la situación trae `persona`, el relato va en un recuadro con el
   nombre y rol de quien habla y, si tiene retrato (`arte/retratos.json`), su cara adaptada a píxel a la izquierda. Sin
   retrato, el recuadro sale igual, solo con el nombre. Asignación propuesta, a confirmar por el dueño: Rosario Almonacid →
-  castaña, Valentina Oyarzo → azul, Francisca Soto → pelirroja, Carolina Bahamonde → morena, Teresa Aguilar → rizada,
+  molly, Valentina Oyarzo → alejandra, Francisca Soto → pelirroja, Carolina Bahamonde → morena, Teresa Aguilar → rizada,
   Paula Henríquez → rubia.
 - Personajes básicos (decisión del dueño, 6 de diciembre de 2026, todavía sin aplicar a los datos): «Alex (protagonista,
   profesor de Historia y músico aficionado, hoy residiendo en Porvenir, Magallanes), Schair (socio original del dúo Denavi
   que ambos tienen juntos y empezaron en Concepción), Alejandra, novia inicial de Alex. El resto de personajes no tiene
   dibujo asignado, pero utilizar esta lista de nombres: Carolyn, Eli, Jonathan, Brian, David, Julio, Julian, Carla, Jaime,
-  Benjamin, Thomas». Pendiente de resolver con el dueño antes de tocar `datos/situaciones` y el perfil: qué dibujo es
-  Alejandra y cuál Schair; que Alex sea profesor de Historia cambia el trabajo del perfil (§14 lo tiene como administrativo
-  y §4b acota los trabajos del juego); y si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja).
+  Benjamin, Thomas». El dueño identificó los dibujos el mismo día: «Molly es la primera arriba de izquierda a derecha.
+  Alejandra es la segunda abajo de izquierda a derecha. Schair es la segunda imagen» (sus cuatro expresiones, en
+  `arte/retratos/fuente/caras-3-schair.png`) y «Alex es el tercero en la imagen de izquierda a derecha». Con eso los
+  sprites castaña y azul pasaron a llamarse molly y alejandra, Schair tiene sprite y cuatro retratos y Alex tiene sprite
+  (`alex`) y retrato; pero **el sprite del protagonista en las escenas sigue siendo el original** («el sprite de Alex
+  dejarlo como estaba antes con el protagonista»). Pendiente de resolver con el dueño antes de tocar `datos/situaciones`
+  y el perfil: que Alex sea profesor de Historia cambia el trabajo del perfil (§14 lo tiene como administrativo y §4b
+  acota los trabajos del juego); si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja); y qué
+  personas de las situaciones son Molly, Alejandra y Schair (o si se renombran con la lista de nombres).
 
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 

@@ -15,9 +15,14 @@ RETRATOS = {
     'pelirroja': ('caras-1.png', (288, 0, 432, 144)),
     'morena': ('caras-1.png', (430, 0, 574, 144)),
     'rizada': ('caras-1.png', (2, 146, 146, 290)),
-    'castana': ('caras-2.png', (2, 0, 146, 144)),
-    'azul': ('caras-2.png', (146, 146, 290, 290)),
+    'molly': ('caras-2.png', (2, 0, 146, 144)),
+    'alejandra': ('caras-2.png', (146, 146, 290, 290)),
     'rubia': ('caras-2.png', (290, 146, 434, 290)),
+    'alex': ('caras-2.png', (290, 0, 434, 144)),
+    'schair': ('caras-3-schair.png', (0, 0, 144, 150)),           # neutro
+    'schair-habla': ('caras-3-schair.png', (144, 0, 288, 150)),
+    'schair-molesto': ('caras-3-schair.png', (288, 0, 432, 150)),
+    'schair-triste': ('caras-3-schair.png', (432, 0, 576, 150)),
 }
 
 

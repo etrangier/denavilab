@@ -32,7 +32,7 @@ def tonos_iris(iris):
     return osc, iris, cla
 
 
-def cabeza_calva(px, iris, cerrado, piel=PIEL, ceja=(90, 60, 40)):
+def cabeza_calva(px, iris, cerrado, piel=PIEL, ceja=(90, 60, 40), masculino=False):
     for y, a, b, con_piel in CABEZA:
         for x in range(a, b + 1):
             px[x, y] = (*TRAZO, 255) if (x in (a, b) or not con_piel) else (*piel, 255)
@@ -40,11 +40,14 @@ def cabeza_calva(px, iris, cerrado, piel=PIEL, ceja=(90, 60, 40)):
     Io, Im, Il = [(*c, 255) for c in tonos_iris(iris)]
     parpado = (*RUBOR, 255)
     px[16, 13] = parpado                                                # la nariz, un punto
-    for x in (10, 21):                                                  # mejillas rosadas
-        px[x, 13] = (*MEJILLA, 255)
+    if not masculino:
+        for x in (10, 21):                                              # mejillas rosadas
+            px[x, 13] = (*MEJILLA, 255)
     px[15, 15] = px[16, 15] = (*BOCA, 255)                              # boca chica, dos píxeles
     for x in (11, 12, 13): px[x, 7] = (*ceja, 255)                      # cejas finas del color del pelo
     for x in (18, 19, 20): px[x, 7] = (*ceja, 255)
+    if masculino:                                                       # ceja más gruesa hacia afuera
+        px[10, 7] = (*ceja, 255); px[21, 7] = (*ceja, 255)
     if cerrado:                                                         # párpados cerrados: pestaña en curva
         px[10, 9] = T; px[14, 9] = T
         for x in (11, 12, 13): px[x, 10] = T
@@ -151,7 +154,7 @@ PEINADOS = {
             ".......#DM#...........#MD#",
             "........##.............##",
         ], atras=[]),
-    'castana': dict(  # pelo largo y ondulado con raya al medio, mechones a los lados de la cara, cae por delante
+    'molly': dict(  # pelo largo y ondulado con raya al medio, mechones a los lados de la cara, cae por delante
         frente=[
             "............#MMMMMMM#",
             "..........#MMMMMMMMMMM#",
@@ -178,7 +181,7 @@ PEINADOS = {
             ".......#DM............MD#",
             "........##............##",
         ], atras=[]),
-    'azul': dict(  # chasquilla en puntas que tapa la frente, pelo corto y una cola alta al lado con elástico rojo
+    'alejandra': dict(  # chasquilla en puntas que tapa la frente, pelo corto y una cola alta al lado con elástico rojo
         frente=[
             "............#MMMMMMM#",
             "..........#MMMMMMMMMMM#",
@@ -232,6 +235,47 @@ PEINADOS = {
         ], atras=[]),
 }
 
+HOMBRES = {
+    'alex': dict(  # Alex (no es el sprite del protagonista: el dueño dejó el original): pelo negro desordenado que cae en mechones desiguales sobre la frente, patillas, barba corta
+        frente=[
+            "...........#MMMMMMMM#...........",
+            ".........#MMMMMMMMMMMM#.........",
+            "........#MMMMMMMLMMMMMM#........",
+            ".......#MMMMMMMMMMMMMMMM#.......",
+            "......#DMMMMMMMMMMMMMMMMD#......",
+            "......#DMMMMMMMMMMMMMMMMD#......",
+            "......#DMM#MM#MMMM#MM#MMD#......",
+            "......#DM#.#M#.#M#.#MM#MD#......",
+            "......#DM#..#...#...##.#D#......",
+            "......#DM#..............#D#.....",
+            "......#DM#..............#D#.....",
+            ".......##................##.....",
+        ], atras=[]),
+    'schair': dict(  # Schair: pelo negro en punta, mechones que salen hacia arriba y a los lados, chasquilla en picos
+        frente=[
+            "........#..#MMMM#..#....#.......",
+            ".......#M##MMMMMM##M#..#M#......",
+            "......#MMMMMMMMMMMMMMM##MM#.....",
+            "....##MMMMMMMLMMMMMMMMMMMM#.....",
+            "...#MMMMMMMMMMMMMMMMMMMMMM#.....",
+            "....#DMMMMMMMMMMMMMMMMMMD#......",
+            ".....#DMMMMMMMMMMMMMMMMMD#......",
+            "......#DMM#MMM#MMM#MMM#MD#......",
+            "......#DM#.#M#.#M#.#M#.#D#......",
+            "......#D#...#...#...#..#D#......",
+            "......#D#..............#D#......",
+            "......#D#..............#D#......",
+            ".......#................#.......",
+        ], atras=[]),
+}
+
+PERSONAJES_HOMBRES = {
+    'alex': dict(pelo=[(28, 24, 32), (52, 46, 60), (92, 86, 104)], ropa=[(84, 50, 40), (124, 76, 60), (160, 104, 84)],
+                         pantalon=[(46, 62, 98), (72, 96, 140)], piel=PIEL, iris=(96, 60, 36), extras=['capucha', 'barba']),
+    'schair': dict(pelo=[(18, 18, 24), (38, 38, 50), (74, 74, 94)], ropa=[(30, 60, 130), (44, 92, 180), (84, 132, 214)],
+                   pantalon=[(40, 40, 50), (70, 70, 84)], piel=PIEL, iris=(70, 46, 30), extras=['chaqueta_abierta']),
+}
+
 PERSONAJES = {
     # nombre: pelo (oscuro, medio, claro), ropa (oscuro, medio, claro), pantalón (oscuro, claro), piel, iris, extras
     'pelirroja': dict(pelo=[(150, 66, 24), (206, 108, 36), (236, 156, 76)], ropa=[(132, 140, 44), (178, 190, 72), (214, 224, 124)],
@@ -241,9 +285,9 @@ PERSONAJES = {
                    pantalon=[(40, 40, 50), (70, 70, 84)], piel=(238, 226, 202), iris=(56, 140, 150), extras=['cierre', 'franjas']),
     'rizada': dict(pelo=[(60, 24, 24), (98, 40, 36), (140, 68, 60)], ropa=[(30, 50, 130), (44, 76, 170), (84, 118, 210)],
                    pantalon=[(30, 30, 40), (56, 56, 70)], piel=(234, 220, 188), iris=(60, 120, 70), extras=['sin_mangas', 'collar', 'aros_verdes']),
-    'castana': dict(pelo=[(96, 62, 36), (140, 98, 58), (186, 140, 92)], ropa=[(170, 140, 30), (215, 185, 60), (240, 220, 120)],
+    'molly': dict(pelo=[(96, 62, 36), (140, 98, 58), (186, 140, 92)], ropa=[(170, 140, 30), (215, 185, 60), (240, 220, 120)],
                     pantalon=[(50, 60, 90), (76, 92, 130)], piel=PIEL, iris=(60, 140, 60), extras=['cuello']),
-    'azul': dict(pelo=[(26, 30, 84), (40, 50, 124), (76, 92, 170)], ropa=[(190, 190, 200), (228, 228, 236), (250, 250, 252)],
+    'alejandra': dict(pelo=[(26, 30, 84), (40, 50, 124), (76, 92, 170)], ropa=[(190, 190, 200), (228, 228, 236), (250, 250, 252)],
                  pantalon=[(40, 40, 50), (70, 70, 84)], piel=PIEL, iris=(50, 140, 130), extras=['cuello', 'corbata_naranja']),
     'rubia': dict(pelo=[(176, 136, 30), (228, 192, 60), (250, 230, 120)], ropa=[(200, 200, 206), (230, 230, 236), (250, 250, 252)],
                   pantalon=[(60, 50, 44), (96, 80, 70)], piel=PIEL, iris=(60, 110, 170), extras=['tirantes', 'pecas']),
@@ -319,12 +363,21 @@ def extras(s, lista, ropa, piel):
         elif e == 'franjas':
             for x in (12, 19):   # las franjas blancas de la chaqueta deportiva
                 d.line([(x, 17), (x, 20)], fill=(236, 236, 236))
+        elif e == 'barba':   # barba corta: puntos de piel oscura alrededor de la boca y el mentón
+            for x, y in ((13, 14), (18, 14), (14, 15), (17, 15), (13, 15), (18, 15)):
+                d.point((x, y), fill=(190, 140, 100))
+        elif e == 'capucha':  # polerón con capucha: borde oscuro en los hombros y la polera roja asomando
+            d.line([(11, 17), (20, 17)], fill=ropa[0])
+            d.rectangle([14, 17, 17, 19], fill=(176, 56, 56)); d.point((15, 20), fill=(176, 56, 56))
+        elif e == 'chaqueta_abierta':  # chaqueta abierta sobre una polera verde
+            d.rectangle([14, 17, 17, 24], fill=(60, 110, 60))
+            d.line([(13, 17), (13, 24)], fill=ropa[0]); d.line([(18, 17), (18, 24)], fill=ropa[0])
         elif e == 'pecas':
             for x, y in ((11, 13), (13, 13), (20, 13)):
                 d.point((x, y), fill=RUBOR)
 
 
-def hacer(nombre, c):
+def hacer(nombre, c, masculino=False):
     cuerpo = recolorear(ABIERTO, c['pelo'], c['ropa'], c['pantalon'])
     cuerpo.paste((0, 0, 0, 0), (0, 0, 32, 16))  # fuera la cabeza del protagonista: queda el cuerpo
     cp = cuerpo.load()
@@ -336,11 +389,12 @@ def hacer(nombre, c):
     for cerrado, sufijo in ((False, '001'), (True, '002')):
         s = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
         px = s.load()
-        pintar_mapa(px, PEINADOS[nombre]['atras'], c['pelo'])
+        peinado = (HOMBRES if masculino else PEINADOS)[nombre]
+        pintar_mapa(px, peinado['atras'], c['pelo'])
         s.alpha_composite(cuerpo)
         px = s.load()
-        cabeza_calva(px, c['iris'], cerrado, c['piel'], c['pelo'][0])
-        pintar_mapa(px, PEINADOS[nombre]['frente'], c['pelo'])
+        cabeza_calva(px, c['iris'], cerrado, c['piel'], c['pelo'][0], masculino)
+        pintar_mapa(px, peinado['frente'], c['pelo'])
         pulir_pelo(px, c['pelo'], c['piel'])
         extras(s, c['extras'], c['ropa'], c['piel'])
         s.save(AQUI / 'sprite' / f'{nombre}-{sufijo}.png')
@@ -351,7 +405,7 @@ def hacer(nombre, c):
 def hoja(sprites):
     """Los seis sprites a 8x sobre fondo claro (abiertos y cerrados), y abajo en la sala de ensayo a tamaño real."""
     z = 8
-    h = Image.new('RGB', (6 * 52 * z, 40 * z + N * ESCALA), (236, 232, 224))
+    h = Image.new('RGB', (8 * 52 * z, 40 * z + N * ESCALA), (236, 232, 224))
     for i, (nombre, (a, b)) in enumerate(sprites.items()):
         g = a.resize((32 * z, 32 * z), Image.NEAREST)
         h.paste(g, (i * 52 * z + 2 * z, 4 * z), g)
@@ -359,7 +413,7 @@ def hoja(sprites):
         h.paste(g, (i * 52 * z + 35 * z, 20 * z), g)
     im, d = sala_ensayo(f=0)
     for i, (nombre, (a, b)) in enumerate(sprites.items()):
-        poner(im, a if i % 2 else b, 5 + (i % 3) * 9, 7 + (i // 3) * 11)
+        poner(im, a if i % 2 else b, 4 + (i % 4) * 8, 6 + (i // 4) * 12)
     h.paste(im.convert('RGB').resize((N * ESCALA, N * ESCALA), Image.NEAREST), (0, 40 * z))
     h.save(AQUI / 'vinetas' / 'personajes-hoja.png')
 
@@ -369,6 +423,10 @@ if __name__ == '__main__':
         for capa in ('frente', 'atras'):
             for i, fila in enumerate(p[capa]):
                 assert len(fila) <= 32, (n, capa, i, len(fila))
-    sprites = {n: hacer(n, c) for n, c in PERSONAJES.items()}
+    for n, p in HOMBRES.items():
+        for i, fila in enumerate(p['frente']):
+            assert len(fila) <= 32, (n, i, len(fila))
+    sprites = {n: hacer(n, c, masculino=True) for n, c in PERSONAJES_HOMBRES.items()}
+    sprites.update({n: hacer(n, c) for n, c in PERSONAJES.items()})
     hoja(sprites)
     print('listo', ', '.join(sprites))

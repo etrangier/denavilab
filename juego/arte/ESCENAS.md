@@ -113,24 +113,32 @@ del juego y redibujan piernas y brazos con sus propios colores, así sirven para
 `pose_sentado` (muslos hacia el frente, canillas cortas, zapatos adelante), `pose_caminando(sp, paso)` (una pierna
 adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp, tiempo)` (un brazo arriba, el pie
 contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
-sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza de perfil boca arriba, `cabeza_perfil`, con la nuca en la almohada, la nariz hacia el
-techo y el cuello saliendo de la frazada; cuerpo como bulto bajo la frazada, pies al final). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza de perfil boca arriba, `cabeza_perfil`: mapa `PERFIL` dibujado ya en su orientación final,
+mentón hacia los pies, nariz hacia el techo, coronilla en la almohada, pelo del tono real del sprite y cuello saliendo
+de la frazada; cuerpo como bulto bajo la frazada, pies al final; segunda versión tras «no se entiende nada» del dueño). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos
-`arte/bocetos/personajes.py` arma seis mujeres en el formato del juego (32×32, ojos abiertos y cerrados) a partir de las
-caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png` y `caras-2.png`): cuerpo del protagonista recoloreado,
+`arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
+partir de las caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png`, `caras-2.png` y `caras-3-schair.png`):
+cuerpo de la plantilla `sprite/base-001/002.png` (el mismo dibujo del protagonista) recoloreado,
 cabeza nueva con dos ojos en tres cuartos (pestaña, blanco a ambos lados, iris en tres tonos con brillo, párpado inferior
 suave, ceja del color del pelo, boca de dos píxeles, mejillas rosadas) y peinado dibujado píxel a píxel según la referencia:
-pelirroja (vincha y trenza), morena (raya al medio, chaqueta con franjas), rizada (melena corta con rulo, collar), castaña
-(pelo largo ondulado), azul (chasquilla en puntas y cola alta), rubia (melena esponjosa, pecas). El acabado del pelo es
+pelirroja (vincha y trenza), morena (raya al medio, chaqueta con franjas), rizada (melena corta con rulo, collar), molly
+(pelo largo ondulado; la primera de arriba en `caras-2.png`), alejandra (chasquilla en puntas y cola alta; la segunda de
+abajo), rubia (melena esponjosa, pecas). Hombres (`HOMBRES`, cabeza con ceja gruesa y sin mejillas): alex (el tercero de
+arriba en `caras-2.png`: pelo negro desordenado, barba corta, polerón café con capucha sobre polera roja) y schair
+(`caras-3-schair.png`: pelo negro en punta, chaqueta azul abierta sobre polera verde). **El protagonista sigue siendo el
+sprite original dibujado a mano** (`base-00x.png`, `persona('yo')`): el dueño lo pidió así; `alex-00x.png` queda aparte. El acabado del pelo es
 procedimental (`pulir_pelo`): luz en los bordes de arriba y la izquierda, sombra abajo y a la derecha, mechones y sombra de la
 chasquilla sobre la frente. `persona('<nombre>')` en iso.py los carga desde `sprite/<nombre>-001.png` y `-002.png`.
 Hojas de control: `vinetas/personajes-hoja.png` y `vinetas/personajes-comparacion.png` (referencia arriba, sprite abajo).
 
 `arte/bocetos/retratos.py` adapta las mismas caras a 48×48 (paleta reducida, contorno, fondo transparente) para el
 cuadro de diálogo bajo la escena (`arte/retratos/<nombre>.png`); `arte/retratos.json` dice qué persona de las situaciones
-usa cada retrato (propuesta, la confirma el dueño) y `npm run twine:exportar` lo lleva al pasaje «Retratos».
+usa cada retrato (propuesta, la confirma el dueño) y `npm run twine:exportar` lo lleva al pasaje «Retratos». Hay retrato
+de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-triste`, las cuatro expresiones del dibujo
+del dueño), todavía sin persona asignada en `retratos.json`.
 
 ## Reglas para que se vea unificado
 - Escala por el cuerpo, no por la cabeza: hombros ~12 px ≈ 45 cm (~27 px por metro). Medidas reales en

@@ -118,7 +118,7 @@ def e56(f):  # bar lleno que aplaude
     # en dos filas: dentro de una fila la gente va 6 a 8 celdas aparte en (x - y), o sea 12 a 16 píxeles, y entre filas
     # 20 celdas de profundidad (x + y), el alto de una cabeza, para que la cara de atrás quede a la vista
     g = gente(im, q, [('pelirroja', 8, 18, 'bob'), ('publico', 11, 15, 'bob'), ('morena', 15, 11, 'bob'), ('musico', 18, 8, 'bob'),
-                      ('azul', 19, 27, 'bob'), ('castana', 23, 23, 'bob'), ('mayor', 27, 19, 'bob')])
+                      ('alejandra', 19, 27, 'bob'), ('molly', 23, 23, 'bob'), ('mayor', 27, 19, 'bob')])
     d = ImageDraw.Draw(im)
     for k, (quien, gx, gy) in enumerate(g):
         if k % 2 == 0: manos_arriba(d, gx, gy, q['bob'])
@@ -133,7 +133,7 @@ def e57(f):  # en la plaza con el sampler a pilas: una señora y una niña se de
     X, Y = poner(im, pose_sentado(yo(q)), 9, 12, dz=5 + q['bob']); d = ImageDraw.Draw(im)
     mesa_sampler(d, 8, 14, 0, ('ep133',))
     # separación: 6 celdas en (x - y) o 28 de profundidad respecto del sentado, para que nadie lo tape
-    g = gente(im, q, [('mayor', 18, 12, 'bob'), ('rubia', 22, 10, 'bob'), ('publico', 3, 27, 'camina'), ('castana', 28, 28, 'camina')])
+    g = gente(im, q, [('mayor', 18, 12, 'bob'), ('rubia', 22, 10, 'bob'), ('publico', 3, 27, 'camina'), ('molly', 28, 28, 'camina')])
     d = ImageDraw.Draw(im)
     for quien, gx, gy in g[2:]:
         d.rectangle([gx + 5, gy - 14, gx + 8, gy - 9], fill=P['crema'], outline=LINEA)  # bolsas de las compras
@@ -147,7 +147,7 @@ def e58(f):  # telonero: escenario grande, la banda principal espera al costado 
     X, Y = poner(im, yo(q), 5, 5, dz=7 + q['bob']); d = ImageDraw.Draw(im)
     ex, ey = iso(9, 9); manos_tocando(d, yo(q), ex, ey - 7 - 9, f)
     equipo(d, 24, 3, 0, 'caja'); equipo(d, 24, 6, 0, 'caja')
-    g = gente(im, q, [('musico', 26, 4, 'quieto'), ('azul', 26, 8, 'bob'), ('publico2', 22, 22, 'quieto'), ('publico3', 26, 20, 'quieto'), ('mayor', 18, 26, 'bob')])
+    g = gente(im, q, [('musico', 26, 4, 'quieto'), ('alejandra', 26, 8, 'bob'), ('publico2', 22, 22, 'quieto'), ('publico3', 26, 20, 'quieto'), ('mayor', 18, 26, 'bob')])
     d = ImageDraw.Draw(im); meson(d, 16, 24, 12, 4, 12)
     celular(d, g[2][1], g[2][2]); ex, ey = cabeza(X, Y); gota(d, ex + 2, ey + 8 + q['fl']); return im
 
@@ -168,7 +168,7 @@ def e60(f):  # tocando en el living de la hermana para la familia
     banca(d, 12, 18, 14)
     X, Y = poner(im, yo(q), 4, 5, dz=q['bob']); d = ImageDraw.Draw(im)
     mesa_sampler(d, 3, 7, 0, sp=yo(q), f=f)   # la mesa delante de él: queda de pie detrás, con las manos en los pads
-    for k, quien in enumerate(('castana', 'mayor', 'publico2')):   # en el sofá, seis celdas aparte para que se vean
+    for k, quien in enumerate(('molly', 'mayor', 'publico2')):   # en el sofá, seis celdas aparte para que se vean
         Xk, Yk = poner(im, pose_sentado(otro(quien, q if k == 1 else None)), 13 + k * 6, 20, dz=5 + (q['bob'] if k != 1 else 0)); d = ImageDraw.Draw(im)
         if k == 0: ex, ey = cabeza(Xk, Yk); corazon(d, ex, ey - q['fl'])
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
@@ -190,7 +190,7 @@ def e62(f):  # después del toque alguien se acerca a conversar
     q = cuadro3(f); im, d = bar_con_escenario(f)
     mesa_sampler(d, 5, 5)
     meson(d, 16, 22, 12, 4, 12)
-    g = gente(im, q, [('yo', 10, 14, 'bob'), ('castana', 14, 12, 'bob'), ('barman', 18, 20, 'quieto')])
+    g = gente(im, q, [('yo', 10, 14, 'bob'), ('molly', 14, 12, 'bob'), ('barman', 18, 20, 'quieto')])
     d = ImageDraw.Draw(im)
     ex, ey = cabeza(g[1][1], g[1][2]); nota(d, ex, ey - q['fl'])
     ex, ey = cabeza(g[0][1], g[0][2]); exclamacion(d, ex + 2, ey + q['fl']); return im
@@ -209,7 +209,7 @@ def e64(f):  # entrevista y tema en vivo en una radio
     q = cuadro3(f); im, d = oficina(f)
     afiche(d, 'izq', 4, 30, 8, 5, color=P['rojo'])  # el letrero de "al aire"
     X, Y = poner(im, yo(q, audifonos), 5, 7, dz=q['bob']); d = ImageDraw.Draw(im)
-    X2, Y2 = poner(im, otro('azul', q, audifonos), 11, 7, dz=q['bob']); d = ImageDraw.Draw(im)
+    X2, Y2 = poner(im, otro('alejandra', q, audifonos), 11, 7, dz=q['bob']); d = ImageDraw.Draw(im)
     escritorio(d, 2, 8, 14, 6, 11); equipo(d, 3, 9, 11, 'ep133'); equipo(d, 10, 9, 11, 'notebook')
     microfono(d, 6, 9, 22); microfono(d, 12, 9, 22)
     ex, ey = cabeza(X2, Y2); pregunta(d, ex, ey - q['fl']); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
@@ -268,7 +268,7 @@ def e69(f):  # festival de noche: escenario mediano, luces y público grande
     mesa_sampler(d, 8, 5, 8)
     X, Y = poner(im, yo(q), 7, 4, dz=8 + q['bob']); d = ImageDraw.Draw(im)
     ex, ey = iso(11, 8); manos_tocando(d, yo(q), ex, ey - 8 - 9, f)
-    g = gente(im, q, [('pelirroja', 10, 20, 'baila'), ('publico', 13, 17, 'bob'), ('azul', 17, 13, 'baila'), ('musico', 20, 10, 'bob'),
+    g = gente(im, q, [('pelirroja', 10, 20, 'baila'), ('publico', 13, 17, 'bob'), ('alejandra', 17, 13, 'baila'), ('musico', 20, 10, 'bob'),
                       ('mayor', 28, 14, 'quieto'), ('rubia', 21, 29, 'bob'), ('publico3', 25, 25, 'baila'), ('morena', 29, 21, 'baila')])
     d = ImageDraw.Draw(im)
     for k, (quien, gx, gy) in enumerate(g):
