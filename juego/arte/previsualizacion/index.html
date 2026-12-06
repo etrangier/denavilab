@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denavi: Life, previsualización</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta "Noche austral": fondo de noche, texto hueso, enlace turquesa, acento ámbar. Un solo tema. Letra Lato 16/24 como en el género; el píxel queda solo dentro de las ilustraciones. */
+  --fondo:#141c2b; --panel:#1b2538; --muro:#2e4057; --muro-claro:#5c7698;
+  --texto:#e8dcc0; --texto-suave:#a89f8a; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#d97a6a; --verde:#8fcf8a;
+  --display:'Lato',system-ui,sans-serif; --cuerpo:'Lato',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--cuerpo);font-size:16px;line-height:1.5}
+a{color:var(--enlace)}
+.envoltorio{max-width:1080px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2.2rem;font-weight:900;color:var(--ambar)} h2{font-size:1.25rem;font-weight:700;color:var(--enlace)} h3{font-size:1rem;font-weight:700}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;color:var(--texto-suave);text-transform:uppercase}
+header{display:grid;gap:8px}
+.nota{border-left:3px solid var(--ambar);padding:6px 12px;color:var(--texto-suave);font-size:.95rem}
+img{max-width:100%;image-rendering:pixelated;display:block}
+
+/* La pantalla de una ronda, como la vería el jugador */
+.pantalla{background:var(--panel);border:2px solid var(--muro);display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);overflow:hidden}
+.hud{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 16px;padding:10px 16px;background:var(--muro);font-variant-numeric:tabular-nums}
+.hud-g{display:grid;gap:2px;position:relative;min-width:0}
+.hud .k{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
+.hud .v{display:grid;gap:4px;font-size:.95rem} .hud .v b{color:var(--ambar);font-weight:900}
+.barra{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:7px}
+.barra i{background:rgba(232,220,192,.18)} .barra i.on{background:var(--verde)}
+.barra.ambar i.on{background:var(--ambar)} .barra.rojo i.on{background:var(--rojo)}
+.delta{position:absolute;right:0;top:-2px;font-weight:900;font-size:.9rem;animation:sube 1.6s ease-out forwards;pointer-events:none}
+.delta.mas{color:var(--verde)} .delta.menos{color:var(--rojo)}
+@keyframes sube{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.escena{padding:16px;display:grid;gap:8px;align-content:start;background:var(--fondo)}
+.escena img{width:100%;border:2px solid var(--muro)}
+.escena figcaption{font-size:.85rem;color:var(--texto-suave)}
+.texto{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.quien{font-weight:700} .quien small{font-weight:400;color:var(--texto-suave)}
+.dice{font-size:1.1rem}
+kbd{font-family:inherit;font-size:.85em;border:1px solid var(--muro-claro);padding:0 5px;border-radius:3px}
+.opciones{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opciones button{all:unset;display:grid;grid-template-columns:1.6rem 1fr auto;gap:10px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--muro-claro);cursor:pointer;color:var(--texto)}
+.opciones button:hover,.opciones button:focus-visible{border-color:var(--enlace);background:rgba(111,211,199,.08);outline:none}
+.opciones button:disabled{cursor:default;opacity:.45} .opciones button.elegida{opacity:1;border-color:var(--ambar)}
+.opciones .n{font-family:var(--display);color:var(--enlace);font-weight:900}
+.cuerpo-op{display:grid;gap:4px;min-width:0}
+.fichas{display:flex;flex-wrap:wrap;gap:6px} .fichas i{font-style:normal;font-size:.78rem;padding:1px 7px;border-radius:10px;background:rgba(232,220,192,.1);color:var(--texto-suave)}
+.fichas .f-h.falta{background:rgba(217,122,106,.25);color:var(--rojo)}
+.prob{font-variant-numeric:tabular-nums;color:var(--texto-suave);white-space:nowrap} .prob b{font-size:1.5rem;font-weight:900;color:var(--texto)}
+.resultado{border:1px dashed var(--muro-claro);padding:12px 14px;display:grid;gap:10px}
+.pista{position:relative;height:14px;display:flex;background:rgba(232,220,192,.12);margin-bottom:16px}
+.pista .zona{position:absolute;top:0;height:100%} .exito-z{left:0;width:50%;background:var(--verde);transition:width .3s} .crit-bajo{left:0;width:10%;background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(20,28,43,.5) 3px 5px)} .crit-alto{right:0;width:10%;background:repeating-linear-gradient(135deg,rgba(217,122,106,.6) 0 3px,rgba(217,122,106,.25) 3px 5px)}
+.pista .marca{position:absolute;z-index:1;top:-4px;width:3px;height:22px;background:var(--texto);transform:translateX(-50%);box-shadow:0 0 0 2px var(--panel)}
+.pista .ejes{position:absolute;left:0;right:0;top:16px;font-size:.7rem;color:var(--texto-suave)} .pista .ejes i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.pista .ejes i:nth-child(1){left:0;transform:none} .pista .ejes i:nth-child(2){left:10%} .pista .ejes i:nth-child(3){left:50%} .pista .ejes i:nth-child(4){left:90%} .pista .ejes i:nth-child(5){left:100%;transform:translateX(-100%)}
+.dado{font-weight:700} .dado b{font-size:1.5rem;color:var(--ambar)}
+.resultado.exito .dado b{color:var(--verde)} .resultado.fracaso .dado b{color:var(--rojo)}
+.texto-res{color:var(--texto-suave);font-size:.95rem}
+#siguiente{all:unset;cursor:pointer;justify-self:start;padding:8px 14px;background:var(--ambar);color:var(--fondo);font-weight:900}
+#siguiente:focus-visible{outline:2px solid var(--enlace)} #siguiente[hidden],.marca[hidden]{display:none}
+
+/* Galería de viñetas */
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px 16px}
+.galeria figure{margin:0;display:grid;gap:6px}
+.galeria img{width:100%;border:2px solid var(--muro)}
+.galeria figcaption{font-size:.85rem;color:var(--texto-suave)}
+.galeria figcaption b{color:var(--enlace);margin-right:6px}
+.grupo{display:grid;gap:14px}
+
+/* Paleta */
+.paleta{display:flex;flex-wrap:wrap;gap:10px}
+.paleta div{width:112px;padding:8px;font-size:.75rem;border:1px solid var(--muro-claro)}
+.paleta div span{display:block;height:34px;margin-bottom:6px}
+.equipos img{border:2px solid var(--muro)}
+@media (max-width:720px){.pantalla{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,1fr)}.escena img{max-height:260px;width:auto;margin:0 auto}.prob b{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+<header>
+  <span class="eyebrow">Boceto · nada de esto está aprobado como parte del juego</span>
+  <h1>Denavi: Life</h1>
+  <p>Así podría verse una ronda del simulador cuando deje de ser solo consola: tu pieza en isométrica a un lado, la situación y sus opciones al lado, y el d100 decidiendo. Los textos salen del catálogo real (<code>escalera.json</code>, editable en Twine); las viñetas, de <code>arte/bocetos</code>.</p>
+  <p class="nota">Las cifras en pesos son de juego y están <em>sin verificar</em>. Las personas son ficticias.</p>
+</header>
+
+<section class="grupo">
+  <h2>Una ronda</h2>
+  <p>Elige con el mouse o con las teclas <kbd>1</kbd> a <kbd>4</kbd>; <kbd>Enter</kbd> pasa al siguiente trimestre. Los costos y efectos se aplican al tablero de arriba.</p>
+  <div class="pantalla" aria-label="Pantalla de una ronda">
+    <div class="hud" id="hud">
+      <div class="hud-g"><span class="k">Trimestre</span><span class="v"><b id="h-ronda">3</b> · <span id="h-mes">marzo 2027</span></span></div>
+      <div class="hud-g"><span class="k">Etapa</span><span class="v"><b>Maquetas</b></span></div>
+      <div class="hud-g" data-stat="caja"><span class="k">Caja</span><span class="v"><b id="h-caja">$180.000</b></span></div>
+      <div class="hud-g" data-stat="horas"><span class="k">Horas libres</span><span class="v"><b id="h-horas">20</b></span></div>
+      <div class="hud-g" data-stat="salud"><span class="k">Salud</span><span class="v"><b id="h-salud">6</b><span class="barra" id="b-salud" aria-hidden="true"></span></span></div>
+      <div class="hud-g" data-stat="motivacion"><span class="k">Motivación</span><span class="v"><b id="h-motivacion">6</b><span class="barra" id="b-motivacion" aria-hidden="true"></span></span></div>
+    </div>
+    <figure class="escena">
+      <img id="escena-img" src="img/pieza-sentado.gif" width="640" height="480" alt="Tu pieza en vista isométrica: el protagonista sentado a la mesa con el EP-133, la cama y la ventana">
+      <figcaption id="escena-cap">Tu pieza, en isométrica. El personaje parpadea; cuando algo pasa, se levanta.</figcaption>
+    </figure>
+    <div class="texto">
+      <p class="quien">Ignacio Barrientos <small>· programador de un bar con música en vivo en Punta Arenas</small></p>
+      <p class="dice">Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.</p>
+      <ul class="opciones" id="opciones">
+        <li><button data-prob="60" data-horas="10" data-pesos="-30000" data-salud="-1" data-gana="60000" data-exito="Tocas el set con el EP-133 y el bar se llena a la segunda canción. Ignacio te paga y pregunta por otra fecha." data-fracaso="El viento atrasa el ferry y llegas con el bar a medias. Tocas igual, pero Ignacio no vuelve a escribir.">
+          <span class="n">1</span><span class="cuerpo-op"><span class="t">Tocas un set con el EP-133</span><span class="fichas"><i class="f-h">10 h</i><i class="f-p">$30.000 de pasaje</i><i class="f-s">salud −1</i></span></span><span class="prob"><b>60</b>%</span></button></li>
+        <li><button data-prob="40" data-horas="16" data-pesos="-30000" data-salud="-1" data-gana="60000" data-exito="Teclado y secuencias en vivo: arriesgado, pero sale. Alguien del público te pide el nombre del proyecto." data-fracaso="Se te desincroniza la secuencia en la tercera canción. Terminas el set, pero no es la noche que querías.">
+          <span class="n">2</span><span class="cuerpo-op"><span class="t">Tocas en vivo con teclado y secuencias</span><span class="fichas"><i class="f-h">16 h</i><i class="f-p">$30.000</i><i class="f-s">salud −1</i></span></span><span class="prob"><b>40</b>%</span></button></li>
+        <li><button data-prob="35" data-horas="10" data-pesos="-30000" data-salud="0" data-gana="100000" data-exito="Ignacio lo piensa y acepta $100.000. Tocas y el cruce queda pagado." data-fracaso="Ignacio dice que el presupuesto es el que es. Te quedas sin fecha esta vez.">
+          <span class="n">3</span><span class="cuerpo-op"><span class="t">Le pides $100.000 porque cruzas en ferry</span><span class="fichas"><i class="f-h">10 h</i><i class="f-p">$30.000</i></span></span><span class="prob"><b>35</b>%</span></button></li>
+        <li><button data-prob="90" data-horas="0" data-pesos="0" data-salud="0" data-gana="0" data-exito="Le dices que esta vez no. Ignacio lo entiende y te guarda para el verano." data-fracaso="Le dices que no y no vuelve a ofrecerte nada en un buen tiempo.">
+          <span class="n">4</span><span class="cuerpo-op"><span class="t">Esta vez no: el clima no da</span><span class="fichas"><i class="f-0">sin costo</i></span></span><span class="prob"><b>90</b>%</span></button></li>
+      </ul>
+      <div class="resultado" id="resultado" aria-live="polite">
+        <div class="pista" id="pista"><span class="zona crit-bajo"></span><span class="zona exito-z" id="zona-exito"></span><span class="zona crit-alto"></span><span class="marca" id="marca" hidden></span><span class="ejes"><i>1</i><i>10</i><i>50</i><i>91</i><i>100</i></span></div>
+        <div class="dado" id="dado">Elige una opción: la pista muestra hasta dónde llega el éxito.</div>
+        <div class="texto-res" id="texto-res">Verde: éxito si el dado cae ahí. Puntas: del 1 al 10 gran éxito (motivación +2); del 91 al 100 gran fracaso (motivación −2, credibilidad −1).</div>
+        <button type="button" id="siguiente" hidden>Siguiente trimestre ⏎</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grupo">
+  <h2>Las escenas dibujadas hasta ahora</h2>
+  <p>Viñetas de 64×48 píxeles a escala 4, con dos cuadros (el parpadeo). Las primeras diecisiete son tocar, practicar y aprender; las cuatro últimas, la sampledelia. El catálogo completo de 53 escenas está en <code>arte/ESCENAS.md</code>.</p>
+  <h3>Tocar y practicar</h3>
+  <div class="galeria" id="g1"></div>
+  <h3>Aprender de verdad</h3>
+  <div class="galeria" id="g2"></div>
+  <h3>Sampledelia</h3>
+  <div class="galeria" id="g3"></div>
+</section>
+
+<section class="grupo equipos">
+  <h2>Tu setup</h2>
+  <p>Los ocho equipos del jugador a 48×32, dibujados con sus medidas reales (<code>datos/equipos/fichas.json</code>): EP-133, Donner D1 y B1, MPK Mini Plus, Xenyx, notebook con Logic, bajo y ukelele soprano.</p>
+  <img src="img/hoja-equipos.png" alt="Hoja con los ocho equipos en pixel art">
+</section>
+
+<section class="grupo">
+  <h2>Paleta «Noche austral»</h2>
+  <p>Propia, elegida el 6 de diciembre de 2026 para no reusar los colores de Nanopesos.</p>
+  <div class="paleta">
+    <div><span style="background:#141c2b"></span>Fondo</div>
+    <div><span style="background:#2e4057"></span>Muro</div>
+    <div><span style="background:#5c7698"></span>Muro claro</div>
+    <div><span style="background:#4a3b35"></span>Piso</div>
+    <div><span style="background:#e8dcc0"></span>Texto</div>
+    <div><span style="background:#6fd3c7"></span>Enlace</div>
+    <div><span style="background:#f2b45a"></span>Ámbar</div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  const escenas = {
+    g1: [["01","01-ep133-noche","Tocando el EP-133 con audífonos de noche."],["02","02-d1-lengua","Golpeando pads del D1 con la lengua afuera: racha buena."],["03","03-bajo-pie","Bajo con audífonos, pie marcando."],["04","04-ukelele-cama","Ukelele en la cama, partitura en Do-Re-Mi al lado."],["05","05-b1-perilla","Probando el B1: ¿qué hace esta perilla?"],["06","06-xenyx-cable","Mezclando en la Xenyx con un cable desenchufado."],["07","07-logic-taza","Trasnochando en Logic, ventana oscura, taza."],["08","08-dormido-d1","Dormido encima del D1 con los audífonos puestos."],["09","09-vecino","Tocando feliz mientras el vecino golpea la pared."],["10","10-setup-completo","Dos equipos conectados, cables por todos lados: primer setup."]],
+    g2: [["11","11-mpk-perdido","Frente al MPK con dos signos de pregunta: desafío fallado."],["12","12-compases","Contando compases con los dedos."],["13","13-ahi-esta","¡Ahí está!: sale el acorde."],["14","14-repetir","Repitiendo lo mismo por décima vez."],["15","15-tutorial","Tutorial en el notebook, él imitando con el ukelele."],["16","16-clase","Clase con alguien que sabe más."],["17","17-libreta","Libreta con «Do Re Mi», lápiz en la boca."]],
+    g3: [["43","43-tienda-vinilos","Tienda de vinilos, revisando una caja de discos."],["46","46-costanera-viento","Costanera con audífonos, grabando el viento."],["47","47-chopeando-ep133","Chopeando en el EP-133 con el vinilo al lado."],["48","48-aguja-vinilo","La aguja sobre el disco, escuchando con los ojos cerrados."]]
+  };
+  for (const [id, lista] of Object.entries(escenas)) {
+    const g = document.getElementById(id);
+    for (const [n, f, cap] of lista) {
+      const fig = document.createElement('figure');
+      const img = document.createElement('img'); img.src = `img/${f}.gif`; img.width = 256; img.height = 192; img.alt = cap; img.loading = 'lazy';
+      const fc = document.createElement('figcaption'); const b = document.createElement('b'); b.textContent = n; fc.append(b, cap);
+      fig.append(img, fc); g.append(fig);
+    }
+  }
+
+  // El d100 de la consola, con la misma regla del motor, y las consecuencias aplicadas al tablero.
+  const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const est = { ronda:3, mes:2, anio:2027, caja:180000, horas:20, salud:6, motivacion:6 };
+  const $ = (id) => document.getElementById(id);
+  const pesos = (n) => '$' + Math.abs(n).toLocaleString('es-CL');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function barra(id, v){ const b=$(id); b.innerHTML=''; for(let i=1;i<=10;i++){const s=document.createElement('i'); if(i<=v) s.className='on'; b.append(s);} b.className='barra '+(v<=3?'rojo':v<=5?'ambar':''); }
+  function delta(stat, texto, positivo){ const g=document.querySelector(`[data-stat="${stat}"]`); if(!g) return; const d=document.createElement('span'); d.className='delta '+(positivo?'mas':'menos'); d.textContent=texto; g.append(d); setTimeout(()=>d.remove(),1700); }
+  function pintar(){ $('h-ronda').textContent=est.ronda; $('h-mes').textContent=`${MESES[est.mes]} ${est.anio}`; $('h-caja').textContent=pesos(est.caja); $('h-horas').textContent=est.horas; $('h-salud').textContent=est.salud; $('h-motivacion').textContent=est.motivacion; barra('b-salud',est.salud); barra('b-motivacion',est.motivacion);
+    botones.forEach(b=>{ const f=b.querySelector('.f-h'); if(f) f.classList.toggle('falta', +b.dataset.horas>est.horas); }); }
+  function cambiar(stat, d, formato){ if(!d) return; est[stat]=stat==='caja'||stat==='horas'?est[stat]+d:Math.max(0,Math.min(10,est[stat]+d)); delta(stat,(d>0?'+':'−')+(formato?formato(d):Math.abs(d)),d>0); }
+
+  const res=$('resultado'), dado=$('dado'), textoRes=$('texto-res'), marca=$('marca'), zona=$('zona-exito'), sig=$('siguiente');
+  const botones=[...document.querySelectorAll('#opciones button')];
+  const escenaImg=$('escena-img'), escenaCap=$('escena-cap');
+  let ocupado=false;
+  botones.forEach(b=>{ b.addEventListener('mouseenter',()=>zona.style.width=b.dataset.prob+'%'); b.addEventListener('focus',()=>zona.style.width=b.dataset.prob+'%'); b.addEventListener('click',()=>elegir(b)); });
+
+  function elegir(btn){
+    if(ocupado) return; ocupado=true;
+    const prob=+btn.dataset.prob, t=1+Math.floor(Math.random()*100);
+    zona.style.width=prob+'%'; botones.forEach(b=>b.disabled=true); btn.classList.add('elegida');
+    // costos se pagan al elegir, pase lo que pase
+    cambiar('horas', -(+btn.dataset.horas)); cambiar('caja', +btn.dataset.pesos, (d)=>pesos(d)); cambiar('salud', +btn.dataset.salud); pintar();
+    const fijar=()=>{
+      const ok=t<=prob; marca.hidden=false; marca.style.left=t+'%';
+      let extra='';
+      if(t<=10){ cambiar('motivacion',2); extra=' Gran éxito: motivación +2.'; }
+      else if(t>=91){ cambiar('motivacion',-2); extra=' Gran fracaso: motivación −2, credibilidad −1.'; }
+      if(ok && +btn.dataset.gana){ cambiar('caja', +btn.dataset.gana, (d)=>pesos(d)); extra+=` Cobras ${pesos(+btn.dataset.gana)}.`; }
+      if(!ok && +btn.dataset.gana && t<91){ cambiar('motivacion',-1); }
+      pintar();
+      res.className='resultado '+(ok?'exito':'fracaso');
+      dado.innerHTML=`d100: <b>${t}</b> contra ${prob}%. ${ok?'Éxito':'Fracaso'}.`;
+      textoRes.textContent=(ok?btn.dataset.exito:btn.dataset.fracaso)+extra;
+      escenaImg.src=ok?'img/pieza-de-pie.gif':'img/pieza-sentado.gif';
+      escenaCap.textContent=ok?'Salió: te levantas de la mesa.':'No salió. Te quedas en la mesa; otra vez será.';
+      sig.hidden=false; sig.focus(); ocupado=false;
+    };
+    if(reducir){ fijar(); return; }
+    let n=0; const tic=setInterval(()=>{ const r=1+Math.floor(Math.random()*100); dado.innerHTML=`d100: <b>${r}</b>…`; marca.hidden=false; marca.style.left=r+'%'; if(++n>=12){ clearInterval(tic); fijar(); } },55);
+  }
+  function siguiente(){
+    est.ronda++; est.mes=(est.mes+3)%12; if(est.mes<3) est.anio++; est.horas=20; pintar();
+    botones.forEach(b=>{ b.disabled=false; b.classList.remove('elegida'); });
+    res.className='resultado'; marca.hidden=true; zona.style.width='50%'; sig.hidden=true;
+    dado.textContent='Nuevo trimestre. Elige una opción: la pista muestra hasta dónde llega el éxito.';
+    textoRes.textContent='En el juego real aquí cambiaría la situación; en el boceto se repite la misma para que pruebes las cuatro salidas.';
+    escenaImg.src='img/pieza-sentado.gif'; escenaCap.textContent='Tu pieza, en isométrica. El personaje parpadea; cuando algo pasa, se levanta.';
+  }
+  sig.addEventListener('click', siguiente);
+  document.addEventListener('keydown',(e)=>{ if(e.target.closest('input,textarea')) return; if(e.key>='1'&&e.key<='4'){ const b=botones[+e.key-1]; if(b&&!b.disabled) elegir(b); } else if(e.key==='Enter'&&!sig.hidden) siguiente(); });
+  pintar();
+})();
+</script>
+</body>
+</html>

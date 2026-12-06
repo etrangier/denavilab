@@ -51,6 +51,7 @@
           "id": "tres",
           "texto": "Le mandas tres temas a medio terminar para que elija",
           "prob": 30,
+          "habilidad": "sonido",
           "exito": {
             "contactos": 1
           },
@@ -67,6 +68,7 @@
           "id": "no",
           "texto": "Le agradeces, pero todavía no te sientes listo",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -102,6 +104,7 @@
           "id": "proyecto",
           "texto": "Le propones un proyecto con calendario: un tema al mes",
           "prob": 40,
+          "habilidad": "sonido",
           "horas": 20,
           "exito": {
             "vinculos": 1,
@@ -132,6 +135,7 @@
           "id": "instrumental",
           "texto": "Le agradeces: tu música es instrumental",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -180,6 +184,7 @@
           "id": "licencia",
           "texto": "Le licencias un tema que ya tienes por $20.000",
           "prob": 75,
+          "habilidad": "difusion",
           "horas": 2,
           "ingreso": 20000,
           "exito": {},
@@ -189,6 +194,7 @@
           "id": "no",
           "texto": "Le dices que no tienes tiempo",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "vinculos": -1
@@ -268,6 +274,7 @@
           "id": "negociar",
           "texto": "Le pides $100.000 porque cruzas en ferry",
           "prob": 35,
+          "habilidad": "difusion",
           "costoPesos": 30000,
           "horas": 10,
           "ingreso": 100000,
@@ -287,6 +294,7 @@
           "id": "no",
           "texto": "Esta vez no: el clima no da",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -352,6 +360,7 @@
           "id": "no",
           "texto": "Prefieres usar ese tiempo en tu música",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -421,6 +430,7 @@
           "id": "ambient",
           "texto": "Les propones abrir cada fecha con un set ambient tuyo",
           "prob": 35,
+          "habilidad": "directo",
           "estilo": "Ambient",
           "exito": {
             "credibilidad": 1
@@ -438,6 +448,7 @@
           "id": "no",
           "texto": "No te ves tocando de noche todos los meses",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -503,6 +514,7 @@
           "id": "publico",
           "texto": "Vas de público, con tarjetas y un QR a tu música",
           "prob": 70,
+          "habilidad": "difusion",
           "costoPesos": 30000,
           "exito": {
             "contactos": 1
@@ -563,6 +575,7 @@
           "id": "pistas",
           "texto": "Toca él con tus pistas, y tú lo ves por video",
           "prob": 65,
+          "habilidad": "sonido",
           "horas": 6,
           "exito": {
             "vinculos": 1
@@ -592,6 +605,7 @@
           "id": "postergar",
           "texto": "Le pides dejarlo para cuando tengas más ahorros",
           "prob": 85,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "vinculos": -1
@@ -639,6 +653,7 @@
           "id": "anticipo",
           "texto": "Les pides un anticipo de $300.000",
           "prob": 25,
+          "habilidad": "difusion",
           "diferido": {
             "rondas": 1
           },
@@ -675,6 +690,7 @@
           "id": "no",
           "texto": "No te convence ceder los derechos",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -706,6 +722,7 @@
           "id": "postular",
           "texto": "Le mandas el tema que vas a publicar",
           "prob": 40,
+          "habilidad": "difusion",
           "formula": "playlist",
           "multiplicaOyentes": 5,
           "exito": {
@@ -736,6 +753,7 @@
           "id": "feedback",
           "texto": "Le pides que te diga qué le falta a tu tema",
           "prob": 70,
+          "habilidad": "sonido",
           "exito": {
             "credibilidad": 1
           },
@@ -750,6 +768,7 @@
           "id": "no",
           "texto": "No mandas nada: no tienes un tema listo",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -787,6 +806,7 @@
           "id": "tus_temas",
           "texto": "Le ofreces temas tuyos ya hechos",
           "prob": 60,
+          "habilidad": "sonido",
           "horas": 8,
           "ingreso": 200000,
           "estilo": "Ambient",
@@ -802,6 +822,7 @@
           "id": "con_amigo",
           "texto": "Lo haces con tu amigo de Concepción y se reparten",
           "prob": 65,
+          "habilidad": "sonido",
           "horas": 25,
           "ingreso": 250000,
           "versatil": true,
@@ -816,6 +837,7 @@
           "id": "no",
           "texto": "No llegas con los plazos",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "contactos": -1
@@ -902,6 +924,7 @@
           "id": "no",
           "texto": "Tu cuerpo ya no está para cinco noches de bus",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -969,6 +992,7 @@
           "id": "no",
           "texto": "No quieres hacer música que no es tuya",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -1003,6 +1027,7 @@
           "id": "negociar",
           "texto": "Negocias más plata y menos exclusividad",
           "prob": 35,
+          "habilidad": "difusion",
           "horas": 6,
           "ingreso": 1500000,
           "exito": {
@@ -1019,6 +1044,7 @@
           "id": "abogado",
           "texto": "Pagas a un abogado para revisar el contrato",
           "prob": 70,
+          "habilidad": null,
           "costoPesos": 150000,
           "horas": 4,
           "ingreso": 900000,
@@ -1034,6 +1060,7 @@
           "id": "no",
           "texto": "No quieres tu tema en un comercial",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -1055,6 +1082,7 @@
           "id": "parar",
           "texto": "Te tomas un trimestre sin fechas nuevas",
           "prob": 80,
+          "habilidad": null,
           "exito": {
             "salud": 2,
             "motivacion": 1
@@ -1065,6 +1093,7 @@
           "id": "medico",
           "texto": "Vas al médico y ordenas el sueño",
           "prob": 75,
+          "habilidad": null,
           "costoPesos": 60000,
           "exito": {
             "salud": 2
@@ -1075,6 +1104,7 @@
           "id": "ayuda",
           "texto": "Le pides ayuda a alguien cercano para repartir la carga",
           "prob": 60,
+          "habilidad": null,
           "exito": {
             "salud": 1,
             "vinculos": 1
@@ -1085,6 +1115,7 @@
           "id": "seguir",
           "texto": "Sigues igual: ya pasará",
           "prob": 40,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "salud": -2
@@ -1106,6 +1137,7 @@
           "id": "mentor",
           "texto": "Aceptas ser mentor durante un año",
           "prob": 65,
+          "habilidad": "difusion",
           "versatil": true,
           "exito": {
             "motivacion": 1,
@@ -1124,6 +1156,7 @@
           "id": "charla",
           "texto": "Das una charla sobre cómo empezaste",
           "prob": 75,
+          "habilidad": "difusion",
           "horas": 6,
           "ingreso": 80000,
           "exito": {
@@ -1135,6 +1168,7 @@
           "id": "escuchar",
           "texto": "Te ofreces a escuchar lo que hacen, sin cobrar",
           "prob": 80,
+          "habilidad": null,
           "horas": 10,
           "exito": {
             "vinculos": 1,
@@ -1147,6 +1181,7 @@
           "id": "no",
           "texto": "Todavía te sientes aprendiz",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }

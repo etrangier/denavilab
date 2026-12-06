@@ -17,6 +17,7 @@
           "id": "quedarse",
           "texto": "Te quedas hasta tarde en el instituto y dejas la música este mes",
           "prob": 80,
+          "habilidad": null,
           "costo": {
             "salud": -1
           },
@@ -31,6 +32,7 @@
           "id": "repartir",
           "texto": "Cumples justo en el instituto y produces de noche",
           "prob": 55,
+          "habilidad": "sonido",
           "costo": {
             "salud": -1
           },
@@ -46,6 +48,7 @@
           "id": "dias",
           "texto": "Pides dos días administrativos para terminar el tema",
           "prob": 50,
+          "habilidad": "sonido",
           "exito": {
             "motivacion": 1,
             "salud": 1
@@ -83,6 +86,7 @@
           "id": "hobby",
           "texto": "Lo produces igual, sin fecha, como siempre",
           "prob": 75,
+          "habilidad": "sonido",
           "exito": {
             "vinculos": 1,
             "motivacion": 1
@@ -96,6 +100,7 @@
           "id": "plan",
           "texto": "Le propones un plan: un single cada trimestre",
           "prob": 30,
+          "habilidad": "sonido",
           "exito": {
             "credibilidad": 1,
             "motivacion": 1
@@ -116,6 +121,7 @@
           "id": "otra_voz",
           "texto": "Le cuentas que vas a buscar otra voz para tus temas",
           "prob": 50,
+          "habilidad": null,
           "costo": {
             "vinculos": -1
           },
@@ -155,6 +161,7 @@
           "id": "pagar",
           "texto": "Pagas: necesitas que alguien te escuche",
           "prob": 20,
+          "habilidad": null,
           "costo": {
             "caja": -1
           },
@@ -189,6 +196,7 @@
           "id": "preguntar",
           "texto": "Preguntas en un grupo de músicos si alguien los conoce",
           "prob": 65,
+          "habilidad": "difusion",
           "exito": {
             "contactos": 1
           },
@@ -265,6 +273,7 @@
           "id": "reprogramar",
           "texto": "Le pides otra fecha, para cuando estés listo",
           "prob": 50,
+          "habilidad": null,
           "exito": {
             "contactos": 1
           },
@@ -276,6 +285,7 @@
           "id": "rechazar",
           "texto": "Rechazas: no es el momento",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "contactos": -1
@@ -303,6 +313,7 @@
           "id": "consolidar",
           "texto": "Consolidas: cuota más baja, más años pagando",
           "prob": 70,
+          "habilidad": null,
           "exito": {
             "caja": 1
           },
@@ -315,6 +326,7 @@
           "id": "credito_equipo",
           "texto": "Pides además un crédito para comprar equipo",
           "prob": 60,
+          "habilidad": null,
           "costo": {
             "caja": -1
           },
@@ -329,6 +341,7 @@
           "id": "plan_agresivo",
           "texto": "Rechazas y armas un plan de pago agresivo, sin gastar en música",
           "prob": 55,
+          "habilidad": null,
           "costo": {
             "motivacion": -1
           },
@@ -341,6 +354,7 @@
           "id": "nada",
           "texto": "No haces nada por ahora",
           "prob": 80,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "caja": -1
@@ -367,6 +381,7 @@
           "id": "caminar",
           "texto": "Caminas 30 minutos diarios por la costanera",
           "prob": 55,
+          "habilidad": null,
           "exito": {
             "salud": 2
           },
@@ -376,6 +391,7 @@
           "id": "gimnasio",
           "texto": "Te inscribes en un gimnasio y pagas tres meses",
           "prob": 45,
+          "habilidad": null,
           "costo": {
             "caja": -1
           },
@@ -389,6 +405,7 @@
           "id": "postergar",
           "texto": "Lo dejas para después del próximo lanzamiento",
           "prob": 70,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "salud": -1
@@ -398,6 +415,7 @@
           "id": "dormir",
           "texto": "Cambias el trasnoche por dormir y produces de mañana",
           "prob": 50,
+          "habilidad": null,
           "exito": {
             "salud": 1,
             "motivacion": 1
@@ -432,6 +450,7 @@
           "id": "youtube",
           "texto": "Aprendes con videos gratis, tres veces por semana",
           "prob": 45,
+          "habilidad": "teclado",
           "exito": {
             "motivacion": 1
           },
@@ -441,6 +460,7 @@
           "id": "solo_tus_temas",
           "texto": "Aprendes solo los acordes de tus propios temas",
           "prob": 75,
+          "habilidad": "teclado",
           "exito": {
             "motivacion": 1
           },
@@ -450,6 +470,7 @@
           "id": "postergar_clases",
           "texto": "Lo postergas: ahora no tienes cabeza",
           "prob": 85,
+          "habilidad": null,
           "exito": {
             "salud": 1
           },
@@ -470,6 +491,7 @@
           "id": "ir_temprano",
           "texto": "Vas y vuelves temprano",
           "prob": 60,
+          "habilidad": null,
           "exito": {
             "vinculos": 1
           },
@@ -493,6 +515,7 @@
           "id": "invitarlo",
           "texto": "Lo invitas a escuchar el tema en tu casa",
           "prob": 50,
+          "habilidad": "difusion",
           "exito": {
             "vinculos": 1,
             "motivacion": 1
@@ -503,6 +526,7 @@
           "id": "ir_tarde",
           "texto": "Vas y te quedas hasta tarde",
           "prob": 80,
+          "habilidad": null,
           "costo": {
             "salud": -1
           },
@@ -569,6 +593,7 @@
           "id": "contactos_radio",
           "texto": "Le pides contactos de otros músicos de la región",
           "prob": 60,
+          "habilidad": "difusion",
           "exito": {
             "contactos": 1
           },
@@ -578,6 +603,7 @@
           "id": "no_responder",
           "texto": "Te da vergüenza y no respondes",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {
             "contactos": -1
@@ -646,6 +672,7 @@
           "id": "ir_mirar",
           "texto": "Vas solo a mirar y conversar con los que tocan",
           "prob": 80,
+          "habilidad": "difusion",
           "exito": {
             "contactos": 1
           },
@@ -655,6 +682,7 @@
           "id": "no_ir",
           "texto": "No vas: hace frío y mañana trabajas",
           "prob": 90,
+          "habilidad": null,
           "exito": {
             "salud": 1
           },
@@ -677,6 +705,7 @@
           "id": "mostrarlo",
           "texto": "Le muestras el tema y le pides una opinión honesta",
           "prob": 65,
+          "habilidad": "sonido",
           "exito": {
             "motivacion": 1,
             "vinculos": 1
@@ -687,6 +716,7 @@
           "id": "mostrar_y_pedir",
           "texto": "Se lo muestras y le pides que lo comparta con conocidos",
           "prob": 40,
+          "habilidad": "difusion",
           "exito": {
             "contactos": 1
           },
@@ -704,6 +734,7 @@
           "id": "guardarlo",
           "texto": "Le dices que todavía no está listo",
           "prob": 85,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         },
@@ -740,6 +771,7 @@
           "id": "bandcamp",
           "texto": "Subes una maqueta a Bandcamp o SoundCloud tal cual está",
           "prob": 75,
+          "habilidad": "difusion",
           "exito": {},
           "fracaso": {
             "credibilidad": -1
@@ -776,6 +808,7 @@
           "id": "distribuidora",
           "texto": "Pagas una distribuidora para tenerlo en Spotify y las demás plataformas",
           "prob": 60,
+          "habilidad": "difusion",
           "costo": {
             "caja": -1
           },
@@ -797,6 +830,7 @@
           "id": "seguir_guardando",
           "texto": "Sigues puliendo en privado",
           "prob": 85,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }
@@ -861,6 +895,7 @@
           "id": "sonido",
           "texto": "Te ofreces a hacer el sonido, no a tocar",
           "prob": 80,
+          "habilidad": "mezcla",
           "exito": {
             "trabajo": 1,
             "contactos": 1
@@ -871,6 +906,7 @@
           "id": "decir_no",
           "texto": "Dices que no: prefieres no mezclar el trabajo con la música",
           "prob": 90,
+          "habilidad": null,
           "exito": {},
           "fracaso": {}
         }

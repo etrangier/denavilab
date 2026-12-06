@@ -74,6 +74,9 @@
     "reputacion": -1,
     "credibilidad": -1
   },
+  "perdonGranFracaso": {
+    "desdeNivel": 7
+  },
   "exitoGrandeExtra": {
     "motivacion": 2
   },
@@ -136,7 +139,7 @@
   },
   "habilidad": {
     "nivelMedio": 5,
-    "porNivel": 2
+    "porNivel": 4
   },
   "pausa": {
     "efectos": {
@@ -287,7 +290,8 @@
         "critica_externa",
         "colaborador"
       ],
-      "requeridos": 3
+      "requeridos": 3,
+      "oficio": 0
     },
     {
       "nombre": "Escena local",
@@ -299,7 +303,8 @@
         "nota_en_medio",
         "postular_fondo"
       ],
-      "requeridos": 4
+      "requeridos": 4,
+      "oficio": 4
     },
     {
       "nombre": "Circuito emergente",
@@ -311,7 +316,8 @@
         "lanzamiento_con_sello",
         "ingreso_25"
       ],
-      "requeridos": 3
+      "requeridos": 3,
+      "oficio": 5
     },
     {
       "nombre": "Media jornada",
@@ -319,13 +325,15 @@
       "hitos": [
         "ingreso_75_dos_rondas"
       ],
-      "requeridos": 1
+      "requeridos": 1,
+      "oficio": 6
     },
     {
       "nombre": "Vivir de la música",
       "descripcion": "Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.",
       "hitos": [],
-      "requeridos": 1
+      "requeridos": 1,
+      "oficio": 7
     }
   ],
   "finales": {
@@ -812,6 +820,22 @@
     },
     "horasTarea": 4
   },
+  "sampledelia": {
+    "energiaJoya": 3,
+    "energiaPrestado": 2,
+    "afinidadCaptura": 0.3,
+    "mezclaProb": 5,
+    "reclamo": {
+      "base": 5,
+      "porEtapa": 8,
+      "rondas": 2,
+      "bajarOyentes": 0.1,
+      "negociarPesos": 60000,
+      "negociarProb": 50,
+      "reemplazarHoras": 12,
+      "reemplazarProb": 70
+    }
+  },
   "gustos": {
     "porMaqueta": 0.25,
     "tope": 7,
@@ -937,22 +961,6 @@
       "penalizacionRacha": -7,
       "usosCuerda": 0,
       "apoyoCadaRondas": 4
-    }
-  },
-  "sampledelia": {
-    "energiaJoya": 3,
-    "energiaPrestado": 2,
-    "afinidadCaptura": 0.3,
-    "mezclaProb": 5,
-    "reclamo": {
-      "base": 5,
-      "porEtapa": 8,
-      "rondas": 2,
-      "bajarOyentes": 0.1,
-      "negociarPesos": 60000,
-      "negociarProb": 50,
-      "reemplazarHoras": 12,
-      "reemplazarProb": 70
     }
   }
 }

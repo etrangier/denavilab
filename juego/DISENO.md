@@ -508,3 +508,9 @@ Aprobado por el dueño: `DISENO_SETUP.md` (implementación y calibración en su 
 - **Fichas técnicas** con fuente, fecha y estado (`datos/equipos/fichas.json`); los manuales se enlazan, no se copian.
 - **Habilidad nueva:** cuerdas.
 
+## 28. Horas que pesan (2026-12-06)
+
+Propuesta y calibración en `DISENO_HORAS_QUE_PESAN.md`. Nace del fun review (`reports/Fun review Denavi Life.md`):
+el plan semanal era decorativo porque políticas distintas terminaban igual. Cinco reglas: la habilidad pesa 4 por
+nivel, toda opción declara su oficio, cada etapa pide un mínimo de oficio, fallar preparado no quita credibilidad,
+y el plan muestra lo que va a mover. La separación entre `cuidadosa` y `diez_horas` pasó de 3 a 9 puntos en Circuito.

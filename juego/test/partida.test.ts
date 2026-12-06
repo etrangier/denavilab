@@ -107,7 +107,7 @@ describe('resolver una opción', () => {
   it('la habilidad del perfil modifica la probabilidad', () => {
     const m = mundo();
     const e = conOpciones(m, [opcion({ id: 'a', prob: 50, habilidad: 'produccion' })]);
-    expect(probabilidadMostrada(e, e.situacion!.opciones[0]!, 0, m)).toBe(52); // producción 6 → +2
+    expect(probabilidadMostrada(e, e.situacion!.opciones[0]!, 0, m)).toBe(54); // producción 6 → +4 (R1)
   });
 });
 

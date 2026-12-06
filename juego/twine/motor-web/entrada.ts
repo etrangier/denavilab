@@ -1,0 +1,182 @@
+// El motor de Denavi: Life empaquetado para el navegador, como `window.Denavi`, para que una historia de
+// Twine (SugarCube) lo use como núcleo. Mismo motor que la consola: puro, determinista, con sus datos
+// JSON empaquetados por esbuild (ver twine/construir.ts). Los textos de las situaciones los pone Twine:
+// aquí solo viajan los ids y los números.
+import { z } from 'zod';
+import { HABILIDADES, HABITOS, MODOS_APRENDIZAJE, VARIABLES, zReglas, type HabilidadId, type VarId } from '../../config/reglas.ts';
+import { zPerfil, type Perfil } from '../../config/perfil.ts';
+import {
+  zCatalogo, zEquipoCatalogo, zFicha, zFichaEquipo, zLugar, zMazo, zPregunta, zRedes, zRubin, zTarea, type Catalogo,
+} from '../../datos/esquema.ts';
+import reglasJson from '../../config/reglas.json' with { type: 'json' };
+import perfilJson from '../../config/perfiles/ejemplo.json' with { type: 'json' };
+import provisionalJson from '../../datos/situaciones/provisional.json' with { type: 'json' };
+import escaleraJson from '../../datos/situaciones/escalera.json' with { type: 'json' };
+import redesJson from '../../datos/redes.json' with { type: 'json' };
+import rubinJson from '../../datos/crear/rubin.json' with { type: 'json' };
+import mazoJson from '../../datos/crear/mazo.json' with { type: 'json' };
+import preguntasJson from '../../datos/aprender/preguntas.json' with { type: 'json' };
+import generosJson from '../../datos/aprender/generos.json' with { type: 'json' };
+import tareasJson from '../../datos/aprender/tareas.json' with { type: 'json' };
+import fichasJson from '../../datos/equipos/fichas.json' with { type: 'json' };
+import catalogoEquiposJson from '../../datos/equipos/catalogo.json' with { type: 'json' };
+import lugaresJson from '../../datos/sampledelia/lugares.json' with { type: 'json' };
+import {
+  cerrarPartida, jugar, JugadaInvalida, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA,
+  probabilidadMostrada, reconstruir,
+} from '../../motor/partida.ts';
+import { descanso, nivelDe, proyectarPlan, tiempoLibre } from '../../motor/horas.ts';
+import { edadEnRonda, periodoDeRonda } from '../../motor/calendario.ts';
+import { epilogo } from '../../motor/epilogo.ts';
+import { costoEnPesos, inversionMaxima, pesosPorPuntoInversion } from '../../motor/finanzas.ts';
+import { grillaEnTexto } from '../../motor/estudio.ts';
+import { conTuEquipo } from '../../motor/equipo.ts';
+import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../../motor/reglas.ts';
+import type { Estado, Jugada, Mundo, Plan } from '../../motor/tipos.ts';
+
+function unirCatalogos(cs: Catalogo[]): Catalogo {
+  const situaciones = cs.flatMap((c) => c.situaciones);
+  const ids = new Set<string>();
+  for (const s of situaciones) { if (ids.has(s.id)) throw new Error(`Situación repetida: ${s.id}`); ids.add(s.id); }
+  return { nombre: cs.map((c) => c.nombre).join(' + '), ficticio: true, provisional: cs.some((c) => c.provisional), situaciones };
+}
+
+const mundo: Mundo = {
+  reglas: zReglas.parse(reglasJson),
+  catalogo: unirCatalogos([zCatalogo.parse(provisionalJson), zCatalogo.parse(escaleraJson)]),
+  redes: zRedes.parse(redesJson),
+  rubin: zRubin.parse(rubinJson).areas,
+  mazo: zMazo.parse(mazoJson).cartas,
+  aprender: {
+    preguntas: z.object({ preguntas: z.array(zPregunta) }).parse(preguntasJson).preguntas,
+    fichas: z.object({ fichas: z.array(zFicha) }).parse(generosJson).fichas,
+    tareas: z.object({ tareas: z.array(zTarea) }).parse(tareasJson).tareas,
+  },
+  equipos: {
+    fichas: z.object({ equipos: z.array(zFichaEquipo) }).parse(fichasJson).equipos,
+    catalogo: z.object({ equipos: z.array(zEquipoCatalogo) }).parse(catalogoEquiposJson).equipos,
+  },
+  lugares: z.object({ lugares: z.array(zLugar) }).parse(lugaresJson).lugares,
+};
+
+let perfil: Perfil = zPerfil.parse(perfilJson);
+let estado: Estado | null = null;
+let semilla = '';
+
+const clp = (n: number) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
+const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('es-CL');
+const fmtEfectos = (ef: Record<string, number | undefined>) => Object.entries(ef).filter(([, v]) => v).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ');
+
+function exigir(): Estado {
+  if (!estado) throw new Error('No hay partida: llama a Denavi.nueva(semilla) o Denavi.cargar(guardado).');
+  return estado;
+}
+
+/** Lo que una pantalla necesita para dibujar la ronda. Solo datos; los textos de las situaciones los pone Twine. */
+export function vista() {
+  const e = exigir();
+  const r = mundo.reglas;
+  const rondaVista = e.fin ? e.ronda : e.ronda - 1;
+  const et = r.etapas[e.etapa]!;
+  const sig = r.etapas[e.etapa + 1];
+  const mejor = mejorOficio(e, r);
+  const vars = (grupo: 'vida' | 'carrera') => VARIABLES.filter((v) => r.variables[v].grupo === grupo)
+    .map((v: VarId) => ({ id: v, nombre: r.variables[v].nombre, valor: e.vars[v], alerta: alerta(e.vars[v], r), impulso: e.impulso[v] ?? 0, critica: r.variables[v].critica }));
+  const s = e.situacion;
+  const desafio = mundo.aprender?.preguntas.find((q) => q.id === e.estudio.desafio);
+  const tarea = mundo.aprender?.tareas.find((t) => t.id === e.estudio.tarea);
+  return {
+    ronda: e.ronda,
+    periodo: periodoDeRonda(e.ronda, r).texto,
+    edad: edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos),
+    etapa: {
+      indice: e.etapa, nombre: et.nombre, descripcion: et.descripcion, requeridos: et.requeridos,
+      hitos: et.hitos.map((h) => ({ id: h, nombre: r.hitos.find((x) => x.id === h)?.nombre ?? h, logrado: h in e.hitos })),
+      oficio: sig && sig.oficio > 0 ? { pide: sig.oficio, mejor: { aptitud: mejor.aptitud, nivel: Math.floor(mejor.nivel) }, falta: oficioQueFalta(e, e.etapa + 1, r), siguiente: sig.nombre } : null,
+    },
+    vida: vars('vida'), carrera: vars('carrera'),
+    cantidades: { oyentes: e.cantidades.oyentes, publicadas: e.cantidades.cancionesPublicadas, terminadas: e.cantidades.cancionesTerminadas, pesos: e.finanzas.pesos, pesosTexto: clp(e.finanzas.pesos) },
+    horasLibres: dec(tiempoLibre(e, r)), descanso: dec(descanso(e, r)),
+    riesgo: Math.min(r.riesgo.tope, probabilidadRiesgo(e.vars, r)),
+    racha: e.fracasosSeguidos, cuerda: e.cuerda.activas,
+    eventos: e.registro.eventos.filter((x) => x.ronda === rondaVista && x.tipo !== 'final').map((x) => ({ tipo: x.tipo, id: x.id, texto: x.texto })),
+    cambios: e.registro.cambios.filter((c) => c.ronda === rondaVista).map((c) => ({ variable: c.variable, antes: c.antes, despues: c.despues, causa: c.causa })),
+    tiradas: e.registro.tiradas.filter((t) => t.ronda === rondaVista).map((t) => {
+      if (t.tipo === 'opcion') return { tipo: 'opcion', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
+      if (t.tipo === 'renovacion') return { tipo: 'renovacion', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
+      if (t.tipo === 'riesgo') return { tipo: 'riesgo', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
+      return null;
+    }).filter((x) => x !== null),
+    situacion: s ? {
+      id: s.id, persona: s.persona, texto: s.texto,
+      opciones: s.opciones.map((o) => ({
+        id: o.id, texto: o.texto, origen: o.origen, base: o.prob,
+        prob: probabilidadMostrada(e, o, 0, mundo),
+        mods: modificadoresDe(e, o, 0, mundo).map((x) => `${x.valor > 0 ? '+' : ''}${x.valor} ${x.causa}`),
+        costo: fmtEfectos(o.costo), exito: fmtEfectos(o.exito), fracaso: fmtEfectos(o.fracaso),
+        pesos: costoEnPesos(e, o, r), pesosTexto: costoEnPesos(e, o, r) ? clp(costoEnPesos(e, o, r)) : '',
+        horas: o.horas ?? 0, ingreso: o.ingreso ?? 0, ingresoTexto: o.ingreso ? clp(o.ingreso) : '',
+        habilidad: o.habilidad ?? null, consecuencia: o.consecuencia ?? '',
+        diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.rondas, r).texto : '',
+        inversionMax: inversionMaxima(e, o, r),
+      })),
+      pausa: { id: PAUSA, texto: `Pausa (${fmtEfectos(r.pausa.efectos)}, sin dado)` },
+      pesosPorPunto: clp(pesosPorPuntoInversion(e, r)), porPunto: r.inversion.porPunto,
+    } : null,
+    desafio: desafio ? { id: desafio.id, tema: desafio.tema, nivel: desafio.nivel, pregunta: desafio.pregunta, grilla: grillaEnTexto(desafio.grilla), opciones: desafio.opciones, correcta: desafio.correcta, explica: desafio.explica, enlace: desafio.enlace ?? '', bono: r.estudio.bono } : null,
+    tarea: tarea ? { id: tarea.id, habilidad: tarea.habilidad, texto: conTuEquipo(tarea.texto, e) } : null,
+    pendientes: e.carrera.pendientes.map((p) => ({ texto: p.opcion.texto, cuando: periodoDeRonda(p.ronda, r).texto, umbral: p.umbral })),
+    plan: e.plan,
+    habilidades: Object.fromEntries(HABILIDADES.map((h) => [h, e.habilidades[h]])) as Record<HabilidadId, number>,
+    fin: e.fin, epilogo: e.fin ? epilogo(e, mundo) : null, meta: e.meta,
+    jugadas: e.jugadas.length,
+  };
+}
+
+export type Vista = ReturnType<typeof vista>;
+
+/** Lo que el plan haría este trimestre (DISENO_HORAS_QUE_PESAN.md R5), en frases. */
+export function proyectar(plan: Plan): string[] {
+  const e = exigir();
+  const r = mundo.reglas;
+  const despues = proyectarPlan(e, plan, r);
+  const partes = HABILIDADES.filter((h) => despues[h] !== e.habilidades[h]).map((h) => `${h} ${dec(e.habilidades[h])} → ${dec(despues[h])}`);
+  const d2 = { ...e, plan, habilidades: despues };
+  const umbrales = (['sonido', 'directo', 'difusion', 'voz'] as const).map((a) => [a, modificadorHabilidad(nivelDe(e, a, r), r), modificadorHabilidad(nivelDe(d2, a, r), r)] as const)
+    .filter(([, a, b]) => a !== b).map(([a, antes, desp]) => `${a} ${antes >= 0 ? '+' : ''}${antes} → ${desp >= 0 ? '+' : ''}${desp}`);
+  const prueba = { ...e, plan };
+  const lineas = [`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana (tienes ${dec(tiempoLibre(e, r))} h libres).`];
+  lineas.push(partes.length ? `Este trimestre: ${partes.join(' · ')}.` : 'Este plan no mueve ninguna habilidad este trimestre.');
+  if (umbrales.length) lineas.push(`En tus tiradas: ${umbrales.join(' · ')}.`);
+  return lineas;
+}
+
+export const Denavi = {
+  version: '0.1',
+  HABILIDADES, HABITOS, MODOS: MODOS_APRENDIZAJE,
+  nombresVariables: Object.fromEntries(VARIABLES.map((v) => [v, mundo.reglas.variables[v].nombre])),
+  /** Carga un perfil (JSON con la forma de config/perfiles/ejemplo.json) para las partidas nuevas. */
+  perfil(p?: unknown) { if (p !== undefined) perfil = zPerfil.parse(p); return perfil; },
+  nueva(s: string) { semilla = s || 'denavi'; estado = nuevaPartida(perfil, semilla, mundo); return vista(); },
+  cargar(g: { semilla: string; jugadas: Jugada[]; perfil?: unknown }) {
+    if (g.perfil) perfil = zPerfil.parse(g.perfil);
+    semilla = g.semilla; estado = reconstruir(perfil, g.semilla, g.jugadas, mundo); return vista();
+  },
+  guardable() { const e = exigir(); return { semilla, jugadas: e.jugadas, perfil }; },
+  semilla: () => semilla,
+  jugadasHechas: () => estado?.jugadas.length ?? -1,
+  vista,
+  jugar(j: Jugada) {
+    try { estado = jugar(exigir(), j, mundo); return vista(); } catch (err) {
+      if (err instanceof JugadaInvalida) return { error: err.message } as const;
+      throw err;
+    }
+  },
+  cerrar() { estado = cerrarPartida(exigir(), mundo); return vista(); },
+  proyectar,
+  conTuEquipo: (texto: string) => conTuEquipo(texto, exigir()),
+  clp, dec,
+};
+
+declare global { interface Window { Denavi: typeof Denavi } }
+if (typeof window !== 'undefined') window.Denavi = Denavi;

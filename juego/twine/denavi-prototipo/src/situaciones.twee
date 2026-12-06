@@ -1,22 +1,6 @@
-:: StoryTitle
-Denavi: Life — prototipo de escenas
-
-:: StoryData
-{
-  "ifid": "7B2E6D3A-1C7E-4F4B-9B6D-0DE1AB100001",
-  "format": "SugarCube",
-  "format-version": "2.37.3",
-  "start": "Inicio",
-  "zoom": 0.6
-}
-
-:: StoryInit [script]
-/* Variables de prueba; en el juego real las lleva el motor. */
-State.variables.pesos = 180000; State.variables.salud = 6; State.variables.motivacion = 6;
-
-:: Inicio [hub]
-Prototipo de textos de Denavi: Life. Cada enlace es una situación del catálogo; sus opciones llevan a lo que pasa después.
-Los números entre paréntesis vienen del motor y son solo referencia: aquí se editan los textos.
+:: Situaciones [hub]
+Las situaciones del catálogo. Cada pasaje es lo que se lee en el juego; cada opción tiene su pasaje con lo que dice y lo que pasa después.
+Los comentarios /* */ traen los números del motor: son referencia, no se editan aquí. Para que la escena que acompaña a una situación sea otra, cambia `escena:` en su primera línea.
 
 ''Escalera por etapas (DISENO_ESCALERA.md §3). Personas ficticias; montos de juego sin_verificar.'' (escalera.json)
 * [[productor_opinion]]
@@ -51,931 +35,991 @@ Los números entre paréntesis vienen del motor y son solo referencia: aquí se 
 * [[subir_tema]]
 * [[aniversario_instituto]]
 
-:: productor_opinion [situacion escalera]
-''Rodrigo Vera'', productor con estudio en Punta Arenas
+[[Inicio]]
 
+:: productor_opinion [situacion escalera]
+/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: pieza */
 Un conocido le pasó tu maqueta. Te escribe: "La escuché. ¿Quieres mi opinión honesta?"
 
-> [[Le dices que sí y le mandas tu tema más terminado->productor_opinion/mandar]] //(55% de éxito, 4 h)//
-> [[Le pagas una sesión de escucha en su estudio->productor_opinion/sesion]] //(75% de éxito, 6 h, $40.000)//
-> [[Le mandas tres temas a medio terminar para que elija->productor_opinion/tres]] //(30% de éxito)//
-> [[Le agradeces, pero todavía no te sientes listo->productor_opinion/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[productor_opinion/mandar]] [[productor_opinion/sesion]] [[productor_opinion/tres]] [[productor_opinion/no]] · [[Situaciones]] */
 
 :: productor_opinion/mandar [opcion]
+Le dices que sí y le mandas tu tema más terminado
+/* 55% de éxito, 4 h, oficio: sonido */
 Una crítica dura también enseña, si la escuchas.
 
-[[Volver->productor_opinion]] · [[Inicio]]
+/* [[productor_opinion]] */
 
 :: productor_opinion/sesion [opcion]
+Le pagas una sesión de escucha en su estudio
+/* 75% de éxito, 6 h, $40.000, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
-[[Volver->productor_opinion]] · [[Inicio]]
+/* [[productor_opinion]] */
 
 :: productor_opinion/tres [opcion]
+Le mandas tres temas a medio terminar para que elija
+/* 30% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->productor_opinion]] · [[Inicio]]
+/* [[productor_opinion]] */
 
 :: productor_opinion/no [opcion]
+Le agradeces, pero todavía no te sientes listo
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->productor_opinion]] · [[Inicio]]
+/* [[productor_opinion]] */
 
 :: voz_coro [situacion escalera]
-''Francisca Soto'', soprano del coro del instituto
-
+/* Francisca Soto, soprano del coro del instituto · escena: pieza */
 En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.
 
-> [[La invitas a grabar la voz de un tema->voz_coro/grabar]] //(50% de éxito, 10 h)//
-> [[Le propones un proyecto con calendario: un tema al mes->voz_coro/proyecto]] //(40% de éxito, 20 h)//
-> [[Le pides que te enseñe a cantar tus propias líneas->voz_coro/cantar_tu]] //(60% de éxito, 12 h)//
-> [[Le agradeces: tu música es instrumental->voz_coro/instrumental]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[voz_coro/grabar]] [[voz_coro/proyecto]] [[voz_coro/cantar_tu]] [[voz_coro/instrumental]] · [[Situaciones]] */
 
 :: voz_coro/grabar [opcion]
+La invitas a grabar la voz de un tema
+/* 50% de éxito, 10 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->voz_coro]] · [[Inicio]]
+/* [[voz_coro]] */
 
 :: voz_coro/proyecto [opcion]
+Le propones un proyecto con calendario: un tema al mes
+/* 40% de éxito, 20 h, oficio: sonido */
 Las colaboraciones sin compromiso se enfrían; con calendario, también pesan.
 
-[[Volver->voz_coro]] · [[Inicio]]
+/* [[voz_coro]] */
 
 :: voz_coro/cantar_tu [opcion]
+Le pides que te enseñe a cantar tus propias líneas
+/* 60% de éxito, 12 h, oficio: canto */
 (sin consecuencia escrita todavía)
 
-[[Volver->voz_coro]] · [[Inicio]]
+/* [[voz_coro]] */
 
 :: voz_coro/instrumental [opcion]
+Le agradeces: tu música es instrumental
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->voz_coro]] · [[Inicio]]
+/* [[voz_coro]] */
 
 :: video_emprendimiento [situacion escalera]
-''Matías Cárcamo'', amigo con un emprendimiento de cerveza artesanal en Porvenir
-
+/* Matías Cárcamo, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: pieza */
 Está haciendo un video para Instagram y necesita música. "¿Cuánto me cobrarías?"
 
-> [[Le cobras $40.000 y haces algo a medida->video_emprendimiento/cobrar]] //(60% de éxito, 8 h)//
-> [[Lo haces gratis, a cambio de que te nombre->video_emprendimiento/gratis]] //(75% de éxito, 8 h)//
-> [[Le licencias un tema que ya tienes por $20.000->video_emprendimiento/licencia]] //(75% de éxito, 2 h)//
-> [[Le dices que no tienes tiempo->video_emprendimiento/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[video_emprendimiento/cobrar]] [[video_emprendimiento/gratis]] [[video_emprendimiento/licencia]] [[video_emprendimiento/no]] · [[Situaciones]] */
 
 :: video_emprendimiento/cobrar [opcion]
+Le cobras $40.000 y haces algo a medida
+/* 60% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->video_emprendimiento]] · [[Inicio]]
+/* [[video_emprendimiento]] */
 
 :: video_emprendimiento/gratis [opcion]
+Lo haces gratis, a cambio de que te nombre
+/* 75% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->video_emprendimiento]] · [[Inicio]]
+/* [[video_emprendimiento]] */
 
 :: video_emprendimiento/licencia [opcion]
+Le licencias un tema que ya tienes por $20.000
+/* 75% de éxito, 2 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->video_emprendimiento]] · [[Inicio]]
+/* [[video_emprendimiento]] */
 
 :: video_emprendimiento/no [opcion]
+Le dices que no tienes tiempo
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->video_emprendimiento]] · [[Inicio]]
+/* [[video_emprendimiento]] */
 
 :: bar_viernes [situacion escalera]
-''Ignacio Barrientos'', programador de un bar con música en vivo en Punta Arenas
-
+/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: pieza */
 Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.
 
-> [[Tocas un set con {secuenciar}->bar_viernes/set_ep]] //(60% de éxito, 10 h, $30.000, salud -1)//
-> [[Tocas en vivo con teclado y secuencias->bar_viernes/teclado]] //(40% de éxito, 16 h, $30.000, salud -1)//
-> [[Le pides $100.000 porque cruzas en ferry->bar_viernes/negociar]] //(35% de éxito, 10 h, $30.000)//
-> [[Esta vez no: el clima no da->bar_viernes/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[bar_viernes/set_ep]] [[bar_viernes/teclado]] [[bar_viernes/negociar]] [[bar_viernes/no]] · [[Situaciones]] */
 
 :: bar_viernes/set_ep [opcion]
+Tocas un set con {secuenciar}
+/* 60% de éxito, 10 h, $30.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->bar_viernes]] · [[Inicio]]
+/* [[bar_viernes]] */
 
 :: bar_viernes/teclado [opcion]
+Tocas en vivo con teclado y secuencias
+/* 40% de éxito, 16 h, $30.000, salud -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->bar_viernes]] · [[Inicio]]
+/* [[bar_viernes]] */
 
 :: bar_viernes/negociar [opcion]
+Le pides $100.000 porque cruzas en ferry
+/* 35% de éxito, 10 h, $30.000, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->bar_viernes]] · [[Inicio]]
+/* [[bar_viernes]] */
 
 :: bar_viernes/no [opcion]
+Esta vez no: el clima no da
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->bar_viernes]] · [[Inicio]]
+/* [[bar_viernes]] */
 
 :: alumnos_produccion [situacion escalera]
-''Javiera Uribe'', apoderada de un liceo de Porvenir
-
+/* Javiera Uribe, apoderada de un liceo de Porvenir · escena: pieza */
 Su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.
 
-> [[Aceptas a los dos: $50.000 al mes cada uno, 3 horas a la semana->alumnos_produccion/dos]] //(65% de éxito)//
-> [[Solo uno, para probar->alumnos_produccion/uno]] //(75% de éxito)//
-> [[Un taller de cuatro sábados, cobrado de una vez->alumnos_produccion/taller]] //(60% de éxito, 12 h)//
-> [[Prefieres usar ese tiempo en tu música->alumnos_produccion/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[alumnos_produccion/dos]] [[alumnos_produccion/uno]] [[alumnos_produccion/taller]] [[alumnos_produccion/no]] · [[Situaciones]] */
 
 :: alumnos_produccion/dos [opcion]
+Aceptas a los dos: $50.000 al mes cada uno, 3 horas a la semana
+/* 65% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->alumnos_produccion]] · [[Inicio]]
+/* [[alumnos_produccion]] */
 
 :: alumnos_produccion/uno [opcion]
+Solo uno, para probar
+/* 75% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->alumnos_produccion]] · [[Inicio]]
+/* [[alumnos_produccion]] */
 
 :: alumnos_produccion/taller [opcion]
+Un taller de cuatro sábados, cobrado de una vez
+/* 60% de éxito, 12 h, oficio: teoria */
 (sin consecuencia escrita todavía)
 
-[[Volver->alumnos_produccion]] · [[Inicio]]
+/* [[alumnos_produccion]] */
 
 :: alumnos_produccion/no [opcion]
+Prefieres usar ese tiempo en tu música
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->alumnos_produccion]] · [[Inicio]]
+/* [[alumnos_produccion]] */
 
 :: ciclo_electronica [situacion escalera]
-''Colectivo Pulso Austral'', ciclo mensual de música electrónica en Punta Arenas
-
+/* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: pieza */
 Buscan residentes para el próximo año: una fecha al mes, pago fijo y difusión en sus redes.
 
-> [[Postulas como residente->ciclo_electronica/residente]] //(50% de éxito)//
-> [[Les ofreces una fecha, para ver cómo funciona->ciclo_electronica/una_fecha]] //(60% de éxito, 10 h, $30.000)//
-> [[Les propones abrir cada fecha con un set ambient tuyo->ciclo_electronica/ambient]] //(35% de éxito)//
-> [[No te ves tocando de noche todos los meses->ciclo_electronica/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[ciclo_electronica/residente]] [[ciclo_electronica/una_fecha]] [[ciclo_electronica/ambient]] [[ciclo_electronica/no]] · [[Situaciones]] */
 
 :: ciclo_electronica/residente [opcion]
+Postulas como residente
+/* 50% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->ciclo_electronica]] · [[Inicio]]
+/* [[ciclo_electronica]] */
 
 :: ciclo_electronica/una_fecha [opcion]
+Les ofreces una fecha, para ver cómo funciona
+/* 60% de éxito, 10 h, $30.000, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->ciclo_electronica]] · [[Inicio]]
+/* [[ciclo_electronica]] */
 
 :: ciclo_electronica/ambient [opcion]
+Les propones abrir cada fecha con un set ambient tuyo
+/* 35% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->ciclo_electronica]] · [[Inicio]]
+/* [[ciclo_electronica]] */
 
 :: ciclo_electronica/no [opcion]
+No te ves tocando de noche todos los meses
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->ciclo_electronica]] · [[Inicio]]
+/* [[ciclo_electronica]] */
 
 :: festival_verano [situacion escalera]
-''Corporación Cultural de Magallanes'', organiza un festival de verano en la costanera
-
+/* Corporación Cultural de Magallanes, organiza un festival de verano en la costanera · escena: pieza */
 Abrieron la convocatoria para el escenario de artistas locales del festival de verano.
 
-> [[Postulas al escenario local con tu show->festival_verano/escenario]] //(40% de éxito, 20 h, salud -1)//
-> [[Ofreces un DJ set en el after->festival_verano/after]] //(55% de éxito, 8 h)//
-> [[Vas de público, con tarjetas y un QR a tu música->festival_verano/publico]] //(70% de éxito, $30.000)//
-> [[Aprovechas el verano para producir->festival_verano/producir]] //(85% de éxito, 20 h)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[festival_verano/escenario]] [[festival_verano/after]] [[festival_verano/publico]] [[festival_verano/producir]] · [[Situaciones]] */
 
 :: festival_verano/escenario [opcion]
+Postulas al escenario local con tu show
+/* 40% de éxito, 20 h, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->festival_verano]] · [[Inicio]]
+/* [[festival_verano]] */
 
 :: festival_verano/after [opcion]
+Ofreces un DJ set en el after
+/* 55% de éxito, 8 h, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->festival_verano]] · [[Inicio]]
+/* [[festival_verano]] */
 
 :: festival_verano/publico [opcion]
+Vas de público, con tarjetas y un QR a tu música
+/* 70% de éxito, $30.000, oficio: difusion */
 Los festivales ruidosos no siempre sirven para conocer gente.
 
-[[Volver->festival_verano]] · [[Inicio]]
+/* [[festival_verano]] */
 
 :: festival_verano/producir [opcion]
+Aprovechas el verano para producir
+/* 85% de éxito, 20 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->festival_verano]] · [[Inicio]]
+/* [[festival_verano]] */
 
 :: fecha_concepcion [situacion escalera]
-''Tu amigo de Concepción'', tu socio en el proyecto musical
-
+/* Tu amigo de Concepción, tu socio en el proyecto musical · escena: pieza */
 Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.
 
-> [[Viajas y tocan juntos->fecha_concepcion/viajar]] //(55% de éxito, 24 h, $250.000, salud -1)//
-> [[Toca él con tus pistas, y tú lo ves por video->fecha_concepcion/pistas]] //(65% de éxito, 6 h)//
-> [[Le propones transmitir en vivo desde los dos lugares->fecha_concepcion/streaming]] //(40% de éxito, 12 h)//
-> [[Le pides dejarlo para cuando tengas más ahorros->fecha_concepcion/postergar]] //(85% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[fecha_concepcion/viajar]] [[fecha_concepcion/pistas]] [[fecha_concepcion/streaming]] [[fecha_concepcion/postergar]] · [[Situaciones]] */
 
 :: fecha_concepcion/viajar [opcion]
+Viajas y tocan juntos
+/* 55% de éxito, 24 h, $250.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->fecha_concepcion]] · [[Inicio]]
+/* [[fecha_concepcion]] */
 
 :: fecha_concepcion/pistas [opcion]
+Toca él con tus pistas, y tú lo ves por video
+/* 65% de éxito, 6 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->fecha_concepcion]] · [[Inicio]]
+/* [[fecha_concepcion]] */
 
 :: fecha_concepcion/streaming [opcion]
+Le propones transmitir en vivo desde los dos lugares
+/* 40% de éxito, 12 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->fecha_concepcion]] · [[Inicio]]
+/* [[fecha_concepcion]] */
 
 :: fecha_concepcion/postergar [opcion]
+Le pides dejarlo para cuando tengas más ahorros
+/* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->fecha_concepcion]] · [[Inicio]]
+/* [[fecha_concepcion]] */
 
 :: micro_sello [situacion escalera]
-''Sello Faro Negro'', micro sello independiente de Santiago
-
+/* Sello Faro Negro, micro sello independiente de Santiago · escena: pieza */
 Escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Responden en un par de meses.
 
-> [[Les mandas el EP tal como está->micro_sello/firmar]] //(45% de éxito)//
-> [[Les pides un anticipo de $300.000->micro_sello/anticipo]] //(25% de éxito)//
-> [[Les agradeces y lo autoeditas con mejor mezcla->micro_sello/autoeditar]] //(60% de éxito, 20 h, $200.000)//
-> [[No te convence ceder los derechos->micro_sello/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[micro_sello/firmar]] [[micro_sello/anticipo]] [[micro_sello/autoeditar]] [[micro_sello/no]] · [[Situaciones]] */
 
 :: micro_sello/firmar [opcion]
+Les mandas el EP tal como está
+/* 45% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->micro_sello]] · [[Inicio]]
+/* [[micro_sello]] */
 
 :: micro_sello/anticipo [opcion]
+Les pides un anticipo de $300.000
+/* 25% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->micro_sello]] · [[Inicio]]
+/* [[micro_sello]] */
 
 :: micro_sello/autoeditar [opcion]
+Les agradeces y lo autoeditas con mejor mezcla
+/* 60% de éxito, 20 h, $200.000, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
-[[Volver->micro_sello]] · [[Inicio]]
+/* [[micro_sello]] */
 
 :: micro_sello/no [opcion]
+No te convence ceder los derechos
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->micro_sello]] · [[Inicio]]
+/* [[micro_sello]] */
 
 :: playlist_sur_sintetico [situacion escalera]
-''Ignacio Barrientos'', curador de la playlist "Sur Sintético"
-
+/* Ignacio Barrientos, curador de la playlist "Sur Sintético" · escena: pieza */
 Abrió el envío de temas para la próxima renovación de su playlist de música electrónica del sur.
 
-> [[Le mandas el tema que vas a publicar->playlist_sur_sintetico/postular]] //(40% de éxito)//
-> [[Se lo mandas con una nota sobre cómo lo hiciste->playlist_sur_sintetico/nota]] //(40% de éxito)//
-> [[Le pides que te diga qué le falta a tu tema->playlist_sur_sintetico/feedback]] //(70% de éxito)//
-> [[No mandas nada: no tienes un tema listo->playlist_sur_sintetico/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[playlist_sur_sintetico/postular]] [[playlist_sur_sintetico/nota]] [[playlist_sur_sintetico/feedback]] [[playlist_sur_sintetico/no]] · [[Situaciones]] */
 
 :: playlist_sur_sintetico/postular [opcion]
+Le mandas el tema que vas a publicar
+/* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_sur_sintetico]] · [[Inicio]]
+/* [[playlist_sur_sintetico]] */
 
 :: playlist_sur_sintetico/nota [opcion]
+Se lo mandas con una nota sobre cómo lo hiciste
+/* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_sur_sintetico]] · [[Inicio]]
+/* [[playlist_sur_sintetico]] */
 
 :: playlist_sur_sintetico/feedback [opcion]
+Le pides que te diga qué le falta a tu tema
+/* 70% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_sur_sintetico]] · [[Inicio]]
+/* [[playlist_sur_sintetico]] */
 
 :: playlist_sur_sintetico/no [opcion]
+No mandas nada: no tienes un tema listo
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_sur_sintetico]] · [[Inicio]]
+/* [[playlist_sur_sintetico]] */
 
 :: documental [situacion escalera]
-''Carolina Bahamonde'', documentalista de Tierra del Fuego
-
+/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: pieza */
 Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.
 
-> [[Aceptas el encargo completo->documental/encargo]] //(50% de éxito, 40 h)//
-> [[Le ofreces temas tuyos ya hechos->documental/tus_temas]] //(60% de éxito, 8 h)//
-> [[Lo haces con tu amigo de Concepción y se reparten->documental/con_amigo]] //(65% de éxito, 25 h)//
-> [[No llegas con los plazos->documental/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[documental/encargo]] [[documental/tus_temas]] [[documental/con_amigo]] [[documental/no]] · [[Situaciones]] */
 
 :: documental/encargo [opcion]
+Aceptas el encargo completo
+/* 50% de éxito, 40 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->documental]] · [[Inicio]]
+/* [[documental]] */
 
 :: documental/tus_temas [opcion]
+Le ofreces temas tuyos ya hechos
+/* 60% de éxito, 8 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->documental]] · [[Inicio]]
+/* [[documental]] */
 
 :: documental/con_amigo [opcion]
+Lo haces con tu amigo de Concepción y se reparten
+/* 65% de éxito, 25 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->documental]] · [[Inicio]]
+/* [[documental]] */
 
 :: documental/no [opcion]
+No llegas con los plazos
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->documental]] · [[Inicio]]
+/* [[documental]] */
 
 :: gira_sur [situacion escalera]
-''Gabriel Leiva'', productor de giras en el sur de Chile
-
+/* Gabriel Leiva, productor de giras en el sur de Chile · escena: pieza */
 Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.
 
-> [[Haces las cinco fechas->gira_sur/completa]] //(50% de éxito, 60 h, $350.000, salud -2)//
-> [[Solo dos fechas, el fin de semana->gira_sur/dos]] //(65% de éxito, 24 h, $150.000, salud -1)//
-> [[Le propones una gira de transmisiones desde tu casa->gira_sur/online]] //(40% de éxito, 20 h)//
-> [[Tu cuerpo ya no está para cinco noches de bus->gira_sur/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[gira_sur/completa]] [[gira_sur/dos]] [[gira_sur/online]] [[gira_sur/no]] · [[Situaciones]] */
 
 :: gira_sur/completa [opcion]
+Haces las cinco fechas
+/* 50% de éxito, 60 h, $350.000, salud -2, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->gira_sur]] · [[Inicio]]
+/* [[gira_sur]] */
 
 :: gira_sur/dos [opcion]
+Solo dos fechas, el fin de semana
+/* 65% de éxito, 24 h, $150.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->gira_sur]] · [[Inicio]]
+/* [[gira_sur]] */
 
 :: gira_sur/online [opcion]
+Le propones una gira de transmisiones desde tu casa
+/* 40% de éxito, 20 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->gira_sur]] · [[Inicio]]
+/* [[gira_sur]] */
 
 :: gira_sur/no [opcion]
+Tu cuerpo ya no está para cinco noches de bus
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->gira_sur]] · [[Inicio]]
+/* [[gira_sur]] */
 
 :: beats_productora [situacion escalera]
-''Estudio Cumbre'', productora de Santiago que trabaja con artistas urbanos y pop
-
+/* Estudio Cumbre, productora de Santiago que trabaja con artistas urbanos y pop · escena: pieza */
 Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.
 
-> [[Aceptas el encargo mensual->beats_productora/mensual]] //(55% de éxito)//
-> [[Les vendes un pack de bases de una vez->beats_productora/pack]] //(60% de éxito, 30 h)//
-> [[Pides menos al mes, pero con porcentaje de regalías->beats_productora/regalias]] //(35% de éxito)//
-> [[No quieres hacer música que no es tuya->beats_productora/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[beats_productora/mensual]] [[beats_productora/pack]] [[beats_productora/regalias]] [[beats_productora/no]] · [[Situaciones]] */
 
 :: beats_productora/mensual [opcion]
+Aceptas el encargo mensual
+/* 55% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->beats_productora]] · [[Inicio]]
+/* [[beats_productora]] */
 
 :: beats_productora/pack [opcion]
+Les vendes un pack de bases de una vez
+/* 60% de éxito, 30 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->beats_productora]] · [[Inicio]]
+/* [[beats_productora]] */
 
 :: beats_productora/regalias [opcion]
+Pides menos al mes, pero con porcentaje de regalías
+/* 35% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->beats_productora]] · [[Inicio]]
+/* [[beats_productora]] */
 
 :: beats_productora/no [opcion]
+No quieres hacer música que no es tuya
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->beats_productora]] · [[Inicio]]
+/* [[beats_productora]] */
 
 :: sincronizacion [situacion escalera]
-''Agencia Banda Sonora'', agencia de sincronización para publicidad
-
+/* Agencia Banda Sonora, agencia de sincronización para publicidad · escena: pieza */
 Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.
 
-> [[Aceptas su oferta->sincronizacion/aceptar]] //(60% de éxito, 6 h)//
-> [[Negocias más plata y menos exclusividad->sincronizacion/negociar]] //(35% de éxito, 6 h)//
-> [[Pagas a un abogado para revisar el contrato->sincronizacion/abogado]] //(70% de éxito, 4 h, $150.000)//
-> [[No quieres tu tema en un comercial->sincronizacion/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[sincronizacion/aceptar]] [[sincronizacion/negociar]] [[sincronizacion/abogado]] [[sincronizacion/no]] · [[Situaciones]] */
 
 :: sincronizacion/aceptar [opcion]
+Aceptas su oferta
+/* 60% de éxito, 6 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->sincronizacion]] · [[Inicio]]
+/* [[sincronizacion]] */
 
 :: sincronizacion/negociar [opcion]
+Negocias más plata y menos exclusividad
+/* 35% de éxito, 6 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->sincronizacion]] · [[Inicio]]
+/* [[sincronizacion]] */
 
 :: sincronizacion/abogado [opcion]
+Pagas a un abogado para revisar el contrato
+/* 70% de éxito, 4 h, $150.000, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->sincronizacion]] · [[Inicio]]
+/* [[sincronizacion]] */
 
 :: sincronizacion/no [opcion]
+No quieres tu tema en un comercial
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->sincronizacion]] · [[Inicio]]
+/* [[sincronizacion]] */
 
 :: agotamiento [situacion escalera]
-''Tu cuerpo'', lleva meses avisando
-
+/* Tu cuerpo, lleva meses avisando · escena: pieza */
 Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y te cuesta abrir el proyecto.
 
-> [[Te tomas un trimestre sin fechas nuevas->agotamiento/parar]] //(80% de éxito)//
-> [[Vas al médico y ordenas el sueño->agotamiento/medico]] //(75% de éxito, $60.000)//
-> [[Le pides ayuda a alguien cercano para repartir la carga->agotamiento/ayuda]] //(60% de éxito)//
-> [[Sigues igual: ya pasará->agotamiento/seguir]] //(40% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[agotamiento/parar]] [[agotamiento/medico]] [[agotamiento/ayuda]] [[agotamiento/seguir]] · [[Situaciones]] */
 
 :: agotamiento/parar [opcion]
+Te tomas un trimestre sin fechas nuevas
+/* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->agotamiento]] · [[Inicio]]
+/* [[agotamiento]] */
 
 :: agotamiento/medico [opcion]
+Vas al médico y ordenas el sueño
+/* 75% de éxito, $60.000, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->agotamiento]] · [[Inicio]]
+/* [[agotamiento]] */
 
 :: agotamiento/ayuda [opcion]
+Le pides ayuda a alguien cercano para repartir la carga
+/* 60% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->agotamiento]] · [[Inicio]]
+/* [[agotamiento]] */
 
 :: agotamiento/seguir [opcion]
+Sigues igual: ya pasará
+/* 40% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->agotamiento]] · [[Inicio]]
+/* [[agotamiento]] */
 
 :: mentoria [situacion escalera]
-''Programa Sonido Joven'', programa regional para músicos jóvenes
-
+/* Programa Sonido Joven, programa regional para músicos jóvenes · escena: pieza */
 Buscan músicos con experiencia para acompañar a jóvenes que están empezando a producir.
 
-> [[Aceptas ser mentor durante un año->mentoria/mentor]] //(65% de éxito)//
-> [[Das una charla sobre cómo empezaste->mentoria/charla]] //(75% de éxito, 6 h)//
-> [[Te ofreces a escuchar lo que hacen, sin cobrar->mentoria/escuchar]] //(80% de éxito, 10 h)//
-> [[Todavía te sientes aprendiz->mentoria/no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[mentoria/mentor]] [[mentoria/charla]] [[mentoria/escuchar]] [[mentoria/no]] · [[Situaciones]] */
 
 :: mentoria/mentor [opcion]
+Aceptas ser mentor durante un año
+/* 65% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->mentoria]] · [[Inicio]]
+/* [[mentoria]] */
 
 :: mentoria/charla [opcion]
+Das una charla sobre cómo empezaste
+/* 75% de éxito, 6 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->mentoria]] · [[Inicio]]
+/* [[mentoria]] */
 
 :: mentoria/escuchar [opcion]
+Te ofreces a escuchar lo que hacen, sin cobrar
+/* 80% de éxito, 10 h, sin oficio */
 Escuchar música nueva también te cambia a ti.
 
-[[Volver->mentoria]] · [[Inicio]]
+/* [[mentoria]] */
 
 :: mentoria/no [opcion]
+Todavía te sientes aprendiz
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->mentoria]] · [[Inicio]]
+/* [[mentoria]] */
 
 :: acreditacion [situacion provisional]
-''Paula Henríquez'', jefa académica del instituto
-
+/* Paula Henríquez, jefa académica del instituto · escena: pieza */
 Se viene la acreditación y te pide revisar todos los programas de asignatura antes de fin de mes. Justo querías terminar la mezcla de un tema.
 
-> [[Te quedas hasta tarde en el instituto y dejas la música este mes->acreditacion/quedarse]] //(80% de éxito, salud -1)//
-> [[Cumples justo en el instituto y produces de noche->acreditacion/repartir]] //(55% de éxito, salud -1)//
-> [[Pides dos días administrativos para terminar el tema->acreditacion/dias]] //(50% de éxito)//
-> [[Le propones un taller de producción musical para estudiantes del instituto->acreditacion/taller]] //(40% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[acreditacion/quedarse]] [[acreditacion/repartir]] [[acreditacion/dias]] [[acreditacion/taller]] · [[Situaciones]] */
 
 :: acreditacion/quedarse [opcion]
+Te quedas hasta tarde en el instituto y dejas la música este mes
+/* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->acreditacion]] · [[Inicio]]
+/* [[acreditacion]] */
 
 :: acreditacion/repartir [opcion]
+Cumples justo en el instituto y produces de noche
+/* 55% de éxito, salud -1, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->acreditacion]] · [[Inicio]]
+/* [[acreditacion]] */
 
 :: acreditacion/dias [opcion]
+Pides dos días administrativos para terminar el tema
+/* 50% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->acreditacion]] · [[Inicio]]
+/* [[acreditacion]] */
 
 :: acreditacion/taller [opcion]
+Le propones un taller de producción musical para estudiantes del instituto
+/* 40% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->acreditacion]] · [[Inicio]]
+/* [[acreditacion]] */
 
 :: amigo_letra [situacion provisional]
-''Matías Arancibia'', tu compañero de proyecto en Concepción (voz y letras)
-
+/* Matías Arancibia, tu compañero de proyecto en Concepción (voz y letras) · escena: pieza */
 Te manda un audio de WhatsApp con una letra nueva. Le gusta, pero dice que no quiere fechas ni compromisos: "cuando salga, sale".
 
-> [[Lo produces igual, sin fecha, como siempre->amigo_letra/hobby]] //(75% de éxito)//
-> [[Le propones un plan: un single cada trimestre->amigo_letra/plan]] //(30% de éxito)//
-> [[Le cuentas que vas a buscar otra voz para tus temas->amigo_letra/otra_voz]] //(50% de éxito, vinculos -1)//
-> [[Haces una versión instrumental tuya, sin voz->amigo_letra/instrumental]] //(60% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[amigo_letra/hobby]] [[amigo_letra/plan]] [[amigo_letra/otra_voz]] [[amigo_letra/instrumental]] · [[Situaciones]] */
 
 :: amigo_letra/hobby [opcion]
+Lo produces igual, sin fecha, como siempre
+/* 75% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->amigo_letra]] · [[Inicio]]
+/* [[amigo_letra]] */
 
 :: amigo_letra/plan [opcion]
+Le propones un plan: un single cada trimestre
+/* 30% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->amigo_letra]] · [[Inicio]]
+/* [[amigo_letra]] */
 
 :: amigo_letra/otra_voz [opcion]
+Le cuentas que vas a buscar otra voz para tus temas
+/* 50% de éxito, vinculos -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->amigo_letra]] · [[Inicio]]
+/* [[amigo_letra]] */
 
 :: amigo_letra/instrumental [opcion]
+Haces una versión instrumental tuya, sin voz
+/* 60% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->amigo_letra]] · [[Inicio]]
+/* [[amigo_letra]] */
 
 :: playlist_pagada [situacion provisional]
-''"Equipo PlaylistBoost"'', correo de una empresa de promoción
-
+/* "Equipo PlaylistBoost", correo de una empresa de promoción · escena: pieza */
 Te ofrecen 10.000 oyentes garantizados en 30 días por 120 dólares. El correo tiene faltas de ortografía y ninguna dirección física.
 
-> [[Pagas: necesitas que alguien te escuche->playlist_pagada/pagar]] //(20% de éxito, caja -1)//
-> [[Investigas la empresa antes de responder->playlist_pagada/investigar]] //(70% de éxito)//
-> [[Lo ignoras y postulas tu tema a playlists editoriales, que son gratis->playlist_pagada/editoriales]] //(35% de éxito)//
-> [[Preguntas en un grupo de músicos si alguien los conoce->playlist_pagada/preguntar]] //(65% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[playlist_pagada/pagar]] [[playlist_pagada/investigar]] [[playlist_pagada/editoriales]] [[playlist_pagada/preguntar]] · [[Situaciones]] */
 
 :: playlist_pagada/pagar [opcion]
+Pagas: necesitas que alguien te escuche
+/* 20% de éxito, caja -1, sin oficio */
 Las reproducciones artificiales no traen oyentes reales y pueden hacer que retiren tu música.
 
-[[Volver->playlist_pagada]] · [[Inicio]]
+/* [[playlist_pagada]] */
 
 :: playlist_pagada/investigar [opcion]
+Investigas la empresa antes de responder
+/* 70% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_pagada]] · [[Inicio]]
+/* [[playlist_pagada]] */
 
 :: playlist_pagada/editoriales [opcion]
+Lo ignoras y postulas tu tema a playlists editoriales, que son gratis
+/* 35% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_pagada]] · [[Inicio]]
+/* [[playlist_pagada]] */
 
 :: playlist_pagada/preguntar [opcion]
+Preguntas en un grupo de músicos si alguien los conoce
+/* 65% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->playlist_pagada]] · [[Inicio]]
+/* [[playlist_pagada]] */
 
 :: telonero [situacion provisional]
-''Ignacio Barrientos'', programador de un bar con música en vivo en Punta Arenas
-
+/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: pieza */
 Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.
 
-> [[Aceptas y tocas sobre pistas con {secuenciar}->telonero/pista]] //(55% de éxito, caja -1, salud -1)//
-> [[Aceptas y ensayas para tocar todo en vivo con teclado->telonero/en_vivo]] //(35% de éxito, caja -1, salud -1)//
-> [[Le pides otra fecha, para cuando estés listo->telonero/reprogramar]] //(50% de éxito)//
-> [[Rechazas: no es el momento->telonero/rechazar]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[telonero/pista]] [[telonero/en_vivo]] [[telonero/reprogramar]] [[telonero/rechazar]] · [[Situaciones]] */
 
 :: telonero/pista [opcion]
+Aceptas y tocas sobre pistas con {secuenciar}
+/* 55% de éxito, caja -1, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->telonero]] · [[Inicio]]
+/* [[telonero]] */
 
 :: telonero/en_vivo [opcion]
+Aceptas y ensayas para tocar todo en vivo con teclado
+/* 35% de éxito, caja -1, salud -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->telonero]] · [[Inicio]]
+/* [[telonero]] */
 
 :: telonero/reprogramar [opcion]
+Le pides otra fecha, para cuando estés listo
+/* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->telonero]] · [[Inicio]]
+/* [[telonero]] */
 
 :: telonero/rechazar [opcion]
+Rechazas: no es el momento
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->telonero]] · [[Inicio]]
+/* [[telonero]] */
 
 :: deuda_banco [situacion provisional]
-''Carolina Soto'', ejecutiva de tu banco
-
+/* Carolina Soto, ejecutiva de tu banco · escena: pieza */
 Te llama para ofrecerte consolidar tus deudas en un solo crédito, con cuota más baja y más plazo.
 
-> [[Consolidas: cuota más baja, más años pagando->deuda_banco/consolidar]] //(70% de éxito)//
-> [[Pides además un crédito para comprar equipo->deuda_banco/credito_equipo]] //(60% de éxito, caja -1)//
-> [[Rechazas y armas un plan de pago agresivo, sin gastar en música->deuda_banco/plan_agresivo]] //(55% de éxito, motivacion -1)//
-> [[No haces nada por ahora->deuda_banco/nada]] //(80% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[deuda_banco/consolidar]] [[deuda_banco/credito_equipo]] [[deuda_banco/plan_agresivo]] [[deuda_banco/nada]] · [[Situaciones]] */
 
 :: deuda_banco/consolidar [opcion]
+Consolidas: cuota más baja, más años pagando
+/* 70% de éxito, sin oficio */
 Pagas más intereses en total.
 
-[[Volver->deuda_banco]] · [[Inicio]]
+/* [[deuda_banco]] */
 
 :: deuda_banco/credito_equipo [opcion]
+Pides además un crédito para comprar equipo
+/* 60% de éxito, caja -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->deuda_banco]] · [[Inicio]]
+/* [[deuda_banco]] */
 
 :: deuda_banco/plan_agresivo [opcion]
+Rechazas y armas un plan de pago agresivo, sin gastar en música
+/* 55% de éxito, motivacion -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->deuda_banco]] · [[Inicio]]
+/* [[deuda_banco]] */
 
 :: deuda_banco/nada [opcion]
+No haces nada por ahora
+/* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->deuda_banco]] · [[Inicio]]
+/* [[deuda_banco]] */
 
 :: control_salud [situacion provisional]
-''Dr. Felipe Muñoz'', médico del CESFAM
-
+/* Dr. Felipe Muñoz, médico del CESFAM · escena: pieza */
 Tus exámenes salieron en el límite. Te recomienda moverte más, dormir mejor y controlar lo que comes.
 
-> [[Caminas 30 minutos diarios por la costanera->control_salud/caminar]] //(55% de éxito)//
-> [[Te inscribes en un gimnasio y pagas tres meses->control_salud/gimnasio]] //(45% de éxito, caja -1)//
-> [[Lo dejas para después del próximo lanzamiento->control_salud/postergar]] //(70% de éxito)//
-> [[Cambias el trasnoche por dormir y produces de mañana->control_salud/dormir]] //(50% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[control_salud/caminar]] [[control_salud/gimnasio]] [[control_salud/postergar]] [[control_salud/dormir]] · [[Situaciones]] */
 
 :: control_salud/caminar [opcion]
+Caminas 30 minutos diarios por la costanera
+/* 55% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->control_salud]] · [[Inicio]]
+/* [[control_salud]] */
 
 :: control_salud/gimnasio [opcion]
+Te inscribes en un gimnasio y pagas tres meses
+/* 45% de éxito, caja -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->control_salud]] · [[Inicio]]
+/* [[control_salud]] */
 
 :: control_salud/postergar [opcion]
+Lo dejas para después del próximo lanzamiento
+/* 70% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->control_salud]] · [[Inicio]]
+/* [[control_salud]] */
 
 :: control_salud/dormir [opcion]
+Cambias el trasnoche por dormir y produces de mañana
+/* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->control_salud]] · [[Inicio]]
+/* [[control_salud]] */
 
 :: clases_teclado [situacion provisional]
-''Javiera Contreras'', profesora de piano online
-
+/* Javiera Contreras, profesora de piano online · escena: pieza */
 Viste su anuncio: clases por videollamada para adultos que parten de cero, una vez por semana.
 
-> [[Tomas clases semanales pagadas->clases_teclado/pagar_clases]] //(70% de éxito, caja -1)//
-> [[Aprendes con videos gratis, tres veces por semana->clases_teclado/youtube]] //(45% de éxito)//
-> [[Aprendes solo los acordes de tus propios temas->clases_teclado/solo_tus_temas]] //(75% de éxito)//
-> [[Lo postergas: ahora no tienes cabeza->clases_teclado/postergar_clases]] //(85% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[clases_teclado/pagar_clases]] [[clases_teclado/youtube]] [[clases_teclado/solo_tus_temas]] [[clases_teclado/postergar_clases]] · [[Situaciones]] */
 
 :: clases_teclado/pagar_clases [opcion]
+Tomas clases semanales pagadas
+/* 70% de éxito, caja -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->clases_teclado]] · [[Inicio]]
+/* [[clases_teclado]] */
 
 :: clases_teclado/youtube [opcion]
+Aprendes con videos gratis, tres veces por semana
+/* 45% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->clases_teclado]] · [[Inicio]]
+/* [[clases_teclado]] */
 
 :: clases_teclado/solo_tus_temas [opcion]
+Aprendes solo los acordes de tus propios temas
+/* 75% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->clases_teclado]] · [[Inicio]]
+/* [[clases_teclado]] */
 
 :: clases_teclado/postergar_clases [opcion]
+Lo postergas: ahora no tienes cabeza
+/* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->clases_teclado]] · [[Inicio]]
+/* [[clases_teclado]] */
 
 :: carrete [situacion provisional]
-''Rodrigo Vera'', amigo de Porvenir
-
+/* Rodrigo Vera, amigo de Porvenir · escena: pieza */
 Te invita a un asado el viernes. Tenías planeado cerrar la mezcla de un tema ese fin de semana.
 
-> [[Vas y vuelves temprano->carrete/ir_temprano]] //(60% de éxito)//
-> [[Te quedas en casa terminando el tema->carrete/quedarse_tema]] //(65% de éxito)//
-> [[Lo invitas a escuchar el tema en tu casa->carrete/invitarlo]] //(50% de éxito)//
-> [[Vas y te quedas hasta tarde->carrete/ir_tarde]] //(80% de éxito, salud -1)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[carrete/ir_temprano]] [[carrete/quedarse_tema]] [[carrete/invitarlo]] [[carrete/ir_tarde]] · [[Situaciones]] */
 
 :: carrete/ir_temprano [opcion]
+Vas y vuelves temprano
+/* 60% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->carrete]] · [[Inicio]]
+/* [[carrete]] */
 
 :: carrete/quedarse_tema [opcion]
+Te quedas en casa terminando el tema
+/* 65% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->carrete]] · [[Inicio]]
+/* [[carrete]] */
 
 :: carrete/invitarlo [opcion]
+Lo invitas a escuchar el tema en tu casa
+/* 50% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->carrete]] · [[Inicio]]
+/* [[carrete]] */
 
 :: carrete/ir_tarde [opcion]
+Vas y te quedas hasta tarde
+/* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->carrete]] · [[Inicio]]
+/* [[carrete]] */
 
 :: radio [situacion provisional]
-''Cristián Gallardo'', locutor de una radio comunitaria de Punta Arenas
-
+/* Cristián Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: pieza */
 Tiene un programa de música local y busca artistas nuevos de la región. Te escribe por Instagram.
 
-> [[Le mandas tu tema más pulido->radio/mandar_tema]] //(45% de éxito)//
-> [[Cruzas a Punta Arenas para una entrevista en vivo->radio/entrevista]] //(50% de éxito, caja -1)//
-> [[Le pides contactos de otros músicos de la región->radio/contactos_radio]] //(60% de éxito)//
-> [[Te da vergüenza y no respondes->radio/no_responder]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[radio/mandar_tema]] [[radio/entrevista]] [[radio/contactos_radio]] [[radio/no_responder]] · [[Situaciones]] */
 
 :: radio/mandar_tema [opcion]
+Le mandas tu tema más pulido
+/* 45% de éxito, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
-[[Volver->radio]] · [[Inicio]]
+/* [[radio]] */
 
 :: radio/entrevista [opcion]
+Cruzas a Punta Arenas para una entrevista en vivo
+/* 50% de éxito, caja -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->radio]] · [[Inicio]]
+/* [[radio]] */
 
 :: radio/contactos_radio [opcion]
+Le pides contactos de otros músicos de la región
+/* 60% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->radio]] · [[Inicio]]
+/* [[radio]] */
 
 :: radio/no_responder [opcion]
+Te da vergüenza y no respondes
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->radio]] · [[Inicio]]
+/* [[radio]] */
 
 :: microfono_abierto [situacion provisional]
-''Rosario Almonacid'', profesora de música en Porvenir, organiza un micrófono abierto
-
+/* Rosario Almonacid, profesora de música en Porvenir, organiza un micrófono abierto · escena: pieza */
 Una vez al mes hay micrófono abierto en el centro cultural: cinco minutos por persona, unas veinte personas mirando, casi todos conocidos.
 
-> [[Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}->microfono_abierto/tocar_pista]] //(60% de éxito, salud -1)//
-> [[Tocas una versión simple, tres acordes en el teclado, sin pista->microfono_abierto/tocar_acordes]] //(45% de éxito)//
-> [[Vas solo a mirar y conversar con los que tocan->microfono_abierto/ir_mirar]] //(80% de éxito)//
-> [[No vas: hace frío y mañana trabajas->microfono_abierto/no_ir]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[microfono_abierto/tocar_pista]] [[microfono_abierto/tocar_acordes]] [[microfono_abierto/ir_mirar]] [[microfono_abierto/no_ir]] · [[Situaciones]] */
 
 :: microfono_abierto/tocar_pista [opcion]
+Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}
+/* 60% de éxito, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->microfono_abierto]] · [[Inicio]]
+/* [[microfono_abierto]] */
 
 :: microfono_abierto/tocar_acordes [opcion]
+Tocas una versión simple, tres acordes en el teclado, sin pista
+/* 45% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
-[[Volver->microfono_abierto]] · [[Inicio]]
+/* [[microfono_abierto]] */
 
 :: microfono_abierto/ir_mirar [opcion]
+Vas solo a mirar y conversar con los que tocan
+/* 80% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->microfono_abierto]] · [[Inicio]]
+/* [[microfono_abierto]] */
 
 :: microfono_abierto/no_ir [opcion]
+No vas: hace frío y mañana trabajas
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->microfono_abierto]] · [[Inicio]]
+/* [[microfono_abierto]] */
 
 :: mostrar_tema [situacion provisional]
-''Teresa Aguilar'', colega del instituto que escucha mucha música
-
+/* Teresa Aguilar, colega del instituto que escucha mucha música · escena: pieza */
 Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.
 
-> [[Le muestras el tema y le pides una opinión honesta->mostrar_tema/mostrarlo]] //(65% de éxito)//
-> [[Se lo muestras y le pides que lo comparta con conocidos->mostrar_tema/mostrar_y_pedir]] //(40% de éxito)//
-> [[Le dices que todavía no está listo->mostrar_tema/guardarlo]] //(85% de éxito)//
-> [[Mejor lo subes a un foro de productores para recibir críticas de desconocidos->mostrar_tema/foro]] //(50% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[mostrar_tema/mostrarlo]] [[mostrar_tema/mostrar_y_pedir]] [[mostrar_tema/guardarlo]] [[mostrar_tema/foro]] · [[Situaciones]] */
 
 :: mostrar_tema/mostrarlo [opcion]
+Le muestras el tema y le pides una opinión honesta
+/* 65% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
-[[Volver->mostrar_tema]] · [[Inicio]]
+/* [[mostrar_tema]] */
 
 :: mostrar_tema/mostrar_y_pedir [opcion]
+Se lo muestras y le pides que lo comparta con conocidos
+/* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->mostrar_tema]] · [[Inicio]]
+/* [[mostrar_tema]] */
 
 :: mostrar_tema/guardarlo [opcion]
+Le dices que todavía no está listo
+/* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->mostrar_tema]] · [[Inicio]]
+/* [[mostrar_tema]] */
 
 :: mostrar_tema/foro [opcion]
+Mejor lo subes a un foro de productores para recibir críticas de desconocidos
+/* 50% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->mostrar_tema]] · [[Inicio]]
+/* [[mostrar_tema]] */
 
 :: subir_tema [situacion provisional]
-''Tu propio computador'', una carpeta con cinco maquetas
-
+/* Tu propio computador, una carpeta con cinco maquetas · escena: pieza */
 Tienes maquetas que nadie ha escuchado. Subir algo cuesta poco, pero cuesta decidir qué está terminado.
 
-> [[Subes una maqueta a Bandcamp o SoundCloud tal cual está->subir_tema/bandcamp]] //(75% de éxito)//
-> [[Dedicas el trimestre a terminar y mezclar bien un solo tema->subir_tema/terminar_uno]] //(55% de éxito, salud -1)//
-> [[Pagas una distribuidora para tenerlo en Spotify y las demás plataformas->subir_tema/distribuidora]] //(60% de éxito, caja -1)//
-> [[Sigues puliendo en privado->subir_tema/seguir_guardando]] //(85% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[subir_tema/bandcamp]] [[subir_tema/terminar_uno]] [[subir_tema/distribuidora]] [[subir_tema/seguir_guardando]] · [[Situaciones]] */
 
 :: subir_tema/bandcamp [opcion]
+Subes una maqueta a Bandcamp o SoundCloud tal cual está
+/* 75% de éxito, oficio: difusion */
 Lo que subes queda ahí; una maqueta floja también habla de ti.
 
-[[Volver->subir_tema]] · [[Inicio]]
+/* [[subir_tema]] */
 
 :: subir_tema/terminar_uno [opcion]
+Dedicas el trimestre a terminar y mezclar bien un solo tema
+/* 55% de éxito, salud -1, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
-[[Volver->subir_tema]] · [[Inicio]]
+/* [[subir_tema]] */
 
 :: subir_tema/distribuidora [opcion]
+Pagas una distribuidora para tenerlo en Spotify y las demás plataformas
+/* 60% de éxito, caja -1, oficio: difusion */
 (sin consecuencia escrita todavía)
 
-[[Volver->subir_tema]] · [[Inicio]]
+/* [[subir_tema]] */
 
 :: subir_tema/seguir_guardando [opcion]
+Sigues puliendo en privado
+/* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->subir_tema]] · [[Inicio]]
+/* [[subir_tema]] */
 
 :: aniversario_instituto [situacion provisional]
-''Teresa Aguilar'', colega del instituto, organiza el aniversario
-
+/* Teresa Aguilar, colega del instituto, organiza el aniversario · escena: pieza */
 Para el aniversario del instituto buscan a alguien que ponga música o toque algo en el acto. Sin pago.
 
-> [[Armas un set con tus temas y otros, con {secuenciar} y {teclas}->aniversario_instituto/dj_set]] //(65% de éxito, salud -1)//
-> [[Tocas solo un tema tuyo, corto->aniversario_instituto/un_tema]] //(55% de éxito)//
-> [[Te ofreces a hacer el sonido, no a tocar->aniversario_instituto/sonido]] //(80% de éxito)//
-> [[Dices que no: prefieres no mezclar el trabajo con la música->aniversario_instituto/decir_no]] //(90% de éxito)//
-
-[[Volver al inicio->Inicio]]
+/* opciones: [[aniversario_instituto/dj_set]] [[aniversario_instituto/un_tema]] [[aniversario_instituto/sonido]] [[aniversario_instituto/decir_no]] · [[Situaciones]] */
 
 :: aniversario_instituto/dj_set [opcion]
+Armas un set con tus temas y otros, con {secuenciar} y {teclas}
+/* 65% de éxito, salud -1, oficio: produccion */
 (sin consecuencia escrita todavía)
 
-[[Volver->aniversario_instituto]] · [[Inicio]]
+/* [[aniversario_instituto]] */
 
 :: aniversario_instituto/un_tema [opcion]
+Tocas solo un tema tuyo, corto
+/* 55% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
-[[Volver->aniversario_instituto]] · [[Inicio]]
+/* [[aniversario_instituto]] */
 
 :: aniversario_instituto/sonido [opcion]
+Te ofreces a hacer el sonido, no a tocar
+/* 80% de éxito, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
-[[Volver->aniversario_instituto]] · [[Inicio]]
+/* [[aniversario_instituto]] */
 
 :: aniversario_instituto/decir_no [opcion]
+Dices que no: prefieres no mezclar el trabajo con la música
+/* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
-[[Volver->aniversario_instituto]] · [[Inicio]]
+/* [[aniversario_instituto]] */
 

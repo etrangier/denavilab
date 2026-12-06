@@ -155,6 +155,27 @@ export function componentes(a: AptitudId): HabilidadId[] {
   return [a];
 }
 
+/**
+ * DISENO_HORAS_QUE_PESAN.md R5: lo que un plan haría con tus habilidades este trimestre, con la misma
+ * cuenta que usa el cierre (sin las horas de la situación, que todavía no conoces). Función pura.
+ */
+export function proyectarPlan(e: Estado, plan: Plan, r: Reglas): Record<HabilidadId, number> {
+  const prueba = { ...e, plan, finanzas: { ...e.finanzas, trimestre: { ...e.finanzas.trimestre, horasOpcion: 0 } } };
+  const horas = horasDelTrimestre(prueba, r);
+  const despues = { ...e.habilidades };
+  for (const id of HABILIDADES) {
+    const hs = horas[id] ?? 0;
+    if (hs > 0) despues[id] = avanzarNivel(e.habilidades[id], hs, factorDe(plan, id, r), r);
+  }
+  return despues;
+}
+
+/** El factor de aprendizaje de una habilidad según el plan: el profesor solo rinde si la practicas. */
+function factorDe(plan: Plan, id: HabilidadId, r: Reglas): number {
+  const modo = plan.modos[id] ?? 'pinta';
+  return r.aprendizaje.factor[(plan.practica[id] ?? 0) > 0 ? modo : modo === 'profesor' ? 'metodo' : modo];
+}
+
 /** Sube las habilidades con las horas del trimestre y aplica el olvido lento. */
 export function practicar(b: Estado, r: Reglas): void {
   const horas = horasDelTrimestre(b, r);
@@ -162,10 +183,7 @@ export function practicar(b: Estado, r: Reglas): void {
     const antes = b.habilidades[id];
     const hs = horas[id] ?? 0;
     if (hs > 0) {
-      const modo = b.plan.modos[id] ?? 'pinta';
-      // El profesor solo rinde si practicas esa habilidad en tu plan.
-      const factor = r.aprendizaje.factor[(b.plan.practica[id] ?? 0) > 0 ? modo : modo === 'profesor' ? 'metodo' : modo];
-      b.habilidades[id] = avanzarNivel(antes, hs, factor, r);
+      b.habilidades[id] = avanzarNivel(antes, hs, factorDe(b.plan, id, r), r);
       b.aprendizaje.ultimaPractica[id] = b.ronda;
       b.aprendizaje.piso[id] = Math.max(b.aprendizaje.piso[id], Math.floor(b.habilidades[id]));
       if (Math.floor(b.habilidades[id]) > Math.floor(antes)) {

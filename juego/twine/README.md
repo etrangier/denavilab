@@ -1,30 +1,65 @@
-# Twine como mesa de prototipos
+# Twine: el juego corre aquí y los textos se editan aquí
 
-Twine sirve para probar **textos y ramas** de las escenas (lo que se lee, los diálogos, el tono). Las reglas
-(probabilidades, costos, horas, hitos) siguen viviendo en `datos/situaciones/*.json` y las aplica el motor.
-Twine no reemplaza el motor: es el borrador donde el dueño y Claude escriben, y de ahí los textos vuelven al JSON.
+El núcleo del juego (`motor/`, con sus reglas en `config/reglas.json` y sus datos en `datos/`) se empaqueta para el
+navegador y corre dentro de una historia de Twine (SugarCube 2). Los **textos que se leen** (situaciones, opciones,
+consecuencias, escenas, música) viven como pasajes: lo que edites en Twine es lo que se juega, y vuelve al proyecto
+con un comando. Las **reglas** (probabilidades, costos, horas, hitos) no se editan en Twine: siguen en el JSON y el
+motor las aplica; en los pasajes aparecen como comentarios `/* ... */` de referencia, que SugarCube no muestra.
 
-## Flujo
-1. `node twine/situaciones_a_twee.ts` exporta las situaciones a `denavi-prototipo/src/situaciones.twee`
-   (una situación por pasaje, una opción por enlace, los números del motor como nota entre paréntesis).
-2. Se editan los textos:
-   - en Twine (escritorio o twinery.org): Biblioteca → Importar → elegir el `.twee` (Twine 2.6 o más nuevo los abre).
-     Al terminar, Historia → Detalles → Exportar como Twee, y se guarda encima de `src/situaciones.twee`;
-   - o directo en el `.twee` como texto, o con Claude a través del servidor MCP `twine-mcp`.
-3. `node twine/twee_a_situaciones.ts` muestra qué textos cambiaron respecto del JSON; con `--escribir` los guarda.
-   Solo toca `texto` y `consecuencia`; si en Twine se agrega un pasaje nuevo, hay que pasarlo a mano al JSON
-   con sus reglas (y su test).
-4. `npm test` sigue pasando porque el esquema no cambia.
+## Comandos
 
-## Convenciones del .twee
-- Nombre del pasaje = `id` de la situación. Pasajes de opción = `id_situacion/id_opcion`.
-- Etiquetas: `situacion` + nombre del catálogo (`provisional`, `escalera`), `opcion`, `hub`.
-- Formato SugarCube 2 (permite empaquetar las viñetas de `arte/bocetos/vinetas/` dentro del HTML al compilar);
-  si se prefiere Harlowe, se cambia en `StoryData`.
+```bash
+npm run twine:exportar   # datos/situaciones/*.json y arte/escenas.json → src/situaciones.twee y src/escenas.twee
+npm run twine:importar   # muestra qué textos cambiaron en los .twee respecto del JSON (agrega --escribir para guardarlos:
+                         #   node twine/twee_a_situaciones.ts --escribir && node twine/twee_a_escenas.ts --escribir)
+npm run twine:build      # arma twine/build/denavi-life.html (motor + pasajes + formato) y copia imágenes y música
+npm run twine:servir     # sirve twine/build en http://localhost:8765 (en el panel de Claude: servidor «denavi-twine»)
+```
+
+`twine:build` necesita el formato SugarCube 2.37.3 en `twine/formatos/sugarcube-2.37.3/format.js` (BSD-2, ~250 KB,
+descarga: https://videlais.github.io/story-formats-archive/official/twine2/sugarcube/2.37.3/format.js). La carpeta
+`twine/formatos/` y `twine/build/` están ignoradas por git. Sin Tweego (no tiene binario para Apple Silicon):
+`twine/construir.ts` compila por su cuenta.
+
+Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar y cargar partidas: menú de la izquierda de SugarCube;
+lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
+
+## Flujo de edición
+
+1. `npm run twine:exportar` (ya está hecho; vuelve a correrlo si cambiaste el JSON).
+2. Edita en Twine (escritorio o twinery.org): Biblioteca → Importar → cualquiera de los `.twee` de `src/`
+   (Twine 2.6 o más nuevo los abre). Al terminar: Historia → Detalles → Exportar como Twee, y lo guardas encima del
+   mismo archivo en `src/`. También puedes editar los `.twee` como texto, o con Claude a través del servidor MCP
+   `twine` (twine-mcp, raíz `juego/twine`).
+3. `npm run twine:importar` muestra los cambios; con `--escribir` los guarda en el JSON. Solo toca `texto`,
+   `consecuencia` y `escena` de las situaciones, y título/imagen/música/notas/texto de las escenas. Un pasaje nuevo
+   (una situación que no existe) hay que pasarlo a mano al JSON con sus reglas y su test.
+4. `npm run twine:build` y abres el HTML. `npm test` sigue pasando: hay un test de ida y vuelta
+   (`test/twine.test.ts`) que exige que exportar e importar no cambie nada.
+
+## Archivos de `src/`
+
+- `juego.twee`: la historia jugable. `StoryTitle`, `StoryData`, el `[stylesheet]` (paleta «Noche austral», Lato),
+  el `[script]` puente (`setup.*`, macro `<<denavi "ronda|resultado|semana|fin">>`) y los pasajes `Inicio`, `Ronda`,
+  `Resultado`, `Semana`, `Fin`. El puente lee los pasajes de abajo en tiempo de juego; si falta uno, usa el JSON.
+- `situaciones.twee` (generado): hub `Situaciones`; un pasaje por situación (nombre = `id`), primera línea
+  `/* persona · escena: escena_NN */`, luego el texto, y al final `/* opciones: [[id/op]] ... */` para que Twine dibuje
+  el grafo. Un pasaje por opción (`id_situacion/id_opcion`): primera línea = lo que dice la opción; segunda = los
+  números del motor en comentario; el resto = la consecuencia.
+- `escenas.twee` (generado): hub `Escenas`; un pasaje por escena (`escena_NN` y `pieza`) con las líneas
+  `título:`, `imagen:`, `musica:`, `notas:` y el texto debajo. La música se asigna aquí (`arte/musica/README.md`).
+
+## Qué puede hacer el jugador en Twine (y qué todavía no)
+
+Elegir opción (teclas 1–4, 0 pausa), invertir puntos, cambiar su semana (horas por habilidad, modo de aprendizaje,
+producir, difundir, vínculos, escucha, publicar, jornada, hábitos) con la proyección del plan, responder el desafío
+del trimestre, marcar la tarea real, ver tiradas, cambios y eventos, y el epílogo. Todavía no desde Twine: maquetas de
+DenaviLab, comprar y vender equipo, sampledelia (lugares para buscar discos y grabar) y soltar fuentes de ingreso;
+la consola (`npm start`) sigue siendo la referencia completa.
+
+## Convenciones
+
+- Etiquetas: `situacion` + catálogo (`provisional`, `escalera`), `opcion`, `escena` + grupo, `hub`, `script`,
+  `stylesheet`.
+- Los enlaces `[[...]]` entre pasajes van dentro de comentarios: Twine los dibuja, el jugador no los ve.
 - Nada de datos reales del dueño en los textos: la ficción se inspira, no copia (misma regla que el motor).
-
-## twine-mcp (opcional)
-Servidor MCP no oficial (MIT, `@unveil-gg/twine-mcp`) que edita `.twee`, revisa enlaces rotos y callejones sin
-salida, y compila con Tweego. Instalación: `npm install -g @unveil-gg/twine-mcp` y luego registrar el servidor en
-Claude apuntando `TWINE_WORKSPACE_ROOTS` a esta carpeta (`juego/twine`). Tweego no tiene binario para Apple
-Silicon: corre con Rosetta (ya instalada en este Mac) o se compila con Go.

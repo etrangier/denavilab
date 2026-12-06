@@ -1,0 +1,618 @@
+:: Escenas [hub]
+Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambiar el título, el texto, las notas y la música
+(`musica: arte/musica/tu-pista.mp3`, ver arte/musica/README.md). La imagen la pone el arte cuando la escena está dibujada.
+
+''Tocar y practicar''
+* [[escena_01]] ✓
+* [[escena_02]] ✓
+* [[escena_03]] ✓
+* [[escena_04]] ✓
+* [[escena_05]] ✓
+* [[escena_06]] ✓
+* [[escena_07]] ✓
+* [[escena_08]] ✓
+* [[escena_09]] ✓
+* [[escena_10]] ✓
+
+''Aprender de verdad''
+* [[escena_11]] ✓
+* [[escena_12]] ✓
+* [[escena_13]] ✓
+* [[escena_14]] ✓
+* [[escena_15]] ✓
+* [[escena_16]] ✓
+* [[escena_17]] ✓
+
+''Crear''
+* [[escena_18]]
+* [[escena_19]]
+* [[escena_20]]
+* [[escena_21]]
+* [[escena_22]]
+
+''Convocatorias y escenario''
+* [[escena_23]]
+* [[escena_24]]
+* [[escena_25]]
+* [[escena_26]]
+* [[escena_27]]
+* [[escena_28]]
+
+''Plata y horas''
+* [[escena_29]]
+* [[escena_30]]
+* [[escena_31]]
+* [[escena_32]]
+* [[escena_33]]
+
+''Relaciones''
+* [[escena_34]]
+* [[escena_35]]
+* [[escena_36]]
+* [[escena_37]]
+* [[escena_38]]
+
+''Salud y descanso''
+* [[escena_39]]
+* [[escena_40]]
+* [[escena_41]]
+* [[escena_42]]
+
+''Sampledelia''
+* [[escena_43]] ✓
+* [[escena_44]]
+* [[escena_45]]
+* [[escena_46]] ✓
+* [[escena_47]] ✓
+* [[escena_48]] ✓
+* [[escena_49]]
+* [[escena_50]]
+* [[escena_51]]
+* [[escena_52]]
+* [[escena_53]]
+
+''Pantalla''
+* [[pieza]] ✓
+
+[[Inicio]]
+
+:: escena_01 [escena tocar-y-practicar]
+título: Tocando el EP-133 con audífonos de noche
+imagen: arte/bocetos/vinetas/tanda1/01-ep133-noche.gif
+musica: 
+notas: 
+
+Tocando el EP-133 con audífonos de noche (nota). Práctica normal.
+
+/* [[Escenas]] */
+
+:: escena_02 [escena tocar-y-practicar]
+título: Golpeando pads del D1 con la lengua afuera
+imagen: arte/bocetos/vinetas/tanda1/02-d1-lengua.gif
+musica: 
+notas: 
+
+Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena.
+
+/* [[Escenas]] */
+
+:: escena_03 [escena tocar-y-practicar]
+título: Bajo con audífonos, pie marcando
+imagen: arte/bocetos/vinetas/tanda1/03-bajo-pie.gif
+musica: 
+notas: 
+
+Bajo con audífonos, pie marcando (nota). Práctica de bajo.
+
+/* [[Escenas]] */
+
+:: escena_04 [escena tocar-y-practicar]
+título: Ukelele en la cama, con partitura en Do-Re-Mi al lado
+imagen: arte/bocetos/vinetas/tanda1/04-ukelele-cama.gif
+musica: 
+notas: 
+
+Ukelele en la cama, con partitura en Do-Re-Mi al lado (nota).
+
+/* [[Escenas]] */
+
+:: escena_05 [escena tocar-y-practicar]
+título: Probando el B1 con cara de "¿qué hace esta perilla?"
+imagen: arte/bocetos/vinetas/tanda1/05-b1-perilla.gif
+musica: 
+notas: 
+
+Probando el B1 con cara de "¿qué hace esta perilla?" (?).
+
+/* [[Escenas]] */
+
+:: escena_06 [escena tocar-y-practicar]
+título: Mezclando en la Xenyx con un cable desenchufado
+imagen: arte/bocetos/vinetas/tanda1/06-xenyx-cable.gif
+musica: 
+notas: 
+
+Mezclando en la Xenyx con un cable desenchufado (gota).
+
+/* [[Escenas]] */
+
+:: escena_07 [escena tocar-y-practicar]
+título: Trasnochando en Logic, ventana oscura, taza
+imagen: arte/bocetos/vinetas/tanda1/07-logic-taza.gif
+musica: 
+notas: 
+
+Trasnochando en Logic, ventana oscura, taza (nota azul). Sesión larga.
+
+/* [[Escenas]] */
+
+:: escena_08 [escena tocar-y-practicar]
+título: Dormido encima del D1 con audífonos puestos
+imagen: arte/bocetos/vinetas/tanda1/08-dormido-d1.gif
+musica: 
+notas: 
+
+Dormido encima del D1 con audífonos puestos (Zz). Práctica con poca energía.
+
+/* [[Escenas]] */
+
+:: escena_09 [escena tocar-y-practicar]
+título: Tocando feliz mientras el gato/vecino golpea la pared
+imagen: arte/bocetos/vinetas/tanda1/09-vecino.gif
+musica: 
+notas: 
+
+Tocando feliz mientras el gato/vecino golpea la pared (nota + nube).
+
+/* [[Escenas]] */
+
+:: escena_10 [escena tocar-y-practicar]
+título: Dos equipos conectados a la vez, cables por todos lados
+imagen: arte/bocetos/vinetas/tanda1/10-setup-completo.gif
+musica: 
+notas: 
+
+Dos equipos conectados a la vez, cables por todos lados (rayo). Primer setup completo.
+
+/* [[Escenas]] */
+
+:: escena_11 [escena aprender-de-verdad]
+título: Frente al MPK con dos signos de pregunta
+imagen: arte/bocetos/vinetas/tanda1/11-mpk-perdido.gif
+musica: 
+notas: 
+
+Frente al MPK con dos signos de pregunta (??). Desafío fallado.
+
+/* [[Escenas]] */
+
+:: escena_12 [escena aprender-de-verdad]
+título: Contando compases con los dedos
+imagen: arte/bocetos/vinetas/tanda1/12-compases.gif
+musica: 
+notas: 
+
+Contando compases con los dedos (reloj). Ritmo.
+
+/* [[Escenas]] */
+
+:: escena_13 [escena aprender-de-verdad]
+título: Cara de "¡ahí está!" cuando sale un acorde
+imagen: arte/bocetos/vinetas/tanda1/13-ahi-esta.gif
+musica: 
+notas: 
+
+Cara de "¡ahí está!" cuando sale un acorde (rayo). Desafío superado.
+
+/* [[Escenas]] */
+
+:: escena_14 [escena aprender-de-verdad]
+título: Repitiendo lo mismo por décima vez
+imagen: arte/bocetos/vinetas/tanda1/14-repetir.gif
+musica: 
+notas: 
+
+Repitiendo lo mismo por décima vez (nota chueca ×3, gota).
+
+/* [[Escenas]] */
+
+:: escena_15 [escena aprender-de-verdad]
+título: Video tutorial en el notebook, él imitando con el ukelele
+imagen: arte/bocetos/vinetas/tanda1/15-tutorial.gif
+musica: 
+notas: 
+
+Video tutorial en el notebook, él imitando con el ukelele (?).
+
+/* [[Escenas]] */
+
+:: escena_16 [escena aprender-de-verdad]
+título: Clase con alguien que sabe más: dos sprites, uno señala el bajo
+imagen: arte/bocetos/vinetas/tanda1/16-clase.gif
+musica: 
+notas: 
+
+Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).
+
+/* [[Escenas]] */
+
+:: escena_17 [escena aprender-de-verdad]
+título: Libreta con "Do Re Mi" escrito, lápiz en la boca
+imagen: arte/bocetos/vinetas/tanda1/17-libreta.gif
+musica: 
+notas: 
+
+Libreta con "Do Re Mi" escrito, lápiz en la boca.
+
+/* [[Escenas]] */
+
+:: escena_18 [escena crear]
+título: Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza
+imagen: 
+musica: 
+notas: 
+
+Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza.
+
+/* [[Escenas]] */
+
+:: escena_19 [escena crear]
+título: Grabando voz con la almohada contra la pared
+imagen: 
+musica: 
+notas: 
+
+Grabando voz con la almohada contra la pared (nota, gota).
+
+/* [[Escenas]] */
+
+:: escena_20 [escena crear]
+título: Pantalla de Logic llena de regiones, él con la cabeza entre las manos
+imagen: 
+musica: 
+notas: 
+
+Pantalla de Logic llena de regiones, él con la cabeza entre las manos (nube).
+
+/* [[Escenas]] */
+
+:: escena_21 [escena crear]
+título: Borrando todo y empezando de nuevo
+imagen: 
+musica: 
+notas: 
+
+Borrando todo y empezando de nuevo (nube → rayo, dos cuadros).
+
+/* [[Escenas]] */
+
+:: escena_22 [escena crear]
+título: Escuchando la mezcla final con los ojos cerrados
+imagen: 
+musica: 
+notas: 
+
+Escuchando la mezcla final con los ojos cerrados (nota + corazón).
+
+/* [[Escenas]] */
+
+:: escena_23 [escena convocatorias-y-escenario]
+título: Llenando un formulario con el reloj encima
+imagen: 
+musica: 
+notas: 
+
+Llenando un formulario con el reloj encima (reloj). Plazo que vence.
+
+/* [[Escenas]] */
+
+:: escena_24 [escena convocatorias-y-escenario]
+título: Esperando el correo de respuesta, refrescando
+imagen: 
+musica: 
+notas: 
+
+Esperando el correo de respuesta, refrescando (?, ?, ?).
+
+/* [[Escenas]] */
+
+:: escena_25 [escena convocatorias-y-escenario]
+título: Tocando en un escenario chico con tres personas de público
+imagen: 
+musica: 
+notas: 
+
+Tocando en un escenario chico con tres personas de público (nota).
+
+/* [[Escenas]] */
+
+:: escena_26 [escena convocatorias-y-escenario]
+título: Tocando para nadie, el barman mirando el celular
+imagen: 
+musica: 
+notas: 
+
+Tocando para nadie, el barman mirando el celular (nota chueca).
+
+/* [[Escenas]] */
+
+:: escena_27 [escena convocatorias-y-escenario]
+título: Cargando el setup en bolsas bajo la lluvia
+imagen: 
+musica: 
+notas: 
+
+Cargando el setup en bolsas bajo la lluvia (gota).
+
+/* [[Escenas]] */
+
+:: escena_28 [escena convocatorias-y-escenario]
+título: Afiche con su nombre pegado chueco en un poste
+imagen: 
+musica: 
+notas: 
+
+Afiche con su nombre pegado chueco en un poste (corazón).
+
+/* [[Escenas]] */
+
+:: escena_29 [escena plata-y-horas]
+título: Mirando la vitrina de una tienda de instrumentos
+imagen: 
+musica: 
+notas: 
+
+Mirando la vitrina de una tienda de instrumentos (moneda tachada).
+
+/* [[Escenas]] */
+
+:: escena_30 [escena plata-y-horas]
+título: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes
+imagen: 
+musica: 
+notas: 
+
+Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).
+
+/* [[Escenas]] */
+
+:: escena_31 [escena plata-y-horas]
+título: Cuerdas rotas del bajo, billetera vacía
+imagen: 
+musica: 
+notas: 
+
+Cuerdas rotas del bajo, billetera vacía (gota + moneda tachada).
+
+/* [[Escenas]] */
+
+:: escena_32 [escena plata-y-horas]
+título: Trabajando de día
+imagen: 
+musica: 
+notas: 
+
+Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj).
+
+/* [[Escenas]] */
+
+:: escena_33 [escena plata-y-horas]
+título: Pagando el pasaje para ir al ensayo, pensando en el almuerzo
+imagen: 
+musica: 
+notas: 
+
+Pagando el pasaje para ir al ensayo, pensando en el almuerzo (moneda).
+
+/* [[Escenas]] */
+
+:: escena_34 [escena relaciones]
+título: Mostrándole una canción a alguien, los dos con un audífono cada uno
+imagen: 
+musica: 
+notas: 
+
+Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).
+
+/* [[Escenas]] */
+
+:: escena_35 [escena relaciones]
+título: Alguien se aburre mientras él no suelta el MPK
+imagen: 
+musica: 
+notas: 
+
+Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
+
+/* [[Escenas]] */
+
+:: escena_36 [escena relaciones]
+título: Ensayo con banda: tres sprites, uno llega tarde
+imagen: 
+musica: 
+notas: 
+
+Ensayo con banda: tres sprites, uno llega tarde (reloj).
+
+/* [[Escenas]] */
+
+:: escena_37 [escena relaciones]
+título: Mensaje sin responder en el celular, él tocando igual
+imagen: 
+musica: 
+notas: 
+
+Mensaje sin responder en el celular, él tocando igual (nube).
+
+/* [[Escenas]] */
+
+:: escena_38 [escena relaciones]
+título: Celebrando con amigos después de tocar
+imagen: 
+musica: 
+notas: 
+
+Celebrando con amigos después de tocar (notas de colores).
+
+/* [[Escenas]] */
+
+:: escena_39 [escena salud-y-descanso]
+título: Caminando sin audífonos por la costanera
+imagen: 
+musica: 
+notas: 
+
+Caminando sin audífonos por la costanera (sin emote, solo viento).
+
+/* [[Escenas]] */
+
+:: escena_40 [escena salud-y-descanso]
+título: Enfermo en cama, el ukelele apoyado en la pared
+imagen: 
+musica: 
+notas: 
+
+Enfermo en cama, el ukelele apoyado en la pared (gota, Zz).
+
+/* [[Escenas]] */
+
+:: escena_41 [escena salud-y-descanso]
+título: Mañana de sol, ventana abierta, equipos apagados
+imagen: 
+musica: 
+notas: 
+
+Mañana de sol, ventana abierta, equipos apagados (sin emote).
+
+/* [[Escenas]] */
+
+:: escena_42 [escena salud-y-descanso]
+título: Rezongando con audífonos puestos a las 3 am, ventana oscura
+imagen: 
+musica: 
+notas: 
+
+Rezongando con audífonos puestos a las 3 am, ventana oscura (Zz chueco).
+
+/* [[Escenas]] */
+
+:: escena_43 [escena sampledelia]
+título: Tienda de vinilos, revisando una caja de discos con la cabeza ladeada
+imagen: arte/bocetos/vinetas/sampledelia/43-tienda-vinilos.gif
+musica: 
+notas: 
+
+Tienda de vinilos, revisando una caja de discos con la cabeza ladeada (nota).
+
+/* [[Escenas]] */
+
+:: escena_44 [escena sampledelia]
+título: Pagando un disco y mirando la billetera
+imagen: 
+musica: 
+notas: 
+
+Pagando un disco y mirando la billetera (moneda).
+
+/* [[Escenas]] */
+
+:: escena_45 [escena sampledelia]
+título: En el ferry con el grabador en alto, viento
+imagen: 
+musica: 
+notas: 
+
+En el ferry con el grabador en alto, viento (rayas de viento, sin emote).
+
+/* [[Escenas]] */
+
+:: escena_46 [escena sampledelia]
+título: Costanera con audífonos, grabando el viento
+imagen: arte/bocetos/vinetas/sampledelia/46-costanera-viento.gif
+musica: 
+notas: 
+
+Costanera con audífonos, grabando el viento (nota + rayas de viento).
+
+/* [[Escenas]] */
+
+:: escena_47 [escena sampledelia]
+título: Chopeando en el EP-133 con el vinilo al lado y audífonos
+imagen: arte/bocetos/vinetas/sampledelia/47-chopeando-ep133.gif
+musica: 
+notas: 
+
+Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos).
+
+/* [[Escenas]] */
+
+:: escena_48 [escena sampledelia]
+título: La aguja sobre el disco, él escuchando con los ojos cerrados
+imagen: arte/bocetos/vinetas/sampledelia/48-aguja-vinilo.gif
+musica: 
+notas: 
+
+La aguja sobre el disco, él escuchando con los ojos cerrados (nota).
+
+/* [[Escenas]] */
+
+:: escena_49 [escena sampledelia]
+título: Alguien mayor le pasa una caja de cassettes
+imagen: 
+musica: 
+notas: 
+
+Alguien mayor le pasa una caja de cassettes (corazón).
+
+/* [[Escenas]] */
+
+:: escena_50 [escena sampledelia]
+título: Correo "te escribieron por el sample" en el notebook
+imagen: 
+musica: 
+notas: 
+
+Correo "te escribieron por el sample" en el notebook (gota, nube).
+
+/* [[Escenas]] */
+
+:: escena_51 [escena sampledelia]
+título: Radio vieja sintonizada, grabador al frente
+imagen: 
+musica: 
+notas: 
+
+Radio vieja sintonizada, grabador al frente (nota chueca).
+
+/* [[Escenas]] */
+
+:: escena_52 [escena sampledelia]
+título: Lluvia en el zinc, micrófono apoyado en la ventana
+imagen: 
+musica: 
+notas: 
+
+Lluvia en el zinc, micrófono apoyado en la ventana (gotas).
+
+/* [[Escenas]] */
+
+:: escena_53 [escena sampledelia]
+título: Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta
+imagen: 
+musica: 
+notas: 
+
+Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta (nota).
+
+/* [[Escenas]] */
+
+:: pieza [escena pantalla]
+título: Tu pieza (isométrica)
+imagen: arte/previsualizacion/img/pieza-sentado.gif
+musica: 
+notas: 
+
+La pieza del protagonista en isométrica: mesa con el EP-133, cama y ventana. Es la escena fija de la pantalla de ronda.
+
+/* [[Escenas]] */
+

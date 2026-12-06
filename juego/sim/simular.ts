@@ -135,6 +135,10 @@ export const POLITICAS: Politica[] = [
     e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
   conPlan('sampledelica', 'Como diez_horas; cada trimestre graba afuera y, uno de cada dos, sale a la feria por discos', (e) =>
     ({ ...diezHoras(e), grabar: 'costanera', buscar: e.ronda % 2 === 0 ? 'feria' : undefined })),
+  conPlan('todo_sonido', 'Como diez_horas, pero 8 h a producir y nada de difusión ni directo', (e) =>
+    ({ ...diezHoras(e), produccion: 8, difusion: 0, practica: { mezcla: 2 }, modos: { mezcla: 'metodo' } })),
+  conPlan('todo_escena', 'Como diez_horas, pero 4 h de directo y 4 de difusión, sin producir', (e) =>
+    ({ ...diezHoras(e), produccion: 0, difusion: 4, practica: { directo: 4 }, modos: { directo: 'metodo' } })),
   conPlan('explorar', 'Como diez_horas, pero produce y escucha un estilo nuevo desde el inicio', (e) =>
     e.ronda === 1 ? { ...diezHoras(e), estiloProduccion: 'Estilo nuevo', escucha: { horas: 2, estilo: 'Estilo nuevo' } } : undefined),
   // Tu setup (DISENO_SETUP.md §5): como cuidadosa, y una vez al año compra el equipo más barato que le

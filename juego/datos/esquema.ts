@@ -25,8 +25,9 @@ export const zOpcion = z.object({
   exito: zEfectos.default({}),
   fracaso: zEfectos.default({}),
   exitoGrande: zEfectos.optional(),
-  // Una habilidad o una derivada (sonido, voz) que modifica la probabilidad.
-  habilidad: zAptitudId.optional(),
+  // Una habilidad o una derivada (sonido, voz) que modifica la probabilidad. DISENO_HORAS_QUE_PESAN.md R2:
+  // toda opción la declara; null dice "esta opción no pide oficio" a propósito (un test lo exige).
+  habilidad: zAptitudId.nullable().optional().transform((x) => x ?? undefined),
   consecuencia: z.string().optional(),
   // Pesos (gasto musical) que cuesta, pase lo que pase. Precios de juego hasta tener fuente.
   costoPesos: z.number().int().min(0).optional(),
@@ -81,6 +82,8 @@ export const zSituacion = z.object({
   texto: z.string().min(1),
   peso: z.number().positive().default(1),
   repetible: z.boolean().default(false),
+  // Escena (arte/escenas.json) que acompaña a la situación en Twine; se edita desde el .twee.
+  escena: z.string().optional(),
   condiciones: z.array(zCondicion).default([]),
   // Etapas de la carrera en que puede aparecer (0 = Maquetas).
   etapaMin: z.number().int().min(0).default(0),

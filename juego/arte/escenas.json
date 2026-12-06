@@ -1,0 +1,545 @@
+{
+  "nota": "Catálogo de escenas del juego (arte/ESCENAS.md en datos). titulo, texto, musica y notas se editan en Twine (twine/escenas_a_twee.ts); imagen la pone el arte. musica es una ruta relativa a juego/ (arte/musica/...).",
+  "escenas": [
+    {
+      "id": "escena_01",
+      "numero": 1,
+      "grupo": "Tocar y practicar",
+      "titulo": "Tocando el EP-133 con audífonos de noche",
+      "texto": "Tocando el EP-133 con audífonos de noche (nota). Práctica normal.",
+      "imagen": "arte/bocetos/vinetas/tanda1/01-ep133-noche.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_02",
+      "numero": 2,
+      "grupo": "Tocar y practicar",
+      "titulo": "Golpeando pads del D1 con la lengua afuera",
+      "texto": "Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena.",
+      "imagen": "arte/bocetos/vinetas/tanda1/02-d1-lengua.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_03",
+      "numero": 3,
+      "grupo": "Tocar y practicar",
+      "titulo": "Bajo con audífonos, pie marcando",
+      "texto": "Bajo con audífonos, pie marcando (nota). Práctica de bajo.",
+      "imagen": "arte/bocetos/vinetas/tanda1/03-bajo-pie.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_04",
+      "numero": 4,
+      "grupo": "Tocar y practicar",
+      "titulo": "Ukelele en la cama, con partitura en Do-Re-Mi al lado",
+      "texto": "Ukelele en la cama, con partitura en Do-Re-Mi al lado (nota).",
+      "imagen": "arte/bocetos/vinetas/tanda1/04-ukelele-cama.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_05",
+      "numero": 5,
+      "grupo": "Tocar y practicar",
+      "titulo": "Probando el B1 con cara de \"¿qué hace esta perilla?\"",
+      "texto": "Probando el B1 con cara de \"¿qué hace esta perilla?\" (?).",
+      "imagen": "arte/bocetos/vinetas/tanda1/05-b1-perilla.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_06",
+      "numero": 6,
+      "grupo": "Tocar y practicar",
+      "titulo": "Mezclando en la Xenyx con un cable desenchufado",
+      "texto": "Mezclando en la Xenyx con un cable desenchufado (gota).",
+      "imagen": "arte/bocetos/vinetas/tanda1/06-xenyx-cable.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_07",
+      "numero": 7,
+      "grupo": "Tocar y practicar",
+      "titulo": "Trasnochando en Logic, ventana oscura, taza",
+      "texto": "Trasnochando en Logic, ventana oscura, taza (nota azul). Sesión larga.",
+      "imagen": "arte/bocetos/vinetas/tanda1/07-logic-taza.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_08",
+      "numero": 8,
+      "grupo": "Tocar y practicar",
+      "titulo": "Dormido encima del D1 con audífonos puestos",
+      "texto": "Dormido encima del D1 con audífonos puestos (Zz). Práctica con poca energía.",
+      "imagen": "arte/bocetos/vinetas/tanda1/08-dormido-d1.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_09",
+      "numero": 9,
+      "grupo": "Tocar y practicar",
+      "titulo": "Tocando feliz mientras el gato/vecino golpea la pared",
+      "texto": "Tocando feliz mientras el gato/vecino golpea la pared (nota + nube).",
+      "imagen": "arte/bocetos/vinetas/tanda1/09-vecino.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_10",
+      "numero": 10,
+      "grupo": "Tocar y practicar",
+      "titulo": "Dos equipos conectados a la vez, cables por todos lados",
+      "texto": "Dos equipos conectados a la vez, cables por todos lados (rayo). Primer setup completo.",
+      "imagen": "arte/bocetos/vinetas/tanda1/10-setup-completo.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_11",
+      "numero": 11,
+      "grupo": "Aprender de verdad",
+      "titulo": "Frente al MPK con dos signos de pregunta",
+      "texto": "Frente al MPK con dos signos de pregunta (??). Desafío fallado.",
+      "imagen": "arte/bocetos/vinetas/tanda1/11-mpk-perdido.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_12",
+      "numero": 12,
+      "grupo": "Aprender de verdad",
+      "titulo": "Contando compases con los dedos",
+      "texto": "Contando compases con los dedos (reloj). Ritmo.",
+      "imagen": "arte/bocetos/vinetas/tanda1/12-compases.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_13",
+      "numero": 13,
+      "grupo": "Aprender de verdad",
+      "titulo": "Cara de \"¡ahí está!\" cuando sale un acorde",
+      "texto": "Cara de \"¡ahí está!\" cuando sale un acorde (rayo). Desafío superado.",
+      "imagen": "arte/bocetos/vinetas/tanda1/13-ahi-esta.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_14",
+      "numero": 14,
+      "grupo": "Aprender de verdad",
+      "titulo": "Repitiendo lo mismo por décima vez",
+      "texto": "Repitiendo lo mismo por décima vez (nota chueca ×3, gota).",
+      "imagen": "arte/bocetos/vinetas/tanda1/14-repetir.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_15",
+      "numero": 15,
+      "grupo": "Aprender de verdad",
+      "titulo": "Video tutorial en el notebook, él imitando con el ukelele",
+      "texto": "Video tutorial en el notebook, él imitando con el ukelele (?).",
+      "imagen": "arte/bocetos/vinetas/tanda1/15-tutorial.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_16",
+      "numero": 16,
+      "grupo": "Aprender de verdad",
+      "titulo": "Clase con alguien que sabe más: dos sprites, uno señala el bajo",
+      "texto": "Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).",
+      "imagen": "arte/bocetos/vinetas/tanda1/16-clase.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_17",
+      "numero": 17,
+      "grupo": "Aprender de verdad",
+      "titulo": "Libreta con \"Do Re Mi\" escrito, lápiz en la boca",
+      "texto": "Libreta con \"Do Re Mi\" escrito, lápiz en la boca.",
+      "imagen": "arte/bocetos/vinetas/tanda1/17-libreta.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_18",
+      "numero": 18,
+      "grupo": "Crear",
+      "titulo": "Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza",
+      "texto": "Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza.",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_19",
+      "numero": 19,
+      "grupo": "Crear",
+      "titulo": "Grabando voz con la almohada contra la pared",
+      "texto": "Grabando voz con la almohada contra la pared (nota, gota).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_20",
+      "numero": 20,
+      "grupo": "Crear",
+      "titulo": "Pantalla de Logic llena de regiones, él con la cabeza entre las manos",
+      "texto": "Pantalla de Logic llena de regiones, él con la cabeza entre las manos (nube).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_21",
+      "numero": 21,
+      "grupo": "Crear",
+      "titulo": "Borrando todo y empezando de nuevo",
+      "texto": "Borrando todo y empezando de nuevo (nube → rayo, dos cuadros).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_22",
+      "numero": 22,
+      "grupo": "Crear",
+      "titulo": "Escuchando la mezcla final con los ojos cerrados",
+      "texto": "Escuchando la mezcla final con los ojos cerrados (nota + corazón).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_23",
+      "numero": 23,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Llenando un formulario con el reloj encima",
+      "texto": "Llenando un formulario con el reloj encima (reloj). Plazo que vence.",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_24",
+      "numero": 24,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Esperando el correo de respuesta, refrescando",
+      "texto": "Esperando el correo de respuesta, refrescando (?, ?, ?).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_25",
+      "numero": 25,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Tocando en un escenario chico con tres personas de público",
+      "texto": "Tocando en un escenario chico con tres personas de público (nota).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_26",
+      "numero": 26,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Tocando para nadie, el barman mirando el celular",
+      "texto": "Tocando para nadie, el barman mirando el celular (nota chueca).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_27",
+      "numero": 27,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Cargando el setup en bolsas bajo la lluvia",
+      "texto": "Cargando el setup en bolsas bajo la lluvia (gota).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_28",
+      "numero": 28,
+      "grupo": "Convocatorias y escenario",
+      "titulo": "Afiche con su nombre pegado chueco en un poste",
+      "texto": "Afiche con su nombre pegado chueco en un poste (corazón).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_29",
+      "numero": 29,
+      "grupo": "Plata y horas",
+      "titulo": "Mirando la vitrina de una tienda de instrumentos",
+      "texto": "Mirando la vitrina de una tienda de instrumentos (moneda tachada).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_30",
+      "numero": 30,
+      "grupo": "Plata y horas",
+      "titulo": "Vendiendo un equipo: caja con el D1 y una mano que entrega billetes",
+      "texto": "Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_31",
+      "numero": 31,
+      "grupo": "Plata y horas",
+      "titulo": "Cuerdas rotas del bajo, billetera vacía",
+      "texto": "Cuerdas rotas del bajo, billetera vacía (gota + moneda tachada).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_32",
+      "numero": 32,
+      "grupo": "Plata y horas",
+      "titulo": "Trabajando de día",
+      "texto": "Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_33",
+      "numero": 33,
+      "grupo": "Plata y horas",
+      "titulo": "Pagando el pasaje para ir al ensayo, pensando en el almuerzo",
+      "texto": "Pagando el pasaje para ir al ensayo, pensando en el almuerzo (moneda).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_34",
+      "numero": 34,
+      "grupo": "Relaciones",
+      "titulo": "Mostrándole una canción a alguien, los dos con un audífono cada uno",
+      "texto": "Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_35",
+      "numero": 35,
+      "grupo": "Relaciones",
+      "titulo": "Alguien se aburre mientras él no suelta el MPK",
+      "texto": "Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_36",
+      "numero": 36,
+      "grupo": "Relaciones",
+      "titulo": "Ensayo con banda: tres sprites, uno llega tarde",
+      "texto": "Ensayo con banda: tres sprites, uno llega tarde (reloj).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_37",
+      "numero": 37,
+      "grupo": "Relaciones",
+      "titulo": "Mensaje sin responder en el celular, él tocando igual",
+      "texto": "Mensaje sin responder en el celular, él tocando igual (nube).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_38",
+      "numero": 38,
+      "grupo": "Relaciones",
+      "titulo": "Celebrando con amigos después de tocar",
+      "texto": "Celebrando con amigos después de tocar (notas de colores).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_39",
+      "numero": 39,
+      "grupo": "Salud y descanso",
+      "titulo": "Caminando sin audífonos por la costanera",
+      "texto": "Caminando sin audífonos por la costanera (sin emote, solo viento).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_40",
+      "numero": 40,
+      "grupo": "Salud y descanso",
+      "titulo": "Enfermo en cama, el ukelele apoyado en la pared",
+      "texto": "Enfermo en cama, el ukelele apoyado en la pared (gota, Zz).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_41",
+      "numero": 41,
+      "grupo": "Salud y descanso",
+      "titulo": "Mañana de sol, ventana abierta, equipos apagados",
+      "texto": "Mañana de sol, ventana abierta, equipos apagados (sin emote).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_42",
+      "numero": 42,
+      "grupo": "Salud y descanso",
+      "titulo": "Rezongando con audífonos puestos a las 3 am, ventana oscura",
+      "texto": "Rezongando con audífonos puestos a las 3 am, ventana oscura (Zz chueco).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_43",
+      "numero": 43,
+      "grupo": "Sampledelia",
+      "titulo": "Tienda de vinilos, revisando una caja de discos con la cabeza ladeada",
+      "texto": "Tienda de vinilos, revisando una caja de discos con la cabeza ladeada (nota).",
+      "imagen": "arte/bocetos/vinetas/sampledelia/43-tienda-vinilos.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_44",
+      "numero": 44,
+      "grupo": "Sampledelia",
+      "titulo": "Pagando un disco y mirando la billetera",
+      "texto": "Pagando un disco y mirando la billetera (moneda).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_45",
+      "numero": 45,
+      "grupo": "Sampledelia",
+      "titulo": "En el ferry con el grabador en alto, viento",
+      "texto": "En el ferry con el grabador en alto, viento (rayas de viento, sin emote).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_46",
+      "numero": 46,
+      "grupo": "Sampledelia",
+      "titulo": "Costanera con audífonos, grabando el viento",
+      "texto": "Costanera con audífonos, grabando el viento (nota + rayas de viento).",
+      "imagen": "arte/bocetos/vinetas/sampledelia/46-costanera-viento.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_47",
+      "numero": 47,
+      "grupo": "Sampledelia",
+      "titulo": "Chopeando en el EP-133 con el vinilo al lado y audífonos",
+      "texto": "Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos).",
+      "imagen": "arte/bocetos/vinetas/sampledelia/47-chopeando-ep133.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_48",
+      "numero": 48,
+      "grupo": "Sampledelia",
+      "titulo": "La aguja sobre el disco, él escuchando con los ojos cerrados",
+      "texto": "La aguja sobre el disco, él escuchando con los ojos cerrados (nota).",
+      "imagen": "arte/bocetos/vinetas/sampledelia/48-aguja-vinilo.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_49",
+      "numero": 49,
+      "grupo": "Sampledelia",
+      "titulo": "Alguien mayor le pasa una caja de cassettes",
+      "texto": "Alguien mayor le pasa una caja de cassettes (corazón).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_50",
+      "numero": 50,
+      "grupo": "Sampledelia",
+      "titulo": "Correo \"te escribieron por el sample\" en el notebook",
+      "texto": "Correo \"te escribieron por el sample\" en el notebook (gota, nube).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_51",
+      "numero": 51,
+      "grupo": "Sampledelia",
+      "titulo": "Radio vieja sintonizada, grabador al frente",
+      "texto": "Radio vieja sintonizada, grabador al frente (nota chueca).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_52",
+      "numero": 52,
+      "grupo": "Sampledelia",
+      "titulo": "Lluvia en el zinc, micrófono apoyado en la ventana",
+      "texto": "Lluvia en el zinc, micrófono apoyado en la ventana (gotas).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_53",
+      "numero": 53,
+      "grupo": "Sampledelia",
+      "titulo": "Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta",
+      "texto": "Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta (nota).",
+      "imagen": null,
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "pieza",
+      "numero": 0,
+      "grupo": "Pantalla",
+      "titulo": "Tu pieza (isométrica)",
+      "texto": "La pieza del protagonista en isométrica: mesa con el EP-133, cama y ventana. Es la escena fija de la pantalla de ronda.",
+      "imagen": "arte/previsualizacion/img/pieza-sentado.gif",
+      "musica": null,
+      "notas": ""
+    }
+  ]
+}

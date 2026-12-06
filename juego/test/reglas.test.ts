@@ -48,10 +48,10 @@ describe('racha y compromiso total', () => {
 });
 
 describe('modificadores', () => {
-  it('habilidad: 2 puntos por nivel sobre o bajo 5', () => {
+  it('habilidad: 4 puntos por nivel sobre o bajo 5 (DISENO_HORAS_QUE_PESAN R1)', () => {
     expect(modificadorHabilidad(5, r)).toBe(0);
-    expect(modificadorHabilidad(8, r)).toBe(6);
-    expect(modificadorHabilidad(2, r)).toBe(-6);
+    expect(modificadorHabilidad(8, r)).toBe(12);
+    expect(modificadorHabilidad(2, r)).toBe(-12);
   });
 
   it('inversión: hasta 3 puntos de 5% del sueldo cada uno, sin quedar en sobregiro', () => {
@@ -66,7 +66,7 @@ describe('modificadores', () => {
   });
 
   it('para el dado cuenta la parte entera de la habilidad', () => {
-    expect(modificadorHabilidad(4.7, r)).toBe(-2);
+    expect(modificadorHabilidad(4.7, r)).toBe(-4);
   });
 });
 

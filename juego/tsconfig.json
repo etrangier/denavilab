@@ -12,5 +12,5 @@
     "noUncheckedIndexedAccess": true,
     "types": ["node"]
   },
-  "include": ["config", "motor", "sim", "consola", "datos", "test"]
+  "include": ["config", "motor", "sim", "consola", "datos", "test", "twine"]
 }

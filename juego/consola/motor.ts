@@ -7,9 +7,9 @@ import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { cargarPerfil, ESTADOS_VINCULO, TIPOS_CONTRATO, zPerfil, type Perfil, type PersonaPerfil } from '../config/perfil.ts';
 import { cercanas, descansoConTuGente, probRedTeCuida, resiliencia } from '../motor/vinculos.ts';
-import { HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type HabilidadId, type HabitoId } from '../config/reglas.ts';
+import { APTITUDES_CARRERA, HABILIDADES, HABITOS, JORNADAS, MODOS_APRENDIZAJE, VARIABLES, type HabilidadId, type HabitoId } from '../config/reglas.ts';
 import { costoEnPesos, gastoMensual, pesosPorPuntoInversion, sueldoEfectivo } from '../motor/finanzas.ts';
-import { descanso, horasHabitos, horasMusica, nivelDe, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
+import { descanso, horasHabitos, horasMusica, nivelDe, proyectarPlan, riesgoDeInvierno, tiempoLibre } from '../motor/horas.ts';
 import { edadEnRonda } from '../motor/calendario.ts';
 import { identidad, NOMBRE_IDENTIDAD, principal as estiloPrincipal } from '../motor/direccion.ts';
 import { CARPETAS_POR_DEFECTO, leerMaquetas } from '../datos/denavilab.ts';
@@ -21,12 +21,12 @@ import { capacidades, conTuEquipo, enUso, NOMBRE_CAPACIDAD, precioVenta } from '
 import { TIPOS_EQUIPO, type TipoEquipo } from '../datos/esquema.ts';
 import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
-import { cerrarPartida, JugadaInvalida, jugar, modificadoresDe, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
+import { cerrarPartida, JugadaInvalida, jugar, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import { periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
 import { defDe, quienLaManda } from '../motor/convocatorias.ts';
 import { cargarSnapshot, importarPartida } from '../motor/importar.ts';
-import { alerta, probabilidadRiesgo } from '../motor/reglas.ts';
+import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Mundo, Plan } from '../motor/tipos.ts';
 
@@ -276,7 +276,20 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   }
   const prueba = { ...e, plan: p };
   console.log(`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana.`);
+  mostrarProyeccion(e, p, m);
   return p;
+}
+
+/** DISENO_HORAS_QUE_PESAN.md R5: lo que este plan mueve en tus habilidades y en tus umbrales (sin contar la situación). */
+function mostrarProyeccion(e: Estado, p: Plan, m: Mundo): void {
+  const r = m.reglas;
+  const despues = proyectarPlan(e, p, r);
+  const partes = HABILIDADES.filter((h) => despues[h] !== e.habilidades[h]).map((h) => `${h} ${dec(e.habilidades[h])} → ${dec(despues[h])}`);
+  if (!partes.length) { console.log('Este plan no mueve ninguna habilidad este trimestre.'); return; }
+  const d2 = { ...e, plan: p, habilidades: despues };
+  const umbrales = APTITUDES_CARRERA.map((a) => [a, modificadorHabilidad(nivelDe(e, a, r), r), modificadorHabilidad(nivelDe(d2, a, r), r)] as const)
+    .filter(([, antes, desp]) => antes !== desp).map(([a, antes, desp]) => `${a} ${antes >= 0 ? '+' : ''}${antes} → ${desp >= 0 ? '+' : ''}${desp}`);
+  console.log(`Este trimestre: ${partes.join(' · ')}.` + (umbrales.length ? ` En tus tiradas: ${umbrales.join(' · ')}.` : ''));
 }
 
 /** Lo que la escalera agrega: publicar, fuentes de ingreso, lo pendiente y el convenio del Fondo. */
@@ -410,7 +423,9 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   }
   const et = r.etapas[e.etapa]!;
   const pend = et.hitos.map((h) => `${h in e.hitos ? '✓' : '·'} ${r.hitos.find((x) => x.id === h)?.nombre ?? h}`);
-  console.log(`Etapa ${e.etapa}: ${et.nombre}` + (pend.length ? ` — para avanzar, ${et.requeridos} de: ${pend.join('  ')}` : ''));
+  const sig = r.etapas[e.etapa + 1];
+  const oficio = sig && sig.oficio > 0 ? (() => { const mo = mejorOficio(e, r); return ` · y oficio ${oficioQueFalta(e, e.etapa + 1, r) === 0 ? '✓' : '·'} alguna de ${APTITUDES_CARRERA.join('/')} en ${sig.oficio} (tu mejor: ${mo.aptitud} ${Math.floor(mo.nivel)})`; })() : '';
+  console.log(`Etapa ${e.etapa}: ${et.nombre}` + (pend.length ? ` — para avanzar, ${et.requeridos} de: ${pend.join('  ')}${oficio}` : ''));
   console.log(`Oyentes ${e.cantidades.oyentes} · canciones publicadas ${e.cantidades.cancionesPublicadas} · terminadas sin publicar ${e.cantidades.cancionesTerminadas}`);
   mostrarCanciones(e, m);
   mostrarCarrera(e, m);

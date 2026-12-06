@@ -1,7 +1,7 @@
 // La partida: crear, preparar cada ronda y jugarla. Cada función recibe un estado
 // y devuelve uno nuevo; el anterior no se toca.
 import { derivarValoresIniciales, habilidadesIniciales, oyentesTotales, type Perfil } from '../config/perfil.ts';
-import type { CantidadId, Reglas } from '../config/reglas.ts';
+import { APTITUDES_CARRERA, type AptitudId, type CantidadId, type Efectos, type Reglas } from '../config/reglas.ts';
 import { edadEnRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
@@ -337,7 +337,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
     b.fracasosSeguidos += 1;
     aplicarEfectos(b, o.fracaso, `Fracaso: ${o.texto}`, r, o.persona);
     if (res === 'fracaso_grande') {
-      aplicarEfectos(b, fracasoGrandeCon(b, r), 'Fracaso grande', r);
+      aplicarEfectos(b, granFracasoDe(b, o, r), 'Fracaso grande', r);
     } else {
       const dm = motivacionPorFracaso(res, b.fracasosSeguidos, r);
       if (dm !== 0) aplicarCambio(b, 'motivacion', dm, `${b.fracasosSeguidos} fracasos seguidos`, r);
@@ -485,7 +485,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     if (ok) aplicarExito(bb, o, grande, r);
     else {
       aplicarEfectos(bb, o.fracaso, `No salió: ${o.texto}`, r, o.persona);
-      if (grande) aplicarEfectos(bb, fracasoGrandeCon(bb, r), 'Fracaso grande', r);
+      if (grande) aplicarEfectos(bb, granFracasoDe(bb, o, r), 'Fracaso grande', r);
     }
     trasOpcionConPersona(bb, o, ok ? (grande ? 'exito_grande' : 'exito') : grande ? 'fracaso_grande' : 'fracaso', r);
   });
@@ -507,7 +507,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     b.meta.lograda = true;
     b.meta.rondaLograda = b.ronda;
     anotar(b, 'meta', 'vivir_de_la_musica', 'Tus ingresos musicales cubrieron tu costo de vida durante un año.');
-    b.etapa = r.etapas.length - 1;
+    if (oficioQueFalta(b, r.etapas.length - 1, r) === 0) b.etapa = r.etapas.length - 1;
   }
   avanzarEtapas(b, r);
   let cero = variableEnCero(b.vars, r);
@@ -568,12 +568,45 @@ export function revisarUmbrales(b: Estado, r: Reglas, sumaReputacion = true, ini
   }
 }
 
-/** Pasa de etapa mientras se cumplan los hitos requeridos de la etapa actual. */
+/**
+ * DISENO_HORAS_QUE_PESAN.md R4: el gran fracaso completo si improvisas; solo motivación si tu nivel en la
+ * habilidad de la opción llega al de perdón (la escena ve a alguien que sabe y tuvo una mala noche).
+ */
+export function granFracasoDe(b: Estado, o: OpcionPreparada, r: Reglas): Efectos {
+  const ef = fracasoGrandeCon(b, r);
+  if (o.habilidad && nivelDe(b, o.habilidad, r) >= r.perdonGranFracaso.desdeNivel) return { motivacion: ef.motivacion ?? 0 };
+  return ef;
+}
+
+/** DISENO_HORAS_QUE_PESAN.md R3: tu mejor aptitud de carrera, y cuál es. */
+export function mejorOficio(e: Pick<Estado, 'habilidades' | 'perfil' | 'equipo' | 'plan'>, r: Reglas): { aptitud: AptitudId; nivel: number } {
+  let mejor: { aptitud: AptitudId; nivel: number } = { aptitud: APTITUDES_CARRERA[0], nivel: -1 };
+  for (const a of APTITUDES_CARRERA) {
+    const n = nivelDe(e, a, r);
+    if (n > mejor.nivel) mejor = { aptitud: a, nivel: n };
+  }
+  return mejor;
+}
+
+/** R3: si la etapa pide oficio y no lo tienes, lo que falta. */
+export function oficioQueFalta(e: Pick<Estado, 'habilidades' | 'perfil' | 'equipo' | 'plan'>, etapa: number, r: Reglas): number {
+  const pide = r.etapas[etapa]?.oficio ?? 0;
+  return Math.max(0, pide - Math.floor(mejorOficio(e, r).nivel));
+}
+
+/** Pasa de etapa mientras se cumplan los hitos requeridos de la etapa actual y el oficio que pide la siguiente (R3). */
 export function avanzarEtapas(b: Estado, r: Reglas): void {
   while (b.etapa < r.etapas.length - 2) {
     const et = r.etapas[b.etapa]!;
     const logrados = et.hitos.filter((h) => h in b.hitos).length;
     if (logrados < et.requeridos) return;
+    if (oficioQueFalta(b, b.etapa + 1, r) > 0) {
+      const sig = r.etapas[b.etapa + 1]!;
+      if (!b.registro.eventos.some((x) => x.ronda === b.ronda && x.id === `oficio_${b.etapa + 1}`)) {
+        anotar(b, 'aviso', `oficio_${b.etapa + 1}`, `Tienes los hitos para ${sig.nombre}, pero la escena pide oficio: alguna de sonido, directo, difusión o voz en ${sig.oficio} (hoy tu mejor es ${mejorOficio(b, r).aptitud} en ${Math.floor(mejorOficio(b, r).nivel)}).`);
+      }
+      return;
+    }
     b.etapa += 1;
     anotar(b, 'etapa', String(b.etapa), `Nueva etapa: ${r.etapas[b.etapa]!.nombre}`);
   }

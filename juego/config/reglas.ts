@@ -110,7 +110,12 @@ const zEtapa = z.object({
   // Hitos que cuentan para pasar a la etapa siguiente, y cuántos se necesitan.
   hitos: z.array(z.string()),
   requeridos: z.number().int().min(1),
+  // DISENO_HORAS_QUE_PESAN.md R3: nivel mínimo en alguna aptitud de carrera para ENTRAR a esta etapa.
+  oficio: z.number().default(0),
 });
+
+// Las aptitudes que cuentan como oficio de carrera (R3).
+export const APTITUDES_CARRERA = ['sonido', 'directo', 'difusion', 'voz'] as const satisfies readonly AptitudId[];
 
 const defHitos: Hito[] = [
   { id: 'primer_tema_publicado', nombre: 'Primer tema publicado', tipo: 'evento' },
@@ -133,11 +138,11 @@ const defHitos: Hito[] = [
 ];
 
 const defEtapas = [
-  { nombre: 'Maquetas', descripcion: 'Terminar temas, mostrarlos, micrófonos abiertos, aprender.', hitos: ['primer_tema_publicado', 'primera_vez_en_vivo', 'oyentes_10', 'critica_externa', 'colaborador'], requeridos: 3 },
-  { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 4 },
-  { nombre: 'Circuito emergente', descripcion: 'Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.', hitos: ['fondo_ganado', 'oyentes_1000', 'fecha_fuera_region', 'lanzamiento_con_sello', 'ingreso_25'], requeridos: 3 },
-  { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_dos_rondas'], requeridos: 1 },
-  { nombre: 'Vivir de la música', descripcion: 'Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.', hitos: [], requeridos: 1 },
+  { nombre: 'Maquetas', descripcion: 'Terminar temas, mostrarlos, micrófonos abiertos, aprender.', hitos: ['primer_tema_publicado', 'primera_vez_en_vivo', 'oyentes_10', 'critica_externa', 'colaborador'], requeridos: 3, oficio: 0 },
+  { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 4, oficio: 4 },
+  { nombre: 'Circuito emergente', descripcion: 'Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.', hitos: ['fondo_ganado', 'oyentes_1000', 'fecha_fuera_region', 'lanzamiento_con_sello', 'ingreso_25'], requeridos: 3, oficio: 5 },
+  { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_dos_rondas'], requeridos: 1, oficio: 6 },
+  { nombre: 'Vivir de la música', descripcion: 'Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.', hitos: [], requeridos: 1, oficio: 7 },
 ];
 
 const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
@@ -164,6 +169,9 @@ export const zReglas = z.object({
   // Como en la partida a mano (adenda v3 §6b): motivación −2 y reputación −1 (DISENO_AJUSTES_REGLAS.md, parte B).
   // La credibilidad −1 se mantiene tras calibrar: sin ella, la carrera quedaba demasiado fácil.
   fracasoGrande: zEfectos.default({ motivacion: -2, reputacion: -1, credibilidad: -1 }),
+  // DISENO_HORAS_QUE_PESAN.md R4: con este nivel o más en la habilidad de la opción, el gran fracaso
+  // solo quita motivación (fallar preparado no es fallar improvisando).
+  perdonGranFracaso: z.object({ desdeNivel: z.number().default(7) }).prefault({}),
   // Como en la partida jugada a mano: el éxito grande da motivación +2.
   exitoGrandeExtra: zEfectos.default({ motivacion: 2 }),
   // La recompensa extra del éxito grande (parte A): lo bueno del éxito se duplica,
@@ -228,7 +236,8 @@ export const zReglas = z.object({
   habilidad: z.object({
     // Modificador visible por cada nivel de la habilidad sobre (o bajo) el nivel medio.
     nivelMedio: z.number().default(5),
-    porNivel: z.number().default(2),
+    // DISENO_HORAS_QUE_PESAN.md R1: nivel 3 resta 8, nivel 7 suma 8.
+    porNivel: z.number().default(4),
   }).prefault({}),
   pausa: z.object({
     // Como en la partida jugada a mano: pausa estratégica, motivación +1.

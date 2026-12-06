@@ -1,0 +1,470 @@
+:: StoryTitle
+Denavi: Life
+
+:: StoryData
+{
+  "ifid": "7B2E6D3A-1C7E-4F4B-9B6D-0DE1AB100001",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Inicio",
+  "zoom": 0.6
+}
+
+:: Estilos [stylesheet]
+/* Paleta propia «Noche austral» (arte/README). Lato para leer; nada de fuente pixel fuera de las ilustraciones. */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap');
+:root { --fondo:#141c2b; --panel:#1b2536; --borde:#2e4057; --texto:#e8dcc0; --suave:#a89f8c; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
+html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+#story { margin-left: 4.5em; max-width: 62em; }
+#ui-bar { background: var(--panel); border-right: 1px solid var(--borde); }
+#ui-bar a, #ui-bar button { color: var(--enlace); }
+a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px dotted var(--enlace); }
+a:hover, .link-internal:hover { color: var(--ambar); border-bottom-color: var(--ambar); }
+h1, h2, h3 { font-weight: 700; color: var(--texto); margin: .6em 0 .3em; }
+hr { border: 0; border-top: 1px solid var(--borde); }
+input[type=text], input[type=number], select { background: var(--fondo); color: var(--texto); border: 1px solid var(--borde); padding: .25em .4em; font: inherit; }
+button.sc, .boton { background: var(--panel); color: var(--enlace); border: 1px solid var(--enlace); border-radius: 4px; padding: .3em .8em; font: inherit; cursor: pointer; }
+button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
+
+.escena { display: grid; grid-template-columns: 320px 1fr; gap: 1.2em; align-items: start; margin-bottom: 1em; }
+.escena img { width: 100%; image-rendering: pixelated; border: 1px solid var(--borde); background: #000; }
+.escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
+.escena .titulo { color: var(--suave); font-size: .9em; text-transform: uppercase; letter-spacing: .06em; }
+
+.hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: .4em 1.4em; background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin-bottom: 1em; font-size: .95em; }
+.hud .periodo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.4em; color: var(--suave); }
+.hud .periodo b { color: var(--texto); }
+.var { display: grid; grid-template-columns: 7.5em 1fr 1.6em; gap: .5em; align-items: center; }
+.var .nombre { color: var(--suave); }
+.var .valor { text-align: right; font-variant-numeric: tabular-nums; }
+.barra { display: flex; gap: 2px; height: 9px; }
+.barra i { flex: 1; background: var(--borde); border-radius: 1px; }
+.barra i.on { background: var(--enlace); }
+.barra.ambar i.on { background: var(--ambar); }
+.barra.rojo i.on { background: var(--rojo); }
+.hud .cantidades { grid-column: 1 / -1; color: var(--suave); display: flex; flex-wrap: wrap; gap: 1.4em; }
+.hud .cantidades b { color: var(--texto); }
+
+.persona { color: var(--suave); font-size: .9em; margin-bottom: .2em; }
+.situacion { font-size: 1.1em; margin-bottom: 1em; }
+.opciones { list-style: none; padding: 0; margin: 0; }
+.opcion { display: grid; grid-template-columns: 2em 1fr 4.5em; gap: .6em; align-items: baseline; padding: .55em .7em; border: 1px solid var(--borde); border-radius: 6px; margin-bottom: .5em; cursor: pointer; }
+.opcion:hover { border-color: var(--enlace); background: var(--panel); }
+.opcion .n { color: var(--suave); }
+.opcion .prob { text-align: right; font-size: 1.3em; font-weight: 700; color: var(--enlace); font-variant-numeric: tabular-nums; }
+.opcion .prob.baja { color: var(--ambar); }
+.opcion .prob.muy-baja { color: var(--rojo); }
+.opcion .prob.sin { color: var(--suave); font-size: .9em; font-weight: 400; }
+.opcion .fichas { display: flex; flex-wrap: wrap; gap: .4em .8em; font-size: .85em; color: var(--suave); margin-top: .2em; }
+.opcion .fichas .falta { color: var(--rojo); }
+.opcion .mods { font-size: .8em; color: var(--suave); margin-top: .15em; }
+.pausa { color: var(--suave); }
+
+.inversion { margin: .8em 0; color: var(--suave); font-size: .95em; }
+.inversion input { width: 4em; }
+.desafio { background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; padding: .7em .9em; margin: 1em 0; }
+.desafio pre { font-family: ui-monospace, Menlo, monospace; font-size: .95em; color: var(--texto); }
+.desafio label { display: block; padding: .15em 0; cursor: pointer; }
+.tarea { margin: .6em 0; color: var(--suave); }
+
+.resultado .tirada { font-size: 1.15em; margin: .4em 0; }
+.resultado .tirada b { font-size: 1.5em; color: var(--ambar); }
+.resultado .ok { color: var(--verde); }
+.resultado .mal { color: var(--rojo); }
+.eventos { list-style: none; padding: 0; }
+.eventos li { padding: .3em 0; border-bottom: 1px solid var(--borde); }
+.eventos li .tipo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; margin-right: .5em; }
+.cambios { display: flex; flex-wrap: wrap; gap: .4em .9em; margin: .6em 0; font-size: .95em; }
+.cambios .sube { color: var(--verde); }
+.cambios .baja { color: var(--rojo); }
+.pendientes { color: var(--suave); font-size: .9em; }
+
+.plan table { border-collapse: collapse; }
+.plan td, .plan th { padding: .2em .6em; text-align: left; border-bottom: 1px solid var(--borde); }
+.plan input[type=number] { width: 4.5em; }
+.proyeccion { background: var(--panel); border-left: 3px solid var(--enlace); padding: .5em .9em; margin: .8em 0; color: var(--suave); }
+.nota { color: var(--suave); font-size: .9em; }
+.fin h2 { color: var(--ambar); }
+#story-caption .semilla { color: var(--suave); font-size: .85em; }
+
+:: Puente [script]
+/* El puente entre SugarCube y el motor. El motor (twine/build/denavi.js, armado por twine/construir.ts) va pegado
+   delante de este script y deja window.Denavi. Aquí no hay reglas: solo lectura de pasajes, dibujo y audio.
+   Los pasajes `id_situacion` y `id_situacion/id_opcion` (situaciones.twee) y `escena_NN` (escenas.twee) son los
+   textos que se juegan: si existen, mandan sobre el JSON; si no, se usa lo que trae el motor. */
+(function () {
+  'use strict';
+  var D = window.Denavi;
+  if (!D) { alert('No se encontró el motor (twine/build/denavi.js). Compila con: npm run twine:build'); return; }
+  var SIN_CONSECUENCIA = '(sin consecuencia escrita todavía)';
+
+  try { Config.saves.maxAutoSaves = 1; } catch (e) { /* SugarCube más viejo */ }
+  Config.history.maxStates = 8;
+  Config.passages.nobr = false;
+
+  /* ── Lectura de pasajes ─────────────────────────────────────────── */
+  function partir(texto) {
+    var comentarios = [], lineas = [];
+    texto.split('\n').forEach(function (l) {
+      var t = l.trim();
+      if (t.indexOf('/*') === 0 && t.slice(-2) === '*/') comentarios.push(t.slice(2, -2).trim());
+      else lineas.push(l);
+    });
+    return { comentarios: comentarios, texto: lineas.join('\n').trim() };
+  }
+  function pasaje(nombre) { return Story.has(nombre) ? partir(Story.get(nombre).text) : null; }
+
+  setup.textoSituacion = function (s) {
+    var p = pasaje(s.id);
+    return p && p.texto ? p.texto : s.texto;
+  };
+  setup.escenaDeSituacion = function (s) {
+    var p = pasaje(s.id);
+    if (p) for (var i = 0; i < p.comentarios.length; i++) {
+      var m = /escena:\s*(\S+)/.exec(p.comentarios[i]);
+      if (m) return m[1];
+    }
+    return 'pieza';
+  };
+  setup.textoOpcion = function (s, o) {
+    var p = pasaje(s.id + '/' + o.id);
+    if (!p || !p.texto) return { texto: o.texto, consecuencia: o.consecuencia || '' };
+    var lineas = p.texto.split('\n');
+    var cons = lineas.slice(1).join('\n').trim();
+    return { texto: lineas[0].trim() || o.texto, consecuencia: cons === SIN_CONSECUENCIA ? '' : cons };
+  };
+  setup.escena = function (id) {
+    var p = pasaje(id);
+    if (!p) return { id: id, titulo: id, imagen: '', musica: '', notas: '', texto: '' };
+    var campos = { titulo: '', imagen: '', musica: '', notas: '' }, resto = [], enCampos = true;
+    p.texto.split('\n').forEach(function (l) {
+      var m = enCampos && /^(título|titulo|imagen|musica|notas):\s*(.*)$/.exec(l.trim());
+      if (m) campos[m[1] === 'título' ? 'titulo' : m[1]] = m[2].trim();
+      else { if (l.trim()) enCampos = false; resto.push(l); }
+    });
+    campos.id = id; campos.texto = resto.join('\n').trim();
+    return campos;
+  };
+
+  /* ── Audio: tu música por escena (arte/musica/README.md) ───────── */
+  var sonando = null;
+  setup.sonar = function (esc) {
+    if (!esc.musica) { if (sonando) { try { SimpleAudio.tracks.get(sonando).fadeOut(); } catch (e) {} sonando = null; } return; }
+    if (sonando === esc.id) return;
+    try {
+      if (!SimpleAudio.tracks.has(esc.id)) SimpleAudio.tracks.add(esc.id, esc.musica);
+      if (sonando) SimpleAudio.tracks.get(sonando).fadeOut();
+      SimpleAudio.tracks.get(esc.id).loop(true).volume(0.7).play();
+      sonando = esc.id;
+    } catch (e) { console.warn('No se pudo reproducir', esc.musica, e); }
+  };
+
+  /* ── Partida: lo que se guarda es {semilla, jugadas, perfil}; el motor la reconstruye ─ */
+  setup.nueva = function (semilla) {
+    semilla = (semilla || '').trim() || ('denavi-' + Math.random().toString(36).slice(2, 8));
+    D.nueva(semilla);
+    State.variables.partida = D.guardable();
+    State.variables.cerrada = false;
+    State.temporary.plan = null;
+    return D.vista();
+  };
+  setup.sincronizar = function () {
+    var p = State.variables.partida;
+    if (!p) return null;
+    if (D.semilla() !== p.semilla || D.jugadasHechas() !== p.jugadas.length) {
+      D.cargar(p);
+      if (State.variables.cerrada) D.cerrar();
+    }
+    return D.vista();
+  };
+  setup.jugar = function (jugada) {
+    var v = D.jugar(jugada);
+    if (v.error) { UI.alert(v.error); return null; }
+    State.variables.partida = D.guardable();
+    State.variables.planPendiente = null;
+    return v;
+  };
+  setup.cerrar = function () {
+    D.cerrar(); State.variables.cerrada = true; return D.vista();
+  };
+
+  /* ── Dibujo ─────────────────────────────────────────────────────── */
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function wiki(tag, clase, markup) { var e = el(tag, clase); $(e).wiki(markup); return e; }
+
+  function barra(v) {
+    var n = Math.max(0, Math.min(10, Math.round(v.valor)));
+    var b = el('span', 'barra' + (n <= 3 ? ' rojo' : n <= 5 ? ' ambar' : ''));
+    for (var i = 0; i < 10; i++) b.appendChild(el('i', i < n ? 'on' : ''));
+    return b;
+  }
+  function pintarHud(out, v) {
+    var hud = el('div', 'hud');
+    var per = el('div', 'periodo');
+    per.appendChild(wiki('span', '', "Trimestre ''" + v.ronda + "'' · " + v.periodo + ' · ' + v.edad + ' años'));
+    var hitos = v.etapa.hitos.map(function (h) { return (h.logrado ? '✓ ' : '· ') + h.nombre; }).join(', ');
+    per.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "''" + (hitos ? ' (' + hitos + ')' : '')));
+    if (v.etapa.oficio && v.etapa.oficio.falta > 0) per.appendChild(el('span', '', 'Para ' + v.etapa.oficio.siguiente + ' falta oficio: ' + v.etapa.oficio.mejor.aptitud + ' ' + v.etapa.oficio.mejor.nivel + ' de ' + v.etapa.oficio.pide));
+    hud.appendChild(per);
+    v.vida.concat(v.carrera).forEach(function (x) {
+      var fila = el('div', 'var');
+      fila.appendChild(el('span', 'nombre', x.nombre));
+      fila.appendChild(barra(x));
+      fila.appendChild(el('span', 'valor', String(x.valor) + (x.impulso ? '+' : '')));
+      hud.appendChild(fila);
+    });
+    var c = el('div', 'cantidades');
+    c.appendChild(wiki('span', '', "''" + v.cantidades.pesosTexto + "''"));
+    c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
+    c.appendChild(wiki('span', '', "''" + v.cantidades.oyentes + "'' oyentes · ''" + v.cantidades.publicadas + "'' canciones publicadas · ''" + v.cantidades.terminadas + "'' terminadas"));
+    if (v.riesgo > 0) c.appendChild(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%'));
+    hud.appendChild(c);
+    out.appendChild(hud);
+  }
+  function pintarEscena(out, esc) {
+    var caja = el('div', 'escena');
+    if (esc.imagen) { var img = el('img'); img.src = esc.imagen; img.alt = esc.titulo; caja.appendChild(img); }
+    else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
+    var lado = el('div');
+    lado.appendChild(el('div', 'titulo', esc.titulo));
+    if (esc.texto) lado.appendChild(wiki('div', '', esc.texto));
+    caja.appendChild(lado);
+    out.appendChild(caja);
+    setup.sonar(esc);
+  }
+  function fichas(o, v) {
+    var f = el('div', 'fichas');
+    if (o.horas) f.appendChild(el('span', o.horas > v.horasLibres ? 'falta' : '', o.horas + ' h'));
+    if (o.pesosTexto) f.appendChild(el('span', o.pesos > v.cantidades.pesos ? 'falta' : '', o.pesosTexto));
+    if (o.ingresoTexto) f.appendChild(el('span', '', '+' + o.ingresoTexto));
+    if (o.costo) f.appendChild(el('span', '', 'cuesta ' + o.costo));
+    if (o.exito) f.appendChild(el('span', '', 'si sale: ' + o.exito));
+    if (o.fracaso) f.appendChild(el('span', '', 'si no: ' + o.fracaso));
+    if (o.diferido) f.appendChild(el('span', '', 'se sabe en ' + o.diferido));
+    if (o.habilidad) f.appendChild(el('span', '', 'oficio: ' + o.habilidad));
+    return f;
+  }
+  function jugadaActual(v, opcion, inversion) {
+    var j = { opcion: opcion, inversion: inversion || 0 };
+    if (State.variables.planPendiente) j.plan = State.variables.planPendiente;
+    if (v.desafio && State.temporary.respuesta != null) j.respuesta = State.temporary.respuesta;
+    if (v.tarea) j.tarea = !!State.temporary.tarea;
+    return j;
+  }
+  function pintarRonda(out, v) {
+    var s = v.situacion;
+    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
+    pintarHud(out, v);
+    if (s.persona) out.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
+    out.appendChild(wiki('div', 'situacion', setup.textoSituacion(s)));
+    if (v.desafio) {
+      var d = el('div', 'desafio');
+      d.appendChild(wiki('div', '', "''Desafío del trimestre'' (" + v.desafio.tema + ", nivel " + v.desafio.nivel + '; si aciertas: ' + v.desafio.bono + ')'));
+      d.appendChild(el('div', '', v.desafio.pregunta));
+      if (v.desafio.grilla && v.desafio.grilla.length) d.appendChild(el('pre', '', v.desafio.grilla.join('\n')));
+      v.desafio.opciones.forEach(function (op, i) {
+        var lab = el('label'); var r = el('input'); r.type = 'radio'; r.name = 'respuesta'; r.value = i;
+        r.addEventListener('change', function () { State.temporary.respuesta = i; });
+        lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + op)); d.appendChild(lab);
+      });
+      out.appendChild(d);
+    }
+    if (v.tarea) {
+      var t = el('label', 'tarea'); var cb = el('input'); cb.type = 'checkbox';
+      cb.addEventListener('change', function () { State.temporary.tarea = cb.checked; });
+      t.appendChild(cb); t.appendChild(document.createTextNode(' Tarea real de ' + v.tarea.habilidad + ': ' + v.tarea.texto + ' (marca si la hiciste)'));
+      out.appendChild(t);
+    }
+    var inv = 0;
+    var ul = el('ul', 'opciones');
+    s.opciones.forEach(function (o, i) {
+      var li = el('li', 'opcion');
+      li.appendChild(el('span', 'n', String(i + 1)));
+      var centro = el('div');
+      var txt = setup.textoOpcion(s, o);
+      centro.appendChild(wiki('div', '', txt.texto));
+      centro.appendChild(fichas(o, v));
+      if (o.mods && o.mods.length) centro.appendChild(el('div', 'mods', 'Modificadores: ' + o.mods.join(' · ')));
+      li.appendChild(centro);
+      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'sin dado' : o.prob + '%'));
+      $(li).ariaClick(function () {
+        var max = o.inversionMax || 0;
+        var puntos = Math.max(0, Math.min(max, inv));
+        if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
+      });
+      ul.appendChild(li);
+    });
+    var pausa = el('li', 'opcion pausa');
+    pausa.appendChild(el('span', 'n', '0'));
+    pausa.appendChild(el('div', '', s.pausa.texto));
+    pausa.appendChild(el('span', 'prob sin', 'sin dado'));
+    $(pausa).ariaClick(function () { if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    ul.appendChild(pausa);
+    var caja = el('div', 'inversion');
+    caja.appendChild(document.createTextNode('Inversión personal en la opción que elijas: '));
+    var num = el('input'); num.type = 'number'; num.min = 0; num.value = 0;
+    num.addEventListener('input', function () { inv = parseInt(num.value, 10) || 0; });
+    caja.appendChild(num);
+    caja.appendChild(document.createTextNode(' puntos (' + v.situacion.pesosPorPunto + ' y ' + v.situacion.porPunto + ' por punto; cada opción tiene su máximo)'));
+    out.appendChild(caja);
+    out.appendChild(ul);
+    if (v.pendientes.length) {
+      var pend = el('div', 'pendientes');
+      pend.appendChild(document.createTextNode('Esperando respuesta: ' + v.pendientes.map(function (p) { return p.texto + ' (' + p.cuando + ')'; }).join(' · ')));
+      out.appendChild(pend);
+    }
+    var nav = el('p');
+    nav.appendChild(wiki('span', '', '[[Cambiar mi semana|Semana]]' + (State.variables.planPendiente ? ' (hay un plan nuevo listo para este trimestre)' : '')));
+    out.appendChild(nav);
+    document.addEventListener('keydown', function teclas(ev) {
+      if (!document.body.contains(ul)) { document.removeEventListener('keydown', teclas); return; }
+      if (ev.target.tagName === 'INPUT') return;
+      var n = parseInt(ev.key, 10);
+      if (ev.key === '0') $(pausa).trigger('click');
+      else if (n >= 1 && n <= s.opciones.length) $(ul.children[n - 1]).trigger('click');
+    });
+  }
+  function pintarResultado(out, v) {
+    var caja = el('div', 'resultado');
+    v.tiradas.forEach(function (t) {
+      var p = el('p', 'tirada');
+      var que = t.tipo === 'opcion' ? 'Tu tirada' : t.tipo === 'renovacion' ? 'Renovación' : 'Riesgo';
+      p.appendChild(document.createTextNode(que + ': d100 = '));
+      p.appendChild(el('b', '', String(t.dado)));
+      p.appendChild(document.createTextNode(' contra ' + t.umbral + ' → '));
+      p.appendChild(el('span', /exito/.test(t.resultado) ? 'ok' : /fracaso/.test(t.resultado) ? 'mal' : '', String(t.resultado).replace('_', ' ')));
+      caja.appendChild(p);
+    });
+    if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Sin dado este trimestre.'));
+    if (v.cambios.length) {
+      var c = el('div', 'cambios');
+      v.cambios.forEach(function (x) {
+        var d = x.despues - x.antes;
+        c.appendChild(el('span', d > 0 ? 'sube' : d < 0 ? 'baja' : '', (D.nombresVariables[x.variable] || x.variable) + ' ' + x.antes + '→' + x.despues + ' (' + x.causa + ')'));
+      });
+      caja.appendChild(c);
+    }
+    var ul = el('ul', 'eventos');
+    v.eventos.forEach(function (e) {
+      var li = el('li');
+      li.appendChild(el('span', 'tipo', e.tipo));
+      li.appendChild(wiki('span', '', D.conTuEquipo(e.texto)));
+      ul.appendChild(li);
+    });
+    caja.appendChild(ul);
+    out.appendChild(caja);
+    out.appendChild(wiki('p', '', v.fin ? '[[Ver cómo termina|Fin]]' : '[[Siguiente trimestre|Ronda]]'));
+  }
+  function pintarSemana(out, v) {
+    var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
+    var caja = el('div', 'plan');
+    var proy = el('div', 'proyeccion');
+    function refrescar() { proy.innerHTML = ''; D.proyectar(plan).forEach(function (l) { proy.appendChild(el('div', '', l)); }); }
+    function numero(valor, cambiar) {
+      var i = el('input'); i.type = 'number'; i.min = 0; i.step = 1; i.value = valor || 0;
+      i.addEventListener('input', function () { cambiar(Math.max(0, parseFloat(i.value) || 0)); refrescar(); });
+      return i;
+    }
+    var tabla = el('table');
+    function fila(nombre, control, nota) {
+      var tr = el('tr'); tr.appendChild(el('td', '', nombre)); var td = el('td'); td.appendChild(control); tr.appendChild(td); tr.appendChild(el('td', 'nota', nota || '')); tabla.appendChild(tr);
+    }
+    D.HABILIDADES.forEach(function (h) {
+      var cont = el('span');
+      cont.appendChild(numero(plan.practica[h], function (x) { plan.practica[h] = x; }));
+      var sel = el('select');
+      D.MODOS.forEach(function (m) { var o = el('option', '', m); o.value = m; if ((plan.modos[h] || 'pinta') === m) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener('change', function () { plan.modos[h] = sel.value; refrescar(); });
+      cont.appendChild(document.createTextNode(' h/semana, aprendiendo ')); cont.appendChild(sel);
+      fila('Practicar ' + h, cont, 'nivel ' + D.dec(v.habilidades[h]));
+    });
+    fila('Producir', numero(plan.produccion, function (x) { plan.produccion = x; }), 'horas a la semana en tus canciones');
+    fila('Difundir', numero(plan.difusion, function (x) { plan.difusion = x; }), 'redes, contactos, mandar música');
+    fila('Vínculos', numero(plan.vinculos, function (x) { plan.vinculos = x; }), 'horas para tu gente');
+    fila('Escuchar con atención', numero(plan.escucha.horas, function (x) { plan.escucha.horas = x; }), 'horas a la semana');
+    fila('Publicar', numero(plan.publicar, function (x) { plan.publicar = x; }), 'canciones terminadas que subes este trimestre (tienes ' + v.cantidades.terminadas + ')');
+    var jor = el('select');
+    ['completa', 'media', 'renuncia'].forEach(function (j) { var o = el('option', '', j); o.value = j; if (plan.jornada === j) o.selected = true; jor.appendChild(o); });
+    jor.addEventListener('change', function () { plan.jornada = jor.value; refrescar(); });
+    fila('Jornada del trabajo', jor, 'completa, media o renunciar');
+    var habs = el('span');
+    D.HABITOS.forEach(function (h) {
+      var lab = el('label'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = plan.habitos.indexOf(h) >= 0;
+      cb.addEventListener('change', function () { plan.habitos = cb.checked ? plan.habitos.concat([h]) : plan.habitos.filter(function (x) { return x !== h; }); refrescar(); });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + h + '  ')); habs.appendChild(lab);
+    });
+    fila('Hábitos que cuidas', habs, '');
+    caja.appendChild(tabla);
+    caja.appendChild(proy);
+    refrescar();
+    var guardar = el('button', 'sc', 'Guardar este plan para el trimestre');
+    guardar.addEventListener('click', function () { State.variables.planPendiente = clone(plan); Engine.play('Ronda'); });
+    caja.appendChild(guardar);
+    caja.appendChild(document.createTextNode(' '));
+    caja.appendChild(wiki('span', '', '[[Volver sin cambiar|Ronda]]'));
+    out.appendChild(caja);
+  }
+  function pintarFin(out, v) {
+    var caja = el('div', 'fin');
+    pintarEscena(out, setup.escena('pieza'));
+    if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
+    caja.appendChild(el('p', 'nota', 'Semilla: ' + D.semilla() + ' · ' + v.jugadas + ' trimestres jugados. Con la misma semilla y las mismas decisiones, la partida se repite igual.'));
+    caja.appendChild(wiki('p', '', '[[Empezar otra vida|Inicio]]'));
+    out.appendChild(caja);
+  }
+
+  Macro.add('denavi', {
+    handler: function () {
+      var que = this.args[0];
+      var out = this.output;
+      var v = setup.sincronizar();
+      if (!v) { $(out).wiki('No hay partida. [[Volver al inicio|Inicio]]'); return; }
+      if (que === 'ronda') { if (v.fin) Engine.play('Fin'); else pintarRonda(out, v); }
+      else if (que === 'resultado') pintarResultado(out, v);
+      else if (que === 'semana') pintarSemana(out, v);
+      else if (que === 'fin') { if (!v.fin) v = setup.cerrar(); pintarFin(out, v); }
+      else if (que === 'hud') pintarHud(out, v);
+      else return this.error('No sé dibujar "' + que + '".');
+    },
+  });
+
+  setup.html = { version: D.version };
+})();
+
+:: StoryCaption
+<<if $partida>><span class="semilla">Semilla: <<= $partida.semilla>> · <<= $partida.jugadas.length>> trimestres</span><</if>>
+
+:: Inicio
+<<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
+<div class="escena"><<if _esc.imagen>><img @src="_esc.imagen" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
+!Denavi: Life
+Diez años, trimestre a trimestre, para intentar vivir de la música sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
+
+Semilla (una palabra cualquiera; con la misma semilla, el mismo mundo): <<textbox "_semilla" "denavi">>
+
+<<link "Empezar una vida">><<run setup.nueva(State.temporary.semilla)>><<goto "Ronda">><</link>>
+<<if $partida>> · [[Seguir la partida que venía|Ronda]]<</if>>
+</div></div>
+
+<span class="nota">Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] */ los pasajes ''Situaciones'' y ''Escenas'' (abiertos solo en el editor). Guardar y cargar: menú de la izquierda.</span>
+
+:: Ronda
+<<denavi "ronda">>
+
+:: Resultado
+!!Qué pasó
+<<denavi "resultado">>
+
+:: Semana
+!!Tu semana
+Cuántas horas le das a cada cosa y cómo. Lo que cambies aquí rige desde este trimestre; abajo ves lo que el plan haría.
+<<denavi "semana">>
+
+:: Fin
+<<denavi "fin">>
