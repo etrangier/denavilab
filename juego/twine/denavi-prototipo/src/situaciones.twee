@@ -20,6 +20,18 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[agotamiento]]
 * [[mentoria]]
 
+''Situaciones por etapa, fase 2 (DISENO_PUBLICO.md §13c). Personas ficticias; montos de juego sin_verificar.'' (etapas.json)
+* [[hugo_caja]]
+* [[comentario_lejano]]
+* [[vecino_ruido]]
+* [[nota_medio]]
+* [[francisca_arreglo]]
+* [[rodrigo_mezcla]]
+* [[matias_festival_cerveza]]
+* [[carolina_estreno]]
+* [[hugo_cierra]]
+* [[valentina_podcast]]
+
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
 * [[amigo_letra]]
@@ -581,6 +593,346 @@ Todavía te sientes aprendiz
 
 /* [[mentoria]] */
 
+:: hugo_caja [situacion etapas]
+/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: pieza */
+Pasas por la tienda y Hugo te muestra una caja que llegó de una casa que vaciaron. "Llévatela por $15.000. Ni yo sé qué hay adentro."
+
+/* opciones: [[hugo_caja/comprar]] [[hugo_caja/revisar]] [[hugo_caja/mitad]] [[hugo_caja/no]] · [[Situaciones]] */
+
+:: hugo_caja/comprar [opcion]
+Le compras la caja sin mirar
+/* 70% de éxito, 4 h, $15.000, oficio: produccion */
+Veinte discos, la mitad rayados. En dos hay algo que vas a samplear por años.
+
+/* [[hugo_caja]] */
+
+:: hugo_caja/revisar [opcion]
+Le pides una tarde para revisarla ahí mismo
+/* 60% de éxito, 6 h, oficio: teoria */
+Te quedas hasta que cierra, escuchando con él. Te llevas cinco y una conversación larga.
+
+/* [[hugo_caja]] */
+
+:: hugo_caja/mitad [opcion]
+Le ofreces la mitad
+/* 45% de éxito, $8.000, sin oficio */
+Si acepta, te la llevas por ocho. Si no, igual te la llevas: la diferencia se la debes, y él lo recuerda.
+
+/* [[hugo_caja]] */
+
+:: hugo_caja/no [opcion]
+Le dices que ahora no
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_caja]] */
+
+:: comentario_lejano [situacion etapas]
+/* Alguien de otro país, escuchó tu maqueta en internet · escena: pieza */
+Tu maqueta tiene un comentario de alguien que escribe desde otro país: le gustó el bajo, dice que el final se corta. Es la primera persona que no conoces que opina de lo tuyo.
+
+/* opciones: [[comentario_lejano/responder]] [[comentario_lejano/arreglar]] [[comentario_lejano/mostrar]] [[comentario_lejano/cerrar]] · [[Situaciones]] */
+
+:: comentario_lejano/responder [opcion]
+Le respondes y le preguntas qué más escucharía
+/* 75% de éxito, 1 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[comentario_lejano]] */
+
+:: comentario_lejano/arreglar [opcion]
+Vuelves al tema y arreglas el final
+/* 60% de éxito, 6 h, oficio: produccion */
+Le mandas la versión nueva. Te responde con un solo signo de exclamación.
+
+/* [[comentario_lejano]] */
+
+:: comentario_lejano/mostrar [opcion]
+Compartes el comentario con tu gente
+/* 80% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[comentario_lejano]] */
+
+:: comentario_lejano/cerrar [opcion]
+Lo lees dos veces y cierras la pestaña
+/* 95% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[comentario_lejano]] */
+
+:: vecino_ruido [situacion etapas]
+/* Don Luis, tu vecino de al lado · escena: pieza */
+Golpean la pared a las once de la noche. Al otro día tu vecino te para en la escalera: "Compadre, el bajo se siente en toda la casa."
+
+/* opciones: [[vecino_ruido/audifonos]] [[vecino_ruido/horario]] [[vecino_ruido/aislar]] [[vecino_ruido/seguir]] · [[Situaciones]] */
+
+:: vecino_ruido/audifonos [opcion]
+Le prometes trabajar con audífonos de noche
+/* 80% de éxito, sin oficio */
+Cumples. Mezclar con audífonos engaña en los graves; lo aprendes a la mala.
+
+/* [[vecino_ruido]] */
+
+:: vecino_ruido/horario [opcion]
+Cambias tu horario: música temprano, dormir de noche
+/* 65% de éxito, sin oficio */
+Las primeras semanas cuestan. Después descubres que a las siete de la mañana se te ocurren cosas.
+
+/* [[vecino_ruido]] */
+
+:: vecino_ruido/aislar [opcion]
+Compras paneles y una alfombra para la pieza
+/* 70% de éxito, 6 h, $60.000, oficio: mezcla */
+La pieza suena más seca y tus mezclas, más claras. El vecino te saluda otra vez.
+
+/* [[vecino_ruido]] */
+
+:: vecino_ruido/seguir [opcion]
+Sigues igual; es tu casa
+/* 50% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[vecino_ruido]] */
+
+:: nota_medio [situacion etapas]
+/* Valentina Oyarzo, periodista de un medio digital de la región · escena: pieza */
+Te escribe Valentina: está armando una nota sobre música nueva en el sur y quiere entrevistarte. "Veinte minutos por videollamada, y me mandas dos fotos."
+
+/* opciones: [[nota_medio/preparar]] [[nota_medio/improvisar]] [[nota_medio/escrita]] [[nota_medio/no]] · [[Situaciones]] */
+
+:: nota_medio/preparar [opcion]
+Aceptas y preparas qué decir
+/* 70% de éxito, 3 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[nota_medio]] */
+
+:: nota_medio/improvisar [opcion]
+Aceptas y hablas como te salga
+/* 50% de éxito, 1 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[nota_medio]] */
+
+:: nota_medio/escrita [opcion]
+Le pides mandar las respuestas por escrito
+/* 65% de éxito, 3 h, oficio: letras */
+(sin consecuencia escrita todavía)
+
+/* [[nota_medio]] */
+
+:: nota_medio/no [opcion]
+Le dices que todavía no tienes nada que mostrar
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[nota_medio]] */
+
+:: francisca_arreglo [situacion etapas]
+/* Francisca Soto, soprano de un coro de la ciudad · escena: pieza */
+Francisca te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. "Tenemos seis semanas y cero presupuesto, pero el teatro se llena."
+
+/* opciones: [[francisca_arreglo/arreglo]] [[francisca_arreglo/base]] [[francisca_arreglo/cobrar]] [[francisca_arreglo/no]] · [[Situaciones]] */
+
+:: francisca_arreglo/arreglo [opcion]
+Escribes el arreglo y vas a los ensayos
+/* 60% de éxito, 16 h, oficio: teoria */
+Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande.
+
+/* [[francisca_arreglo]] */
+
+:: francisca_arreglo/base [opcion]
+Solo haces la base y se la mandas
+/* 70% de éxito, 8 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[francisca_arreglo]] */
+
+:: francisca_arreglo/cobrar [opcion]
+Le dices que sí, pero pagado
+/* 40% de éxito, 12 h, sin oficio */
+El coro junta la plata entre todos. Francisca no te lo dice, pero le costó pedirla.
+
+/* [[francisca_arreglo]] */
+
+:: francisca_arreglo/no [opcion]
+No alcanzas; se lo dices con tiempo
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[francisca_arreglo]] */
+
+:: rodrigo_mezcla [situacion etapas]
+/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: pieza */
+Rodrigo te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. "Trae las pistas sueltas. Yo pongo los monitores, tú el café."
+
+/* opciones: [[rodrigo_mezcla/ir]] [[rodrigo_mezcla/publicar]] [[rodrigo_mezcla/pagar]] [[rodrigo_mezcla/otro_dia]] · [[Situaciones]] */
+
+:: rodrigo_mezcla/ir [opcion]
+Vas con las pistas y aprendes mirando
+/* 70% de éxito, 8 h, oficio: mezcla */
+El tema suena distinto en sus monitores: aprendes dónde estaban tus graves de más.
+
+/* [[rodrigo_mezcla]] */
+
+:: rodrigo_mezcla/publicar [opcion]
+Mezclan y lo publicas esa misma semana
+/* 55% de éxito, 10 h, oficio: mezcla */
+(sin consecuencia escrita todavía)
+
+/* [[rodrigo_mezcla]] */
+
+:: rodrigo_mezcla/pagar [opcion]
+Le pides que lo mezcle él y le pagas
+/* 75% de éxito, 2 h, $50.000, sin oficio */
+Queda bien. Pero no sabes qué hizo, y la próxima vez vas a tener que pagar de nuevo.
+
+/* [[rodrigo_mezcla]] */
+
+:: rodrigo_mezcla/otro_dia [opcion]
+Le dices que otro día
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[rodrigo_mezcla]] */
+
+:: matias_festival_cerveza [situacion etapas]
+/* Matías Cárcamo, amigo con una cervecería en Porvenir · escena: pieza */
+Matías organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: "Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad."
+
+/* opciones: [[matias_festival_cerveza/set]] [[matias_festival_cerveza/corto]] [[matias_festival_cerveza/dj]] [[matias_festival_cerveza/no]] · [[Situaciones]] */
+
+:: matias_festival_cerveza/set [opcion]
+Preparas un set de una hora
+/* 55% de éxito, 14 h, oficio: directo */
+Viento, frío y gente bailando con parka. Una hora que se te pasa en diez minutos.
+
+/* [[matias_festival_cerveza]] */
+
+:: matias_festival_cerveza/corto [opcion]
+Tocas media hora, lo que ya tienes firme
+/* 70% de éxito, 8 h, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[matias_festival_cerveza]] */
+
+:: matias_festival_cerveza/dj [opcion]
+Vas de DJ con tus temas y los de otros
+/* 75% de éxito, 6 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[matias_festival_cerveza]] */
+
+:: matias_festival_cerveza/no [opcion]
+Le dices que en vivo todavía no
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[matias_festival_cerveza]] */
+
+:: carolina_estreno [situacion etapas]
+/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: pieza */
+El documental con tu música se estrena en un festival en Valdivia. Carolina te invita a tocar la banda sonora en vivo después de la función. "Te pagan el pasaje; el resto lo vemos."
+
+/* opciones: [[carolina_estreno/en_vivo]] [[carolina_estreno/grabado]] [[carolina_estreno/video]] [[carolina_estreno/no]] · [[Situaciones]] */
+
+:: carolina_estreno/en_vivo [opcion]
+Viajas y tocas en vivo
+/* 55% de éxito, 20 h, $40.000, oficio: directo */
+La sala a oscuras, la pantalla arriba y tú abajo. Cuando prenden la luz, hay gente que se queda.
+
+/* [[carolina_estreno]] */
+
+:: carolina_estreno/grabado [opcion]
+Vas, pero la música va grabada; tú presentas
+/* 75% de éxito, 10 h, $40.000, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_estreno]] */
+
+:: carolina_estreno/video [opcion]
+No viajas; mandas un video para la sala
+/* 70% de éxito, 6 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_estreno]] */
+
+:: carolina_estreno/no [opcion]
+No puedes viajar ahora
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_estreno]] */
+
+:: hugo_cierra [situacion etapas]
+/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: pieza */
+Hugo cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. "Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras."
+
+/* opciones: [[hugo_cierra/comprar]] [[hugo_cierra/sesion]] [[hugo_cierra/ayudar]] [[hugo_cierra/no]] · [[Situaciones]] */
+
+:: hugo_cierra/comprar [opcion]
+Le compras una selección a precio justo
+/* 75% de éxito, 6 h, $80.000, oficio: teoria */
+Te vas con tres cajas y la sensación de haber pagado por algo más que discos.
+
+/* [[hugo_cierra]] */
+
+:: hugo_cierra/sesion [opcion]
+Le propones una última sesión abierta en la tienda, con tus temas y sus discos
+/* 55% de éxito, 12 h, oficio: directo */
+La tienda llena por primera vez en años. Hugo vende más esa noche que en el mes.
+
+/* [[hugo_cierra]] */
+
+:: hugo_cierra/ayudar [opcion]
+Lo ayudas a embalar y te llevas lo que él te regale
+/* 80% de éxito, 10 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_cierra]] */
+
+:: hugo_cierra/no [opcion]
+No alcanzas a ir
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_cierra]] */
+
+:: valentina_podcast [situacion etapas]
+/* Valentina Oyarzo, periodista de un medio digital de la región · escena: pieza */
+Valentina arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. "Sale en todas las plataformas; no paga, pero se escucha."
+
+/* opciones: [[valentina_podcast/ir]] [[valentina_podcast/estrenar]] [[valentina_podcast/musica]] [[valentina_podcast/no]] · [[Situaciones]] */
+
+:: valentina_podcast/ir [opcion]
+Vas y preparas qué temas poner y qué historia contar
+/* 70% de éxito, 4 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_podcast]] */
+
+:: valentina_podcast/estrenar [opcion]
+Vas y llevas un tema nuevo para estrenarlo ahí
+/* 55% de éxito, 10 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_podcast]] */
+
+:: valentina_podcast/musica [opcion]
+Le propones hacer la música del pódcast, pagada
+/* 45% de éxito, 8 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_podcast]] */
+
+:: valentina_podcast/no [opcion]
+No te tinca hablar una hora; le dices que no
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_podcast]] */
+
 :: acreditacion [situacion provisional]
 /* Paula Henríquez, tu jefa · escena: pieza */
 Se viene un cierre pesado y te pide sacar todo lo pendiente antes de fin de mes. Justo querías terminar la mezcla de un tema.
@@ -820,7 +1172,7 @@ Lo postergas: ahora no tienes cabeza
 /* [[clases_teclado]] */
 
 :: carrete [situacion provisional]
-/* Rodrigo Vera, amigo de Porvenir · escena: pieza */
+/* Nicolás Mansilla, amigo de Porvenir · escena: pieza */
 Te invita a un asado el viernes. Tenías planeado cerrar la mezcla de un tema ese fin de semana.
 
 /* opciones: [[carrete/ir_temprano]] [[carrete/quedarse_tema]] [[carrete/invitarlo]] [[carrete/ir_tarde]] · [[Situaciones]] */

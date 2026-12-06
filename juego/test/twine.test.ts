@@ -38,7 +38,7 @@ describe('twee', () => {
     expect(s.texto).not.toContain('/*');
     expect(s.escena).toBe('pieza');
     const pasajes = leerTwee(twee).filter((p) => p.etiquetas.includes('opcion'));
-    expect(pasajes.length).toBe(116);
+    expect(pasajes.length).toBe(156);
     const esc = leerEscena(leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/escenas.twee'), 'utf8')).find((p) => p.nombre === 'pieza')!.texto);
     expect(esc.campos.imagen).toBe('arte/previsualizacion/img/pieza-sentado.gif');
     const juego = leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/juego.twee'), 'utf8'));

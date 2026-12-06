@@ -220,7 +220,15 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     var p = State.variables.partida;
     if (!p) return null;
     if (D.semilla() !== p.semilla || D.jugadasHechas() !== p.jugadas.length) {
-      D.cargar(p);
+      try {
+        D.cargar(p);
+      } catch (e) {
+        /* Una partida guardada con otra versión del juego (otro catálogo) ya no se puede rehacer igual. */
+        State.variables.partida = null; State.variables.cerrada = false; State.variables.planPendiente = null;
+        UI.alert('Esa historia se guardó con otra versión del juego y ya no se puede seguir. Empieza una vida nueva.');
+        Engine.play('Inicio');
+        return null;
+      }
       if (State.variables.cerrada) D.cerrar();
     }
     return D.vista();

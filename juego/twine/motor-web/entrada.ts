@@ -15,6 +15,7 @@ import conPlataJson from '../../config/perfiles/arquetipos/con_plata.json' with 
 import volverJson from '../../config/perfiles/arquetipos/volver.json' with { type: 'json' };
 import provisionalJson from '../../datos/situaciones/provisional.json' with { type: 'json' };
 import escaleraJson from '../../datos/situaciones/escalera.json' with { type: 'json' };
+import etapasJson from '../../datos/situaciones/etapas.json' with { type: 'json' };
 import redesJson from '../../datos/redes.json' with { type: 'json' };
 import rubinJson from '../../datos/crear/rubin.json' with { type: 'json' };
 import mazoJson from '../../datos/crear/mazo.json' with { type: 'json' };
@@ -50,7 +51,7 @@ function unirCatalogos(cs: Catalogo[]): Catalogo {
 
 const mundo: Mundo = {
   reglas: zReglas.parse(reglasJson),
-  catalogo: unirCatalogos([zCatalogo.parse(provisionalJson), zCatalogo.parse(escaleraJson)]),
+  catalogo: unirCatalogos([zCatalogo.parse(provisionalJson), zCatalogo.parse(escaleraJson), zCatalogo.parse(etapasJson)]),
   redes: zRedes.parse(redesJson),
   rubin: zRubin.parse(rubinJson).areas,
   mazo: zMazo.parse(mazoJson).cartas,

@@ -6,7 +6,7 @@ import type { Mundo } from './tipos.ts';
 const raiz = new URL('../', import.meta.url);
 
 // La base de Maquetas y la escalera por etapas (DISENO_ESCALERA.md §3).
-const CATALOGOS = ['provisional.json', 'escalera.json'];
+const CATALOGOS = ['provisional.json', 'escalera.json', 'etapas.json'];
 
 export function unirCatalogos(cs: Catalogo[]): Catalogo {
   const situaciones = cs.flatMap((c) => c.situaciones);

@@ -1,0 +1,776 @@
+{
+  "nombre": "Situaciones por etapa, fase 2 (DISENO_PUBLICO.md §13c). Personas ficticias; montos de juego sin_verificar.",
+  "ficticio": true,
+  "provisional": false,
+  "situaciones": [
+    {
+      "id": "hugo_caja",
+      "persona": {
+        "nombre": "Hugo Ampuero",
+        "rol": "dueño de una tienda de discos usados en Punta Arenas",
+        "id": "hugo"
+      },
+      "texto": "Pasas por la tienda y Hugo te muestra una caja que llegó de una casa que vaciaron. \"Llévatela por $15.000. Ni yo sé qué hay adentro.\"",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "opciones": [
+        {
+          "id": "comprar",
+          "texto": "Le compras la caja sin mirar",
+          "prob": 70,
+          "habilidad": "produccion",
+          "costoPesos": 15000,
+          "horas": 4,
+          "exito": {
+            "contactos": 1
+          },
+          "consecuencia": "Veinte discos, la mitad rayados. En dos hay algo que vas a samplear por años.",
+          "fracaso": {}
+        },
+        {
+          "id": "revisar",
+          "texto": "Le pides una tarde para revisarla ahí mismo",
+          "prob": 60,
+          "habilidad": "teoria",
+          "horas": 6,
+          "exito": {
+            "contactos": 1,
+            "vinculos": 1
+          },
+          "consecuencia": "Te quedas hasta que cierra, escuchando con él. Te llevas cinco y una conversación larga.",
+          "fracaso": {}
+        },
+        {
+          "id": "mitad",
+          "texto": "Le ofreces la mitad",
+          "prob": 45,
+          "habilidad": null,
+          "costoPesos": 8000,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "consecuencia": "Si acepta, te la llevas por ocho. Si no, igual te la llevas: la diferencia se la debes, y él lo recuerda.",
+          "exito": {}
+        },
+        {
+          "id": "no",
+          "texto": "Le dices que ahora no",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "comentario_lejano",
+      "persona": {
+        "nombre": "Alguien de otro país",
+        "rol": "escuchó tu maqueta en internet",
+        "institucion": true
+      },
+      "texto": "Tu maqueta tiene un comentario de alguien que escribe desde otro país: le gustó el bajo, dice que el final se corta. Es la primera persona que no conoces que opina de lo tuyo.",
+      "etapaMin": 0,
+      "etapaMax": 0,
+      "opciones": [
+        {
+          "id": "responder",
+          "texto": "Le respondes y le preguntas qué más escucharía",
+          "prob": 75,
+          "habilidad": "difusion",
+          "horas": 1,
+          "exito": {
+            "credibilidad": 1
+          },
+          "hitos": {
+            "alElegir": [
+              "critica_externa"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 3
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "arreglar",
+          "texto": "Vuelves al tema y arreglas el final",
+          "prob": 60,
+          "habilidad": "produccion",
+          "horas": 6,
+          "exito": {
+            "credibilidad": 1
+          },
+          "hitos": {
+            "alElegir": [
+              "critica_externa"
+            ]
+          },
+          "consecuencia": "Le mandas la versión nueva. Te responde con un solo signo de exclamación.",
+          "fracaso": {}
+        },
+        {
+          "id": "mostrar",
+          "texto": "Compartes el comentario con tu gente",
+          "prob": 80,
+          "habilidad": null,
+          "exito": {
+            "vinculos": 1
+          },
+          "hitos": {
+            "alElegir": [
+              "critica_externa"
+            ]
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "cerrar",
+          "texto": "Lo lees dos veces y cierras la pestaña",
+          "prob": 95,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {}
+        }
+      ]
+    },
+    {
+      "id": "vecino_ruido",
+      "persona": {
+        "nombre": "Don Luis",
+        "rol": "tu vecino de al lado",
+        "institucion": true
+      },
+      "texto": "Golpean la pared a las once de la noche. Al otro día tu vecino te para en la escalera: \"Compadre, el bajo se siente en toda la casa.\"",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        {
+          "id": "audifonos",
+          "texto": "Le prometes trabajar con audífonos de noche",
+          "prob": 80,
+          "habilidad": null,
+          "exito": {
+            "vinculos": 1
+          },
+          "consecuencia": "Cumples. Mezclar con audífonos engaña en los graves; lo aprendes a la mala.",
+          "fracaso": {}
+        },
+        {
+          "id": "horario",
+          "texto": "Cambias tu horario: música temprano, dormir de noche",
+          "prob": 65,
+          "habilidad": null,
+          "exito": {
+            "salud": 1
+          },
+          "consecuencia": "Las primeras semanas cuestan. Después descubres que a las siete de la mañana se te ocurren cosas.",
+          "fracaso": {}
+        },
+        {
+          "id": "aislar",
+          "texto": "Compras paneles y una alfombra para la pieza",
+          "prob": 70,
+          "habilidad": "mezcla",
+          "costoPesos": 60000,
+          "horas": 6,
+          "exito": {
+            "credibilidad": 1
+          },
+          "consecuencia": "La pieza suena más seca y tus mezclas, más claras. El vecino te saluda otra vez.",
+          "fracaso": {}
+        },
+        {
+          "id": "seguir",
+          "texto": "Sigues igual; es tu casa",
+          "prob": 50,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1,
+            "salud": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "nota_medio",
+      "persona": {
+        "nombre": "Valentina Oyarzo",
+        "rol": "periodista de un medio digital de la región",
+        "id": "valentina"
+      },
+      "texto": "Te escribe Valentina: está armando una nota sobre música nueva en el sur y quiere entrevistarte. \"Veinte minutos por videollamada, y me mandas dos fotos.\"",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "condiciones": [
+        {
+          "variable": "reputacion",
+          "min": 1
+        }
+      ],
+      "opciones": [
+        {
+          "id": "preparar",
+          "texto": "Aceptas y preparas qué decir",
+          "prob": 70,
+          "habilidad": "difusion",
+          "horas": 3,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 20
+          }
+        },
+        {
+          "id": "improvisar",
+          "texto": "Aceptas y hablas como te salga",
+          "prob": 50,
+          "habilidad": "difusion",
+          "horas": 1,
+          "exito": {
+            "reputacion": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 15
+          }
+        },
+        {
+          "id": "escrita",
+          "texto": "Le pides mandar las respuestas por escrito",
+          "prob": 65,
+          "habilidad": "letras",
+          "horas": 3,
+          "exito": {
+            "reputacion": 1
+          },
+          "hitos": {
+            "exito": [
+              "nota_en_medio"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 10
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "Le dices que todavía no tienes nada que mostrar",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "contactos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "francisca_arreglo",
+      "persona": {
+        "nombre": "Francisca Soto",
+        "rol": "soprano de un coro de la ciudad",
+        "id": "francisca"
+      },
+      "texto": "Francisca te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. \"Tenemos seis semanas y cero presupuesto, pero el teatro se llena.\"",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "condiciones": [
+        {
+          "persona": "francisca",
+          "min": 3
+        }
+      ],
+      "opciones": [
+        {
+          "id": "arreglo",
+          "texto": "Escribes el arreglo y vas a los ensayos",
+          "prob": 60,
+          "habilidad": "teoria",
+          "horas": 16,
+          "versatil": true,
+          "exito": {
+            "reputacion": 1,
+            "vinculos": 1
+          },
+          "exitoGrande": {
+            "contactos": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          },
+          "cantidades": {
+            "oyentes": 30
+          },
+          "consecuencia": "Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande."
+        },
+        {
+          "id": "base",
+          "texto": "Solo haces la base y se la mandas",
+          "prob": 70,
+          "habilidad": "produccion",
+          "horas": 8,
+          "versatil": true,
+          "exito": {
+            "vinculos": 1
+          },
+          "cantidades": {
+            "oyentes": 10
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "cobrar",
+          "texto": "Le dices que sí, pero pagado",
+          "prob": 40,
+          "habilidad": null,
+          "horas": 12,
+          "ingreso": 80000,
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          },
+          "consecuencia": "El coro junta la plata entre todos. Francisca no te lo dice, pero le costó pedirla."
+        },
+        {
+          "id": "no",
+          "texto": "No alcanzas; se lo dices con tiempo",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "rodrigo_mezcla",
+      "persona": {
+        "nombre": "Rodrigo Vera",
+        "rol": "productor con estudio en Punta Arenas",
+        "id": "rodrigo"
+      },
+      "texto": "Rodrigo te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. \"Trae las pistas sueltas. Yo pongo los monitores, tú el café.\"",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "condiciones": [
+        {
+          "persona": "rodrigo",
+          "min": 4
+        }
+      ],
+      "opciones": [
+        {
+          "id": "ir",
+          "texto": "Vas con las pistas y aprendes mirando",
+          "prob": 70,
+          "habilidad": "mezcla",
+          "horas": 8,
+          "exito": {
+            "credibilidad": 1,
+            "vinculos": 1
+          },
+          "exitoGrande": {
+            "contactos": 1
+          },
+          "consecuencia": "El tema suena distinto en sus monitores: aprendes dónde estaban tus graves de más.",
+          "fracaso": {}
+        },
+        {
+          "id": "publicar",
+          "texto": "Mezclan y lo publicas esa misma semana",
+          "prob": 55,
+          "habilidad": "mezcla",
+          "horas": 10,
+          "exito": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "cantidades": {
+            "cancionesPublicadas": 1,
+            "oyentes": 15
+          },
+          "hitos": {
+            "exito": [
+              "primer_tema_publicado"
+            ]
+          }
+        },
+        {
+          "id": "pagar",
+          "texto": "Le pides que lo mezcle él y le pagas",
+          "prob": 75,
+          "habilidad": null,
+          "costoPesos": 50000,
+          "horas": 2,
+          "exito": {
+            "credibilidad": 1
+          },
+          "consecuencia": "Queda bien. Pero no sabes qué hizo, y la próxima vez vas a tener que pagar de nuevo.",
+          "fracaso": {}
+        },
+        {
+          "id": "otro_dia",
+          "texto": "Le dices que otro día",
+          "prob": 85,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "matias_festival_cerveza",
+      "persona": {
+        "nombre": "Matías Cárcamo",
+        "rol": "amigo con una cervecería en Porvenir",
+        "id": "matias"
+      },
+      "texto": "Matías organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: \"Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.\"",
+      "etapaMin": 1,
+      "etapaMax": 2,
+      "opciones": [
+        {
+          "id": "set",
+          "texto": "Preparas un set de una hora",
+          "prob": 55,
+          "habilidad": "directo",
+          "horas": 14,
+          "ingreso": 60000,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "exitoGrande": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "primer_concierto_pagado"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 25
+          },
+          "consecuencia": "Viento, frío y gente bailando con parka. Una hora que se te pasa en diez minutos."
+        },
+        {
+          "id": "corto",
+          "texto": "Tocas media hora, lo que ya tienes firme",
+          "prob": 70,
+          "habilidad": "directo",
+          "horas": 8,
+          "ingreso": 30000,
+          "exito": {
+            "reputacion": 1
+          },
+          "hitos": {
+            "exito": [
+              "primer_concierto_pagado"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 15
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "dj",
+          "texto": "Vas de DJ con tus temas y los de otros",
+          "prob": 75,
+          "habilidad": "difusion",
+          "horas": 6,
+          "ingreso": 40000,
+          "versatil": true,
+          "exito": {
+            "contactos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "Le dices que en vivo todavía no",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "carolina_estreno",
+      "persona": {
+        "nombre": "Carolina Bahamonde",
+        "rol": "documentalista de Tierra del Fuego",
+        "id": "carolina"
+      },
+      "texto": "El documental con tu música se estrena en un festival en Valdivia. Carolina te invita a tocar la banda sonora en vivo después de la función. \"Te pagan el pasaje; el resto lo vemos.\"",
+      "etapaMin": 2,
+      "condiciones": [
+        {
+          "persona": "carolina",
+          "min": 4
+        }
+      ],
+      "opciones": [
+        {
+          "id": "en_vivo",
+          "texto": "Viajas y tocas en vivo",
+          "prob": 55,
+          "habilidad": "directo",
+          "horas": 20,
+          "costoPesos": 40000,
+          "exito": {
+            "reputacion": 2,
+            "contactos": 1
+          },
+          "exitoGrande": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "hitos": {
+            "exito": [
+              "fecha_fuera_region"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 60
+          },
+          "consecuencia": "La sala a oscuras, la pantalla arriba y tú abajo. Cuando prenden la luz, hay gente que se queda."
+        },
+        {
+          "id": "grabado",
+          "texto": "Vas, pero la música va grabada; tú presentas",
+          "prob": 75,
+          "habilidad": "difusion",
+          "horas": 10,
+          "costoPesos": 40000,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "hitos": {
+            "exito": [
+              "fecha_fuera_region"
+            ]
+          },
+          "cantidades": {
+            "oyentes": 30
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "video",
+          "texto": "No viajas; mandas un video para la sala",
+          "prob": 70,
+          "habilidad": "produccion",
+          "horas": 6,
+          "exito": {
+            "reputacion": 1
+          },
+          "cantidades": {
+            "oyentes": 15
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "No puedes viajar ahora",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "hugo_cierra",
+      "persona": {
+        "nombre": "Hugo Ampuero",
+        "rol": "dueño de una tienda de discos usados en Punta Arenas",
+        "id": "hugo"
+      },
+      "texto": "Hugo cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. \"Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.\"",
+      "etapaMin": 2,
+      "condiciones": [
+        {
+          "persona": "hugo",
+          "min": 4
+        }
+      ],
+      "opciones": [
+        {
+          "id": "comprar",
+          "texto": "Le compras una selección a precio justo",
+          "prob": 75,
+          "habilidad": "teoria",
+          "costoPesos": 80000,
+          "horas": 6,
+          "exito": {
+            "vinculos": 1,
+            "credibilidad": 1
+          },
+          "consecuencia": "Te vas con tres cajas y la sensación de haber pagado por algo más que discos.",
+          "fracaso": {}
+        },
+        {
+          "id": "sesion",
+          "texto": "Le propones una última sesión abierta en la tienda, con tus temas y sus discos",
+          "prob": 55,
+          "habilidad": "directo",
+          "horas": 12,
+          "exito": {
+            "reputacion": 1,
+            "vinculos": 1,
+            "contactos": 1
+          },
+          "exitoGrande": {
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "vinculos": -1
+          },
+          "cantidades": {
+            "oyentes": 20
+          },
+          "consecuencia": "La tienda llena por primera vez en años. Hugo vende más esa noche que en el mes."
+        },
+        {
+          "id": "ayudar",
+          "texto": "Lo ayudas a embalar y te llevas lo que él te regale",
+          "prob": 80,
+          "habilidad": null,
+          "horas": 10,
+          "exito": {
+            "vinculos": 1
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "no",
+          "texto": "No alcanzas a ir",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "exito": {}
+        }
+      ]
+    },
+    {
+      "id": "valentina_podcast",
+      "persona": {
+        "nombre": "Valentina Oyarzo",
+        "rol": "periodista de un medio digital de la región",
+        "id": "valentina"
+      },
+      "texto": "Valentina arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. \"Sale en todas las plataformas; no paga, pero se escucha.\"",
+      "etapaMin": 2,
+      "etapaMax": 3,
+      "opciones": [
+        {
+          "id": "ir",
+          "texto": "Vas y preparas qué temas poner y qué historia contar",
+          "prob": 70,
+          "habilidad": "difusion",
+          "horas": 4,
+          "exito": {
+            "reputacion": 1,
+            "contactos": 1
+          },
+          "cantidades": {
+            "oyentes": 40
+          },
+          "fracaso": {}
+        },
+        {
+          "id": "estrenar",
+          "texto": "Vas y llevas un tema nuevo para estrenarlo ahí",
+          "prob": 55,
+          "habilidad": "produccion",
+          "horas": 10,
+          "exito": {
+            "reputacion": 1,
+            "credibilidad": 1
+          },
+          "fracaso": {
+            "credibilidad": -1
+          },
+          "cantidades": {
+            "oyentes": 50,
+            "cancionesPublicadas": 1
+          }
+        },
+        {
+          "id": "musica",
+          "texto": "Le propones hacer la música del pódcast, pagada",
+          "prob": 45,
+          "habilidad": "produccion",
+          "horas": 8,
+          "versatil": true,
+          "fracaso": {
+            "vinculos": -1
+          },
+          "fuente": {
+            "id": "podcast_musica",
+            "nombre": "Música del pódcast",
+            "pesosMes": 30000,
+            "horasSemana": 1,
+            "rondas": 4
+          },
+          "exito": {}
+        },
+        {
+          "id": "no",
+          "texto": "No te tinca hablar una hora; le dices que no",
+          "prob": 90,
+          "habilidad": null,
+          "fracaso": {
+            "contactos": -1
+          },
+          "exito": {}
+        }
+      ]
+    }
+  ]
+}

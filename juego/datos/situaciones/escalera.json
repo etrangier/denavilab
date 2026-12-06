@@ -7,7 +7,8 @@
       "id": "productor_opinion",
       "persona": {
         "nombre": "Rodrigo Vera",
-        "rol": "productor con estudio en Punta Arenas"
+        "rol": "productor con estudio en Punta Arenas",
+        "id": "rodrigo"
       },
       "texto": "Un conocido le pasó tu maqueta. Te escribe: \"La escuché. ¿Quieres mi opinión honesta?\"",
       "etapaMax": 1,
@@ -78,7 +79,8 @@
       "id": "voz_coro",
       "persona": {
         "nombre": "Francisca Soto",
-        "rol": "soprano de un coro de la ciudad"
+        "rol": "soprano de un coro de la ciudad",
+        "id": "francisca"
       },
       "texto": "En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
@@ -778,7 +780,8 @@
       "id": "documental",
       "persona": {
         "nombre": "Carolina Bahamonde",
-        "rol": "documentalista de Tierra del Fuego"
+        "rol": "documentalista de Tierra del Fuego",
+        "id": "carolina"
       },
       "texto": "Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.",
       "etapaMin": 2,

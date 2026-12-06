@@ -109,7 +109,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
   return prepararRonda(e, m);
 }
 
-function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
+export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   if (e.etapa < s.etapaMin || e.etapa > s.etapaMax) return false;
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   if ((s.edadMin !== undefined && edad < s.edadMin) || (s.edadMax !== undefined && edad > s.edadMax)) return false;
@@ -642,18 +642,30 @@ function renovarContrato(b: Estado, m: Mundo): void {
   }
 }
 
+/** El final con nombre de un cierre voluntario: el primero de `finales.cierres` cuyas condiciones se cumplen
+ *  (DISENO_PUBLICO.md §13a). El último de la lista no pide nada, así que siempre hay uno. */
+export function finalDeCierre(e: Estado, r: Reglas): { nombre: string; texto: string } {
+  const sano = e.vars.motivacion >= r.finales.umbralSano && e.vars.salud >= r.finales.umbralSano;
+  const publicadas = e.cantidades.cancionesPublicadas;
+  const c = r.finales.cierres.find((x) => {
+    const q = x.cuando;
+    if (q.meta !== undefined && e.meta.lograda !== q.meta) return false;
+    if (q.etapaMin !== undefined && e.etapa < q.etapaMin) return false;
+    if (q.publicadasMin !== undefined && publicadas < q.publicadasMin) return false;
+    if (q.publicadasMax !== undefined && publicadas > q.publicadasMax) return false;
+    if (q.sano !== undefined && sano !== q.sano) return false;
+    return true;
+  }) ?? r.finales.cierres[r.finales.cierres.length - 1];
+  if (!c) throw new JugadaInvalida('No hay finales de cierre definidos en las reglas.');
+  return { nombre: c.nombre, texto: c.texto };
+}
+
 /** Cerrar la partida por decisión propia. No es una derrota. */
 export function cerrarPartida(estado: Estado, m: Mundo): Estado {
   if (estado.fin) throw new JugadaInvalida('La partida ya terminó.');
   const r = m.reglas;
   const b = structuredClone(estado);
-  const sana = b.vars.motivacion >= r.finales.umbralSano && b.vars.salud >= r.finales.umbralSano;
-  const final = b.meta.lograda ? r.finales.metaLograda : sana ? r.finales.cierreSano : r.finales.cierre;
-  const texto = b.meta.lograda
-    ? 'Cerraste la partida después de vivir de la música.'
-    : sana
-      ? 'Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota.'
-      : 'Te bajaste antes de que el costo fuera mayor.';
+  const { nombre: final, texto } = finalDeCierre(b, r);
   b.fin = { tipo: 'cierre', ronda: b.ronda, final, texto };
   b.situacion = null;
   anotar(b, 'final', final, texto);

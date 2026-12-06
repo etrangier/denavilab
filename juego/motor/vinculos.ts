@@ -175,7 +175,9 @@ export function modificadoresDePersona(e: Pick<Estado, 'personas'>, o: Pick<Opci
 export function cumpleCondicionPersona(e: Pick<Estado, 'personas'>, c: { persona?: string; min?: number; max?: number }): boolean {
   if (!c.persona) return true;
   const p = buscarPersona(e, c.persona);
-  if (!p) return true; // si no es de tu red, la condición no aplica
+  // Si no es de tu red: un mínimo de vínculo pide haberla conocido (los arcos, DISENO_PUBLICO.md §13b);
+  // un máximo solo, no aplica.
+  if (!p) return c.min === undefined;
   if (p.estado === 'cerrado') return false;
   return (c.min === undefined || p.vinculo >= c.min) && (c.max === undefined || p.vinculo <= c.max);
 }

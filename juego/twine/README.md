@@ -27,6 +27,9 @@ usas DenaviLab (sin marcarlo, el botón de maquetas no aparece). La fuente Lato 
 El relato empieza desde cero: el perfil de ejemplo aporta persona, trabajo, finanzas y conocimiento musical, pero la
 partida parte sin canciones publicadas, sin oyentes y sin hitos logrados (`desdeCero` en `motor-web/entrada.ts`).
 
+Una partida guardada con otra versión del juego (por ejemplo, con otro catálogo de situaciones) ya no se puede rehacer
+igual: el puente lo detecta, avisa y manda al inicio.
+
 Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar y cargar partidas: menú de la izquierda de SugarCube;
 lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
 
@@ -77,7 +80,7 @@ ingreso; la consola (`npm start`) sigue siendo la referencia completa.
 
 ## Convenciones
 
-- Etiquetas: `situacion` + catálogo (`provisional`, `escalera`), `opcion`, `escena` + grupo, `lugar` + tipo, `hub`, `script`,
+- Etiquetas: `situacion` + catálogo (`provisional`, `escalera`, `etapas`), `opcion`, `escena` + grupo, `lugar` + tipo, `hub`, `script`,
   `stylesheet`.
 - Los enlaces `[[...]]` entre pasajes van dentro de comentarios: Twine los dibuja, el jugador no los ve.
 - Nada de datos reales del dueño en los textos: la ficción se inspira, no copia (misma regla que el motor).

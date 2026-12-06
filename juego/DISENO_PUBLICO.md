@@ -217,3 +217,122 @@ Lecturas:
   demasiado rápido la falta de un hábito a los 24 años.
 - Decisión del dueño (2026-12-06): Volver a empezar se queda así. Es el arquetipo más duro a propósito: la plata
   aprieta de verdad a los cuarenta con una hija, y esa es parte de la historia que cuenta.
+
+## 13. Fase 2: el contenido (aprobada 2026-12-06, "aprob, fase 2")
+
+Lo que fase 2 agrega, en el orden en que se construye. Cada tanda de diez situaciones lleva su prueba y su
+calibración pareada (`npm run sim -- --detalle` antes y después, `npm run comparar`).
+
+### 13a. Finales nombrados
+
+Hoy el cierre voluntario distingue tres casos (meta lograda, sano, no sano). Fase 2 lo reemplaza por una lista
+ordenada `finales.cierres` en `config/reglas.json`: el primer final cuyas condiciones se cumplen es el que se nombra.
+Las condiciones hablan de lo que pasó, no de números ocultos: la meta, la etapa, las canciones publicadas y si
+terminas con ánimo y salud (umbral `umbralSano`, que sigue siendo 5).
+
+| Orden | Final | Cuándo | Lo que dice |
+|---|---|---|---|
+| 1 | Vivir de la música | meta lograda | Cerraste la partida después de vivir de la música. |
+| 2 | A medio camino | etapa Media jornada o más | Reduciste tu jornada y la música ya paga una parte de tu vida. No llegaste a vivir de ella; estás más cerca de lo que estabas. |
+| 3 | Un disco en la mano | 5 canciones publicadas o más, con ánimo y salud | No vives de la música, pero existe un disco tuyo. Eso ya no te lo quita nadie. |
+| 4 | Músico de fin de semana | con ánimo y salud, al menos una canción publicada | Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota. |
+| 5 | Lo que quedó en el cajón | con ánimo y salud, sin publicar nada | Aprendiste, tocaste, grabaste. Nada salió al mundo. Lo que hiciste sigue en tu computador, esperando. |
+| 6 | Te bajaste a tiempo | el resto | Te bajaste antes de que el costo fuera mayor. |
+
+Los ocho Game Over por variable no cambian. Con esto hay 14 finales con nombre; el epílogo sigue igual y la pantalla
+de fin de Twine ya muestra el nombre y el texto (primera línea del epílogo).
+
+### 13b. Personas con arco
+
+Siete personas recurrentes, tres situaciones cada una: aparece, se compromete o se aleja, cierra. Una condición de
+persona con mínimo (`condiciones: [{persona, min}]`) pide haberla conocido: la persona entra a tu red cuando te fue
+bien con ella, y el paso siguiente del arco no llega si no está (antes, una persona fuera de tu red hacía que la
+condición no aplicara; cambió con esta fase, y `playlist_sur_sintetico` ahora pide haber conocido a Ignacio). Una
+condición solo con máximo sigue sin aplicar a desconocidos. La etapa hace el resto. Las personas que ya existen se
+reutilizan.
+
+| Persona | Rol | Situaciones (etapa) |
+|---|---|---|
+| Ignacio Barrientos (`ignacio`) | programador de bar, curador de playlist | telonero (1), bar_viernes (1+), playlist_sur_sintetico (1+) — ya existe |
+| Rodrigo Vera (`rodrigo`) | productor con estudio en Punta Arenas | productor_opinion (0–1), **rodrigo_mezcla** (1–2, vínculo ≥ 4), rodrigo_estudio_cierra (2+, tanda 2) |
+| Francisca Soto (`francisca`) | soprano de un coro de la ciudad | voz_coro (0–2), **francisca_arreglo** (1–2, vínculo ≥ 3), francisca_disco (2+, tanda 2) |
+| Matías Cárcamo (`matias`) | amigo con una cervecería en Porvenir | video_emprendimiento (0+), **matias_festival_cerveza** (1–2), matias_jingle (2+, tanda 2) |
+| Carolina Bahamonde (`carolina`) | documentalista de Tierra del Fuego | documental (2+), **carolina_estreno** (2+, vínculo ≥ 4), carolina_serie (3+, tanda 2) |
+| Valentina Oyarzo (`valentina`), nueva | periodista de un medio digital regional | **nota_medio** (1–2, reputación ≥ 1), **valentina_podcast** (2–3), valentina_critica (3+, tanda 2) |
+| Hugo Ampuero (`hugo`), nuevo | dueño de una tienda de discos usados en Punta Arenas | **hugo_caja** (0–1), **hugo_cierra** (2+, vínculo ≥ 4), hugo_sesion (1+, tanda 2) |
+
+En negrita, las de la tanda 1. Teresa Aguilar queda fuera de los arcos: sus situaciones son del trabajo y la lista
+acotada de §4b no se amplía sin decisión del dueño. El Rodrigo Vera de `carrete` (amigo de Porvenir) se renombra
+para que no sea la misma persona que el productor: pasa a ser **Nicolás Mansilla**.
+
+### 13c. Situaciones por etapa
+
+Meta de §5: 80 a 100 situaciones, al menos 12 exclusivas por etapa. Cada situación nueva lleva `etapaMin`/`etapaMax`
+y, cuando corresponde, una condición de variable o de persona, para que el catálogo cambie con la vida del jugador.
+Todas giran en torno a la música; las del trabajo, solo las tres de §4b. Catálogo nuevo: `datos/situaciones/etapas.json`.
+
+**Tanda 1 (diez):**
+
+| Etapa | Situación | Condición | Qué pasa |
+|---|---|---|---|
+| Maquetas (0) | hugo_caja | — | Hugo te ofrece una caja de discos sin revisar; la sampledelia empieza por ahí. |
+| Maquetas (0, solo ahí) | comentario_lejano | — | Alguien de otro país comenta tu maqueta: la primera crítica externa. |
+| Maquetas (0–1) | vecino_ruido | repetible | El vecino golpea la pared: grabar de noche tiene costo. |
+| Escena local (1–2) | nota_medio | reputación ≥ 1 | Valentina te pide una entrevista: el hito "nota en un medio". |
+| Escena local (1–2) | francisca_arreglo | francisca ≥ 3 | Francisca pide un arreglo para el concierto del coro. |
+| Escena local (1–2) | rodrigo_mezcla | rodrigo ≥ 4 | Rodrigo te ofrece mezclar juntos en su estudio. |
+| Escena local (1–2) | matias_festival_cerveza | — | La fiesta de la cerveza quiere un set en vivo. |
+| Circuito (2+) | carolina_estreno | carolina ≥ 4 | El documental se estrena en un festival fuera de la región, con música en vivo. |
+| Circuito (2+) | hugo_cierra | hugo ≥ 4 | La tienda cierra; Hugo te ofrece lo que queda. |
+| Circuito (2–3) | valentina_podcast | — | Valentina arma un pódcast de música del sur y te quiere de primer invitado. |
+
+Tandas siguientes (propuesta, no implementadas): 2 cierra los siete arcos y suma situaciones de Media jornada
+(agencia, derechos, enseñar); 3 y 4 llenan Maquetas y Escena local hasta las 12 exclusivas por etapa; 5 agrega
+situaciones de cuerpo y edad (DISENO §24 pendiente).
+
+### 13d. Escenas y música
+
+Las escenas de las situaciones nuevas reutilizan las 54 que hay (la asignación se hace en Twine, `escena:`); los
+seis finales nombrados comparten la escena `pieza` hasta que haya escenas propias. Música: sigue `arte/musica/README.md`,
+sin pistas en el repo.
+
+### 13e. Implementación y calibración de la tanda 1 (2026-12-06)
+
+Hecho: `finales.cierres` y `finalDeCierre` (motor), `datos/situaciones/etapas.json` (10 situaciones, 40 opciones, 23 con
+oficio), ids de persona en `productor_opinion`, `voz_coro` y `documental`, Nicolás Mansilla en `carrete`, tests
+`test/etapas.test.ts` (6) y cuatro en `test/narrativa.test.ts`; exportado a Twine y probado en el navegador (la caja de
+Hugo en el primer trimestre; el cierre desde cero da "Lo que quedó en el cajón"). Una partida guardada con el catálogo
+anterior ya no se rehace igual: el puente avisa y manda al inicio. Suite: 27 archivos, 385 tests.
+
+Sim pareado (`npm run comparar`, mismas semillas, 500 partidas por política, 40 rondas, dificultad suave, perfil de
+ejemplo). "Circuito o más" = etapa 2 o más; puntos porcentuales con IC 95 %.
+
+| Política | Game Over | Circuito o más | Circuito o más (antes → después) |
+|---|---|---|---|
+| cuidadosa | −0,8 ± 2,9 | +23,0 ± 5,5 | 33,4 % → 56,4 % |
+| diez_horas | +2,4 ± 3,0 | +24,4 ± 5,4 | 44,6 % → 69,0 % |
+| todo_sonido | +0,6 ± 2,9 | +21,4 ± 5,7 | 44,2 % → 65,6 % |
+| todo_escena | −2,6 ± 3,3 | +23,0 ± 4,8 | 10,2 % → 33,2 % |
+| sampledelica | −1,2 ± 3,4 | +26,0 ± 5,7 | 32,4 % → 58,4 % |
+| media_jornada | +0,2 ± 1,6 | +5,0 ± 3,1 | 5,2 % → 10,2 % |
+| azar | −6,2 ± 5,3 | +13,0 ± 4,3 | 11,0 % → 24,0 % |
+| segura | −3,8 ± 3,7 | 0,0 | 0 % → 0 % |
+
+Lecturas:
+- El Game Over no se mueve (todo dentro del intervalo). Las situaciones nuevas no matan ni salvan: abren camino.
+- **Circuito sube 20 a 26 puntos en todas las políticas que juegan.** La causa es la escalera, no un hito regalado: la
+  nota en un medio y la fiesta de la cerveza llevan antes a Escena local, desde ahí se postula más al Fondo (ganado
+  +5 a +7 puntos), aparecen más fuentes de ingreso (+0,1 por partida) y la música paga más (del 11 % al 13 % del gasto
+  del último año en la cuidadosa), y con eso se juntan los tres hitos de Circuito.
+- Dos correcciones de la primera corrida quedaron en la tanda: `comentario_lejano` marcaba la crítica externa aunque
+  cerraras la pestaña (la política segura pasaba de Maquetas a Escena local sin hacer nada: 0 % → 81 %; ahora vuelve a
+  0 %), y los pasos siguientes de un arco llegaban sin haber conocido a la persona (el estreno de Carolina sin
+  documental). Por eso una condición de persona con mínimo ahora pide que la persona esté en tu red.
+- La palanca pendiente del dueño (oficio de Circuito de 5 a 6) **no cambia nada** con este catálogo: la corrida con
+  oficio 6 dio exactamente las mismas 7.500 partidas. A los diez años el oficio ya pasó de 6 cuando se juntan los
+  hitos; lo que frena Circuito son los hitos, no el oficio. (Comprobación de que la palanca llega al simulador: con
+  oficio 9, la cuidadosa no entra nunca a Circuito y diez_horas, que concentra sus horas, sigue entrando en 23 de 30.)
+- Lo que esto significa para el diseño: con más contenido la escalera se sube más seguido, que es la intención de §5,
+  pero Circuito al 56 % jugando con cuidado ya no es "circuito emergente", es la norma. Las palancas que quedan son
+  de la etapa, no del catálogo: pedir 4 de 5 hitos para Circuito, o subir `oyentes_1000` / `ingreso_25`.
+- Decisión del dueño (2026-12-06): **Circuito queda así** (3 de 5 hitos, oficio 5). Se vuelve a mirar con la tanda 2.

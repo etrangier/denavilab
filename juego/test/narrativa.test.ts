@@ -146,6 +146,37 @@ describe('finales', () => {
     expect(d.fin?.final).toBe('Te bajaste a tiempo');
   });
 
+  // Finales nombrados de DISENO_PUBLICO.md §13a: el primero de la lista que se cumple.
+  it('cerrar desde Media jornada es "A medio camino", aunque no vivas de la música', () => {
+    const d = cerrarPartida(estadoCon(mundo(), { motivacion: 2, salud: 2 }, { etapa: 3 }), mundo());
+    expect(d.fin?.final).toBe('A medio camino');
+    expect(d.fin?.texto).toMatch(/jornada/);
+  });
+
+  it('cerrar sano con cinco canciones publicadas es "Un disco en la mano"', () => {
+    const e = estadoCon(mundo(), { motivacion: 7, salud: 6 });
+    e.cantidades = { ...e.cantidades, cancionesPublicadas: 5 };
+    expect(cerrarPartida(e, mundo()).fin?.final).toBe('Un disco en la mano');
+  });
+
+  it('cerrar sano sin publicar nada es "Lo que quedó en el cajón"; con la salud baja sigue siendo "Te bajaste a tiempo"', () => {
+    const e = estadoCon(mundo(), { motivacion: 7, salud: 6 });
+    e.cantidades = { ...e.cantidades, cancionesPublicadas: 0 };
+    expect(cerrarPartida(e, mundo()).fin?.final).toBe('Lo que quedó en el cajón');
+    const f = estadoCon(mundo(), { motivacion: 7, salud: 3 });
+    f.cantidades = { ...f.cantidades, cancionesPublicadas: 0 };
+    expect(cerrarPartida(f, mundo()).fin?.final).toBe('Te bajaste a tiempo');
+  });
+
+  it('la meta lograda manda sobre todo lo demás, y la lista de cierres termina en uno sin condiciones', () => {
+    const e = estadoCon(mundo(), { motivacion: 1, salud: 1 });
+    e.meta = { ...e.meta, lograda: true, rondaLograda: 8 };
+    expect(cerrarPartida(e, mundo()).fin?.final).toBe('Vivir de la música');
+    const cierres = mundo().reglas.finales.cierres;
+    expect(cierres).toHaveLength(6);
+    expect(cierres[cierres.length - 1]!.cuando).toEqual({});
+  });
+
   it('el Game Over por motivación se llama "Quemado"', () => {
     const m = { ...mundo(), d100: dadosFijos([95, SIN_RIESGO]) };
     const e = conOpciones(m, [opcion({ id: 'a' })], { motivacion: 2 }, {

@@ -1,0 +1,87 @@
+// Fase 2, tanda 1 (DISENO_PUBLICO.md §13): situaciones por etapa con condiciones, y personas con arco.
+import { describe, expect, it } from 'vitest';
+import { mundoPorDefecto } from '../motor/cargar.ts';
+import { cumpleCondiciones, nuevaPartida } from '../motor/partida.ts';
+import { estadoCon, mundo, perfilEjemplo } from './ayuda.ts';
+
+const m = mundoPorDefecto();
+const s = (id: string) => m.catalogo.situaciones.find((x) => x.id === id)!;
+const TANDA_1 = [
+  'hugo_caja', 'comentario_lejano', 'vecino_ruido', 'nota_medio', 'francisca_arreglo', 'rodrigo_mezcla',
+  'matias_festival_cerveza', 'carolina_estreno', 'hugo_cierra', 'valentina_podcast',
+];
+const hitos = new Set(m.reglas.hitos.map((h) => h.id));
+
+describe('tanda 1 de la fase 2', () => {
+  it('las diez situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
+    for (const id of TANDA_1) {
+      const x = s(id);
+      expect(x, id).toBeDefined();
+      expect(x.opciones, id).toHaveLength(4);
+      for (const o of x.opciones) {
+        expect(Object.hasOwn(o, 'habilidad'), `${id}/${o.id}`).toBe(true);
+        for (const h of [...o.hitos.alElegir, ...o.hitos.exito]) expect(hitos.has(h), `${id}/${o.id}: hito ${h}`).toBe(true);
+      }
+    }
+  });
+
+  it('cada situación nueva tiene etapa acotada o una condición: el catálogo cambia con la vida', () => {
+    for (const id of TANDA_1) {
+      const x = s(id);
+      const acotada = x.etapaMin > 0 || x.etapaMax < 99 || x.condiciones.length > 0;
+      expect(acotada, id).toBe(true);
+    }
+    const exclusivas = (etapa: number) => m.catalogo.situaciones.filter((x) => x.etapaMin === etapa).length;
+    expect(exclusivas(0)).toBeGreaterThanOrEqual(5);
+    expect(exclusivas(1)).toBeGreaterThanOrEqual(8);
+    expect(exclusivas(2)).toBeGreaterThanOrEqual(6);
+  });
+
+  it('las situaciones de Maquetas aparecen al empezar y las de Circuito no', () => {
+    const e = nuevaPartida(perfilEjemplo(), 'etapas', m);
+    expect(cumpleCondiciones(s('hugo_caja'), e, m.reglas)).toBe(true);
+    expect(cumpleCondiciones(s('comentario_lejano'), e, m.reglas)).toBe(true);
+    expect(cumpleCondiciones(s('carolina_estreno'), e, m.reglas)).toBe(false);
+    expect(cumpleCondiciones(s('valentina_podcast'), e, m.reglas)).toBe(false);
+    // En Circuito, lo exclusivo de Maquetas ya no sale.
+    const c = { ...e, etapa: 2 };
+    expect(cumpleCondiciones(s('comentario_lejano'), c, m.reglas)).toBe(false);
+    expect(cumpleCondiciones(s('valentina_podcast'), c, m.reglas)).toBe(true);
+  });
+
+  it('la nota en un medio pide reputación 1 y marca el hito solo si sale bien', () => {
+    const x = s('nota_medio');
+    expect(x.condiciones).toEqual([{ variable: 'reputacion', min: 1 }]);
+    expect(x.opciones.filter((o) => o.hitos.exito.includes('nota_en_medio'))).toHaveLength(3);
+    expect(x.opciones.find((o) => o.id === 'no')!.hitos.exito).toEqual([]);
+    // La primera crítica externa cuenta si la tomas, no si cierras la pestaña.
+    const c = s('comentario_lejano');
+    expect(c.opciones.filter((o) => o.hitos.alElegir.includes('critica_externa'))).toHaveLength(3);
+    expect(c.opciones.find((o) => o.id === 'cerrar')!.hitos.alElegir).toEqual([]);
+  });
+
+  it('los arcos: una misma persona con el mismo id y nombre en todas sus situaciones, y la condición de vínculo pide haberla conocido', () => {
+    const porId = new Map<string, Set<string>>();
+    for (const x of m.catalogo.situaciones) if (x.persona.id) porId.set(x.persona.id, (porId.get(x.persona.id) ?? new Set()).add(x.persona.nombre));
+    for (const id of ['rodrigo', 'francisca', 'matias', 'carolina', 'valentina', 'hugo', 'ignacio']) {
+      expect(porId.get(id)?.size, id).toBe(1);
+      const veces = m.catalogo.situaciones.filter((x) => x.persona.id === id).length;
+      expect(veces, id).toBeGreaterThanOrEqual(2);
+    }
+    // El amigo del carrete ya no se llama como el productor.
+    expect(s('carrete').persona.nombre).not.toBe(s('productor_opinion').persona.nombre);
+    const e = { ...estadoCon(mundo()), etapa: 2 };
+    expect(cumpleCondiciones(s('hugo_cierra'), e, m.reglas)).toBe(false); // Hugo no está en tu red: el cierre del arco no llega sin haberlo conocido
+    const conHugo = { ...e, personas: [...e.personas, { ...e.personas[0]!, id: 'hugo', nombre: 'Hugo Ampuero', vinculo: 2, estado: 'abierto' as const }] };
+    expect(cumpleCondiciones(s('hugo_cierra'), conHugo, m.reglas)).toBe(false);
+    const cercano = { ...e, personas: [...e.personas, { ...e.personas[0]!, id: 'hugo', nombre: 'Hugo Ampuero', vinculo: 6, estado: 'abierto' as const }] };
+    expect(cumpleCondiciones(s('hugo_cierra'), cercano, m.reglas)).toBe(true);
+  });
+
+  it('quien no es persona (internet, el edificio) no entra a tu red; Hugo y Valentina sí pueden', () => {
+    expect(s('comentario_lejano').persona.institucion).toBe(true);
+    expect(s('vecino_ruido').persona.institucion).toBe(true);
+    expect(s('hugo_caja').persona.institucion).toBeUndefined();
+    expect(s('nota_medio').persona.institucion).toBeUndefined();
+  });
+});

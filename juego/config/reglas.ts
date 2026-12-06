@@ -117,6 +117,28 @@ const zEtapa = z.object({
 // Las aptitudes que cuentan como oficio de carrera (R3).
 export const APTITUDES_CARRERA = ['sonido', 'directo', 'difusion', 'voz'] as const satisfies readonly AptitudId[];
 
+export const zCierre = z.object({
+  id: z.string(),
+  nombre: z.string(),
+  texto: z.string(),
+  cuando: z.object({
+    meta: z.boolean().optional(),
+    etapaMin: z.number().int().optional(),
+    publicadasMin: z.number().int().optional(),
+    publicadasMax: z.number().int().optional(),
+    sano: z.boolean().optional(),
+  }).default({}),
+});
+export type Cierre = z.infer<typeof zCierre>;
+const defCierres: Cierre[] = [
+  { id: 'vivir', nombre: 'Vivir de la música', texto: 'Cerraste la partida después de vivir de la música.', cuando: { meta: true } },
+  { id: 'medio_camino', nombre: 'A medio camino', texto: 'Reduciste tu jornada y la música ya paga una parte de tu vida. No llegaste a vivir de ella; estás más cerca de lo que estabas.', cuando: { etapaMin: 3 } },
+  { id: 'disco', nombre: 'Un disco en la mano', texto: 'No vives de la música, pero existe un disco tuyo. Eso ya no te lo quita nadie.', cuando: { publicadasMin: 5, sano: true } },
+  { id: 'fin_de_semana', nombre: 'Músico de fin de semana', texto: 'Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota.', cuando: { publicadasMin: 1, sano: true } },
+  { id: 'cajon', nombre: 'Lo que quedó en el cajón', texto: 'Aprendiste, tocaste, grabaste. Nada salió al mundo. Lo que hiciste sigue en tu computador, esperando.', cuando: { publicadasMax: 0, sano: true } },
+  { id: 'a_tiempo', nombre: 'Te bajaste a tiempo', texto: 'Te bajaste antes de que el costo fuera mayor.', cuando: {} },
+];
+
 const defHitos: Hito[] = [
   { id: 'primer_tema_publicado', nombre: 'Primer tema publicado', tipo: 'evento' },
   { id: 'primera_vez_en_vivo', nombre: 'Primera vez en vivo', tipo: 'evento' },
@@ -276,9 +298,9 @@ export const zReglas = z.object({
       caja: 'Quiebre', salud: 'El cuerpo dijo basta', motivacion: 'Quemado', trabajo: 'Sin red',
       vinculos: 'Solo', reputacion: 'Olvidado', credibilidad: 'Sin crédito', contactos: 'Aislado',
     } as never),
-    cierreSano: z.string().default('Músico de fin de semana'),
-    cierre: z.string().default('Te bajaste a tiempo'),
-    metaLograda: z.string().default('Vivir de la música'),
+    // Cierre voluntario (DISENO_PUBLICO.md §13a): el primer final cuyas condiciones se cumplen es el que se nombra.
+    // `sano` = motivación y salud en `umbralSano` o más.
+    cierres: z.array(zCierre).default(defCierres),
     // Umbral de motivación y salud para que el cierre cuente como "sano".
     umbralSano: z.number().int().default(5),
     preguntas: z.array(z.string()).default([
