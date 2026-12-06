@@ -127,6 +127,9 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
 #story { margin: 0 auto; padding: 1.6em 1em 4em; max-width: 32em; box-sizing: border-box; }
+/* Texto justificado en todo el juego (pedido del dueño); los números, botones y encabezados conservan su alineación. */
+#story, #passages .passage, #ui-dialog-body { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.encabezado, .menu, .botones, .fichas, .mueve, .cambios, .hud .periodo, .hud .cantidades, .opcion .prob, h1, h2, h3 { text-align: left; hyphens: manual; }
 /* Ronda a dos columnas desde 62 em de ancho: escena a la izquierda (fija al hacer scroll), relato y opciones a la derecha. */
 @media (min-width: 62em) {
   #story:has(.ronda) { max-width: 76em; }
@@ -34726,6 +34729,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   Config.passages.nobr = false;
   /* Sin la barra lateral de SugarCube (decisión del dueño, dic. 2026): guardar, cargar y reiniciar viven en el
      menú «Partida» de la pantalla de ronda. Y los textos del diálogo de guardado en español. */
+  document.documentElement.lang = 'es'; // para que el navegador parta palabras (hyphens: auto) en el texto justificado
   try { UIBar.destroy(); } catch (e) { /* ya no estaba */ }
   $(document).one(':storyready', function () { try { UIBar.destroy(); } catch (e) { /* ya no estaba */ } });
   Object.assign(l10nStrings, {
