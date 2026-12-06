@@ -80,7 +80,11 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 /* Situación y opciones */
 .persona { color: var(--suave); font-size: .85em; }
 .situacion { font-size: 1.1em; margin: .2em 0 1.4em; }
-.opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); }
+.opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
+.opciones.esperando { opacity: 0; }
+.situacion.tecleando { cursor: pointer; }
+.situacion.tecleando::after { content: '▌'; color: var(--ambar); animation: parpadeo .7s steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
 .opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .opcion:hover { color: var(--enlace); }
 .opcion .n { color: var(--suave); font-variant-numeric: tabular-nums; }
@@ -275,6 +279,36 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   }
   function wiki(tag, clase, markup) { var e = el(tag, clase); $(e).wiki(markup); return e; }
 
+  /* Texto animado: el relato aparece letra a letra (máquina de escribir). Un clic sobre el texto, o cualquier tecla,
+     lo completa al tiro. Con «reducir movimiento» en el sistema, o setup.maquina = false, se muestra entero. */
+  setup.maquina = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function teclear(caja, alTerminar) {
+    var nodos = [], andar = document.createTreeWalker(caja, NodeFilter.SHOW_TEXT);
+    while (andar.nextNode()) if (andar.currentNode.nodeValue.trim()) nodos.push(andar.currentNode);
+    if (!setup.maquina || !nodos.length) { if (alTerminar) alTerminar(); return; }
+    var textos = nodos.map(function (n) { var t = n.nodeValue; n.nodeValue = ''; return t; });
+    var i = 0, j = 0, reloj = null, listo = false;
+    caja.classList.add('tecleando');
+    function terminar() {
+      if (listo) return; listo = true; clearTimeout(reloj);
+      nodos.forEach(function (n, k) { n.nodeValue = textos[k]; });
+      caja.classList.remove('tecleando');
+      caja.removeEventListener('click', terminar); document.removeEventListener('keydown', terminar, true);
+      if (alTerminar) alTerminar();
+    }
+    function paso() {
+      if (i >= nodos.length) return terminar();
+      var t = textos[i]; j++;
+      nodos[i].nodeValue = t.slice(0, j);
+      var c = t.charAt(j - 1), espera = 16;
+      if (/[.!?…]/.test(c)) espera = 220; else if (/[,;:—]/.test(c)) espera = 110;
+      if (j >= t.length) { i++; j = 0; }
+      reloj = setTimeout(paso, espera);
+    }
+    caja.addEventListener('click', terminar); document.addEventListener('keydown', terminar, true);
+    paso();
+  }
+
   function barra(v) {
     var n = Math.max(0, Math.min(10, Math.round(v.valor)));
     var b = el('span', 'barra' + (n <= 3 ? ' rojo' : n <= 5 ? ' ambar' : ''));
@@ -456,8 +490,10 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     cabecera(out, v);
     menu(out, v);
     if (s.persona) out.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
-    out.appendChild(wiki('div', 'situacion', setup.textoSituacion(s)));
-    var ul = el('ul', 'opciones');
+    var relato = wiki('div', 'situacion', setup.textoSituacion(s));
+    out.appendChild(relato);
+    var ul = el('ul', 'opciones esperando');
+    teclear(relato, function () { ul.classList.remove('esperando'); });
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));
