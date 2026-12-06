@@ -2,9 +2,10 @@
 
 Versión 0.1 · 2026-12-06 · **Aprobada el 2026-12-06** (las cinco decisiones de §6; la 1 en su lectura doble y la 5 con
 `escena_01`). Hecho el mismo día: §2, §4, §5 y las tandas Maquetas (22 situaciones) Escena local (18; tres cambiaron de
-escena para que el dibujo mande: `telonero` → 68, `alumnos_produccion` → 65, `video_que_se_comparte` → 37) y
-Circuito (20; `matias_jingle` → 12) de §3. Pendiente de §3: la tanda Media jornada y las frases de origen de las
-situaciones encadenadas. Sale de la primera prueba del dueño como jugador en Twine (`site/life`):
+escena para que el dibujo mande: `telonero` → 68, `alumnos_produccion` → 65, `video_que_se_comparte` → 37) Circuito (20; `matias_jingle` → 12) y Media jornada (9; `derechos_autor` → 23) de §3, y las frases de origen en las
+situaciones encadenadas cuyo primer encuentro es uno solo y seguro (`rodrigo_mezcla`, `francisca_arreglo`,
+`hugo_sesion`, `nicolas_manager`, `valentina_podcast`, `carolina_serie`, `fecha_concepcion`). **La propuesta está
+completa.** Sale de la primera prueba del dueño como jugador en Twine (`site/life`):
 «no hay mucha relación entre la animación, el relato y la decisión; al juego le falta contexto e introducción para
 orientar al jugador». Lo conversado el mismo día ya cerró tres cosas: **segunda persona**, **todo en un solo texto** y
 **la escena manda**. Lo que queda por decidir está en §6.

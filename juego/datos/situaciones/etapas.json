@@ -299,7 +299,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn: un arreglo para el concierto de fin de año del coro, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»",
+      "texto": "La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn. Desde que te dijo a la salida del coro que le gustaría cantar algo tuyo, la idea creció: un arreglo para el concierto de fin de año, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -381,7 +381,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»",
+      "texto": "Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David, el que te dio su opinión honesta sobre la maqueta: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -715,7 +715,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra: arma un pódcast de música hecha en el sur y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»",
+      "texto": "La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra, la de la nota sobre música nueva en el sur: arma un pódcast de música hecha acá y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -791,7 +791,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "La tienda de Julio, un sábado cerca del cierre. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»",
+      "texto": "La tienda de Julio, un sábado cerca del cierre, meses después de la caja que te vendió a ciegas. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -1173,7 +1173,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Carla firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. \"Son nueve meses. Pagan por mes. Y es mucho.\"",
+      "texto": "La pantalla llena de regiones y tú con la cabeza entre las manos: así te pilla el mensaje de Carla. Después del documental, firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. «Son nueve meses. Pagan por mes. Y es mucho.»",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1250,7 +1250,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Alejandra publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.",
+      "texto": "El celular con un mensaje sin responder sobre la mesa y tú tocando igual. Es el enlace a la crítica que publicó Alejandra sobre tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1322,7 +1322,7 @@
         "rol": "agencia de management de Santiago",
         "institucion": true
       },
-      "texto": "Una agencia de Santiago te escribe: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.",
+      "texto": "Refrescando el correo, como siempre, cuando entra el de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1387,7 +1387,7 @@
         "rol": "una sociedad de gestión te manda la primera liquidación",
         "institucion": true
       },
-      "texto": "Llega la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.",
+      "texto": "El formulario de la sociedad de gestión abierto y el reloj encima. Llegó la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1450,7 +1450,7 @@
           "exito": {}
         }
       ],
-      "escena": "escena_33"
+      "escena": "escena_23"
     },
     {
       "id": "taller_produccion",
@@ -1459,7 +1459,7 @@
         "rol": "centro cultural de Punta Arenas",
         "institucion": true
       },
-      "texto": "Un centro cultural te pide un taller de producción musical: tres meses, un grupo de doce personas que quieren hacer sus primeros temas. Pagan por sesión.",
+      "texto": "Una sala del Centro Cultural del Estrecho, un grupo chico alrededor del sampler. Te piden un taller de producción musical: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -2473,7 +2473,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»",
+      "texto": "Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime, el del asado de los viernes. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [

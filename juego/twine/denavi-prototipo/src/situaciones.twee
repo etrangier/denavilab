@@ -319,7 +319,7 @@ Aprovechas el verano para producir
 
 :: fecha_concepcion [situacion escalera]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_45 */
-En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.
+En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair, el de las letras sin plazos. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.
 
 /* opciones: [[fecha_concepcion/viajar]] [[fecha_concepcion/pistas]] [[fecha_concepcion/streaming]] [[fecha_concepcion/postergar]] · [[Situaciones]] */
 
@@ -455,7 +455,7 @@ No llegas con los plazos
 
 :: gira_sur [situacion escalera]
 /* Thomas Leiva, productor de giras en el sur de Chile · escena: escena_27 */
-Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.
+Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.
 
 /* opciones: [[gira_sur/completa]] [[gira_sur/dos]] [[gira_sur/online]] [[gira_sur/no]] · [[Situaciones]] */
 
@@ -489,7 +489,7 @@ Tu cuerpo ya no está para cinco noches de bus
 
 :: beats_productora [situacion escalera]
 /* Estudio Cumbre, productora de Santiago que trabaja con artistas urbanos y pop · escena: escena_07 */
-Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.
+Trasnochando frente al programa, la ventana oscura y la taza fría, con el correo de Estudio Cumbre abierto al lado: una productora de Santiago que trabaja con artistas urbanos y pop. Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.
 
 /* opciones: [[beats_productora/mensual]] [[beats_productora/pack]] [[beats_productora/regalias]] [[beats_productora/no]] · [[Situaciones]] */
 
@@ -523,7 +523,7 @@ No quieres hacer música que no es tuya
 
 :: sincronizacion [situacion escalera]
 /* Agencia Banda Sonora, agencia de sincronización para publicidad · escena: escena_50 */
-Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.
+Noche en la pieza, el notebook abierto y un correo que no esperabas: Agencia Banda Sonora, sincronización para publicidad. Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.
 
 /* opciones: [[sincronizacion/aceptar]] [[sincronizacion/negociar]] [[sincronizacion/abogado]] [[sincronizacion/no]] · [[Situaciones]] */
 
@@ -557,7 +557,7 @@ No quieres tu tema en un comercial
 
 :: agotamiento [situacion escalera]
 /* Tu cuerpo, lleva meses avisando · escena: escena_42 */
-Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y te cuesta abrir el proyecto.
+Tres de la mañana, los audífonos puestos y la ventana oscura, rezongando frente a un proyecto que no abres. Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y el cuerpo lleva meses avisando.
 
 /* opciones: [[agotamiento/parar]] [[agotamiento/medico]] [[agotamiento/ayuda]] [[agotamiento/seguir]] · [[Situaciones]] */
 
@@ -761,7 +761,7 @@ Le dices que todavía no tienes nada que mostrar
 
 :: francisca_arreglo [situacion etapas]
 /* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_17 */
-La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn: un arreglo para el concierto de fin de año del coro, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»
+La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn. Desde que te dijo a la salida del coro que le gustaría cantar algo tuyo, la idea creció: un arreglo para el concierto de fin de año, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»
 
 /* opciones: [[francisca_arreglo/arreglo]] [[francisca_arreglo/base]] [[francisca_arreglo/cobrar]] [[francisca_arreglo/no]] · [[Situaciones]] */
 
@@ -795,7 +795,7 @@ No alcanzas; se lo dices con tiempo
 
 :: rodrigo_mezcla [situacion etapas]
 /* David Vera, productor con estudio en Punta Arenas · escena: escena_06 */
-Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»
+Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David, el que te dio su opinión honesta sobre la maqueta: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»
 
 /* opciones: [[rodrigo_mezcla/ir]] [[rodrigo_mezcla/publicar]] [[rodrigo_mezcla/pagar]] [[rodrigo_mezcla/otro_dia]] · [[Situaciones]] */
 
@@ -931,7 +931,7 @@ No alcanzas a ir
 
 :: valentina_podcast [situacion etapas]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_51 */
-La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra: arma un pódcast de música hecha en el sur y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»
+La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra, la de la nota sobre música nueva en el sur: arma un pódcast de música hecha acá y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»
 
 /* opciones: [[valentina_podcast/ir]] [[valentina_podcast/estrenar]] [[valentina_podcast/musica]] [[valentina_podcast/no]] · [[Situaciones]] */
 
@@ -965,7 +965,7 @@ No te tinca hablar una hora; le dices que no
 
 :: hugo_sesion [situacion etapas]
 /* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
-La tienda de Julio, un sábado cerca del cierre. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»
+La tienda de Julio, un sábado cerca del cierre, meses después de la caja que te vendió a ciegas. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»
 
 /* opciones: [[hugo_sesion/tocar]] [[hugo_sesion/escuchar]] [[hugo_sesion/grabar]] [[hugo_sesion/no]] · [[Situaciones]] */
 
@@ -1135,7 +1135,7 @@ No alcanzas a verlo antes de que se vaya
 
 :: carolina_serie [situacion etapas]
 /* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_20 */
-Carla firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. "Son nueve meses. Pagan por mes. Y es mucho."
+La pantalla llena de regiones y tú con la cabeza entre las manos: así te pilla el mensaje de Carla. Después del documental, firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. «Son nueve meses. Pagan por mes. Y es mucho.»
 
 /* opciones: [[carolina_serie/toda]] [[carolina_serie/tema]] [[carolina_serie/recomendar]] [[carolina_serie/no]] · [[Situaciones]] */
 
@@ -1169,7 +1169,7 @@ No puedes comprometerte nueve meses
 
 :: valentina_critica [situacion etapas]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_37 */
-Alejandra publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.
+El celular con un mensaje sin responder sobre la mesa y tú tocando igual. Es el enlace a la crítica que publicó Alejandra sobre tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.
 
 /* opciones: [[valentina_critica/rehacer]] [[valentina_critica/conversar]] [[valentina_critica/responder]] [[valentina_critica/ignorar]] · [[Situaciones]] */
 
@@ -1203,7 +1203,7 @@ No la lees entera
 
 :: agencia_management [situacion etapas]
 /* Agencia Latitud Sur, agencia de management de Santiago · escena: escena_24 */
-Una agencia de Santiago te escribe: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.
+Refrescando el correo, como siempre, cuando entra el de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.
 
 /* opciones: [[agencia_management/firmar]] [[agencia_management/prueba]] [[agencia_management/consultar]] [[agencia_management/solo]] · [[Situaciones]] */
 
@@ -1236,8 +1236,8 @@ Sigues solo: te gusta saber dónde está cada cosa
 /* [[agencia_management]] */
 
 :: derechos_autor [situacion etapas]
-/* Tu carpeta de contratos, una sociedad de gestión te manda la primera liquidación · escena: escena_33 */
-Llega la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.
+/* Tu carpeta de contratos, una sociedad de gestión te manda la primera liquidación · escena: escena_23 */
+El formulario de la sociedad de gestión abierto y el reloj encima. Llegó la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.
 
 /* opciones: [[derechos_autor/todo]] [[derechos_autor/nuevo]] [[derechos_autor/gestor]] [[derechos_autor/despues]] · [[Situaciones]] */
 
@@ -1271,7 +1271,7 @@ Lo dejas para después
 
 :: taller_produccion [situacion etapas]
 /* Centro Cultural del Estrecho, centro cultural de Punta Arenas · escena: escena_65 */
-Un centro cultural te pide un taller de producción musical: tres meses, un grupo de doce personas que quieren hacer sus primeros temas. Pagan por sesión.
+Una sala del Centro Cultural del Estrecho, un grupo chico alrededor del sampler. Te piden un taller de producción musical: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.
 
 /* opciones: [[taller_produccion/taller]] [[taller_produccion/corto]] [[taller_produccion/ciclo]] [[taller_produccion/no]] · [[Situaciones]] */
 
@@ -1747,7 +1747,7 @@ No remezclas música que no te gusta
 
 :: nicolas_manager [situacion etapas]
 /* Jaime Mansilla, amigo de Porvenir · escena: escena_34 */
-Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»
+Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime, el del asado de los viernes. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»
 
 /* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */
 

@@ -549,7 +549,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.",
+      "texto": "En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair, el de las letras sin plazos. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.",
       "etapaMin": 2,
       "repetible": true,
       "opciones": [
@@ -868,7 +868,7 @@
         "nombre": "Thomas Leiva",
         "rol": "productor de giras en el sur de Chile"
       },
-      "texto": "Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.",
+      "texto": "Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.",
       "etapaMin": 3,
       "edadMax": 62,
       "repetible": true,
@@ -955,7 +955,7 @@
         "institucion": true,
         "rol": "productora de Santiago que trabaja con artistas urbanos y pop"
       },
-      "texto": "Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.",
+      "texto": "Trasnochando frente al programa, la ventana oscura y la taza fría, con el correo de Estudio Cumbre abierto al lado: una productora de Santiago que trabaja con artistas urbanos y pop. Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.",
       "etapaMin": 3,
       "repetible": true,
       "opciones": [
@@ -1024,7 +1024,7 @@
         "institucion": true,
         "rol": "agencia de sincronización para publicidad"
       },
-      "texto": "Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.",
+      "texto": "Noche en la pieza, el notebook abierto y un correo que no esperabas: Agencia Banda Sonora, sincronización para publicidad. Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1093,7 +1093,7 @@
         "institucion": true,
         "rol": "lleva meses avisando"
       },
-      "texto": "Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y te cuesta abrir el proyecto.",
+      "texto": "Tres de la mañana, los audífonos puestos y la ventana oscura, rezongando frente a un proyecto que no abres. Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y el cuerpo lleva meses avisando.",
       "etapaMin": 3,
       "repetible": true,
       "peso": 0.5,
