@@ -152,8 +152,9 @@ detrás de una cabeza.
 
 Referencias miradas el 6 de diciembre de 2026 (búsqueda de imágenes, nada descargado): bares de rock y conciertos
 isométricos. Convenciones que se copiaron: el **público mira al escenario, de espaldas a la cámara** (`pose_de_espaldas`:
-la cara se cubre con el pelo, nuca más oscura; `gente()` la aplica al público anónimo `publico*` en escenas con
-`im.info['escenario']`, y los personajes con nombre siguen de frente para que el dueño los reconozca); **cortina oscura
+la cara se cubre con el pelo, nuca más oscura; `gente()` la aplica a todo el público en escenas con `im.info['escenario']`, también a los personajes
+con nombre, por decisión del dueño; quedan de frente el protagonista, el barman, quien camina, y la escena 62 en que
+Molly conversa con él después del toque); **cortina oscura
 detrás de la tarima** (`telon`, granate con pliegues) que separa el escenario del resto del bar; **borde delantero de la
 tarima iluminado**; **repisas de botellas** en el muro del bar (`botellas`, en todos los `bar()`); parlantes a ambos lados
 y luces desde arriba (ya estaban).

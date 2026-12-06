@@ -77,8 +77,8 @@ def gente(im, q, lista):
         dz, dx = 0, 0
         if modo == 'baila': dz = (0, 1, 0, 1)[(q['f'] + k) % 4]
         sp = yo(q) if quien == 'yo' else otro(quien, q if k % 2 == 0 else dict(q, bob=1 - q['bob']))  # respiran alternados
-        if quien.startswith('publico') and im.info.get('escenario') and modo != 'camina':
-            sp = pose_de_espaldas(sp)                                  # el público anónimo mira al escenario
+        if im.info.get('escenario') and modo != 'camina' and quien not in ('yo', 'barman'):
+            sp = pose_de_espaldas(sp)                                  # todo el público mira al escenario (decisión del dueño)
         if modo == 'baila': sp = pose_bailando(sp, (q['f'] + k) // 2)
         if modo == 'camina': sp = pose_caminando(sp, q['f'] + k); dx = ((q['f'] + k) % 4) - 2
         X, Y = poner(im, sp, x, y, dz=dz, dx=dx)
@@ -200,7 +200,7 @@ def e61(f):  # el primer tema con el que la gente baila
 
 
 def e62(f):  # después del toque alguien se acerca a conversar
-    q = cuadro3(f); im, d = bar_con_escenario(f)
+    q = cuadro3(f); im, d = bar_con_escenario(f); im.info['escenario'] = False   # aquí conversan, nadie mira la tarima
     mesa_sampler(d, 5, 5)
     meson(d, 16, 22, 12, 4, 12)
     g = gente(im, q, [('yo', 10, 14, 'bob'), ('molly', 14, 12, 'bob'), ('barman', 18, 20, 'quieto')])
@@ -256,7 +256,7 @@ def e67(f):  # fonda: la gente pasa con bolsas, una sola baila
     for px, py in ((1, 1), (11, 1), (1, 7), (11, 7)):
         a = iso(px, py); d.line([(a[0], a[1]), (a[0], a[1] - 22)], fill=P['metal'])
     prisma(d, 1, 1, 22, 11, 7, 2, ROSA, contorno=LINEA)
-    escenario(d, 14, 2, 10, 8); parlante(d, 22, 2, 12); mesa_sampler(d, 17, 5)
+    im.info['escenario'] = True; escenario(d, 14, 2, 10, 8); parlante(d, 22, 2, 12); mesa_sampler(d, 17, 5)
     X, Y = poner(im, yo(q), 16, 4, dz=6); d = ImageDraw.Draw(im)
     g = gente(im, q, [('morena', 18, 14, 'baila'), ('publico', 8, 18, 'camina'), ('pelirroja', 14, 24, 'camina'), ('mayor', 24, 22, 'quieto')])
     d = ImageDraw.Draw(im)
