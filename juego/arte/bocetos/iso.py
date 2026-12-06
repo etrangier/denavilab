@@ -700,18 +700,59 @@ def manos_tocando(d, sp, X, Y, f=0):
     d.rectangle([X + 2 - dx, Y - 2, X + 4 - dx, Y - 1], fill=piel, outline=None)
 
 
-def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA):
-    """Acostado en una cama dibujada con cama(x, y, w, h): la cabeza descansa sobre la almohada, baja, con la cara hacia
-    el que mira, y el cuerpo es un bulto bajo la frazada a lo largo de la cama, con los pies al final.
+PERFIL = [  # cabeza de perfil mirando a la izquierda, con cuello; se gira para que la cara quede hacia arriba
+    "....#########......",
+    "...#HHHHHHHHHH#....",
+    "..#HHHHHHHHHHHH#...",
+    ".#HHHHHHHHHHHHHH#..",
+    ".#HHppppHHHHHHHH#..",
+    "#HppppppppHHHHHH#..",
+    "#ssssssssssHHHHH#..",
+    "#ssssssssssHHHHH#..",
+    "#sEEEssssssHHHHH#..",
+    ".#sssssssssHHHHH#..",
+    "#sssssssssssHHHH#..",
+    "#sssssssssssHHH#...",
+    ".#ssssssssss#HH#...",
+    ".#mssssssss#.##....",
+    "..#sssssss#........",
+    "...#ssss#..........",
+    "....#sss#..........",
+    "....#sss#..........",
+    "....#####..........",
+]
+
+
+def cabeza_perfil(sp, pano=False):
+    """La cabeza del sprite de perfil, boca arriba (la cara hacia el techo, la coronilla hacia la derecha), con el cuello
+    hacia la izquierda: para alguien acostado. Usa el pelo, la piel y el contorno del propio sprite."""
+    px = sp.load()
+    pelo = px[16, 4][:3]; piel = px[12, 13][:3]
+    pelo_osc = tuple(int(v * 0.7) for v in pelo)
+    col = {'#': TRAZO, 'H': pelo, 's': piel, 'E': TRAZO, 'm': (150, 70, 80), 'p': P['crema'] if pano else piel}
+    im = Image.new('RGBA', (len(PERFIL[0]), len(PERFIL)), (0, 0, 0, 0))
+    q = im.load()
+    for y, fila in enumerate(PERFIL):
+        for x, ch in enumerate(fila):
+            if ch in col:
+                c = col[ch]
+                if ch == 'H' and (x > 12 or y > 9): c = pelo_osc   # la nuca y el pelo de atrás, más oscuros
+                q[x, y] = (*c, 255)
+    return im.rotate(-90, expand=True)
+
+
+def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
+    """Acostado en una cama dibujada con cama(x, y, w, h): el cuerpo es un bulto bajo la frazada con los pies al final y
+    la cabeza va de perfil, boca arriba, apoyada en la almohada, con el cuello saliendo de la frazada.
     Devuelve el centro de la cabeza en pantalla para colgar emotes."""
     d = ImageDraw.Draw(im)
     prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)          # el cuerpo bajo la frazada
     prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
-    X, Y = iso(x + w // 2, y + 3)
-    cabeza = sp.crop((5, 0, 27, 15))                          # sin el cuello: el mentón se hunde en la frazada
-    arriba = Y - 8 - cabeza.height - dz + 3
-    im.alpha_composite(cabeza, (X - cabeza.width // 2, arriba))
-    return X, arriba + cabeza.height // 2
+    cab = cabeza_perfil(sp, pano)
+    X, Y = iso(x + w // 2, y + 2)
+    arriba = Y - 10 - cab.height - dz + 6                     # la nuca sobre la almohada
+    im.alpha_composite(cab, (X - cab.width // 2 - 2, arriba))
+    return X - 2, arriba + cab.height // 2
 
 
 def sentado(sp):

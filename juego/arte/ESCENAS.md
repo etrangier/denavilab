@@ -113,8 +113,8 @@ del juego y redibujan piernas y brazos con sus propios colores, así sirven para
 `pose_sentado` (muslos hacia el frente, canillas cortas, zapatos adelante), `pose_caminando(sp, paso)` (una pierna
 adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp, tiempo)` (un brazo arriba, el pie
 contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
-sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza sobre la almohada con la cara al frente, cuerpo
-como bulto bajo la frazada, pies al final). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza de perfil boca arriba, `cabeza_perfil`, con la nuca en la almohada, la nariz hacia el
+techo y el cuello saliendo de la frazada; cuerpo como bulto bajo la frazada, pies al final). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos

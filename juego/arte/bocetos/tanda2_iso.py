@@ -397,8 +397,7 @@ def e39(f):
 
 def e40(f):
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 2, 10, 16)
-    CX, CY = acostado_en_cama(im, LADO - 12, 2, 10, 16, yo(q), dz=q['bob']); d = ImageDraw.Draw(im)
-    d.rectangle([CX - 3, CY - 6, CX + 3, CY - 5], fill=P['crema'])  # el paño en la frente
+    CX, CY = acostado_en_cama(im, LADO - 12, 2, 10, 16, yo(q), dz=q['bob'], pano=True); d = ImageDraw.Draw(im)
     X2, Y2 = iso(2, 20); ukelele(d, X2 - 4, Y2 - 16)
     zeta(d, CX + 8, CY - 18 + q['fl']); gota(d, CX - 14, CY - 10 - q['fl']); return im
 
