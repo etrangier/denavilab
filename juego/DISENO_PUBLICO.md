@@ -500,6 +500,26 @@ Lecturas:
 - Fuente: el dueño eligió **Pixelify Sans** (OFL 1.1, `twine/fuentes/pixelify-sans.ttf`, licencia junto al archivo). Va en el título, el relato de la ronda, las opciones y los títulos de escena; Lato sigue en notas, menús y fichas. Al aplicarla apareció un error del compilador: escapaba `>` dentro de la hoja de estilo y las reglas con selector hijo (`.opcion > div`) no se aplicaban; ahora la hoja va sin escapar (solo se protege `</style`).
 - Revisión de dibujo tras la tanda: el personaje sentado quedaba dentro del escritorio y los equipos le tapaban la cara (ahora se dibuja detrás del mueble), el bajo cruzaba la cara, las guitarras de la vitrina parecían péndulos, la almohada del cantante quedaba oculta, los rayos de sol eran azules, y `persona()` devolvía el sprite base sin copiar, así que las manos que una escena dibujaba sobre él quedaban pegadas junto a las orejas en todas las escenas siguientes.
 
+### 13k. Personajes femeninos, tanda 3 en vivo y cuadro de diálogo con retrato
+- El dueño entregó sus propias caras y hojas de sprites y pidió seis personajes femeninos en el formato del juego, fieles a
+  esas caras y con expresión amable. Están en `arte/bocetos/personajes.py` (detalle en `arte/ESCENAS.md`); tres rondas de
+  corrección con el dueño: peinados distintos entre sí, parecidos a los originales, ojos con dibujo y sin ceño.
+- Tanda 3 (`tanda3_iso.py`): 16 escenas de tocar en vivo con público y lugares variados, numeradas 54 a 69, y diez
+  situaciones que ahora apuntan a ellas. Las variantes de reacción del público (indiferente, atento, lleno, vacío) existen
+  como arte; para que la escena cambie según el resultado de la tirada falta una regla de diseño (pendiente, sin motor).
+- Cuadro de diálogo bajo la escena (idea del dueño): cuando la situación trae `persona`, el relato va en un recuadro con el
+  nombre y rol de quien habla y, si tiene retrato (`arte/retratos.json`), su cara adaptada a píxel a la izquierda. Sin
+  retrato, el recuadro sale igual, solo con el nombre. Asignación propuesta, a confirmar por el dueño: Rosario Almonacid →
+  castaña, Valentina Oyarzo → azul, Francisca Soto → pelirroja, Carolina Bahamonde → morena, Teresa Aguilar → rizada,
+  Paula Henríquez → rubia.
+- Personajes básicos (decisión del dueño, 6 de diciembre de 2026, todavía sin aplicar a los datos): «Alex (protagonista,
+  profesor de Historia y músico aficionado, hoy residiendo en Porvenir, Magallanes), Schair (socio original del dúo Denavi
+  que ambos tienen juntos y empezaron en Concepción), Alejandra, novia inicial de Alex. El resto de personajes no tiene
+  dibujo asignado, pero utilizar esta lista de nombres: Carolyn, Eli, Jonathan, Brian, David, Julio, Julian, Carla, Jaime,
+  Benjamin, Thomas». Pendiente de resolver con el dueño antes de tocar `datos/situaciones` y el perfil: qué dibujo es
+  Alejandra y cuál Schair; que Alex sea profesor de Historia cambia el trabajo del perfil (§14 lo tiene como administrativo
+  y §4b acota los trabajos del juego); y si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja).
+
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 
 "Para darle más margen al personaje y al mismo tiempo reducir la complejidad del prototipo, por ahora dejémoslo en un

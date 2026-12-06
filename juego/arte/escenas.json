@@ -2,6 +2,16 @@
   "nota": "Catálogo de escenas del juego (arte/ESCENAS.md en datos). titulo, texto, musica y notas se editan en Twine (twine/escenas_a_twee.ts); imagen la pone el arte. musica es una ruta relativa a juego/ (arte/musica/...).",
   "escenas": [
     {
+      "id": "pieza",
+      "numero": 0,
+      "grupo": "Pantalla",
+      "titulo": "Tu pieza",
+      "texto": "Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.",
+      "imagen": "arte/previsualizacion/img/pieza-sentado.gif",
+      "musica": null,
+      "notas": "Vista isométrica; escena fija de la pantalla de ronda."
+    },
+    {
       "id": "escena_01",
       "numero": 1,
       "grupo": "Tocar y practicar",
@@ -532,14 +542,164 @@
       "notas": ""
     },
     {
-      "id": "pieza",
-      "numero": 0,
-      "grupo": "Pantalla",
-      "titulo": "Tu pieza",
-      "texto": "Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.",
-      "imagen": "arte/previsualizacion/img/pieza-sentado.gif",
+      "id": "escena_54",
+      "numero": 54,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Micro abierto solo con el sampler, público indiferente",
+      "texto": "Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_54.gif",
       "musica": null,
-      "notas": "Vista isométrica; escena fija de la pantalla de ronda."
+      "notas": ""
+    },
+    {
+      "id": "escena_55",
+      "numero": 55,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Micro abierto con público pequeño pero atento",
+      "texto": "Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_55.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_56",
+      "numero": 56,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Bar lleno que aplaude",
+      "texto": "El bar lleno aplaude al final del tema. Toque que salió bien.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_56.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_57",
+      "numero": 57,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Tocando en la plaza con el sampler a pilas",
+      "texto": "En una banca de la plaza con el sampler a pilas: una señora y una niña se detienen, el resto pasa con bolsas.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_57.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_58",
+      "numero": 58,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Telonero en un escenario grande",
+      "texto": "Telonero: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_58.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_59",
+      "numero": 59,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Prueba de sonido con el sonidista mirando el reloj",
+      "texto": "Prueba de sonido en el bar vacío; el sonidista mira el reloj.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_59.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_60",
+      "numero": 60,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Tocando en el living de la hermana",
+      "texto": "Tocando en el living para la hermana y la familia, sentados en el sofá.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_60.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_61",
+      "numero": 61,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "El primer tema con el que bailan",
+      "texto": "El primer tema con el que la gente se pone a bailar.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_61.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_62",
+      "numero": 62,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Alguien se acerca después del toque",
+      "texto": "Después del toque alguien se acerca a conversar mientras el barman ordena.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_62.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_63",
+      "numero": 63,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Guardando los cables solo",
+      "texto": "Guardando los cables sentado en el borde del escenario, con el bar vacío.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_63.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_64",
+      "numero": 64,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Tema en vivo en una radio",
+      "texto": "En la cabina de una radio con audífonos, la locutora pregunta y el tema suena en vivo.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_64.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_65",
+      "numero": 65,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Taller del sampler para un grupo chico",
+      "texto": "Enseñando el sampler y el controlador a tres personas alrededor de la mesa.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_65.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_66",
+      "numero": 66,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Jam en el garage con bajo y teclado",
+      "texto": "Jam en el garage: bajo, teclado y sampler, cada uno con su nota.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_66.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_67",
+      "numero": 67,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Fonda: la gente pasa y una sola baila",
+      "texto": "En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_67.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_68",
+      "numero": 68,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "En el terminal del ferry con viento",
+      "texto": "En una banca del terminal del ferry, con viento y dos personas que esperan.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_68.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_69",
+      "numero": 69,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Festival de noche con luces y público grande",
+      "texto": "Festival de noche: escenario mediano, luces de colores y público grande que baila.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_69.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

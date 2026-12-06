@@ -75,3 +75,22 @@ describe('situaciones del trabajo: transversales y acotadas (DISENO_PUBLICO.md �
     for (const s of situaciones.filter((x) => TRABAJO.includes(x.id))) expect(s.texto).not.toMatch(/asignatura|acreditaci|alumn|estudiant|oficina|turno|paciente|cliente/);
   });
 });
+
+describe('retratos del cuadro de diálogo', () => {
+  const retratos = JSON.parse(readFileSync(join(RAIZ, 'arte', 'retratos.json'), 'utf8')) as { retratos: { id: string; imagen: string; personas: string[] }[] };
+  it('cada retrato tiene su imagen en el repo y sus personas existen en las situaciones', () => {
+    const nombres = new Set<string>();
+    for (const f of ['provisional.json', 'escalera.json', 'etapas.json']) {
+      const txt = readFileSync(join(RAIZ, 'datos', 'situaciones', f), 'utf8');
+      for (const m of txt.matchAll(/"nombre":\s*"([^"]+)"/g)) nombres.add(m[1]!);
+    }
+    for (const r of retratos.retratos) {
+      expect(existsSync(join(RAIZ, r.imagen)), r.imagen).toBe(true);
+      for (const p of r.personas) expect(nombres.has(p), p).toBe(true);
+    }
+  });
+  it('los dibujos originales del dueño están junto a los retratos adaptados', () => {
+    expect(existsSync(join(RAIZ, 'arte', 'retratos', 'fuente', 'caras-1.png'))).toBe(true);
+    expect(existsSync(join(RAIZ, 'arte', 'retratos', 'fuente', 'caras-2.png'))).toBe(true);
+  });
+});

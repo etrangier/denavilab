@@ -182,7 +182,7 @@ Le dices que no tienes tiempo
 /* [[video_emprendimiento]] */
 
 :: bar_viernes [situacion escalera]
-/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_26 */
+/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
 Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.
 
 /* opciones: [[bar_viernes/set_ep]] [[bar_viernes/teclado]] [[bar_viernes/negociar]] [[bar_viernes/no]] · [[Situaciones]] */
@@ -250,7 +250,7 @@ Prefieres usar ese tiempo en tu música
 /* [[alumnos_produccion]] */
 
 :: ciclo_electronica [situacion escalera]
-/* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: escena_23 */
+/* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: escena_56 */
 Buscan residentes para el próximo año: una fecha al mes, pago fijo y difusión en sus redes.
 
 /* opciones: [[ciclo_electronica/residente]] [[ciclo_electronica/una_fecha]] [[ciclo_electronica/ambient]] [[ciclo_electronica/no]] · [[Situaciones]] */
@@ -284,7 +284,7 @@ No te ves tocando de noche todos los meses
 /* [[ciclo_electronica]] */
 
 :: festival_verano [situacion escalera]
-/* corporación cultural de la región, organiza un festival de verano en la costanera · escena: escena_23 */
+/* corporación cultural de la región, organiza un festival de verano en la costanera · escena: escena_69 */
 Abrieron la convocatoria para el escenario de artistas locales del festival de verano.
 
 /* opciones: [[festival_verano/escenario]] [[festival_verano/after]] [[festival_verano/publico]] [[festival_verano/producir]] · [[Situaciones]] */
@@ -1270,7 +1270,7 @@ Lo dejas para después
 /* [[derechos_autor]] */
 
 :: taller_produccion [situacion etapas]
-/* Centro Cultural del Estrecho, centro cultural de Punta Arenas · escena: escena_16 */
+/* Centro Cultural del Estrecho, centro cultural de Punta Arenas · escena: escena_65 */
 Un centro cultural te pide un taller de producción musical: tres meses, un grupo de doce personas que quieren hacer sus primeros temas. Pagan por sesión.
 
 /* opciones: [[taller_produccion/taller]] [[taller_produccion/corto]] [[taller_produccion/ciclo]] [[taller_produccion/no]] · [[Situaciones]] */
@@ -1338,7 +1338,7 @@ Lo archivas y empiezas otro
 /* [[tema_que_no_terminas]] */
 
 :: jam_garage [situacion etapas]
-/* Unos conocidos con una banda de garaje, tocan los sábados en una casa de Porvenir · escena: escena_36 */
+/* Unos conocidos con una banda de garaje, tocan los sábados en una casa de Porvenir · escena: escena_66 */
 Te invitan a una junta a tocar: una batería, dos guitarras y un garaje helado. "Trae lo que tengas, aquí nadie sabe mucho."
 
 /* opciones: [[jam_garage/tocar]] [[jam_garage/mirar]] [[jam_garage/grabar]] [[jam_garage/no]] · [[Situaciones]] */
@@ -1440,7 +1440,7 @@ Cierras el formulario; otro día
 /* [[nombre_artistico]] */
 
 :: telonear_banda_nacional [situacion etapas]
-/* La productora del show, trae a una banda conocida del país a la región · escena: escena_25 */
+/* La productora del show, trae a una banda conocida del país a la región · escena: escena_58 */
 Una banda conocida del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.
 
 /* opciones: [[telonear_banda_nacional/postular]] [[telonear_banda_nacional/adentro]] [[telonear_banda_nacional/publico]] [[telonear_banda_nacional/no]] · [[Situaciones]] */
@@ -1576,7 +1576,7 @@ Lo miras pasar
 /* [[video_que_se_comparte]] */
 
 :: fonda_fiestas_patrias [situacion etapas]
-/* La fonda del barrio, busca música en vivo para septiembre · escena: escena_53 */
+/* La fonda del barrio, busca música en vivo para septiembre · escena: escena_67 */
 La fonda del barrio quiere música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.
 
 /* opciones: [[fonda_fiestas_patrias/tuyo]] [[fonda_fiestas_patrias/repertorio]] [[fonda_fiestas_patrias/grabada]] [[fonda_fiestas_patrias/no]] · [[Situaciones]] */
@@ -2086,7 +2086,7 @@ Preguntas en un grupo de músicos si alguien los conoce
 /* [[playlist_pagada]] */
 
 :: telonero [situacion provisional]
-/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_25 */
+/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_58 */
 Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.
 
 /* opciones: [[telonero/pista]] [[telonero/en_vivo]] [[telonero/reprogramar]] [[telonero/rechazar]] · [[Situaciones]] */
@@ -2256,7 +2256,7 @@ Vas y te quedas hasta tarde
 /* [[carrete]] */
 
 :: radio [situacion provisional]
-/* Cristián Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: escena_51 */
+/* Cristián Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
 Tiene un programa de música local y busca artistas nuevos de la región. Te escribe por Instagram.
 
 /* opciones: [[radio/mandar_tema]] [[radio/entrevista]] [[radio/contactos_radio]] [[radio/no_responder]] · [[Situaciones]] */
@@ -2290,7 +2290,7 @@ Te da vergüenza y no respondes
 /* [[radio]] */
 
 :: microfono_abierto [situacion provisional]
-/* Rosario Almonacid, profesora de música en Porvenir, organiza un micrófono abierto · escena: escena_25 */
+/* Rosario Almonacid, profesora de música en Porvenir, organiza un micrófono abierto · escena: escena_55 */
 Una vez al mes hay micrófono abierto en el centro cultural: cinco minutos por persona, unas veinte personas mirando, casi todos conocidos.
 
 /* opciones: [[microfono_abierto/tocar_pista]] [[microfono_abierto/tocar_acordes]] [[microfono_abierto/ir_mirar]] [[microfono_abierto/no_ir]] · [[Situaciones]] */

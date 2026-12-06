@@ -35,7 +35,7 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
 
 ## Flujo de edición en la app de Twine
 
-1. `npm run twine:exportar` deja la historia completa en `twine/denavi-prototipo/denavi-life.twee` (no se versiona;
+1. `npm run twine:exportar` (situaciones, escenas, lugares y retratos) deja la historia completa en `twine/denavi-prototipo/denavi-life.twee` (no se versiona;
    Twine abre una historia por archivo, por eso los cuatro `.twee` de `src/` van juntos ahí).
 2. En Twine (escritorio, 2.6 o más nuevo): Biblioteca → Importar → `denavi-life.twee`. Para **reproducirla desde
    Twine** con motor, imágenes, música y fuentes, deja corriendo `npm run twine:build && npm run twine:servir` (puerto

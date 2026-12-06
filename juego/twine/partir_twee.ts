@@ -1,7 +1,7 @@
 // Parte el .twee exportado desde la app de Twine (Historia → Detalles → Exportar como Twee, guardado como
 // twine/denavi-prototipo/denavi-life.twee) de vuelta en los cuatro archivos de src/, por etiquetas:
 //   situacion / opcion → situaciones.twee · escena → escenas.twee · lugar → lugares.twee · el resto → juego.twee
-// Los hubs van con su familia por nombre (Situaciones, Escenas, Lugares). Se quitan los metadatos de posición que
+// Los hubs van con su familia por nombre (Situaciones, Escenas, Lugares, y Retratos a retratos.twee). Se quitan los metadatos de posición que
 // agrega Twine ({"position":..,"size":..}) para que los archivos no cambien por mover cajas en el grafo.
 // Uso: node twine/partir_twee.ts [archivo.twee]   (sin archivo: denavi-life.twee; si no existe, no hace nada)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { leerTwee, type Pasaje } from './twee.ts';
 import { JUNTADO, SRC } from './juntar_twee.ts';
 
-const HUBS: Record<string, string> = { Situaciones: 'situaciones.twee', Escenas: 'escenas.twee', Lugares: 'lugares.twee' };
+const HUBS: Record<string, string> = { Situaciones: 'situaciones.twee', Escenas: 'escenas.twee', Lugares: 'lugares.twee', Retratos: 'retratos.twee' };
 /** Twine exporta el guion y la hoja de estilo con estos nombres; aquí se llaman Puente y Estilos. */
 const RENOMBRES: Record<string, string> = { 'Story JavaScript': 'Puente', 'Story Stylesheet': 'Estilos' };
 
@@ -19,6 +19,7 @@ export function destino(p: Pasaje): string {
   if (p.etiquetas.some((e) => e === 'situacion' || e === 'opcion')) return 'situaciones.twee';
   if (p.etiquetas.includes('escena')) return 'escenas.twee';
   if (p.etiquetas.includes('lugar')) return 'lugares.twee';
+  if (p.nombre === 'Retratos' && p.etiquetas.includes('datos')) return 'retratos.twee';
   return 'juego.twee';
 }
 

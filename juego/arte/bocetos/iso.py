@@ -546,7 +546,16 @@ def recolorear(sp, pelo, ropa, pantalon):
     return s
 
 
+_SPRITES = {}
+
+
 def persona(quien='yo', cerrado=False):
+    if quien != 'yo' and quien not in OTROS:
+        # personajes con sprite propio (arte/bocetos/sprite/<quien>-001.png y -002.png, ver personajes.py)
+        clave = (quien, cerrado)
+        if clave not in _SPRITES:
+            _SPRITES[clave] = Image.open(AQUI / 'sprite' / f"{quien}-{'002' if cerrado else '001'}.png").convert('RGBA')
+        return _SPRITES[clave].copy()
     sp = CERRADO if cerrado else ABIERTO
     # Siempre una copia: los modificadores (manos, gorro, audífonos) dibujan encima y no deben tocar el sprite base.
     return sp.copy() if quien == 'yo' else recolorear(sp, *OTROS[quien])

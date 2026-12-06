@@ -297,7 +297,7 @@
       ],
       "etapaMin": 1,
       "etapaMax": 2,
-      "escena": "escena_25"
+      "escena": "escena_58"
     },
     {
       "id": "deuda_banco",
@@ -623,7 +623,7 @@
       "condiciones": [],
       "etapaMin": 1,
       "etapaMax": 2,
-      "escena": "escena_51"
+      "escena": "escena_64"
     },
     {
       "id": "microfono_abierto",
@@ -702,7 +702,7 @@
         }
       ],
       "etapaMax": 1,
-      "escena": "escena_25"
+      "escena": "escena_55"
     },
     {
       "id": "mostrar_tema",

@@ -1,0 +1,11 @@
+{
+  "nota": "Retratos para el cuadro de diálogo bajo la escena (arte/bocetos/retratos.py, a partir de los dibujos del dueño en arte/retratos/fuente/). La asignación persona → retrato es una propuesta: el dueño la confirma o la cambia aquí.",
+  "retratos": [
+    { "id": "castana", "imagen": "arte/retratos/castana.png", "personas": ["Rosario Almonacid"] },
+    { "id": "azul", "imagen": "arte/retratos/azul.png", "personas": ["Valentina Oyarzo"] },
+    { "id": "pelirroja", "imagen": "arte/retratos/pelirroja.png", "personas": ["Francisca Soto"] },
+    { "id": "morena", "imagen": "arte/retratos/morena.png", "personas": ["Carolina Bahamonde"] },
+    { "id": "rizada", "imagen": "arte/retratos/rizada.png", "personas": ["Teresa Aguilar"] },
+    { "id": "rubia", "imagen": "arte/retratos/rubia.png", "personas": ["Paula Henríquez"] }
+  ]
+}

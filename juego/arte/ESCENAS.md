@@ -95,6 +95,33 @@ Formato: situación → viñeta (emote). Entre paréntesis, el diseño que la di
 52. Lluvia en el zinc, micrófono apoyado en la ventana (gotas).
 53. Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta (nota).
 
+### Tocar en vivo: público y lugares (tanda 3, escenas 54 a 69)
+Pedido del dueño: escenas realistas y variadas de tocar en vivo. `arte/bocetos/tanda3_iso.py` dibuja 16: micro abierto solo
+con el sampler y público indiferente (54), micro abierto con público chico pero atento (55), bar lleno que aplaude (56),
+plaza con el sampler a pilas (57), telonero en escenario grande (58), prueba de sonido con el sonidista mirando el reloj (59),
+living de la hermana (60), el primer tema con el que bailan (61), alguien se acerca después del toque (62), guardando los
+cables solo (63), radio (64), taller (65), jam en el garage (66), fonda (67), terminal del ferry (68) y festival de noche (69).
+Diez situaciones apuntan a ellas (microfono_abierto→55, ciclo_electronica→56, telonero y telonear_banda_nacional→58,
+bar_viernes→61, radio→64, taller_produccion→65, jam_garage→66, fonda_fiestas_patrias→67, festival_verano→69); las variantes
+de público (54, 56, 59, 62, 63) quedan para cuando la escena pueda depender del resultado de la tirada (pendiente de diseño).
+Regla de multitud: dos filas separadas 20 celdas de profundidad (x + y) y 6 a 8 celdas en (x − y), dibujadas de atrás
+hacia adelante, para que se vea la cara de cada persona.
+
+### Personajes con sprite propio y retratos
+`arte/bocetos/personajes.py` arma seis mujeres en el formato del juego (32×32, ojos abiertos y cerrados) a partir de las
+caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png` y `caras-2.png`): cuerpo del protagonista recoloreado,
+cabeza nueva con dos ojos en tres cuartos (pestaña, blanco a ambos lados, iris en tres tonos con brillo, párpado inferior
+suave, ceja del color del pelo, boca de dos píxeles, mejillas rosadas) y peinado dibujado píxel a píxel según la referencia:
+pelirroja (vincha y trenza), morena (raya al medio, chaqueta con franjas), rizada (melena corta con rulo, collar), castaña
+(pelo largo ondulado), azul (chasquilla en puntas y cola alta), rubia (melena esponjosa, pecas). El acabado del pelo es
+procedimental (`pulir_pelo`): luz en los bordes de arriba y la izquierda, sombra abajo y a la derecha, mechones y sombra de la
+chasquilla sobre la frente. `persona('<nombre>')` en iso.py los carga desde `sprite/<nombre>-001.png` y `-002.png`.
+Hojas de control: `vinetas/personajes-hoja.png` y `vinetas/personajes-comparacion.png` (referencia arriba, sprite abajo).
+
+`arte/bocetos/retratos.py` adapta las mismas caras a 48×48 (paleta reducida, contorno, fondo transparente) para el
+cuadro de diálogo bajo la escena (`arte/retratos/<nombre>.png`); `arte/retratos.json` dice qué persona de las situaciones
+usa cada retrato (propuesta, la confirma el dueño) y `npm run twine:exportar` lo lleva al pasaje «Retratos».
+
 ## Reglas para que se vea unificado
 - Escala por el cuerpo, no por la cabeza: hombros ~12 px ≈ 45 cm (~27 px por metro). Medidas reales en
   `datos/equipos/fichas.json` (dato "Medidas", con fuente): EP-133 240×176 mm → 7×5 px; D1 270×130 → 8×4;

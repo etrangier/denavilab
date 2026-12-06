@@ -83,6 +83,10 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
 /* Situación y opciones */
 .persona { color: var(--suave); font-size: .85em; }
+.dialogo { display: flex; gap: 1em; align-items: flex-start; margin: 0 auto 1em; max-width: 400px; padding: .6em; border: 1px solid var(--borde); border-radius: 6px; background: rgba(255, 255, 255, .03); }
+.dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: pixelated; }
+.dialogo .habla { flex: 1 1 auto; min-width: 0; }
+.dialogo .persona { margin-bottom: .3em; }
 .situacion { font-family: var(--pixel); font-size: 1.3em; line-height: 1.5; margin: .2em 0 1.4em; }
 .opcion > div { font-family: var(--pixel); font-size: 1.15em; }
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
@@ -215,6 +219,18 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     });
     campos.id = id; campos.texto = resto.join('\n').trim();
     return campos;
+  };
+
+  setup.retrato = function (nombre) {
+    // El pasaje Retratos: «Nombre | ruta». Devuelve la ruta del retrato de esa persona, o '' si no tiene.
+    var p = pasaje('Retratos');
+    if (!p || !nombre) return '';
+    var ruta = '';
+    p.texto.split('\n').forEach(function (l) {
+      var m = /^(.+?)\s*\|\s*(\S+)\s*$/.exec(l.trim());
+      if (m && m[1].trim() === nombre.trim()) ruta = m[2];
+    });
+    return ruta;
   };
 
   setup.lugar = function (l) {
@@ -495,9 +511,18 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     pintarEscena(out, setup.escena(setup.escenaDeSituacion(s)));
     cabecera(out, v);
     menu(out, v);
-    if (s.persona) out.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
+    // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
-    out.appendChild(relato);
+    if (s.persona) {
+      var dialogo = el('div', 'dialogo');
+      var retrato = setup.retrato(s.persona.nombre);
+      if (retrato) { var cara = el('img', 'retrato'); cara.src = setup.ruta(retrato); cara.alt = s.persona.nombre; dialogo.appendChild(cara); }
+      var habla = el('div', 'habla');
+      habla.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
+      habla.appendChild(relato);
+      dialogo.appendChild(habla);
+      out.appendChild(dialogo);
+    } else out.appendChild(relato);
     var ul = el('ul', 'opciones esperando');
     teclear(relato, function () { ul.classList.remove('esperando'); });
     s.opciones.forEach(function (o, i) {

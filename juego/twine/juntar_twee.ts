@@ -10,7 +10,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 export const SRC = join(AQUI, 'denavi-prototipo', 'src');
 export const JUNTADO = join(AQUI, 'denavi-prototipo', 'denavi-life.twee');
 /** juego.twee primero (trae StoryTitle y StoryData), después los generados en orden. */
-export const ORDEN = ['juego.twee', 'situaciones.twee', 'escenas.twee', 'lugares.twee'];
+export const ORDEN = ['juego.twee', 'situaciones.twee', 'escenas.twee', 'lugares.twee', 'retratos.twee'];
 
 export function juntar(src = SRC): string {
   const nombres = readdirSync(src).filter((f) => f.endsWith('.twee'));

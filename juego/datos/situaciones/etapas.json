@@ -1522,7 +1522,7 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_16"
+      "escena": "escena_65"
     },
     {
       "id": "tema_que_no_terminas",
@@ -1660,7 +1660,7 @@
           "exito": {}
         }
       ],
-      "escena": "escena_36"
+      "escena": "escena_66"
     },
     {
       "id": "tutorial_nocturno",
@@ -1860,7 +1860,7 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_25"
+      "escena": "escena_58"
     },
     {
       "id": "matrimonio_dj",
@@ -2148,7 +2148,7 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_53"
+      "escena": "escena_67"
     },
     {
       "id": "musico_mayor",

@@ -2,6 +2,9 @@
 Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambiar el título, el texto, las notas y la música
 (`musica: arte/musica/tu-pista.mp3`, ver arte/musica/README.md). La imagen la pone el arte cuando la escena está dibujada.
 
+''Pantalla''
+* [[pieza]] ✓
+
 ''Tocar y practicar''
 * [[escena_01]] ✓
 * [[escena_02]] ✓
@@ -71,10 +74,35 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_52]] ✓
 * [[escena_53]] ✓
 
-''Pantalla''
-* [[pieza]] ✓
+''Tocar en vivo: público y lugares''
+* [[escena_54]] ✓
+* [[escena_55]] ✓
+* [[escena_56]] ✓
+* [[escena_57]] ✓
+* [[escena_58]] ✓
+* [[escena_59]] ✓
+* [[escena_60]] ✓
+* [[escena_61]] ✓
+* [[escena_62]] ✓
+* [[escena_63]] ✓
+* [[escena_64]] ✓
+* [[escena_65]] ✓
+* [[escena_66]] ✓
+* [[escena_67]] ✓
+* [[escena_68]] ✓
+* [[escena_69]] ✓
 
 [[Inicio]]
+
+:: pieza [escena pantalla]
+título: Tu pieza
+imagen: arte/previsualizacion/img/pieza-sentado.gif
+musica: 
+notas: Vista isométrica; escena fija de la pantalla de ronda.
+
+Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.
+
+/* [[Escenas]] */
 
 :: escena_01 [escena tocar-y-practicar]
 título: Tocando el EP-133 con audífonos de noche
@@ -606,13 +634,163 @@ Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta 
 
 /* [[Escenas]] */
 
-:: pieza [escena pantalla]
-título: Tu pieza
-imagen: arte/previsualizacion/img/pieza-sentado.gif
+:: escena_54 [escena tocar-en-vivo-publico-y-lugares]
+título: Micro abierto solo con el sampler, público indiferente
+imagen: arte/bocetos/vinetas/tanda3/escena_54.gif
 musica: 
-notas: Vista isométrica; escena fija de la pantalla de ronda.
+notas: 
 
-Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.
+Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.
+
+/* [[Escenas]] */
+
+:: escena_55 [escena tocar-en-vivo-publico-y-lugares]
+título: Micro abierto con público pequeño pero atento
+imagen: arte/bocetos/vinetas/tanda3/escena_55.gif
+musica: 
+notas: 
+
+Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.
+
+/* [[Escenas]] */
+
+:: escena_56 [escena tocar-en-vivo-publico-y-lugares]
+título: Bar lleno que aplaude
+imagen: arte/bocetos/vinetas/tanda3/escena_56.gif
+musica: 
+notas: 
+
+El bar lleno aplaude al final del tema. Toque que salió bien.
+
+/* [[Escenas]] */
+
+:: escena_57 [escena tocar-en-vivo-publico-y-lugares]
+título: Tocando en la plaza con el sampler a pilas
+imagen: arte/bocetos/vinetas/tanda3/escena_57.gif
+musica: 
+notas: 
+
+En una banca de la plaza con el sampler a pilas: una señora y una niña se detienen, el resto pasa con bolsas.
+
+/* [[Escenas]] */
+
+:: escena_58 [escena tocar-en-vivo-publico-y-lugares]
+título: Telonero en un escenario grande
+imagen: arte/bocetos/vinetas/tanda3/escena_58.gif
+musica: 
+notas: 
+
+Telonero: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.
+
+/* [[Escenas]] */
+
+:: escena_59 [escena tocar-en-vivo-publico-y-lugares]
+título: Prueba de sonido con el sonidista mirando el reloj
+imagen: arte/bocetos/vinetas/tanda3/escena_59.gif
+musica: 
+notas: 
+
+Prueba de sonido en el bar vacío; el sonidista mira el reloj.
+
+/* [[Escenas]] */
+
+:: escena_60 [escena tocar-en-vivo-publico-y-lugares]
+título: Tocando en el living de la hermana
+imagen: arte/bocetos/vinetas/tanda3/escena_60.gif
+musica: 
+notas: 
+
+Tocando en el living para la hermana y la familia, sentados en el sofá.
+
+/* [[Escenas]] */
+
+:: escena_61 [escena tocar-en-vivo-publico-y-lugares]
+título: El primer tema con el que bailan
+imagen: arte/bocetos/vinetas/tanda3/escena_61.gif
+musica: 
+notas: 
+
+El primer tema con el que la gente se pone a bailar.
+
+/* [[Escenas]] */
+
+:: escena_62 [escena tocar-en-vivo-publico-y-lugares]
+título: Alguien se acerca después del toque
+imagen: arte/bocetos/vinetas/tanda3/escena_62.gif
+musica: 
+notas: 
+
+Después del toque alguien se acerca a conversar mientras el barman ordena.
+
+/* [[Escenas]] */
+
+:: escena_63 [escena tocar-en-vivo-publico-y-lugares]
+título: Guardando los cables solo
+imagen: arte/bocetos/vinetas/tanda3/escena_63.gif
+musica: 
+notas: 
+
+Guardando los cables sentado en el borde del escenario, con el bar vacío.
+
+/* [[Escenas]] */
+
+:: escena_64 [escena tocar-en-vivo-publico-y-lugares]
+título: Tema en vivo en una radio
+imagen: arte/bocetos/vinetas/tanda3/escena_64.gif
+musica: 
+notas: 
+
+En la cabina de una radio con audífonos, la locutora pregunta y el tema suena en vivo.
+
+/* [[Escenas]] */
+
+:: escena_65 [escena tocar-en-vivo-publico-y-lugares]
+título: Taller del sampler para un grupo chico
+imagen: arte/bocetos/vinetas/tanda3/escena_65.gif
+musica: 
+notas: 
+
+Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
+
+/* [[Escenas]] */
+
+:: escena_66 [escena tocar-en-vivo-publico-y-lugares]
+título: Jam en el garage con bajo y teclado
+imagen: arte/bocetos/vinetas/tanda3/escena_66.gif
+musica: 
+notas: 
+
+Jam en el garage: bajo, teclado y sampler, cada uno con su nota.
+
+/* [[Escenas]] */
+
+:: escena_67 [escena tocar-en-vivo-publico-y-lugares]
+título: Fonda: la gente pasa y una sola baila
+imagen: arte/bocetos/vinetas/tanda3/escena_67.gif
+musica: 
+notas: 
+
+En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.
+
+/* [[Escenas]] */
+
+:: escena_68 [escena tocar-en-vivo-publico-y-lugares]
+título: En el terminal del ferry con viento
+imagen: arte/bocetos/vinetas/tanda3/escena_68.gif
+musica: 
+notas: 
+
+En una banca del terminal del ferry, con viento y dos personas que esperan.
+
+/* [[Escenas]] */
+
+:: escena_69 [escena tocar-en-vivo-publico-y-lugares]
+título: Festival de noche con luces y público grande
+imagen: arte/bocetos/vinetas/tanda3/escena_69.gif
+musica: 
+notas: 
+
+Festival de noche: escenario mediano, luces de colores y público grande que baila.
 
 /* [[Escenas]] */
 

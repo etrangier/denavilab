@@ -1,0 +1,13 @@
+:: Retratos [datos]
+Quién aparece dibujado en el cuadro de diálogo bajo la escena: una línea por persona, «Nombre | ruta del retrato».
+Los nombres son los de `persona.nombre` en las situaciones; una persona sin línea sale solo con su nombre y rol.
+Se genera desde arte/retratos.json (npm run twine:exportar); los retratos salen de arte/bocetos/retratos.py.
+
+Rosario Almonacid | arte/retratos/castana.png
+Valentina Oyarzo | arte/retratos/azul.png
+Francisca Soto | arte/retratos/pelirroja.png
+Carolina Bahamonde | arte/retratos/morena.png
+Teresa Aguilar | arte/retratos/rizada.png
+Paula Henríquez | arte/retratos/rubia.png
+
+/* [[Inicio]] */
