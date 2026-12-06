@@ -325,6 +325,7 @@ def bar(f=0):
         c = P['amarillo'] if (k + f) % 3 else P['coral_osc']
         d.point((x, y - ALTO + 8 + (k % 2) * 2), fill=c)
         d.line([(x, y - ALTO + 5), (x, y - ALTO + 7 + (k % 2) * 2)], fill=LINEA)
+    botellas(d, 'der', 18, 30, 8); botellas(d, 'der', 18, 20, 8)      # repisas de botellas sobre la barra
     return im, d
 
 
@@ -453,8 +454,32 @@ def microfono(d, x, y, alt=24, z=0):
     d.point((X, Y - alt - 3), fill=(40, 40, 50))
 
 
+def telon(d, muro, a, w, alt=ALTO - 8, ox=OX, oy=OY):
+    """Cortina oscura detrás del escenario (como en los bares de las referencias): paño granate con pliegues verticales."""
+    pts = en_muro(d, muro, a, 0, w, alt, (72, 30, 44), (40, 18, 26), ox, oy)
+    (tx0, ty0), (tx1, ty1), (bx1, by1), (bx0, by0) = pts
+    n = abs(tx1 - tx0) // 3
+    for k in range(1, n):
+        t = k / n
+        d.line([(round(tx0 + (tx1 - tx0) * t), round(ty0 + (ty1 - ty0) * t)),
+                (round(bx0 + (bx1 - bx0) * t), round(by0 + (by1 - by0) * t))], fill=(54, 22, 34) if k % 2 else (84, 38, 52))
+
+
+def botellas(d, muro='der', a=18, z=30, w=8, ox=OX, oy=OY):
+    """Repisa con botellas detrás de la barra."""
+    pts = en_muro(d, muro, a, z, w, 2, P['madera_osc'], LINEA, ox, oy)
+    (x0, y0), (x1, y1) = sorted([pts[3], pts[2]])
+    for k in range((x1 - x0) // 3):
+        x = x0 + 2 + k * 3; y = round(y0 + (y1 - y0) * (x - x0) / max(1, x1 - x0))
+        c = (P['verde'], P['teal'], P['amarillo'], P['coral_osc'], P['crema'])[k % 5]
+        d.line([(x, y - 2), (x, y - 6)], fill=c); d.point((x, y - 7), fill=LINEA)
+        d.point((x, y - 3), fill=P['crema'])
+
+
 def escenario(d, x, y, w, h, alt=6):
-    prisma(d, x, y, 0, w, h, alt, MADERA_OSC)
+    r = prisma(d, x, y, 0, w, h, alt, MADERA_OSC)
+    # borde delantero iluminado, como las tarimas de las referencias
+    d.line([r['Dt'], r['Ct'], r['Bt']], fill=(150, 112, 80))
 
 
 def meson(d, x, y, w, h=4, alt=12):
@@ -722,6 +747,21 @@ def _pierna(d, c, x0, y0, largo, zapato=True):
     if zapato:
         d.rectangle([x0, y0 + largo - 1, x0 + 3, y0 + largo], fill=c['zap_cla'], outline=TRAZO)
         d.point((x0 + 2, y0 + largo - 1), fill=c['zap_osc'])
+
+
+def pose_de_espaldas(sp):
+    """De espaldas (el público mira al escenario, como en las referencias): la cara se cubre con el pelo, más oscuro abajo
+    en la nuca; el cuerpo queda igual, que a esta escala se lee lo mismo por delante que por detrás."""
+    s = sp.copy(); px = s.load()
+    from collections import Counter
+    cuenta = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if px[x, y][3] and px[x, y][:3] != TRAZO)
+    pelo = cuenta.most_common(1)[0][0] if cuenta else (80, 60, 70)
+    nuca = tuple(int(c * 0.78) for c in pelo)
+    for y in range(5, 17):
+        for x in range(32):
+            if px[x, y][3] and px[x, y][:3] != TRAZO:
+                px[x, y] = (nuca if y >= 12 else pelo) + (255,)
+    return s
 
 
 def pose_sentado(sp):

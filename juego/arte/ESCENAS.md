@@ -150,6 +150,14 @@ protagonista en la tarima se corrió a `x - y >= 3`: en la columna de la arista 
 un cable colgando de su cabeza. En la 60 (living) el sofá va adelante del todo para que la mesita del piso no quede
 detrás de una cabeza.
 
+Referencias miradas el 6 de diciembre de 2026 (búsqueda de imágenes, nada descargado): bares de rock y conciertos
+isométricos. Convenciones que se copiaron: el **público mira al escenario, de espaldas a la cámara** (`pose_de_espaldas`:
+la cara se cubre con el pelo, nuca más oscura; `gente()` la aplica al público anónimo `publico*` en escenas con
+`im.info['escenario']`, y los personajes con nombre siguen de frente para que el dueño los reconozca); **cortina oscura
+detrás de la tarima** (`telon`, granate con pliegues) que separa el escenario del resto del bar; **borde delantero de la
+tarima iluminado**; **repisas de botellas** en el muro del bar (`botellas`, en todos los `bar()`); parlantes a ambos lados
+y luces desde arriba (ya estaban).
+
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
 partir de las caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png`, `caras-2.png` y `caras-3-schair.png`):

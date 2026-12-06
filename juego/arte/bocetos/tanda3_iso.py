@@ -77,6 +77,8 @@ def gente(im, q, lista):
         dz, dx = 0, 0
         if modo == 'baila': dz = (0, 1, 0, 1)[(q['f'] + k) % 4]
         sp = yo(q) if quien == 'yo' else otro(quien, q if k % 2 == 0 else dict(q, bob=1 - q['bob']))  # respiran alternados
+        if quien.startswith('publico') and im.info.get('escenario') and modo != 'camina':
+            sp = pose_de_espaldas(sp)                                  # el público anónimo mira al escenario
         if modo == 'baila': sp = pose_bailando(sp, (q['f'] + k) // 2)
         if modo == 'camina': sp = pose_caminando(sp, q['f'] + k); dx = ((q['f'] + k) % 4) - 2
         X, Y = poner(im, sp, x, y, dz=dz, dx=dx)
@@ -90,7 +92,9 @@ def cuadro3(f):
 
 
 def bar_con_escenario(f, w=12, h=10):
-    im, d = bar(f); escenario(d, 2, 2, w, h); parlante(d, 2, h - 2, 14); microfono(d, w + 1, 5, 20, z=6)   # delante y a la derecha del cantante, la cápsula a la altura de la boca
+    im, d = bar(f); im.info['escenario'] = True
+    telon(d, 'izq', 1, h + 1); telon(d, 'der', 1, w + 1)             # cortina detrás de la tarima
+    escenario(d, 2, 2, w, h); parlante(d, 2, h - 2, 14); microfono(d, w + 1, 5, 20, z=6)   # delante y a la derecha del cantante, la cápsula a la altura de la boca
     return im, d
 
 
@@ -150,7 +154,7 @@ def e57(f):  # en la plaza con el sampler a pilas: una señora y una niña se de
 
 
 def e58(f):  # telonero: escenario grande, la banda principal espera al costado y el público todavía está en la barra
-    q = cuadro3(f); im, d = bar(f); escenario(d, 2, 2, 18, 12, 7); parlante(d, 2, 11, 16); parlante(d, 17, 2, 16); microfono(d, 14, 4, 22, z=7)
+    q = cuadro3(f); im, d = bar(f); im.info['escenario'] = True; telon(d, 'izq', 1, 13); telon(d, 'der', 1, 19); escenario(d, 2, 2, 18, 12, 7); parlante(d, 2, 11, 16); parlante(d, 17, 2, 16); microfono(d, 14, 4, 22, z=7)
     d = luces_escenario(im, 2, 2, f)
     hm = mesa_sampler(d, 9, 6, 7)
     X, Y = poner(im, yo(q), 8, 5, dz=7); d = ImageDraw.Draw(im)
@@ -273,7 +277,7 @@ def e68(f):  # en el terminal del ferry, con viento y dos personas que esperan
 
 def e69(f):  # festival de noche: escenario mediano, luces y público grande
     q = cuadro3(f); im, d = exterior(f=f, noche=True)
-    escenario(d, 2, 2, 18, 10, 8); parlante(d, 2, 9, 18); parlante(d, 17, 2, 18); d = luces_escenario(im, 2, 2, f)
+    im.info['escenario'] = True; escenario(d, 2, 2, 18, 10, 8); parlante(d, 2, 9, 18); parlante(d, 17, 2, 18); d = luces_escenario(im, 2, 2, f)
     hm = mesa_sampler(d, 8, 5, 8)
     X, Y = poner(im, yo(q), 7, 4, dz=8); d = ImageDraw.Draw(im)
     manos_tocando(d, yo(q), *hm, f)
