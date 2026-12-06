@@ -398,8 +398,8 @@ def e39(f):
 def e40(f):
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 2, 10, 16)
     CX, CY = acostado_en_cama(im, LADO - 12, 2, 10, 16, yo(q), dz=q['bob'], pano=True); d = ImageDraw.Draw(im)
-    X2, Y2 = iso(2, 20); ukelele(d, X2 - 4, Y2 - 16)
-    zeta(d, CX + 8, CY - 18 + q['fl']); gota(d, CX - 14, CY - 10 - q['fl']); return im
+    X2, Y2 = iso(1, 12); ukelele(d, X2 - 10, Y2 - 9)       # el ukelele apoyado en el piso contra la pared izquierda
+    zeta(d, CX + 10, CY - 14 + q['fl']); gota(d, CX - 10, CY - 6 - q['fl']); return im
 
 
 def e41(f):

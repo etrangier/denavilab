@@ -113,9 +113,11 @@ del juego y redibujan piernas y brazos con sus propios colores, así sirven para
 `pose_sentado` (muslos hacia el frente, canillas cortas, zapatos adelante), `pose_caminando(sp, paso)` (una pierna
 adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp, tiempo)` (un brazo arriba, el pie
 contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
-sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza de perfil boca arriba, `cabeza_perfil`: mapa `PERFIL` dibujado ya en su orientación final,
-mentón hacia los pies, nariz hacia el techo, coronilla en la almohada, pelo del tono real del sprite y cuello saliendo
-de la frazada; cuerpo como bulto bajo la frazada, pies al final; segunda versión tras «no se entiende nada» del dueño). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+sobre los pads, alternando con el cuadro) y `acostado_en_cama` (`cabeza_perfil`: la cabeza frontal del propio sprite con los ojos cerrados, cuello de piel que entra en
+la frazada, leve inclinación hacia la almohada y paño sobre la frente si se pide; cuerpo como bulto bajo la frazada, pies
+al final). Se probaron dos versiones de perfil (mapa rotado, mapa inclinado) y ninguna se entendía a esta escala: la
+cámara isométrica mira desde arriba, así que a quien está boca arriba se le ve la cara, y de perfil se vería a alguien
+de lado. Tercera versión tras «no se entiende nada» y «observa bien la cara del personaje durmiendo» del dueño. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos

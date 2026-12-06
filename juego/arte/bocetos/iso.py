@@ -704,43 +704,31 @@ def manos_tocando(d, sp, X, Y, f=0):
     d.rectangle([X + 2 - dx, Y - 2, X + 4 - dx, Y - 1], fill=piel, outline=None)
 
 
-PERFIL = [  # cabeza acostada boca arriba, vista de perfil: mentón a la izquierda, nariz hacia arriba, coronilla a la derecha,
-    # pelo cubriendo la nuca (abajo) y el cuello saliendo abajo a la izquierda hacia el cuerpo
-    "......#..........",
-    ".....#s#..#####..",
-    "..###spppHHHHHH#.",
-    ".#sssEEpsHHHHHHH#",
-    "#msssssssHHHHHHH#",
-    "#ssssssssHHHHHHH#",
-    ".#ssssssHHHHHHHH#",
-    "..#NNN##HHHHHHH#.",
-    "..#NNN#.#HHHHH#..",
-    "...###...#####...",
-]
-
-
 def cabeza_perfil(sp, pano=False):
-    """La cabeza del sprite acostada boca arriba, de perfil (la nariz apunta al techo, la coronilla hacia la almohada,
-    el cuello sale hacia el cuerpo). Usa el pelo y la piel del propio sprite; con pano, un paño claro en la frente."""
+    """La cabeza del sprite para alguien acostado boca arriba. La cámara isométrica mira desde arriba, así que a quien está
+    boca arriba se le ve la cara de frente (de perfil se vería a alguien de lado): se usa la cabeza frontal del propio
+    sprite con los ojos cerrados, un cuello de piel que entra en la frazada y una leve inclinación hacia la almohada.
+    Con pano, un paño claro cruzado sobre la frente."""
     px = sp.load()
     piel = px[12, 13][:3]
-    from collections import Counter                            # el tono de pelo más frecuente en la parte alta de la cabeza
-    pelo = Counter(px[x, y][:3] for y in range(1, 7) for x in range(8, 24) if px[x, y][3] and px[x, y][:3] != TRAZO).most_common(1)[0][0]
-    pelo_osc = tuple(int(v * 0.7) for v in pelo); pelo_luz = tuple(min(255, int(v * 1.35) + 10) for v in pelo)
-    piel_som = tuple(int(v * 0.82) for v in piel)
-    col = {'#': TRAZO, 'H': pelo, 's': piel, 'N': piel_som, 'E': TRAZO, 'm': (150, 70, 80), 'p': P['crema'] if pano else piel}
-    im = Image.new('RGBA', (len(PERFIL[0]), len(PERFIL)), (0, 0, 0, 0))
-    q = im.load()
-    for y, fila in enumerate(PERFIL):
-        for x, ch in enumerate(fila):
-            if ch in col:
-                c = col[ch]
-                if ch == 'H':
-                    if y >= 6 or x >= 15: c = pelo_osc           # la nuca contra la almohada y la coronilla, en sombra
-                    elif y <= 2 and x <= 13: c = pelo_luz        # luz en lo alto del pelo
-                if ch == 's' and y >= 6: c = piel_som            # la mandíbula, en sombra
-                q[x, y] = (*c, 255)
-    return im
+    cab = sp.crop((0, 0, 32, 17)).copy()                       # la cabeza hasta el mentón
+    d = ImageDraw.Draw(cab)
+    if pano:
+        d.rectangle([10, 6, 21, 7], fill=P['crema'], outline=TRAZO)   # el paño sobre la frente, justo sobre las cejas
+    # el cuello: piel bajo el mentón, con contorno, para que se vea que la cabeza sale de la frazada
+    base = Image.new('RGBA', (32, 21), (0, 0, 0, 0))
+    base.alpha_composite(cab, (0, 0))
+    q = base.load()
+    for y in range(17, 19):
+        for x in range(13, 19):
+            q[x, y] = (*TRAZO, 255) if x in (13, 18) else (*tuple(int(v * 0.85) for v in piel), 255)
+    base = base.crop((0, 0, 32, 19))
+    # inclinación hacia la coronilla (arriba a la derecha), como en las referencias de pixel art: un píxel cada cuatro filas
+    W, H = base.size
+    inc = Image.new('RGBA', (W + 5, H), (0, 0, 0, 0))
+    for y in range(H):
+        inc.paste(base.crop((0, y, W, y + 1)), ((H - 1 - y) // 4, y))
+    return inc.crop(inc.getbbox())
 
 
 def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
@@ -752,8 +740,17 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
     cab = cabeza_perfil(sp, pano)
     X, Y = iso(x + w // 2, y + 4)                             # donde empieza la frazada, al centro de la cama
-    ox, oy = X + 1, Y - 6 - dz - cab.height                   # el cuello (abajo a la izquierda) toca la frazada
+    ox, oy = X - cab.width // 2, Y - 7 - dz - cab.height      # el cuello entra en la frazada; la cabeza, sobre la almohada
     im.alpha_composite(cab, (ox, oy))
+    # los brazos sobre la frazada, a los lados del pecho, siguiendo la diagonal de la cama: mangas y manos del sprite
+    c = _colores(sp); d = ImageDraw.Draw(im)
+    for lado in (-1, 1):                                       # del hombro hacia afuera y hacia los pies (abajo)
+        x0, y0 = X + (-8 if lado < 0 else 8), Y - 6 - dz
+        x1, y1 = x0 + 6 * lado, y0 + 4
+        d.line([(x0, y0), (x1, y1)], fill=TRAZO, width=5)
+        d.line([(x0, y0), (x1, y1)], fill=c['piel'], width=3)
+        d.line([(x0, y0), (x0 + 3 * lado, y0 + 2)], fill=c['manga'], width=3)   # la manga corta en el hombro
+        d.rectangle([x1 - 1, y1, x1 + 2, y1 + 2], fill=c['piel'], outline=TRAZO)  # la mano
     return ox + cab.width // 2, oy + cab.height // 2
 
 
