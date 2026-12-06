@@ -78,6 +78,14 @@ plata, horas, oyentes, caja de discos, pendientes), **Mi semana** (el plan), **O
 modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar
 y cargar) y **Créditos**. El puntaje es provisional: la suma de las ocho variables (0 a 80); el motor no define uno.
 
+## Estado del prototipo (dic. 2026)
+Las primeras escenas se juegan de corrido: inicio → ronda (ilustración, título y una línea de relato, cabecera, quién
+habla, opciones con su probabilidad) → «Qué pasó» → siguiente trimestre, con los paneles Estado y Mi semana, sin errores
+de consola, y SugarCube retoma la partida al recargar. Las escenas 01–53 de `arte/escenas.json` llevan título y texto
+para el jugador (sin jerga de producción: nada de «sprites» ni nombres de emotes); el boceto original quedó en `notas`.
+El puente además no repite el título bajo la ilustración si el texto empieza igual. Para publicar en el sitio: el
+proyecto se llamará «life» (decisión del dueño) y el HTML sale de `npm run twine:build`.
+
 ## Qué puede hacer el jugador en Twine (y qué todavía no)
 
 Elegir opción (teclas 1–4, 0 pausa), invertir puntos, cambiar su semana (horas por habilidad, modo de aprendizaje,

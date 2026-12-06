@@ -379,7 +379,12 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
     var lado = el('div');
     lado.appendChild(el('div', 'titulo', esc.titulo));
-    if (esc.texto) lado.appendChild(wiki('div', '', esc.texto));
+    // El texto solo si dice algo más que el título: en el catálogo muchas escenas traen el título repetido con la
+    // nota de arte entre paréntesis («(gota, Zz)»), y eso no se lee bajo la ilustración.
+    var texto = (esc.texto || '').replace(/\s*\([^)]*\)/g, '').trim();
+    var titulo = (esc.titulo || '').replace(/\s*\([^)]*\)/g, '').trim().replace(/[.。]$/, '');
+    if (texto.indexOf(titulo) === 0) texto = texto.slice(titulo.length).replace(/^[.,;:\s]+/, '').trim();
+    if (texto) lado.appendChild(wiki('div', '', texto));
     caja.appendChild(lado);
     out.appendChild(caja);
     setup.sonar(esc);
