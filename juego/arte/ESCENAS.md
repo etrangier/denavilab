@@ -170,7 +170,8 @@ rellenaban la cara con el color del pelo: por detrás la cabeza es una **cúpula
 silueta entera de la cabeza, mentón incluido, pasa a ser pelo), con la parte de abajo más oscura siguiendo la curva, un
 reflejo en la coronilla, sin flequillo ni raya ni rasgos. La sombra de abajo es suave y sin línea de piel: más oscura
 y con piel se leía como barba. Si el pelo es largo (en el sprite sigue bajo los hombros, como Molly), cae por el centro
-de la espalda como una cola angosta que no tapa la chaqueta (una masa ancha la tapaba, y el dueño la rechazó).
+de la espalda como una cola angosta que no tapa la chaqueta (una masa ancha la tapaba, y el dueño la rechazó). La sombra en V del cuello de la ropa (filas 17-20 del sprite) se rellena con el color de la ropa: por detrás
+quedaba como una mancha negra bajo la nuca.
 
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a

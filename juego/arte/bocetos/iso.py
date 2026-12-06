@@ -804,6 +804,13 @@ def pose_de_espaldas(sp):
     for x, y in ((12, 3), (13, 2), (14, 2), (15, 2), (16, 2), (17, 3)):   # reflejo en la coronilla
         if (x, y) in cabeza and px[x, y][:3] != TRAZO:
             px[x, y] = brillo + (255,)
+    # la sombra en V del cuello de la ropa (filas 17-20) es del frente: por detrás se rellena con la ropa, si no queda
+    # una mancha negra bajo la nuca (pedido del dueño)
+    ropa = _colores(s)['ropa']
+    for y in range(17, 21):
+        for x in range(10, 22):
+            if opaco(x, y) and px[x, y][:3] != TRAZO and sum(px[x, y][:3]) < 200 and sum(ropa) >= 200:
+                px[x, y] = ropa + (255,)
     if largo:
         # el pelo largo cae por el centro de la espalda como una cola angosta, sin tapar la chaqueta (pedido del dueño)
         for y in range(17, 22):
