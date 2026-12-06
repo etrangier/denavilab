@@ -136,7 +136,26 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 (function () {
   'use strict';
   var D = window.Denavi;
-  if (!D) { alert('No se encontró el motor (twine/build/denavi.js). Compila con: npm run twine:build'); return; }
+  /* Modo Twine: si la historia se reproduce desde la app de Twine (no desde twine/build), el motor no viene pegado.
+     Se trae de `npm run twine:servir`, y las imágenes, la música y las fuentes se piden a esa misma dirección. */
+  var BASE = D ? '' : 'http://localhost:8767';
+  setup.ruta = function (r) { return !r || !BASE || /^(https?:|data:|\/\/)/.test(r) ? r : BASE + '/' + r.replace(/^\.?\//, ''); };
+  if (!D) {
+    var candado = LoadScreen.lock();
+    var hoja = document.createElement('style');
+    hoja.textContent = ['400', '700', '400-italic'].map(function (v) {
+      return "@font-face { font-family: Lato; font-style: " + (v.indexOf('italic') > 0 ? 'italic' : 'normal') + "; font-weight: " + v.slice(0, 3) + "; src: url('" + BASE + "/fuentes/lato-" + v + ".woff2') format('woff2'); }";
+    }).join('\n');
+    document.head.appendChild(hoja);
+    importScripts(BASE + '/denavi.js').then(function () {
+      D = window.Denavi;
+      setup.modoTwine = true;
+      LoadScreen.unlock(candado);
+    }).catch(function () {
+      LoadScreen.unlock(candado);
+      UI.alert('No encuentro el motor en ' + BASE + '. En una terminal, dentro de juego/: npm run twine:build y después npm run twine:servir, y vuelve a reproducir.');
+    });
+  }
   var SIN_CONSECUENCIA = '(sin consecuencia escrita todavía)';
 
   try { Config.saves.maxAutoSaves = 1; } catch (e) { /* SugarCube más viejo */ }
@@ -202,7 +221,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     if (!esc.musica) { if (sonando) { try { SimpleAudio.tracks.get(sonando).fadeOut(); } catch (e) {} sonando = null; } return; }
     if (sonando === esc.id) return;
     try {
-      if (!SimpleAudio.tracks.has(esc.id)) SimpleAudio.tracks.add(esc.id, esc.musica);
+      if (!SimpleAudio.tracks.has(esc.id)) SimpleAudio.tracks.add(esc.id, setup.ruta(esc.musica));
       if (sonando) SimpleAudio.tracks.get(sonando).fadeOut();
       SimpleAudio.tracks.get(esc.id).loop(true).volume(0.7).play();
       sonando = esc.id;
@@ -300,7 +319,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
   }
   function pintarEscena(out, esc) {
     var caja = el('div', 'escena');
-    if (esc.imagen) { var img = el('img'); img.src = esc.imagen; img.alt = esc.titulo; caja.appendChild(img); }
+    if (esc.imagen) { var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; caja.appendChild(img); }
     else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
     var lado = el('div');
     lado.appendChild(el('div', 'titulo', esc.titulo));
@@ -676,7 +695,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     },
   });
 
-  setup.html = { version: D.version };
+  setup.html = { get version() { return D && D.version; } };
 })();
 
 :: StoryCaption
@@ -684,7 +703,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
-<div class="escena"><<if _esc.imagen>><img @src="_esc.imagen" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
+<div class="escena"><<if _esc.imagen>><img @src="setup.ruta(_esc.imagen)" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
 !Denavi: Life
 Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
 

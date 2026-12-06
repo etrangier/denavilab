@@ -13,6 +13,7 @@ createServer((req, res) => {
   const ruta = decodeURIComponent((req.url ?? '/').split('?')[0]!);
   let archivo = join(RAIZ, normalize(ruta === '/' ? '/denavi-life.html' : ruta));
   if (!archivo.startsWith(RAIZ) || !existsSync(archivo) || statSync(archivo).isDirectory()) { res.writeHead(404); res.end('no está'); return; }
-  res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream' });
+  // CORS abierto: la historia reproducida desde la app de Twine (otro origen) pide aquí el motor, las fuentes y las imágenes.
+  res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream', 'Access-Control-Allow-Origin': '*' });
   createReadStream(archivo).pipe(res);
 }).listen(PUERTO, () => console.log(`sirviendo ${RAIZ} en http://localhost:${PUERTO}`));
