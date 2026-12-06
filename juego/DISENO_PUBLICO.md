@@ -530,6 +530,34 @@ Lecturas:
   «novia inicial» queda como historia previa de Alex, no como estado inicial. Pendiente con el dueño: si las personas se
   renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y Valentina).
 
+### 13l. Nombres de las personas (decisión del dueño, «Sí, renómbralas», 6 de diciembre de 2026)
+Las personas de las situaciones toman los nombres que dio el dueño. Los ids no cambian (los usan el motor, las pruebas y
+las partidas guardadas); los apellidos se conservan para que los nombres de la lista sigan sonando a gente de acá; los
+tres personajes con dibujo propio van solo con su nombre. Las versiones anteriores de este documento y los DISENO_* más
+viejos conservan los nombres antiguos como historia.
+
+| Antes | Ahora | id | Quién es |
+|---|---|---|---|
+| Matías Arancibia / Tu amigo de Concepción | **Schair** | `amigo_concepcion` | socio del dúo Denavi, en Concepción (voz y letras); ahora también está en la red inicial del protagonista |
+| Rosario Almonacid | **Molly** | — | profesora de música en Porvenir, organiza el micrófono abierto |
+| Valentina Oyarzo | **Alejandra** | `valentina` | periodista de un medio digital de la región (la «novia inicial» queda como historia previa, no está en los datos) |
+| Francisca Soto | Carolyn Soto | `francisca` | soprano del coro |
+| Carolina Bahamonde | Carla Bahamonde | `carolina` | documentalista |
+| Teresa Aguilar | Eli Aguilar | — | colega del trabajo que escucha mucha música |
+| Rodrigo Vera | David Vera | `rodrigo` | productor con estudio |
+| Ignacio Barrientos | Jonathan Barrientos | `ignacio` | programador del bar |
+| Hugo Ampuero | Julio Ampuero | `hugo` | tienda de discos usados |
+| Matías Cárcamo | Brian Cárcamo | `matias` | amigo de la cerveza artesanal |
+| Nicolás Mansilla | Jaime Mansilla | `nicolas` | amigo del carrete, después manager |
+| Armando Vidal | Julian Vidal | `armando` | músico de toda la vida |
+| Gabriel Leiva | Thomas Leiva | — | productor de giras |
+| Cristián Gallardo | Benjamin Gallardo | — | locutor de radio comunitaria |
+
+Sin cambio por falta de nombres en la lista: Paula Henríquez (jefa, retrato rubia), Javiera Uribe, Javiera Contreras,
+Carolina Soto, Don Luis y el Dr. Felipe Muñoz. Los perfiles de ejemplo y de reserva usan los mismos nombres nuevos.
+Al protagonista se le agrega Schair a su red inicial (vínculo 6, confianza 8): sin él, la situación de la fecha en
+Concepción nunca podía salir, porque pide a `amigo_concepcion` en la red.
+
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 
 "Para darle más margen al personaje y al mismo tiempo reducir la complejidad del prototipo, por ahora dejémoslo en un

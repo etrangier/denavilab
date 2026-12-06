@@ -80,7 +80,7 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 [[Inicio]]
 
 :: productor_opinion [situacion escalera]
-/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: escena_20 */
+/* David Vera, productor con estudio en Punta Arenas · escena: escena_20 */
 Un conocido le pasó tu maqueta. Te escribe: "La escuché. ¿Quieres mi opinión honesta?"
 
 /* opciones: [[productor_opinion/mandar]] [[productor_opinion/sesion]] [[productor_opinion/tres]] [[productor_opinion/no]] · [[Situaciones]] */
@@ -114,7 +114,7 @@ Le agradeces, pero todavía no te sientes listo
 /* [[productor_opinion]] */
 
 :: voz_coro [situacion escalera]
-/* Francisca Soto, soprano de un coro de la ciudad · escena: escena_34 */
+/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_34 */
 En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.
 
 /* opciones: [[voz_coro/grabar]] [[voz_coro/proyecto]] [[voz_coro/cantar_tu]] [[voz_coro/instrumental]] · [[Situaciones]] */
@@ -148,7 +148,7 @@ Le agradeces: tu música es instrumental
 /* [[voz_coro]] */
 
 :: video_emprendimiento [situacion escalera]
-/* Matías Cárcamo, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: escena_22 */
+/* Brian Cárcamo, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: escena_22 */
 Está haciendo un video para Instagram y necesita música. "¿Cuánto me cobrarías?"
 
 /* opciones: [[video_emprendimiento/cobrar]] [[video_emprendimiento/gratis]] [[video_emprendimiento/licencia]] [[video_emprendimiento/no]] · [[Situaciones]] */
@@ -182,7 +182,7 @@ Le dices que no tienes tiempo
 /* [[video_emprendimiento]] */
 
 :: bar_viernes [situacion escalera]
-/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
+/* Jonathan Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
 Te ofrece tocar un viernes: $60.000 más una cena. El ferry corre por tu cuenta y el pronóstico anuncia viento.
 
 /* opciones: [[bar_viernes/set_ep]] [[bar_viernes/teclado]] [[bar_viernes/negociar]] [[bar_viernes/no]] · [[Situaciones]] */
@@ -318,7 +318,7 @@ Aprovechas el verano para producir
 /* [[festival_verano]] */
 
 :: fecha_concepcion [situacion escalera]
-/* Tu amigo de Concepción, tu socio en el proyecto musical · escena: escena_45 */
+/* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_45 */
 Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.
 
 /* opciones: [[fecha_concepcion/viajar]] [[fecha_concepcion/pistas]] [[fecha_concepcion/streaming]] [[fecha_concepcion/postergar]] · [[Situaciones]] */
@@ -386,7 +386,7 @@ No te convence ceder los derechos
 /* [[micro_sello]] */
 
 :: playlist_sur_sintetico [situacion escalera]
-/* Ignacio Barrientos, curador de la playlist "Sur Sintético" · escena: escena_24 */
+/* Jonathan Barrientos, curador de la playlist "Sur Sintético" · escena: escena_24 */
 Abrió el envío de temas para la próxima renovación de su playlist de música electrónica del sur.
 
 /* opciones: [[playlist_sur_sintetico/postular]] [[playlist_sur_sintetico/nota]] [[playlist_sur_sintetico/feedback]] [[playlist_sur_sintetico/no]] · [[Situaciones]] */
@@ -420,7 +420,7 @@ No mandas nada: no tienes un tema listo
 /* [[playlist_sur_sintetico]] */
 
 :: documental [situacion escalera]
-/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: escena_22 */
+/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_22 */
 Está terminando un documental sobre la estancia ganadera y busca música original. Tiene $400.000 para eso.
 
 /* opciones: [[documental/encargo]] [[documental/tus_temas]] [[documental/con_amigo]] [[documental/no]] · [[Situaciones]] */
@@ -454,7 +454,7 @@ No llegas con los plazos
 /* [[documental]] */
 
 :: gira_sur [situacion escalera]
-/* Gabriel Leiva, productor de giras en el sur de Chile · escena: escena_27 */
+/* Thomas Leiva, productor de giras en el sur de Chile · escena: escena_27 */
 Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.
 
 /* opciones: [[gira_sur/completa]] [[gira_sur/dos]] [[gira_sur/online]] [[gira_sur/no]] · [[Situaciones]] */
@@ -624,8 +624,8 @@ Todavía te sientes aprendiz
 /* [[mentoria]] */
 
 :: hugo_caja [situacion etapas]
-/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_43 */
-Pasas por la tienda y Hugo te muestra una caja que llegó de una casa que vaciaron. "Llévatela por $15.000. Ni yo sé qué hay adentro."
+/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_43 */
+Pasas por la tienda y Julio te muestra una caja que llegó de una casa que vaciaron. "Llévatela por $15.000. Ni yo sé qué hay adentro."
 
 /* opciones: [[hugo_caja/comprar]] [[hugo_caja/revisar]] [[hugo_caja/mitad]] [[hugo_caja/no]] · [[Situaciones]] */
 
@@ -726,8 +726,8 @@ Sigues igual; es tu casa
 /* [[vecino_ruido]] */
 
 :: nota_medio [situacion etapas]
-/* Valentina Oyarzo, periodista de un medio digital de la región · escena: escena_24 */
-Te escribe Valentina: está armando una nota sobre música nueva en el sur y quiere entrevistarte. "Veinte minutos por videollamada, y me mandas dos fotos."
+/* Alejandra, periodista de un medio digital de la región · escena: escena_24 */
+Te escribe Alejandra: está armando una nota sobre música nueva en el sur y quiere entrevistarte. "Veinte minutos por videollamada, y me mandas dos fotos."
 
 /* opciones: [[nota_medio/preparar]] [[nota_medio/improvisar]] [[nota_medio/escrita]] [[nota_medio/no]] · [[Situaciones]] */
 
@@ -760,8 +760,8 @@ Le dices que todavía no tienes nada que mostrar
 /* [[nota_medio]] */
 
 :: francisca_arreglo [situacion etapas]
-/* Francisca Soto, soprano de un coro de la ciudad · escena: escena_17 */
-Francisca te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. "Tenemos seis semanas y cero presupuesto, pero el teatro se llena."
+/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_17 */
+Carolyn te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. "Tenemos seis semanas y cero presupuesto, pero el teatro se llena."
 
 /* opciones: [[francisca_arreglo/arreglo]] [[francisca_arreglo/base]] [[francisca_arreglo/cobrar]] [[francisca_arreglo/no]] · [[Situaciones]] */
 
@@ -782,7 +782,7 @@ Solo haces la base y se la mandas
 :: francisca_arreglo/cobrar [opcion]
 Le dices que sí, pero pagado
 /* 40% de éxito, 12 h, sin oficio */
-El coro junta la plata entre todos. Francisca no te lo dice, pero le costó pedirla.
+El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirla.
 
 /* [[francisca_arreglo]] */
 
@@ -794,8 +794,8 @@ No alcanzas; se lo dices con tiempo
 /* [[francisca_arreglo]] */
 
 :: rodrigo_mezcla [situacion etapas]
-/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: escena_06 */
-Rodrigo te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. "Trae las pistas sueltas. Yo pongo los monitores, tú el café."
+/* David Vera, productor con estudio en Punta Arenas · escena: escena_06 */
+David te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. "Trae las pistas sueltas. Yo pongo los monitores, tú el café."
 
 /* opciones: [[rodrigo_mezcla/ir]] [[rodrigo_mezcla/publicar]] [[rodrigo_mezcla/pagar]] [[rodrigo_mezcla/otro_dia]] · [[Situaciones]] */
 
@@ -828,8 +828,8 @@ Le dices que otro día
 /* [[rodrigo_mezcla]] */
 
 :: matias_festival_cerveza [situacion etapas]
-/* Matías Cárcamo, amigo con una cervecería en Porvenir · escena: escena_53 */
-Matías organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: "Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad."
+/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_53 */
+Brian organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: "Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad."
 
 /* opciones: [[matias_festival_cerveza/set]] [[matias_festival_cerveza/corto]] [[matias_festival_cerveza/dj]] [[matias_festival_cerveza/no]] · [[Situaciones]] */
 
@@ -862,8 +862,8 @@ Le dices que en vivo todavía no
 /* [[matias_festival_cerveza]] */
 
 :: carolina_estreno [situacion etapas]
-/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: escena_38 */
-El documental con tu música se estrena en un festival en Valdivia. Carolina te invita a tocar la banda sonora en vivo después de la función. "Te pagan el pasaje; el resto lo vemos."
+/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_38 */
+El documental con tu música se estrena en un festival en Valdivia. Carla te invita a tocar la banda sonora en vivo después de la función. "Te pagan el pasaje; el resto lo vemos."
 
 /* opciones: [[carolina_estreno/en_vivo]] [[carolina_estreno/grabado]] [[carolina_estreno/video]] [[carolina_estreno/no]] · [[Situaciones]] */
 
@@ -896,8 +896,8 @@ No puedes viajar ahora
 /* [[carolina_estreno]] */
 
 :: hugo_cierra [situacion etapas]
-/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
-Hugo cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. "Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras."
+/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
+Julio cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. "Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras."
 
 /* opciones: [[hugo_cierra/comprar]] [[hugo_cierra/sesion]] [[hugo_cierra/ayudar]] [[hugo_cierra/no]] · [[Situaciones]] */
 
@@ -911,7 +911,7 @@ Te vas con tres cajas y la sensación de haber pagado por algo más que discos.
 :: hugo_cierra/sesion [opcion]
 Le propones una última sesión abierta en la tienda, con tus temas y sus discos
 /* 55% de éxito, 12 h, oficio: directo */
-La tienda llena por primera vez en años. Hugo vende más esa noche que en el mes.
+La tienda llena por primera vez en años. Julio vende más esa noche que en el mes.
 
 /* [[hugo_cierra]] */
 
@@ -930,8 +930,8 @@ No alcanzas a ir
 /* [[hugo_cierra]] */
 
 :: valentina_podcast [situacion etapas]
-/* Valentina Oyarzo, periodista de un medio digital de la región · escena: escena_51 */
-Valentina arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. "Sale en todas las plataformas; no paga, pero se escucha."
+/* Alejandra, periodista de un medio digital de la región · escena: escena_51 */
+Alejandra arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. "Sale en todas las plataformas; no paga, pero se escucha."
 
 /* opciones: [[valentina_podcast/ir]] [[valentina_podcast/estrenar]] [[valentina_podcast/musica]] [[valentina_podcast/no]] · [[Situaciones]] */
 
@@ -964,8 +964,8 @@ No te tinca hablar una hora; le dices que no
 /* [[valentina_podcast]] */
 
 :: hugo_sesion [situacion etapas]
-/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
-Hugo quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. "Caben quince personas paradas. Nunca lo he hecho."
+/* Julio Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
+Julio quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. "Caben quince personas paradas. Nunca lo he hecho."
 
 /* opciones: [[hugo_sesion/tocar]] [[hugo_sesion/escuchar]] [[hugo_sesion/grabar]] [[hugo_sesion/no]] · [[Situaciones]] */
 
@@ -998,8 +998,8 @@ No puedes ese sábado
 /* [[hugo_sesion]] */
 
 :: rodrigo_estudio_cierra [situacion etapas]
-/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: escena_30 */
-Rodrigo cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
+/* David Vera, productor con estudio en Punta Arenas · escena: escena_30 */
+David cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
 
 /* opciones: [[rodrigo_estudio_cierra/grabar]] [[rodrigo_estudio_cierra/monitores]] [[rodrigo_estudio_cierra/ayudar]] [[rodrigo_estudio_cierra/no]] · [[Situaciones]] */
 
@@ -1032,8 +1032,8 @@ No alcanzas a despedirte
 /* [[rodrigo_estudio_cierra]] */
 
 :: francisca_disco [situacion etapas]
-/* Francisca Soto, soprano de un coro de la ciudad · escena: escena_19 */
-Francisca quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. "Si lo hacemos, lo hacemos bien. Y lo firmamos los dos."
+/* Carolyn Soto, soprano de un coro de la ciudad · escena: escena_19 */
+Carolyn quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. "Si lo hacemos, lo hacemos bien. Y lo firmamos los dos."
 
 /* opciones: [[francisca_disco/ep]] [[francisca_disco/single]] [[francisca_disco/producir]] [[francisca_disco/no]] · [[Situaciones]] */
 
@@ -1066,8 +1066,8 @@ Le dices que no es tu momento
 /* [[francisca_disco]] */
 
 :: matias_jingle [situacion etapas]
-/* Matías Cárcamo, amigo con una cervecería en Porvenir · escena: escena_23 */
-Matías te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. "Les mostré tu música. Tienen plata y poco tiempo."
+/* Brian Cárcamo, amigo con una cervecería en Porvenir · escena: escena_23 */
+Brian te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. "Les mostré tu música. Tienen plata y poco tiempo."
 
 /* opciones: [[matias_jingle/hacerlo]] [[matias_jingle/licenciar]] [[matias_jingle/mas]] [[matias_jingle/no]] · [[Situaciones]] */
 
@@ -1088,7 +1088,7 @@ Les licencias un tema tuyo que ya existe
 :: matias_jingle/mas [opcion]
 Pides el doble: es trabajo profesional
 /* 40% de éxito, 12 h, oficio: difusion */
-Si aceptan, aprendiste a cobrar. Si no, Matías queda mal con ellos.
+Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos.
 
 /* [[matias_jingle]] */
 
@@ -1100,8 +1100,8 @@ No haces publicidad
 /* [[matias_jingle]] */
 
 :: ignacio_despedida [situacion etapas]
-/* Ignacio Barrientos, programador de un bar con música en vivo · escena: escena_26 */
-Ignacio deja el bar: se va a vivir al norte. "Alguien tiene que seguir armando los viernes. Pensé en ti."
+/* Jonathan Barrientos, programador de un bar con música en vivo · escena: escena_26 */
+Jonathan deja el bar: se va a vivir al norte. "Alguien tiene que seguir armando los viernes. Pensé en ti."
 
 /* opciones: [[ignacio_despedida/programar]] [[ignacio_despedida/ultima]] [[ignacio_despedida/despedir]] [[ignacio_despedida/no]] · [[Situaciones]] */
 
@@ -1134,8 +1134,8 @@ No alcanzas a verlo antes de que se vaya
 /* [[ignacio_despedida]] */
 
 :: carolina_serie [situacion etapas]
-/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: escena_20 */
-Carolina firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. "Son nueve meses. Pagan por mes. Y es mucho."
+/* Carla Bahamonde, documentalista de Tierra del Fuego · escena: escena_20 */
+Carla firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. "Son nueve meses. Pagan por mes. Y es mucho."
 
 /* opciones: [[carolina_serie/toda]] [[carolina_serie/tema]] [[carolina_serie/recomendar]] [[carolina_serie/no]] · [[Situaciones]] */
 
@@ -1168,8 +1168,8 @@ No puedes comprometerte nueve meses
 /* [[carolina_serie]] */
 
 :: valentina_critica [situacion etapas]
-/* Valentina Oyarzo, periodista de un medio digital de la región · escena: escena_37 */
-Valentina publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.
+/* Alejandra, periodista de un medio digital de la región · escena: escena_37 */
+Alejandra publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.
 
 /* opciones: [[valentina_critica/rehacer]] [[valentina_critica/conversar]] [[valentina_critica/responder]] [[valentina_critica/ignorar]] · [[Situaciones]] */
 
@@ -1610,8 +1610,8 @@ Pasas; el dieciocho es para descansar
 /* [[fonda_fiestas_patrias]] */
 
 :: musico_mayor [situacion etapas]
-/* Armando Vidal, músico de toda la vida de la ciudad · escena: escena_49 */
-Armando lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, "y te digo la verdad".
+/* Julian Vidal, músico de toda la vida de la ciudad · escena: escena_49 */
+Julian lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, "y te digo la verdad".
 
 /* opciones: [[musico_mayor/escuchar]] [[musico_mayor/discutir]] [[musico_mayor/tocar]] [[musico_mayor/no]] · [[Situaciones]] */
 
@@ -1746,8 +1746,8 @@ No remezclas música que no te gusta
 /* [[remix_para_otro]] */
 
 :: nicolas_manager [situacion etapas]
-/* Nicolás Mansilla, amigo de Porvenir · escena: escena_34 */
-Nicolás te lo dice en serio: "Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata."
+/* Jaime Mansilla, amigo de Porvenir · escena: escena_34 */
+Jaime te lo dice en serio: "Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata."
 
 /* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */
 
@@ -2018,7 +2018,7 @@ Le propones un taller de producción musical para la gente de tu trabajo
 /* [[acreditacion]] */
 
 :: amigo_letra [situacion provisional]
-/* Matías Arancibia, tu compañero de proyecto en Concepción (voz y letras) · escena: escena_34 */
+/* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
 Te manda un audio de WhatsApp con una letra nueva. Le gusta, pero dice que no quiere fechas ni compromisos: "cuando salga, sale".
 
 /* opciones: [[amigo_letra/hobby]] [[amigo_letra/plan]] [[amigo_letra/otra_voz]] [[amigo_letra/instrumental]] · [[Situaciones]] */
@@ -2086,7 +2086,7 @@ Preguntas en un grupo de músicos si alguien los conoce
 /* [[playlist_pagada]] */
 
 :: telonero [situacion provisional]
-/* Ignacio Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_58 */
+/* Jonathan Barrientos, programador de un bar con música en vivo en Punta Arenas · escena: escena_58 */
 Le llegó tu tema por un conocido. Te ofrece abrir un viernes: 30 minutos, sin pago, solo consumo. Tendrías que cruzar en ferry.
 
 /* opciones: [[telonero/pista]] [[telonero/en_vivo]] [[telonero/reprogramar]] [[telonero/rechazar]] · [[Situaciones]] */
@@ -2222,7 +2222,7 @@ Lo postergas: ahora no tienes cabeza
 /* [[clases_teclado]] */
 
 :: carrete [situacion provisional]
-/* Nicolás Mansilla, amigo de Porvenir · escena: escena_38 */
+/* Jaime Mansilla, amigo de Porvenir · escena: escena_38 */
 Te invita a un asado el viernes. Tenías planeado cerrar la mezcla de un tema ese fin de semana.
 
 /* opciones: [[carrete/ir_temprano]] [[carrete/quedarse_tema]] [[carrete/invitarlo]] [[carrete/ir_tarde]] · [[Situaciones]] */
@@ -2256,7 +2256,7 @@ Vas y te quedas hasta tarde
 /* [[carrete]] */
 
 :: radio [situacion provisional]
-/* Cristián Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
+/* Benjamin Gallardo, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
 Tiene un programa de música local y busca artistas nuevos de la región. Te escribe por Instagram.
 
 /* opciones: [[radio/mandar_tema]] [[radio/entrevista]] [[radio/contactos_radio]] [[radio/no_responder]] · [[Situaciones]] */
@@ -2290,7 +2290,7 @@ Te da vergüenza y no respondes
 /* [[radio]] */
 
 :: microfono_abierto [situacion provisional]
-/* Rosario Almonacid, profesora de música en Porvenir, organiza un micrófono abierto · escena: escena_55 */
+/* Molly, profesora de música en Porvenir, organiza un micrófono abierto · escena: escena_55 */
 Una vez al mes hay micrófono abierto en el centro cultural: cinco minutos por persona, unas veinte personas mirando, casi todos conocidos.
 
 /* opciones: [[microfono_abierto/tocar_pista]] [[microfono_abierto/tocar_acordes]] [[microfono_abierto/ir_mirar]] [[microfono_abierto/no_ir]] · [[Situaciones]] */
@@ -2324,7 +2324,7 @@ No vas: hace frío y mañana trabajas
 /* [[microfono_abierto]] */
 
 :: mostrar_tema [situacion provisional]
-/* Teresa Aguilar, colega del trabajo que escucha mucha música · escena: escena_34 */
+/* Eli Aguilar, colega del trabajo que escucha mucha música · escena: escena_34 */
 Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.
 
 /* opciones: [[mostrar_tema/mostrarlo]] [[mostrar_tema/mostrar_y_pedir]] [[mostrar_tema/guardarlo]] [[mostrar_tema/foro]] · [[Situaciones]] */
@@ -2392,7 +2392,7 @@ Sigues puliendo en privado
 /* [[subir_tema]] */
 
 :: aniversario_instituto [situacion provisional]
-/* Teresa Aguilar, colega del trabajo, organiza el aniversario · escena: escena_32 */
+/* Eli Aguilar, colega del trabajo, organiza el aniversario · escena: escena_32 */
 Para el aniversario de donde trabajas buscan a alguien que ponga música o toque algo en el acto. Sin pago.
 
 /* opciones: [[aniversario_instituto/dj_set]] [[aniversario_instituto/un_tema]] [[aniversario_instituto/sonido]] [[aniversario_instituto/decir_no]] · [[Situaciones]] */

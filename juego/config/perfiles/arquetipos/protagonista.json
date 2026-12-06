@@ -81,6 +81,14 @@
       "confianza": 8
     },
     {
+      "id": "amigo_concepcion",
+      "nombre": "Schair",
+      "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
+      "desde": 2012,
+      "vinculo": 6,
+      "confianza": 8
+    },
+    {
       "id": "colega",
       "nombre": "Pablo",
       "rol": "colega del liceo que tocó en bandas",

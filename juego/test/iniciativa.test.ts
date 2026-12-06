@@ -6,7 +6,7 @@ import { buscarPersona, genteNueva, opcionesDeCuidado, patronesDelAnio, teEscrib
 import type { Estado, Mundo, OpcionPreparada, Persona } from '../motor/tipos.ts';
 import { dadosFijos, mundo, opcion, perfilEjemplo } from './ayuda.ts';
 
-// Perfil de ejemplo: Carla 7 (confianza 9), Tomás 5 (8), Matías 6 (6), Ignacio 3 (3).
+// Perfil de ejemplo: Carla 7 (confianza 9), Schair 5 (8), Brian 6 (6), Jonathan 3 (3).
 const SIN_RIESGO = 100;
 const m0 = mundo();
 const r = m0.reglas;

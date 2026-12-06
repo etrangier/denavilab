@@ -773,7 +773,7 @@ def cabeza_perfil(sp, pano=False):
     cab = sp.crop((0, 0, 32, 17)).copy()                       # la cabeza hasta el mentón
     d = ImageDraw.Draw(cab)
     if pano:
-        d.rectangle([10, 6, 21, 7], fill=P['crema'], outline=TRAZO)   # el paño sobre la frente, justo sobre las cejas
+        d.rectangle([10, 6, 21, 7], fill=P['crema'])                  # el paño sobre la frente, sin contorno
     # el cuello: piel bajo el mentón, con contorno, para que se vea que la cabeza sale de la frazada
     base = Image.new('RGBA', (32, 21), (0, 0, 0, 0))
     base.alpha_composite(cab, (0, 0))
@@ -782,11 +782,11 @@ def cabeza_perfil(sp, pano=False):
         for x in range(13, 19):
             q[x, y] = (*TRAZO, 255) if x in (13, 18) else (*tuple(int(v * 0.85) for v in piel), 255)
     base = base.crop((0, 0, 32, 19))
-    # inclinación hacia la coronilla (arriba a la derecha), como en las referencias de pixel art: un píxel cada cuatro filas
+    # inclinación hacia la coronilla (arriba a la derecha), como en las referencias de pixel art: un píxel cada dos filas
     W, H = base.size
-    inc = Image.new('RGBA', (W + 5, H), (0, 0, 0, 0))
+    inc = Image.new('RGBA', (W + H // 2 + 1, H), (0, 0, 0, 0))
     for y in range(H):
-        inc.paste(base.crop((0, y, W, y + 1)), ((H - 1 - y) // 4, y))
+        inc.paste(base.crop((0, y, W, y + 1)), ((H - 1 - y) // 2, y))
     return inc.crop(inc.getbbox())
 
 
@@ -804,18 +804,8 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     X, Y = iso(x + w // 2, y + 4)                             # donde empieza la frazada, al centro de la cama
     ox, oy = X - cab.width // 2, Y - 7 - dz - cab.height      # el cuello entra en la frazada; la cabeza, sobre la almohada
     im.alpha_composite(cab, (ox, oy))
-    # los brazos sobre la frazada, a los lados del pecho, siguiendo la diagonal de la cama: mangas y manos del sprite
-    c = _colores(sp); d = ImageDraw.Draw(im)
-    for lado in (-1, 1):
-        x0, y0 = X + (-8 if lado < 0 else 8), Y - 6 - dz
-        if lado < 0:                                           # brazo izquierdo estirado sobre la frazada
-            x1, y1 = x0 - 6, y0 + 4
-        else:                                                  # brazo derecho doblado, con la mano junto a la mejilla
-            x1, y1 = x0 + 1, y0 - 7
-        d.line([(x0, y0), (x1, y1)], fill=TRAZO, width=5)
-        d.line([(x0, y0), (x1, y1)], fill=c['piel'], width=3)
-        d.line([(x0, y0), (x0 + 3 * lado, y0 + (2 if lado < 0 else -2))], fill=c['manga'], width=3)   # la manga corta
-        d.rectangle([x1 - 1, y1 - 1, x1 + 2, y1 + 1], fill=c['piel'], outline=TRAZO)  # la mano
+    # un bulto bajo la frazada a la altura del pecho (los brazos van tapados): un poco más alto que el cuerpo
+    prisma(d, x + 2, y + 6, 8, w - 4, 3, 4, mat)
     return ox + cab.width // 2, oy + cab.height // 2
 
 

@@ -294,7 +294,7 @@ describe('diario de crecimiento personal', () => {
     const b = nueva();
     b.ronda = 4;
     cerrarAnioVida(b, r);
-    expect(b.registro.eventos.find((x) => x.id === 'anio_vida')!.texto).toMatch(/Tu gente más cercana: Carla y Matías/);
+    expect(b.registro.eventos.find((x) => x.id === 'anio_vida')!.texto).toMatch(/Tu gente más cercana: Carla y Brian/);
   });
 });
 

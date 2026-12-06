@@ -6,7 +6,7 @@
     {
       "id": "productor_opinion",
       "persona": {
-        "nombre": "Rodrigo Vera",
+        "nombre": "David Vera",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
@@ -79,7 +79,7 @@
     {
       "id": "voz_coro",
       "persona": {
-        "nombre": "Francisca Soto",
+        "nombre": "Carolyn Soto",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
@@ -148,7 +148,7 @@
     {
       "id": "video_emprendimiento",
       "persona": {
-        "nombre": "Matías Cárcamo",
+        "nombre": "Brian Cárcamo",
         "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir",
         "id": "matias"
       },
@@ -210,7 +210,7 @@
     {
       "id": "bar_viernes",
       "persona": {
-        "nombre": "Ignacio Barrientos",
+        "nombre": "Jonathan Barrientos",
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
@@ -545,8 +545,8 @@
     {
       "id": "fecha_concepcion",
       "persona": {
-        "nombre": "Tu amigo de Concepción",
-        "rol": "tu socio en el proyecto musical",
+        "nombre": "Schair",
+        "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
       "texto": "Le salió una fecha en un centro cultural de Concepción y quiere que toquen juntos. Los pasajes salen unos $250.000.",
@@ -712,7 +712,7 @@
     {
       "id": "playlist_sur_sintetico",
       "persona": {
-        "nombre": "Ignacio Barrientos",
+        "nombre": "Jonathan Barrientos",
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
@@ -791,7 +791,7 @@
     {
       "id": "documental",
       "persona": {
-        "nombre": "Carolina Bahamonde",
+        "nombre": "Carla Bahamonde",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
@@ -865,7 +865,7 @@
     {
       "id": "gira_sur",
       "persona": {
-        "nombre": "Gabriel Leiva",
+        "nombre": "Thomas Leiva",
         "rol": "productor de giras en el sur de Chile"
       },
       "texto": "Arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.",

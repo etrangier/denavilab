@@ -101,15 +101,15 @@
     },
     {
       "id": "amigo_concepcion",
-      "nombre": "Tomás",
-      "rol": "tu socio en el proyecto musical, en Concepción",
+      "nombre": "Schair",
+      "rol": "tu socio del dúo Denavi, en Concepción",
       "desde": 2008,
       "vinculo": 5,
       "confianza": 8
     },
     {
       "id": "matias",
-      "nombre": "Matías Cárcamo",
+      "nombre": "Brian Cárcamo",
       "rol": "amigo con un emprendimiento en Porvenir",
       "desde": 2014,
       "vinculo": 6,
@@ -117,7 +117,7 @@
     },
     {
       "id": "ignacio",
-      "nombre": "Ignacio Barrientos",
+      "nombre": "Jonathan Barrientos",
       "rol": "programador de un bar en Punta Arenas",
       "desde": 2026,
       "vinculo": 3,

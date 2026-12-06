@@ -150,7 +150,7 @@ Hojas de control: `vinetas/personajes-hoja.png` y `vinetas/personajes-comparacio
 cuadro de diálogo bajo la escena (`arte/retratos/<nombre>.png`); `arte/retratos.json` dice qué persona de las situaciones
 usa cada retrato (propuesta, la confirma el dueño) y `npm run twine:exportar` lo lleva al pasaje «Retratos». Hay retrato
 de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-triste`, las cuatro expresiones del dibujo
-del dueño); el neutro va con el socio de Concepción (Matías Arancibia, «Tu amigo de Concepción»); los otros tres y el de
+del dueño); el neutro va con Schair, el socio de Concepción; los otros tres y el de
 Alex están en `retratos.json` sin persona. La asignación de las seis mujeres la confirmó el dueño.
 
 ## Reglas para que se vea unificado

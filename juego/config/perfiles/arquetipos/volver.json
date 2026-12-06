@@ -91,7 +91,7 @@
     },
     {
       "id": "socio",
-      "nombre": "Tomás",
+      "nombre": "Schair",
       "rol": "tu antiguo socio musical, en otra ciudad",
       "desde": 2008,
       "vinculo": 5,
@@ -99,7 +99,7 @@
     },
     {
       "id": "amigo_bar",
-      "nombre": "Ignacio",
+      "nombre": "Jonathan",
       "rol": "programador de un bar con música en vivo",
       "desde": 2026,
       "vinculo": 3,

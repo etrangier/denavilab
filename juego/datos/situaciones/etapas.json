@@ -6,11 +6,11 @@
     {
       "id": "hugo_caja",
       "persona": {
-        "nombre": "Hugo Ampuero",
+        "nombre": "Julio Ampuero",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Pasas por la tienda y Hugo te muestra una caja que llegó de una casa que vaciaron. \"Llévatela por $15.000. Ni yo sé qué hay adentro.\"",
+      "texto": "Pasas por la tienda y Julio te muestra una caja que llegó de una casa que vaciaron. \"Llévatela por $15.000. Ni yo sé qué hay adentro.\"",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -203,11 +203,11 @@
     {
       "id": "nota_medio",
       "persona": {
-        "nombre": "Valentina Oyarzo",
+        "nombre": "Alejandra",
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Te escribe Valentina: está armando una nota sobre música nueva en el sur y quiere entrevistarte. \"Veinte minutos por videollamada, y me mandas dos fotos.\"",
+      "texto": "Te escribe Alejandra: está armando una nota sobre música nueva en el sur y quiere entrevistarte. \"Veinte minutos por videollamada, y me mandas dos fotos.\"",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -295,11 +295,11 @@
     {
       "id": "francisca_arreglo",
       "persona": {
-        "nombre": "Francisca Soto",
+        "nombre": "Carolyn Soto",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Francisca te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. \"Tenemos seis semanas y cero presupuesto, pero el teatro se llena.\"",
+      "texto": "Carolyn te pide un arreglo para el concierto de fin de año del coro: una canción popular con una base electrónica debajo de las voces. \"Tenemos seis semanas y cero presupuesto, pero el teatro se llena.\"",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -359,7 +359,7 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "El coro junta la plata entre todos. Francisca no te lo dice, pero le costó pedirla."
+          "consecuencia": "El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirla."
         },
         {
           "id": "no",
@@ -377,11 +377,11 @@
     {
       "id": "rodrigo_mezcla",
       "persona": {
-        "nombre": "Rodrigo Vera",
+        "nombre": "David Vera",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Rodrigo te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. \"Trae las pistas sueltas. Yo pongo los monitores, tú el café.\"",
+      "texto": "David te ofrece una tarde en su estudio para mezclar juntos un tema tuyo. \"Trae las pistas sueltas. Yo pongo los monitores, tú el café.\"",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -458,11 +458,11 @@
     {
       "id": "matias_festival_cerveza",
       "persona": {
-        "nombre": "Matías Cárcamo",
+        "nombre": "Brian Cárcamo",
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Matías organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: \"Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.\"",
+      "texto": "Brian organiza la fiesta de la cerveza artesanal en la plaza y quiere música en vivo: \"Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.\"",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -542,11 +542,11 @@
     {
       "id": "carolina_estreno",
       "persona": {
-        "nombre": "Carolina Bahamonde",
+        "nombre": "Carla Bahamonde",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "El documental con tu música se estrena en un festival en Valdivia. Carolina te invita a tocar la banda sonora en vivo después de la función. \"Te pagan el pasaje; el resto lo vemos.\"",
+      "texto": "El documental con tu música se estrena en un festival en Valdivia. Carla te invita a tocar la banda sonora en vivo después de la función. \"Te pagan el pasaje; el resto lo vemos.\"",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -634,11 +634,11 @@
     {
       "id": "hugo_cierra",
       "persona": {
-        "nombre": "Hugo Ampuero",
+        "nombre": "Julio Ampuero",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Hugo cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. \"Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.\"",
+      "texto": "Julio cierra la tienda: el arriendo subió y ya no da. Te llama antes que a nadie. \"Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.\"",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -681,7 +681,7 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "La tienda llena por primera vez en años. Hugo vende más esa noche que en el mes."
+          "consecuencia": "La tienda llena por primera vez en años. Julio vende más esa noche que en el mes."
         },
         {
           "id": "ayudar",
@@ -711,11 +711,11 @@
     {
       "id": "valentina_podcast",
       "persona": {
-        "nombre": "Valentina Oyarzo",
+        "nombre": "Alejandra",
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Valentina arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. \"Sale en todas las plataformas; no paga, pero se escucha.\"",
+      "texto": "Alejandra arma un pódcast de música hecha en el sur y te quiere como primer invitado: una hora de conversación y tres temas tuyos al aire. \"Sale en todas las plataformas; no paga, pero se escucha.\"",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -787,11 +787,11 @@
     {
       "id": "hugo_sesion",
       "persona": {
-        "nombre": "Hugo Ampuero",
+        "nombre": "Julio Ampuero",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Hugo quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. \"Caben quince personas paradas. Nunca lo he hecho.\"",
+      "texto": "Julio quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. \"Caben quince personas paradas. Nunca lo he hecho.\"",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -862,11 +862,11 @@
     {
       "id": "rodrigo_estudio_cierra",
       "persona": {
-        "nombre": "Rodrigo Vera",
+        "nombre": "David Vera",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Rodrigo cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.",
+      "texto": "David cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -938,11 +938,11 @@
     {
       "id": "francisca_disco",
       "persona": {
-        "nombre": "Francisca Soto",
+        "nombre": "Carolyn Soto",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Francisca quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. \"Si lo hacemos, lo hacemos bien. Y lo firmamos los dos.\"",
+      "texto": "Carolyn quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. \"Si lo hacemos, lo hacemos bien. Y lo firmamos los dos.\"",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1020,11 +1020,11 @@
     {
       "id": "matias_jingle",
       "persona": {
-        "nombre": "Matías Cárcamo",
+        "nombre": "Brian Cárcamo",
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Matías te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. \"Les mostré tu música. Tienen plata y poco tiempo.\"",
+      "texto": "Brian te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. \"Les mostré tu música. Tienen plata y poco tiempo.\"",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1073,7 +1073,7 @@
             "vinculos": -1,
             "contactos": -1
           },
-          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Matías queda mal con ellos."
+          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos."
         },
         {
           "id": "no",
@@ -1092,11 +1092,11 @@
     {
       "id": "ignacio_despedida",
       "persona": {
-        "nombre": "Ignacio Barrientos",
+        "nombre": "Jonathan Barrientos",
         "rol": "programador de un bar con música en vivo",
         "id": "ignacio"
       },
-      "texto": "Ignacio deja el bar: se va a vivir al norte. \"Alguien tiene que seguir armando los viernes. Pensé en ti.\"",
+      "texto": "Jonathan deja el bar: se va a vivir al norte. \"Alguien tiene que seguir armando los viernes. Pensé en ti.\"",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1169,11 +1169,11 @@
     {
       "id": "carolina_serie",
       "persona": {
-        "nombre": "Carolina Bahamonde",
+        "nombre": "Carla Bahamonde",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Carolina firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. \"Son nueve meses. Pagan por mes. Y es mucho.\"",
+      "texto": "Carla firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. \"Son nueve meses. Pagan por mes. Y es mucho.\"",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1246,11 +1246,11 @@
     {
       "id": "valentina_critica",
       "persona": {
-        "nombre": "Valentina Oyarzo",
+        "nombre": "Alejandra",
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Valentina publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.",
+      "texto": "Alejandra publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -2153,11 +2153,11 @@
     {
       "id": "musico_mayor",
       "persona": {
-        "nombre": "Armando Vidal",
+        "nombre": "Julian Vidal",
         "rol": "músico de toda la vida de la ciudad",
         "id": "armando"
       },
-      "texto": "Armando lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, \"y te digo la verdad\".",
+      "texto": "Julian lleva cuarenta años tocando en la ciudad. Te invita a su casa a escuchar tu disco completo con él, \"y te digo la verdad\".",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -2469,11 +2469,11 @@
     {
       "id": "nicolas_manager",
       "persona": {
-        "nombre": "Nicolás Mansilla",
+        "nombre": "Jaime Mansilla",
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Nicolás te lo dice en serio: \"Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.\"",
+      "texto": "Jaime te lo dice en serio: \"Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.\"",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
