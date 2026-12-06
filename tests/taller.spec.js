@@ -836,3 +836,19 @@ test('el hi-hat cerrado y el abierto se chocan en el mismo paso', async ({ page 
   await expect(page.locator('button[data-r="hh"][data-s="0"]')).not.toHaveClass(/on/);   // el cerrado se apagó solo
   expect(errores, errores.join('\n')).toEqual([]);
 });
+
+// life: el prototipo jugable de Denavi: Life (juego/), publicado como tercer proyecto del sitio desde site/life/
+// (se genera con `npm run twine:sitio` dentro de juego/). Que cargue sin errores, con sus imágenes, y que empiece una vida.
+test('life: el prototipo carga, muestra la pieza y empieza una vida', async ({ page }) => {
+  const errores = vigilarErrores(page);
+  const faltantes = [];
+  page.on('response', r => { if (r.status() >= 400 && r.url().includes('/life/')) faltantes.push(r.url()); });
+  await page.goto('life/');
+  await expect(page).toHaveTitle(/Denavi: Life/);
+  await expect(page.locator('img[alt="La pieza"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Empezar una vida' }).click();
+  await expect(page.locator('.escena img')).toBeVisible();
+  await expect(page.getByText(/Trimestre 1/)).toBeVisible();
+  expect(faltantes, faltantes.join('\n')).toEqual([]);
+  expect(errores, errores.join('\n')).toEqual([]);
+});

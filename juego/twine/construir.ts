@@ -3,10 +3,12 @@
 // Uso: node twine/construir.ts [--solo-motor]
 // Salida: twine/build/denavi.js (motor), twine/build/denavi-life.html (juego), más las imágenes y la música
 // que las escenas nombran (arte/escenas.json), copiadas con su misma ruta relativa.
+// Con --sitio deja además una copia publicable en site/life/ (el proyecto «life» de denavilab.neocities.org, decisión
+// del dueño): index.html con el motor pegado, las ilustraciones y las fuentes. La música no va (queda fuera de git).
 import { build } from 'esbuild';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -83,4 +85,14 @@ for (const ruta of rutas.filter((x): x is string => !!x)) {
 const FUENTES = join(AQUI, 'fuentes');
 mkdirSync(join(BUILD, 'fuentes'), { recursive: true });
 for (const f of readdirSync(FUENTES)) copyFileSync(join(FUENTES, f), join(BUILD, 'fuentes', f));
+if (process.argv.includes('--sitio')) {
+  const SITIO = join(JUEGO, '..', 'site', 'life');
+  rmSync(SITIO, { recursive: true, force: true });
+  mkdirSync(SITIO, { recursive: true });
+  copyFileSync(join(BUILD, 'denavi-life.html'), join(SITIO, 'index.html'));
+  cpSync(join(BUILD, 'fuentes'), join(SITIO, 'fuentes'), { recursive: true });
+  cpSync(join(BUILD, 'arte'), join(SITIO, 'arte'), { recursive: true, filter: (src) => !src.includes(`${sep}musica`) });
+  writeFileSync(join(SITIO, 'README.md'), '# life\n\nCarpeta generada por `npm run twine:sitio` (en `juego/`): no editar a mano. Es el prototipo jugable de Denavi: Life para denavilab.neocities.org/life.\n');
+  console.log('copia publicable en site/life/ (index.html, arte/, fuentes/)');
+}
 console.log(`juego en twine/build/denavi-life.html · ${contenido.length} pasajes · formato ${formato.name} ${formato.version} · ${copiados} archivos de escenas copiados${faltan.length ? ` · faltan: ${faltan.join(', ')}` : ''}`);

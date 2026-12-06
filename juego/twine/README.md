@@ -14,6 +14,7 @@ npm run twine:importar   # parte denavi-life.twee (si existe) de vuelta en src/*
                          #   del JSON (para guardarlos: node twine/twee_a_situaciones.ts --escribir, igual escenas y lugares)
 npm run twine:build      # arma twine/build/denavi-life.html (motor + pasajes + formato) y copia imágenes y música
 npm run twine:servir     # sirve twine/build en http://localhost:8765 (en el panel de Claude: servidor «denavi-twine»)
+npm run twine:sitio      # build + copia publicable en ../site/life/ (proyecto «life» del sitio; sin música). servir.ts --raiz ../site sirve el sitio entero
 ```
 
 `twine:build` necesita el formato SugarCube 2.37.3 en `twine/formatos/sugarcube-2.37.3/format.js` (BSD-2, ~250 KB,
