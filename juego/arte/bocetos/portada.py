@@ -30,6 +30,8 @@ ARENA_CLARA = (76, 70, 70)
 ARENA_OSC = (44, 40, 44)
 ARENA_MOJADA = (78, 80, 84)         # la franja que moja el agua, más clara y con brillos del sol
 BRILLO = (170, 150, 110)
+AGUA_BAJA = (112, 148, 136)         # el agua baja junto a la orilla, más clara
+ESPUMA = (206, 210, 194)
 SOMBRA = (30, 27, 32)
 PASTO_SECO = (112, 112, 70)
 PIEDRA = ((126, 128, 130), (62, 66, 72), (92, 96, 100))
@@ -117,6 +119,8 @@ def agua(d, f):
 _BORDE = [30, 29, 28, 27, 27, 26, 25, 24, 24, 23, 22, 21, 21, 20, 19, 18, 18, 17, 16, 16, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3]
 BORDE = {10 + k: ix for k, ix in enumerate(_BORDE)}
 BORDE.update({60 + k: 3 - (k + 1) // 3 for k in range(40)})               # la tierra sigue hasta el borde de abajo
+# borde de arriba a la derecha (el agua entra en lengüetas): por cada ix desde 31, en qué iy empieza la arena
+TOPE = {31 + k: 10 + v for k, v in enumerate([0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 1, 2, 3, 3, 2, 2, 1, 1, 1, 2, 2, 3, 3, 3, 2, 1, 1, 2, 2, 3, 4, 4, 3, 3, 2, 2, 3, 3, 4])}
 
 
 def orilla(d, f=0):
@@ -125,10 +129,28 @@ def orilla(d, f=0):
     sombras largas de las piedras y del personaje cayendo hacia quien mira, porque el sol está al frente."""
     for iy, ix in BORDE.items():
         losa(d, ix + 1, iy, 0, 90, 1, ARENA_NEGRA)
-        losa(d, ix, iy, 0, 1, 1, ARENA_MOJADA if iy % 4 else mezcla(ARENA_MOJADA, BRILLO, 0.5))
-        X, Y = iso(ix, iy)
-        d.point((X - 2, Y + 1), fill=AGUA_CLARA); d.point((X - 3, Y + 1), fill=AGUA_CLARA)
-        if iy % 5 == 2: d.point((X + 1, Y), fill=BRILLO)                   # un destello del sol en la arena mojada
+    # el borde de arriba a la derecha no es una recta: el agua entra en lengüetas (TOPE: desde qué iy hay arena por cada ix)
+    for ix, tope in TOPE.items():
+        if tope > 10: losa(d, ix, 10, 0, 1, tope - 10, AGUA)
+    # agua baja y espuma alrededor de toda la orilla; la espuma se mueve con el cuadro
+    def costa(ix, iy, lado):
+        # lado: celda de agua vecina a la arena, en (ix-1, iy) para el borde izquierdo o (ix, iy-1) para el de arriba
+        ax, ay = (ix - 1, iy) if lado == 'izq' else (ix, iy - 1)
+        bx, by = (ix - 2, iy) if lado == 'izq' else (ix, iy - 2)
+        losa(d, bx, by, 0, 1, 1, mezcla(AGUA, AGUA_BAJA, 0.5))
+        losa(d, ax, ay, 0, 1, 1, AGUA_BAJA)
+        losa(d, ix, iy, 0, 1, 1, ARENA_MOJADA if (ix + iy) % 4 else mezcla(ARENA_MOJADA, BRILLO, 0.5))
+        X, Y = iso(ax, ay)
+        fase = (ix + iy + f) % 4
+        if fase == 0: d.point([(X, Y + 1), (X + 1, Y + 1)], fill=ESPUMA)
+        elif fase == 1: d.point([(X - 1, Y + 1), (X + 2, Y + 1)], fill=ESPUMA)
+        elif fase == 2: d.point((X + 1, Y), fill=ESPUMA)
+        if (ix * 3 + iy) % 7 == 0: d.point((X + 1, Y + 1), fill=mezcla(ESPUMA, BRILLO, 0.5))   # destello
+    for iy, ix in BORDE.items():
+        costa(ix, iy, 'izq')
+        if iy % 5 == 2: X, Y = iso(ix, iy); d.point((X + 1, Y), fill=BRILLO)
+    for ix, tope in TOPE.items():
+        costa(ix, tope, 'arriba')
     # grano de la arena: tablero fino en dos tonos, solo sobre la arena (píxeles del color base)
     px = d._image.load()
     for y in range(HOR, N):
@@ -220,8 +242,6 @@ def portada(f):
     q = cuadro(f)
     sp = ep133_bajo_el_brazo(mochila_espalda(pose_de_espaldas(respira(persona('yo', q['cerrado']), q['bob']))))
     poner(im, sp, 22, 25)                                                   # de pie en la orilla, mirando el agua y el sol
-    d = ImageDraw.Draw(im)
-    equipo(d, 17, 28, 0, 'bolsa')                                           # la bolsa de los equipos, a un lado
     grano_y_vineta(im, f)
     return im
 

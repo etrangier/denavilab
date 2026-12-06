@@ -220,7 +220,9 @@ tonos y un degradé de tibia (hacia el sol) a fría, franja mojada con destellos
 húmedas, piedras como prismas con su sombra larga hacia quien mira (el sol está al frente) y el borde que mira al sol
 más claro, piedritas de cinco tonos más densas cerca del agua, tronco varado con sombra, piedras asomando del agua; el
 protagonista (`pose_de_espaldas` + `mochila_espalda` + `ep133_bajo_el_brazo`: la placa crema de canto, 7 px ≈ 24 cm,
-apretada bajo el brazo derecho) con su sombra larga y la bolsa de equipos al lado; el cielo en bandas con
+apretada bajo el brazo derecho) con su sombra larga; sin bolsa (el dueño pidió quitar «ese cubo negro»). Cuarta revisión:
+el borde de arriba a la derecha entra en lengüetas (`TOPE`, iy de arena por cada ix) y toda la orilla lleva dos celdas
+de agua baja más clara, franja mojada y espuma que cambia con el cuadro (`costa`), con destellos del sol; el cielo en bandas con
 tramado de tablero (degradé retro), estrellas, luna con halo, nubes largas, bandada; los cerros se reflejan invertidos
 en el agua, bote lejano a vela, camino del sol que se abre hacia el que mira; paleta desaturada y cálida, grano y
 viñeta (`grano_y_vineta`). Cuatro cuadros: agua, pájaros, respiración. Salida `vinetas/portada.gif` sin texto; el
