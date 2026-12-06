@@ -397,15 +397,14 @@ def e39(f):
 
 def e40(f):
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f)
-    # el home studio, como el escritorio de las otras escenas pero con todo el setup: notebook, EP-133, lámpara,
-    # audífonos sobre la cubierta, un parlante atrás y la silla vacía detrás del escritorio; va antes que la cama
-    # porque está más atrás en la pieza
-    parlante(d, 1, 4, 12, 3, 3); silla(d, 6, 4); escritorio(d, 1, 8, 14, 7, 11)
-    equipo(d, 2, 9, 11, 'notebook'); equipo(d, 8, 8, 11, 'ep133'); lampara(d, 13, 14, 11, encendida=False)
-    AX, AY = iso(5, 14); AY -= 12                            # audífonos plegados sobre el escritorio
-    d.arc([AX - 4, AY - 4, AX + 4, AY + 2], 180, 360, fill=LINEA, width=2)
-    d.rectangle([AX - 5, AY - 2, AX - 3, AY + 1], fill=LINEA); d.rectangle([AX + 3, AY - 2, AX + 5, AY + 1], fill=LINEA)
-    d.point([(AX - 4, AY - 1), (AX + 4, AY - 1)], fill=P['plata'])
+    # el home studio chico contra la pared de la ventana: escritorio de 6×4 con notebook (pantalla contra la pared,
+    # mirando a la pieza), EP-133 y audífonos a la escala del cuerpo; silla delante; el bajo colgado en la otra pared
+    escritorio(d, 1, 1, 7, 4, 10)
+    equipo(d, 1, 1, 10, 'notebook_chico'); equipo(d, 5, 1, 10, 'ep133_chico')
+    AX, AY = iso(3, 4); AY -= 11                             # audífonos plegados sobre el escritorio
+    d.arc([AX - 3, AY - 3, AX + 3, AY + 1], 180, 360, fill=LINEA, width=1)
+    d.rectangle([AX - 3, AY - 1, AX - 2, AY], fill=LINEA); d.rectangle([AX + 2, AY - 1, AX + 3, AY], fill=LINEA)
+    silla(d, 3, 6, mirando='frente'); bajo_colgado(d, 23, 47)
     cama(d, LADO - 12, 2, 10, 16)
     CX, CY = acostado_en_cama(im, LADO - 12, 2, 10, 16, yo(q), dz=q['bob']); d = ImageDraw.Draw(im)
     zeta(d, CX + 10, CY - 14 + q['fl']); gota(d, CX - 10, CY - 6 - q['fl']); return im

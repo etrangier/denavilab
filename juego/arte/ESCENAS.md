@@ -126,8 +126,11 @@ con cortinas, afiche, repisa con libros y planta, la pieza tiene alfombra con bo
 lleno de libros junto a la ventana (`estante`, en un tramo donde ningún personaje se para), velador angosto con cajón y
 lámpara en el rincón de la cabecera (`velador`, lámpara encendida de noche), zapatillas al lado de la cama, y cama con
 respaldo y colcha a cuadros (`cama`). Las 37 escenas de la tanda 2 que usan `pieza()` la heredan. En la escena 40 el ukelele se reemplazó, por pedido
-del dueño, por el home studio, con el mismo escritorio de las demás escenas de la pieza (referencia del dueño: la escena
-de producir de noche) pero con todo el setup: notebook, EP-133, lámpara, audífonos plegados, parlante atrás y silla. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+del dueño, por un home studio chico contra la pared de la ventana (pedido del dueño): escritorio de 6×4 con el notebook de
+espaldas a la pared, EP-133 y audífonos **a la escala del cuerpo** (`notebook_chico` 4×3 celdas y `ep133_chico` 3×3,
+porque `notebook` y `ep133` están al doble de la escala de la tabla de abajo), silla mirando al muro (`silla(...,
+'frente')`) y el bajo eléctrico colgado en la pared izquierda (`bajo_colgado`: gancho, clavijero, mástil con trastes,
+cuerpo negro con pastillas). Pendiente: llevar los demás equipos de `equipo()` a esa misma escala. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos

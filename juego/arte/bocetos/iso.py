@@ -399,6 +399,8 @@ def silla(d, x, y, mirando='der'):
     prisma(d, x, y, 0, 4, 4, 7, MADERA_OSC)
     if mirando == 'der':
         prisma(d, x, y, 7, 1, 4, 9, MADERA_OSC)
+    elif mirando == 'frente':                       # respaldo hacia la pieza: la silla mira al muro del fondo
+        prisma(d, x, y + 3, 7, 4, 1, 9, MADERA_OSC)
     else:
         prisma(d, x, y, 7, 4, 1, 9, MADERA_OSC)
 
@@ -476,6 +478,25 @@ def equipo(d, x, y, z, tipo):
             for c in range(1, 5): par(d, A, c, rr, P['coral'], P['coral_osc'])
         par(d, A, 5, 1, P['gris'], P['negro']); par(d, A, 5, 2, P['gris'], P['gris'])   # fader
         par(d, A, 0, 4, P['negro'])                                                     # salida de audífonos
+    elif tipo == 'ep133_chico':
+        # el mismo sampler a la escala del cuerpo (24 cm ≈ 3 celdas): caja crema, pantalla, 2x3 pads naranjos y perilla
+        r = prisma(d, x, y, z, 3, 3, 1, CREMA)
+        A = r['At']
+        d.point(celda(A, 0, 0), fill=P['pantalla']); d.point(celda(A, 1, 0), fill=P['teal'])
+        for rr in (1, 2):
+            for c in range(3): d.point(celda(A, c, rr), fill=P['coral'] if (c + rr) % 2 else P['coral_osc'])
+        d.point(celda(A, 2, 0), fill=P['negro'])
+    elif tipo == 'notebook_chico':
+        # notebook de 13" a la escala del cuerpo (30 cm ≈ 4 celdas): base con teclado y pantalla levantada atrás
+        r = prisma(d, x, y, z, 4, 3, 1, METAL)
+        A, B = r['At'], r['Bt']
+        for c in range(3): d.point(celda(A, c, 1), fill=P['gris_osc'])
+        d.point(celda(A, 1, 2), fill=P['gris'])
+        pts = [(A[0], A[1]), (B[0], B[1]), (B[0], B[1] - 7), (A[0], A[1] - 7)]
+        d.polygon(pts, fill=P['pantalla'], outline=LINEA)
+        d.line([(A[0] + 2, A[1] - 5), (B[0] - 2, B[1] - 5)], fill=(70, 110, 170))       # una ventana abierta
+        d.line([(A[0] + 2, A[1] - 3), (B[0] - 3, B[1] - 3)], fill=(52, 84, 140))
+        return pts
     elif tipo == 'd1':
         # groovebox negra: 4x4 pads de colores, pantalla y perillas a la derecha
         r = prisma(d, x, y, z, 7, 4, 1, NEGRO)
@@ -837,6 +858,21 @@ def bajo(d, X, Y):
     d.rectangle([X - 4, Y - 2, X - 1, Y + 2], fill=(24, 24, 32), outline=P['gris'])
     mano(d, X + 6, Y + 3)
     mano(d, cx - 2, cy - 2)
+
+
+def bajo_colgado(d, a=23, z=44, ox=OX, oy=OY):
+    """Bajo eléctrico colgado del muro izquierdo: clavijero arriba, mástil con cuerdas y cuerpo negro abajo."""
+    X, Y = iso(0, a, ox, oy); Y -= z
+    d.rectangle([X - 1, Y - 1, X + 1, Y], fill=P['gris'])                     # el gancho
+    d.rectangle([X - 2, Y + 1, X + 1, Y + 4], fill=(40, 32, 28), outline=LINEA)  # clavijero
+    for k in range(4): d.point((X - 2 + (k % 2) * 3, Y + 1 + k // 2 * 2), fill=P['plata'])  # clavijas
+    d.rectangle([X - 1, Y + 5, X, Y + 18], fill=(120, 92, 66), outline=None)   # mástil
+    d.line([(X - 2, Y + 5), (X - 2, Y + 18)], fill=LINEA); d.line([(X + 1, Y + 5), (X + 1, Y + 18)], fill=LINEA)
+    for yy in range(7, 18, 3): d.point((X - 1, yy + Y), fill=(170, 140, 100))  # trastes
+    d.ellipse([X - 5, Y + 16, X + 4, Y + 28], fill=(24, 24, 32), outline=P['gris'])   # cuerpo
+    d.rectangle([X - 2, Y + 20, X + 1, Y + 21], fill=P['gris_osc']); d.rectangle([X - 2, Y + 24, X + 1, Y + 24], fill=P['gris_osc'])  # pastillas
+    d.line([(X - 1, Y + 5), (X - 1, Y + 26)], fill=(190, 190, 200))               # cuerdas
+    d.point((X + 2, Y + 25), fill=P['plata'])                                     # perilla
 
 
 def ukelele(d, X, Y):
