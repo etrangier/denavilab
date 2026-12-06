@@ -38,7 +38,8 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
 @media (min-width: 62em) {
   #story:has(.ronda) { max-width: 76em; }
   .ronda { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 2.5em; align-items: start; }
-  .ronda .izquierda { position: sticky; top: 5.2em; }
+  .ronda .izquierda { position: sticky; top: 1.6em; }
+  .ronda.bajo-encabezado .izquierda { top: 5.2em; }
   .ronda .izquierda .escena img, .ronda .izquierda .escena .sin-imagen { width: min(640px, 100%, calc(100vh - 7em)); left: auto; transform: none; margin: 0 auto; }
   .ronda .derecha { max-width: 34em; }
   .ronda .derecha .dialogo { margin-left: 0; }
@@ -688,7 +689,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     out.appendChild(enc);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
-    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
     pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
@@ -960,7 +961,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
-<div class="escena"><<if _esc.imagen>><img @src="setup.ruta(_esc.imagen)" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>><div>
+<div class="ronda"><div class="izquierda"><div class="escena"><<if _esc.imagen>><img @src="setup.ruta(_esc.imagen)" alt="La pieza"><<else>><div class="sin-imagen">La pieza</div><</if>></div></div><div class="derecha">
 !Denavi: Life
 Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
 
@@ -981,13 +982,13 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 
 :: Prólogo
 /* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
-<<set _esc to setup.escena('escena_01')>><div class="escena"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></div><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
+<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
 
 Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
 
 Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Trimestre a trimestre, no tanto.
 
-Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p>
+Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
 
 :: Ronda
 <<denavi "ronda">>

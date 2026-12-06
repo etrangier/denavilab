@@ -131,7 +131,8 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
 @media (min-width: 62em) {
   #story:has(.ronda) { max-width: 76em; }
   .ronda { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 2.5em; align-items: start; }
-  .ronda .izquierda { position: sticky; top: 5.2em; }
+  .ronda .izquierda { position: sticky; top: 1.6em; }
+  .ronda.bajo-encabezado .izquierda { top: 5.2em; }
   .ronda .izquierda .escena img, .ronda .izquierda .escena .sin-imagen { width: min(640px, 100%, calc(100vh - 7em)); left: auto; transform: none; margin: 0 auto; }
   .ronda .derecha { max-width: 34em; }
   .ronda .derecha .dialogo { margin-left: 0; }
@@ -35168,7 +35169,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     out.appendChild(enc);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
-    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
     pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
@@ -36017,7 +36018,7 @@ notas:
 Festival de noche: escenario mediano, luces de colores y público grande que baila.
 
 /* [[Escenas]] */</tw-passagedata><tw-passagedata pid="72" name="Portada" tags="" position="1150,1300" size="100,100">&lt;&lt;run SimpleAudio.stop()&gt;&gt;&lt;div class=&quot;portada&quot; onclick=&quot;SugarCube.Engine.play('Inicio')&quot;&gt;&lt;img @src=&quot;setup.ruta('arte/bocetos/vinetas/portada.gif')&quot; alt=&quot;Portada: alguien de espaldas en una orilla de piedras, mirando el lago al atardecer&quot;&gt;&lt;h1 class=&quot;titulo&quot;&gt;Denavi: Life&lt;/h1&gt;&lt;p class=&quot;creditos&quot;&gt;Escrito y programado por Rolando Chaparro Gehren&lt;br&gt;Música original de Rolando Chaparro Gehren&lt;br&gt;Versión prototipo en desarrollo · diciembre 2026&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;nota aviso&quot;&gt;Cargando… (toca la imagen para entrar)&lt;/p&gt;&lt;&lt;timed 5s&gt;&gt;&lt;&lt;goto &quot;Inicio&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;</tw-passagedata><tw-passagedata pid="73" name="Inicio" tags="" position="100,1450" size="100,100">&lt;&lt;run SimpleAudio.stop()&gt;&gt;&lt;&lt;set _esc to setup.escena('pieza')&gt;&gt;
-&lt;div class=&quot;escena&quot;&gt;&lt;&lt;if _esc.imagen&gt;&gt;&lt;img @src=&quot;setup.ruta(_esc.imagen)&quot; alt=&quot;La pieza&quot;&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;sin-imagen&quot;&gt;La pieza&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;div&gt;
+&lt;div class=&quot;ronda&quot;&gt;&lt;div class=&quot;izquierda&quot;&gt;&lt;div class=&quot;escena&quot;&gt;&lt;&lt;if _esc.imagen&gt;&gt;&lt;img @src=&quot;setup.ruta(_esc.imagen)&quot; alt=&quot;La pieza&quot;&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;sin-imagen&quot;&gt;La pieza&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;derecha&quot;&gt;
 !Denavi: Life
 Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
 
@@ -36032,13 +36033,13 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 * Compilado con esbuild (MIT); validación de datos con zod (MIT).
 
 [[Volver|Inicio]]</tw-passagedata><tw-passagedata pid="75" name="Prólogo" tags="" position="400,1450" size="100,100">/* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
-&lt;&lt;set _esc to setup.escena('escena_01')&gt;&gt;&lt;div class=&quot;escena&quot;&gt;&lt;img @src=&quot;setup.ruta(_esc.imagen)&quot; alt=&quot;Tu pieza de noche, con los audífonos puestos y el sampler encendido&quot;&gt;&lt;/div&gt;&lt;div class=&quot;prologo situacion&quot;&gt;Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
+&lt;&lt;set _esc to setup.escena('escena_01')&gt;&gt;&lt;div class=&quot;ronda&quot;&gt;&lt;div class=&quot;izquierda&quot;&gt;&lt;div class=&quot;escena&quot;&gt;&lt;img @src=&quot;setup.ruta(_esc.imagen)&quot; alt=&quot;Tu pieza de noche, con los audífonos puestos y el sampler encendido&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;derecha&quot;&gt;&lt;div class=&quot;prologo situacion&quot;&gt;Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
 
 Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
 
 Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Trimestre a trimestre, no tanto.
 
-Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.&lt;/div&gt;&lt;p class=&quot;botones&quot;&gt;&lt;&lt;button &quot;Empezar&quot;&gt;&gt;&lt;&lt;goto &quot;Ronda&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/p&gt;</tw-passagedata><tw-passagedata pid="76" name="Ronda" tags="" position="550,1450" size="100,100">&lt;&lt;denavi &quot;ronda&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Resultado" tags="" position="700,1450" size="100,100">!!Qué pasó
+Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.&lt;/div&gt;&lt;p class=&quot;botones&quot;&gt;&lt;&lt;button &quot;Empezar&quot;&gt;&gt;&lt;&lt;goto &quot;Ronda&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="76" name="Ronda" tags="" position="550,1450" size="100,100">&lt;&lt;denavi &quot;ronda&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Resultado" tags="" position="700,1450" size="100,100">!!Qué pasó
 &lt;&lt;denavi &quot;resultado&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="78" name="Semana" tags="" position="850,1450" size="100,100">!!Tu semana
 Cuántas horas le das a cada cosa y cómo. Lo que cambies aquí rige desde este trimestre; abajo ves lo que el plan haría.
 &lt;&lt;denavi &quot;semana&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="79" name="Fin" tags="" position="1000,1450" size="100,100">&lt;&lt;denavi &quot;fin&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="80" name="Lugares" tags="hub" position="1150,1450" size="100,100">Sampledelia: a dónde sales a buscar discos y dónde grabas afuera. En cada pasaje se edita el nombre (`nombre:`) y el texto
