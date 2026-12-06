@@ -185,5 +185,35 @@ Hecho:
   detalles van a un menú (Estado, Mi semana, Opciones en detalle, Desafío, Maquetas, Partida, Créditos).
 - Tests: `test/publico.test.ts` (5). Suite: 26 archivos, 373 tests.
 
-Calibración de los tres arquetipos (`npm run sim -- --perfil ...`, 500 partidas por política, 40 rondas): ver la
-tabla al final de esta sección.
+### Calibración de los tres arquetipos (2026-12-06)
+
+`npm run sim -- --perfil config/perfiles/arquetipos/<id>.json`, 500 partidas por política, 40 rondas, dificultad
+realista. "Circuito o más" = etapa final Circuito emergente, Media jornada o Vivir de la música.
+
+| Arquetipo | Política | Game Over | Causa | Circuito o más | Vivir de la música |
+|---|---|---|---|---|---|
+| Con tiempo y sin plata | diez_horas | 1,6 % | trabajo | 22,6 % | 3,8 % |
+| | cuidadosa | 0,8 % | trabajo | 9,2 % | 1,6 % |
+| | todo_sonido | 1,0 % | trabajo | 30,8 % | 5,4 % |
+| | segura | 8,2 % | salud | 0,0 % | 0,0 % |
+| Con plata y sin tiempo | diez_horas | 0,2 % | motivación | 25,8 % | 0,0 % |
+| | cuidadosa | 0,8 % | trabajo | 15,2 % | 0,0 % |
+| | todo_sonido | 0,6 % | motivación | 33,4 % | 0,0 % |
+| | media_jornada | 99,2 % | caja | 20,2 % | 6,2 % |
+| Volver a empezar | diez_horas | 15,2 % | caja | 31,0 % | 0,0 % |
+| | cuidadosa | 15,6 % | caja | 19,4 % | 0,0 % |
+| | todo_sonido | 14,2 % | caja | 34,6 % | 0,0 % |
+| | segura | 60,6 % | caja | 0,0 % | 0,0 % |
+
+Lecturas:
+- Los tres son ganables (Circuito o más entre 23 % y 35 % con una política razonable) y ninguno llega a Vivir de la
+  música salvo el joven, que tiene horas para subir oficio: el único que pasa de 3 % ahí.
+- La hipótesis de §3 ("más difícil el segundo") no se cumple: **el más difícil es Volver a empezar**, por la caja
+  (deuda más arriendo más una hija con sueldo de profesor): 15 % de Game Over incluso jugando bien, y 61 % si no se
+  planifica. Con plata y sin tiempo es el más seguro mientras no reduzca jornada: media jornada con su crédito lo
+  quiebra en el 99 % de las partidas, lo que es coherente.
+- Hallazgo de la primera corrida: el joven sin el hábito de comer bien moría de salud en el 100 % de las partidas sin
+  plan. Se le dio el hábito (vive con su mamá); el dueño decide si eso es un ajuste de perfil o si la salud castiga
+  demasiado rápido la falta de un hábito a los 24 años.
+- Pendiente del dueño: si quiere que Volver a empezar sea tan jugable como los otros, bajar su deuda o su arriendo en
+  el arquetipo; las reglas no se tocan por esto.
