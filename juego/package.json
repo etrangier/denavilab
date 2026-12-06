@@ -13,8 +13,8 @@
     "motor": "node consola/motor.ts",
     "sim": "node sim/cli.ts",
     "comparar": "node sim/comparar.ts",
-    "twine:exportar": "node twine/situaciones_a_twee.ts && node twine/escenas_a_twee.ts && node twine/lugares_a_twee.ts",
-    "twine:importar": "node twine/twee_a_situaciones.ts && node twine/twee_a_escenas.ts && node twine/twee_a_lugares.ts",
+    "twine:exportar": "node twine/situaciones_a_twee.ts && node twine/escenas_a_twee.ts && node twine/lugares_a_twee.ts && node twine/juntar_twee.ts",
+    "twine:importar": "node twine/partir_twee.ts && node twine/twee_a_situaciones.ts && node twine/twee_a_escenas.ts && node twine/twee_a_lugares.ts",
     "twine:build": "node twine/construir.ts",
     "twine:servir": "node twine/servir.ts"
   },

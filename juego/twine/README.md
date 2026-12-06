@@ -9,9 +9,9 @@ motor las aplica; en los pasajes aparecen como comentarios `/* ... */` de refere
 ## Comandos
 
 ```bash
-npm run twine:exportar   # situaciones, escenas y lugares (JSON) → src/situaciones.twee, src/escenas.twee, src/lugares.twee
-npm run twine:importar   # muestra qué textos cambiaron en los .twee respecto del JSON (agrega --escribir para guardarlos:
-                         #   node twine/twee_a_situaciones.ts --escribir && node twine/twee_a_escenas.ts --escribir)
+npm run twine:exportar   # situaciones, escenas y lugares (JSON) → src/*.twee, y los junta en denavi-prototipo/denavi-life.twee
+npm run twine:importar   # parte denavi-life.twee (si existe) de vuelta en src/*.twee y muestra qué textos cambiaron respecto
+                         #   del JSON (para guardarlos: node twine/twee_a_situaciones.ts --escribir, igual escenas y lugares)
 npm run twine:build      # arma twine/build/denavi-life.html (motor + pasajes + formato) y copia imágenes y música
 npm run twine:servir     # sirve twine/build en http://localhost:8765 (en el panel de Claude: servidor «denavi-twine»)
 ```
@@ -33,18 +33,27 @@ igual: el puente lo detecta, avisa y manda al inicio.
 Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar y cargar partidas: menú de la izquierda de SugarCube;
 lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
 
-## Flujo de edición
+## Flujo de edición en la app de Twine
 
-1. `npm run twine:exportar` (ya está hecho; vuelve a correrlo si cambiaste el JSON).
-2. Edita en Twine (escritorio o twinery.org): Biblioteca → Importar → cualquiera de los `.twee` de `src/`
-   (Twine 2.6 o más nuevo los abre). Al terminar: Historia → Detalles → Exportar como Twee, y lo guardas encima del
-   mismo archivo en `src/`. También puedes editar los `.twee` como texto, o con Claude a través del servidor MCP
-   `twine` (twine-mcp, raíz `juego/twine`).
-3. `npm run twine:importar` muestra los cambios; con `--escribir` los guarda en el JSON. Solo toca `texto`,
-   `consecuencia` y `escena` de las situaciones, y título/imagen/música/notas/texto de las escenas. Un pasaje nuevo
-   (una situación que no existe) hay que pasarlo a mano al JSON con sus reglas y su test.
-4. `npm run twine:build` y abres el HTML. `npm test` sigue pasando: hay un test de ida y vuelta
-   (`test/twine.test.ts`) que exige que exportar e importar no cambie nada.
+1. `npm run twine:exportar` deja la historia completa en `twine/denavi-prototipo/denavi-life.twee` (no se versiona;
+   Twine abre una historia por archivo, por eso los cuatro `.twee` de `src/` van juntos ahí).
+2. En Twine (escritorio, 2.6 o más nuevo): Biblioteca → Importar → `denavi-life.twee`. Para **reproducirla desde
+   Twine** con motor, imágenes, música y fuentes, deja corriendo `npm run twine:build && npm run twine:servir` (puerto
+   8767): la historia detecta que no trae el motor pegado y lo pide a `http://localhost:8767`, igual que las imágenes
+   y las fuentes («modo Twine», al principio del pasaje `Puente`). Sin el servidor, al reproducir aparece un aviso
+   con el comando.
+3. Edita los textos (pasajes `Situaciones`, `Escenas`, `Lugares` y sus hijos). Al terminar: Historia → Detalles →
+   Exportar como Twee, y lo guardas encima de `denavi-life.twee`.
+4. `npm run twine:importar` parte ese archivo de vuelta en `src/` (por etiquetas; quita las posiciones del grafo y
+   vuelve a llamar `Puente` y `Estilos` al guion y la hoja que Twine exporta como «Story JavaScript» y «Story
+   Stylesheet») y muestra qué textos cambiaron; con `--escribir` en cada importador los guarda en el JSON. Solo toca
+   `texto`, `consecuencia` y `escena` de las situaciones, y título/imagen/música/notas/texto de las escenas. Un
+   pasaje nuevo (una situación que no existe) hay que pasarlo a mano al JSON con sus reglas y su test.
+5. `npm run twine:build` y abres el HTML. `npm test` sigue pasando: hay tests de ida y vuelta
+   (`test/twine.test.ts`) que exigen que exportar e importar, y juntar y partir, no cambien nada.
+
+También puedes editar los `.twee` de `src/` como texto, o con Claude a través del servidor MCP `twine` (twine-mcp,
+raíz `juego/twine`).
 
 ## Archivos de `src/`
 

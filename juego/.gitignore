@@ -11,4 +11,5 @@ arte/musica/*
 !arte/musica/README.md
 # Compilado de Twine y formato descargado.
 twine/build/
+twine/denavi-prototipo/denavi-life.twee
 twine/formatos/

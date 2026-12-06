@@ -49,3 +49,21 @@ describe('twee', () => {
     expect(leerLugar(lugares[0]!.texto).nombre).toBe('una tienda de vinilos en Punta Arenas');
   });
 });
+
+describe('twee único para la app de Twine', () => {
+  it('juntar y partir devuelve los mismos archivos de src/, aunque Twine agregue posiciones y renombre el guion', async () => {
+    const { juntar, ORDEN } = await import('../twine/juntar_twee.ts');
+    const { partir } = await import('../twine/partir_twee.ts');
+    const juntado = juntar();
+    const comoTwine = juntado
+      .replace(/^:: (\S+ \[(?:situacion|opcion|escena|lugar)[^\]]*\])$/gm, ':: $1 {"position":"100,200","size":"100,100"}')
+      .replace(/^:: Puente \[script\]$/m, ':: Story JavaScript [script]')
+      .replace(/^:: Estilos \[stylesheet\]$/m, ':: Story Stylesheet [stylesheet]');
+    const partes = partir(comoTwine);
+    expect([...partes.keys()].sort()).toEqual([...ORDEN].sort());
+    for (const nombre of ORDEN) {
+      const original = readFileSync(join(RAIZ, 'twine', 'denavi-prototipo', 'src', nombre), 'utf8');
+      expect(partes.get(nombre)!.replace(/\n+$/, '')).toBe(original.replace(/\n+$/, ''));
+    }
+  });
+});
