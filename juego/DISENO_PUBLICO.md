@@ -390,3 +390,32 @@ Lecturas:
   contenido): sin ella, la calibración no ve los cierres.
 - Matías es la excepción (44 %): el perfil de ejemplo ya lo trae en la red con vínculo alto. Los arquetipos de §3
   parten sin él, así que para ellos matias_jingle también pide haberlo conocido.
+
+### 13g. Política del simulador `cuida_nuevos` (2026-12-06, pedida por el dueño)
+
+Como `cuida_su_gente`, pero cada trimestre pone en `plan.cuidar` primero a la gente que conoció jugando (origen
+"la partida"), la de vínculo más alto primero, hasta `maxCuidar` (3) y con `horasPorPersona` (2 h) por cada una.
+Test en `test/sim-politicas.test.ts`. Con ella los arcos se miden:
+
+| Situación | cuida_su_gente | cuida_nuevos |
+|---|---|---|
+| hugo_caja | 79 % | 88 % |
+| hugo_sesion | 3 % | 16 % |
+| hugo_cierra | 0 % | 5 % |
+| rodrigo_mezcla | 7 % | 24 % |
+| rodrigo_estudio_cierra | 0 % | 8 % |
+| francisca_arreglo | 7 % | 15 % |
+| francisca_disco | 0 % | 4 % |
+| ignacio_despedida, carolina_serie, valentina_critica | 0 % | 0 % |
+
+(200 partidas por política, 40 rondas.) Los tres cierres que siguen en cero piden Circuito o Media jornada con la
+persona en vínculo 4: Ignacio entra con telonero o bar_viernes y hay que sostenerlo dos años; Carolina y Valentina
+cierran en Media jornada, a donde llega el 5 a 8 % de las partidas. Son cierres raros por diseño; se vuelven a mirar
+cuando haya una política que llegue a Media jornada seguido.
+
+Costo de cuidar a los nuevos (sim completo, 500 partidas): `cuida_nuevos` termina con Game Over 14,6 % (igual que la
+cuidadosa, 13,6 %) pero **Circuito o más 37 % contra 56 %**, reputación 4,8 contra 6,3, Fondo ganado 45 % contra 57 %
+y neto musical $2,3 M contra $4,2 M. Dos causas: hereda de `cuida_su_gente` elegir la opción de cuidado cuando alguien
+escribe (y con más gente cercana escriben más, así que juega menos opciones de carrera), y al cuidar a los nuevos deja
+de cuidar a quien manda la carta del Fondo. No es un problema del contenido: es el costo real de repartir seis horas
+entre gente nueva, y la política existe para medir los arcos, no para ganar.

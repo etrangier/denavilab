@@ -171,6 +171,22 @@ export const POLITICAS: Politica[] = [
       return plan ? { ...base, plan } : base;
     },
   },
+  // Fase 2 (DISENO_PUBLICO.md §13f): como cuida_su_gente, pero cada trimestre cuida primero a la gente que conoció
+  // jugando (origen 'la partida'), la de vínculo más alto primero, para que los arcos de persona lleguen a su cierre.
+  {
+    nombre: 'cuida_nuevos',
+    descripcion: 'Como cuida_su_gente; cada trimestre cuida primero a la gente que conoció jugando',
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'cuida_su_gente')!.elegir(e, m);
+      const v = m.reglas.vinculos;
+      const abiertas = e.personas.filter((p) => p.estado === 'abierto');
+      const nuevas = abiertas.filter((p) => p.origen === 'la partida').sort((a, b) => b.vinculo - a.vinculo);
+      const resto = abiertas.filter((p) => p.origen !== 'la partida').sort((a, b) => b.vinculo - a.vinculo);
+      const cuidar = [...nuevas, ...resto].slice(0, v.maxCuidar).map((p) => p.id);
+      const plan = { ...(j.plan ?? e.plan), cuidar, vinculos: Math.max(j.plan?.vinculos ?? e.plan.vinculos, v.horasPorPersona * cuidar.length) };
+      return { ...j, plan };
+    },
+  },
   {
     nombre: 'no_cuida',
     descripcion: 'Como cuidadosa, pero sin horas para su gente y sin elegir nunca las opciones de cuidado',
