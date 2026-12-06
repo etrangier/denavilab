@@ -18,7 +18,10 @@ Denavi: Life
 @font-face { font-family: Lato; font-style: italic; font-weight: 400; src: url('fuentes/lato-400-italic.woff2') format('woff2'); }
 :root { --fondo:#141c2b; --panel:#1b2536; --borde:#26364b; --texto:#e8dcc0; --suave:#9a927f; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
 html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
-#story { margin: 0 auto; padding: 2.5em 1.5em 4em 4.5em; max-width: 46em; box-sizing: border-box; }
+/* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
+   de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
+#story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 27em; box-sizing: border-box; }
+@media (max-width: 560px) { #story { padding-left: 3.4em; } }
 #ui-bar { background: var(--fondo); border-right: 1px solid var(--borde); }
 #ui-bar a, #ui-bar button { color: var(--suave); }
 #ui-bar.stowed ~ #story, #ui-bar ~ #story { margin-left: auto; }
@@ -34,9 +37,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .nota { color: var(--suave); font-size: .85em; }
 
 /* Escena */
-.escena { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1.4em; align-items: start; margin-bottom: 1.6em; }
-@media (max-width: 760px) { .escena { grid-template-columns: 1fr; } .escena img, .escena .sin-imagen { max-width: 260px; } }
-.escena img { width: 100%; image-rendering: pixelated; }
+.escena { display: block; margin-bottom: 1.4em; text-align: left; }
+.escena img, .escena .sin-imagen { display: block; width: 100%; max-width: 400px; margin: 0 auto 1em; }
+.escena img { image-rendering: pixelated; }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
 .escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
 

@@ -62,7 +62,8 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
 
 ## La pantalla de ronda (UX minimalista, decisión del dueño 2026-12-06)
 
-Solo la escena, una cabecera (trimestre y fecha, puntaje, etapa con hitos logrados y año de diez), el relato (quién
+Diagramación como la referencia de Nanopesos (`reports/Referencia Nanopesos.md`): columna única de unos 400 px
+centrada, la ilustración grande arriba y el texto debajo. Solo la escena, una cabecera (trimestre y fecha, puntaje, etapa con hitos logrados y año de diez), el relato (quién
 habla, qué pasa) y las opciones con su probabilidad. Todo lo demás vive en el menú: **Estado** (las ocho variables,
 plata, horas, oyentes, caja de discos, pendientes), **Mi semana** (el plan), **Opciones en detalle** (costos, horas,
 modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar
