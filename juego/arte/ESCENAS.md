@@ -164,9 +164,12 @@ Referencias miradas: plazas y calles isométricas en pixel art, y hojas de sprit
 el suelo es continuo (pasto hasta abajo, o mar) y la losa de vereda va encima, en vez de flotar sobre el cielo; los
 cerros llevan nieve en las cumbres; de día hay dos árboles de dos tonos y dos arbustos detrás de la losa (`arbol`,
 `arbusto`, se apagan con `arboles=False`); de noche luna y estrellas; las bandas del cielo se derivan del color de
-cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: la cabeza es todo pelo
-de un solo tono, con un reflejo curvo chico arriba y sombra solo en las puntas de abajo (las franjas horizontales de
-brillo y nuca se veían como un corte al medio, y el dueño las rechazó), y entre el pelo y el cuello asoma piel.
+cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: silueta de nuca, no de cara
+pintada (el dueño rechazó dos versiones que solo rellenaban la cara con el color del pelo): el pelo baja como casco
+uniforme (se borran flequillo, raya y líneas interiores), termina en la línea del corte (fila 13 al centro, dos filas
+más abajo a los lados, como un corte recto visto por detrás), con dos mechones oscuros y un reflejo chico en la
+coronilla; bajo el corte queda solo el cuello de piel, más angosto que la cabeza. Si el pelo es largo en el sprite
+(sigue bajo los hombros), los lados no se cortan.
 
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a

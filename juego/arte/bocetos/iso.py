@@ -779,29 +779,48 @@ def _pierna(d, c, x0, y0, largo, zapato=True):
 
 
 def pose_de_espaldas(sp):
-    """De espaldas (el público mira al escenario). Convención de las hojas de sprites de referencia: la cabeza es todo
-    pelo, con un brillo arriba y la nuca más oscura, y entre el pelo y el cuello asoma un poco de piel; el cuerpo queda
-    igual, que a esta escala se lee lo mismo por delante que por detrás."""
+    """De espaldas, con silueta de nuca y no de cara: el pelo baja como casco hasta la línea del corte (fila 13 al
+    centro, dos filas más abajo a los lados, como un corte recto visto por detrás), con mechones oscuros hacia abajo
+    y un reflejo chico en la coronilla; bajo el corte solo queda el cuello de piel, más angosto que la cabeza. Si el
+    pelo es largo (sigue por debajo de los hombros en el sprite), los lados no se cortan."""
     s = sp.copy(); px = s.load()
     from collections import Counter
-    cuenta = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if px[x, y][3] and px[x, y][:3] != TRAZO)
-    pelo = cuenta.most_common(1)[0][0] if cuenta else (80, 60, 70)
+    opaco = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and px[x, y][3] > 0
+    colores_pelo = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if opaco(x, y) and px[x, y][:3] != TRAZO)
+    pelo = colores_pelo.most_common(1)[0][0] if colores_pelo else (80, 60, 70)
+    paleta = set(colores_pelo)
+    osc = tuple(int(c * 0.72) for c in pelo)
     brillo = tuple(min(255, int(c * 1.18) + 6) for c in pelo)
-    nuca = tuple(int(c * 0.76) for c in pelo)
     piel = _colores(s)['piel']
-    reflejo = {5: range(13, 19), 6: range(12, 15), 7: range(12, 13)}   # una curva chica de luz, sin franjas horizontales
+    lado = lambda x: x <= 11 or x >= 20
+    largo = {x: opaco(x, 18) and px[x, 18][:3] in paleta for x in range(32)}   # columnas con pelo largo
+    # la coronilla también se uniforma, y las líneas interiores del flequillo (contornos que no tocan el borde) se borran:
+    # por detrás no hay flequillo ni raya
+    borde = lambda x, y: not all(opaco(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    for y in range(0, 14):
+        for x in range(32):
+            if opaco(x, y) and not (px[x, y][:3] == TRAZO and borde(x, y)):
+                px[x, y] = pelo + (255,)
     for y in range(5, 17):
         for x in range(32):
-            if px[x, y][3] and px[x, y][:3] != TRAZO:
-                if y >= 15 and 14 <= x <= 18:
-                    c = piel                                  # la nuca de piel entre el pelo y el cuello
-                elif x in reflejo.get(y, ()):
-                    c = brillo
-                elif y >= 14 and (x <= 12 or x >= 20):
-                    c = nuca                                  # sombra solo en las puntas de abajo, no una franja
-                else:
-                    c = pelo
-                px[x, y] = c + (255,)
+            if not opaco(x, y):
+                continue
+            if y <= 12 or (y == 13 and lado(x)) or (y <= 15 and lado(x) and not (y == 15 and not largo[x])) or (y >= 14 and lado(x) and largo[x]):
+                px[x, y] = (pelo if px[x, y][:3] != TRAZO else TRAZO) + (255,)
+            elif y == 13 or (y == 15 and lado(x)):
+                px[x, y] = TRAZO + (255,)                       # línea del corte: centro en la 13, lados en la 15
+            elif 13 <= x <= 18 and y >= 14:
+                px[x, y] = ((TRAZO if x in (13, 18) else piel)) + (255,)   # el cuello
+            else:
+                px[x, y] = (0, 0, 0, 0)
+    # mechones hacia abajo y reflejo en la coronilla
+    for x in (12, 19):
+        for y in range(6, 13):
+            if opaco(x, y) and px[x, y][:3] == pelo:
+                px[x, y] = osc + (255,)
+    for x, y in ((13, 5), (14, 5), (15, 5), (16, 5), (12, 6), (13, 6)):
+        if opaco(x, y) and px[x, y][:3] == pelo:
+            px[x, y] = brillo + (255,)
     return s
 
 
