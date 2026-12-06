@@ -466,28 +466,25 @@ def poste(d, x, y, alt=46, luz=True):
     return X, Y
 
 
+TAMANOS = {  # celdas (ancho, fondo) de la cara superior de cada equipo, a la escala del cuerpo (ESCENAS.md: ~27 px por metro)
+    'ep133': (3, 3), 'd1': (4, 2), 'b1': (4, 2), 'mpk': (6, 3), 'xenyx': (3, 3), 'notebook': (4, 3), 'libreta': (4, 3),
+    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1),
+}
+
+
 def equipo(d, x, y, z, tipo):
-    """Equipos chicos sobre una superficie (z = alto de la superficie)."""
+    """Equipos chicos sobre una superficie (z = alto de la superficie), a la escala del cuerpo (TAMANOS)."""
+    if tipo.endswith('_chico'): tipo = tipo[:-6]               # nombres viejos de las versiones a escala
     if tipo == 'ep133':
-        # sampler de bolsillo: caja crema, pantalla atrás a la izquierda, 3x4 pads naranjos, fader y salida
-        r = prisma(d, x, y, z, 6, 5, 2, CREMA)
-        A = r['At']
-        for c in (0, 1): par(d, A, c, 0, P['negro'], P['pantalla'])
-        d.point(celda(A, 0, 0), fill=P['teal'])
-        for rr in range(1, 4):
-            for c in range(1, 5): par(d, A, c, rr, P['coral'], P['coral_osc'])
-        par(d, A, 5, 1, P['gris'], P['negro']); par(d, A, 5, 2, P['gris'], P['gris'])   # fader
-        par(d, A, 0, 4, P['negro'])                                                     # salida de audífonos
-    elif tipo == 'ep133_chico':
-        # el mismo sampler a la escala del cuerpo (24 cm ≈ 3 celdas): caja crema, pantalla, 2x3 pads naranjos y perilla
+        # sampler de bolsillo (24 cm ≈ 3 celdas): caja crema, pantalla y luz atrás, 2x3 pads naranjos, perilla
         r = prisma(d, x, y, z, 3, 3, 1, CREMA)
         A = r['At']
         d.point(celda(A, 0, 0), fill=P['pantalla']); d.point(celda(A, 1, 0), fill=P['teal'])
         for rr in (1, 2):
             for c in range(3): d.point(celda(A, c, rr), fill=P['coral'] if (c + rr) % 2 else P['coral_osc'])
         d.point(celda(A, 2, 0), fill=P['negro'])
-    elif tipo == 'notebook_chico':
-        # notebook de 13" a la escala del cuerpo (30 cm ≈ 4 celdas): base con teclado y pantalla levantada atrás
+    elif tipo == 'notebook':
+        # notebook de 13" (30 cm ≈ 4 celdas): base con teclado y trackpad, pantalla levantada sobre el borde de atrás
         r = prisma(d, x, y, z, 4, 3, 1, METAL)
         A, B = r['At'], r['Bt']
         for c in range(3): d.point(celda(A, c, 1), fill=P['gris_osc'])
@@ -498,54 +495,36 @@ def equipo(d, x, y, z, tipo):
         d.line([(A[0] + 2, A[1] - 3), (B[0] - 3, B[1] - 3)], fill=(52, 84, 140))
         return pts
     elif tipo == 'd1':
-        # groovebox negra: 4x4 pads de colores, pantalla y perillas a la derecha
-        r = prisma(d, x, y, z, 7, 4, 1, NEGRO)
+        # groovebox negra (27 cm ≈ 4 celdas): 2x3 pads de colores y perillas a la derecha
+        r = prisma(d, x, y, z, 4, 2, 1, NEGRO)
         A = r['At']
         cols = (P['rojo'], P['amarillo'], P['verde'], P['teal'])
-        for rr in range(4):
-            for c in range(4): par(d, A, c, rr, cols[(c + rr) % 4])
-        for c in (5, 6): par(d, A, c, 0, P['pantalla'])
-        d.point(celda(A, 5, 0), fill=P['teal'])
-        par(d, A, 5, 2, P['plata'], P['gris']); par(d, A, 6, 3, P['plata'], P['gris'])
+        for rr in range(2):
+            for c in range(3): d.point(celda(A, c, rr), fill=cols[(c + rr) % 4])
+        d.point(celda(A, 3, 0), fill=P['gris']); d.point(celda(A, 3, 1), fill=P['pantalla'])
     elif tipo == 'mpk':
-        # controlador: pads 2x4 y cuatro perillas atrás, teclas blancas y negras adelante
-        r = prisma(d, x, y, z, 11, 4, 1, NEGRO)
+        # controlador de 25 teclas (45 cm ≈ 6 celdas): teclado blanco con teclas negras, pads y perillas atrás
+        r = prisma(d, x, y, z, 6, 3, 1, NEGRO)
         A = r['At']
-        for rr in (0, 1):
-            for c in range(4): par(d, A, c, rr, (P['rojo'], P['amarillo'], P['verde'], P['teal'])[c])
-        for c in range(6, 10): par(d, A, c, 0, P['plata'], P['gris'])
-        for c in range(11): par(d, A, c, 3, P['blanco'], P['crema'])
-        for c in range(11):
-            if c % 7 not in (2, 6): d.point(celda(A, c, 2), fill=P['blanco']); d.point((celda(A, c, 2)[0] + 1, celda(A, c, 2)[1]), fill=LINEA)
+        for c in range(6):
+            px_, py_ = celda(A, c, 2); d.point((px_, py_), fill=P['blanco']); d.point((px_ + 1, py_), fill=P['blanco'] if c % 2 else P['negro'])
+        for c in range(6): d.point(celda(A, c, 1), fill=P['blanco'])
+        for c in range(2): d.point(celda(A, c, 0), fill=P['coral'] if c else P['coral_osc'])        # pads
+        for c in range(3, 6): d.point(celda(A, c, 0), fill=P['gris'])                               # perillas
     elif tipo == 'b1':
-        # sintetizador de bajo: perillas plateadas atrás, pads-nota blancos y grises adelante, luz roja
-        r = prisma(d, x, y, z, 8, 4, 1, NEGRO)
+        # groovebox de bajos (32 cm ≈ 4 celdas): pads naranjos y verdes en dos filas, perilla grande a la derecha
+        r = prisma(d, x, y, z, 4, 2, 1, NEGRO)
         A = r['At']
-        for c in range(0, 7, 2): par(d, A, c, 0, P['plata'], P['gris'])
-        for c in range(1, 7, 2): par(d, A, c, 1, P['plata'], P['gris'])
-        for c in range(8): par(d, A, c, 3, P['crema'] if c % 2 == 0 else P['gris'], P['crema_osc'] if c % 2 == 0 else P['gris_osc'])
-        d.point(celda(A, 7, 0), fill=P['rojo'])
+        for rr in range(2):
+            for c in range(3): d.point(celda(A, c, rr), fill=P['coral'] if (c + rr) % 2 else P['verde'])
+        d.point(celda(A, 3, 0), fill=P['plata']); d.point(celda(A, 3, 1), fill=P['gris'])
     elif tipo == 'xenyx':
-        # mezcladora chica: dos columnas de perillas, faders adelante, luz de encendido y entradas
-        r = prisma(d, x, y, z, 5, 5, 2, METAL)
+        # mezcladora chica (19 cm ≈ 3 celdas): perillas en dos filas, faders adelante y luz de encendido
+        r = prisma(d, x, y, z, 3, 3, 1, METAL)
         A = r['At']
-        for rr in range(3):
-            for c in (0, 2): par(d, A, c, rr, LINEA, P['gris'])
-        par(d, A, 0, 4, P['gris_osc'], P['blanco']); par(d, A, 1, 4, P['gris_osc'], P['gris_osc'])  # fader
-        d.point(celda(A, 4, 0), fill=P['rojo'])
-        par(d, A, 4, 3, P['negro']); par(d, A, 4, 4, P['negro'])
-    elif tipo == 'notebook':
-        # notebook abierto: base con teclado y trackpad, pantalla levantada sobre el borde de atrás
-        r = prisma(d, x, y, z, 6, 5, 1, METAL)
-        A = r['At']
-        for rr in (1, 2):
-            for c in range(5): par(d, A, c, rr, P['gris_osc'], P['gris'])
-        par(d, A, 2, 4, P['gris'])
-        B = r['Bt']
-        pts = [(A[0], A[1]), (B[0], B[1]), (B[0], B[1] - 11), (A[0], A[1] - 11)]
-        d.polygon(pts, fill=P['pantalla'], outline=LINEA)
-        d.line([(A[0] + 1, A[1] - 10), (B[0] - 1, B[1] - 10)], fill=(44, 62, 104))
-        return pts
+        for c in range(3): d.point(celda(A, c, 0), fill=P['gris_osc']); d.point(celda(A, c, 1), fill=P['gris'])
+        for c in range(3): d.point(celda(A, c, 2), fill=P['negro']); d.point((celda(A, c, 2)[0] + 1, celda(A, c, 2)[1]), fill=P['plata'])
+        d.point(celda(A, 2, 0), fill=P['teal'])
     elif tipo == 'tornamesa':
         r = prisma(d, x, y, z, 6, 6, 2, GRIS)
         X, Y = r['At']
@@ -601,22 +580,21 @@ def equipo(d, x, y, z, tipo):
 
 
 def pantalla_encendida(d, pts, f=0, tipo='logic'):
-    """Dibuja regiones de Logic (o un correo) dentro del paralelogramo de un notebook."""
-    (x0, y0), (x1, y1) = pts[3], pts[1]
+    """Dibuja regiones de Logic (o un correo, o un video) dentro de la pantalla chica de un notebook (8 px de ancho)."""
+    (x0, y0) = pts[3]
     if tipo == 'logic':
         for k, c in enumerate((P['verde'], P['amarillo'], P['rojo'], P['teal'])):
-            y = y0 + 2 + k * 2
-            d.line([(x0 + 2 + k, y + 1 + k), (x0 + 6 + k + (f % 2) * 2, y + 3 + k)], fill=c)
-        cx = x0 + 7 + (f % 4); cy = y0 + (cx - x0) // 2
-        d.line([(cx, cy + 2), (cx, cy + 8)], fill=P['crema_osc'])  # cursor de reproducción
+            x = x0 + 1 + (k % 2) * 2; y = y0 + 1 + k + (k % 2)
+            d.line([(x, y), (x + 2 + (f % 2), y + 1)], fill=c)
+        cx = x0 + 3 + (f % 4); d.line([(cx, y0 + 1 + cx - x0 - 2), (cx, y0 + 4 + (cx - x0) // 2)], fill=P['crema_osc'])
     elif tipo == 'correo':
-        d.rectangle([x0 + 2, y0 + 1, x0 + 9, y0 + 8], fill=P['crema'])
-        d.line([(x0 + 2, y0 + 1), (x0 + 5, y0 + 5), (x0 + 9, y0 + 1)], fill=P['gris'])
-        d.point((x0 + 9, y0 + 1), fill=P['rojo'] if f % 2 else P['gris'])
+        d.rectangle([x0 + 1, y0 + 1, x0 + 5, y0 + 4], fill=P['crema'])
+        d.line([(x0 + 1, y0 + 1), (x0 + 3, y0 + 3), (x0 + 5, y0 + 1)], fill=P['gris'])
+        d.point((x0 + 5, y0 + 1), fill=P['rojo'] if f % 2 else P['gris'])
     elif tipo == 'video':
-        d.rectangle([x0 + 2, y0 + 1, x0 + 9, y0 + 7], fill=(40, 60, 90))
-        d.polygon([(x0 + 4, y0 + 2), (x0 + 4, y0 + 6), (x0 + 8, y0 + 4 + (f % 2))], fill=P['blanco'])
-        d.line([(x0 + 2, y0 + 9), (x0 + 3 + f, y0 + 9)], fill=P['coral'])  # barra de avance
+        d.rectangle([x0 + 1, y0 + 1, x0 + 5, y0 + 4], fill=(40, 60, 90))
+        d.polygon([(x0 + 2, y0 + 2), (x0 + 2, y0 + 4), (x0 + 4, y0 + 3)], fill=P['blanco'])
+        d.line([(x0 + 1, y0 + 6), (x0 + 2 + (f % 2), y0 + 6)], fill=P['coral'])  # barra de avance
 
 
 def cables(d, puntos, color=None):

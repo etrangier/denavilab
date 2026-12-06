@@ -41,8 +41,9 @@ def al_escritorio(im, q, x, y, sp=None, w=12, h=6, alt=11, equipos=(), mat=MADER
     if manos and equipos:
         # las manos sobre el primer equipo (el que se toca), alternando de pad con el cuadro
         tipo, dx, dy = equipos[0]
-        ex, ey = iso(x + dx + 3, y + dy + 2)
-        manos_tocando(d, sp if sp is not None else yo(q), ex, ey - alt - 2, q.get('f', 0))
+        tw, th = TAMANOS.get(tipo, (3, 3))
+        ex, ey = iso(x + dx + tw / 2, y + dy + th / 2)
+        manos_tocando(d, sp if sp is not None else yo(q), round(ex), round(ey) - alt - 1, q.get('f', 0))
     return d, X, Y - q['bob'], salidas
 
 
@@ -400,7 +401,7 @@ def e40(f):
     # el home studio chico contra la pared de la ventana: escritorio de 6×4 con notebook (pantalla contra la pared,
     # mirando a la pieza), EP-133 y audífonos a la escala del cuerpo; silla delante; el bajo colgado en la otra pared
     escritorio(d, 1, 1, 7, 4, 10)
-    equipo(d, 1, 1, 10, 'notebook_chico'); equipo(d, 5, 1, 10, 'ep133_chico')
+    equipo(d, 1, 1, 10, 'notebook'); equipo(d, 5, 1, 10, 'ep133')
     AX, AY = iso(3, 4); AY -= 11                             # audífonos plegados sobre el escritorio
     d.arc([AX - 3, AY - 3, AX + 3, AY + 1], 180, 360, fill=LINEA, width=1)
     d.rectangle([AX - 3, AY - 1, AX - 2, AY], fill=LINEA); d.rectangle([AX + 2, AY - 1, AX + 3, AY], fill=LINEA)

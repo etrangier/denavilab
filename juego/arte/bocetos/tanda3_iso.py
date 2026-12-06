@@ -40,8 +40,9 @@ def mesa_sampler(d, x, y, z=6, equipos=('ep133',), sp=None, f=0):
     for k, t in enumerate(equipos):
         equipo(d, x + k * 3, y + 1, z + 7, t)
     if sp is not None:
-        ex, ey = iso(x + 3, y + 3)
-        manos_tocando(d, sp, ex, ey - z - 9, f)
+        tw, th = TAMANOS.get(equipos[0], (3, 3))
+        ex, ey = iso(x + tw / 2, y + 1 + th / 2)
+        manos_tocando(d, sp, round(ex), round(ey) - z - 8, f)
 
 
 def banca(d, x, y, w=8):
