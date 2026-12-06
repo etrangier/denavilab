@@ -1,6 +1,8 @@
 # DISENO_ORIENTACION.md — Propuesta
 
-Versión 0.1 · 2026-12-06 · **Por aprobar.** Sale de la primera prueba del dueño como jugador en Twine (`site/life`):
+Versión 0.1 · 2026-12-06 · **Aprobada el 2026-12-06** (las cinco decisiones de §6; la 1 en su lectura doble y la 5 con
+`escena_01`). Hecho el mismo día: §2, §4, §5 y la tanda Maquetas de §3 (22 situaciones). Pendiente de §3: las tandas
+Escena local, Circuito y Media jornada, y las frases de origen de las situaciones encadenadas. Sale de la primera prueba del dueño como jugador en Twine (`site/life`):
 «no hay mucha relación entre la animación, el relato y la decisión; al juego le falta contexto e introducción para
 orientar al jugador». Lo conversado el mismo día ya cerró tres cosas: **segunda persona**, **todo en un solo texto** y
 **la escena manda**. Lo que queda por decidir está en §6.

@@ -130,6 +130,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
 .situacion.tecleando { cursor: pointer; }
+.prologo { white-space: pre-line; font-size: 1.15em; }
+.prologo + .botones button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .45em 1.4em; font: inherit; font-family: var(--pixel); font-size: 1.1em; cursor: pointer; }
+.prologo + .botones button:hover { background: var(--enlace); color: var(--fondo); }
 .situacion.tecleando::after { content: '▌'; color: var(--ambar); animation: parpadeo .7s steps(1) infinite; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 .opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
@@ -141,6 +144,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .opcion .prob.sin { color: var(--suave); font-size: .85em; font-weight: 400; }
 .opcion .fichas { display: flex; flex-wrap: wrap; gap: .2em .9em; font-size: .82em; color: var(--suave); margin-top: .15em; }
 .opcion .fichas .falta { color: var(--rojo); }
+.opcion .mueve { display: flex; flex-wrap: wrap; gap: .1em .9em; font-family: Lato, system-ui, sans-serif; font-size: .72em; color: var(--suave); margin-top: .2em; line-height: 1.4; }
+.opcion .mueve .bien { color: var(--verde); }
+.opcion .mueve .mal { color: var(--rojo); }
 .opcion .mods { font-size: .78em; color: var(--suave); margin-top: .1em; }
 .pausa { color: var(--suave); }
 .inversion { margin: .6em 0 1em; color: var(--suave); font-size: .85em; }
@@ -474,17 +480,26 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     var caja = el('div', 'escena');
     if (esc.imagen) { var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; caja.appendChild(img); setup.fondoDeImagen(img); }
     else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
-    var lado = el('div');
-    lado.appendChild(el('div', 'titulo', esc.titulo));
-    // El texto solo si dice algo más que el título: en el catálogo muchas escenas traen el título repetido con la
-    // nota de arte entre paréntesis («(gota, Zz)»), y eso no se lee bajo la ilustración.
-    var texto = (esc.texto || '').replace(/\s*\([^)]*\)/g, '').trim();
-    var titulo = (esc.titulo || '').replace(/\s*\([^)]*\)/g, '').trim().replace(/[.。]$/, '');
-    if (texto.indexOf(titulo) === 0) texto = texto.slice(titulo.length).replace(/^[.,;:\s]+/, '').trim();
-    if (texto) lado.appendChild(wiki('div', '', texto));
-    caja.appendChild(lado);
+    // Sin título ni texto bajo el dibujo (DISENO_ORIENTACION §3): el relato de la situación se escribe desde la escena,
+    // así que dos textos competirían. El título queda en el alt y en el catálogo (arte/escenas.json).
     out.appendChild(caja);
     setup.sonar(esc);
+  }
+  // «credibilidad +1, caja -1» → «sube credibilidad, baja caja» (§4: en palabras, no en números).
+  function enPalabras(ef) {
+    return ef.split(', ').map(function (x) {
+      var m = /^(.*\S)\s+([+-])\d+$/.exec(x);
+      return m ? (m[2] === '+' ? 'sube ' : 'baja ') + m[1] : x;
+    }).join(', ');
+  }
+  function mueve(o) {
+    var f = el('div', 'mueve');
+    if (o.exito) f.appendChild(el('span', 'bien', 'si sale bien: ' + enPalabras(o.exito)));
+    if (o.fracaso) f.appendChild(el('span', 'mal', 'si sale mal: ' + enPalabras(o.fracaso)));
+    if (o.pesosTexto) f.appendChild(el('span', '', 'cuesta ' + o.pesosTexto));
+    if (o.ingresoTexto) f.appendChild(el('span', '', 'paga ' + o.ingresoTexto));
+    if (o.horas) f.appendChild(el('span', '', o.horas + ' h'));
+    return f.childNodes.length ? f : null;
   }
   function fichas(o, v) {
     var f = el('div', 'fichas');
@@ -638,7 +653,9 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));
-      li.appendChild(wiki('div', '', setup.textoOpcion(s, o).texto));
+      var centro = wiki('div', '', setup.textoOpcion(s, o).texto);
+      var mv = mueve(o); if (mv) centro.appendChild(mv);
+      li.appendChild(centro);
       li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
@@ -703,21 +720,22 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     v.tiradas.forEach(function (t) {
       var p = el('p', 'tirada');
       var bien = /exito|renovado|sin_evento/.test(t.resultado);
+      // Primero el dado, después qué significó (DISENO_ORIENTACION §5).
       if (t.tipo === 'opcion') {
-        p.appendChild(el('span', bien ? 'ok' : 'mal', FRASES[t.resultado] || t.resultado));
-        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(document.createTextNode('Sacaste '));
         p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos.'));
+        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos: '));
+        p.appendChild(el('span', bien ? 'ok' : 'mal', (FRASES[t.resultado] || t.resultado).toLowerCase() + '.'));
       } else if (t.tipo === 'renovacion') {
-        p.appendChild(el('span', bien ? 'ok' : 'mal', bien ? 'Te renovaron el contrato' : 'No te renovaron el contrato'));
-        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(document.createTextNode('El contrato: sacaste '));
         p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos.'));
+        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos: '));
+        p.appendChild(el('span', bien ? 'ok' : 'mal', bien ? 'te renovaron.' : 'no te renovaron.'));
       } else {
-        p.appendChild(el('span', bien ? '' : 'mal', bien ? 'Nada se rompió' : 'Algo se rompió'));
-        p.appendChild(document.createTextNode(': sacaste '));
+        p.appendChild(document.createTextNode('El imprevisto: sacaste '));
         p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(bien ? ' y se rompía con ' + t.umbral + ' o menos.' : ' y con ' + t.umbral + ' o menos se rompía.'));
+        p.appendChild(document.createTextNode(' y se rompía con ' + t.umbral + ' o menos: '));
+        p.appendChild(el('span', bien ? '' : 'mal', bien ? 'nada se rompió.' : 'algo se rompió.'));
       }
       caja.appendChild(p);
     });
@@ -848,7 +866,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     dl.appendChild(cb); dl.appendChild(document.createTextNode(' Uso DenaviLab (el taller de maquetas): podré agregar mis .denavi y el juego los tendrá en cuenta.'));
     caja.appendChild(dl);
     var ir = el('p'); var btn = el('button', 'sc', 'Empezar una vida');
-    btn.addEventListener('click', function () { setup.nueva(input.value, State.variables.arquetipo); Engine.play('Ronda'); });
+    btn.addEventListener('click', function () { setup.nueva(input.value, State.variables.arquetipo); Engine.play('Prólogo'); });
     ir.appendChild(btn);
     if (State.variables.partida) { ir.appendChild(document.createTextNode(' ')); ir.appendChild(wiki('span', '', '[[Seguir la partida que venía|Ronda]]')); }
     caja.appendChild(ir);
@@ -908,6 +926,16 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 * Compilado con esbuild (MIT); validación de datos con zod (MIT).
 
 [[Volver|Inicio]]
+
+:: Prólogo
+/* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
+<<set _esc to setup.escena('escena_01')>><div class="escena"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></div><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
+
+Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
+
+Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Trimestre a trimestre, no tanto.
+
+Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p>
 
 :: Ronda
 <<denavi "ronda">>

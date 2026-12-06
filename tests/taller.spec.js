@@ -849,6 +849,8 @@ test('life: el prototipo carga con su portada, muestra la pieza y empieza una vi
   await page.locator('.portada').click();
   await expect(page.locator('img[alt="La pieza"]')).toBeVisible();
   await page.getByRole('button', { name: 'Empezar una vida' }).click();
+  await expect(page.locator('.prologo')).toBeVisible();  // el prólogo (DISENO_ORIENTACION §2)
+  await page.getByRole('button', { name: 'Empezar', exact: true }).click();
   await expect(page.locator('.escena img')).toBeVisible();
   await expect(page.getByText(/Trimestre 1/)).toBeVisible();
   expect(faltantes, faltantes.join('\n')).toEqual([]);

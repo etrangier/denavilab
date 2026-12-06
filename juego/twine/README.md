@@ -80,11 +80,15 @@ modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con D
 cargar y reiniciar; sin barra lateral) y **Créditos**. El puntaje es provisional: la suma de las ocho variables (0 a 80); el motor no define uno.
 
 ## Estado del prototipo (dic. 2026)
-Las primeras escenas se juegan de corrido: inicio → ronda (ilustración, título y una línea de relato, cabecera, quién
-habla, opciones con su probabilidad) → «Qué pasó» → siguiente trimestre, con los paneles Estado y Mi semana, sin errores
+Las primeras escenas se juegan de corrido: inicio → prólogo (un solo texto en segunda persona, pasaje `Prólogo`,
+DISENO_ORIENTACION §2) → ronda (ilustración sin título debajo, cabecera, quién habla, relato escrito desde la escena,
+opciones con su probabilidad y lo que mueven en palabras: «si sale bien: sube credibilidad») → «Qué pasó» (primero el
+dado, después qué significó) → siguiente trimestre, con los paneles Estado y Mi semana, sin errores
 de consola, y SugarCube retoma la partida al recargar. Las escenas 01–53 de `arte/escenas.json` llevan título y texto
 para el jugador (sin jerga de producción: nada de «sprites» ni nombres de emotes); el boceto original quedó en `notas`.
-El puente además no repite el título bajo la ilustración si el texto empieza igual. Para publicar en el sitio: el
+El título de la escena ya no se muestra bajo la ilustración (queda en el `alt` y en el catálogo). Los relatos de la
+tanda Maquetas (22 situaciones: `provisional.json`, `escalera.json` y las de etapa 0 de `etapas.json`) están reescritos
+desde el dibujo; faltan Escena local, Circuito y Media jornada (DISENO_ORIENTACION §3). Para publicar en el sitio: el
 proyecto se llamará «life» (decisión del dueño) y el HTML sale de `npm run twine:build`.
 
 ## Qué puede hacer el jugador en Twine (y qué todavía no)

@@ -10,7 +10,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Pasas por la tienda y Julio te muestra una caja que llegó de una casa que vaciaron. \"Llévatela por $15.000. Ni yo sé qué hay adentro.\"",
+      "texto": "Tienda de discos usados en Punta Arenas, una tarde de sábado. Julio te muestra una caja que llegó de una casa que vaciaron y te deja mirar con la cabeza ladeada. «Llévatela por quince lucas. Ni yo sé qué hay adentro.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -72,7 +72,7 @@
         "rol": "escuchó tu maqueta en internet",
         "institucion": true
       },
-      "texto": "Tu maqueta tiene un comentario de alguien que escribe desde otro país: le gustó el bajo, dice que el final se corta. Es la primera persona que no conoces que opina de lo tuyo.",
+      "texto": "Noche en la pieza, el notebook abierto. Tu maqueta tiene un comentario nuevo, de alguien que escribe desde otro país: le gustó el bajo y dice que el final se corta. Es la primera persona que no conoces que opina de lo tuyo.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [
@@ -145,7 +145,7 @@
         "rol": "tu vecino de al lado",
         "institucion": true
       },
-      "texto": "Golpean la pared a las once de la noche. Al otro día tu vecino te para en la escalera: \"Compadre, el bajo se siente en toda la casa.\"",
+      "texto": "Once de la noche, tú feliz con el bajo y la pared devolviéndote golpes. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa».",
       "etapaMin": 0,
       "etapaMax": 1,
       "repetible": true,
@@ -1531,7 +1531,7 @@
         "rol": "un tema con cuarenta versiones",
         "institucion": true
       },
-      "texto": "Abres el tema más viejo que tienes: cuarenta versiones, ninguna final. Lleva ocho meses \"casi listo\". Hoy toca decidir qué pasa con él.",
+      "texto": "Noche en la pieza, el cursor sobre «borrar todo». Abriste el tema más viejo que tienes: cuarenta versiones, ninguna final, ocho meses «casi listo». Hoy toca decidir qué pasa con él.",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -1603,7 +1603,7 @@
         "rol": "tocan los sábados en una casa de Porvenir",
         "institucion": true
       },
-      "texto": "Te invitan a una junta a tocar: una batería, dos guitarras y un garaje helado. \"Trae lo que tengas, aquí nadie sabe mucho.\"",
+      "texto": "Un garaje helado en Porvenir, sábado en la tarde: una batería, dos guitarras y un teclado enchufado a lo que había. Unos conocidos te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -1669,7 +1669,7 @@
         "rol": "un tutorial lleva a otro",
         "institucion": true
       },
-      "texto": "Son las tres de la mañana y vas en el séptimo tutorial. Sabes más de compresores que hace dos horas y no has tocado una nota.",
+      "texto": "Tres de la mañana en la pieza, el ukelele en la falda y el séptimo tutorial corriendo en el notebook. Sabes más de compresores que hace dos horas y no has tocado una nota.",
       "etapaMin": 0,
       "etapaMax": 0,
       "repetible": true,
@@ -1729,7 +1729,7 @@
         "rol": "pide un nombre de artista y una foto antes de subir",
         "institucion": true
       },
-      "texto": "Vas a subir tu primer tema y el formulario pide un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
+      "texto": "Noche en la pieza, el formulario de la plataforma abierto y el reloj encima. Para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [

@@ -9,7 +9,7 @@
         "nombre": "Paula Henríquez",
         "rol": "tu jefa"
       },
-      "texto": "Se viene un cierre pesado y te pide sacar todo lo pendiente antes de fin de mes. Justo querías terminar la mezcla de un tema.",
+      "texto": "Sala de profesores, media mañana, con el sampler en la mochila porque pensabas quedarte un rato después de clases. Paula se sienta al frente: se viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar la mezcla de un tema.",
       "peso": 2,
       "repetible": true,
       "opciones": [
@@ -81,7 +81,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "Te manda un audio de WhatsApp con una letra nueva. Le gusta, pero dice que no quiere fechas ni compromisos: \"cuando salga, sale\".",
+      "texto": "Volviendo a la casa, con un audífono puesto. Es un audio de Schair, desde Concepción: una letra nueva, leída despacio, con el ruido de su cocina detrás. Le gusta. Pero dice lo de siempre: nada de fechas ni compromisos, «cuando salga, sale».",
       "repetible": true,
       "opciones": [
         {
@@ -158,7 +158,7 @@
         "institucion": true,
         "rol": "correo de una empresa de promoción"
       },
-      "texto": "Te ofrecen 10.000 oyentes garantizados en 30 días por 120 dólares. El correo tiene faltas de ortografía y ninguna dirección física.",
+      "texto": "Noche en la pieza, el notebook abierto para subir una maqueta. Antes de cerrar el correo aparece uno nuevo: «Equipo PlaylistBoost» te ofrece diez mil oyentes garantizados en treinta días por ciento veinte dólares. Tiene faltas de ortografía y ninguna dirección.",
       "opciones": [
         {
           "id": "pagar",
@@ -306,7 +306,7 @@
         "nombre": "Carolina Soto",
         "rol": "ejecutiva de tu banco"
       },
-      "texto": "Te llama para ofrecerte consolidar tus deudas en un solo crédito, con cuota más baja y más plazo.",
+      "texto": "Fin de mes. El bajo con una cuerda cortada que no has repuesto y la billetera con lo justo. Suena el teléfono: Carolina, del banco. Te ofrece juntar todas las deudas en un solo crédito, con una cuota más baja y más años por delante.",
       "condiciones": [
         {
           "variable": "caja",
@@ -375,7 +375,7 @@
         "nombre": "Dr. Felipe Muñoz",
         "rol": "médico del CESFAM"
       },
-      "texto": "Tus exámenes salieron en el límite. Te recomienda moverte más, dormir mejor y controlar lo que comes.",
+      "texto": "Llevas dos días en cama con el ukelele apoyado en la pared, sin tocarlo. En el CESFAM el doctor Muñoz revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, cuidar lo que comes. Lo dice sin drama, pero lo dice.",
       "condiciones": [
         {
           "variable": "salud",
@@ -438,7 +438,7 @@
         "nombre": "Javiera Contreras",
         "rol": "profesora de piano online"
       },
-      "texto": "Viste su anuncio: clases por videollamada para adultos que parten de cero, una vez por semana.",
+      "texto": "Sábado en la tarde, frente al teclado chico, repitiendo la misma mano izquierda que no te sale. En el teléfono aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero, una vez por semana. Alguien que sabe más, al otro lado de la pantalla.",
       "opciones": [
         {
           "id": "pagar_clases",
@@ -494,7 +494,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Te invita a un asado el viernes. Tenías planeado cerrar la mezcla de un tema ese fin de semana.",
+      "texto": "Sales de clases y Jaime te escribe: asado el viernes en su casa, con los de siempre. Hace semanas que no los ves. Tenías el fin de semana reservado para cerrar la mezcla de un tema, y lo sabes.",
       "repetible": true,
       "opciones": [
         {
@@ -632,7 +632,7 @@
         "nombre": "Molly",
         "rol": "profesora de música en Porvenir, organiza un micrófono abierto"
       },
-      "texto": "Una vez al mes hay micrófono abierto en el centro cultural: cinco minutos por persona, unas veinte personas mirando, casi todos conocidos.",
+      "texto": "Centro cultural de Porvenir, una vez al mes: unas veinte sillas, casi todos conocidos, un micrófono y cinco minutos por persona. Molly, que lo organiza, te ve mirando desde la puerta y te pregunta si esta vez te anotas.",
       "peso": 3,
       "repetible": true,
       "condiciones": [],
@@ -711,7 +711,7 @@
         "nombre": "Eli Aguilar",
         "rol": "colega del trabajo que escucha mucha música"
       },
-      "texto": "Te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono.",
+      "texto": "Hora de almuerzo en el trabajo, cada uno con un audífono. Eli, que escucha de todo, te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.",
       "repetible": true,
       "condiciones": [],
       "opciones": [
@@ -778,7 +778,7 @@
         "institucion": true,
         "rol": "una carpeta con cinco maquetas"
       },
-      "texto": "Tienes maquetas que nadie ha escuchado. Subir algo cuesta poco, pero cuesta decidir qué está terminado.",
+      "texto": "Noche en la pieza, los audífonos puestos, los ojos cerrados escuchando la mezcla final por quinta vez. En la carpeta hay cinco maquetas que nadie ha escuchado. Subir una cuesta poco. Decidir cuál está terminada, no.",
       "repetible": true,
       "condiciones": [],
       "opciones": [
@@ -859,7 +859,7 @@
         "nombre": "Eli Aguilar",
         "rol": "colega del trabajo, organiza el aniversario"
       },
-      "texto": "Para el aniversario de donde trabajas buscan a alguien que ponga música o toque algo en el acto. Sin pago.",
+      "texto": "Pasillo del trabajo, un cartel del aniversario recién pegado. Eli lo está organizando y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",
       "condiciones": [],
       "opciones": [
         {

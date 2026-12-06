@@ -10,7 +10,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Un conocido le pasó tu maqueta. Te escribe: \"La escuché. ¿Quieres mi opinión honesta?\"",
+      "texto": "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David Vera, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
       "etapaMax": 1,
       "opciones": [
         {
@@ -83,7 +83,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "En el pasillo te dice que escuchó uno de tus temas y que le gustaría cantar algo así alguna vez.",
+      "texto": "Afuera del centro cultural, después de un ensayo del coro, cada uno con un audífono escuchando un pedazo de tu tema. Carolyn, soprano, lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
       "opciones": [
         {
@@ -152,7 +152,7 @@
         "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir",
         "id": "matias"
       },
-      "texto": "Está haciendo un video para Instagram y necesita música. \"¿Cuánto me cobrarías?\"",
+      "texto": "Noche en la pieza, los ojos cerrados sobre la mezcla, cuando te escribe Brian: está grabando un video para la cervecería y necesita música de fondo. «¿Cuánto me cobrarías?». Nunca le has puesto precio a nada tuyo.",
       "opciones": [
         {
           "id": "cobrar",
@@ -1151,7 +1151,7 @@
         "institucion": true,
         "rol": "programa regional para músicos jóvenes"
       },
-      "texto": "Buscan músicos con experiencia para acompañar a jóvenes que están empezando a producir.",
+      "texto": "Una clase por videollamada, pero al revés: en la pantalla hay chicos de quince que recién parten. El programa Sonido Joven busca gente con algo de camino para acompañarlos. No eres experto, y lo sabes. Pero sabes más que ellos.",
       "edadMin": 50,
       "opciones": [
         {
