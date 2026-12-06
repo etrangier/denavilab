@@ -523,10 +523,12 @@ Lecturas:
   `arte/retratos/fuente/caras-3-schair.png`) y «Alex es el tercero en la imagen de izquierda a derecha». Con eso los
   sprites castaña y azul pasaron a llamarse molly y alejandra, Schair tiene sprite y cuatro retratos y Alex tiene sprite
   (`alex`) y retrato; pero **el sprite del protagonista en las escenas sigue siendo el original** («el sprite de Alex
-  dejarlo como estaba antes con el protagonista»). Pendiente de resolver con el dueño antes de tocar `datos/situaciones`
-  y el perfil: que Alex sea profesor de Historia cambia el trabajo del perfil (§14 lo tiene como administrativo y §4b
-  acota los trabajos del juego); si «novia inicial» significa pareja al empezar la partida (§14 parte sin pareja); y si
-  las personas se renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y Valentina).
+  dejarlo como estaba antes con el protagonista»). Confirmado también «Sí, profesor»: el perfil pasa a profesor de
+  Historia en un liceo (44 h, mismo sueldo de ficción). Las situaciones del trabajo no cambian: §4b las exige
+  transversales a cualquier oficio y una prueba vigila que no nombren asignaturas ni alumnos, así que sirven igual
+  para un profesor. Pendiente con el dueño: si «novia inicial» significa pareja al empezar la partida (§14 parte sin
+  pareja); y si las personas se renombran con la lista de nombres (Schair y Alejandra incluidos, en vez de Matías y
+  Valentina).
 
 ## 14. Protagonista único (decisión del dueño, 2026-12-06)
 
@@ -534,8 +536,9 @@ Lecturas:
 protagonista hombre, 40 años, sin hijos, trabajo estable, endeudado y que quiere vivir de la música pero sabe tocar
 poco o nada."
 
-- `config/perfiles/arquetipos/protagonista.json` ("Cuarenta y empezando"): 40 años, sin hijos ni pareja, administrativo
-  con contrato indefinido (45 h, $950.000 líquidos), deuda de $9.000.000 con cuota de $260.000 por 42 meses, $250.000 de
+- `config/perfiles/arquetipos/protagonista.json` ("Cuarenta y empezando"): 40 años, sin hijos ni pareja, profesor de
+  Historia en un liceo con contrato indefinido (44 h, $950.000 líquidos; era administrativo de oficina hasta que el dueño
+  confirmó «Sí, profesor» el 6 de diciembre de 2026, §13k), deuda de $9.000.000 con cuota de $260.000 por 42 meses, $250.000 de
   ahorro, arriendo $330.000; conocimiento musical 0 a 1 en todo, un controlador usado y software gratis; dos personas
   cercanas (hermana y un colega que tocó en bandas). Datos de ficción, no del dueño.
 - La pantalla de inicio presenta al protagonista sin elegir (el puente solo ofrece este arquetipo); los otros tres

@@ -35,7 +35,7 @@
   },
   "_arquetipo": {
     "nombre": "Cuarenta y empezando",
-    "descripcion": "Hombre de 40 años, sin hijos, trabajo estable de oficina y una deuda que pesa. Quieres vivir de la música y sabes tocar poco o nada."
+    "descripcion": "Hombre de 40 años, sin hijos, profesor de Historia con contrato estable y una deuda que pesa. Quieres vivir de la música y sabes tocar poco o nada."
   },
   "persona": {
     "alias": "Tú",
@@ -46,12 +46,12 @@
     "pareja": false
   },
   "trabajo": {
-    "profesion": "Administración",
-    "cargo": "Administrativo en una oficina",
+    "profesion": "Pedagogía en Historia",
+    "cargo": "Profesor de Historia en un liceo",
     "tipoContrato": "indefinido",
     "ingresoMensual": 950000,
     "ingresoEs": "liquido",
-    "horasSemana": 45
+    "horasSemana": 44
   },
   "finanzas": {
     "deuda": 9000000,
@@ -83,7 +83,7 @@
     {
       "id": "colega",
       "nombre": "Pablo",
-      "rol": "colega de la oficina que tocó en bandas",
+      "rol": "colega del liceo que tocó en bandas",
       "desde": 2022,
       "vinculo": 4,
       "confianza": 5

@@ -37,6 +37,7 @@ describe('arquetipos de inicio (§3)', () => {
     expect(p.persona.edad).toBe(40);
     expect(p.persona.hijos).toBe(0);
     expect(p.trabajo.tipoContrato).toBe('indefinido');
+    expect(p.trabajo.cargo).toMatch(/profesor de Historia/i);   // §13k: «Sí, profesor» (dueño, 2026-12-06)
     expect(p.finanzas.deuda).toBeGreaterThan(p.trabajo.ingresoMensual * 6);
     expect(Math.max(...Object.values(p.musica.conocimiento))).toBeLessThanOrEqual(1);
   });
