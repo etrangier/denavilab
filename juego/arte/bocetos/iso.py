@@ -790,9 +790,8 @@ def pose_de_espaldas(sp):
     colores_pelo = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if opaco(x, y) and px[x, y][:3] != TRAZO)
     pelo = colores_pelo.most_common(1)[0][0] if colores_pelo else (80, 60, 70)
     paleta = set(colores_pelo)
-    osc = tuple(int(c * 0.74) for c in pelo)
+    osc = tuple(int(c * 0.84) for c in pelo)                      # sombra suave: más oscura se leía como barba
     brillo = tuple(min(255, int(c * 1.16) + 6) for c in pelo)
-    piel = _colores(s)['piel']
     largo = any(opaco(x, 18) and px[x, 18][:3] in paleta for x in list(range(4, 11)) + list(range(21, 28)))
     cabeza = {(x, y) for y in range(0, 17) for x in range(32) if opaco(x, y)}
     borde = lambda x, y: not all((x + dx, y + dy) in cabeza for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
@@ -800,21 +799,19 @@ def pose_de_espaldas(sp):
         if px[x, y][:3] == TRAZO and borde(x, y):
             continue                                              # el contorno exterior se conserva
         # banda oscura abajo, siguiendo la curva de la cúpula: lo que está a 3 px o menos del borde inferior
-        abajo = not all((x, y + k) in cabeza for k in (1, 2, 3))
-        px[x, y] = (osc if (abajo and y >= 9) else pelo) + (255,)
+        abajo = not all((x, y + k) in cabeza for k in (1, 2))
+        px[x, y] = (osc if (abajo and y >= 11) else pelo) + (255,)
     for x, y in ((12, 3), (13, 2), (14, 2), (15, 2), (16, 2), (17, 3)):   # reflejo en la coronilla
         if (x, y) in cabeza and px[x, y][:3] != TRAZO:
             px[x, y] = brillo + (255,)
-    for x in range(14, 18):                                        # una línea de piel entre el pelo y el cuello de la ropa
-        if (x, 16) in cabeza and px[x, 16][:3] != TRAZO:
-            px[x, 16] = piel + (255,)
     if largo:
-        for y in range(17, 25):
-            w = 6 if y < 23 else (5 if y == 23 else 4)             # se angosta y redondea al final
+        # el pelo largo cae por el centro de la espalda como una cola angosta, sin tapar la chaqueta (pedido del dueño)
+        for y in range(17, 22):
+            w = 3 if y < 21 else 2
             for x in range(16 - w, 16 + w):
-                px[x, y] = ((osc if y >= 22 else pelo) if 16 - w < x < 15 + w else TRAZO) + (255,)
-        for x in range(12, 20):
-            px[x, 25] = TRAZO + (255,)
+                px[x, y] = ((osc if y >= 20 else pelo) if 16 - w < x < 15 + w else TRAZO) + (255,)
+        for x in range(14, 18):
+            px[x, 22] = TRAZO + (255,)
     return s
 
 

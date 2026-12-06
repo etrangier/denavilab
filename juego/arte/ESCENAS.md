@@ -168,8 +168,9 @@ cielo que se pida (antes eran azules también en el atardecer de la fonda). `pos
 (frente, espalda, lados) miradas como referencia el 6 de diciembre de 2026, tras tres versiones rechazadas que solo
 rellenaban la cara con el color del pelo: por detrás la cabeza es una **cúpula de pelo que baja hasta el cuello** (la
 silueta entera de la cabeza, mentón incluido, pasa a ser pelo), con la parte de abajo más oscura siguiendo la curva, un
-reflejo en la coronilla, sin flequillo ni raya ni rasgos, y apenas una línea de piel sobre el cuello de la ropa. Si el
-pelo es largo (en el sprite sigue bajo los hombros, como Molly), cae como una masa sobre la espalda hasta la cintura.
+reflejo en la coronilla, sin flequillo ni raya ni rasgos. La sombra de abajo es suave y sin línea de piel: más oscura
+y con piel se leía como barba. Si el pelo es largo (en el sprite sigue bajo los hombros, como Molly), cae por el centro
+de la espalda como una cola angosta que no tapa la chaqueta (una masa ancha la tapaba, y el dueño la rechazó).
 
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
