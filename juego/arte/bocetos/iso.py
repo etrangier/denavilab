@@ -779,48 +779,42 @@ def _pierna(d, c, x0, y0, largo, zapato=True):
 
 
 def pose_de_espaldas(sp):
-    """De espaldas, con silueta de nuca y no de cara: el pelo baja como casco hasta la línea del corte (fila 13 al
-    centro, dos filas más abajo a los lados, como un corte recto visto por detrás), con mechones oscuros hacia abajo
-    y un reflejo chico en la coronilla; bajo el corte solo queda el cuello de piel, más angosto que la cabeza. Si el
-    pelo es largo (sigue por debajo de los hombros en el sprite), los lados no se cortan."""
+    """De espaldas, según las hojas de sprites de 4 direcciones miradas como referencia: por detrás la cabeza es una
+    cúpula de pelo que baja hasta el cuello (la silueta de la cabeza entera, mentón incluido, pasa a ser pelo), con la
+    parte de abajo más oscura siguiendo la curva y un reflejo en la coronilla; del cuello asoma apenas una línea de piel
+    sobre el cuello de la ropa. Sin flequillo, raya ni rasgos. Si el pelo es largo (en el sprite sigue bajo los
+    hombros), cae como una masa sobre la espalda hasta la cintura, tapando la parte alta del torso."""
     s = sp.copy(); px = s.load()
     from collections import Counter
     opaco = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and px[x, y][3] > 0
     colores_pelo = Counter(px[x, y][:3] for y in range(1, 5) for x in range(32) if opaco(x, y) and px[x, y][:3] != TRAZO)
     pelo = colores_pelo.most_common(1)[0][0] if colores_pelo else (80, 60, 70)
     paleta = set(colores_pelo)
-    osc = tuple(int(c * 0.72) for c in pelo)
-    brillo = tuple(min(255, int(c * 1.18) + 6) for c in pelo)
+    osc = tuple(int(c * 0.74) for c in pelo)
+    brillo = tuple(min(255, int(c * 1.16) + 6) for c in pelo)
     piel = _colores(s)['piel']
-    lado = lambda x: x <= 11 or x >= 20
-    largo = {x: opaco(x, 18) and px[x, 18][:3] in paleta for x in range(32)}   # columnas con pelo largo
-    # la coronilla también se uniforma, y las líneas interiores del flequillo (contornos que no tocan el borde) se borran:
-    # por detrás no hay flequillo ni raya
-    borde = lambda x, y: not all(opaco(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-    for y in range(0, 14):
-        for x in range(32):
-            if opaco(x, y) and not (px[x, y][:3] == TRAZO and borde(x, y)):
-                px[x, y] = pelo + (255,)
-    for y in range(5, 17):
-        for x in range(32):
-            if not opaco(x, y):
-                continue
-            if y <= 12 or (y == 13 and lado(x)) or (y <= 15 and lado(x) and not (y == 15 and not largo[x])) or (y >= 14 and lado(x) and largo[x]):
-                px[x, y] = (pelo if px[x, y][:3] != TRAZO else TRAZO) + (255,)
-            elif y == 13 or (y == 15 and lado(x)):
-                px[x, y] = TRAZO + (255,)                       # línea del corte: centro en la 13, lados en la 15
-            elif 13 <= x <= 18 and y >= 14:
-                px[x, y] = ((TRAZO if x in (13, 18) else piel)) + (255,)   # el cuello
-            else:
-                px[x, y] = (0, 0, 0, 0)
-    # mechones hacia abajo y reflejo en la coronilla
-    for x in (12, 19):
-        for y in range(6, 13):
-            if opaco(x, y) and px[x, y][:3] == pelo:
-                px[x, y] = osc + (255,)
-    for x, y in ((13, 5), (14, 5), (15, 5), (16, 5), (12, 6), (13, 6)):
-        if opaco(x, y) and px[x, y][:3] == pelo:
+    largo = any(opaco(x, 18) and px[x, 18][:3] in paleta for x in list(range(4, 11)) + list(range(21, 28)))
+    cabeza = {(x, y) for y in range(0, 17) for x in range(32) if opaco(x, y)}
+    borde = lambda x, y: not all((x + dx, y + dy) in cabeza for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    for (x, y) in cabeza:
+        if px[x, y][:3] == TRAZO and borde(x, y):
+            continue                                              # el contorno exterior se conserva
+        # banda oscura abajo, siguiendo la curva de la cúpula: lo que está a 3 px o menos del borde inferior
+        abajo = not all((x, y + k) in cabeza for k in (1, 2, 3))
+        px[x, y] = (osc if (abajo and y >= 9) else pelo) + (255,)
+    for x, y in ((12, 3), (13, 2), (14, 2), (15, 2), (16, 2), (17, 3)):   # reflejo en la coronilla
+        if (x, y) in cabeza and px[x, y][:3] != TRAZO:
             px[x, y] = brillo + (255,)
+    for x in range(14, 18):                                        # una línea de piel entre el pelo y el cuello de la ropa
+        if (x, 16) in cabeza and px[x, 16][:3] != TRAZO:
+            px[x, 16] = piel + (255,)
+    if largo:
+        for y in range(17, 25):
+            w = 6 if y < 23 else (5 if y == 23 else 4)             # se angosta y redondea al final
+            for x in range(16 - w, 16 + w):
+                px[x, y] = ((osc if y >= 22 else pelo) if 16 - w < x < 15 + w else TRAZO) + (255,)
+        for x in range(12, 20):
+            px[x, 25] = TRAZO + (255,)
     return s
 
 

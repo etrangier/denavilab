@@ -164,12 +164,12 @@ Referencias miradas: plazas y calles isométricas en pixel art, y hojas de sprit
 el suelo es continuo (pasto hasta abajo, o mar) y la losa de vereda va encima, en vez de flotar sobre el cielo; los
 cerros llevan nieve en las cumbres; de día hay dos árboles de dos tonos y dos arbustos detrás de la losa (`arbol`,
 `arbusto`, se apagan con `arboles=False`); de noche luna y estrellas; las bandas del cielo se derivan del color de
-cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: silueta de nuca, no de cara
-pintada (el dueño rechazó dos versiones que solo rellenaban la cara con el color del pelo): el pelo baja como casco
-uniforme (se borran flequillo, raya y líneas interiores), termina en la línea del corte (fila 13 al centro, dos filas
-más abajo a los lados, como un corte recto visto por detrás), con dos mechones oscuros y un reflejo chico en la
-coronilla; bajo el corte queda solo el cuello de piel, más angosto que la cabeza. Si el pelo es largo en el sprite
-(sigue bajo los hombros), los lados no se cortan.
+cielo que se pida (antes eran azules también en el atardecer de la fonda). `pose_de_espaldas`: según hojas de sprites de 4 direcciones
+(frente, espalda, lados) miradas como referencia el 6 de diciembre de 2026, tras tres versiones rechazadas que solo
+rellenaban la cara con el color del pelo: por detrás la cabeza es una **cúpula de pelo que baja hasta el cuello** (la
+silueta entera de la cabeza, mentón incluido, pasa a ser pelo), con la parte de abajo más oscura siguiendo la curva, un
+reflejo en la coronilla, sin flequillo ni raya ni rasgos, y apenas una línea de piel sobre el cuello de la ropa. Si el
+pelo es largo (en el sprite sigue bajo los hombros, como Molly), cae como una masa sobre la espalda hasta la cintura.
 
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
