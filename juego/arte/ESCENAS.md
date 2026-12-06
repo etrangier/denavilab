@@ -139,6 +139,17 @@ Todos los equipos de `equipo()` están a la escala de la tabla de abajo (`TAMANO
 MPK 6×3, Xenyx 3×3, notebook 4×3); las manos y la pantalla encendida se centran con ese tamaño. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
+### Escenario (tanda3_iso.py)
+Pasada de afinado del 6 de diciembre de 2026: la mesita del sampler (`mesa_sampler`) es ahora una cubierta gris delgada
+sobre dos patas, porque la caja negra se fundía con el parlante; devuelve el centro del primer equipo y cada escena dibuja
+las manos después del sprite (`manos_tocando(d, yo(q), *hm, f)`), que antes iban a una coordenada fija y no caían sobre
+los pads. Las luces (`luces_escenario(im, ...)`) son conos translúcidos en una capa con alfa que terminan en un charco
+de luz sobre la tarima, no líneas sueltas. El pie de micro (`microfono(..., z=)`) tiene base sobre la tarima y cápsula
+con rejilla, y va delante y a la derecha del cantante, a la altura de la boca (pegado a la cabeza quedaba tapado). El
+protagonista en la tarima se corrió a `x - y >= 3`: en la columna de la arista de los muros, la línea del rincón parecía
+un cable colgando de su cabeza. En la 60 (living) el sofá va adelante del todo para que la mesita del piso no quede
+detrás de una cabeza.
+
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres y dos hombres en el formato del juego (32×32, ojos abiertos y cerrados) a
 partir de las caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png`, `caras-2.png` y `caras-3-schair.png`):

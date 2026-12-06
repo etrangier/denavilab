@@ -444,11 +444,13 @@ def amplificador(d, x, y):
     d.point((cx + 3, cy - 4), fill=P['rojo'])
 
 
-def microfono(d, x, y, alt=28):
-    X, Y = iso(x, y)
+def microfono(d, x, y, alt=24, z=0):
+    """Pie de micro: base en el piso (o sobre la tarima, z), caña de metal y cápsula gris con la rejilla oscura."""
+    X, Y = iso(x, y); Y -= z
     d.line([(X - 3, Y), (X + 3, Y)], fill=LINEA)
     d.line([(X, Y), (X, Y - alt)], fill=P['metal'])
-    d.rectangle([X - 1, Y - alt - 3, X + 1, Y - alt], fill=P['gris'], outline=LINEA)
+    d.rectangle([X - 1, Y - alt - 4, X + 1, Y - alt], fill=P['gris'], outline=LINEA)
+    d.point((X, Y - alt - 3), fill=(40, 40, 50))
 
 
 def escenario(d, x, y, w, h, alt=6):
