@@ -23,7 +23,7 @@ await build({
   entryPoints: [join(AQUI, 'motor-web', 'entrada.ts')],
   bundle: true, format: 'iife', platform: 'browser', target: 'es2020', charset: 'utf8',
   outfile: join(BUILD, 'denavi.js'),
-  alias: { 'node:fs': join(AQUI, 'motor-web', 'fs-vacio.ts') },
+  alias: { 'node:fs': join(AQUI, 'motor-web', 'fs-vacio.ts'), 'node:os': join(AQUI, 'motor-web', 'fs-vacio.ts'), 'node:path': join(AQUI, 'motor-web', 'fs-vacio.ts') },
   logLevel: 'warning',
 });
 console.log('motor empaquetado en twine/build/denavi.js');

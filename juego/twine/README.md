@@ -9,7 +9,7 @@ motor las aplica; en los pasajes aparecen como comentarios `/* ... */` de refere
 ## Comandos
 
 ```bash
-npm run twine:exportar   # datos/situaciones/*.json y arte/escenas.json → src/situaciones.twee y src/escenas.twee
+npm run twine:exportar   # situaciones, escenas y lugares (JSON) → src/situaciones.twee, src/escenas.twee, src/lugares.twee
 npm run twine:importar   # muestra qué textos cambiaron en los .twee respecto del JSON (agrega --escribir para guardarlos:
                          #   node twine/twee_a_situaciones.ts --escribir && node twine/twee_a_escenas.ts --escribir)
 npm run twine:build      # arma twine/build/denavi-life.html (motor + pasajes + formato) y copia imágenes y música
@@ -46,20 +46,24 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
   `/* persona · escena: escena_NN */`, luego el texto, y al final `/* opciones: [[id/op]] ... */` para que Twine dibuje
   el grafo. Un pasaje por opción (`id_situacion/id_opcion`): primera línea = lo que dice la opción; segunda = los
   números del motor en comentario; el resto = la consecuencia.
+- `lugares.twee` (generado): hub `Lugares`; un pasaje por lugar de sampledelia (`lugar_<id>`) con `nombre:` y el texto
+  que se lee al volver; horas, pesos y estilos siguen en `datos/sampledelia/lugares.json`.
 - `escenas.twee` (generado): hub `Escenas`; un pasaje por escena (`escena_NN` y `pieza`) con las líneas
   `título:`, `imagen:`, `musica:`, `notas:` y el texto debajo. La música se asigna aquí (`arte/musica/README.md`).
 
 ## Qué puede hacer el jugador en Twine (y qué todavía no)
 
 Elegir opción (teclas 1–4, 0 pausa), invertir puntos, cambiar su semana (horas por habilidad, modo de aprendizaje,
-producir, difundir, vínculos, escucha, publicar, jornada, hábitos) con la proyección del plan, responder el desafío
-del trimestre, marcar la tarea real, ver tiradas, cambios y eventos, y el epílogo. Todavía no desde Twine: maquetas de
-DenaviLab, comprar y vender equipo, sampledelia (lugares para buscar discos y grabar) y soltar fuentes de ingreso;
-la consola (`npm start`) sigue siendo la referencia completa.
+producir, difundir, vínculos, escucha, publicar, jornada, hábitos, y la sampledelia: a dónde salir a buscar discos y
+dónde grabar afuera) con la proyección del plan, agregar sus maquetas de DenaviLab (botón «Agregar maquetas», elige
+los `.denavi` descargados del taller; solo se leen género, banda, tempo y modo, y las nuevas cuentan con la próxima
+decisión), responder el desafío del trimestre, marcar la tarea real, ver tiradas, cambios y eventos, la caja de
+discos y los reclamos en el HUD, y el epílogo. Todavía no desde Twine: comprar y vender equipo y soltar fuentes de
+ingreso; la consola (`npm start`) sigue siendo la referencia completa.
 
 ## Convenciones
 
-- Etiquetas: `situacion` + catálogo (`provisional`, `escalera`), `opcion`, `escena` + grupo, `hub`, `script`,
+- Etiquetas: `situacion` + catálogo (`provisional`, `escalera`), `opcion`, `escena` + grupo, `lugar` + tipo, `hub`, `script`,
   `stylesheet`.
 - Los enlaces `[[...]]` entre pasajes van dentro de comentarios: Twine los dibuja, el jugador no los ve.
 - Nada de datos reales del dueño en los textos: la ficción se inspira, no copia (misma regla que el motor).

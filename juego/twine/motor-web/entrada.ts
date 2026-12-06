@@ -32,6 +32,10 @@ import { costoEnPesos, inversionMaxima, pesosPorPuntoInversion } from '../../mot
 import { grillaEnTexto } from '../../motor/estudio.ts';
 import { conTuEquipo } from '../../motor/equipo.ts';
 import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../../motor/reglas.ts';
+import { maquetaDe } from '../../datos/denavilab.ts';
+import { maquetasNuevas } from '../../motor/gustos.ts';
+import { cercanas } from '../../motor/vinculos.ts';
+import type { Maqueta } from '../../motor/tipos.ts';
 import type { Estado, Jugada, Mundo, Plan } from '../../motor/tipos.ts';
 
 function unirCatalogos(cs: Catalogo[]): Catalogo {
@@ -127,6 +131,16 @@ export function vista() {
     tarea: tarea ? { id: tarea.id, habilidad: tarea.habilidad, texto: conTuEquipo(tarea.texto, e) } : null,
     pendientes: e.carrera.pendientes.map((p) => ({ texto: p.opcion.texto, cuando: periodoDeRonda(p.ronda, r).texto, umbral: p.umbral })),
     plan: e.plan,
+    // Sampledelia (DISENO_SAMPLEDELIA.md): a dónde puedes salir y qué tienes en la caja.
+    lugares: (mundo.lugares ?? []).map((l) => ({ id: l.id, tipo: l.tipo, nombre: l.nombre, texto: l.texto, horas: l.horas, pesos: l.pesos, pesosTexto: l.pesos ? clp(l.pesos) : '', discos: l.discos ?? 0, comercial: l.comercial, prestado: l.prestado, joya: l.joya, estilos: l.estilos })),
+    tienesAQuien: cercanas(e, r).length > 0,
+    sampledelia: {
+      caja: e.sampledelia.caja.map((d) => ({ id: d.id, nombre: d.nombre, estilo: d.estilo, energia: d.energia, comercial: d.comercial, prestado: d.prestado, usado: d.usado })),
+      capturas: e.sampledelia.capturas, salidas: e.sampledelia.salidas,
+      reclamos: e.sampledelia.reclamos.filter((x) => !x.resuelto).map((x) => ({ cancion: x.cancion, cuando: periodoDeRonda(x.ronda, r).texto, llego: x.ronda <= e.ronda })),
+    },
+    // Tus gustos (DISENO_GUSTOS.md): lo que la partida ya contó de tus maquetas de DenaviLab.
+    gustos: { maquetas: e.gustos.vistas.length, generos: Object.entries(e.gustos.generos).sort((a, b) => b[1] - a[1]) },
     habilidades: Object.fromEntries(HABILIDADES.map((h) => [h, e.habilidades[h]])) as Record<HabilidadId, number>,
     fin: e.fin, epilogo: e.fin ? epilogo(e, mundo) : null, meta: e.meta,
     jugadas: e.jugadas.length,
@@ -174,6 +188,10 @@ export const Denavi = {
   },
   cerrar() { estado = cerrarPartida(exigir(), mundo); return vista(); },
   proyectar,
+  /** Interpreta el texto de un .denavi (DenaviLab, «Descargar la maqueta»); null si no es una maqueta. */
+  maqueta: (texto: string, archivo: string, fecha = '') => maquetaDe(texto, archivo, fecha),
+  /** Las maquetas que la partida todavía no contó. */
+  maquetasNuevas: (ms: Maqueta[]) => maquetasNuevas(exigir(), ms),
   conTuEquipo: (texto: string) => conTuEquipo(texto, exigir()),
   clp, dec,
 };

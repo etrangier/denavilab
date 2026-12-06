@@ -7,7 +7,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), 'build');
-const PUERTO = Number(process.argv[2] ?? 8765);
+const PUERTO = Number(process.argv[2] ?? process.env.PORT ?? 8765);
 const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.gif': 'image/gif', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.css': 'text/css' };
 createServer((req, res) => {
   const ruta = decodeURIComponent((req.url ?? '/').split('?')[0]!);

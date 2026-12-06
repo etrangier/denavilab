@@ -84,6 +84,11 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .plan input[type=number] { width: 4.5em; }
 .proyeccion { background: var(--panel); border-left: 3px solid var(--enlace); padding: .5em .9em; margin: .8em 0; color: var(--suave); }
 .nota { color: var(--suave); font-size: .9em; }
+.maquetas { margin: .6em 0 1em; }
+.maquetas label.boton { display: inline-block; }
+.lugares { margin: 1em 0; }
+.lugares label { display: block; padding: .15em 0; cursor: pointer; }
+.hud .falta { color: var(--rojo); }
 .fin h2 { color: var(--ambar); }
 #story-caption .semilla { color: var(--suave); font-size: .85em; }
 
@@ -144,6 +149,14 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     });
     campos.id = id; campos.texto = resto.join('\n').trim();
     return campos;
+  };
+
+  setup.lugar = function (l) {
+    var p = pasaje('lugar_' + l.id);
+    if (!p || !p.texto) return l;
+    var lineas = p.texto.split('\n'), nombre = l.nombre, resto = [];
+    lineas.forEach(function (x) { var m = /^nombre:\s*(.*)$/.exec(x.trim()); if (m && resto.length === 0) nombre = m[1].trim() || nombre; else resto.push(x); });
+    return Object.assign({}, l, { nombre: nombre, texto: resto.join('\n').trim() || l.texto });
   };
 
   /* ── Audio: tu música por escena (arte/musica/README.md) ───────── */
@@ -223,6 +236,11 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
     c.appendChild(wiki('span', '', "''" + v.cantidades.oyentes + "'' oyentes · ''" + v.cantidades.publicadas + "'' canciones publicadas · ''" + v.cantidades.terminadas + "'' terminadas"));
     if (v.riesgo > 0) c.appendChild(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%'));
+    var sinUsar = v.sampledelia.caja.filter(function (d) { return !d.usado; });
+    if (v.sampledelia.caja.length || v.sampledelia.capturas) c.appendChild(wiki('span', '', "Caja: ''" + sinUsar.length + "'' " + (sinUsar.length === 1 ? 'disco' : 'discos') + ' sin usar · ' + v.sampledelia.capturas + ' capturas'));
+    var reclamos = v.sampledelia.reclamos.filter(function (x) { return x.llego; });
+    if (reclamos.length) c.appendChild(el('span', 'falta', 'Reclamo pendiente por «' + reclamos.map(function (x) { return x.cancion; }).join('», «') + '»'));
+    if (v.gustos.maquetas) c.appendChild(el('span', '', 'DenaviLab: ' + v.gustos.maquetas + (v.gustos.maquetas === 1 ? ' maqueta' : ' maquetas') + ' (' + v.gustos.generos.slice(0, 3).map(function (g) { return g[0] + ' ' + g[1]; }).join(', ') + ')'));
     hud.appendChild(c);
     out.appendChild(hud);
   }
@@ -254,6 +272,8 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     if (State.variables.planPendiente) j.plan = State.variables.planPendiente;
     if (v.desafio && State.temporary.respuesta != null) j.respuesta = State.temporary.respuesta;
     if (v.tarea) j.tarea = !!State.temporary.tarea;
+    var nuevas = D.maquetasNuevas(State.temporary.maquetas || []);
+    if (nuevas.length) j.maquetas = nuevas;
     return j;
   }
   function pintarRonda(out, v) {
@@ -281,6 +301,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
       t.appendChild(cb); t.appendChild(document.createTextNode(' Tarea real de ' + v.tarea.habilidad + ': ' + v.tarea.texto + ' (marca si la hiciste)'));
       out.appendChild(t);
     }
+    pintarMaquetas(out, v);
     var inv = 0;
     var ul = el('ul', 'opciones');
     s.opciones.forEach(function (o, i) {
@@ -329,6 +350,41 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
       if (ev.key === '0') $(pausa).trigger('click');
       else if (n >= 1 && n <= s.opciones.length) $(ul.children[n - 1]).trigger('click');
     });
+  }
+  /* Tus maquetas de DenaviLab (DISENO_GUSTOS.md): eliges los .denavi que descargaste del taller; el juego solo
+     toma género, banda, tempo y modo, nunca la letra ni el título, y cuenta las que la partida no había visto. */
+  function pintarMaquetas(out, v) {
+    var caja = el('div', 'maquetas');
+    var resumen = el('span', 'nota');
+    function mostrar() {
+      var todas = State.temporary.maquetas || [];
+      var nuevas = D.maquetasNuevas(todas);
+      resumen.textContent = todas.length ? (nuevas.length ? nuevas.length + (nuevas.length === 1 ? ' maqueta nueva' : ' maquetas nuevas') + ' (' + nuevas.map(function (m) { return m.genero; }).filter(function (g, i, xs) { return xs.indexOf(g) === i; }).join(', ') + ') cuentan con tu próxima decisión.' : 'Esas maquetas ya las contó la partida.') : '';
+    }
+    var lab = el('label', 'boton', 'Agregar maquetas de DenaviLab (.denavi)');
+    var input = el('input'); input.type = 'file'; input.multiple = true; input.accept = '.denavi,application/json'; input.style.display = 'none';
+    input.addEventListener('change', function () {
+      var archivos = Array.prototype.slice.call(input.files || []);
+      var leidas = State.temporary.maquetas ? State.temporary.maquetas.slice() : [];
+      var ignoradas = 0, faltan = archivos.length;
+      if (!faltan) return;
+      archivos.forEach(function (f) {
+        var lector = new FileReader();
+        lector.onload = function () {
+          var m = D.maqueta(String(lector.result), f.name, f.lastModified ? new Date(f.lastModified).toISOString() : '');
+          if (m) { if (!leidas.some(function (x) { return x.id === m.id; })) leidas.push(m); } else ignoradas++;
+          if (--faltan === 0) {
+            State.temporary.maquetas = leidas; mostrar();
+            if (ignoradas) resumen.textContent += ' (' + ignoradas + ' no eran maquetas de DenaviLab)';
+          }
+        };
+        lector.readAsText(f);
+      });
+    });
+    lab.appendChild(input);
+    caja.appendChild(lab); caja.appendChild(document.createTextNode(' ')); caja.appendChild(resumen);
+    mostrar();
+    out.appendChild(caja);
   }
   function pintarResultado(out, v) {
     var caja = el('div', 'resultado');
@@ -401,8 +457,34 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     });
     fila('Hábitos que cuidas', habs, '');
     caja.appendChild(tabla);
+    /* Sampledelia (DISENO_SAMPLEDELIA.md): salir a buscar discos y grabar afuera este trimestre. */
+    function lugares(tipo, campo, titulo, nota) {
+      var ls = v.lugares.filter(function (l) { return l.tipo === tipo; }).map(setup.lugar);
+      if (!ls.length) return;
+      var sec = el('div', 'lugares');
+      sec.appendChild(wiki('div', '', "''" + titulo + "'' " + nota));
+      function opcion(id, texto, detalle, deshabilitado) {
+        var lab = el('label'); var r = el('input'); r.type = 'radio'; r.name = campo; r.value = id; r.checked = (plan[campo] || '') === id; r.disabled = !!deshabilitado;
+        r.addEventListener('change', function () { if (id) plan[campo] = id; else delete plan[campo]; refrescar(); });
+        lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + texto)); if (detalle) lab.appendChild(el('span', 'nota', ' · ' + detalle));
+        sec.appendChild(lab);
+      }
+      opcion('', 'No salgo este trimestre', '', false);
+      ls.forEach(function (l) {
+        var partes = [l.horas + ' h'];
+        if (l.pesosTexto) partes.push(l.pesosTexto);
+        if (l.discos) partes.push(l.discos + (l.discos === 1 ? ' disco' : ' discos'));
+        if (l.comercial) partes.push('discos comerciales: riesgo de reclamo si publicas');
+        if (l.prestado) partes.push(v.tienesAQuien ? 'se lo pides a alguien cercano' : 'necesitas a alguien cercano');
+        opcion(l.id, l.nombre, partes.join(', '), l.prestado && !v.tienesAQuien);
+      });
+      caja.appendChild(sec);
+    }
+    lugares('buscar', 'buscar', 'Salir a buscar discos', 'Cada disco es una semilla con origen y queda en tu caja.');
+    lugares('grabar', 'grabar', 'Grabar afuera', 'Una captura del mundo como semilla; afina tu oído a esos estilos.');
     caja.appendChild(proy);
     refrescar();
+    caja.appendChild(el('p', 'nota', 'Las horas de salir a buscar discos o grabar afuera se descuentan al cierre del trimestre, como las de una opción.'));
     var guardar = el('button', 'sc', 'Guardar este plan para el trimestre');
     guardar.addEventListener('click', function () { State.variables.planPendiente = clone(plan); Engine.play('Ronda'); });
     caja.appendChild(guardar);

@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { leerTwee } from '../twine/twee.ts';
 import { leerSituaciones } from '../twine/twee_a_situaciones.ts';
 import { leerEscena } from '../twine/twee_a_escenas.ts';
+import { leerLugar } from '../twine/twee_a_lugares.ts';
 
 const RAIZ = join(import.meta.dirname, '..');
 const corre = (script: string) => execFileSync(process.execPath, [join(RAIZ, 'twine', script)], { encoding: 'utf8' });
@@ -23,8 +24,10 @@ describe('twee', () => {
   it('exportar e importar situaciones y escenas no cambia nada (ida y vuelta limpia)', () => {
     corre('situaciones_a_twee.ts');
     corre('escenas_a_twee.ts');
+    corre('lugares_a_twee.ts');
     expect(corre('twee_a_situaciones.ts').trim()).toBe('sin cambios');
     expect(corre('twee_a_escenas.ts').trim()).toBe('sin cambios');
+    expect(corre('twee_a_lugares.ts').trim()).toBe('sin cambios');
   });
 
   it('los pasajes del juego tienen la forma que lee el puente de SugarCube', () => {
@@ -41,5 +44,8 @@ describe('twee', () => {
     const juego = leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/juego.twee'), 'utf8'));
     expect(juego.map((p) => p.nombre)).toEqual(expect.arrayContaining(['StoryTitle', 'StoryData', 'Inicio', 'Ronda', 'Resultado', 'Semana', 'Fin']));
     expect(juego.find((p) => p.etiquetas.includes('script'))!.texto).toContain("Macro.add('denavi'");
+    const lugares = leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/lugares.twee'), 'utf8')).filter((p) => p.etiquetas.includes('lugar'));
+    expect(lugares.length).toBe(9);
+    expect(leerLugar(lugares[0]!.texto).nombre).toBe('una tienda de vinilos en Punta Arenas');
   });
 });
