@@ -204,8 +204,14 @@ def repisa(d, muro='izq', a=12, z=36, w=8, ox=OX, oy=OY):
 
 def planta(d, x, y, alto=14, ox=OX, oy=OY):
     """Planta de piso en un macetero."""
-    r = prisma(d, x, y, 0, 3, 3, 5, ((200, 140, 90), (120, 80, 50), (160, 110, 70)), ox, oy)
-    X, Y = r['At']; X += 2; Y += 1
+    # macetero redondo de greda: base, cuerpo, borde y tierra
+    X, Y = iso(x, y, ox, oy); X += 0; Y += 3                       # centro de la base en el piso
+    d.ellipse([X - 4, Y - 2, X + 4, Y + 2], fill=(120, 80, 50), outline=LINEA)
+    d.rectangle([X - 4, Y - 6, X + 4, Y], fill=(160, 110, 70)); d.line([(X - 4, Y - 6), (X - 4, Y)], fill=LINEA); d.line([(X + 4, Y - 6), (X + 4, Y)], fill=LINEA)
+    d.line([(X - 2, Y - 5), (X - 2, Y - 1)], fill=(200, 140, 90))  # luz
+    d.ellipse([X - 4, Y - 8, X + 4, Y - 4], fill=(200, 140, 90), outline=LINEA)
+    d.ellipse([X - 2, Y - 7, X + 2, Y - 5], fill=(60, 44, 36))      # tierra
+    Y -= 6
     d.line([(X, Y), (X, Y - alto)], fill=(44, 70, 52))
     for k, (dx, dy) in enumerate(((-4, -6), (4, -8), (-3, -11), (3, -13), (0, -alto - 2))):
         d.ellipse([X + dx - 2, Y + dy - 1, X + dx + 2, Y + dy + 1], fill=P['pasto'] if k % 2 else (82, 120, 90), outline=(44, 70, 52))
