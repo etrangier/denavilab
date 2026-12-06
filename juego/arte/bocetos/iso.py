@@ -230,6 +230,54 @@ def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY):
         d.point([(X - 4, Y - 4), (X + 4, Y - 4), (X, Y - 2)], fill=P['amarillo'])
 
 
+def estante(d, x=4, w=6, alto=26, ox=OX, oy=OY):
+    """Estante de piso contra el muro del fondo derecho (corre por ix desde x, w de ancho, 2 de fondo), lleno de libros
+    de lomos de colores en la cara visible, la del frente."""
+    r = prisma(d, x, 0, 0, w, 2, alto, MADERA_OSC, ox, oy)
+    (bx, by), (cx, cy) = sorted([r['D'], r['C']])      # borde inferior de la cara del frente, de izquierda a derecha
+    repisas = 3
+    for k in range(1, repisas + 1):                     # tablas
+        z = alto * k // (repisas + 1)
+        d.line([(bx, by - z), (cx, cy - z)], fill=P['madera_clara'])
+        d.line([(bx, by - z + 1), (cx, cy - z + 1)], fill=LINEA)
+    n = (cx - bx) // 2
+    for k in range(repisas + 1):                        # libros sobre cada tabla (y sobre el piso del estante)
+        z0 = alto * k // (repisas + 1) + 2
+        for i in range(1, n):
+            if (i * 7 + k * 3) % 5 == 0: continue        # un hueco de vez en cuando
+            X = bx + i * 2; Y = by + (cy - by) * (X - bx) // max(1, cx - bx) - z0
+            c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'], P['verde'])[(i * 3 + k) % 7]
+            h_libro = 5 + (i + k) % 3
+            d.line([(X, Y), (X, Y - h_libro)], fill=c); d.point((X, Y - h_libro), fill=LINEA)
+    return r
+
+
+def velador(d, x, y, noche=False, ox=OX, oy=OY):
+    """Mesa de noche angosta (3 × 1) con cajón y lámpara encima (encendida de noche)."""
+    r = prisma(d, x, y, 0, 3, 1, 7, MADERA, ox, oy)
+    (bx, by), (cx, cy) = sorted([r['B'], r['C']])
+    d.line([(bx + 1, by - 4), (cx - 1, cy - 4)], fill=LINEA)         # el cajón
+    d.point(((bx + cx) // 2, (by + cy) // 2 - 3), fill=P['coral'])    # el tirador
+    lampara(d, x + 1, y, 7, encendida=noche, ox=ox, oy=oy)
+    return r
+
+
+def alfombra(d, x, y, w, h, ox=OX, oy=OY):
+    """Alfombra con borde claro y rombos tejidos."""
+    losa(d, x, y, 0, w, h, P['crema_osc'], ox, oy, contorno=P['piso_linea'])
+    losa(d, x + 1, y + 1, 0, w - 2, h - 2, (86, 108, 112), ox, oy)
+    for i in range(2, w - 2, 3):
+        for j in range(2, h - 2, 3):
+            losa(d, x + i, y + j, 0, 1, 1, (120, 140, 140), ox, oy)
+
+
+def zapatillas(d, x, y, ox=OX, oy=OY):
+    """Un par de zapatillas en el piso, una al lado de la otra."""
+    for k in (0, 1):
+        prisma(d, x + k * 2, y, 0, 1, 3, 2, ((70, 70, 84), (36, 36, 46), (52, 52, 64)), ox, oy)
+        X, Y = iso(x + k * 2, y + 2, ox, oy); d.point((X + 1, Y - 2), fill=P['crema'])
+
+
 def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
     im, d = lienzo(NOCHE if noche else FONDO)
     muros(d, izq=(32, 44, 62) if noche else None, der=(42, 58, 84) if noche else None, ox=ox, oy=oy)
@@ -239,6 +287,10 @@ def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
         cortinas(d, pts)
     afiche(d, 'izq', 3, 22, 6, 14, ox=ox, oy=oy)
     repisa(d, 'izq', 11, 34, 9, ox=ox, oy=oy)
+    alfombra(d, 8, 14, 9, 8, ox=ox, oy=oy)                      # al centro de la pieza, antes de los muebles
+    estante(d, 9, 4, ox=ox, oy=oy)                               # contra el muro del fondo, junto a la ventana, donde nadie se para
+    velador(d, LADO - 3, 0, noche=noche, ox=ox, oy=oy)           # en el rincón derecho, junto a la cabecera de la cama
+    zapatillas(d, LADO - 16, 11, ox=ox, oy=oy)                   # al lado de la cama
     planta(d, 1, LADO - 5, ox=ox, oy=oy)
     im.info['noche'] = noche
     return im, d
@@ -349,6 +401,13 @@ def cama(d, x, y, w=9, h=15, mat=TELA):
     prisma(d, x, y, 0, w, h, 5, MADERA_OSC)
     prisma(d, x, y, 5, w, h, 3, CREMA)
     prisma(d, x, y + 5, 8, w, h - 5, 2, mat)        # frazada
+    if mat is TELA:                                   # colcha a cuadros (como las colchas de retazos de las referencias)
+        for i in range(0, w, 2):
+            for j in range(0, h - 5, 2):
+                if (i // 2 + j // 2) % 2:
+                    losa(d, x + i, y + 5 + j, 10, min(2, w - i), min(2, h - 5 - j), (134, 100, 120))
+        A, B, C, D = [iso(px_, py_) for px_, py_ in ((x, y + 5), (x + w, y + 5), (x + w, y + h), (x, y + h))]
+        d.line([(A[0], A[1] - 10), (B[0], B[1] - 10), (C[0], C[1] - 10), (D[0], D[1] - 10), (A[0], A[1] - 10)], fill=LINEA)
     prisma(d, x + 1, y + 1, 8, w - 2, 3, 2, CREMA)   # almohada
 
 
@@ -736,21 +795,27 @@ def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA, pano=False):
     la cabeza va de perfil, boca arriba, apoyada en la almohada, con el cuello saliendo de la frazada.
     Devuelve el centro de la cabeza en pantalla para colgar emotes."""
     d = ImageDraw.Draw(im)
-    prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)          # el cuerpo bajo la frazada
+    r = prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)      # el cuerpo bajo la frazada
     prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
+    (ax, ay), (bx, by) = r['At'], r['Bt']                     # la sábana doblada sobre el borde de la frazada
+    d.polygon([(ax, ay), (bx, by), (bx, by + 3), (ax, ay + 3)], fill=P['crema'])
+    d.line([(ax, ay + 3), (bx, by + 3)], fill=LINEA)
     cab = cabeza_perfil(sp, pano)
     X, Y = iso(x + w // 2, y + 4)                             # donde empieza la frazada, al centro de la cama
     ox, oy = X - cab.width // 2, Y - 7 - dz - cab.height      # el cuello entra en la frazada; la cabeza, sobre la almohada
     im.alpha_composite(cab, (ox, oy))
     # los brazos sobre la frazada, a los lados del pecho, siguiendo la diagonal de la cama: mangas y manos del sprite
     c = _colores(sp); d = ImageDraw.Draw(im)
-    for lado in (-1, 1):                                       # del hombro hacia afuera y hacia los pies (abajo)
+    for lado in (-1, 1):
         x0, y0 = X + (-8 if lado < 0 else 8), Y - 6 - dz
-        x1, y1 = x0 + 6 * lado, y0 + 4
+        if lado < 0:                                           # brazo izquierdo estirado sobre la frazada
+            x1, y1 = x0 - 6, y0 + 4
+        else:                                                  # brazo derecho doblado, con la mano junto a la mejilla
+            x1, y1 = x0 + 1, y0 - 7
         d.line([(x0, y0), (x1, y1)], fill=TRAZO, width=5)
         d.line([(x0, y0), (x1, y1)], fill=c['piel'], width=3)
-        d.line([(x0, y0), (x0 + 3 * lado, y0 + 2)], fill=c['manga'], width=3)   # la manga corta en el hombro
-        d.rectangle([x1 - 1, y1, x1 + 2, y1 + 2], fill=c['piel'], outline=TRAZO)  # la mano
+        d.line([(x0, y0), (x0 + 3 * lado, y0 + (2 if lado < 0 else -2))], fill=c['manga'], width=3)   # la manga corta
+        d.rectangle([x1 - 1, y1 - 1, x1 + 2, y1 + 1], fill=c['piel'], outline=TRAZO)  # la mano
     return ox + cab.width // 2, oy + cab.height // 2
 
 

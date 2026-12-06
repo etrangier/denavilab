@@ -115,9 +115,19 @@ adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp
 contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
 sobre los pads, alternando con el cuadro) y `acostado_en_cama` (`cabeza_perfil`: la cabeza frontal del propio sprite con los ojos cerrados, cuello de piel que entra en
 la frazada, leve inclinación hacia la almohada y paño sobre la frente si se pide; cuerpo como bulto bajo la frazada, pies
-al final). Se probaron dos versiones de perfil (mapa rotado, mapa inclinado) y ninguna se entendía a esta escala: la
-cámara isométrica mira desde arriba, así que a quien está boca arriba se le ve la cara, y de perfil se vería a alguien
-de lado. Tercera versión tras «no se entiende nada» y «observa bien la cara del personaje durmiendo» del dueño. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+al final, sábana doblada sobre el borde de la frazada, un brazo estirado sobre la frazada y el otro con la mano junto a
+la mejilla). Se probaron dos versiones de perfil (mapa rotado, mapa inclinado) y ninguna se entendía a esta escala;
+el dueño pidió buscar referencias de pixel art de gente durmiendo, y la convención es clara: la cámara isométrica mira
+desde arriba, así que a quien está boca arriba se le ve la cara, de perfil se vería a alguien de lado. Regla desde ahora:
+antes de una pose o situación nueva, mirar referencias de pixel art de esa situación y copiar su convención.
+
+### La pieza del protagonista (iso.py, `pieza`)
+Por pedido del dueño, con una referencia isométrica de dormitorio como modelo de detalle: además de muros, piso, ventana
+con cortinas, afiche, repisa con libros y planta, la pieza tiene alfombra con borde y rombos al centro, estante de piso
+lleno de libros junto a la ventana (`estante`, en un tramo donde ningún personaje se para), velador angosto con cajón y
+lámpara en el rincón de la cabecera (`velador`, lámpara encendida de noche), zapatillas al lado de la cama y colcha a
+cuadros sobre la cama (`cama`). Las 37 escenas de la tanda 2 que usan `pieza()` la heredan; el ukelele de la escena 40
+quedó apoyado en el piso contra la pared. `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
 Hoja: `vinetas/poses-hoja.png`.
 
 ### Personajes con sprite propio y retratos
