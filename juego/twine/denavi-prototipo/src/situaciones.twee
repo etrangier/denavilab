@@ -31,6 +31,16 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[carolina_estreno]]
 * [[hugo_cierra]]
 * [[valentina_podcast]]
+* [[hugo_sesion]]
+* [[rodrigo_estudio_cierra]]
+* [[francisca_disco]]
+* [[matias_jingle]]
+* [[ignacio_despedida]]
+* [[carolina_serie]]
+* [[valentina_critica]]
+* [[agencia_management]]
+* [[derechos_autor]]
+* [[taller_produccion]]
 
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
@@ -932,6 +942,346 @@ No te tinca hablar una hora; le dices que no
 (sin consecuencia escrita todavía)
 
 /* [[valentina_podcast]] */
+
+:: hugo_sesion [situacion etapas]
+/* Hugo Ampuero, dueño de una tienda de discos usados en Punta Arenas · escena: pieza */
+Hugo quiere hacer una sesión de escucha un sábado en la tienda: él pone discos, tú pones tus temas entre medio. "Caben quince personas paradas. Nunca lo he hecho."
+
+/* opciones: [[hugo_sesion/tocar]] [[hugo_sesion/escuchar]] [[hugo_sesion/grabar]] [[hugo_sesion/no]] · [[Situaciones]] */
+
+:: hugo_sesion/tocar [opcion]
+Llevas tus temas y los mezclas con sus discos
+/* 65% de éxito, 6 h, oficio: directo */
+Quince personas que escuchan de verdad. Alguien pregunta de quién era el tercer tema.
+
+/* [[hugo_sesion]] */
+
+:: hugo_sesion/escuchar [opcion]
+Vas solo a escuchar y a conversar
+/* 85% de éxito, 3 h, oficio: teoria */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_sesion]] */
+
+:: hugo_sesion/grabar [opcion]
+Grabas la sesión y la subes como un programa
+/* 60% de éxito, 8 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_sesion]] */
+
+:: hugo_sesion/no [opcion]
+No puedes ese sábado
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[hugo_sesion]] */
+
+:: rodrigo_estudio_cierra [situacion etapas]
+/* Rodrigo Vera, productor con estudio en Punta Arenas · escena: pieza */
+Rodrigo cierra el estudio: se va a Santiago. Te ofrece dos cosas antes de desarmar: una última semana grabando lo que quieras, o sus monitores a precio de amigo.
+
+/* opciones: [[rodrigo_estudio_cierra/grabar]] [[rodrigo_estudio_cierra/monitores]] [[rodrigo_estudio_cierra/ayudar]] [[rodrigo_estudio_cierra/no]] · [[Situaciones]] */
+
+:: rodrigo_estudio_cierra/grabar [opcion]
+Te tomas la semana y grabas tu EP con él
+/* 60% de éxito, 24 h, oficio: produccion */
+Cinco días sin mirar el teléfono. Terminan dos temas que llevaban un año a medias.
+
+/* [[rodrigo_estudio_cierra]] */
+
+:: rodrigo_estudio_cierra/monitores [opcion]
+Le compras los monitores
+/* 80% de éxito, 4 h, $250.000, oficio: mezcla */
+Por primera vez escuchas tus mezclas como las escuchaba él.
+
+/* [[rodrigo_estudio_cierra]] */
+
+:: rodrigo_estudio_cierra/ayudar [opcion]
+Lo ayudas a desarmar y cargar el camión
+/* 85% de éxito, 10 h, sin oficio */
+Te regala la silla del estudio. "Para que te sientes a terminar las cosas."
+
+/* [[rodrigo_estudio_cierra]] */
+
+:: rodrigo_estudio_cierra/no [opcion]
+No alcanzas a despedirte
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[rodrigo_estudio_cierra]] */
+
+:: francisca_disco [situacion etapas]
+/* Francisca Soto, soprano de un coro de la ciudad · escena: pieza */
+Francisca quiere grabar un EP de verdad: su voz y tu electrónica, cuatro temas, con nombre propio. "Si lo hacemos, lo hacemos bien. Y lo firmamos los dos."
+
+/* opciones: [[francisca_disco/ep]] [[francisca_disco/single]] [[francisca_disco/producir]] [[francisca_disco/no]] · [[Situaciones]] */
+
+:: francisca_disco/ep [opcion]
+Graban el EP a medias y lo publican
+/* 55% de éxito, 24 h, oficio: produccion */
+Cuatro temas con dos nombres en la portada. Lo escuchas en la radio del taxi y no dices nada.
+
+/* [[francisca_disco]] */
+
+:: francisca_disco/single [opcion]
+Un solo tema, para ver cómo suena juntos
+/* 70% de éxito, 10 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[francisca_disco]] */
+
+:: francisca_disco/producir [opcion]
+Se lo produces tú, con tu nombre chico atrás
+/* 65% de éxito, 16 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[francisca_disco]] */
+
+:: francisca_disco/no [opcion]
+Le dices que no es tu momento
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[francisca_disco]] */
+
+:: matias_jingle [situacion etapas]
+/* Matías Cárcamo, amigo con una cervecería en Porvenir · escena: pieza */
+Matías te manda a una marca de la región: quieren un jingle de treinta segundos para radio y redes. "Les mostré tu música. Tienen plata y poco tiempo."
+
+/* opciones: [[matias_jingle/hacerlo]] [[matias_jingle/licenciar]] [[matias_jingle/mas]] [[matias_jingle/no]] · [[Situaciones]] */
+
+:: matias_jingle/hacerlo [opcion]
+Haces el jingle a medida
+/* 70% de éxito, 12 h, oficio: produccion */
+Treinta segundos que vas a escuchar en todas las radios del año. Nadie sabe que son tuyos.
+
+/* [[matias_jingle]] */
+
+:: matias_jingle/licenciar [opcion]
+Les licencias un tema tuyo que ya existe
+/* 75% de éxito, 2 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[matias_jingle]] */
+
+:: matias_jingle/mas [opcion]
+Pides el doble: es trabajo profesional
+/* 40% de éxito, 12 h, oficio: difusion */
+Si aceptan, aprendiste a cobrar. Si no, Matías queda mal con ellos.
+
+/* [[matias_jingle]] */
+
+:: matias_jingle/no [opcion]
+No haces publicidad
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[matias_jingle]] */
+
+:: ignacio_despedida [situacion etapas]
+/* Ignacio Barrientos, programador de un bar con música en vivo · escena: pieza */
+Ignacio deja el bar: se va a vivir al norte. "Alguien tiene que seguir armando los viernes. Pensé en ti."
+
+/* opciones: [[ignacio_despedida/programar]] [[ignacio_despedida/ultima]] [[ignacio_despedida/despedir]] [[ignacio_despedida/no]] · [[Situaciones]] */
+
+:: ignacio_despedida/programar [opcion]
+Tomas la programación de los viernes
+/* 60% de éxito, 8 h, oficio: difusion */
+Ahora eres tú quien le dice que sí o que no a los que empiezan.
+
+/* [[ignacio_despedida]] */
+
+:: ignacio_despedida/ultima [opcion]
+Arman una última fecha juntos
+/* 65% de éxito, 10 h, oficio: directo */
+(sin consecuencia escrita todavía)
+
+/* [[ignacio_despedida]] */
+
+:: ignacio_despedida/despedir [opcion]
+Lo vas a despedir al aeropuerto
+/* 90% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ignacio_despedida]] */
+
+:: ignacio_despedida/no [opcion]
+No alcanzas a verlo antes de que se vaya
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ignacio_despedida]] */
+
+:: carolina_serie [situacion etapas]
+/* Carolina Bahamonde, documentalista de Tierra del Fuego · escena: pieza */
+Carolina firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. "Son nueve meses. Pagan por mes. Y es mucho."
+
+/* opciones: [[carolina_serie/toda]] [[carolina_serie/tema]] [[carolina_serie/recomendar]] [[carolina_serie/no]] · [[Situaciones]] */
+
+:: carolina_serie/toda [opcion]
+Tomas la serie completa
+/* 55% de éxito, 30 h, oficio: produccion */
+Nueve meses de entregas con fecha. Aprendes a terminar aunque no te guste.
+
+/* [[carolina_serie]] */
+
+:: carolina_serie/tema [opcion]
+Haces el tema principal y nada más
+/* 70% de éxito, 12 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_serie]] */
+
+:: carolina_serie/recomendar [opcion]
+Le recomiendas a alguien de tu red y los juntas
+/* 80% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_serie]] */
+
+:: carolina_serie/no [opcion]
+No puedes comprometerte nueve meses
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[carolina_serie]] */
+
+:: valentina_critica [situacion etapas]
+/* Valentina Oyarzo, periodista de un medio digital de la región · escena: pieza */
+Valentina publicó una crítica de tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.
+
+/* opciones: [[valentina_critica/rehacer]] [[valentina_critica/conversar]] [[valentina_critica/responder]] [[valentina_critica/ignorar]] · [[Situaciones]] */
+
+:: valentina_critica/rehacer [opcion]
+La lees tres veces y te metes a trabajar en lo que dice
+/* 55% de éxito, 14 h, oficio: produccion */
+Lo que más duele es que tenía razón en dos cosas. Las arreglas.
+
+/* [[valentina_critica]] */
+
+:: valentina_critica/conversar [opcion]
+La llamas y conversan una hora
+/* 65% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_critica]] */
+
+:: valentina_critica/responder [opcion]
+Respondes en público, punto por punto
+/* 35% de éxito, 3 h, oficio: letras */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_critica]] */
+
+:: valentina_critica/ignorar [opcion]
+No la lees entera
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[valentina_critica]] */
+
+:: agencia_management [situacion etapas]
+/* Agencia Latitud Sur, agencia de management de Santiago · escena: pieza */
+Una agencia de Santiago te escribe: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.
+
+/* opciones: [[agencia_management/firmar]] [[agencia_management/prueba]] [[agencia_management/consultar]] [[agencia_management/solo]] · [[Situaciones]] */
+
+:: agencia_management/firmar [opcion]
+Firmas por dos años
+/* 55% de éxito, 6 h, oficio: difusion */
+Alguien más contesta los correos. Cuesta soltar, y se nota en lo que entra.
+
+/* [[agencia_management]] */
+
+:: agencia_management/prueba [opcion]
+Pides un año de prueba, solo fechas
+/* 65% de éxito, 4 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[agencia_management]] */
+
+:: agencia_management/consultar [opcion]
+Lo conversas con tu gente antes de responder
+/* 80% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[agencia_management]] */
+
+:: agencia_management/solo [opcion]
+Sigues solo: te gusta saber dónde está cada cosa
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[agencia_management]] */
+
+:: derechos_autor [situacion etapas]
+/* Tu carpeta de contratos, una sociedad de gestión te manda la primera liquidación · escena: pieza */
+Llega la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.
+
+/* opciones: [[derechos_autor/todo]] [[derechos_autor/nuevo]] [[derechos_autor/gestor]] [[derechos_autor/despues]] · [[Situaciones]] */
+
+:: derechos_autor/todo [opcion]
+Inscribes todo el catálogo y ordenas las partes
+/* 80% de éxito, 8 h, oficio: difusion */
+Un fin de semana de planillas. Desde ahora, cada trimestre entra algo sin que hagas nada.
+
+/* [[derechos_autor]] */
+
+:: derechos_autor/nuevo [opcion]
+Inscribes solo lo nuevo
+/* 85% de éxito, 3 h, oficio: difusion */
+(sin consecuencia escrita todavía)
+
+/* [[derechos_autor]] */
+
+:: derechos_autor/gestor [opcion]
+Le pagas a alguien para que lo haga
+/* 70% de éxito, 1 h, $60.000, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[derechos_autor]] */
+
+:: derechos_autor/despues [opcion]
+Lo dejas para después
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[derechos_autor]] */
+
+:: taller_produccion [situacion etapas]
+/* Centro Cultural del Estrecho, centro cultural de Punta Arenas · escena: pieza */
+Un centro cultural te pide un taller de producción musical: tres meses, un grupo de doce personas que quieren hacer sus primeros temas. Pagan por sesión.
+
+/* opciones: [[taller_produccion/taller]] [[taller_produccion/corto]] [[taller_produccion/ciclo]] [[taller_produccion/no]] · [[Situaciones]] */
+
+:: taller_produccion/taller [opcion]
+Das el taller completo
+/* 70% de éxito, 24 h, oficio: produccion */
+Doce personas te muestran sus primeros temas. Te acuerdas del tuyo.
+
+/* [[taller_produccion]] */
+
+:: taller_produccion/corto [opcion]
+Un taller corto, cuatro sesiones
+/* 80% de éxito, 8 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[taller_produccion]] */
+
+:: taller_produccion/ciclo [opcion]
+Propones un ciclo permanente
+/* 45% de éxito, 24 h, oficio: difusion */
+Si aceptan, tienes una entrada fija y un grupo que crece contigo.
+
+/* [[taller_produccion]] */
+
+:: taller_produccion/no [opcion]
+Enseñar no es lo tuyo; les recomiendas a alguien
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[taller_produccion]] */
 
 :: acreditacion [situacion provisional]
 /* Paula Henríquez, tu jefa · escena: pieza */

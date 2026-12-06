@@ -10,11 +10,15 @@ const TANDA_1 = [
   'hugo_caja', 'comentario_lejano', 'vecino_ruido', 'nota_medio', 'francisca_arreglo', 'rodrigo_mezcla',
   'matias_festival_cerveza', 'carolina_estreno', 'hugo_cierra', 'valentina_podcast',
 ];
+const TANDA_2 = [
+  'hugo_sesion', 'rodrigo_estudio_cierra', 'francisca_disco', 'matias_jingle', 'ignacio_despedida', 'carolina_serie',
+  'valentina_critica', 'agencia_management', 'derechos_autor', 'taller_produccion',
+];
 const hitos = new Set(m.reglas.hitos.map((h) => h.id));
 
 describe('tanda 1 de la fase 2', () => {
-  it('las diez situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
-    for (const id of TANDA_1) {
+  it('las veinte situaciones están en el catálogo, con cuatro opciones que declaran su oficio y hitos que existen', () => {
+    for (const id of [...TANDA_1, ...TANDA_2]) {
       const x = s(id);
       expect(x, id).toBeDefined();
       expect(x.opciones, id).toHaveLength(4);
@@ -26,7 +30,7 @@ describe('tanda 1 de la fase 2', () => {
   });
 
   it('cada situación nueva tiene etapa acotada o una condición: el catálogo cambia con la vida', () => {
-    for (const id of TANDA_1) {
+    for (const id of [...TANDA_1, ...TANDA_2]) {
       const x = s(id);
       const acotada = x.etapaMin > 0 || x.etapaMax < 99 || x.condiciones.length > 0;
       expect(acotada, id).toBe(true);
@@ -35,6 +39,30 @@ describe('tanda 1 de la fase 2', () => {
     expect(exclusivas(0)).toBeGreaterThanOrEqual(5);
     expect(exclusivas(1)).toBeGreaterThanOrEqual(8);
     expect(exclusivas(2)).toBeGreaterThanOrEqual(6);
+    expect(exclusivas(3)).toBeGreaterThanOrEqual(7);
+  });
+
+  // Tanda 2 (§13c): cada arco cierra con tres situaciones y el cierre pide haber conocido a la persona.
+  it('los siete arcos tienen al menos tres situaciones y su cierre pide a la persona en tu red', () => {
+    const cierres: Record<string, string> = {
+      rodrigo: 'rodrigo_estudio_cierra', francisca: 'francisca_disco', matias: 'matias_jingle', carolina: 'carolina_serie',
+      valentina: 'valentina_critica', hugo: 'hugo_cierra', ignacio: 'ignacio_despedida',
+    };
+    for (const [id, cierre] of Object.entries(cierres)) {
+      expect(m.catalogo.situaciones.filter((x) => x.persona.id === id).length, id).toBeGreaterThanOrEqual(3);
+      const c = s(cierre);
+      expect(c.condiciones.some((k) => k.persona === id && k.min !== undefined), cierre).toBe(true);
+      const base = estadoCon(mundo());
+      const e = { ...base, etapa: 3, personas: base.personas.filter((p) => p.id !== id) }; // el perfil de ejemplo ya trae a Matías
+      expect(cumpleCondiciones(c, e, m.reglas), `${cierre} sin conocerla`).toBe(false);
+    }
+  });
+
+  it('Media jornada trae fuentes de ingreso propias: derechos, taller, serie', () => {
+    const fuentes = TANDA_2.flatMap((id) => s(id).opciones.map((o) => o.fuente?.id).filter(Boolean));
+    expect(fuentes).toEqual(expect.arrayContaining(['derechos', 'taller', 'serie', 'programador_bar']));
+    for (const id of ['agencia_management', 'derechos_autor', 'taller_produccion']) expect(s(id).etapaMin, id).toBe(3);
+    expect(s('agencia_management').condiciones).toEqual([{ variable: 'contactos', min: 5 }]);
   });
 
   it('las situaciones de Maquetas aparecen al empezar y las de Circuito no', () => {

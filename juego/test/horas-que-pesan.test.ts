@@ -31,7 +31,7 @@ describe('R2: toda opción del catálogo declara su oficio', () => {
     const sinDeclarar = m.catalogo.situaciones.flatMap((s) => s.opciones.filter((o) => !Object.hasOwn(o, 'habilidad')).map((o) => `${s.id}/${o.id}`));
     expect(sinDeclarar).toEqual([]);
     const conOficio = m.catalogo.situaciones.flatMap((s) => s.opciones).filter((o) => o.habilidad).length;
-    expect(conOficio).toBe(98); // 75 hasta la fase 1 + 23 de la tanda 1 de la fase 2; 58 quedan en null a propósito
+    expect(conOficio).toBe(122); // 75 hasta la fase 1 + 23 de la tanda 1 + 24 de la tanda 2; 74 quedan en null a propósito
   });
 });
 

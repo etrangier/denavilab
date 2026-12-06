@@ -251,13 +251,17 @@ condición no aplicara; cambió con esta fase, y `playlist_sur_sintetico` ahora 
 condición solo con máximo sigue sin aplicar a desconocidos. La etapa hace el resto. Las personas que ya existen se
 reutilizan.
 
+Regla de los mínimos (ajustada con la tanda 2, §13f): la gente nueva entra a tu red con vínculo 3 y solo sube si le
+dedicas tiempo en tu semana. Por eso el segundo paso de un arco pide vínculo 3 (está en tu red y no se enfrió) y el
+cierre pide 4 (le diste tiempo al menos una vez). Con 4 y 5 en el segundo paso, los arcos no aparecían nunca.
+
 | Persona | Rol | Situaciones (etapa) |
 |---|---|---|
 | Ignacio Barrientos (`ignacio`) | programador de bar, curador de playlist | telonero (1), bar_viernes (1+), playlist_sur_sintetico (1+) — ya existe |
-| Rodrigo Vera (`rodrigo`) | productor con estudio en Punta Arenas | productor_opinion (0–1), **rodrigo_mezcla** (1–2, vínculo ≥ 4), rodrigo_estudio_cierra (2+, tanda 2) |
+| Rodrigo Vera (`rodrigo`) | productor con estudio en Punta Arenas | productor_opinion (0–1), **rodrigo_mezcla** (1–2, vínculo ≥ 3), rodrigo_estudio_cierra (2+, tanda 2) |
 | Francisca Soto (`francisca`) | soprano de un coro de la ciudad | voz_coro (0–2), **francisca_arreglo** (1–2, vínculo ≥ 3), francisca_disco (2+, tanda 2) |
 | Matías Cárcamo (`matias`) | amigo con una cervecería en Porvenir | video_emprendimiento (0+), **matias_festival_cerveza** (1–2), matias_jingle (2+, tanda 2) |
-| Carolina Bahamonde (`carolina`) | documentalista de Tierra del Fuego | documental (2+), **carolina_estreno** (2+, vínculo ≥ 4), carolina_serie (3+, tanda 2) |
+| Carolina Bahamonde (`carolina`) | documentalista de Tierra del Fuego | documental (2+), **carolina_estreno** (2+, vínculo ≥ 3), carolina_serie (3+, tanda 2) |
 | Valentina Oyarzo (`valentina`), nueva | periodista de un medio digital regional | **nota_medio** (1–2, reputación ≥ 1), **valentina_podcast** (2–3), valentina_critica (3+, tanda 2) |
 | Hugo Ampuero (`hugo`), nuevo | dueño de una tienda de discos usados en Punta Arenas | **hugo_caja** (0–1), **hugo_cierra** (2+, vínculo ≥ 4), hugo_sesion (1+, tanda 2) |
 
@@ -280,15 +284,29 @@ Todas giran en torno a la música; las del trabajo, solo las tres de §4b. Catá
 | Maquetas (0–1) | vecino_ruido | repetible | El vecino golpea la pared: grabar de noche tiene costo. |
 | Escena local (1–2) | nota_medio | reputación ≥ 1 | Valentina te pide una entrevista: el hito "nota en un medio". |
 | Escena local (1–2) | francisca_arreglo | francisca ≥ 3 | Francisca pide un arreglo para el concierto del coro. |
-| Escena local (1–2) | rodrigo_mezcla | rodrigo ≥ 4 | Rodrigo te ofrece mezclar juntos en su estudio. |
+| Escena local (1–2) | rodrigo_mezcla | rodrigo ≥ 3 | Rodrigo te ofrece mezclar juntos en su estudio. |
 | Escena local (1–2) | matias_festival_cerveza | — | La fiesta de la cerveza quiere un set en vivo. |
-| Circuito (2+) | carolina_estreno | carolina ≥ 4 | El documental se estrena en un festival fuera de la región, con música en vivo. |
+| Circuito (2+) | carolina_estreno | carolina ≥ 3 | El documental se estrena en un festival fuera de la región, con música en vivo. |
 | Circuito (2+) | hugo_cierra | hugo ≥ 4 | La tienda cierra; Hugo te ofrece lo que queda. |
 | Circuito (2–3) | valentina_podcast | — | Valentina arma un pódcast de música del sur y te quiere de primer invitado. |
 
-Tandas siguientes (propuesta, no implementadas): 2 cierra los siete arcos y suma situaciones de Media jornada
-(agencia, derechos, enseñar); 3 y 4 llenan Maquetas y Escena local hasta las 12 exclusivas por etapa; 5 agrega
-situaciones de cuerpo y edad (DISENO §24 pendiente).
+**Tanda 2 (diez, hecha 2026-12-06):** los cierres de los siete arcos y tres situaciones propias de Media jornada.
+
+| Etapa | Situación | Condición | Qué pasa |
+|---|---|---|---|
+| Escena local (1+) | hugo_sesion | hugo ≥ 3 | Sesión de escucha en la tienda: sus discos y tus temas. |
+| Circuito (2+) | rodrigo_estudio_cierra | rodrigo ≥ 4 | Rodrigo cierra el estudio: una última semana grabando o sus monitores. |
+| Circuito (2+) | francisca_disco | francisca ≥ 4 | Un EP a medias, firmado por los dos. |
+| Circuito (2+) | matias_jingle | matias ≥ 3 | Una marca de la región quiere un jingle a través de Matías. |
+| Circuito (2+) | ignacio_despedida | ignacio ≥ 4 | Ignacio se va; te ofrece heredar los viernes del bar (fuente). |
+| Media jornada (3+) | carolina_serie | carolina ≥ 4 | Toda la música de una serie: nueve meses pagados por mes (fuente). |
+| Media jornada (3+) | valentina_critica | valentina ≥ 3 | Valentina publica una crítica dura de tu último trabajo. |
+| Media jornada (3+) | agencia_management | contactos ≥ 5 | Una agencia quiere representarte por el veinte por ciento. |
+| Media jornada (3+) | derechos_autor | — | La primera liquidación de derechos; inscribir el catálogo (fuente). |
+| Media jornada (3+) | taller_produccion | — | Un centro cultural te pide un taller de producción (ingreso o fuente). |
+
+Tandas siguientes (propuesta, no implementadas): 3 y 4 llenan Maquetas y Escena local hasta las 12 exclusivas por
+etapa; 5 agrega situaciones de cuerpo y edad (DISENO §24 pendiente).
 
 ### 13d. Escenas y música
 
@@ -336,3 +354,39 @@ Lecturas:
   pero Circuito al 56 % jugando con cuidado ya no es "circuito emergente", es la norma. Las palancas que quedan son
   de la etapa, no del catálogo: pedir 4 de 5 hitos para Circuito, o subir `oyentes_1000` / `ingreso_25`.
 - Decisión del dueño (2026-12-06): **Circuito queda así** (3 de 5 hitos, oficio 5). Se vuelve a mirar con la tanda 2.
+
+### 13f. Implementación y calibración de la tanda 2 (2026-12-06)
+
+Hecho: las diez situaciones de la tabla de §13c (20 en `etapas.json`, 80 opciones, 47 con oficio), tres tests más en
+`test/etapas.test.ts` (arcos completos cuyo cierre pide a la persona en tu red; fuentes de Media jornada), exportado a
+Twine y compilado (318 pasajes; los diez pasajes nuevos se leen desde Twine). Suite: 27 archivos, 387 tests.
+
+Sim pareado contra la tanda 1 (mismas semillas, 500 partidas por política, 40 rondas): **nada se mueve**. Game Over
+entre −1,4 y +2,2 puntos y Circuito entre −2,8 y +1,2, todo dentro del intervalo. Media jornada tampoco cambia: las
+situaciones de esa etapa solo se ven en el 5 a 8 % de las partidas que llegan ahí, y las fuentes nuevas (derechos,
+taller, serie) suben las fuentes por partida de 0,58 a 0,63 en diez_horas, sin tocar la cobertura.
+
+Cuántas veces aparece cada situación nueva (200 partidas, política cuidadosa; diez_horas y cuida_su_gente dan lo mismo
+con 3 puntos de diferencia):
+
+| Situación | Aparece | Situación | Aparece |
+|---|---|---|---|
+| hugo_caja | 75 % | nota_medio | 74 % |
+| matias_festival_cerveza | 78 % | vecino_ruido | 69 % |
+| comentario_lejano | 52 % | valentina_podcast | 43 % |
+| matias_jingle | 44 % | francisca_arreglo | 10 % |
+| rodrigo_mezcla | 10 % | hugo_sesion | 4 % |
+| carolina_estreno | 2 % | derechos_autor / taller / agencia | 3 a 5 % |
+| francisca_disco | 1 % | hugo_cierra, rodrigo_estudio_cierra, ignacio_despedida, carolina_serie, valentina_critica | 0 % |
+
+Lecturas:
+- Con los mínimos originales (4 y 5), **ningún segundo paso ni cierre de arco aparecía**: la gente nueva entra a tu
+  red con vínculo 3, baja si no la ves (olvido) y solo sube si le das tiempo en tu semana. Se bajaron a 3 (segundo
+  paso) y 4 (cierre); los segundos pasos pasaron de 0 a 7–13 %.
+- Los cierres siguen en 0 % **en la simulación**, y es correcto que así sea con estas políticas: ninguna le dedica
+  horas de cuidado a una persona que conoció jugando, así que nadie llega a vínculo 4 con Hugo o Francisca. El arco
+  completo es para quien cuida a su gente nueva; la prueba de `cumpleCondiciones` con vínculo 6 confirma que abre. Lo
+  que falta medir es una política de simulación que cuide a la gente nueva (pendiente del simulador, no del
+  contenido): sin ella, la calibración no ve los cierres.
+- Matías es la excepción (44 %): el perfil de ejemplo ya lo trae en la red con vínculo alto. Los arquetipos de §3
+  parten sin él, así que para ellos matias_jingle también pide haberlo conocido.
