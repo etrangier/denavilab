@@ -119,9 +119,6 @@ html, body, #story { background: var(--fondo); color: var(--texto); font-family:
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
 #story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 27em; box-sizing: border-box; }
 @media (max-width: 560px) { #story { padding-left: 3.4em; } }
-#ui-bar { background: var(--fondo); border-right: 1px solid var(--borde); }
-#ui-bar a, #ui-bar button { color: var(--suave); }
-#ui-bar.stowed ~ #story, #ui-bar ~ #story { margin-left: auto; }
 a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
 a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
 h1 { font-family: var(--pixel); font-weight: 700; font-size: 2.1em; margin: 0 0 .3em; }
@@ -132,6 +129,8 @@ input:focus, select:focus { outline: none; border-bottom-color: var(--enlace); }
 button.sc, .boton { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .35em 1em; font: inherit; cursor: pointer; }
 button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
 .nota { color: var(--suave); font-size: .85em; }
+.botones button { margin: .4em .6em .4em 0; }
+#ui-bar, #ui-bar-toggle { display: none; }
 
 /* Portada: pantalla de entrada (decisión del dueño, dic. 2026): la ilustración unos segundos con el título encima,
    y pasa sola a Inicio; un clic la salta. El título en Pixelify, inclinado apenas, como letra a mano pixelada. */
@@ -34664,8 +34663,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 
   try { Config.saves.maxAutoSaves = 1; } catch (e) { /* SugarCube más viejo */ }
   Config.history.maxStates = 8;
-  Config.ui.stowBarInitially = true;
   Config.passages.nobr = false;
+  /* Sin la barra lateral de SugarCube (decisión del dueño, dic. 2026): guardar, cargar y reiniciar viven en el
+     menú «Partida» de la pantalla de ronda. Y los textos del diálogo de guardado en español. */
+  try { UIBar.destroy(); } catch (e) { /* ya no estaba */ }
+  Object.assign(l10nStrings, {
+    textIdentity: 'juego', textAbort: 'Cancelar', textAborting: 'Cancelando', textCancel: 'Cancelar', textClear: 'Borrar',
+    textClose: 'Cerrar', textDelete: 'Borrar', textExport: 'Exportar', textImport: 'Importar', textLoad: 'Cargar',
+    textOk: 'Aceptar', textSave: 'Guardar', textTurn: 'Trimestre',
+    savesTitle: 'Partida', savesHeaderBrowser: 'En este navegador', savesHeaderDisk: 'En un archivo',
+    savesLabelBrowserClear: 'Borrar todas las partidas del navegador', savesLabelBrowserExport: 'Exportar las partidas del navegador a un archivo',
+    savesLabelBrowserImport: 'Importar partidas desde un archivo', savesLabelDiskSave: 'Guardar en un archivo', savesLabelDiskLoad: 'Cargar desde un archivo',
+    savesTextBrowserAuto: 'Automática', savesTextBrowserSlot: 'Partida', savesTextNoDate: 'fecha desconocida',
+    restartTitle: 'Reiniciar', restartMesgPrompt: 'Se pierde lo que no hayas guardado. ¿Seguro que quieres empezar de nuevo?',
+    autoloadTitle: 'Partida guardada', autoloadMesgPrompt: 'Hay una partida guardada automáticamente. ¿La sigues o vas al inicio?',
+    autoloadTextOk: 'Seguir la partida', autoloadTextCancel: 'Ir al inicio',
+    warningNoWebStorage: 'Este navegador no deja guardar datos, así que el juego corre limitado: puede que guardar y cargar no funcionen.'
+  });
 
   /* ── Lectura de pasajes ─────────────────────────────────────────── */
   function partir(texto) {
@@ -34936,7 +34950,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); });
     if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); });
     if (State.variables.denavilab) item('Maquetas', function () { dialogo('Maquetas de DenaviLab', function (d) { pintarMaquetas(d, v); }); });
-    item('Partida', function () { UI.saves(); });
+    item('Partida', function () {
+      dialogo('Partida', function (d) {
+        d.appendChild(el('p', 'nota', 'La partida se guarda sola en este navegador después de cada decisión. Aquí puedes guardarla en una casilla o en un archivo, cargar otra, o empezar de nuevo.'));
+        var fila = el('p', 'botones');
+        var b1 = el('button', 'sc', 'Guardar o cargar partida'); b1.addEventListener('click', function () { Dialog.close(); UI.saves(); }); fila.appendChild(b1);
+        var b2 = el('button', 'sc', 'Reiniciar'); b2.addEventListener('click', function () { Dialog.close(); UI.restart(); }); fila.appendChild(b2);
+        d.appendChild(fila);
+      });
+    });
     item('Créditos', function () { Engine.play('Créditos'); });
     out.appendChild(m);
   }
@@ -35856,7 +35878,7 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 &lt;&lt;denavi &quot;inicio&quot;&gt;&gt;
 &lt;/div&gt;&lt;/div&gt;
 
-&lt;span class=&quot;nota&quot;&gt;Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] · [[Lugares]] */ los pasajes ''Situaciones'', ''Escenas'' y ''Lugares'' (abiertos solo en el editor). Guardar y cargar: menú de la izquierda. [[Créditos y licencias|Créditos]]&lt;/span&gt;</tw-passagedata><tw-passagedata pid="75" name="Créditos" tags="" position="400,1450" size="100,100">!!Créditos y licencias
+&lt;span class=&quot;nota&quot;&gt;Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] · [[Lugares]] */ los pasajes ''Situaciones'', ''Escenas'' y ''Lugares'' (abiertos solo en el editor). Guardar, cargar y reiniciar: menú «Partida» durante la partida. [[Créditos y licencias|Créditos]]&lt;/span&gt;</tw-passagedata><tw-passagedata pid="75" name="Créditos" tags="" position="400,1450" size="100,100">!!Créditos y licencias
 ''Denavi: Life'' es un prototipo en desarrollo (diciembre 2026). Escrito y programado por Rolando Chaparro Gehren; música original de Rolando Chaparro Gehren. Diseño, textos, arte («Noche austral») y motor: el mismo autor. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
 
 * Motor de historia: [[SugarCube 2.37.3|https://www.motoslave.net/sugarcube/2/]] © Thomas Michael Edwards, licencia BSD-2-Clause.

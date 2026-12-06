@@ -31,7 +31,7 @@ partida parte sin canciones publicadas, sin oyentes y sin hitos logrados (`desde
 Una partida guardada con otra versión del juego (por ejemplo, con otro catálogo de situaciones) ya no se puede rehacer
 igual: el puente lo detecta, avisa y manda al inicio.
 
-Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar y cargar partidas: menú de la izquierda de SugarCube;
+Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar, cargar y reiniciar: menú «Partida» de la pantalla de ronda (la barra lateral de SugarCube va quitada con `UIBar.destroy()` y sus textos están en español vía `l10nStrings`);
 lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
 
 ## Flujo de edición en la app de Twine
@@ -76,8 +76,8 @@ Diagramación como la referencia de Nanopesos (`reports/Referencia Nanopesos.md`
 centrada, la ilustración grande arriba y el texto debajo. Solo la escena, una cabecera (trimestre y fecha, puntaje, etapa con hitos logrados y año de diez), el relato (quién
 habla, qué pasa) y las opciones con su probabilidad. Todo lo demás vive en el menú: **Estado** (las ocho variables,
 plata, horas, oyentes, caja de discos, pendientes), **Mi semana** (el plan), **Opciones en detalle** (costos, horas,
-modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar
-y cargar) y **Créditos**. El puntaje es provisional: la suma de las ocho variables (0 a 80); el motor no define uno.
+modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar,
+cargar y reiniciar; sin barra lateral) y **Créditos**. El puntaje es provisional: la suma de las ocho variables (0 a 80); el motor no define uno.
 
 ## Estado del prototipo (dic. 2026)
 Las primeras escenas se juegan de corrido: inicio → ronda (ilustración, título y una línea de relato, cabecera, quién
