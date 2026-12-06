@@ -1,8 +1,10 @@
 """Retratos para el cuadro de diálogo: las caras dibujadas por el dueño (arte/retratos/fuente/caras-*.png), recortadas y
-adaptadas a píxel para que convivan con la escena isométrica: 48x48, paleta reducida, contorno oscuro y fondo transparente.
+adaptadas a píxel para que convivan con la escena isométrica: 48x48, colores planos (moda por bloque), líneas oscuras
+solo donde el dibujo las tiene, contorno y fondo transparente.
 Salida: arte/retratos/<nombre>.png (48x48) y arte/retratos/hoja.png para revisar.
 Uso: python3 retratos.py
 """
+from collections import Counter
 from PIL import Image, ImageDraw, ImageFilter
 from iso import AQUI, LINEA
 
@@ -26,26 +28,69 @@ RETRATOS = {
 }
 
 
-def adaptar(im):
+def adaptar(im, umbral_linea=0.5):
+    """Cada píxel de salida resume un bloque 3x3 de la fuente: línea (LINEA) si al menos la mitad del bloque es oscuro,
+    si no el color más común del bloque (colores planos, sin el ruido que dejaba el LANCZOS + cuantización). Después se
+    quitan los píxeles de color sin ningún vecino igual y las líneas sueltas, y se dibuja el contorno de la silueta.
+    Referencia: retratos de diálogo 48x48 clásicos (plantilla de Charles Gabriel en OpenGameArt): áreas planas, contorno
+    de un píxel, ojos grandes con blanco visible."""
     im = im.convert('RGBA')
     # el blanco del fondo pasa a transparente (solo el conectado a los bordes, para no perder los blancos de los ojos)
-    fondo = Image.new('L', im.size, 0)
-    ImageDraw.floodfill(im, (0, 0), (0, 0, 0, 0), thresh=40)
-    ImageDraw.floodfill(im, (im.width - 1, 0), (0, 0, 0, 0), thresh=40)
-    ImageDraw.floodfill(im, (0, im.height - 1), (0, 0, 0, 0), thresh=40)
-    ImageDraw.floodfill(im, (im.width - 1, im.height - 1), (0, 0, 0, 0), thresh=40)
-    chica = im.resize((LADO, LADO), Image.LANCZOS)
-    # paleta reducida sobre un fondo neutro y luego de vuelta el alfa
-    alfa = chica.split()[3].point(lambda a: 255 if a > 96 else 0)
-    plano = Image.new('RGB', chica.size, (120, 120, 120)); plano.paste(chica, mask=alfa)
-    pal = plano.quantize(colors=20, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
-    salida = Image.new('RGBA', chica.size, (0, 0, 0, 0)); salida.paste(pal, mask=alfa)
-    # contorno de un píxel alrededor de la silueta
-    borde = alfa.filter(ImageFilter.MaxFilter(3))
-    px, pa, pb = salida.load(), alfa.load(), borde.load()
+    for esquina in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
+        ImageDraw.floodfill(im, esquina, (0, 0, 0, 0), thresh=40)
+    g = im.resize((LADO * 3, LADO * 3), Image.NEAREST)
+    alfa_g = g.split()[3]
+    plano = Image.new('RGB', g.size, (120, 120, 120)); plano.paste(g, mask=alfa_g)
+    plano = plano.quantize(colors=24, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+    pp, pa = plano.load(), alfa_g.load()
+    salida = Image.new('RGBA', (LADO, LADO), (0, 0, 0, 0)); px = salida.load()
+    es_linea = [[False] * LADO for _ in range(LADO)]
     for y in range(LADO):
         for x in range(LADO):
-            if pb[x, y] and not pa[x, y]:
+            opacos, oscuros = [], 0
+            for dy in range(3):
+                for dx in range(3):
+                    if pa[x * 3 + dx, y * 3 + dy] > 96:
+                        c = pp[x * 3 + dx, y * 3 + dy]; opacos.append(c)
+                        if sum(c) < 150: oscuros += 1
+            if len(opacos) < 4:
+                continue
+            if oscuros / len(opacos) >= umbral_linea:
+                px[x, y] = (*LINEA, 255); es_linea[y][x] = True
+            else:
+                claros = [c for c in opacos if sum(c) >= 150] or opacos
+                px[x, y] = (*Counter(claros).most_common(1)[0][0], 255)
+
+    def vecinos(x, y, diag=False):
+        pasos = [(1, 0), (-1, 0), (0, 1), (0, -1)] + ([(1, 1), (-1, -1), (1, -1), (-1, 1)] if diag else [])
+        return [(x + dx, y + dy) for dx, dy in pasos if 0 <= x + dx < LADO and 0 <= y + dy < LADO]
+
+    # píxel de color sin ningún vecino de su color -> el color más común de los vecinos de color (dos pasadas)
+    for _ in range(2):
+        cambios = []
+        for y in range(LADO):
+            for x in range(LADO):
+                if px[x, y][3] == 0 or es_linea[y][x]:
+                    continue
+                vec = [px[X, Y][:3] for X, Y in vecinos(x, y) if px[X, Y][3] and not es_linea[Y][X]]
+                if vec and px[x, y][:3] not in vec:
+                    cambios.append((x, y, Counter(vec).most_common(1)[0][0]))
+        for x, y, c in cambios:
+            px[x, y] = (*c, 255)
+    # línea suelta (sin otra línea alrededor) -> color vecino
+    for y in range(LADO):
+        for x in range(LADO):
+            if es_linea[y][x] and not any(es_linea[Y][X] for X, Y in vecinos(x, y, diag=True)):
+                vec = [px[X, Y][:3] for X, Y in vecinos(x, y) if px[X, Y][3]]
+                if vec:
+                    px[x, y] = (*Counter(vec).most_common(1)[0][0], 255)
+    # contorno de un píxel alrededor de la silueta
+    alfa = salida.split()[3]
+    borde = alfa.filter(ImageFilter.MaxFilter(3))
+    pa2, pb = alfa.load(), borde.load()
+    for y in range(LADO):
+        for x in range(LADO):
+            if pb[x, y] and not pa2[x, y]:
                 px[x, y] = (*LINEA, 255)
     return salida
 

@@ -196,7 +196,14 @@ procedimental (`pulir_pelo`): luz en los bordes de arriba y la izquierda, sombra
 chasquilla sobre la frente. `persona('<nombre>')` en iso.py los carga desde `sprite/<nombre>-001.png` y `-002.png`.
 Hojas de control: `vinetas/personajes-hoja.png` y `vinetas/personajes-comparacion.png` (referencia arriba, sprite abajo).
 
-`arte/bocetos/retratos.py` adapta las mismas caras a 48×48 (paleta reducida, contorno, fondo transparente) para el
+`arte/bocetos/retratos.py` adapta las mismas caras a 48×48 para el cuadro de diálogo. Afinado de caras (dic. 2026): cada
+píxel resume un bloque 3×3 del dibujo fuente con el color más común (áreas planas), es línea solo si al menos la mitad del
+bloque es oscuro, y después se quitan los píxeles de color sin vecino igual y las líneas sueltas; antes se reducía con
+LANCZOS y se cuantizaba, y un tercio de los píxeles quedaban aislados (retratos «sucios», la cara de Schair gris).
+Referencia: retratos de diálogo 48×48 clásicos (plantilla de Charles Gabriel en OpenGameArt; «Pixel Faces» de akoro):
+áreas planas, contorno de un píxel, ojos grandes con el blanco visible. En los sprites solo se movió la mejilla un píxel
+hacia adentro (bajo el ojo, no pegada al contorno). Comparación en `arte/previsualizacion/caras-antes-despues.png`.
+El retrato va con contorno y fondo transparente para el
 cuadro de diálogo bajo la escena (`arte/retratos/<nombre>.png`); `arte/retratos.json` dice qué persona de las situaciones
 usa cada retrato (propuesta, la confirma el dueño) y `npm run twine:exportar` lo lleva al pasaje «Retratos». Hay retrato
 de alex y cuatro de schair (`schair`, `schair-habla`, `schair-molesto`, `schair-triste`, las cuatro expresiones del dibujo

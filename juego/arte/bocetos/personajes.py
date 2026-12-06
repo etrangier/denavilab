@@ -41,7 +41,7 @@ def cabeza_calva(px, iris, cerrado, piel=PIEL, ceja=(90, 60, 40), masculino=Fals
     parpado = (*RUBOR, 255)
     px[16, 13] = parpado                                                # la nariz, un punto
     if not masculino:
-        for x in (10, 21):                                              # mejillas rosadas
+        for x in (11, 20):                                              # mejillas rosadas, bajo el ojo (no en el borde)
             px[x, 13] = (*MEJILLA, 255)
     px[15, 15] = px[16, 15] = (*BOCA, 255)                              # boca chica, dos píxeles
     for x in (11, 12, 13): px[x, 7] = (*ceja, 255)                      # cejas finas del color del pelo
