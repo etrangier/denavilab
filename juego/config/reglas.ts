@@ -668,6 +668,23 @@ export const zReglas = z.object({
     // La tarea real hecha suma estas horas de práctica, con método.
     horasTarea: z.number().default(4),
   }).prefault({}),
+  // ── Sampledelia (DISENO_SAMPLEDELIA.md) ───────────────────────────────────
+  sampledelia: z.object({
+    // Una joya (disco raro, cassette familiar) suma esto a la energía de la semilla; lo prestado por tu gente, esto otro.
+    energiaJoya: z.number().int().default(3),
+    energiaPrestado: z.number().int().default(2),
+    // Cada captura de campo sube la afinidad con sus estilos (ambient, experimental).
+    afinidadCaptura: z.number().default(0.3),
+    // Una canción que mezcla mundos (disco + captura, o sample + instrumento) pasa mejor la experimentación.
+    mezclaProb: z.number().int().default(5),
+    // El reclamo por un sample comercial: probabilidad al publicar = base + porEtapa × etapa; se resuelve `rondas` después.
+    reclamo: z.object({
+      base: z.number().int().default(5), porEtapa: z.number().int().default(8), rondas: z.number().int().default(2),
+      // Bajar la canción pierde esta parte de los oyentes; negociar cuesta pesos; reemplazar el sample cuesta horas.
+      bajarOyentes: z.number().default(0.1), negociarPesos: z.number().int().default(60000), negociarProb: z.number().int().default(50),
+      reemplazarHoras: z.number().int().default(12), reemplazarProb: z.number().int().default(70),
+    }).prefault({}),
+  }).prefault({}),
   // ── Tus gustos desde DenaviLab (DISENO_GUSTOS.md) ─────────────────────────
   gustos: z.object({
     // Cada maqueta nueva sube la afinidad de su género, como media canción terminada.

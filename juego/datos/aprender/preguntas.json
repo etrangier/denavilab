@@ -907,6 +907,104 @@
    ],
    "correcta": 1,
    "explica": "Un pico en la frecuencia de corte: el \"chillido\" del acid al moverla."
+  },
+  {
+   "id": "smp_uno",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Cortaste un loop de un disco, pero al repetirlo tropieza. ¿Dónde suele estar el problema?",
+   "opciones": [
+    "En el volumen del sample",
+    "En que el corte no empieza en el uno del compás",
+    "En la afinación del disco",
+    "En el tipo de pad que usas"
+   ],
+   "correcta": 1,
+   "explica": "El uno es el primer tiempo del compás. Si el corte empieza un poco antes o después, cada repetición acumula ese desfase y el loop tropieza. Busca el golpe de bombo más fuerte y corta justo ahí."
+  },
+  {
+   "id": "smp_8",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Cortas un compás de 4/4 en 8 trozos iguales. ¿Qué dura cada trozo?",
+   "opciones": [
+    "Una negra",
+    "Una corchea",
+    "Una semicorchea",
+    "Un compás"
+   ],
+   "correcta": 1,
+   "explica": "Un compás de 4/4 tiene 4 negras; en 8 trozos iguales cada uno dura una corchea (media negra). En 16 trozos serían semicorcheas: el corte típico de los pads."
+  },
+  {
+   "id": "smp_transientes",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "¿Qué gana cortar un sample por transientes (donde empieza cada golpe) en vez de en trozos iguales?",
+   "opciones": [
+    "Trozos más cortos",
+    "Que cada pad dispare un golpe completo, sin colas de otro",
+    "Más volumen",
+    "Que el sample quede afinado"
+   ],
+   "correcta": 1,
+   "explica": "Cortar en los transientes deja cada golpe entero en su pad: el bombo, la caja, el acorde. Con trozos iguales un pad puede empezar a mitad de un sonido. Los samplers detectan transientes; después se ajusta a mano."
+  },
+  {
+   "id": "smp_afinar",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "El disco está en Do y tu tema en Re. ¿Cuántos semitonos subes el sample?",
+   "opciones": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "correcta": 1,
+   "explica": "De Do a Re hay un tono, es decir 2 semitonos (Do–Do♯–Re). Al subir el tono sin corregir el tiempo, el sample también se acelera y se acorta: por eso a veces conviene bajar 10 semitonos en vez de subir 2, si el sampler lo permite."
+  },
+  {
+   "id": "smp_tempo",
+   "tema": "sampleo",
+   "nivel": 2,
+   "pregunta": "Subes un sample 12 semitonos (una octava) en un sampler clásico sin corrección de tiempo. ¿Qué pasa con su duración?",
+   "opciones": [
+    "Queda igual",
+    "Dura la mitad",
+    "Dura el doble",
+    "Depende de la tonalidad"
+   ],
+   "correcta": 1,
+   "explica": "Sin corrección, afinar es cambiar la velocidad de lectura: una octava arriba es el doble de velocidad, así que dura la mitad. Ese efecto es parte del sonido del sampleo de los noventa."
+  },
+  {
+   "id": "smp_reordenar",
+   "tema": "sampleo",
+   "nivel": 1,
+   "pregunta": "Tienes 4 trozos de un sample que tocados en orden suenan Do–Mi–Sol–Do. ¿Cuál es la forma más barata de sacar una frase nueva?",
+   "opciones": [
+    "Comprar otro disco",
+    "Tocar los mismos trozos en otro orden y con otros silencios",
+    "Subir el volumen del tercero",
+    "Grabar el sample de nuevo"
+   ],
+   "correcta": 1,
+   "explica": "Reordenar y dejar silencios ya es componer: Sol–Do–Mi–Do, o Do–(silencio)–Mi–Sol, es otra frase con el mismo material. La idea viene del chopeo clásico de hip hop: el disco es la paleta, el orden es tuyo."
+  },
+  {
+   "id": "smp_capas",
+   "tema": "sampleo",
+   "nivel": 3,
+   "pregunta": "Pones un sample de vinilo con ruido debajo de una captura limpia de la costanera. ¿Qué cuidas primero para que convivan?",
+   "opciones": [
+    "Que el ruido del vinilo tape la captura",
+    "Las frecuencias que comparten, recortando graves al vinilo o agudos al viento",
+    "Que ambos estén al mismo volumen",
+    "Que las dos capas estén en Do"
+   ],
+   "correcta": 1,
+   "explica": "Dos capas pelean donde comparten frecuencias. El viento llena los graves y los medios; el vinilo suma ruido en agudos. Un recorte suave a cada una deja espacio sin perder el carácter de ninguna."
   }
  ]
 }

@@ -938,5 +938,21 @@
       "usosCuerda": 0,
       "apoyoCadaRondas": 4
     }
+  },
+  "sampledelia": {
+    "energiaJoya": 3,
+    "energiaPrestado": 2,
+    "afinidadCaptura": 0.3,
+    "mezclaProb": 5,
+    "reclamo": {
+      "base": 5,
+      "porEtapa": 8,
+      "rondas": 2,
+      "bajarOyentes": 0.1,
+      "negociarPesos": 60000,
+      "negociarProb": 50,
+      "reemplazarHoras": 12,
+      "reemplazarProb": 70
+    }
   }
 }

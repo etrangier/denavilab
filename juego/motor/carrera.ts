@@ -2,6 +2,7 @@
 // ingreso que se repiten, resultados diferidos, el Fondo con su convenio y la playlist.
 import type { Reglas } from '../config/reglas.ts';
 import { energiaPorPublicar, sacarPublicadas } from './crear.ts';
+import { reclamoAlPublicar } from './sampledelia.ts';
 import { d100 } from './azar.ts';
 import { inicioDeRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
@@ -75,6 +76,9 @@ export function publicar(b: Estado, r: Reglas): number {
   // R59: si haces canciones para el algoritmo, llegan a más gente.
   const algoritmo = b.plan.para === 'algoritmo' ? r.crear.para.algoritmoOyentes : 1;
   const nuevos = Math.round(factor * algoritmo * oyentesPorCancion(b, r) * c.multiplicador);
+  // Las canciones con registro que salen ahora (las sin registro, de opciones, se publican primero y no tienen sample).
+  const publicadas = b.crear.porPublicar.slice(0, n);
+  reclamoAlPublicar(b, publicadas, r);
   sacarPublicadas(b, n);
   b.cantidades.cancionesTerminadas -= n;
   b.cantidades.cancionesPublicadas += n;

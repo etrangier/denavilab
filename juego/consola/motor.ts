@@ -239,6 +239,20 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   const ppal = estiloPrincipal(e.direccion)?.nombre ?? '';
   const prod = await preguntar('Estilo en que produces (uno nuevo entra a explorar)', p.estiloProduccion ?? ppal);
   if (prod && prod !== ppal) p.estiloProduccion = prod; else delete p.estiloProduccion;
+  // Sampledelia (DISENO_SAMPLEDELIA.md): salir a buscar discos y grabar afuera.
+  const lugares = m.lugares ?? [];
+  const buscar = lugares.filter((l) => l.tipo === 'buscar');
+  const grabar = lugares.filter((l) => l.tipo === 'grabar');
+  if (buscar.length) {
+    console.log(`  Buscar discos: ${buscar.map((l) => `${l.id} (${l.horas} h${l.pesos ? `, $${l.pesos.toLocaleString('es-CL')}` : ''})`).join(', ')}`);
+    const b = (await preguntar('  ¿Sales a buscar sonidos este trimestre? (id o Enter = no)', p.buscar ?? '')).trim();
+    if (b && buscar.some((l) => l.id === b)) p.buscar = b; else delete p.buscar;
+  }
+  if (grabar.length) {
+    console.log(`  Grabar afuera: ${grabar.map((l) => `${l.id} (${l.horas} h)`).join(', ')}`);
+    const g = (await preguntar('  ¿Grabas afuera este trimestre? (id o Enter = no)', p.grabar ?? '')).trim();
+    if (g && grabar.some((l) => l.id === g)) p.grabar = g; else delete p.grabar;
+  }
   if (e.equipo.tengo.length > 1) {
     // Tener no es usar (DISENO_SETUP.md §2b): con uno solo lo dominas rápido; con todos, más capacidades.
     console.log(`  Tu equipo: ${e.equipo.tengo.map((x) => `${x.id} = ${x.apodo}${x.averiado ? ' (averiado)' : ''}`).join(', ')}`);
@@ -340,6 +354,13 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
   const rasgo = rasgoCreativo(e, r);
   console.log(`Vasija   ${c.vasija.length === 1 ? '1 idea' : `${c.vasija.length} ideas`}` + (mejores.length ? ` · las más fuertes: ${mejores.map((s) => `${s.origen} (${s.estilo}, ${s.energia})`).join('; ')}` : '') +
     ` · Cuaderno de Rubin ${areasRecorridas(e)}/78` + (rasgo ? ` · eres ${rasgo}` : '') + ' (b = biblioteca y cuaderno)');
+  const sd = e.sampledelia;
+  if (sd.caja.length || sd.capturas) {
+    const sinUsar = sd.caja.filter((d) => !d.usado);
+    console.log(`Caja     ${sd.caja.length === 1 ? '1 disco' : `${sd.caja.length} discos`} (${sinUsar.length} sin usar${sinUsar.some((d) => d.comercial) ? ', algunos comerciales' : ''})` +
+      ` · ${sd.capturas === 1 ? '1 captura' : `${sd.capturas} capturas`} de campo` +
+      (sinUsar.length ? ` · ${sinUsar.slice(0, 3).map((d) => `${d.nombre}${d.prestado ? ', prestado' : ''}`).join('; ')}` : ''));
+  }
   const rs = c.resistencia;
   if (rs.ultima) {
     console.log(`Equipo   usas ${enUso(e).map((x) => `${x.apodo} (${dec(e.equipo.dominio[x.id] ?? 0)})`).join(', ') || 'nada'} de ${e.equipo.tengo.length}` +
@@ -472,7 +493,7 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
   s.opciones.forEach((o, i) => {
     const p = probabilidadMostrada(e, o, 0, m);
     const mods = modificadoresDe(e, o, 0, m).map((x) => `${x.valor > 0 ? '+' : ''}${x.valor} ${x.causa}`).join('; ');
-    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : o.origen === 'cuidado' ? ' [tu gente]' : o.origen === 'convocatoria' ? ' [convocatoria]' : '';
+    const etiqueta = o.origen === 'recuperacion' ? ' [recuperación]' : o.origen === 'apoyo' ? ' [recurso de apoyo]' : o.origen === 'convenio' ? ' [convenio del Fondo]' : o.origen === 'cuidado' ? ' [tu gente]' : o.origen === 'convocatoria' ? ' [convocatoria]' : o.origen === 'sampledelia' ? ' [reclamo por un sample]' : '';
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
     const pesos = costoEnPesos(e, o, m.reglas);

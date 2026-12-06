@@ -115,6 +115,30 @@
    "habilidad": "produccion",
    "texto": "Graba una toma de {cuerdas} o de voz con {grabar}, sin corregir nada, y úsala tal cual en un loop.",
    "pide": "grabar"
+  },
+  {
+   "id": "chop_uno",
+   "habilidad": "produccion",
+   "texto": "Toma un loop de cualquier disco o grabación, encuentra el uno a oído y córtalo en {samplear} para que repita sin tropezar.",
+   "pide": "samplear"
+  },
+  {
+   "id": "chop_16",
+   "habilidad": "produccion",
+   "texto": "Corta un compás en 16 trozos en {samplear} y toca los pads en otro orden hasta que salga una frase que te guste.",
+   "pide": "samplear"
+  },
+  {
+   "id": "chop_afinar",
+   "habilidad": "produccion",
+   "texto": "Afina un sample que esté en Do para que calce con un tema en Re, y anota qué le pasó al tempo.",
+   "pide": "samplear"
+  },
+  {
+   "id": "captura",
+   "habilidad": "produccion",
+   "texto": "Graba 2 minutos afuera (viento, micro, lluvia) y usa un trozo como capa debajo de un beat en {samplear}.",
+   "pide": "samplear"
   }
  ]
 }

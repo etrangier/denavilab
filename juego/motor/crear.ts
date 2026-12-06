@@ -10,6 +10,7 @@ import { nivelDe } from './horas.ts';
 import { conTuEquipo, tienes } from './equipo.ts';
 import type { AreaRubin, Carta } from '../datos/esquema.ts';
 import type { Cancion, Crear, Estado, FaseCancion, OpcionPreparada, Semilla } from './tipos.ts';
+import { usarDisco } from './sampledelia.ts';
 
 export const NOMBRE_FASE: Record<FaseCancion, string> = {
   experimentacion: 'experimentación', construccion: 'construcción', finalizacion: 'finalización',
@@ -88,17 +89,24 @@ function nombreNuevo(b: Estado): string {
 export function empezarCancion(b: Estado, r: Reglas): Cancion {
   const v = b.crear.vasija;
   let s: Semilla | undefined;
+  let otra: Semilla | undefined;
   if (v.length) {
     const i = v.reduce((m, x, k, xs) => (x.energia > xs[m]!.energia ? k : m), 0);
     s = v.splice(i, 1)[0];
+    // La mezcla de mundos (DISENO_SAMPLEDELIA.md §4): un sample con otra fuente, o con algo tuyo.
+    const fuente = (x: Semilla) => x.fuente ?? 'propia';
+    const j = v.findIndex((x) => fuente(x) !== fuente(s!) && (x.fuente || s!.fuente));
+    if (j >= 0) otra = v.splice(j, 1)[0];
   }
   const can: Cancion = {
     id: b.crear.siguienteId++, nombre: nombreNuevo(b), estilo: s?.estilo ?? estiloPorDefecto(b),
     energia: s?.energia ?? r.crear.energiaSinSemilla, fase: 'experimentacion', horas: 0, atascada: 0,
     desde: b.ronda, ultima: b.ronda, origen: s?.origen ?? 'lo que tenías a mano',
+    ...(otra ? { mezcla: true } : {}), ...(s?.riesgo || otra?.riesgo ? { riesgo: true } : {}),
   };
+  for (const x of [s, otra]) if (x?.fuente === 'disco' || x?.fuente === 'prestado') usarDisco(b, x.id);
   b.crear.canciones.push(can);
-  b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'empezada', texto: `Empezaste «${can.nombre}» (${can.estilo}), a partir de ${can.origen}.` });
+  b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'empezada', texto: `Empezaste «${can.nombre}» (${can.estilo}), a partir de ${can.origen}${otra ? ` y ${otra.origen}` : ''}.` });
   tocarArea(b, 28);
   return can;
 }
@@ -140,7 +148,7 @@ function avanzarFase(b: Estado, can: Cancion, r: Reglas): boolean {
   const c = r.crear;
   if (can.fase === 'experimentacion') {
     tocarArea(b, 29);
-    const prob = acotar(c.experimentar.base + (can.energia - 5) * c.experimentar.porEnergia, 0, 100);
+    const prob = acotar(c.experimentar.base + (can.energia - 5) * c.experimentar.porEnergia + (can.mezcla ? r.sampledelia.mezclaProb : 0), 0, 100);
     const t = d100En(b, 'crear');
     b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `experimentar con «${can.nombre}» (${prob}%)`, elegido: String(t) });
     if (t <= prob) {
@@ -170,7 +178,7 @@ function avanzarFase(b: Estado, can: Cancion, r: Reglas): boolean {
   if (b.plan.para) tocarArea(b, b.plan.para === 'ti' ? 47 : 59);
   const energia = acotar(Math.round(can.energia + oficio + para + (dadoEn(b, 'crear', 5) - 3)), 1, 10);
   b.crear.canciones = b.crear.canciones.filter((x) => x !== can);
-  const t = { nombre: can.nombre, estilo: can.estilo, energia, ronda: b.ronda };
+  const t = { nombre: can.nombre, estilo: can.estilo, energia, ronda: b.ronda, ...(can.riesgo ? { riesgo: true } : {}) };
   b.crear.terminadas.push(t);
   b.crear.porPublicar.push(t);
   b.cantidades.cancionesTerminadas += 1;

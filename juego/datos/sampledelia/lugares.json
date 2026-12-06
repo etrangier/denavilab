@@ -1,0 +1,100 @@
+{
+ "_nota": "Sampledelia (DISENO_SAMPLEDELIA.md §3): dónde buscar discos y dónde grabar afuera. Todo ficticio e inspirado en Magallanes; pesos y horas son valores de juego sin_verificar. Las horas son del trimestre (incluyen el viaje).",
+ "lugares": [
+  {
+   "id": "tienda_vinilos",
+   "tipo": "buscar",
+   "nombre": "una tienda de vinilos en Punta Arenas",
+   "texto": "Cruzas en el ferry y te pasas la tarde revisando cajas: folclor, bandas sonoras, discos de radio que nadie quiso.",
+   "horas": 10,
+   "pesos": 15000,
+   "discos": 2,
+   "comercial": true,
+   "joya": 10,
+   "estilos": ["Folclor", "Bandas sonoras", "Cumbia", "Música docta"]
+  },
+  {
+   "id": "feria",
+   "tipo": "buscar",
+   "nombre": "la feria del domingo",
+   "texto": "Entre ropa usada y herramientas, una caja de discos rayados a mil pesos. El vendedor te deja escuchar con el oído pegado a la funda.",
+   "horas": 5,
+   "pesos": 4000,
+   "discos": 2,
+   "comercial": true,
+   "joya": 15,
+   "estilos": ["Cumbia", "Folclor", "Bolero", "Rock chileno"]
+  },
+  {
+   "id": "caja_regalada",
+   "tipo": "buscar",
+   "nombre": "una caja que te regalaron",
+   "texto": "Alguien limpió la bodega y te dejó una caja: cassettes de radio, un disco de iglesia, grabaciones caseras sin etiqueta.",
+   "horas": 2,
+   "pesos": 0,
+   "discos": 3,
+   "comercial": false,
+   "joya": 10,
+   "estilos": ["Grabaciones caseras", "Música de iglesia", "Radio local", "Folclor"]
+  },
+  {
+   "id": "tu_gente",
+   "tipo": "buscar",
+   "nombre": "los discos de tu gente",
+   "texto": "Le pides a alguien cercano los discos o cassettes de su familia. Te los presta con una historia por cada uno.",
+   "horas": 3,
+   "pesos": 0,
+   "discos": 1,
+   "comercial": false,
+   "joya": 25,
+   "prestado": true,
+   "estilos": ["Folclor", "Bolero", "Grabaciones caseras"]
+  },
+  {
+   "id": "costanera",
+   "tipo": "grabar",
+   "nombre": "la costanera con viento",
+   "texto": "El viento tapa todo y a la vez lo ordena: gaviotas, un motor lejos, tu propia respiración en el micrófono.",
+   "horas": 3,
+   "pesos": 0,
+   "estilos": ["Ambient", "Experimental"]
+  },
+  {
+   "id": "ferry",
+   "tipo": "grabar",
+   "nombre": "el ferry",
+   "texto": "Motor grave, cadenas, la radio del puente. Veinte minutos de cruce que suenan a una canción entera.",
+   "horas": 3,
+   "pesos": 0,
+   "estilos": ["Ambient", "Experimental"]
+  },
+  {
+   "id": "micro",
+   "tipo": "grabar",
+   "nombre": "la micro",
+   "texto": "Frenos, monedas, la cumbia del chofer y un timbre que suena en Si. Grabas disimulando con el celular.",
+   "horas": 2,
+   "pesos": 0,
+   "estilos": ["Cumbia", "Experimental"]
+  },
+  {
+   "id": "lluvia_zinc",
+   "tipo": "grabar",
+   "nombre": "la lluvia en el techo de zinc",
+   "texto": "Dejas el micrófono en la ventana y te acuestas a escuchar. A la media hora cambia el ritmo.",
+   "horas": 2,
+   "pesos": 0,
+   "estilos": ["Ambient"]
+  },
+  {
+   "id": "conversacion",
+   "tipo": "grabar",
+   "nombre": "una conversación, con permiso",
+   "texto": "Le pides a alguien que te cuente algo mientras grabas. Las pausas valen más que las palabras.",
+   "horas": 3,
+   "pesos": 0,
+   "prestado": true,
+   "estilos": ["Ambient", "Experimental"]
+  }
+ ]
+}

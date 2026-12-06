@@ -1,0 +1,105 @@
+# Escenas en viñetas (propuesta, para aprobar)
+
+Idea: muchas escenas chicas y baratas del protagonista con sus equipos, en vez de pocas ilustraciones grandes.
+Cada viñeta es de 64×48 píxeles nativos, dos cuadros (pestañeo), paleta Noche austral, y se arma con piezas
+reutilizables: el sprite (32×32), una variante con audífonos, los ocho equipos ya dibujados, una mesa o cama,
+y un emote. Con ~12 piezas salen decenas de escenas. Prototipo: `bocetos/vinetas.py` → `bocetos/vinetas/` y
+`bocetos/vinetas-hoja.png`.
+
+## Piezas reutilizables
+- Sprite base (de pie, sentado), con y sin audífonos.
+- Equipos: EP-133, Donner D1, Donner B1, MPK mini Plus, Xenyx, notebook con Logic, bajo y ukelele "en mano".
+- Mobiliario: mesa, cama, silla, ventana de día y de noche, parlante, taza.
+- Emotes: nota (toca bien), nota chueca (desafina), ?, ??, gota, Zz, corazón, moneda, reloj, rayo (idea), nube.
+- Fondos: pieza de día, pieza de noche, sala de ensayo, micro, trabajo, escenario chico, calle con lluvia, tienda de vinilos, ferry, costanera con viento, feria.
+- Objetos de sampledelia: vinilo, caja de discos, tornamesa, grabador de mano, cassette, radio vieja.
+
+## Catálogo de escenas (vinculadas a lo que ya existe en el motor)
+Formato: situación → viñeta (emote). Entre paréntesis, el diseño que la dispara.
+
+### Tocar y practicar (DISENO_SETUP, DISENO_CREAR)
+1. Tocando el EP-133 con audífonos de noche (nota). Práctica normal.
+2. Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena.
+3. Bajo con audífonos, pie marcando (nota). Práctica de bajo.
+4. Ukelele en la cama, con partitura en Do-Re-Mi al lado (nota).
+5. Probando el B1 con cara de "¿qué hace esta perilla?" (?).
+6. Mezclando en la Xenyx con un cable desenchufado (gota).
+7. Trasnochando en Logic, ventana oscura, taza (nota azul). Sesión larga.
+8. Dormido encima del D1 con audífonos puestos (Zz). Práctica con poca energía.
+9. Tocando feliz mientras el gato/vecino golpea la pared (nota + nube).
+10. Dos equipos conectados a la vez, cables por todos lados (rayo). Primer setup completo.
+
+### Aprender de verdad (datos/aprender, desafíos Do-Re-Mi)
+11. Frente al MPK con dos signos de pregunta (??). Desafío fallado.
+12. Contando compases con los dedos (reloj). Ritmo.
+13. Cara de "¡ahí está!" cuando sale un acorde (rayo). Desafío superado.
+14. Repitiendo lo mismo por décima vez (nota chueca ×3, gota).
+15. Video tutorial en el notebook, él imitando con el ukelele (?).
+16. Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).
+17. Libreta con "Do Re Mi" escrito, lápiz en la boca.
+
+### Crear (DISENO_CREAR, DISENO_DIRECCION_MUSICAL)
+18. Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza.
+19. Grabando voz con la almohada contra la pared (nota, gota).
+20. Pantalla de Logic llena de regiones, él con la cabeza entre las manos (nube).
+21. Borrando todo y empezando de nuevo (nube → rayo, dos cuadros).
+22. Escuchando la mezcla final con los ojos cerrados (nota + corazón).
+
+### Convocatorias y escenario (DISENO_CONVOCATORIAS, DISENO_ESCALERA)
+23. Llenando un formulario con el reloj encima (reloj). Plazo que vence.
+24. Esperando el correo de respuesta, refrescando (?, ?, ?).
+25. Tocando en un escenario chico con tres personas de público (nota).
+26. Tocando para nadie, el barman mirando el celular (nota chueca).
+27. Cargando el setup en bolsas bajo la lluvia (gota).
+28. Afiche con su nombre pegado chueco en un poste (corazón).
+
+### Plata y horas (DISENO_FINANZAS_Y_HORAS)
+29. Mirando la vitrina de una tienda de instrumentos (moneda tachada).
+30. Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).
+31. Cuerdas rotas del bajo, billetera vacía (gota + moneda tachada).
+32. Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj).
+33. Pagando el pasaje para ir al ensayo, pensando en el almuerzo (moneda).
+
+### Relaciones (DISENO_RELACIONES, DISENO_DESCANSO_COMPARTIDO)
+34. Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).
+35. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
+36. Ensayo con banda: tres sprites, uno llega tarde (reloj).
+37. Mensaje sin responder en el celular, él tocando igual (nube).
+38. Celebrando con amigos después de tocar (notas de colores).
+
+### Salud y descanso (DISENO_VARIABLES_Y_NARRATIVA)
+39. Caminando sin audífonos por la costanera (sin emote, solo viento).
+40. Enfermo en cama, el ukelele apoyado en la pared (gota, Zz).
+41. Mañana de sol, ventana abierta, equipos apagados (sin emote).
+42. Rezongando con audífonos puestos a las 3 am, ventana oscura (Zz chueco).
+
+### Sampledelia (DISENO_SAMPLEDELIA, propuesta)
+43. Tienda de vinilos, revisando una caja de discos con la cabeza ladeada (nota).
+44. Pagando un disco y mirando la billetera (moneda).
+45. En el ferry con el grabador en alto, viento (rayas de viento, sin emote).
+46. Costanera con audífonos, grabando el viento (nota + rayas de viento).
+47. Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos).
+48. La aguja sobre el disco, él escuchando con los ojos cerrados (nota).
+49. Alguien mayor le pasa una caja de cassettes (corazón).
+50. Correo "te escribieron por el sample" en el notebook (gota, nube).
+51. Radio vieja sintonizada, grabador al frente (nota chueca).
+52. Lluvia en el zinc, micrófono apoyado en la ventana (gotas).
+53. Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta (nota).
+
+## Reglas para que se vea unificado
+- Escala por el cuerpo, no por la cabeza: hombros ~12 px ≈ 45 cm (~27 px por metro). Medidas reales en
+  `datos/equipos/fichas.json` (dato "Medidas", con fuente): EP-133 240×176 mm → 7×5 px; D1 270×130 → 8×4;
+  B1 323×130 → 9×4; MPK mini Plus 451×180 → 12×5; Xenyx 189×220 → 5×6; notebook 13" → 8×6; bajo ≈117 cm,
+  negro → 32 px de punta a punta con caja de 9; ukelele soprano 53 cm → 14 px con caja de 5. Los dibujos
+  detallados de 48×32 son fichas y primeros planos, nunca se ponen junto al personaje.
+- Siempre el mismo encuadre: personaje a la izquierda o al centro, equipo a su altura, piso abajo.
+- Un solo emote por viñeta (dos como máximo si cuentan una secuencia).
+- Nada de texto dentro de la viñeta: el texto va en la narración.
+- Luz arriba a la izquierda; contorno oscuro; sin colores de Nanopesos.
+- Dos cuadros por viñeta como mínimo (pestañeo); las notas pueden alternar posición.
+
+## Qué falta decidir
+- Si las viñetas van a reemplazar la pieza isométrica como ilustración principal o conviven (pieza para el
+  "hub" trimestral, viñetas para los eventos).
+- Cuántas escenas para una primera tanda (propuesta: las 10 de "Tocar y practicar" + las 7 de "Aprender").
+- Qué equipos nuevos aparecerían al comprar o vender (hoy hay 8 dibujados).

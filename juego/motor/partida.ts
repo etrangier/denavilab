@@ -40,6 +40,7 @@ import {
 } from './convocatorias.ts';
 import type { Estado, Evento, Jugada, Modificador, Mundo, OpcionPreparada, Plan, SituacionPreparada } from './tipos.ts';
 import type { Situacion } from '../datos/esquema.ts';
+import { alResolverSampledelia, lugarDe, opcionesDeReclamo, reclamosIgnorados, salirPorSonidos, sampledeliaDelAnio, sampledeliaInicial } from './sampledelia.ts';
 
 export const PAUSA = 'pausa';
 
@@ -94,6 +95,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     crear: crearInicial(),
     estudio: estudioInicial(),
     equipo: equipoInicial(perfil, m.equipos),
+    sampledelia: sampledeliaInicial(),
     carrera: carreraInicial(cantidades.oyentes),
     personas,
     crecimiento: crecimientoInicial(),
@@ -161,6 +163,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   teEscriben(b, r);
   opciones.push(...opcionesDeCuidado(b, r));
   opciones.push(...opcionesDeAtasco(b, r, m.mazo));
+  opciones.push(...opcionesDeReclamo(b, r));
   prepararEstudio(b, m.aprender, r);
 
   // Sin trabajo: cada ronda puedes buscar uno.
@@ -272,6 +275,8 @@ function cambiarPlan(b: Estado, nuevo: Plan, m: Mundo): void {
   const res = zPlan.safeParse(nuevo);
   if (!res.success) throw new PlanInvalido(`Plan inválido: ${res.error.issues[0]?.message ?? ''}`);
   const plan = res.data as Plan;
+  if (plan.buscar && !lugarDe(plan.buscar, 'buscar', m)) throw new PlanInvalido(`No hay dónde buscar discos con id "${plan.buscar}".`);
+  if (plan.grabar && !lugarDe(plan.grabar, 'grabar', m)) throw new PlanInvalido(`No hay dónde grabar con id "${plan.grabar}".`);
   const antes = b.plan.jornada;
   b.plan = plan;
   if (plan.soltar.length) { soltarFuentes(b, plan.soltar); b.plan.soltar = []; }
@@ -321,6 +326,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   for (const h of o.hitos?.alElegir ?? []) marcarHito(b, h, r);
   if (o.estilo) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
   if (o.crear) alResolverCrear(b, o, esExito(res), r, m.mazo);
+  if (o.sampledelia) alResolverSampledelia(b, o, esExito(res), r);
   if (esExito(res)) {
     b.fracasosSeguidos = 0;
     if (o.estilo) b.crear.vivido = o.estilo;
@@ -450,6 +456,9 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   // Las horas se reparten entre el equipo que usas (DISENO_SETUP.md §2b) y suben su dominio.
   const terminadas = producirCanciones(b, usarEquipo(b, resistencia(b, b.plan.produccion * r.horas.semanasPorRonda, r), r), r);
   juntarSemillas(b, b.crear.vivido, r);
+  // Sampledelia: lo que trajiste de la calle y de los discos entra a la vasija con su fuente.
+  salirPorSonidos(b, m);
+  reclamosIgnorados(b, r);
   cajon(b, r);
   if (tocaRenovacion(b.ronda, r)) envejecerVasija(b, r);
   evolucionar(b, terminadas, r, factorAfinidad(b, r));
@@ -465,7 +474,7 @@ function cerrarRonda(b: Estado, m: Mundo): void {
   cartaAlCuidar(b, r);
   cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
   averias(b, m.equipos, r);
-  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...equipoDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
+  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...sampledeliaDelAnio(b, desde), ...equipoDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
   if (tocaRenovacion(b.ronda, r)) reflexionDelAnio(b, b.ronda - 3, m.rubin);
   // 2. Los pesos: clases, streaming y el libro de los tres meses.
   gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);

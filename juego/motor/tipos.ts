@@ -1,7 +1,7 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { Aprender, AreaRubin, Capacidad, Carta, Catalogo, Equipos, Redes, TipoEquipo } from '../datos/esquema.ts';
+import type { Aprender, AreaRubin, Capacidad, Carta, Catalogo, Equipos, Lugar, Redes, TipoEquipo } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
@@ -16,6 +16,8 @@ export type Mundo = {
   aprender?: Aprender;
   /** Fichas técnicas y catálogo de equipos (DISENO_SETUP.md). */
   equipos?: Equipos;
+  /** Dónde buscar discos y grabar afuera (DISENO_SAMPLEDELIA.md). */
+  lugares?: Lugar[];
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */
@@ -71,7 +73,7 @@ export type Tirada =
       elegido: string;
     };
 
-export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado' | 'convocatoria' | 'crear';
+export type OrigenOpcion = 'situacion' | 'recuperacion' | 'apoyo' | 'convenio' | 'cuidado' | 'convocatoria' | 'crear' | 'sampledelia';
 
 export type TipoCuidado = 'conversacion' | 'reparacion' | 'retomar' | 'visita' | 'cena' | 'responder' | 'invitacion';
 
@@ -117,6 +119,8 @@ export type OpcionPreparada = {
   convocatoria?: { id: string; paso: 'carta' | 'postular' };
   /** Opciones de una canción (DISENO_CREAR.md): insistir o soltar una canción atascada. */
   crear?: { cancion: number; accion: 'insistir' | 'soltar'; via?: ViaAtasco; carta?: string };
+  /** Un reclamo por un sample comercial (DISENO_SAMPLEDELIA.md §3A): bajar la canción, negociar o reemplazar el sample. */
+  sampledelia?: { reclamo: number; accion: 'bajar' | 'negociar' | 'reemplazar' };
   /** Capacidad de equipo que pide; `prestado` si no la tienes en uso y la pides prestada. */
   pide?: Capacidad;
   prestado?: boolean;
@@ -155,6 +159,9 @@ export type Plan = {
   para?: 'ti' | 'algoritmo';
   /** Ids de los equipos que usas este trimestre (DISENO_SETUP.md §2b). Sin definir, usas todo. */
   equipo?: string[];
+  /** Sampledelia (DISENO_SAMPLEDELIA.md): a dónde sales a buscar discos y dónde grabas afuera este trimestre (ids de lugares). */
+  buscar?: string;
+  grabar?: string;
 };
 
 export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number; mesInicio?: number };
@@ -308,17 +315,21 @@ export type Maqueta = {
 /** Tus gustos detectados en DenaviLab: qué maquetas ya contó la partida y cuánto usas cada género y banda. */
 export type FaseCancion = 'experimentacion' | 'construccion' | 'finalizacion';
 /** Una idea en la vasija (DISENO_CREAR.md, parte A; Rubin R5, R28). */
-export type Semilla = { id: number; origen: string; estilo: string; energia: number; ronda: number };
+/** `fuente`: de dónde salió el material (DISENO_SAMPLEDELIA.md); `riesgo`: un sample comercial sin permiso. */
+export type FuenteSemilla = 'disco' | 'captura' | 'prestado';
+export type Semilla = { id: number; origen: string; estilo: string; energia: number; ronda: number; fuente?: FuenteSemilla; riesgo?: boolean };
 /** Una canción en curso: su fase, sus horas en la fase y cuántas veces seguidas se atascó. */
 export type Cancion = {
   id: number; nombre: string; estilo: string; energia: number; fase: FaseCancion; horas: number;
   atascada: number; desde: number; ultima: number; origen: string;
+  /** Lleva un sample comercial; mezcla dos mundos (sample y otra fuente). */
+  riesgo?: boolean; mezcla?: boolean;
 };
 /** Cómo enfrentas una canción atascada (R16 las dos dudas; R21 el mazo). */
 export type ViaAtasco = 'cancion' | 'ti' | 'carta';
 /** La resistencia (Pressfield): racha de trimestres en que cumpliste tus horas de producción. */
 export type Resistencia = { seguidas: number; profesional: boolean; ultima: { plan: number; cumplidas: number } | null };
-export type CancionTerminada = { nombre: string; estilo: string; energia: number; ronda: number };
+export type CancionTerminada = { nombre: string; estilo: string; energia: number; ronda: number; riesgo?: boolean };
 export type Crear = {
   vasija: Semilla[];
   canciones: Cancion[];
@@ -450,6 +461,12 @@ export type Evento = {
   texto: string;
 };
 
+/** Un disco de tu caja (DISENO_SAMPLEDELIA.md §3A). */
+export type Disco = { id: number; semilla: number; nombre: string; estilo: string; energia: number; ronda: number; comercial: boolean; prestado: boolean; usado: boolean };
+/** Un reclamo por un sample comercial: llega estas rondas después de publicar. */
+export type Reclamo = { id: number; cancion: string; ronda: number; resuelto: boolean };
+export type Sampledelia = { caja: Disco[]; capturas: number; salidas: number; reclamos: Reclamo[]; siguienteId: number };
+
 export type Estado = {
   version: 1;
   semilla: string;
@@ -490,6 +507,8 @@ export type Estado = {
   crear: Crear;
   estudio: Estudio;
   equipo: EstadoEquipo;
+  /** Tu caja de discos, tus capturas y los reclamos por samples (DISENO_SAMPLEDELIA.md). */
+  sampledelia: Sampledelia;
   carrera: Carrera;
   /** Tu gente (vacío si el perfil no trae personas: entonces "vínculos" es una sola variable). */
   personas: Persona[];

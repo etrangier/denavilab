@@ -24,7 +24,7 @@ export function estudioInicial(): Estudio {
 export const TEMAS_DE: Partial<Record<HabilidadId, string[]>> = {
   teoria: ['intervalos', 'escalas', 'acordes', 'funciones', 'modos'],
   teclado: ['escalas', 'acordes', 'funciones'],
-  produccion: ['ritmo', 'produccion', 'sintesis'],
+  produccion: ['ritmo', 'produccion', 'sintesis', 'sampleo'],
   mezcla: ['produccion'],
   cuerdas: ['acordes', 'funciones'],
 };

@@ -31,6 +31,9 @@ export const zPlan = z.object({
   // R47 y R59 Desconectar (DISENO_CREAR.md, parte B): para quién haces tus canciones. Sin decidir, neutro.
   para: z.enum(['ti', 'algoritmo']).optional(),
   equipo: z.array(z.string()).optional(),
+  // Sampledelia: ids de lugares de datos/sampledelia/lugares.json (el motor valida que existan).
+  buscar: z.string().trim().min(1).optional(),
+  grabar: z.string().trim().min(1).optional(),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */

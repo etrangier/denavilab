@@ -229,3 +229,22 @@ export function cargarRubin(ruta: string | URL): AreaRubin[] {
 export function cargarBiblioteca(ruta: string | URL): Obra[] {
   return zBiblioteca.parse(JSON.parse(readFileSync(ruta, 'utf8'))).obras;
 }
+
+// ── Sampledelia (DISENO_SAMPLEDELIA.md §3): dónde buscar discos y dónde grabar afuera ──
+export const zLugar = z.object({
+  id: z.string().min(1), tipo: z.enum(['buscar', 'grabar']), nombre: z.string().min(1), texto: z.string().min(1),
+  // Horas del trimestre (viaje incluido) y pesos; discos que traes si es de buscar.
+  horas: z.number().int().min(0), pesos: z.number().int().min(0).default(0), discos: z.number().int().min(1).optional(),
+  // Discos comerciales traen el riesgo diferido del reclamo; una joya tiene energía extra (probabilidad en %).
+  comercial: z.boolean().default(false), joya: z.number().int().min(0).max(100).default(0),
+  // Pide a alguien cercano (discos prestados, una conversación con permiso).
+  prestado: z.boolean().default(false),
+  estilos: z.array(z.string().min(1)).min(1),
+});
+export type Lugar = z.infer<typeof zLugar>;
+export function cargarLugares(ruta: string | URL): Lugar[] {
+  const ls = z.object({ _nota: z.string(), lugares: z.array(zLugar).min(1) }).parse(JSON.parse(readFileSync(ruta, 'utf8'))).lugares;
+  const ids = new Set<string>();
+  for (const l of ls) { if (ids.has(l.id)) throw new Error(`Lugar repetido: ${l.id}`); ids.add(l.id); }
+  return ls;
+}
