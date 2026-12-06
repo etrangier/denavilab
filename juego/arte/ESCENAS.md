@@ -214,9 +214,13 @@ Alex están en `retratos.json` sin persona. La asignación de las seis mujeres l
 `arte/bocetos/portada.py` dibuja la pantalla de entrada a partir de una imagen de referencia del dueño (alguien de
 espaldas en una orilla de piedras al atardecer, mirando un lago con el reflejo del sol, cerro nevado, luna y pájaros).
 Segunda versión tras su revisión («más detalle, aire nostálgico, isométrica de verdad, letra más chica»): la orilla es
-una losa isométrica con borde escalonado (`BORDE`, ix de tierra por cada iy) y franja de arena mojada, piedras como
-prismas (algunas asomando del agua), tronco varado, pasto seco, un muelle de tablas sobre postes, el protagonista
-(`pose_de_espaldas` + `mochila_espalda`, el sampler asomando) con la bolsa de equipos al lado; el cielo en bandas con
+una losa isométrica con borde escalonado (`BORDE`, ix de tierra por cada iy). Tercera revisión del dueño («sin muelle;
+arena negra con piedritas y juegos de sombras; el EP-133 chico bajo el brazo»): arena volcánica con grano de tres
+tonos y un degradé de tibia (hacia el sol) a fría, franja mojada con destellos, rizos de arena en diagonal iso, manchas
+húmedas, piedras como prismas con su sombra larga hacia quien mira (el sol está al frente) y el borde que mira al sol
+más claro, piedritas de cinco tonos más densas cerca del agua, tronco varado con sombra, piedras asomando del agua; el
+protagonista (`pose_de_espaldas` + `mochila_espalda` + `ep133_bajo_el_brazo`: la placa crema de canto, 7 px ≈ 24 cm,
+apretada bajo el brazo derecho) con su sombra larga y la bolsa de equipos al lado; el cielo en bandas con
 tramado de tablero (degradé retro), estrellas, luna con halo, nubes largas, bandada; los cerros se reflejan invertidos
 en el agua, bote lejano a vela, camino del sol que se abre hacia el que mira; paleta desaturada y cálida, grano y
 viñeta (`grano_y_vineta`). Cuatro cuadros: agua, pájaros, respiración. Salida `vinetas/portada.gif` sin texto; el

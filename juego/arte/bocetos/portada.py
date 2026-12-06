@@ -9,6 +9,7 @@ Uso: python3 portada.py
 """
 from PIL import Image, ImageDraw, ImageFont
 from iso import *  # noqa: F401,F403
+from iso import _colores
 
 HOR = 70                                   # línea del horizonte en pantalla
 CIELO_ALTO = (96, 122, 136)
@@ -23,14 +24,16 @@ AGUA_LUZ = (218, 182, 112)
 CERRO = (70, 88, 80)
 CERRO_OSC = (50, 66, 62)
 NIEVE = (212, 210, 192)
-TIERRA = (64, 52, 44)
-TIERRA_OSC = (50, 40, 36)
-ARENA = (124, 108, 84)
-ARENA_OSC = (98, 84, 66)
+ARENA_NEGRA = (60, 56, 58)          # arena volcánica bajo la luz del atardecer: gris muy oscuro, con un dejo frío
+ARENA_LUZ = (84, 74, 66)            # la arena que mira al sol, más tibia
+ARENA_CLARA = (76, 70, 70)
+ARENA_OSC = (44, 40, 44)
+ARENA_MOJADA = (78, 80, 84)         # la franja que moja el agua, más clara y con brillos del sol
+BRILLO = (170, 150, 110)
+SOMBRA = (30, 27, 32)
 PASTO_SECO = (112, 112, 70)
 PIEDRA = ((126, 128, 130), (62, 66, 72), (92, 96, 100))
 PIEDRA_OSC = ((96, 98, 100), (46, 50, 56), (70, 74, 78))
-MUELLE = ((150, 118, 84), (76, 56, 40), (112, 84, 60))
 
 
 def mezcla(a, b, t):
@@ -116,41 +119,66 @@ BORDE = {10 + k: ix for k, ix in enumerate(_BORDE)}
 BORDE.update({60 + k: 3 - (k + 1) // 3 for k in range(40)})               # la tierra sigue hasta el borde de abajo
 
 
-def orilla(d):
+def orilla(d, f=0):
+    """Arena negra (pedido del dueño): la losa escalonada en casi negro con grano de dos tonos, la franja mojada del
+    borde con brillos del sol, rizos de arena en diagonal iso, piedritas de varios tonos (más cerca del agua) y las
+    sombras largas de las piedras y del personaje cayendo hacia quien mira, porque el sol está al frente."""
     for iy, ix in BORDE.items():
-        losa(d, ix + 1, iy, 0, 90, 1, TIERRA)                              # tierra hacia adentro, hasta fuera del cuadro
-        losa(d, ix, iy, 0, 1, 1, ARENA if iy % 3 else ARENA_OSC)           # la franja de arena mojada en el borde
+        losa(d, ix + 1, iy, 0, 90, 1, ARENA_NEGRA)
+        losa(d, ix, iy, 0, 1, 1, ARENA_MOJADA if iy % 4 else mezcla(ARENA_MOJADA, BRILLO, 0.5))
         X, Y = iso(ix, iy)
-        d.point((X - 2, Y + 1), fill=AGUA_CLARA); d.point((X - 3, Y + 1), fill=AGUA_CLARA)   # espuma del borde
-    # manchas de tierra más oscura y pasto seco
-    for (ix, iy, w, h) in ((22, 20, 6, 3), (14, 32, 5, 4), (26, 30, 8, 3), (10, 44, 6, 3)):
-        losa(d, ix, iy, 0, w, h, TIERRA_OSC)
-    for (ix, iy) in ((26, 16), (31, 19), (18, 27), (24, 33), (15, 40), (31, 36), (9, 48)):
-        X, Y = iso(ix, iy)
-        d.line([(X, Y), (X - 1, Y - 3)], fill=PASTO_SECO); d.line([(X + 1, Y), (X + 2, Y - 3)], fill=PASTO_SECO); d.point((X + 1, Y - 2), fill=PASTO_SECO)
-    # piedras: prismas chicos en la orilla y algunas en el agua, mojadas
-    for (ix, iy, w, h, alt, mat) in ((27, 13, 1, 1, 1, PIEDRA), (24, 17, 2, 1, 1, PIEDRA_OSC), (20, 22, 1, 1, 2, PIEDRA), (17, 29, 2, 2, 2, PIEDRA),
-                                      (12, 36, 1, 1, 1, PIEDRA_OSC), (11, 42, 2, 1, 1, PIEDRA), (6, 47, 1, 1, 2, PIEDRA_OSC), (30, 26, 1, 1, 1, PIEDRA_OSC),
-                                      (14, 34, 1, 1, 1, PIEDRA), (22, 14, 1, 1, 1, PIEDRA_OSC), (28, 39, 1, 1, 2, PIEDRA)):
+        d.point((X - 2, Y + 1), fill=AGUA_CLARA); d.point((X - 3, Y + 1), fill=AGUA_CLARA)
+        if iy % 5 == 2: d.point((X + 1, Y), fill=BRILLO)                   # un destello del sol en la arena mojada
+    # grano de la arena: tablero fino en dos tonos, solo sobre la arena (píxeles del color base)
+    px = d._image.load()
+    for y in range(HOR, N):
+        t = min(1.0, (y - HOR) / 70)                                        # arriba (cerca del sol) más tibia; abajo, más fría y oscura
+        base = mezcla(ARENA_LUZ, ARENA_NEGRA, t)
+        for x in range(N):
+            if px[x, y][:3] == ARENA_NEGRA:
+                h = (x * 5 + y * 11) % 17
+                px[x, y] = (*(ARENA_CLARA if h == 0 else ARENA_OSC if h == 7 else mezcla(base, ARENA_CLARA, 0.3) if h == 12 else base), 255)
+    # rizos de arena: líneas claras cortas en diagonal iso, como las deja el viento
+    for (ix, iy, n) in ((24, 18, 4), (28, 24, 5), (16, 34, 4), (22, 38, 6), (10, 46, 4), (30, 42, 5), (14, 54, 5), (26, 50, 4)):
+        for k in range(n):
+            a, b = iso(ix + k * 2, iy + k), iso(ix + k * 2 + 1, iy + k)
+            d.line([a, b], fill=ARENA_CLARA)
+            d.point((a[0], a[1] + 1), fill=ARENA_OSC)
+    # manchas más oscuras (arena húmeda que quedó de una ola)
+    for (ix, iy, w, h) in ((22, 21, 5, 2), (13, 33, 4, 3), (27, 31, 6, 2), (9, 45, 5, 2)):
+        losa(d, ix, iy, 0, w, h, ARENA_OSC)
+    # piedras grandes con su sombra larga hacia quien mira (hacia +iy en iso: abajo a la izquierda en pantalla)
+    piedras = ((27, 13, 1, 1, 1, PIEDRA), (24, 17, 2, 1, 1, PIEDRA_OSC), (20, 22, 1, 1, 2, PIEDRA), (17, 29, 2, 2, 2, PIEDRA),
+               (12, 36, 1, 1, 1, PIEDRA_OSC), (11, 42, 2, 1, 1, PIEDRA), (6, 47, 1, 1, 2, PIEDRA_OSC), (30, 26, 1, 1, 1, PIEDRA_OSC),
+               (14, 34, 1, 1, 1, PIEDRA), (22, 14, 1, 1, 1, PIEDRA_OSC), (28, 39, 1, 1, 2, PIEDRA), (33, 46, 2, 1, 1, PIEDRA),
+               (19, 52, 1, 1, 1, PIEDRA_OSC), (8, 56, 2, 2, 2, PIEDRA))
+    for (ix, iy, w, h, alt, mat) in piedras:
+        losa(d, ix, iy + h, 0, w, 2 + alt, SOMBRA)                          # la sombra: tan larga como alta la piedra, y un poco más
+        losa(d, ix + w, iy + h, 0, 1, 1 + alt, SOMBRA)
+    # la sombra del personaje, larga, antes de dibujarlo
+    losa(d, 21, 26, 0, 2, 9, SOMBRA); losa(d, 22, 28, 0, 1, 8, SOMBRA)
+    for (ix, iy, w, h, alt, mat) in piedras:
         prisma(d, ix, iy, 0, w, h, alt, mat)
-    for (ix, iy) in ((13, 26), (7, 40), (18, 19), (3, 50)):                 # piedras que asoman del agua
+        X, Y = iso(ix, iy); d.point((X + 1, Y + 1), fill=mezcla(mat[0], BRILLO, 0.5))     # el borde que mira al sol
+    # piedritas: puntos sueltos de varios tonos, más cerca del agua
+    tonos = ((120, 118, 112), (84, 82, 80), (96, 84, 70), (66, 64, 64), (138, 128, 110))
+    for k in range(140):
+        ix = (k * 7) % 36; iy = 12 + (k * 11) % 50
+        borde = BORDE.get(iy, 0)
+        if ix < borde + 1: continue
+        if (k * 13) % 7 > 4 and ix > borde + 6: continue                     # lejos del agua, menos piedritas
+        X, Y = iso(ix, iy); X += (k % 3); Y += (k % 2)
+        if 0 <= X < N and HOR < Y < N:
+            d.point((X, Y), fill=tonos[k % len(tonos)])
+            if k % 4 == 0: d.point((X + 1, Y), fill=tonos[(k + 1) % len(tonos)]); d.point((X, Y + 1), fill=SOMBRA)
+            elif k % 4 == 1: d.point((X + 1, Y), fill=SOMBRA)
+    # piedras que asoman del agua
+    for (ix, iy) in ((13, 26), (7, 40), (18, 19), (3, 50)):
         prisma(d, ix, iy, 0, 1, 1, 1, PIEDRA_OSC)
         X, Y = iso(ix, iy); d.line([(X - 3, Y + 1), (X + 4, Y + 1)], fill=AGUA_CLARA)
-    # un tronco varado
-    X, Y = iso(27, 34); d.line([(X, Y), (X + 10, Y + 3)], fill=(84, 60, 44), width=2); d.line([(X, Y + 1), (X + 10, Y + 4)], fill=LINEA)
-
-
-def muelle(d):
-    """Muelle de tablas que entra al agua hacia la izquierda, sobre postes."""
-    for (ix, iy) in ((4, 31), (4, 33), (9, 31), (9, 33)):
-        prisma(d, ix, iy, 0, 1, 1, 3, MUELLE)
-    pts = losa(d, 3, 31, 3, 11, 3, MUELLE[0], contorno=LINEA)
-    for k in range(1, 11):                                                 # juntas de las tablas
-        a, b = iso(3 + k, 31), iso(3 + k, 34)
-        d.line([(a[0], a[1] - 3), (b[0], b[1] - 3)], fill=MUELLE[1])
-    a, b = iso(14, 34), iso(3, 34)
-    d.line([(a[0], a[1] - 3), (a[0], a[1]), (b[0], b[1]), (b[0], b[1] - 3)], fill=MUELLE[1])   # canto delantero
-    return pts
+    # un tronco varado con su sombra
+    X, Y = iso(27, 34); d.line([(X - 1, Y + 3), (X + 9, Y + 6)], fill=SOMBRA, width=2)
+    d.line([(X, Y), (X + 10, Y + 3)], fill=(84, 60, 44), width=2); d.line([(X, Y + 1), (X + 10, Y + 4)], fill=LINEA)
 
 
 def grano_y_vineta(im, f):
@@ -166,20 +194,31 @@ def grano_y_vineta(im, f):
 
 
 def mochila_espalda(sp):
-    """La mochila vista por detrás: cuadrada sobre la espalda, con el sampler asomando arriba y las correas a los lados."""
+    """La mochila vista por detrás: cuadrada sobre la espalda, con el bolsillo; el sampler no va aquí."""
     s = sp.copy(); d = ImageDraw.Draw(s)
-    d.rectangle([12, 19, 19, 26], fill=(60, 90, 80), outline=LINEA)
+    d.rectangle([12, 18, 19, 26], fill=(60, 90, 80), outline=LINEA)
     d.line([(13, 23), (18, 23)], fill=(44, 68, 60))                       # el bolsillo
-    d.rectangle([14, 17, 17, 19], fill=P['crema'], outline=LINEA)          # el EP-133 asomando
-    d.point((15, 18), fill=P['coral'])
+    return s
+
+
+def ep133_bajo_el_brazo(sp):
+    """El EP-133 chico, del tamaño de una tablet (24 cm ≈ 6 px), apretado bajo el brazo derecho: se ve de canto por
+    detrás, una placa crema con el borde oscuro y el bracito encima (pedido del dueño)."""
+    s = sp.copy(); d = ImageDraw.Draw(s)
+    c = _colores(s)
+    d.rectangle([21, 20, 25, 27], fill=P['crema'], outline=LINEA)          # la placa (24 cm ≈ 7 px), vertical, asomando por fuera del torso
+    d.line([(22, 21), (22, 26)], fill=P['crema_osc'])                       # el canto en sombra
+    d.point((24, 22), fill=P['coral']); d.point((24, 24), fill=P['coral_osc'])   # pads que asoman
+    d.rectangle([20, 19, 22, 21], fill=c['manga'])                          # el brazo que lo aprieta, por encima
+    d.rectangle([21, 22, 22, 23], fill=c['piel'])                           # la mano
     return s
 
 
 def portada(f):
     im, d = lienzo(CIELO_ALTO)
-    cielo(d, f); cerros(d); agua(d, f); orilla(d); muelle(d)
+    cielo(d, f); cerros(d); agua(d, f); orilla(d, f)
     q = cuadro(f)
-    sp = mochila_espalda(pose_de_espaldas(respira(persona('yo', q['cerrado']), q['bob'])))
+    sp = ep133_bajo_el_brazo(mochila_espalda(pose_de_espaldas(respira(persona('yo', q['cerrado']), q['bob']))))
     poner(im, sp, 22, 25)                                                   # de pie en la orilla, mirando el agua y el sol
     d = ImageDraw.Draw(im)
     equipo(d, 17, 28, 0, 'bolsa')                                           # la bolsa de los equipos, a un lado
