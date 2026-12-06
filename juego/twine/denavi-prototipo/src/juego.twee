@@ -20,11 +20,20 @@ Denavi: Life
 @font-face { font-family: Lato; font-style: normal; font-weight: 700; src: url('fuentes/lato-700.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: italic; font-weight: 400; src: url('fuentes/lato-400-italic.woff2') format('woff2'); }
 :root { --fondo:#141c2b; --panel:#1b2536; --borde:#26364b; --texto:#e8dcc0; --suave:#9a927f; --enlace:#6fd3c7; --ambar:#f2b45a; --rojo:#e07a6a; --verde:#7fcf9a; }
-html, body, #story { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+html, body { background: var(--fondo); color: var(--texto); font-family: Lato, system-ui, sans-serif; font-size: 17px; line-height: 1.6; transition: background-color .7s ease, color .7s ease; }
+#story { background: transparent; }
+/* El fondo de la página toma los colores de la escena que se muestra (setup.fondoDeImagen): el de arriba de la
+   ilustración (cielo) sobre ella y el de abajo (suelo, pieza) en el resto, para que la isométrica no quede como un
+   rectángulo de otro color. En escenas con suelo claro el texto pasa a oscuro. */
+:root { --cielo: var(--fondo); --alto-cielo: 0px; }
+body { position: relative; min-height: 100vh; margin: 0; }
+body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--alto-cielo); background: linear-gradient(to bottom, var(--cielo) 0, var(--cielo) 78%, var(--fondo) 100%); pointer-events: none; z-index: 0; transition: background .7s ease, height .3s ease; }
+#story { position: relative; z-index: 1; }
+html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0, 0, 0, .22); --panel:rgba(0, 0, 0, .08); }
 :root { --pixel: 'Pixelify Sans', Lato, system-ui, sans-serif; }
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
-#story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 27em; box-sizing: border-box; }
+#story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 32em; box-sizing: border-box; }
 @media (max-width: 560px) { #story { padding-left: 3.4em; } }
 a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
 a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
@@ -51,7 +60,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 
 /* Escena */
 .escena { display: block; margin-bottom: 1.4em; text-align: left; }
-.escena img, .escena .sin-imagen { display: block; width: 100%; max-width: 400px; margin: 0 auto 1em; }
+.escena img, .escena .sin-imagen { display: block; width: 100%; max-width: 100%; margin: 0 auto 1em; }
 .escena img { image-rendering: pixelated; }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
 .escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
@@ -88,11 +97,30 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 #ui-dialog.denavi #ui-dialog-body { font-family: Lato, system-ui, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
 #ui-dialog.denavi #ui-dialog-titlebar { background: var(--panel); color: var(--suave); }
 #ui-dialog.denavi .hud { border: 0; padding: 0; }
+/* Diálogo de guardado de SugarCube con el diseño del juego */
+#ui-dialog.denavi #ui-dialog-close { color: var(--suave); background: transparent; border: 0; font: inherit; }
+#ui-dialog.denavi #ui-dialog-close:hover { color: var(--enlace); background: transparent; }
+#ui-dialog-body.saves { font-family: Lato, system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
+#ui-dialog-body.saves h2 { font-family: var(--pixel); font-weight: 400; font-size: 1.05em; letter-spacing: .02em; color: var(--suave); margin: 1em 0 .4em; border: 0; }
+#ui-dialog-body.saves table#saves-list { border-collapse: collapse; width: 100%; }
+#ui-dialog-body.saves table#saves-list tr { border-bottom: 1px solid var(--borde); }
+#ui-dialog-body.saves table#saves-list td { border: 0; padding: .45em .3em; vertical-align: middle; }
+#ui-dialog-body.saves td.empty { color: var(--suave); font-style: italic; }
+#ui-dialog-body.saves .details .datestamp { color: var(--suave); font-size: .85em; }
+#ui-dialog #ui-dialog-body.saves button, #ui-dialog #ui-dialog-body.saves #saves-list button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .35em .9em; font: inherit; font-size: .9em; line-height: 1.2; cursor: pointer; }
+#ui-dialog #ui-dialog-body.saves button:hover:not(:disabled), #ui-dialog #ui-dialog-body.saves #saves-list button:hover:not(:disabled) { background: var(--enlace); color: var(--fondo); }
+#ui-dialog #ui-dialog-body.saves button:disabled, #ui-dialog #ui-dialog-body.saves #saves-list button:disabled { color: var(--borde); border-color: var(--borde); background: transparent; cursor: default; }
+#ui-dialog #ui-dialog-body.saves #saves-list button.delete, #ui-dialog #ui-dialog-body.saves button#saves-clear { color: var(--rojo); border-color: var(--rojo); }
+#ui-dialog #ui-dialog-body.saves #saves-list button.delete:hover:not(:disabled), #ui-dialog #ui-dialog-body.saves button#saves-clear:hover:not(:disabled) { background: var(--rojo); color: var(--fondo); }
+#ui-dialog-body.saves ul.buttons { list-style: none; display: flex; flex-wrap: wrap; gap: .5em .6em; padding: 0; margin: .6em 0 0; }
+#ui-dialog-body.saves ul.buttons li { margin: 0; padding: 0; }
+#ui-dialog #ui-dialog-body.saves #saves-list tr.current { background: rgba(255, 255, 255, .04); }
+#ui-dialog #ui-dialog-body.saves #saves-list button { padding: .3em .6em; }
 .caja ul { padding-left: 1.2em; }
 
 /* Situación y opciones */
 .persona { color: var(--suave); font-size: .85em; }
-.dialogo { display: flex; gap: 1em; align-items: flex-start; margin: 0 auto 1em; max-width: 400px; padding: .6em; border: 1px solid var(--borde); border-radius: 6px; background: rgba(255, 255, 255, .03); }
+.dialogo { display: flex; gap: 1em; align-items: flex-start; margin: 0 auto 1em; max-width: 100%; padding: .6em; border: 1px solid var(--borde); border-radius: 6px; background: rgba(255, 255, 255, .03); }
 .dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: pixelated; }
 .dialogo .habla { flex: 1 1 auto; min-width: 0; }
 .dialogo .persona { margin-bottom: .3em; }
@@ -397,9 +425,54 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
     hud.appendChild(c);
     out.appendChild(hud);
   }
+  // Lee los colores de las esquinas de la ilustración y los pone de fondo a toda la página: las de arriba (--cielo)
+  // sobre la ilustración, las de abajo (--fondo) en el resto. En las escenas de interior son el mismo color.
+  setup.fondoDeImagen = function (img) {
+    function promedio(g, puntos) {
+      var r = 0, v = 0, a = 0, n = 0;
+      puntos.forEach(function (q) { var d = g.getImageData(q[0], q[1], 1, 1).data; if (d[3] < 200) return; r += d[0]; v += d[1]; a += d[2]; n++; });
+      return n ? [Math.round(r / n), Math.round(v / n), Math.round(a / n)] : null;
+    }
+    function altura() {
+      var r = img.getBoundingClientRect();
+      document.documentElement.style.setProperty('--alto-cielo', Math.round(r.top + window.scrollY + r.height * 0.5) + 'px');
+    }
+    function aplicar() {
+      try {
+        var c = document.createElement('canvas'); c.width = 8; c.height = 8;
+        var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+        g.drawImage(img, 0, 0, 8, 8);
+        var arriba = promedio(g, [[0, 0], [7, 0]]), abajo = promedio(g, [[0, 7], [7, 7]]);
+        if (!abajo) return;
+        arriba = arriba || abajo;
+        var luz = (0.2126 * abajo[0] + 0.7152 * abajo[1] + 0.0722 * abajo[2]) / 255;
+        var raiz = document.documentElement;
+        raiz.style.setProperty('--fondo', 'rgb(' + abajo.join(', ') + ')');
+        raiz.style.setProperty('--cielo', 'rgb(' + arriba.join(', ') + ')');
+        raiz.classList.toggle('claro', luz > 0.42);
+        setup._imagenDeFondo = img;
+        altura();
+      } catch (e) { /* lienzo manchado (file://) u otra cosa: se queda el fondo por defecto */ }
+    }
+    if (img.complete && img.naturalWidth) aplicar(); else img.addEventListener('load', aplicar, { once: true });
+  };
+  window.addEventListener('resize', function () {
+    var img = setup._imagenDeFondo;
+    if (img && img.isConnected) setup.fondoDeImagen(img);
+  });
+  $(document).on(':passagedisplay', function () {
+    var img = document.querySelector('#passages .escena img');
+    if (img) { setup.fondoDeImagen(img); return; }
+    // La portada lleva viñeta propia y se muestra sobre el fondo por defecto.
+    if (document.querySelector('#passages .portada')) {
+      var raiz = document.documentElement;
+      ['--fondo', '--cielo', '--alto-cielo'].forEach(function (v) { raiz.style.removeProperty(v); });
+      raiz.classList.remove('claro'); setup._imagenDeFondo = null;
+    }
+  });
   function pintarEscena(out, esc) {
     var caja = el('div', 'escena');
-    if (esc.imagen) { var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; caja.appendChild(img); }
+    if (esc.imagen) { var img = el('img'); img.src = setup.ruta(esc.imagen); img.alt = esc.titulo; caja.appendChild(img); setup.fondoDeImagen(img); }
     else caja.appendChild(el('div', 'sin-imagen', esc.titulo + ' (escena por dibujar)'));
     var lado = el('div');
     lado.appendChild(el('div', 'titulo', esc.titulo));

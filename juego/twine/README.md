@@ -31,7 +31,7 @@ partida parte sin canciones publicadas, sin oyentes y sin hitos logrados (`desde
 Una partida guardada con otra versión del juego (por ejemplo, con otro catálogo de situaciones) ya no se puede rehacer
 igual: el puente lo detecta, avisa y manda al inicio.
 
-Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar, cargar y reiniciar: menú «Partida» de la pantalla de ronda (la barra lateral de SugarCube va quitada con `UIBar.destroy()` y sus textos están en español vía `l10nStrings`);
+Se abre `twine/build/denavi-life.html` con doble clic (o con `npm run twine:servir`, mejor para audio e imágenes). Guardar, cargar y reiniciar: menú «Partida» de la pantalla de ronda (la barra lateral de SugarCube va quitada con `UIBar.destroy()` y sus textos están en español vía `l10nStrings`); el diálogo de guardado lleva los estilos del juego (`#ui-dialog-body.saves` en `Estilos`). El fondo de la página toma los colores de la escena que se muestra (`setup.fondoDeImagen`: esquinas de arriba sobre la ilustración, esquinas de abajo en el resto; con suelo claro el texto pasa a oscuro, clase `claro` en `<html>`); la portada se queda sobre el fondo por defecto;
 lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la partida (determinista).
 
 ## Flujo de edición en la app de Twine
