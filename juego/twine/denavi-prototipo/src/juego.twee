@@ -33,7 +33,7 @@ html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0,
 :root { --pixel: 'Pixelify Sans', Lato, system-ui, sans-serif; }
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
-#story { margin: 0 auto; padding: 2.5em 1em 4em; max-width: 32em; box-sizing: border-box; }
+#story { margin: 0 auto; padding: 1.6em 1em 4em; max-width: 32em; box-sizing: border-box; }
 @media (max-width: 560px) { #story { padding-left: 3.4em; } }
 a, .link-internal, .link-external { color: var(--enlace); text-decoration: none; border-bottom: 1px solid transparent; }
 a:hover, .link-internal:hover { border-bottom-color: var(--enlace); }
@@ -61,9 +61,10 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .portada { animation: portada-entra 1.2s ease-out; }
 
 /* Escena */
-.escena { display: block; margin-bottom: 1.4em; text-align: left; }
+.escena { display: block; margin-bottom: .8em; text-align: left; }
 /* La ilustración se sale de la columna de texto hasta su tamaño natural (640 px) o el ancho de la pantalla. */
-.escena img, .escena .sin-imagen { display: block; width: min(640px, 100vw); max-width: none; margin: 0 auto 1em; position: relative; left: 50%; transform: translateX(-50%); }
+/* …pero sin pasar de un 58 % del alto de la ventana (la ilustración es cuadrada), para que el relato empiece sin hacer scroll. */
+.escena img, .escena .sin-imagen { display: block; width: min(640px, 100vw, 58vh); max-width: none; margin: 0 auto .8em; position: relative; left: 50%; transform: translateX(-50%); }
 .escena img { image-rendering: pixelated; }
 .escena .sin-imagen { width: 100%; aspect-ratio: 4/3; border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); font-style: italic; text-align: center; padding: 1em; }
 .escena .titulo { color: var(--suave); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3em; }
@@ -91,7 +92,7 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .hud .falta { color: var(--rojo); }
 
 /* Cabecera mínima y menú */
-.encabezado { margin: -1.2em 0 1em; font-size: .78em; opacity: .8; transition: opacity .25s; }
+.encabezado { margin: -.6em 0 .8em; font-size: .78em; opacity: .8; transition: opacity .25s; }
 .encabezado:hover { opacity: 1; }
 .cabecera { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; color: var(--suave); padding: .5em 0; border-bottom: 1px solid var(--borde); }
 .cabecera > span, .cabecera .etapa { display: inline-flex; align-items: center; gap: .45em; }
