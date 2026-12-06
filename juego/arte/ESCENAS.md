@@ -159,6 +159,13 @@ detrás de la tarima** (`telon`, granate con pliegues) que separa el escenario d
 tarima iluminado**; **repisas de botellas** en el muro del bar (`botellas`, en todos los `bar()`); parlantes a ambos lados
 y luces desde arriba (ya estaban).
 
+### Otros interiores (afinado del 6 de diciembre de 2026, con referencias de oficinas y bibliotecas isométricas)
+`oficina()`: archivador gris contra el muro del fondo, reloj y calendario en el muro izquierdo, planta en el rincón; en
+la radio (64) los micros son de mesa, con la base sobre el escritorio (`microfono(..., z=11)`), antes las cañas subían
+desde el piso a través de la mesa. `sala_ensayo()`: alfombra vieja al centro y un afiche de un toque sobre los paneles.
+`tienda()`: planta en el rincón, y los discos del muro izquierdo por fin se dibujan (los puntos de ese muro venían al
+revés y la repisa quedaba vacía).
+
 ### Exteriores y pose de espaldas (afinado del 6 de diciembre de 2026, con referencias)
 Referencias miradas: plazas y calles isométricas en pixel art, y hojas de sprites con vista de espaldas. `exterior()`:
 el suelo es continuo (pasto hasta abajo, o mar) y la losa de vereda va encima, en vez de flotar sobre el cielo; los

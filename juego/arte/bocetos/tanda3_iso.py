@@ -224,7 +224,7 @@ def e64(f):  # entrevista y tema en vivo en una radio
     X, Y = poner(im, yo(q, audifonos), 5, 7, dz=0); d = ImageDraw.Draw(im)
     X2, Y2 = poner(im, otro('alejandra', q, audifonos), 11, 7, dz=0); d = ImageDraw.Draw(im)
     escritorio(d, 2, 8, 14, 6, 11); equipo(d, 3, 9, 11, 'ep133'); equipo(d, 10, 9, 11, 'notebook')
-    microfono(d, 6, 9, 22); microfono(d, 12, 9, 22)
+    microfono(d, 6, 10, 7, z=11); microfono(d, 12, 10, 7, z=11)   # micros de mesa cortos: la cápsula bajo el mentón, no sobre la cara
     ex, ey = cabeza(X2, Y2); pregunta(d, ex, ey - q['fl']); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
 
 

@@ -312,6 +312,8 @@ def sala_ensayo(f=0):
         en_muro(d, 'der', a, 20, 5, 10, (52, 48, 60), (40, 36, 46))
         en_muro(d, 'izq', a, 20, 5, 10, (44, 40, 52), (36, 32, 42))
     piso(d, a=(60, 58, 66), b=(54, 52, 60))
+    alfombra(d, 10, 12, 10, 8)                                     # alfombra vieja al centro, como en todo garage de ensayo
+    afiche(d, 'der', 20, 36, 6, 12, color=P['teal'])              # afiche de un toque sobre los paneles
     return im, d
 
 
@@ -337,6 +339,17 @@ def oficina(f=0):
     pts = en_muro(d, 'der', 10, 20, 12, 22, (140, 150, 160), (90, 96, 106))
     for k in range(2, 22, 3):
         d.line([(pts[0][0], pts[0][1] + k), (pts[1][0], pts[1][1] + k)], fill=(96, 104, 116))
+    # detalle de oficina según referencias: archivador contra el muro del fondo, reloj y calendario en el muro
+    # izquierdo, planta en el rincón
+    r = prisma(d, LADO - 6, 1, 0, 4, 3, 16, GRIS)
+    for k in (5, 10):
+        d.line([(r['D'][0] + 1, r['D'][1] - k), (r['C'][0] - 1, r['C'][1] - k)], fill=(70, 74, 86))
+    X, Y = iso(0, 16); Y -= 38
+    d.ellipse([X - 4, Y - 4, X + 4, Y + 4], fill=P['crema'], outline=LINEA)
+    d.line([(X, Y), (X, Y - 3)], fill=LINEA); d.line([(X, Y), (X + 2, Y + 1)], fill=LINEA)
+    pts = en_muro(d, 'izq', 22, 30, 5, 7, P['crema'], LINEA)
+    d.line([pts[0], pts[1]], fill=P['rojo'], width=2)
+    planta(d, 1, LADO - 5)
     return im, d
 
 
@@ -348,8 +361,7 @@ def tienda(f=0):
     for muro in ('izq', 'der'):
         for z in (14, 32):
             pts = en_muro(d, muro, 2, z, LADO - 6, 2, P['madera_osc'], LINEA)
-            x0, y0 = pts[3]
-            x1, y1 = pts[2]
+            (x0, y0), (x1, y1) = sorted([pts[3], pts[2]])        # en el muro izquierdo los puntos vienen al revés y no se dibujaba ningún disco
             n = (x1 - x0) // 2
             for k in range(n):
                 t = k / max(1, n)
@@ -358,6 +370,7 @@ def tienda(f=0):
                 c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'])[(k * 7 + z) % 6]
                 d.line([(x, y - 2), (x, y - 10)], fill=c)
                 d.point((x, y - 10), fill=LINEA)
+    planta(d, 1, LADO - 5)
     return im, d
 
 
