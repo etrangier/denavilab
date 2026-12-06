@@ -107,6 +107,16 @@ de público (54, 56, 59, 62, 63) quedan para cuando la escena pueda depender del
 Regla de multitud: dos filas separadas 20 celdas de profundidad (x + y) y 6 a 8 celdas en (x − y), dibujadas de atrás
 hacia adelante, para que se vea la cara de cada persona.
 
+### Poses (iso.py)
+Pedido del dueño: trabajar los dibujos situacionales, no recortar el sprite de pie. Las poses parten de cualquier sprite
+del juego y redibujan piernas y brazos con sus propios colores, así sirven para el protagonista y las seis mujeres:
+`pose_sentado` (muslos hacia el frente, canillas cortas, zapatos adelante), `pose_caminando(sp, paso)` (una pierna
+adelante y otra atrás, brazos cruzados al revés; dos pasos), `pose_bailando(sp, tiempo)` (un brazo arriba, el pie
+contrario levantado; dos tiempos), `pose_cantando` (boca abierta y micrófono en la mano), `manos_tocando` (las manos
+sobre los pads, alternando con el cuadro) y `acostado_en_cama` (cabeza sobre la almohada con la cara al frente, cuerpo
+como bulto bajo la frazada, pies al final). `gente()` de la tanda 3 entiende los modos `baila` y `camina`.
+Hoja: `vinetas/poses-hoja.png`.
+
 ### Personajes con sprite propio y retratos
 `arte/bocetos/personajes.py` arma seis mujeres en el formato del juego (32×32, ojos abiertos y cerrados) a partir de las
 caras dibujadas por el dueño (`arte/retratos/fuente/caras-1.png` y `caras-2.png`): cuerpo del protagonista recoloreado,

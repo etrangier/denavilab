@@ -613,6 +613,107 @@ def acostado(sp):
     return sp.rotate(90, expand=True)
 
 
+# ---------- poses ----------
+# Todas parten del sprite de pie (32x32: cabeza filas 0-16, torso 17-26 con las manos en 23-24, piernas 27-31) y
+# redibujan piernas y brazos con los colores del propio sprite, así sirven para el protagonista y para los personajes
+# con sprite propio. TRAZO es el contorno de los sprites.
+TRAZO = (29, 25, 34)
+
+
+def _colores(sp):
+    px = sp.load()
+    return dict(pant_cla=px[12, 28][:3], pant_osc=px[13, 28][:3], zap_cla=px[12, 30][:3], zap_osc=px[13, 30][:3],
+                manga=px[11, 20][:3], piel=px[11, 23][:3], ropa=px[15, 21][:3])
+
+
+def _borrar(sp, caja):
+    sp.paste((0, 0, 0, 0), caja)
+
+
+def _pierna(d, c, x0, y0, largo, zapato=True):
+    """Una pierna vertical de 4 de ancho desde (x0, y0): contorno, dos tonos de pantalón y zapato al final."""
+    d.rectangle([x0, y0, x0 + 3, y0 + largo], fill=c['pant_cla'], outline=TRAZO)
+    d.line([(x0 + 2, y0), (x0 + 2, y0 + largo - 1)], fill=c['pant_osc'])
+    if zapato:
+        d.rectangle([x0, y0 + largo - 1, x0 + 3, y0 + largo], fill=c['zap_cla'], outline=TRAZO)
+        d.point((x0 + 2, y0 + largo - 1), fill=c['zap_osc'])
+
+
+def pose_sentado(sp):
+    """Sentado de frente: los muslos vienen hacia el que mira y las canillas bajan con los zapatos adelante."""
+    s = sp.copy(); c = _colores(s); d = ImageDraw.Draw(s)
+    _borrar(s, (0, 27, 32, 32))
+    d.rectangle([10, 26, 21, 28], fill=c['pant_cla'], outline=TRAZO)        # los muslos
+    d.line([(15, 27), (16, 27)], fill=c['pant_osc']); d.line([(11, 28), (20, 28)], fill=c['pant_osc'])
+    _pierna(d, c, 11, 28, 3); _pierna(d, c, 17, 28, 3)                      # canillas cortas y zapatos
+    return s
+
+
+def pose_caminando(sp, paso=0):
+    """Caminando: una pierna adelante (entera) y la otra atrás (más corta), brazos que se cruzan al revés."""
+    s = sp.copy(); c = _colores(s); d = ImageDraw.Draw(s)
+    _borrar(s, (0, 27, 32, 32))
+    if paso % 2 == 0:
+        _pierna(d, c, 10, 27, 4); _pierna(d, c, 18, 27, 3)
+    else:
+        _pierna(d, c, 11, 27, 3); _pierna(d, c, 17, 27, 4)
+    # las manos: una sube y la otra baja
+    for lado, arriba in ((11, paso % 2 == 0), (19, paso % 2 == 1)):
+        d.rectangle([lado, 23, lado + 1, 24], fill=c['manga'])
+        d.rectangle([lado, 22 if arriba else 24, lado + 1, 23 if arriba else 25], fill=c['piel'])
+    return s
+
+
+def pose_bailando(sp, tiempo=0):
+    """Bailando: un brazo arriba, el pie contrario levantado y el cuerpo un poco inclinado."""
+    s = sp.copy(); c = _colores(s); d = ImageDraw.Draw(s)
+    izq = tiempo % 2 == 0
+    _borrar(s, (0, 27, 32, 32))
+    if izq:
+        _pierna(d, c, 11, 27, 4); _pierna(d, c, 17, 26, 2)        # pie derecho levantado
+    else:
+        _pierna(d, c, 11, 26, 2); _pierna(d, c, 17, 27, 4)
+    x = 8 if izq else 22
+    d.rectangle([x + (1 if izq else -1), 23, x + (2 if izq else 0), 24], fill=c['ropa'])  # borra la mano que sube
+    d.rectangle([x, 12, x + 1, 19], fill=c['manga'], outline=None)                       # el brazo arriba
+    d.rectangle([x, 10, x + 1, 11], fill=c['piel'])                                      # la mano
+    d.line([(x - 1 if izq else x + 2, 10), (x - 1 if izq else x + 2, 19)], fill=TRAZO)   # contorno exterior del brazo
+    return s
+
+
+def pose_cantando(sp):
+    """Cantando: boca abierta y el micrófono en la mano, a la altura de la boca."""
+    s = boca_abierta(sp); c = _colores(s); d = ImageDraw.Draw(s)
+    d.rectangle([22, 17, 23, 22], fill=c['manga'])                 # el antebrazo sube por fuera del torso
+    d.rectangle([22, 14, 24, 16], fill=c['piel'], outline=None)   # la mano
+    d.rectangle([20, 12, 21, 14], fill=P['gris'], outline=TRAZO)  # la cabeza del micrófono, frente a la boca
+    d.line([(22, 15), (24, 17)], fill=TRAZO)
+    return s
+
+
+def manos_tocando(d, sp, X, Y, f=0):
+    """Las manos sobre los pads: dos cuadrados de piel que alternan de pad con el cuadro. (X, Y) es el centro de la cara
+    superior del equipo en pantalla."""
+    piel = _colores(sp)['piel']
+    dx = (0, 2, 2, 0)[f % 4]
+    d.rectangle([X - 5 + dx, Y - 1, X - 3 + dx, Y], fill=piel, outline=None)
+    d.rectangle([X + 2 - dx, Y - 2, X + 4 - dx, Y - 1], fill=piel, outline=None)
+
+
+def acostado_en_cama(im, x, y, w, h, sp, dz=0, mat=TELA):
+    """Acostado en una cama dibujada con cama(x, y, w, h): la cabeza descansa sobre la almohada, baja, con la cara hacia
+    el que mira, y el cuerpo es un bulto bajo la frazada a lo largo de la cama, con los pies al final.
+    Devuelve el centro de la cabeza en pantalla para colgar emotes."""
+    d = ImageDraw.Draw(im)
+    prisma(d, x + 1, y + 4, 8, w - 2, h - 6, 3, mat)          # el cuerpo bajo la frazada
+    prisma(d, x + 2, y + h - 4, 8, w - 4, 2, 4, mat)          # los pies, un bulto más alto al final
+    X, Y = iso(x + w // 2, y + 3)
+    cabeza = sp.crop((5, 0, 27, 15))                          # sin el cuello: el mentón se hunde en la frazada
+    arriba = Y - 8 - cabeza.height - dz + 3
+    im.alpha_composite(cabeza, (X - cabeza.width // 2, arriba))
+    return X, arriba + cabeza.height // 2
+
+
 def sentado(sp):
     """El sprite sin las piernas (de la cintura para abajo transparente): queda detrás de un escritorio o sobre una silla."""
     s = sp.copy()
