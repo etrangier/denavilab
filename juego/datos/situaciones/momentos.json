@@ -96,7 +96,7 @@
     {
       "id": "lista_de_schair",
       "persona": { "nombre": "Schair", "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)", "id": "amigo_concepcion" },
-      "texto": "Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.",
+      "texto": "Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a dos mil kilómetros.",
       "repetible": true,
       "peso": 0.7,
       "opciones": [
@@ -155,7 +155,7 @@
     {
       "id": "madrugada_en_la_cocina",
       "persona": { "nombre": "Las cinco de la mañana", "rol": "una hora que nadie te pide", "institucion": true },
-      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
       "repetible": true,
       "peso": 0.8,
       "opciones": [
@@ -169,7 +169,7 @@
     {
       "id": "set_en_el_suelo",
       "persona": { "nombre": "Tu pieza, de noche", "rol": "la alfombra, los equipos y los cables", "institucion": true },
-      "texto": "Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+      "texto": "Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
       "etapaMin": 0,
       "etapaMax": 1,
       "peso": 0.8,
@@ -320,7 +320,7 @@
       "condiciones": [{ "variable": "caja", "min": 4 }],
       "opciones": [
         { "id": "comprar", "texto": "Lo compras: renuevas tu equipo y aceptas aprenderlo de cero", "prob": 90, "habilidad": null, "compra": "sp404", "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva." },
-        { "id": "usado", "texto": "Preguntas por uno usado, más simple, y te lo llevas", "prob": 90, "habilidad": null, "compra": "sampler", "horas": 2, "exito": {}, "fracaso": {}, "consecuencia": "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
+        { "id": "usado", "texto": "Preguntas por uno usado, más simple, y te lo llevas", "prob": 90, "habilidad": null, "compra": "sampler", "usado": true, "horas": 2, "exito": {}, "fracaso": {}, "consecuencia": "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
         { "id": "probar", "texto": "Pides probarlo media hora, sin comprar", "prob": 65, "habilidad": "produccion", "horas": 2, "exito": { "motivacion": 1, "contactos": 1 }, "fracaso": {}, "consecuencia": "El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta." },
         { "id": "dominar", "texto": "Te vas a casa a dominar lo que ya tienes", "prob": 70, "habilidad": "produccion", "horas": 6, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada." }
       ],

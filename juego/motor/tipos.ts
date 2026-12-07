@@ -125,6 +125,8 @@ export type OpcionPreparada = {
   pide?: Capacidad;
   /** Compra este equipo del catálogo al elegirla (DISENO_SETUP.md §8). */
   compra?: string;
+  /** La compra es de segunda mano: cobra el precio usado. */
+  usado?: boolean;
   prestado?: boolean;
   origen: OrigenOpcion;
 };

@@ -2214,7 +2214,7 @@ Le dices que otro día, y no vuelves
 
 :: lista_de_schair [situacion momentos]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
-Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.
+Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a dos mil kilómetros.
 
 /* opciones: [[lista_de_schair/entera]] [[lista_de_schair/indie]] [[lista_de_schair/tu_lista]] [[lista_de_schair/no_alcanzas]] · [[Situaciones]] */
 
@@ -2350,7 +2350,7 @@ Se te pasa; la tetera se enfría y tú también
 
 :: madrugada_en_la_cocina [situacion momentos]
 /* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
-Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
+Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
 
 /* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */
 
@@ -2384,7 +2384,7 @@ Sigues después del trabajo también, sin parar
 
 :: set_en_el_suelo [situacion momentos]
 /* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
-Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
+Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
 
 /* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */
 

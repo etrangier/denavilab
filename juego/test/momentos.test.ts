@@ -84,4 +84,34 @@ describe('momentos: escuchar, crear y descansar', () => {
     expect(movs.some((c) => /^Compra:/.test(c))).toBe(false);
     expect(cumpleCondiciones(primer, e, m2.reglas)).toBe(true);
   });
+
+  it('todo `compra` apunta a un equipo del catálogo, y la opción usada cobra el precio usado', () => {
+    const m2 = mundo();
+    const ids = new Set(m2.equipos!.catalogo.map((x) => x.id));
+    for (const s of m2.catalogo.situaciones) for (const o of s.opciones) if (o.compra) expect(ids.has(o.compra), `${s.id}/${o.id}`).toBe(true);
+    const solo = { ...m2, catalogo: { ...m2.catalogo, situaciones: m2.catalogo.situaciones.filter((s) => s.id === 'vitrina_del_sampler') } };
+    let e = estadoCon(solo, { caja: 8 });
+    e.finanzas.pesos = 3_000_000;
+    e = prepararRonda(e, solo);
+    const sampler = m2.equipos!.catalogo.find((x) => x.id === 'sampler')!;
+    expect(e.situacion!.opciones.find((o) => o.id === 'usado')!.costoPesos).toBe(sampler.precioUsado);
+  });
+
+  it('si no te alcanza, la opción de compra queda sin compra: no te endeudas por un equipo sin verlo venir', () => {
+    const m2 = mundo();
+    const solo = { ...m2, catalogo: { ...m2.catalogo, situaciones: m2.catalogo.situaciones.filter((s) => s.id === 'vitrina_del_sampler') } };
+    let e = estadoCon(solo, { caja: 5 });
+    e.finanzas.pesos = 300_000; // menos que el usado (180.000 sí alcanza) y que el nuevo (950.000 no)
+    e = prepararRonda(e, solo);
+    const ops = e.situacion!.opciones;
+    expect(ops.find((o) => o.id === 'usado')).toBeDefined();
+    const sinPlata = ops.find((o) => o.id === 'comprar_sin_plata')!;
+    expect(sinPlata.texto).toMatch(/no te alcanza: cuesta \$950\.000/);
+    expect(sinPlata.compra).toBeUndefined();
+    expect(sinPlata.costoPesos ?? 0).toBe(0);
+    const pesos = e.finanzas.pesos;
+    e = jugar(e, { opcion: 'comprar_sin_plata', inversion: 0 }, solo);
+    expect(e.equipo.tengo.some((x) => x.catalogo === 'sp404')).toBe(false);
+    expect(e.finanzas.pesos).toBeGreaterThanOrEqual(pesos - 1); // nada se cobró por la opción (el sueldo del trimestre entra aparte)
+  });
 });

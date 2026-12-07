@@ -153,7 +153,9 @@ export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, 
     b.equipo.dominio[eq.id] = 0;
     b.equipo.compras.push({ ronda: b.ronda, id: eq.id, nombre: def.nombre });
     if (b.plan.equipo) b.plan.equipo = [...b.plan.equipo, eq.id];
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'musica', id: 'compra', texto: `Compraste ${def.nombre}: ${def.descripcion} El primer trimestre rinde menos mientras lo aprendes; después trae ideas.` });
+    const rondas = def.aprendizaje?.rondas ?? 1;
+    const curva = rondas === 1 ? 'El primer trimestre rinde menos' : `Los primeros ${rondas} trimestres rinden menos`;
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'musica', id: 'compra', texto: `Compraste ${def.nombre}: ${def.descripcion} ${curva} mientras lo aprendes; después trae ideas.` });
   }
 }
 
