@@ -71,7 +71,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_20"
@@ -465,7 +466,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_75"
@@ -626,7 +628,8 @@
           "exito": {},
           "fracaso": {
             "vinculos": -1
-          }
+          },
+          "consecuencia": "{frag:postergas}"
         }
       ],
       "etapaMax": 3,
@@ -711,7 +714,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "etapaMax": 3,
@@ -1020,7 +1024,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_80"
@@ -1089,7 +1094,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_50"
@@ -1147,7 +1153,8 @@
           "exito": {},
           "fracaso": {
             "salud": -2
-          }
+          },
+          "consecuencia": "{frag:sigues_igual}"
         }
       ],
       "escena": "escena_42"

@@ -1,6 +1,6 @@
 :: Situaciones [hub]
 Las situaciones del catálogo. Cada pasaje es lo que se lee en el juego; cada opción tiene su pasaje con lo que dice y lo que pasa después.
-Los comentarios /* */ traen los números del motor: son referencia, no se editan aquí. Para que la escena que acompaña a una situación sea otra, cambia `escena:` en su primera línea.
+Los comentarios /* */ traen los números del motor: son referencia, no se editan aquí. El que empieza por `nota:` es tuyo: dice de qué se trata el pasaje y para qué está, y vuelve al JSON al importar. Los trozos que se repiten en varias situaciones se citan con `{frag:nombre}` ([[Fragmentos]]). Para que la escena que acompaña a una situación sea otra, cambia `escena:` en su primera línea.
 
 ''Escalera por etapas (DISENO_ESCALERA.md §3). Personas ficticias; montos de juego sin_verificar.'' (escalera.json)
 * [[productor_opinion]]
@@ -112,7 +112,7 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[temporada_de_verano]]
 * [[el_local_cambia_de_dueno]]
 
-Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva).
+Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva) · [[Fragmentos]] (textos que se repiten).
 
 [[Inicio]]
 
@@ -477,7 +477,7 @@ Le mandas tres temas a medio terminar para que elija
 :: productor_opinion/no [opcion escalera etapa-maquetas etapa-escena-local tipo-crear]
 Le agradeces, pero todavía no te sientes listo
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[productor_opinion]] */
 
@@ -647,7 +647,7 @@ Les propones abrir cada fecha con un set ambient tuyo
 :: ciclo_electronica/no [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 No te ves tocando de noche todos los meses
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[ciclo_electronica]] */
 
@@ -715,7 +715,7 @@ Le propones transmitir en vivo desde los dos lugares
 :: fecha_concepcion/postergar [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le pides dejarlo para cuando tengas más ahorros
 /* 85% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:postergas}
 
 /* [[fecha_concepcion]] */
 
@@ -749,7 +749,7 @@ Les agradeces y lo autoeditas con mejor mezcla
 :: micro_sello/no [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 No te convence ceder los derechos
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[micro_sello]] */
 
@@ -885,7 +885,7 @@ Pides menos al mes, pero con porcentaje de regalías
 :: beats_productora/no [opcion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 No quieres hacer música que no es tuya
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[beats_productora]] */
 
@@ -919,7 +919,7 @@ Pagas a un abogado para revisar el contrato
 :: sincronizacion/no [opcion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 No quieres tu tema en un comercial
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[sincronizacion]] */
 
@@ -953,7 +953,7 @@ Le pides ayuda a alguien cercano para repartir la carga
 :: agotamiento/seguir [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
 Sigues igual: ya pasará
 /* 40% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:sigues_igual}
 
 /* [[agotamiento]] */
 
@@ -1089,7 +1089,7 @@ La pieza suena más seca y tus mezclas, más claras. El vecino te saluda otra ve
 :: vecino_ruido/seguir [opcion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 Sigues igual; es tu casa
 /* 50% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:sigues_igual}
 
 /* [[vecino_ruido]] */
 
@@ -1157,7 +1157,7 @@ El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirl
 :: francisca_arreglo/no [opcion etapas etapa-escena-local etapa-circuito tipo-aprender]
 No alcanzas; se lo dices con tiempo
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[francisca_arreglo]] */
 
@@ -1259,7 +1259,7 @@ No viajas; mandas un video para la sala
 :: carolina_estreno/no [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 No puedes viajar ahora
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[carolina_estreno]] */
 
@@ -1327,7 +1327,7 @@ Le propones hacer la música del pódcast, pagada
 :: valentina_podcast/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 No te tinca hablar una hora; le dices que no
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[valentina_podcast]] */
 
@@ -1361,7 +1361,7 @@ Grabas la sesión y la subes como un programa
 :: hugo_sesion/no [opcion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 No puedes ese sábado
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[hugo_sesion]] */
 
@@ -1463,7 +1463,7 @@ Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos.
 :: matias_jingle/no [opcion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 No haces publicidad
 /* 85% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[matias_jingle]] */
 
@@ -1531,7 +1531,7 @@ Le recomiendas a alguien de tu red y los juntas
 :: carolina_serie/no [opcion etapas etapa-media-jornada etapa-vivir tipo-crear]
 No puedes comprometerte nueve meses
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[carolina_serie]] */
 
@@ -1721,7 +1721,7 @@ Tocan mal y fuerte durante tres horas. Te duelen las manos y te ríes.
 :: jam_garage/mirar [opcion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 Vas a mirar y a conversar
 /* 85% de éxito, 3 h, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:vas_de_publico}
 
 /* [[jam_garage]] */
 
@@ -1755,7 +1755,7 @@ Aprendes más en la media hora de probarlo que en las dos de mirar.
 :: tutorial_nocturno/dormir [opcion etapas etapa-maquetas tipo-aprender]
 Te vas a dormir; mañana sigues
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:duermes}
 
 /* [[tutorial_nocturno]] */
 
@@ -1837,7 +1837,7 @@ Vas de público y saludas a la banda después
 :: telonear_banda_nacional/no [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 No postulas; no te sientes listo
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[telonear_banda_nacional]] */
 
@@ -1871,7 +1871,7 @@ Recomiendas a otro DJ y te quedas con el contacto
 :: matrimonio_dj/no [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 No pones música de otros
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[matrimonio_dj]] */
 
@@ -1973,7 +1973,7 @@ Pones música grabada y te llevas algo
 :: fonda_fiestas_patrias/no [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Pasas; el dieciocho es para descansar
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[fonda_fiestas_patrias]] */
 
@@ -2109,7 +2109,7 @@ Propones un tema juntos en vez de un remix
 :: remix_para_otro/no [opcion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 No remezclas música que no te gusta
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[remix_para_otro]] */
 
@@ -2211,7 +2211,7 @@ Solo digital, con un video de un tema
 :: lanzamiento_en_vivo/postergar [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 Postergas el lanzamiento un trimestre más
 /* 85% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:postergas}
 
 /* [[lanzamiento_en_vivo]] */
 
@@ -2279,7 +2279,7 @@ Vas a una sola fecha, la más grande
 :: intercambio_fechas/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 No puedes salir de la región ahora
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[intercambio_fechas]] */
 
@@ -2381,7 +2381,7 @@ Te acuerdas de la casa donde sonaba. Hay un ritmo de guitarra que querrías samp
 :: noche_de_discos/dormir [opcion momentos toda-etapa tipo-sampledelia]
 Te quedas dormido a la mitad del lado A
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:duermes}
 
 /* [[noche_de_discos]] */
 
@@ -2857,7 +2857,7 @@ Sin arreglos ni capas. Al escucharla te das cuenta de que no le falta nada.
 :: ukelele_de_noche/dormir [opcion momentos toda-etapa tipo-en-vivo]
 Tocas diez minutos y te vas a dormir
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:duermes}
 
 /* [[ukelele_de_noche]] */
 
@@ -3061,7 +3061,7 @@ Nadie comenta, pero un primo te pregunta después dónde se escucha.
 :: living_de_pamela/no [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Dices que no, que otro día
 /* 90% de éxito, sin oficio */
-(sin consecuencia escrita todavía)
+{frag:declinas}
 
 /* [[living_de_pamela]] */
 
@@ -3610,6 +3610,7 @@ Dices que no: prefieres no mezclar el trabajo con la música
 /* [[aniversario_instituto]] */
 
 :: micro_abierto_con_el_sampler [situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
+/* nota: Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez. */
 /* Molly, profesora de música, organiza el micrófono abierto del centro cultural · escena: escena_55 */
 El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
 
@@ -3644,6 +3645,7 @@ Te vas con el sampler en la mochila sin haberlo sacado.
 /* [[micro_abierto_con_el_sampler]] */
 
 :: cafe_de_la_tarde [situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
+/* nota: El café de Daniela: la primera vez que tocar de fondo paga. Abre la fuente «restoran» sin cruzar el ferry; Daniela entra a tu red si sale bien. */
 /* Daniela, dueña de un café en el centro, te escuchó en el micrófono abierto · escena: escena_91 */
 Daniela te escribe: tiene un café chico en el centro y los sábados en la tarde se le llena de gente que conversa. Te ofrece dos horas de fondo con {samplear}, el consumo y veinte mil. «Nada fuerte, que se pueda hablar encima».
 
@@ -3678,6 +3680,7 @@ Daniela te dice que la puerta queda abierta. Te quedas pensando en eso camino a 
 /* [[cafe_de_la_tarde]] */
 
 :: restoran_de_la_costanera [situacion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
+/* nota: El restorán de la costanera: el salto de café a restorán. Pide a Daniela en tu red (ella te recomienda) y paga más por noche, con sonido del local. */
 /* El restorán de la costanera, el dueño te escuchó en el café de Daniela · escena: escena_89 */
 El dueño de un restorán de la costanera comió en el café de Daniela un sábado y te quiere los jueves y viernes: música de fondo mientras la gente cena, volumen bajo, sin hablar por el micrófono. Ochenta mil al mes. El parlante es el del local.
 
@@ -3712,6 +3715,7 @@ Una noche de viernes. Suena bien, cobras y te vas en micro. El dueño dice que t
 /* [[restoran_de_la_costanera]] */
 
 :: la_mochila_y_la_micro [situacion restoranes toda-etapa tipo-crear]
+/* nota: La mochila y la micro: el viaje de vuelta como situación repetible. Muestra el costo real del circuito (horas, cansancio, nada de plata) y sostiene la fuente. */
 /* La micro de las siete, un jueves de lluvia, camino al restorán · escena: escena_18 */
 Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.
 
@@ -3746,6 +3750,7 @@ El teclado no cabe en la mochila: lo llevas abrazado en la micro. Tocas dos tema
 /* [[la_mochila_y_la_micro]] */
 
 :: invertir_en_el_circuito [situacion restoranes toda-etapa tipo-en-vivo]
+/* nota: Invertir en el circuito: comprar un parlante portátil (nuevo o usado) o pedírselo a Pablo. Quita el castigo por sonido del local; la decisión de plata del arco. */
 /* El parlante del local, zumba desde el primer set · escena: escena_89 */
 El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.
 
@@ -3780,6 +3785,7 @@ Encuentras el volumen donde zumba menos. Funciona hasta que no funciona.
 /* [[invertir_en_el_circuito]] */
 
 :: temporada_de_verano [situacion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
+/* nota: La temporada de verano: la recompensa del arco. Solo en diciembre a febrero, con parlante propio y la fuente abierta; es donde el circuito paga de verdad. */
 /* La terraza con turistas, enero y febrero en la costanera · escena: escena_90 */
 Verano. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas.
 
@@ -3814,6 +3820,7 @@ Dices que no a plata de verdad. La pieza con la ventana abierta y el sampler sob
 /* [[temporada_de_verano]] */
 
 :: el_local_cambia_de_dueno [situacion restoranes toda-etapa tipo-en-vivo]
+/* nota: El local cambia de dueño: el final posible del arco tras tres trimestres. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»). */
 /* El dueño nuevo del restorán, quiere «algo más alegre» · escena: escena_89 */
 El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.
 
@@ -3857,6 +3864,7 @@ Para escribir una situación nueva desde Twine: copia la plantilla que más se p
 [[Situaciones]]
 
 :: plantilla_en_vivo [plantilla etapa-maquetas tipo-en-vivo]
+/* nota: de qué se trata esta situación y para qué está (esta línea vuelve al JSON) */
 /* Nombre de pila, quién es (o el lugar, si no es una persona) · escena: escena_55 */
 Dónde estás, quién te lo ofrece y qué te propone, en tres o cuatro frases. Nombra tu equipo con {samplear} o {en_vivo}: el juego lo cambia por el tuyo.
 
@@ -3891,6 +3899,7 @@ Lo que pasa después, en una o dos frases (la consecuencia).
 /* [[plantilla_en_vivo]] */
 
 :: plantilla_persona [plantilla toda-etapa tipo-relaciones]
+/* nota: de qué se trata esta situación y para qué está (esta línea vuelve al JSON) */
 /* Nombre de pila, su relación contigo · id de la persona en tu red · escena: escena_30 */
 Qué pasa con esa persona y qué te pide o te ofrece. Si sale bien y no era de tu red, entra a ella.
 
@@ -3925,6 +3934,7 @@ Lo que pasa después, en una o dos frases (la consecuencia).
 /* [[plantilla_persona]] */
 
 :: plantilla_momento [plantilla toda-etapa tipo-practicar]
+/* nota: de qué se trata esta situación y para qué está (esta línea vuelve al JSON) */
 /* El lugar o el objeto (institución: no entra a la red) · escena: escena_48 */
 Una noche o una tarde sin nada que entregar. Qué hay delante y qué eliges hacer con ese rato.
 

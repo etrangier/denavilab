@@ -3,13 +3,14 @@
 // siguen en el JSON y los importadores no las leen.
 //
 // - Familia (con color en StoryData → tag-colors): situacion (verde), opcion (azul), escena (morado), lugar (amarillo),
-//   hub (naranjo), plantilla (rojo).
+//   hub (naranjo), plantilla (rojo), fragmento (naranjo, como los hubs: Twine solo trae seis colores).
 // - Catálogo: provisional, escalera, etapas, momentos, restoranes (el nombre del archivo JSON).
 // - Etapa en que puede salir una situación: etapa-maquetas, etapa-escena-local, etapa-circuito, etapa-media-jornada,
 //   etapa-vivir; «toda-etapa» si sale en todas.
 // - Escena tipo: tipo-<corto> según el grupo de la escena que acompaña a la situación (y en la escena misma).
 export const COLORES: Record<string, string> = {
   situacion: 'green', opcion: 'blue', escena: 'purple', lugar: 'yellow', hub: 'orange', plantilla: 'red',
+  fragmento: 'orange', // Twine 2.6 trae seis colores y están tomados: comparte el de los hubs y se filtra por la etiqueta
 };
 
 /** Grupo de arte/escenas.json → etiqueta corta. */

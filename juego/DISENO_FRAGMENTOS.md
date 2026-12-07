@@ -1,6 +1,6 @@
 # Fragmentos de texto y notas por pasaje: escribir una vez, leer en muchas escenas
 
-Pedido del dueño (2026-12-07), tras ordenar el Twine por colores y etiquetas: que la edición de un texto en una escena pueda replicarse sola en otras, para no escribir todo de nuevo; y que por dentro cada pasaje lleve comentarios que expliquen de qué se trata. **Propuesta, no implementada.** Se implementa cuando el dueño apruebe (§7).
+Pedido del dueño (2026-12-07), tras ordenar el Twine por colores y etiquetas: que la edición de un texto en una escena pueda replicarse sola en otras, para no escribir todo de nuevo; y que por dentro cada pasaje lleve comentarios que expliquen de qué se trata. **Aprobada por el dueño el 2026-12-07 («Apruebo, impleméntala») e implementada ese mismo día** (§8).
 
 ## 1. Lo que hay hoy
 
@@ -48,3 +48,11 @@ Un catálogo de **fragmentos** con nombre (`datos/fragmentos.json`, editable des
 1. ¿Los 12 fragmentos de partida (§3) te sirven, o prefieres partir con menos y escribirlos tú en Twine?
 2. ¿Relleno con fragmentos las consecuencias vacías que calcen (no ir, postergar, dormir), o las dejas vacías hasta que las escribas?
 3. ¿Las notas de partida las escribo yo para restoranes y escenas (§4), o las dejas todas vacías?
+
+## 8. Lo que quedó implementado (2026-12-07)
+
+- Motor: `motor/texto.ts` (`conFragmentos`, `citas`, `falta`, `buscadorDe`); `prepararSituacion` pega los fragmentos del texto, de las opciones y de las consecuencias antes que el equipo, y las consecuencias ahora también pasan por `conTuEquipo`. `Mundo.fragmentos`, `cargarFragmentos` y `zFragmento` en el esquema (id en minúsculas, sin anidar). Campo `nota` opcional en situaciones y opciones.
+- Catálogo: `datos/fragmentos.json` con los 12 de §3 (`declinas` en vez de `no_vas`, `sigues_igual` y `vas_de_publico` en vez de `pides_prestado` y `llamas_a_schair`, que no tenían dónde usarse todavía). Respuesta por defecto a las tres preguntas de §7, al no venir otra con la aprobación: los 12 se escribieron; se rellenaron 25 consecuencias vacías (17 `declinas`, 3 `duermes`, 2 `postergas`, 2 `sigues_igual`, 1 `vas_de_publico`) solo donde el texto de la opción calzaba con el fragmento, y se dejaron vacías 13 que la regla había tomado pero no calzaban («no alcanzas a despedirte», «lo miras pasar», «cierras el formulario»); las notas de las siete situaciones de los restoranes las escribió Claude, las demás quedan vacías para el dueño. Las escenas ya tenían su línea `notas:`; no se duplicó.
+- Twine: hub `Fragmentos` (con quién cita a cada uno), pasajes `frag_<id> [fragmento]` (naranjo, como los hubs: Twine 2.6 solo trae seis colores), columna propia en el grafo entre las plantillas y las escenas, `fragmentos_a_twee.ts` y `twee_a_fragmentos.ts` en `twine:exportar` / `twine:importar`. `D.conTexto` en el puente toma primero el pasaje `frag_<id>` y después el catálogo; `conEquipo` en `juego.twee` lo usa para el relato, las opciones, las consecuencias y el texto de la escena. Las plantillas traen la línea `/* nota: … */` de ejemplo.
+- Notas: `partir` en `twee_a_situaciones.ts` lee bloques `/* */` de varias líneas; `notaDe` devuelve solo el que empieza por `nota:`; el importador compara y guarda `nota` como cualquier otro campo. Los exportadores la escriben en la primera línea del pasaje.
+- Tests (`test/fragmentos.test.ts` y `test/twine.test.ts`): pegar, minúscula en medio de frase, cita sin fragmento visible, fragmento que nombra el equipo dentro de la situación preparada, catálogo sin citas rotas, notas de los restoranes, ida y vuelta de fragmentos y notas (de varias líneas también), hub y posiciones. 435 tests.

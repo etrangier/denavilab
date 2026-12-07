@@ -10,6 +10,7 @@
     "id": "molly"
    },
    "texto": "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
+   "nota": "Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez.",
    "repetible": true,
    "peso": 1.5,
    "etapaMax": 1,
@@ -105,6 +106,7 @@
     "id": "daniela"
    },
    "texto": "Daniela te escribe: tiene un café chico en el centro y los sábados en la tarde se le llena de gente que conversa. Te ofrece dos horas de fondo con {samplear}, el consumo y veinte mil. «Nada fuerte, que se pueda hablar encima».",
+   "nota": "El café de Daniela: la primera vez que tocar de fondo paga. Abre la fuente «restoran» sin cruzar el ferry; Daniela entra a tu red si sale bien.",
    "condiciones": [
     {
      "hito": "primera_vez_en_vivo"
@@ -210,6 +212,7 @@
     "institucion": true
    },
    "texto": "El dueño de un restorán de la costanera comió en el café de Daniela un sábado y te quiere los jueves y viernes: música de fondo mientras la gente cena, volumen bajo, sin hablar por el micrófono. Ochenta mil al mes. El parlante es el del local.",
+   "nota": "El restorán de la costanera: el salto de café a restorán. Pide a Daniela en tu red (ella te recomienda) y paga más por noche, con sonido del local.",
    "condiciones": [
     {
      "persona": "daniela",
@@ -347,6 +350,7 @@
     "institucion": true
    },
    "texto": "Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.",
+   "nota": "La mochila y la micro: el viaje de vuelta como situación repetible. Muestra el costo real del circuito (horas, cansancio, nada de plata) y sostiene la fuente.",
    "condiciones": [
     {
      "fuente": "restoran"
@@ -420,6 +424,7 @@
     "institucion": true
    },
    "texto": "El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.",
+   "nota": "Invertir en el circuito: comprar un parlante portátil (nuevo o usado) o pedírselo a Pablo. Quita el castigo por sonido del local; la decisión de plata del arco.",
    "condiciones": [
     {
      "fuente": "restoran"
@@ -493,6 +498,7 @@
     "institucion": true
    },
    "texto": "Verano. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas.",
+   "nota": "La temporada de verano: la recompensa del arco. Solo en diciembre a febrero, con parlante propio y la fuente abierta; es donde el circuito paga de verdad.",
    "condiciones": [
     {
      "equipo": "parlante_portatil"
@@ -611,6 +617,7 @@
     "institucion": true
    },
    "texto": "El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.",
+   "nota": "El local cambia de dueño: el final posible del arco tras tres trimestres. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»).",
    "condiciones": [
     {
      "fuente": "restoran",

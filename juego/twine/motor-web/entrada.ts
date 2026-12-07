@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { HABILIDADES, HABITOS, MODOS_APRENDIZAJE, VARIABLES, zReglas, type HabilidadId, type VarId } from '../../config/reglas.ts';
 import { zPerfil, type Perfil } from '../../config/perfil.ts';
 import {
-  zCatalogo, zEquipoCatalogo, zFicha, zFichaEquipo, zLugar, zMazo, zPregunta, zRedes, zRubin, zTarea, type Catalogo,
+  zCatalogo, zEquipoCatalogo, zFicha, zFichaEquipo, zFragmento, zLugar, zMazo, zPregunta, zRedes, zRubin, zTarea, type Catalogo,
 } from '../../datos/esquema.ts';
 import reglasJson from '../../config/reglas.json' with { type: 'json' };
 import perfilJson from '../../config/perfiles/ejemplo.json' with { type: 'json' };
@@ -28,6 +28,7 @@ import tareasJson from '../../datos/aprender/tareas.json' with { type: 'json' };
 import fichasJson from '../../datos/equipos/fichas.json' with { type: 'json' };
 import catalogoEquiposJson from '../../datos/equipos/catalogo.json' with { type: 'json' };
 import lugaresJson from '../../datos/sampledelia/lugares.json' with { type: 'json' };
+import fragmentosJson from '../../datos/fragmentos.json' with { type: 'json' };
 import {
   cerrarPartida, jugar, JugadaInvalida, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA,
   probabilidadMostrada, reconstruir,
@@ -38,6 +39,7 @@ import { epilogo } from '../../motor/epilogo.ts';
 import { costoEnPesos, inversionMaxima, pesosPorPuntoInversion } from '../../motor/finanzas.ts';
 import { grillaEnTexto } from '../../motor/estudio.ts';
 import { conTuEquipo } from '../../motor/equipo.ts';
+import { buscadorDe, conFragmentos } from '../../motor/texto.ts';
 import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../../motor/reglas.ts';
 import { maquetaDe } from '../../datos/denavilab.ts';
 import { maquetasNuevas } from '../../motor/gustos.ts';
@@ -69,6 +71,7 @@ const mundo: Mundo = {
     catalogo: z.object({ equipos: z.array(zEquipoCatalogo) }).parse(catalogoEquiposJson).equipos,
   },
   lugares: z.object({ lugares: z.array(zLugar) }).parse(lugaresJson).lugares,
+  fragmentos: z.object({ fragmentos: z.array(zFragmento) }).parse(fragmentosJson).fragmentos,
 };
 
 /** El relato en Twine empieza desde cero (decisión del dueño, 2026-12-06): el perfil de ejemplo aporta la persona,
@@ -246,6 +249,12 @@ export const Denavi = {
   /** Las maquetas que la partida todavía no contó. */
   maquetasNuevas: (ms: Maqueta[]) => maquetasNuevas(exigir(), ms),
   conTuEquipo: (texto: string) => conTuEquipo(texto, exigir()),
+  /** Fragmentos ({frag:id}: primero lo que dé `buscar`, en Twine el pasaje frag_<id>; si no, el catálogo) y después tu equipo. */
+  conTexto: (texto: string, buscar?: (id: string) => string | undefined) => {
+    const del = buscadorDe(mundo.fragmentos);
+    const pegado = conFragmentos(texto, (id) => buscar?.(id) ?? del(id));
+    return estado ? conTuEquipo(pegado, estado) : pegado;
+  },
   clp, dec,
 };
 

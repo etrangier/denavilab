@@ -27,6 +27,7 @@ describe('twee', () => {
     corre('lugares_a_twee.ts');
     expect(corre('twee_a_situaciones.ts').trim()).toBe('sin cambios');
     expect(corre('twee_a_escenas.ts').trim()).toBe('sin cambios');
+    expect(corre('twee_a_fragmentos.ts').trim()).toBe('sin cambios');
     expect(corre('twee_a_lugares.ts').trim()).toBe('sin cambios');
   });
 
@@ -55,7 +56,7 @@ describe('estructura para editar en la app de Twine (colores, etiquetas, grafo, 
 
   it('StoryData trae los colores de las seis familias de etiquetas', () => {
     const data = leerTwee(src('juego.twee')).find((p) => p.nombre === 'StoryData')!;
-    expect(JSON.parse(data.texto)['tag-colors']).toEqual({ situacion: 'green', opcion: 'blue', escena: 'purple', lugar: 'yellow', hub: 'orange', plantilla: 'red' });
+    expect(JSON.parse(data.texto)['tag-colors']).toEqual({ situacion: 'green', opcion: 'blue', escena: 'purple', lugar: 'yellow', hub: 'orange', plantilla: 'red', fragmento: 'orange' });
   });
 
   it('cada situación y cada opción llevan catálogo, etapa y escena tipo; cada escena, su tipo corto', () => {
@@ -98,6 +99,49 @@ describe('estructura para editar en la app de Twine (colores, etiquetas, grafo, 
     expect(xy('escena_01')[0]).toBeGreaterThan(xy('plantilla_en_vivo')[0]); // las escenas, a la derecha de todo
     expect(xy('Portada')[1]).toBeLessThan(sy);                              // las pantallas y hubs, en la fila de arriba
     expect(new Set(ps.filter((p) => p.meta?.position).map((p) => p.meta!.position)).size).toBe(ps.length - 4); // sin cajas encimadas
+  });
+});
+
+describe('fragmentos y notas por pasaje (DISENO_FRAGMENTOS.md)', () => {
+  const src = (n: string) => readFileSync(join(RAIZ, 'twine', 'denavi-prototipo', 'src', n), 'utf8');
+
+  it('cada fragmento es un pasaje frag_<id> [fragmento] con su nota como comentario; el hub dice quién lo cita', async () => {
+    const { leerFragmentos } = await import('../twine/twee_a_fragmentos.ts');
+    const { destino } = await import('../twine/partir_twee.ts');
+    const catalogo = JSON.parse(readFileSync(join(RAIZ, 'datos', 'fragmentos.json'), 'utf8')).fragmentos as { id: string; texto: string; nota?: string }[];
+    const ps = leerTwee(src('fragmentos.twee'));
+    expect(leerFragmentos(src('fragmentos.twee'))).toEqual(catalogo);
+    const f = ps.find((p) => p.nombre === 'frag_duermes')!;
+    expect(f.etiquetas).toEqual(['fragmento']);
+    expect(f.texto.split('\n')[0]).toMatch(/^\/\* nota: .+ \*\/$/);
+    expect(destino(f)).toBe('fragmentos.twee');
+    expect(destino({ nombre: 'Fragmentos', etiquetas: ['hub'], texto: '' })).toBe('fragmentos.twee');
+    expect(ps.find((p) => p.nombre === 'Fragmentos')!.texto).toMatch(/\[\[frag_duermes\]\] \(\d+ textos?\): .*tutorial_nocturno\/dormir/);
+  });
+
+  it('la nota de autor va como /* nota: … */ en la primera línea y vuelve al JSON; los comentarios generados no', () => {
+    const sits = leerTwee(src('situaciones.twee'));
+    const p = sits.find((x) => x.nombre === 'cafe_de_la_tarde')!;
+    expect(p.texto.split('\n')[0]).toMatch(/^\/\* nota: El café de Daniela/);
+    const lector = leerSituaciones(src('situaciones.twee'));
+    expect(lector.situacion('cafe_de_la_tarde')!.nota).toMatch(/^El café de Daniela/);
+    expect(lector.situacion('cafe_de_la_tarde')!.texto).not.toContain('/*');
+    expect(lector.situacion('bar_viernes')!.nota).toBeUndefined(); // sin nota escrita: nada vuelve
+    // Una nota de varias líneas también se lee entera, y una opción con nota la devuelve.
+    const varias = leerSituaciones(':: x [situacion]\n/* nota: primera línea\n   segunda línea */\n/* sin persona · escena: pieza */\nTexto.\n\n:: x/a [opcion]\n/* nota: para qué está */\nDice algo\nY pasa esto\n');
+    expect(varias.situacion('x')).toEqual({ texto: 'Texto.', escena: 'pieza', nota: 'primera línea segunda línea' });
+    expect(varias.opcion('x', 'a')).toEqual({ texto: 'Dice algo', consecuencia: 'Y pasa esto', nota: 'para qué está' });
+  });
+
+  it('las citas {frag:…} quedan tal cual en los pasajes (el juego las pega al mostrar) y el grafo pone los fragmentos en su columna', async () => {
+    const op = leerTwee(src('situaciones.twee')).find((p) => p.nombre === 'tutorial_nocturno/dormir')!;
+    expect(op.texto).toContain('{frag:duermes}');
+    const { juntar } = await import('../twine/juntar_twee.ts');
+    const ps = leerTwee(juntar());
+    const x = (n: string) => Number((ps.find((p) => p.nombre === n)!.meta!.position as string).split(',')[0]);
+    expect(x('frag_duermes')).toBeGreaterThan(x('plantilla_en_vivo'));
+    expect(x('escena_01')).toBeGreaterThan(x('frag_duermes'));
+    expect(ps.filter((p) => p.meta?.position).length).toBe(ps.length - 4);
   });
 });
 

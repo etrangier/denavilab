@@ -1,7 +1,7 @@
 import type { EstadoAzar } from './azar.ts';
 import type { AptitudId, CantidadId, Efectos, HabilidadId, HabitoId, Jornada, ModoAprendizaje, Reglas, VarId } from '../config/reglas.ts';
 import type { EstadoVinculo, Perfil } from '../config/perfil.ts';
-import type { Aprender, AreaRubin, Capacidad, Carta, Catalogo, Equipos, Lugar, Redes, TipoEquipo } from '../datos/esquema.ts';
+import type { Aprender, AreaRubin, Capacidad, Carta, Catalogo, Equipos, Fragmento, Lugar, Redes, TipoEquipo } from '../datos/esquema.ts';
 
 /** Todo lo fijo de una partida: reglas y contenido. */
 export type Mundo = {
@@ -18,6 +18,8 @@ export type Mundo = {
   equipos?: Equipos;
   /** Dónde buscar discos y grabar afuera (DISENO_SAMPLEDELIA.md). */
   lugares?: Lugar[];
+  /** Fragmentos de texto citados con {frag:id} (DISENO_FRAGMENTOS.md). */
+  fragmentos?: Fragmento[];
   /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */

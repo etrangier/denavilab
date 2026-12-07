@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ETAPAS, etiquetasEtapa, tipoDe } from './etiquetas.ts';
+import { comentarioNota } from './fragmentos_a_twee.ts';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const CARPETA = join(AQUI, '..', 'datos', 'situaciones');
@@ -14,8 +15,8 @@ const SALIDA_DIR = join(AQUI, 'denavi-prototipo', 'src');
 const SALIDA = join(SALIDA_DIR, 'situaciones.twee');
 export const SIN_CONSECUENCIA = '(sin consecuencia escrita todavía)';
 
-type Opcion = { id: string; texto: string; prob?: number; horas?: number; costoPesos?: number; consecuencia?: string; costo?: Record<string, number>; habilidad?: string | null };
-type Situacion = { id: string; texto: string; persona?: { nombre: string; rol: string }; opciones: Opcion[]; escena?: string; etapaMin?: number; etapaMax?: number };
+type Opcion = { id: string; nota?: string; texto: string; prob?: number; horas?: number; costoPesos?: number; consecuencia?: string; costo?: Record<string, number>; habilidad?: string | null };
+type Situacion = { id: string; texto: string; nota?: string; persona?: { nombre: string; rol: string }; opciones: Opcion[]; escena?: string; etapaMin?: number; etapaMax?: number };
 const GRUPO_ESCENA = new Map((JSON.parse(readFileSync(join(AQUI, '..', 'arte', 'escenas.json'), 'utf8')) as { escenas: { id: string; grupo: string }[] }).escenas.map((e) => [e.id, e.grupo]));
 /** Etiquetas de navegación de una situación: catálogo, etapas y escena tipo (twine/etiquetas.ts). */
 export const etiquetasDe = (s: Situacion, catalogo: string) => [catalogo, ...etiquetasEtapa(s), tipoDe(GRUPO_ESCENA.get(s.escena ?? 'pieza') ?? 'Pantalla')];
@@ -33,7 +34,7 @@ const nota = (o: Opcion) => {
 
 let twee = `:: Situaciones [hub]
 Las situaciones del catálogo. Cada pasaje es lo que se lee en el juego; cada opción tiene su pasaje con lo que dice y lo que pasa después.
-Los comentarios /* */ traen los números del motor: son referencia, no se editan aquí. Para que la escena que acompaña a una situación sea otra, cambia \`escena:\` en su primera línea.
+Los comentarios /* */ traen los números del motor: son referencia, no se editan aquí. El que empieza por \`nota:\` es tuyo: dice de qué se trata el pasaje y para qué está, y vuelve al JSON al importar. Los trozos que se repiten en varias situaciones se citan con \`{frag:nombre}\` ([[Fragmentos]]). Para que la escena que acompaña a una situación sea otra, cambia \`escena:\` en su primera línea.
 
 `;
 const archivos = readdirSync(CARPETA).filter((f) => f.endsWith('.json')).sort();
@@ -43,7 +44,7 @@ for (const archivo of archivos) {
   for (const s of datos.situaciones) twee += `* [[${s.id}]]\n`;
   twee += '\n';
 }
-twee += 'Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva).\n\n[[Inicio]]\n\n';
+twee += 'Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva) · [[Fragmentos]] (textos que se repiten).\n\n[[Inicio]]\n\n';
 
 // Índices por escena tipo y por etapa: las mismas situaciones, agrupadas para revisarlas juntas.
 const todas = archivos.flatMap((archivo) => (JSON.parse(readFileSync(join(CARPETA, archivo), 'utf8')) as { situaciones: Situacion[] }).situaciones.map((s) => ({ s, catalogo: archivo.replace('.json', '') })));
@@ -65,12 +66,12 @@ for (const archivo of archivos) {
   const datos = JSON.parse(readFileSync(join(CARPETA, archivo), 'utf8')) as { situaciones: Situacion[] };
   for (const s of datos.situaciones) {
     const etiquetas = etiquetasDe(s, archivo.replace('.json', ''));
-    twee += `:: ${s.id} [situacion ${etiquetas.join(' ')}]\n`;
+    twee += `:: ${s.id} [situacion ${etiquetas.join(' ')}]\n${comentarioNota(s.nota)}`;
     twee += `/* ${s.persona ? `${s.persona.nombre}, ${s.persona.rol}` : 'sin persona'} · escena: ${s.escena ?? 'pieza'} */\n`;
     twee += `${s.texto}\n\n`;
     twee += `/* opciones: ${s.opciones.map((o) => `[[${s.id}/${o.id}]]`).join(' ')} · [[Situaciones]] */\n\n`;
     for (const o of s.opciones) {
-      twee += `:: ${s.id}/${o.id} [opcion ${etiquetas.join(' ')}]\n${o.texto}\n${nota(o)}\n${o.consecuencia ?? SIN_CONSECUENCIA}\n\n/* [[${s.id}]] */\n\n`;
+      twee += `:: ${s.id}/${o.id} [opcion ${etiquetas.join(' ')}]\n${comentarioNota(o.nota)}${o.texto}\n${nota(o)}\n${o.consecuencia ?? SIN_CONSECUENCIA}\n\n/* [[${s.id}]] */\n\n`;
     }
   }
 }
@@ -109,7 +110,7 @@ const PLANTILLAS: Plantilla[] = [
       ['dormir', 'Descansas', '90% de éxito, sin oficio, si sale bien: salud +1']] },
 ];
 for (const p of PLANTILLAS) {
-  twee += `:: ${p.id} [plantilla ${p.etiquetas}]\n/* ${p.persona} · escena: ${p.escena} */\n${p.texto}\n\n/* opciones: ${p.opciones.map(([o]) => `[[${p.id}/${o}]]`).join(' ')} · [[Plantillas]] */\n\n`;
+  twee += `:: ${p.id} [plantilla ${p.etiquetas}]\n/* nota: de qué se trata esta situación y para qué está (esta línea vuelve al JSON) */\n/* ${p.persona} · escena: ${p.escena} */\n${p.texto}\n\n/* opciones: ${p.opciones.map(([o]) => `[[${p.id}/${o}]]`).join(' ')} · [[Plantillas]] */\n\n`;
   for (const [o, texto, regla] of p.opciones) twee += `:: ${p.id}/${o} [plantilla]\n${texto}\n/* ${regla} */\nLo que pasa después, en una o dos frases (la consecuencia).\n\n/* [[${p.id}]] */\n\n`;
 }
 mkdirSync(SALIDA_DIR, { recursive: true });

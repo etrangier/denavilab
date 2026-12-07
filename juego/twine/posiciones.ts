@@ -4,7 +4,7 @@
 //
 // Fila de arriba: las pantallas del juego y los hubs. Debajo, una columna por catálogo de situaciones (provisional,
 // escalera, etapas, momentos, restoranes, plantillas): cada situación en su fila con sus cuatro opciones a la derecha.
-// A la derecha de todo, las escenas por tipo (seis por fila) y, debajo, los lugares.
+// Después, la columna de fragmentos; a la derecha de todo, las escenas por tipo (seis por fila) y, debajo, los lugares.
 import type { Pasaje } from './twee.ts';
 
 export const PASO = 125;           // caja de 100 más la reja de 25 de Twine
@@ -12,7 +12,7 @@ const ORIGEN = 25;
 const ANCHO_CATALOGO = 6 * PASO;   // situación + 4 opciones + una columna de aire
 const POR_FILA = 6;                // escenas y lugares por fila
 export const CATALOGOS = ['provisional', 'escalera', 'etapas', 'momentos', 'restoranes', 'plantilla'];
-const PANTALLAS = ['Portada', 'Inicio', 'Prólogo', 'Ronda', 'Resultado', 'Semana', 'Fin', 'Créditos', 'Situaciones', 'Por tipo', 'Por etapa', 'Plantillas', 'Escenas', 'Lugares', 'Retratos'];
+const PANTALLAS = ['Portada', 'Inicio', 'Prólogo', 'Ronda', 'Resultado', 'Semana', 'Fin', 'Créditos', 'Situaciones', 'Por tipo', 'Por etapa', 'Plantillas', 'Fragmentos', 'Escenas', 'Lugares', 'Retratos'];
 
 const pos = (col: number, fila: number) => `${ORIGEN + col * PASO},${ORIGEN + fila * PASO}`;
 
@@ -31,8 +31,11 @@ export function posiciones(pasajes: Pasaje[]): Map<string, string> {
       pasajes.filter((o) => o.nombre.startsWith(`${s.nombre}/`)).forEach((o, k) => m.set(o.nombre, pos(col0 + 1 + k, fila + 2)));
     });
   });
-  // Escenas por tipo, a la derecha de los catálogos; los lugares debajo.
-  const colEscenas = (CATALOGOS.length * ANCHO_CATALOGO) / PASO;
+  // Los fragmentos, en una columna después de las plantillas.
+  const colFragmentos = (CATALOGOS.length * ANCHO_CATALOGO) / PASO;
+  pasajes.filter((p) => p.etiquetas.includes('fragmento')).forEach((p, i) => m.set(p.nombre, pos(colFragmentos, i + 2)));
+  // Escenas por tipo, a la derecha; los lugares debajo.
+  const colEscenas = colFragmentos + 2;
   let fila = 2;
   const porGrupo = (familia: string) => {
     const lista = pasajes.filter((p) => p.etiquetas.includes(familia));
