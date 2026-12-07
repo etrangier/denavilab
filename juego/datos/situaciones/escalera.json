@@ -83,7 +83,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella sentada en el borde de la cama con el tema sonando. Lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
+      "texto": "Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella de pie junto a la cama con el tema sonando. Llegó porque alguien le habló de ti; lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
       "opciones": [
         {
@@ -143,7 +143,14 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_34"
+      "escena": "escena_34",
+      "etapaMin": 1,
+      "condiciones": [
+        {
+          "variable": "reputacion",
+          "min": 1
+        }
+      ]
     },
     {
       "id": "video_emprendimiento",

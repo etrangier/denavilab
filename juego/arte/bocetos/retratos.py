@@ -114,8 +114,9 @@ def main():
     for i, (nombre, (archivo, caja)) in enumerate(RETRATOS.items()):
         im = Image.open(FUENTE / archivo).crop(caja)
         r = adaptar(im)
-        r.save(SALIDA / f'{nombre}.png')
         g = r.resize((LADO * 4, LADO * 4), Image.NEAREST)
+        g.save(SALIDA / f'{nombre}.png')   # a 4x (192 px): el navegador lo muestra a 96 px sin tener que agrandarlo, y queda nítido en pantallas Retina
+        r.save(SALIDA / f'{nombre}-48.png')  # el original de 48 px, por si hace falta
         hoja.paste(g, (i * (LADO * 4 + 8) + 4, 4), g)
     hoja.save(SALIDA / 'hoja.png')
     print('listo', ', '.join(RETRATOS))
