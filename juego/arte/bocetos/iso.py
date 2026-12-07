@@ -604,7 +604,7 @@ def poste(d, x, y, alt=46, luz=True):
 
 TAMANOS = {  # celdas (ancho, fondo) de la cara superior de cada equipo, a la escala del cuerpo (ESCENAS.md: ~27 px por metro)
     'ep133': (3, 3), 'd1': (4, 2), 'b1': (4, 2), 'mpk': (6, 3), 'xenyx': (3, 3), 'notebook': (4, 3), 'libreta': (4, 3),
-    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1), 'sp404': (4, 5),
+    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1), 'sp404': (4, 5), 'sp404sx': (4, 5),
 }
 
 
@@ -631,6 +631,18 @@ def equipo(d, x, y, z, tipo):
         for rr in (2, 3, 4):
             for c in range(3): d.point(celda(A, c, rr), fill=(120, 220, 240) if (c + rr) % 2 else (236, 110, 200))  # los pads
             d.point(celda(A, 3, rr), fill=P['gris_osc'])                                                    # botones de la derecha
+    elif tipo == 'sp404sx':
+        # el SP-404SX de segunda mano (18 x 26 cm; referencia: roland.com/global/products/sp-404sx, foto superior): cuerpo
+        # plateado, cuatro perillas negras atrás, pantalla roja de tres dígitos al centro entre botones grises, y adelante
+        # doce pads naranjos y grises alternados más la columna de botones a la derecha
+        r = prisma(d, x, y, z, 4, 5, 2, METAL)
+        A = r['At']
+        for c in range(4): d.point(celda(A, c, 0), fill=P['negro'])                                         # las perillas
+        d.point(celda(A, 0, 1), fill=P['gris_osc']); d.point(celda(A, 3, 1), fill=P['gris_osc'])           # botones de efectos
+        for c in (1, 2): d.point(celda(A, c, 1), fill=(226, 60, 50))                                        # la pantalla roja
+        for rr in (2, 3, 4):
+            for c in range(3): d.point(celda(A, c, rr), fill=(236, 150, 90) if (c + rr) % 2 else (205, 205, 200))  # los pads
+            d.point(celda(A, 3, rr), fill=P['gris'])                                                        # botones de la derecha
     elif tipo == 'notebook':
         # notebook de 13" (30 cm ≈ 4 celdas): base con teclado y trackpad, pantalla levantada sobre el borde de atrás
         r = prisma(d, x, y, z, 4, 3, 1, METAL)

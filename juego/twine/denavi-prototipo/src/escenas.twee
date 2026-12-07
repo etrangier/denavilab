@@ -109,6 +109,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_85]] ✓
 * [[escena_86]] ✓
 * [[escena_87]] ✓
+* [[escena_88]] ✓
 
 [[Inicio]]
 
@@ -999,6 +1000,16 @@ musica:
 notas: 
 
 El sampler recién sacado de la caja sobre el escritorio, junto al notebook y el manual abierto: otra curva de aprendizaje.
+
+/* [[Escenas]] */
+
+:: escena_88 [escena tocar-en-vivo-publico-y-lugares]
+título: El SX de segunda mano en la alfombra
+imagen: arte/bocetos/vinetas/tanda3/escena_88.gif
+musica: 
+notas: 
+
+Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.
 
 /* [[Escenas]] */
 

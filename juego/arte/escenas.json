@@ -970,6 +970,16 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_87.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_88",
+      "numero": 88,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "El SX de segunda mano en la alfombra",
+      "texto": "Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_88.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }
