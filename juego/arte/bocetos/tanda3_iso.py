@@ -9,7 +9,7 @@ import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
 from bahia import bahia, bote, bote_frente, sombra_larga, PIEDRA, BRILLO
-from tanda2_iso import yo, otro, cabeza, al_escritorio, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
+from tanda2_iso import yo, otro, cabeza, al_escritorio, poner, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE   # poner: con sombra de contacto
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
 GRUPO = 'Tocar en vivo: público y lugares'
@@ -268,8 +268,8 @@ def e67(f):  # fonda: la gente pasa con bolsas, una sola baila
 
 
 def e68(f):  # en el terminal del ferry, con viento y dos personas que esperan
-    q = cuadro3(f); im, d = exterior(f=f, mar=True); poste(d, 26, 2, luz=False)
-    banca(d, 4, 12, 10)
+    q = cuadro3(f); im, d = exterior(f=f, mar=True); poste(d, 30, -2, luz=False)
+    banca(d, 2, 12, 14)
     X, Y = poner(im, pose_sentado(yo(q)), 8, 14, dz=5); d = ImageDraw.Draw(im)
     mesa_sampler(d, 7, 16, 0)
     g = gente(im, q, [('mayor', 18, 20, 'quieto'), ('morena', 22, 16, 'bob')])
@@ -520,17 +520,7 @@ def e75(f):  # tocando en el ciclo de electrónica: club oscuro, láseres, la ge
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'], (214, 70, 150)); return im
 
 
-def _pavimento(d, y0, a=(96, 98, 108), b=(84, 86, 96), paso=10):
-    """Suelo pavimentado que llena el cuadro desde y0: dos familias de juntas en las diagonales iso."""
-    d.rectangle([0, y0, N, N], fill=a)
-    for c in range(-2 * N, 3 * N, paso):
-        d.line([(c, y0), (c + 2 * (N - y0), N)], fill=b); d.line([(c, y0), (c - 2 * (N - y0), N)], fill=b)
-
-
-def _baranda(d, y, color=(70, 110, 130), postes=16):
-    """La baranda de la costanera: dos barras y postes, a lo ancho del cuadro."""
-    for x in range(4, N, postes): d.line([(x, y - 9), (x, y)], fill=color); d.point((x, y - 10), fill=(120, 160, 176))
-    d.line([(0, y - 8), (N, y - 8)], fill=color); d.line([(0, y - 4), (N, y - 4)], fill=color)
+_pavimento, _baranda = pavimento, baranda                                      # ahora viven en iso.py
 
 
 def e76(f):  # tocando de día en la costanera (redibujada: entorno completo, pedido del dueño): mar, baranda, pavimento, farol
@@ -638,13 +628,6 @@ def ondas(d, X, Y, f=0, c=None, n=3):
     for k in range(n):
         r = 3 + k * 3 + (f % 2)
         d.arc([X - r, Y - r, X + r, Y + r], 300, 60, fill=c)
-
-
-def vapor(d, X, Y, f=0, c=(214, 214, 222)):
-    """Vapor que sube de una tetera o una taza: tres puntos que suben y se corren con el cuadro."""
-    for k in range(3):
-        y = Y - 2 - ((k * 3 + f * 2) % 9); x = X + ((k + f + (y // 3)) % 3) - 1
-        d.point((x, y), fill=c)
 
 
 def cocina(f=0, amanecer=False):

@@ -7,10 +7,21 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
+from iso import poner as iso_poner  # noqa: F401,F403
 from bahia import bahia, sombra_larga
 
 SALIDA = AQUI / 'vinetas' / 'tanda2'
 PREVIS = AQUI.parent / 'previsualizacion' / 'img'
+
+
+def poner(im, sp, ix, iy, dz=0, dx=0, ox=OX, oy=OY, sombra=True):
+    """El poner de iso.py más una sombra de contacto bajo los pies (afinado de 2026-12-07): una elipse translúcida que
+    asienta al personaje en el suelo o sobre lo que esté parado (dz). La portada no pasa por aquí y queda como estaba."""
+    if sombra:
+        X, Y = iso(ix, iy, ox, oy)
+        capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(capa).ellipse([X - 6 + dx, Y - dz - 2, X + 6 + dx, Y - dz + 1], fill=(0, 0, 0, 64))
+        im.alpha_composite(capa)
+    return iso_poner(im, sp, ix, iy, dz, dx, ox, oy)
 
 
 def yo(q, *mods):
@@ -53,6 +64,8 @@ def al_escritorio(im, q, x, y, sp=None, w=12, h=6, alt=11, equipos=(), mat=MADER
         lampara(d, x + w - 2, y + 1, alt)
     for tipo, dx, dy in equipos:
         salidas[tipo] = equipo(d, x + dx, y + dy, alt, tipo)
+        if tipo == 'taza':                                      # la taza humea (afinado de 2026-12-07)
+            TX, TY = iso(x + dx + 1, y + dy + 1); vapor(d, TX, TY - alt - 4, q.get('f', 0), (200, 200, 210))
     if manos and equipos:
         # las manos sobre el primer equipo (el que se toca), alternando de pad con el cuadro
         tipo, dx, dy = equipos[0]
@@ -294,7 +307,7 @@ def e26(f):
 
 
 def e27(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, lluvia=True, noche=True); poste(d, 4, 20)
+    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, lluvia=True, noche=True, calle=True); poste(d, -6, 18)
     X, Y = poner(im, yo(q, gorro), 14, 14, dz=0); d = ImageDraw.Draw(im)
     equipo(d, 16, 16, 0, 'bolsa'); equipo(d, 11, 17, 0, 'bolsa')
     ex, ey = cabeza(X, Y); gota(d, ex + 2, ey + 4 + q['fl']); return im
@@ -338,20 +351,17 @@ def e28(f):  # esquina de la ciudad (redibujada 2026-12-06): dos fachadas, vered
 
 # ---------- Plata y horas ----------
 def e29(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, noche=True, cielo=(16, 20, 32))
-    # vitrina: muro derecho con vidrio iluminado e instrumentos colgados
-    muros(d, izq=(44, 40, 52), der=(60, 56, 70))
-    piso(d, a=P['vereda'], b=P['vereda_b'], baldosa=5)
-    pts = en_muro(d, 'der', 4, 10, 18, 34, (90, 110, 130), P['madera_osc'])
-    x0, y0 = pts[0]
+    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, noche=True, cielo=(16, 20, 32), calle=True, vitrina=(44, 70))
+    # la vitrina de la tienda de instrumentos, iluminada, con tres instrumentos colgados
     for k in range(3):
-        bx = x0 + 6 + k * 11; by = y0 + 6 + k * 5
+        bx = 56 + k * 22; by = 28
         c = (P['coral'], P['teal'], P['crema'])[k]
+        d.line([(bx, by - 4), (bx, by)], fill=P['plata'])                                      # gancho
         d.rectangle([bx - 1, by, bx + 1, by + 2], fill=LINEA)                                    # clavijero
         d.line([(bx, by + 3), (bx, by + 11)], fill=P['madera_osc']); d.point((bx, by + 6), fill=P['crema_osc'])  # mástil
         d.ellipse([bx - 3, by + 10, bx + 3, by + 18], fill=c, outline=LINEA)                     # caja
         d.point((bx, by + 13), fill=LINEA)                                                      # boca
-        d.line([(bx, by - 2), (bx, by)], fill=P['plata'])                                       # gancho
+    d.rectangle([48, 46, 60, 52], fill=P['crema'], outline=LINEA); d.line([(50, 49), (58, 49)], fill=P['rojo'])   # el cartel del precio
     X, Y = poner(im, yo(q), 14, 18, dz=0); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X, Y); moneda(d, ex + 2, ey + q['fl'], tachada=True); return im
 
