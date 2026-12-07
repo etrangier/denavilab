@@ -272,7 +272,9 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .opcion:hover { color: var(--enlace); }
 .opcion .n { color: var(--suave); font-variant-numeric: tabular-nums; }
-.opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opcion .prob .icono { width: 11px; height: 11px; margin-right: .3em; vertical-align: baseline; }
+.resultado .tirada .dado .icono { margin-right: .35em; }
 .opcion .prob.baja { color: var(--ambar); }
 .opcion .prob.muy-baja { color: var(--rojo); }
 .opcion .prob.sin { color: var(--suave); font-size: .85em; font-weight: 400; }
@@ -34990,7 +34992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     c.appendChild(wiki('span', '', "''" + v.cantidades.pesosTexto + "''"));
     c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
     c.appendChild(wiki('span', '', "''" + v.cantidades.oyentes + "'' oyentes · ''" + v.cantidades.publicadas + "'' canciones publicadas · ''" + v.cantidades.terminadas + "'' terminadas"));
-    if (v.riesgo > 0) c.appendChild(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%'));
+    if (v.riesgo > 0) c.appendChild(conDado(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%')));
     var sinUsar = v.sampledelia.caja.filter(function (d) { return !d.usado; });
     if (v.sampledelia.caja.length || v.sampledelia.capturas) c.appendChild(wiki('span', '', "Caja: ''" + sinUsar.length + "'' " + (sinUsar.length === 1 ? 'disco' : 'discos') + ' sin usar · ' + v.sampledelia.capturas + ' capturas'));
     var reclamos = v.sampledelia.reclamos.filter(function (x) { return x.llego; });
@@ -35183,6 +35185,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return svg;
   }
   function conIcono(nodo, nombre) { var i = icono(nombre); if (i) nodo.insertBefore(i, nodo.firstChild); return nodo; }
+  // El dadito va donde el juego dice que intervino el azar: la probabilidad de una opción, el riesgo y la tirada (pedido del dueño).
+  function conDado(nodo, si) { return si === false ? nodo : conIcono(nodo, 'reglas'); }
   function menu(out, v) {
     var m = el('nav', 'menu');
     function item(texto, accion, ico) {
@@ -35242,7 +35246,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (o.mods && o.mods.length) centro.appendChild(el('div', 'mods', 'A favor o en contra: ' + o.mods.join(' · ')));
       if (o.inversionMax) centro.appendChild(el('div', 'mods', 'Tope para jugártela: ' + o.inversionMax));
       li.appendChild(centro);
-      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
+      li.appendChild(conDado(el('span', 'prob' + (o.prob == null ? ' sin' : ''), o.prob == null ? 'seguro' : o.prob + '%'), o.prob != null));
       ul.appendChild(li);
     });
     out.appendChild(ul);
@@ -35306,7 +35310,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       var centro = wiki('div', '', setup.textoOpcion(s, o).texto);
       var mv = mueve(o); if (mv) centro.appendChild(mv);
       li.appendChild(centro);
-      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
+      li.appendChild(conDado(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'), o.prob != null));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
         State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = false;
@@ -35395,8 +35399,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       // Primero qué pasó, en palabras llanas; el dado va después, chico, para quien quiera mirarlo (pedido del dueño,
       // 2026-12-06: «sacaste N y necesitabas U» sonaba técnico).
       function dado(t, texto) {
-        var d = el('span', 'dado', '(el dado: ' + t.dado + ' de 100; ' + texto + ' ' + t.umbral + ')');
-        return d;
+        return conDado(el('span', 'dado', '(el dado: ' + t.dado + ' de 100; ' + texto + ' ' + t.umbral + ')'));
       }
       if (t.tipo === 'opcion') {
         p.appendChild(el('span', 'que ' + (bien ? 'ok' : 'mal'), (FRASES[t.resultado] || t.resultado) + '.'));
@@ -35545,7 +35548,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var ul = el('ul');
     [
       'Cada trimestre pasa algo: lees la escena y eliges una opción, o la dejas pasar.',
-      'Cada opción dice su probabilidad y qué sube o baja. Un dado de cien decide: si sacas ese número o menos, sale bien.',
+      'Cada opción dice su probabilidad y qué sube o baja. Donde veas el dadito interviene el azar: un dado de cien decide, y si sacas ese número o menos, sale bien.',
       'Cuidas ocho cosas: caja, trabajo, salud, motivación, vínculos, reputación, credibilidad y contactos. Si la caja, la salud, la motivación o el trabajo llegan a cero, se acaba.',
       'En «Mi semana» repartes tus horas libres entre practicar, crear y descansar; en «Estado» ves tus números.',
       'Son diez años: cuarenta trimestres para llegar a vivir de la música.'

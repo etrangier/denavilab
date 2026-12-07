@@ -227,40 +227,44 @@ def bahia(f, sombra_en=PIE, con_orilla=True):
     return im, d
 
 
-def _lente(X, Y, L, H, popa=6):
-    """Contorno de un bote visto desde arriba y un poco de lado: popa redonda a la izquierda, proa en punta a la derecha."""
-    arriba = [(X - L // 2, Y), (X - L // 2 + 3, Y - H + 2), (X - L // 2 + popa, Y - H), (X + L // 4, Y - H), (X + L // 2 - 6, Y - H + 3), (X + L // 2, Y - 1)]
-    abajo = [(X + L // 2, Y), (X + L // 2 - 6, Y + H - 3), (X + L // 4, Y + H), (X - L // 2 + popa, Y + H), (X - L // 2 + 3, Y + H - 2)]
-    return arriba + abajo
+def _lente_iso(cx, cy, L, W, popa=5):
+    """El contorno de un bote de remos en isométrica: el largo va por el eje iso de la derecha-abajo (como el borde de
+    la orilla), la popa redonda atrás-arriba y la proa en punta adelante-abajo. (u, v) son coordenadas sobre el bote:
+    u a lo largo (0 = popa), v a lo ancho; se proyectan como las celdas del piso."""
+    def P_(u, v):
+        return cx + round((u - v) * 2), cy + round(u + v)
+    izq = [P_(0, W / 2), P_(1, W / 6), P_(popa, 0), P_(L * 0.62, 0), P_(L - 4, W / 4), P_(L, W / 2)]
+    der = [P_(L - 4, W * 3 / 4), P_(L * 0.62, W), P_(popa, W), P_(1, W * 5 / 6)]
+    return izq + der, P_
 
 
-def bote(d, X, Y, f=0, L=46, H=9, fondo=5, franja=(72, 110, 118)):
-    """Un bote de remos de madera, como los de las hojas de sprites: el casco en forma de lente con la proa en punta a
-    la derecha, el costado visible por debajo con una franja de color, la borda gruesa y clara, el interior oscuro con
-    costillas y dos bancas atravesadas. Se dibuja en dos partes: bote(...) antes del personaje y bote_frente(...)
+def bote(d, cx, cy, f=0, L=22, W=7, fondo=5, franja=(72, 110, 118)):
+    """Un bote de remos de madera en isométrica, a partir de hojas de sprites de botes vistos desde arriba: casco en
+    lente con la proa en punta, costado visible debajo con una franja de color, borda gruesa y clara, interior oscuro
+    con costillas y dos bancas atravesadas. Se dibuja en dos partes: bote(...) antes del personaje y bote_frente(...)
     después, para que la borda de adelante le tape las piernas y se vea sentado adentro."""
+    casco, P_ = _lente_iso(cx, cy, L, W)
     for k in range(4):                                                      # el reflejo roto en el agua
-        y_ = Y + H + fondo + 2 + k * 2
-        d.line([(X - L // 2 + 4 + (f + k) % 2, y_), (X + L // 2 - 6 - k * 4, y_)], fill=AGUA_OSC)
-    casco = _lente(X, Y, L, H)
-    d.polygon([(x, y + fondo) for (x, y) in casco], fill=P['madera_osc'], outline=LINEA)   # el costado, desplazado hacia abajo
+        a, b = P_(3 + k * 2, W + 1 + k), P_(L - 4 - k * 3, W + 1 + k)
+        d.line([(a[0] + (f + k) % 2, a[1] + fondo + 1), (b[0], b[1] + fondo + 1)], fill=AGUA_OSC)
+    d.polygon([(x, y + fondo) for (x, y) in casco], fill=P['madera_osc'], outline=LINEA)   # el casco visto de costado
     d.polygon(casco, fill=P['madera_clara'], outline=LINEA)                                 # la borda
-    interior = _lente(X, Y, L - 8, H - 3, popa=4)
+    interior, Pi = _lente_iso(cx + 1, cy + 2, L - 4, W - 2, popa=4)
     d.polygon(interior, fill=(74, 50, 38), outline=P['madera_osc'])                        # el fondo del bote
-    for k in range(-14, 16, 5):                                                             # las costillas
-        d.line([(X + k, Y - H + 4), (X + k, Y + H - 4)], fill=P['madera_osc'])
-    d.line([(X - L // 2 + 5, Y), (X + L // 2 - 5, Y)], fill=P['madera_osc'])              # la quilla por dentro
-    for bx in (X - 9, X + 10):                                                              # las bancas
-        d.rectangle([bx - 2, Y - H + 3, bx + 1, Y + H - 3], fill=P['madera_clara'], outline=P['madera_osc'])
+    for u in range(5, L - 5, 3):                                                            # las costillas
+        d.line([Pi(u, 0.5), Pi(u, W - 2.5)], fill=P['madera_osc'])
+    d.line([Pi(3, (W - 2) / 2), Pi(L - 6, (W - 2) / 2)], fill=P['madera_osc'])             # la quilla por dentro
+    for u in (4, L - 9):                                                                    # las bancas
+        d.polygon([Pi(u, 0), Pi(u + 2, 0), Pi(u + 2, W - 2), Pi(u, W - 2)], fill=P['madera_clara'], outline=P['madera_osc'])
 
 
-def bote_frente(d, X, Y, f=0, L=46, H=9, fondo=5, franja=(72, 110, 118)):
-    """La mitad de adelante del casco (borda y costado), por encima de quien va sentado."""
-    casco = _lente(X, Y, L, H)
-    abajo = casco[6:]                                                       # los puntos del borde de abajo, de proa a popa
-    d.polygon(abajo + [(x, y + fondo) for (x, y) in reversed(abajo)], fill=P['madera_osc'], outline=LINEA)   # el costado
-    d.line([(x, y + 2) for (x, y) in abajo], fill=franja, width=1)                                             # la franja de color
-    d.line(abajo, fill=P['madera_clara'], width=3)                                                             # la borda de adelante
-    d.line([(x, y + 1) for (x, y) in abajo], fill=LINEA)
-    for k in range(0, L, 3):                                                # agua baja y espuma pegadas al casco
-        x = X - L // 2 + k; d.point((x + (f + k) % 2, Y + H + fondo + 1 - abs(k - L // 2) // 7), fill=ESPUMA if (k + f) % 2 else AGUA_CLARA)
+def bote_frente(d, cx, cy, f=0, L=22, W=7, fondo=5, franja=(72, 110, 118)):
+    """El lado de adelante del casco (borda y costado), por encima de quien va sentado."""
+    casco, P_ = _lente_iso(cx, cy, L, W)
+    frente = casco[5:] + [casco[0]]                                        # de la proa a la popa por el lado de abajo-izquierda
+    d.polygon(frente + [(x, y + fondo) for (x, y) in reversed(frente)], fill=P['madera_osc'], outline=LINEA)
+    d.line([(x, y + 2) for (x, y) in frente], fill=franja)                 # la franja de color
+    d.line(frente, fill=P['madera_clara'], width=3)                        # la borda de adelante
+    d.line([(x, y + 1) for (x, y) in frente], fill=LINEA)
+    for k in range(0, L, 2):                                               # espuma pegada al casco
+        X, Y = P_(k, W + 0.5); d.point((X + (f + k) % 2, Y + fondo + 1), fill=ESPUMA if (k + f) % 2 else AGUA_CLARA)

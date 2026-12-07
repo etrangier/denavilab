@@ -305,17 +305,17 @@ def e70(f):  # almuerzo en el trabajo: tú en tu escritorio de la oficina, una c
 
 
 def e71(f):  # en un bote de remos en la bahía, al atardecer, sentado con el sampler sobre las rodillas (pedido del dueño)
-    q = cuadro3(f); im, d = bahia(f, con_orilla=False)
-    BX, BY = 62, 112 + (0, 1, 1, 0)[f]                                      # el bote se mece un píxel
+    q = cuadro3(f); im, d = bahia(f, sombra_en=None)                        # la orilla de la portada abajo, el bote en el agua
+    BX, BY = 24, 72 + (0, 1, 1, 0)[f]                                       # el bote se mece un píxel
     bote(d, BX, BY, f)
     sp = pose_sentado(gorra(yo(q)))
-    X, Y = BX - 8, BY + 8                                                   # sentado en la banca de popa, los pies al fondo del bote
+    X, Y = BX + 7, BY + 17                                                  # sentado en la banca de popa, los pies al fondo del bote
     im.alpha_composite(sp, (X - sp.width // 2, Y - sp.height)); d = ImageDraw.Draw(im)
     d.rectangle([X - 4, Y - 7, X + 4, Y - 5], fill=P['crema'], outline=LINEA)               # el EP-133 sobre las rodillas
     d.point([(X - 2, Y - 6), (X, Y - 6), (X + 2, Y - 6)], fill=P['coral'])
     bote_frente(d, BX, BY, f)
     ex, ey = cabeza(X, Y); nota(d, ex + 4, ey - 2 + q['fl']); nota(d, ex + 11, ey + 4 - q['fl'], P['coral'])
-    viento(d, X - 40, Y - 50, f, n=2); return im
+    viento(d, X + 30, Y - 50, f, n=2); return im
 
 
 ESCENAS = {
