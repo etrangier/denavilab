@@ -250,7 +250,7 @@ Prefieres usar ese tiempo en tu música
 /* [[alumnos_produccion]] */
 
 :: ciclo_electronica [situacion escalera]
-/* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: escena_56 */
+/* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: escena_75 */
 El bar lleno, el último tema, los aplausos. Cuando bajas, los del colectivo Pulso Austral te esperan al lado del escenario: arman el ciclo mensual de electrónica en Punta Arenas y buscan residentes para el próximo año. Una fecha al mes, pago fijo y difusión en sus redes.
 
 /* opciones: [[ciclo_electronica/residente]] [[ciclo_electronica/una_fecha]] [[ciclo_electronica/ambient]] [[ciclo_electronica/no]] · [[Situaciones]] */
@@ -1814,7 +1814,7 @@ No alcanzas para el viernes
 /* [[prensa_nacional]] */
 
 :: lanzamiento_en_vivo [situacion etapas]
-/* Tu disco terminado, pide una fecha de lanzamiento · escena: escena_25 */
+/* Tu disco terminado, pide una fecha de lanzamiento · escena: escena_76 */
 Te acuerdas del primer toque: un escenario chico y tres personas de público. Ahora el disco está terminado y falta lanzarlo. Una fecha en vivo en la ciudad cuesta plata y semanas; subirlo un jueves sin más, nada.
 
 /* opciones: [[lanzamiento_en_vivo/show]] [[lanzamiento_en_vivo/chico]] [[lanzamiento_en_vivo/digital]] [[lanzamiento_en_vivo/postergar]] · [[Situaciones]] */

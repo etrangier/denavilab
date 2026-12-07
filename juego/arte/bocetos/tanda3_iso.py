@@ -8,7 +8,7 @@ import json
 import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
-from bahia import bahia, bote, bote_frente
+from bahia import bahia, bote, bote_frente, sombra_larga, PIEDRA, BRILLO
 from tanda2_iso import yo, otro, cabeza, al_escritorio, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
@@ -425,6 +425,204 @@ e72.cuadros = 8
 e72.duraciones = [180] * 8
 
 
+# ---------- escenas pedidas por el dueño (2026-12-07): letras en la bahía, tocar en vivo, ir a conciertos ----------
+def sentado_de_espaldas(sp):
+    """Sentado y de espaldas: el cuerpo de espaldas sin piernas (quedan tapadas por el propio cuerpo y la piedra)."""
+    s = pose_de_espaldas(sp); s.paste((0, 0, 0, 0), (0, 27, 32, 32)); return s
+
+
+def bloc(d, x, y, f=0, lapiz=True):
+    """Un bloc de notas abierto visto de frente: hoja crema con renglones y, si se pide, el lápiz que avanza con el cuadro."""
+    d.rectangle([x, y, x + 7, y + 4], fill=P['crema'], outline=LINEA)
+    for k in range(3): d.line([(x + 1, y + 1 + k), (x + 2 + min(4, (k * 2 + f) % 6), y + 1 + k)], fill=P['gris_osc'])
+    if lapiz: d.line([(x + 5 + f % 2, y - 1), (x + 7 + f % 2, y - 4)], fill=P['amarillo']); d.point((x + 5 + f % 2, y - 1), fill=LINEA)
+
+
+def laseres(im, origen, f, colores=((214, 70, 150), (70, 200, 220), (120, 240, 120)), n=5, largo=120):
+    """Haces finos de láser que salen de un punto alto, se abren en abanico y giran con el cuadro; translúcidos."""
+    capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
+    X0, Y0 = origen
+    for k in range(n):
+        ang = -0.25 + 0.14 * k + (0.03 * ((f + k) % 4))
+        c = colores[(k + f) % len(colores)]
+        d.line([(X0, Y0), (X0 + int(largo * (0.35 + ang)), Y0 + int(largo * 0.9))], fill=c + (120,))
+    im.alpha_composite(capa); return ImageDraw.Draw(im)
+
+
+def barras_led(d, pts_de, f, n=10, colores=((214, 70, 150), (70, 200, 220), (250, 200, 80), (120, 240, 120))):
+    """Un ecualizador sobre una pantalla LED: pts_de(k, h) debe devolver el polígono de la barra k con alto relativo h
+    (0 a 1); las alturas cambian con el cuadro como si siguieran la música."""
+    for k in range(n):
+        h = 0.25 + 0.75 * (((k * 7 + f * 5) % 11) / 10.0)
+        d.polygon(pts_de(k, h), fill=colores[(k + f) % len(colores)])
+
+
+def club(f, laser=True):
+    """Un club oscuro de electrónica: paredes casi negras, piso oscuro, tarima baja, parlantes grandes y haces de luz."""
+    im, d = lienzo(NOCHE); im.info['escenario'] = True
+    muros(d, izq=(26, 22, 38), der=(32, 28, 46)); piso(d, a=(30, 28, 40), b=(24, 22, 34), baldosa=5)
+    escenario(d, 2, 2, 14, 10, 5); parlante(d, 2, 10, 20, 4, 4); parlante(d, 14, 2, 20, 4, 4)
+    d = luces_escenario(im, 2, 2, f, colores=((214, 70, 150), P['teal'], (120, 240, 120), (250, 200, 80)))
+    if laser: d = laseres(im, (iso(2, 2)[0], iso(2, 2)[1] - 60), f)
+    return im, d
+
+
+def pantalla_club(d, f):
+    """Pantalla LED en la pared del fondo del club, con el ecualizador (en_muro 'izq': cada barra es una celda de ancho)."""
+    en_muro(d, 'izq', 3, 18, 12, 22, (18, 16, 26), contorno=LINEA)
+    def pts(k, h):
+        a = 3 + k; alt = int(20 * h)
+        A, B = iso(a, 0), iso(a + 1, 0)
+        z = 19
+        return [(A[0], A[1] - z), (B[0], B[1] - z), (B[0], B[1] - z - alt), (A[0], A[1] - z - alt)]
+    barras_led(d, pts, f, n=12)
+
+
+def e73(f):  # escribiendo letras en la orilla: sentado de espaldas en una piedra grande, frente a la bahía, el sampler al lado
+    q = cuadro3(f); im, d = bahia(f, sombra_en=None)
+    sombra_larga(d, 23, 28); prisma(d, 20, 23, 0, 5, 4, 5, PIEDRA)                         # una piedra ancha y baja donde se sienta
+    X, Y = iso(20, 23); d.point((X + 1, Y + 1), fill=BRILLO)
+    sp = sentado_de_espaldas(gorra(yo(q)))
+    X, Y = poner(im, sp, 22, 25, dz=0); d = ImageDraw.Draw(im)                              # el cuerpo termina justo en la cara de arriba
+    equipo(d, 26, 26, 0, 'ep133')                                                           # el EP-133 en la arena, a su derecha
+    d.rectangle([X - 11, Y - 15, X - 7, Y - 12], fill=P['crema'], outline=LINEA)            # el bloc asoma por su izquierda
+    d.rectangle([X - 9 + (f % 2), Y - 17, X - 8 + (f % 2), Y - 16], fill=P['piel'])        # la mano que escribe
+    ex, ey = cabeza(X, Y)
+    if f % 4 < 2: nota(d, ex + 3, ey - 2 + q['fl'])
+    else: puntos(d, ex + 2, ey + 2 + q['fl'])
+    viento(d, X + 26, Y - 52, f, n=2); viento(d, X - 40, Y - 44, f + 1, n=2); return im
+
+
+def e74(f):  # escribiendo letras de frente: sentado en un tronco varado con el bloc en las rodillas y el sampler al lado
+    q = cuadro3(f); im, d = bahia(f, sombra_en=None)
+    prisma(d, 12, 30, 0, 11, 3, 6, MADERA_OSC)                                              # el tronco
+    X, Y = iso(12, 30); d.line([(X - 1, Y + 1), (X + 2, Y + 3)], fill=(84, 60, 44))          # el muñón de una rama
+    sp = pose_sentado(gorra(yo(q)))
+    X, Y = poner(im, sp, 15, 33, dz=1); d = ImageDraw.Draw(im)
+    bloc(d, X - 4, Y - 9, f)                                                                  # el bloc sobre las rodillas, el lápiz avanza
+    equipo(d, 19, 30, 6, 'ep133')                                                             # el EP-133 en el tronco, a su lado
+    ex, ey = cabeza(X, Y)
+    if f % 4 < 2: nota(d, ex + 3, ey - 2 + q['fl'])
+    else: puntos(d, ex + 2, ey + 2 + q['fl'])
+    viento(d, X + 30, Y - 54, f, n=2); return im
+
+
+def e75(f):  # tocando en el ciclo de electrónica: club oscuro, láseres, la gente baila de espaldas frente a la tarima
+    q = cuadro3(f); im, d = club(f)
+    hm = mesa_sampler(d, 7, 4, 5, equipos=('ep133', 'd1'))
+    X, Y = poner(im, audifonos(yo(q)), 6, 3, dz=5); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    g = gente(im, q, [('pelirroja', 9, 18, 'baila'), ('publico', 13, 15, 'baila'), ('morena', 17, 11, 'baila'), ('musico', 21, 8, 'bob'),
+                      ('rubia', 17, 25, 'baila'), ('publico3', 22, 21, 'baila'), ('alejandra', 26, 17, 'baila'), ('mayor', 28, 25, 'bob')])
+    d = ImageDraw.Draw(im)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 3 == 0: manos_arriba(d, gx, gy, (k + f) % 2)
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'], (214, 70, 150)); return im
+
+
+def _pavimento(d, y0, a=(96, 98, 108), b=(84, 86, 96), paso=10):
+    """Suelo pavimentado que llena el cuadro desde y0: dos familias de juntas en las diagonales iso."""
+    d.rectangle([0, y0, N, N], fill=a)
+    for c in range(-2 * N, 3 * N, paso):
+        d.line([(c, y0), (c + 2 * (N - y0), N)], fill=b); d.line([(c, y0), (c - 2 * (N - y0), N)], fill=b)
+
+
+def _baranda(d, y, color=(70, 110, 130), postes=16):
+    """La baranda de la costanera: dos barras y postes, a lo ancho del cuadro."""
+    for x in range(4, N, postes): d.line([(x, y - 9), (x, y)], fill=color); d.point((x, y - 10), fill=(120, 160, 176))
+    d.line([(0, y - 8), (N, y - 8)], fill=color); d.line([(0, y - 4), (N, y - 4)], fill=color)
+
+
+def e76(f):  # tocando de día en la costanera (redibujada: entorno completo, pedido del dueño): mar, baranda, pavimento, farol
+    q = cuadro3(f); im, d = lienzo(P['cielo_dia'])
+    for k, m in enumerate((0.9, 0.82, 0.74)): d.rectangle([0, 14 + k * 8, N, 22 + k * 8], fill=tuple(int(c * m) for c in P['cielo_dia']))
+    d.polygon([(0, 44), (30, 30), (62, 40), (98, 26), (130, 38), (160, 32), (160, 48), (0, 48)], fill=(40, 58, 70))        # cerros lejos
+    for (x, y) in ((30, 30), (98, 26)): d.polygon([(x - 4, y + 3), (x, y), (x + 4, y + 3)], fill=(200, 206, 214))
+    d.rectangle([0, 46, N, 60], fill=P['mar'])                                                                               # el mar
+    for k in range(9): x = (k * 19 + f * 2) % N; d.line([(x, 49 + (k * 5) % 10), (x + 5, 49 + (k * 5) % 10)], fill=P['mar_claro'])
+    _pavimento(d, 60); _baranda(d, 60)
+    im.info['escenario'] = True; escenario(d, 2, 2, 12, 8, 4); parlante(d, 2, 8, 14); parlante(d, 12, 2, 14)
+    poste(d, -9, 16, 40); poste(d, 36, 4, 40)                                                                                # dos faroles de la costanera
+    banca(d, 32, 26, 8); arbusto(d, -8, 30); arbusto(d, 38, 32)
+    for (x, y) in ((1, 1), (13, 1)):                                                                                         # dos postes con la guirnalda
+        X, Y = iso(x, y); d.line([(X, Y), (X, Y - 44)], fill=P['gris_osc'])
+    A, B = iso(1, 1), iso(13, 1)
+    d.line([(A[0], A[1] - 44), ((A[0] + B[0]) // 2, A[1] - 36), (B[0], B[1] - 44)], fill=LINEA)
+    for k in range(10):                                                                                                      # banderines que cuelgan en curva y se mecen
+        t = k / 9.0; x = int(A[0] + (B[0] - A[0]) * t); y = int(A[1] - 44 + 8 * (1 - (2 * t - 1) ** 2)) + (f % 2 if k % 2 else 0)
+        d.polygon([(x - 2, y), (x + 2, y), (x, y + 4)], fill=(P['coral'], P['teal'], P['amarillo'], P['verde'])[k % 4])
+    hm = mesa_sampler(d, 6, 4, 4)
+    X, Y = poner(im, gorra(yo(q)), 5, 3, dz=4); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    g = gente(im, q, [('pelirroja', 8, 24, 'baila'), ('publico2', 13, 19, 'baila'), ('mayor', 19, 13, 'quieto'), ('rubia', 15, 30, 'baila'),
+                      ('publico', 27, 22, 'camina'), ('morena', 30, 31, 'bob'), ('alejandra', -3, 26, 'camina'), ('publico3', 22, 28, 'baila')])
+    d = ImageDraw.Draw(im)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 2 == 1: ex, ey = cabeza(gx, gy); nota(d, ex - 6, ey + ((k + f) % 3) * 2, (P['teal'], P['coral'], P['amarillo'])[k % 3])
+    viento(d, 118, 36, f, n=2); viento(d, 20, 40, f + 2, n=2); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e77(f):  # en un concierto de electrónica: tú de espaldas entre el público, el DJ al fondo bajo la pantalla LED
+    q = cuadro3(f); im, d = club(f)
+    pantalla_club(d, f)
+    hm = mesa_sampler(d, 7, 4, 5, equipos=('d1', 'b1'))
+    DX, DY = poner(im, otro('musico', q, audifonos), 6, 3, dz=5); d = ImageDraw.Draw(im)
+    manos_tocando(d, otro('musico', q), *hm, f)
+    g = gente(im, q, [('pelirroja', 10, 19, 'baila'), ('publico', 14, 15, 'baila'), ('morena', 18, 12, 'baila'), ('publico3', 22, 8, 'bob'),
+                      ('rubia', 16, 26, 'baila'), ('alejandra', 24, 20, 'baila'), ('mayor', 28, 14, 'bob'), ('publico2', 27, 27, 'baila')])
+    sp = pose_de_espaldas(yo(q)); sp = pose_bailando(sp, f // 2)
+    X, Y = poner(im, sp, 20, 16, dz=(0, 1, 0, 1)[f]); d = ImageDraw.Draw(im)
+    if f % 2 == 0: manos_arriba(d, X, Y, 0)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 3 == 1: manos_arriba(d, gx, gy, (k + f) % 2)
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'], (214, 70, 150)); nota(d, ex - 24, ey + 4 - q['fl'], P['teal']); return im
+
+
+def e78(f):  # festival de electrónica de noche (redibujado: entorno completo): la cancha, cerros oscuros, torres de luz, carpas y mucha gente
+    q = cuadro3(f); im, d = lienzo(NOCHE)
+    for k in range(18): d.point(((k * 37 + 11) % N, (k * 23 + 5) % 34), fill=(150, 160, 190) if (k + f) % 4 else (90, 100, 130))
+    d.ellipse([128, 10, 138, 20], fill=(226, 222, 200)); d.ellipse([131, 8, 140, 17], fill=NOCHE)
+    d.polygon([(0, 46), (28, 34), (60, 42), (96, 30), (128, 40), (160, 34), (160, 52), (0, 52)], fill=(18, 24, 36))         # cerros de noche
+    for k in range(7): d.point((6 + k * 23, 48 + (k % 2)), fill=(240, 200, 120))                                             # luces del pueblo, lejos
+    d.rectangle([0, 52, N, N], fill=(20, 32, 30))                                                                            # la cancha
+    for (x, y, w, h) in ((6, 120, 30, 6), (110, 140, 36, 7), (60, 150, 28, 5), (130, 100, 20, 4)): d.ellipse([x, y, x + w, y + h], fill=(16, 26, 24))
+    im.info['escenario'] = True
+    escenario(d, 1, 1, 18, 12, 8)
+    prisma(d, 2, 1, 8, 16, 1, 34, NEGRO)                                                                                      # la pantalla, un paño alto al fondo de la tarima
+    def pts(k, h):
+        a = 3 + k; alt = int(30 * h); z = 10
+        A, B = iso(a, 2), iso(a + 1, 2)
+        return [(A[0], A[1] - z), (B[0], B[1] - z), (B[0], B[1] - z - alt), (A[0], A[1] - z - alt)]
+    barras_led(d, pts, f, n=14)
+    parlante(d, 1, 11, 24, 4, 4); parlante(d, 17, 1, 24, 4, 4)
+    for (x, y) in ((-10, 10), (32, -6)):                                                                                       # torres de luz a los lados
+        X, Y = poste(d, x, y, 62, luz=False)
+        d.rectangle([X - 4, Y - 66, X + 4, Y - 62], fill=P['gris_osc'], outline=LINEA)
+        for k in range(3): d.point((X - 3 + k * 3, Y - 64), fill=(P['amarillo'], (214, 70, 150), P['teal'])[(k + f) % 3])
+    for (x, y, c) in ((-14, 16, (170, 60, 60)), (30, 2, (60, 110, 170))):                                                   # dos carpas de comida con luz
+        prisma(d, x, y, 0, 6, 5, 14, ((200, 200, 210), (60, 60, 74), (120, 120, 136)))
+        prisma(d, x - 1, y - 1, 14, 8, 7, 3, (tuple(min(255, v + 50) for v in c), tuple(max(0, v - 40) for v in c), c))
+        X, Y = iso(x + 3, y + 5); d.rectangle([X - 4, Y - 12, X + 4, Y - 8], fill=(250, 220, 140))
+    d = luces_escenario(im, 1, 1, f, colores=((214, 70, 150), P['teal'], (250, 200, 80), (120, 240, 120)))
+    d = laseres(im, (iso(1, 1)[0], iso(1, 1)[1] - 70), f, n=6, largo=130)
+    hm = mesa_sampler(d, 8, 5, 8, equipos=('d1', 'b1'))
+    DX, DY = poner(im, otro('musico', q, audifonos), 7, 4, dz=8); d = ImageDraw.Draw(im)
+    manos_tocando(d, otro('musico', q), *hm, f)
+    g = gente(im, q, [('pelirroja', 8, 22, 'baila'), ('publico', 12, 18, 'baila'), ('alejandra', 17, 13, 'baila'), ('musico', 22, 9, 'bob'),
+                      ('mayor', 29, 15, 'bob'), ('rubia', 20, 31, 'baila'), ('publico3', 26, 26, 'baila'), ('morena', 31, 22, 'baila'),
+                      ('publico2', 12, 30, 'baila'), ('rizada', 33, 32, 'bob'), ('molly', 2, 28, 'baila'), ('schair', 36, 26, 'bob'),
+                      ('rizada', -2, 36, 'bob'), ('publico', 38, 36, 'baila')])
+    sp = pose_bailando(pose_de_espaldas(gorra(yo(q))), f // 2)
+    X, Y = poner(im, sp, 19, 20, dz=(0, 1, 0, 1)[f]); d = ImageDraw.Draw(im)
+    if f % 2 == 1: manos_arriba(d, X, Y, 0)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 3 == 0: manos_arriba(d, gx, gy, (k + f) % 2)
+    humo = Image.new('RGBA', im.size, (0, 0, 0, 0)); dh = ImageDraw.Draw(humo)                                                # humo bajo, translúcido, que se corre
+    for k in range(5): dh.ellipse([-10 + k * 40 + f * 2, 100 + (k % 2) * 10, 50 + k * 40 + f * 2, 118 + (k % 2) * 10], fill=(200, 200, 220, 26))
+    im.alpha_composite(humo); d = ImageDraw.Draw(im)
+    ex, ey = cabeza(X, Y); exclamacion(d, ex + 2, ey + q['fl']); nota(d, ex - 26, ey + 2 - q['fl'], (214, 70, 150)); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -445,6 +643,12 @@ ESCENAS = {
     'escena_71': (e71, 'En un bote en la bahía, tocando el sampler', 'Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.'),
     'escena_72': (e72, 'Caminando por el pueblo con audífonos', 'Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.'),
     'escena_70': (e70, 'Almuerzo en el trabajo, un audífono cada uno', 'Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.'),
+    'escena_73': (e73, 'Escribiendo letras frente a la bahía', 'Sentado en una piedra de la orilla, de espaldas al que mira y de frente a la bahía: la gorra, el bloc en la rodilla, el EP-133 al lado sobre la piedra, y el viento.'),
+    'escena_74': (e74, 'Escribiendo letras en el tronco varado', 'Sentado en un tronco varado de la orilla, con el bloc de notas en las rodillas y el lápiz que avanza; el EP-133 a su lado y el sol bajando sobre el agua.'),
+    'escena_75': (e75, 'Tocando en el ciclo de electrónica', 'Club oscuro: láseres que giran, haces de color sobre la tarima y la gente bailando de espaldas frente a ti, que tocas con los audífonos puestos.'),
+    'escena_76': (e76, 'Tocando de día en la costanera', 'Una tarima chica en la costanera, con banderines que se mecen y el mar atrás: tú con gorra en el sampler, gente que baila, una niña, y otros que pasan.'),
+    'escena_77': (e77, 'En un concierto de electrónica, entre el público', 'Tú de espaldas entre la gente que baila, en un club: el DJ al fondo bajo una pantalla LED con el ecualizador, láseres y haces de color.'),
+    'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }
 
 
