@@ -300,12 +300,39 @@ def e27(f):
     ex, ey = cabeza(X, Y); gota(d, ex + 2, ey + 4 + q['fl']); return im
 
 
-def e28(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f); pX, pY = poste(d, 10, 10, 46, luz=False)
-    # afiche chueco en el poste
-    d.polygon([(pX + 2, pY - 36), (pX + 12, pY - 38), (pX + 13, pY - 24), (pX + 3, pY - 22)], fill=P['rosa'], outline=P['coral_osc'])
-    for k in range(3): d.line([(pX + 4, pY - 32 + k * 3), (pX + 10, pY - 33 + k * 3)], fill=P['crema'])
-    X, Y = poner(im, yo(q), 18, 18, dz=0); d = ImageDraw.Draw(im)
+def e28(f):  # esquina de la ciudad (redibujada 2026-12-06): dos fachadas, vereda, poste con el afiche chueco entre otros
+    # afiches, y el protagonista con gorra fotografiándolo con el teléfono
+    q = cuadro(f); q['f'] = f
+    im, d = exterior(f=f, arboles=False)
+    LADRILLO, LADRILLO_OSC, ESTUCO = (150, 92, 76), (118, 70, 58), (196, 178, 150)
+    muros(d, izq=LADRILLO, der=ESTUCO)
+    piso(d, a=P['vereda'], b=P['vereda_b'], baldosa=5)
+    # la fachada de ladrillo (izquierda): hiladas, dos ventanas con cortina y un letrero
+    for z in range(6, ALTO - 2, 4):
+        a, b = iso(0, 0), iso(0, LADO); d.line([(a[0], a[1] - z), (b[0], b[1] - z)], fill=LADRILLO_OSC)
+    for a_ in (6, 18):
+        ventana(d, 'izq', a_, 26, 7, 14, f=f)
+    en_muro(d, 'izq', 3, 44, 12, 5, P['crema'], LINEA)                      # el letrero de la tienda de la esquina
+    # la fachada de estuco (derecha): puerta, una ventana y el muro de afiches viejos junto a la puerta
+    en_muro(d, 'der', 22, 0, 5, 26, P['madera_osc'], LINEA); pt = en_muro(d, 'der', 23, 2, 3, 22, P['madera'], None)
+    d.point((pt[1][0] - 1, pt[1][1] + 10), fill=P['amarillo'])              # la manilla
+    ventana(d, 'der', 13, 26, 7, 14, f=f)
+    afiche(d, 'der', 2, 16, 5, 12, P['rosa']); afiche(d, 'der', 7, 19, 4, 10, P['azul'])
+    # el poste con el afiche tuyo, pegado chueco: fondo coral, una cara y barras de texto
+    pX, pY = poste(d, 17, 15, 46, luz=False)
+    d.polygon([(pX + 2, pY - 38), (pX + 14, pY - 41), (pX + 15, pY - 22), (pX + 3, pY - 20)], fill=P['coral'], outline=P['coral_osc'])
+    d.rectangle([pX + 6, pY - 36, pX + 10, pY - 32], fill=P['piel'], outline=LINEA)       # la cara del afiche
+    d.rectangle([pX + 6, pY - 37, pX + 10, pY - 35], fill=(70, 50, 80))                   # el pelo
+    for k in range(3): d.line([(pX + 5, pY - 29 + k * 3), (pX + 12, pY - 30 + k * 3)], fill=P['crema'])
+    # una banca y un macetero en la vereda
+    prisma(d, 2, 22, 5, 7, 2, 2, MADERA); prisma(d, 2, 22, 0, 1, 2, 5, METAL); prisma(d, 8, 22, 0, 1, 2, 5, METAL)
+    prisma(d, 24, 2, 0, 3, 3, 6, (P['gris'], P['gris_osc'], P['gris'])); arbusto(d, 25, 3)
+    # el protagonista con gorra, el teléfono en alto fotografiando el afiche; el flash en un cuadro
+    X, Y = poner(im, gorra(yo(q)), 23, 21, dz=0); d = ImageDraw.Draw(im)
+    d.rectangle([X - 7, Y - 24, X - 3, Y - 17], fill=P['pantalla'], outline=LINEA)
+    d.rectangle([X - 6, Y - 23, X - 4, Y - 19], fill=P['teal'])
+    if f == 1:
+        for (dx, dy) in ((-10, -27), (-12, -22), (-10, -16), (-5, -28)): d.point((X + dx, Y + dy), fill=P['crema'])
     ex, ey = cabeza(X, Y); corazon(d, ex + 2, ey + q['fl']); return im
 
 
