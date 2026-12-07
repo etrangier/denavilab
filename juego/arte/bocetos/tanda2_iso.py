@@ -499,17 +499,51 @@ def e44(f):
     ex, ey = cabeza(X, Y); moneda(d, ex + 2, ey + q['fl']); return im
 
 
-def e45(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, mar=True, suelo=(P['madera'], P['madera_osc']))
-    # baranda del ferry
+def e45(f):  # en la cubierta del ferry (redibujada 2026-12-06): casco blanco, caseta con ventanas, chimenea, baranda
+    q = cuadro(f); q['f'] = f
+    im, d = bahia(f, con_orilla=False)
+    ALT = 10; oy = OY - ALT                                                 # la cubierta va ALT px sobre el agua
+    # la estela y el agua que levanta el casco
+    for k in range(5):
+        a = iso(-2 - k * 2, LADO + 1 + k); d.line([(a[0] - 10 - (f + k) % 3, a[1] + 2), (a[0] + 6, a[1] + 2)], fill=(206, 210, 194) if k % 2 else (108, 144, 132))
+    BLANCO, CASCO, CASCO_OSC = P['blanco'], (214, 212, 204), (164, 166, 162)
+    prisma(d, 0, 0, 0, LADO, LADO, ALT, (BLANCO, CASCO, CASCO_OSC))         # el casco; la franja azul por la línea de flotación
+    a, b, c = iso(0, LADO), iso(LADO, LADO), iso(LADO, 0)
+    d.line([(a[0], a[1] - 3), (b[0], b[1] - 3), (c[0], c[1] - 3)], fill=(58, 84, 110), width=2)
+    piso(d, a=P['madera'], b=P['madera_osc'], baldosa=5, oy=oy)             # la cubierta de tablas
+    # la caseta del puente al fondo: blanca, con ventanas oscuras en las dos caras y la chimenea con franja roja
+    prisma(d, 0, 0, 0, 11, 8, 22, (CASCO, BLANCO, CASCO), oy=oy)
+    for k in (1, 4, 7):
+        en_muro(d, 'der', k, 12, 2, 6, P['pantalla'], contorno=LINEA, oy=oy)
+    for k in (1, 4):
+        en_muro(d, 'izq', k, 12, 2, 6, P['pantalla'], contorno=LINEA, oy=oy)
+    prisma(d, 2, 2, 22, 3, 3, 12, (P['gris_osc'], P['gris'], P['gris_osc']), oy=oy)
+    cx, cy = iso(3, 5); d.line([(cx - 4, cy - 22 - ALT - 8), (cx + 4, cy - 22 - ALT - 8)], fill=P['rojo'], width=2)
+    for k in range(3):                                                      # el humo, que se va con el viento
+        d.point((cx + 2 + k * 5 + (f % 2), cy - 22 - ALT - 14 - k * 2 - (f + k) % 2), fill=(180, 184, 190))
+    # salvavidas naranjo colgado en la caseta y la baranda por los dos bordes de atrás
+    sx, sy = iso(11, 6); d.ellipse([sx - 3, sy - ALT - 16, sx + 3, sy - ALT - 10], outline=P['coral'], width=2)
+    for k in range(11, LADO + 1, 5):
+        a = iso(k, 0, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
+    for k in range(8, LADO + 1, 5):
+        a = iso(0, k, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
+    a, b, c = iso(0, LADO, oy=oy), iso(0, 8, oy=oy), iso(11, 0, oy=oy), 
+    e = iso(LADO, 0, oy=oy)
+    d.line([(a[0], a[1] - 9), (b[0], b[1] - 9)], fill=P['plata']); d.line([(c[0], c[1] - 9), (e[0], e[1] - 9)], fill=P['plata'])
+    # el protagonista con gorra en la cubierta, el grabador en alto contra el viento, y el teléfono que vibra
+    X, Y = poner(im, gorra(yo(q)), 17, 20, dz=0, oy=oy); d = ImageDraw.Draw(im)
+    d.rectangle([X + 8, Y - 36, X + 9, Y - 28], fill=LINEA); d.point((X + 8, Y - 37), fill=P['rojo'])
+    viento(d, X - 36, Y - 36, f); viento(d, X + 14, Y - 44, f + 2); viento(d, X - 20, Y + 2, f + 1, n=2)
+    ex, ey = cabeza(X, Y)
+    d.rectangle([ex - 14, ey - 4 + q['fl'], ex - 11, ey + 1 + q['fl']], fill=P['pantalla'], outline=LINEA)   # el teléfono
+    if f % 2: d.line([(ex - 17, ey - 3), (ex - 16, ey - 3)], fill=P['crema']); d.line([(ex - 9, ey - 3), (ex - 8, ey - 3)], fill=P['crema'])
+    # baranda del frente, por delante del personaje, con el poste de la esquina
     for k in range(0, LADO + 1, 5):
-        a = iso(k, 0); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-        a = iso(0, k); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-    a, b, c = iso(0, LADO), iso(0, 0), iso(LADO, 0)
+        a = iso(k, LADO, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
+        a = iso(LADO, k, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
+    a, b, c = iso(0, LADO, oy=oy), iso(LADO, LADO, oy=oy), iso(LADO, 0, oy=oy)
     d.line([(a[0], a[1] - 9), (b[0], b[1] - 9), (c[0], c[1] - 9)], fill=P['plata'])
-    X, Y = poner(im, yo(q, gorro), 12, 16, dz=0); d = ImageDraw.Draw(im)
-    d.rectangle([X + 8, Y - 36, X + 9, Y - 28], fill=LINEA); d.point((X + 8, Y - 37), fill=P['rojo'])  # grabador en alto
-    viento(d, X - 34, Y - 34, f); viento(d, X + 14, Y - 40, f + 2); return im
+    return im
 
 
 def e46(f):  # en la orilla con audífonos, el grabador en alto contra el viento
