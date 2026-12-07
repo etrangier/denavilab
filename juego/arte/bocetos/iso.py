@@ -678,7 +678,8 @@ def cables(d, puntos, color=None):
 def recolorear(sp, pelo, ropa, pantalon):
     s = sp.copy()
     px = s.load()
-    mapa = {**dict(zip(PELO, pelo)), **dict(zip(ROPA, ropa)), **dict(zip(PANTALON, pantalon))}
+    mapa = {**dict(zip(PELO, pelo)), **dict(zip(ROPA, ropa)), **dict(zip(PANTALON, pantalon)),
+            (176, 64, 68): ropa[0], (126, 42, 50): ropa[0]}   # la polera roja del protagonista: en los demás, el tono oscuro de su ropa
     for yy in range(s.height):
         for xx in range(s.width):
             r, g, b, a = px[xx, yy]
