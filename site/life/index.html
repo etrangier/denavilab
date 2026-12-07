@@ -22286,6 +22286,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       ],
       instrumentos: [
         {
+          nombre: "Teenage Engineering EP-133 K.O. II",
+          tipo: "sampler",
+          ficha: "ep133"
+        },
+        {
           nombre: "Teclado controlador de 25 teclas, usado",
           tipo: "controlador"
         },
@@ -27709,7 +27714,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "madrugada_en_la_cocina",
         persona: { nombre: "Las cinco de la mañana", rol: "una hora que nadie te pide", institucion: true },
-        texto: "Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+        texto: "Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
         repetible: true,
         peso: 0.8,
         opciones: [
@@ -27723,7 +27728,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "set_en_el_suelo",
         persona: { nombre: "Tu pieza, de noche", rol: "la alfombra, los equipos y los cables", institucion: true },
-        texto: "Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+        texto: "Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
         etapaMin: 0,
         etapaMax: 1,
         peso: 0.8,
@@ -35323,7 +35328,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 
   setup.textoSituacion = function (s) {
     var p = pasaje(s.id);
-    return p && p.texto ? p.texto : s.texto;
+    return conEquipo(p && p.texto ? p.texto : s.texto);
   };
   setup.escenaDeSituacion = function (s) {
     var p = pasaje(s.id);
@@ -35333,12 +35338,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return 'pieza';
   };
+  /* Los textos de los pasajes llevan {secuenciar}, {samplear}… que el motor cambia por tu equipo («tu K.O. II») o por
+     «algo para secuenciar» (DISENO_SETUP.md §3). Como el texto se lee del pasaje y no del motor, se sustituye aquí. */
+  function conEquipo(texto) {
+    try { return texto && /\{\w+\}/.test(texto) ? D.conTuEquipo(texto) : texto; } catch (e) { return texto; }
+  }
   setup.textoOpcion = function (s, o) {
     var p = pasaje(s.id + '/' + o.id);
-    if (!p || !p.texto) return { texto: o.texto, consecuencia: o.consecuencia || '' };
+    if (!p || !p.texto) return { texto: conEquipo(o.texto), consecuencia: conEquipo(o.consecuencia || '') };
     var lineas = p.texto.split('\n');
     var cons = lineas.slice(1).join('\n').trim();
-    return { texto: lineas[0].trim() || o.texto, consecuencia: cons === SIN_CONSECUENCIA ? '' : cons };
+    return { texto: conEquipo(lineas[0].trim() || o.texto), consecuencia: conEquipo(cons === SIN_CONSECUENCIA ? '' : cons) };
   };
   setup.escena = function (id) {
     var p = pasaje(id);
@@ -38454,7 +38464,7 @@ Un paisaje de cocina de cuatro minutos. Lo usas de fondo en un tema lento.
 (sin consecuencia escrita todavía)
 
 /* [[tetera_que_canta]] */</tw-passagedata><tw-passagedata pid="441" name="madrugada_en_la_cocina" tags="situacion momentos" position="100,8350" size="100,100">/* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
-Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
+Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
 
 /* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="442" name="madrugada_en_la_cocina/producir" tags="opcion" position="250,8350" size="100,100">Te sientas y la trabajas hasta que amanece
 /* 60% de éxito, 6 h, oficio: produccion */
@@ -38473,7 +38483,7 @@ Treinta segundos de tarareo. A la noche, la idea sigue ahí.
 (sin consecuencia escrita todavía)
 
 /* [[madrugada_en_la_cocina]] */</tw-passagedata><tw-passagedata pid="446" name="set_en_el_suelo" tags="situacion momentos" position="850,8350" size="100,100">/* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
-Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
+Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
 
 /* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="447" name="set_en_el_suelo/set" tags="opcion" position="1000,8350" size="100,100">Armas un set de veinte minutos y lo tocas de corrido
 /* 55% de éxito, 8 h, oficio: directo */

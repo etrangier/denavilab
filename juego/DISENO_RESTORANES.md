@@ -57,7 +57,7 @@ Se reutilizan la 54 (micro abierto solo con el sampler), la 55, la 26 (tocando p
 
 ## 8. Preguntas al dueño antes de implementar
 
-1. **El protagonista del prototipo no tiene sampler** (tiene un teclado controlador y software). ¿El arco exige comprar uno primero (`vitrina_del_sampler`, 280.000 usado) o le damos un sampler básico de partida al arquetipo? Propongo lo primero: hace que la vitrina importe.
+1. ~~El protagonista del prototipo no tiene sampler.~~ **Resuelto** (dueño, 2026-12-07: "el EP-133 (K.O. II) es un sampler y estaba en el setup definido al inicio"): el arquetipo del prototipo parte ahora con el EP-133 (`ficha: ep133`, capacidades samplear, secuenciar y en vivo), como el perfil del dueño. El arco no exige comprar nada; la vitrina sigue siendo la opción de renovar.
 2. ¿Te sirven los números de la preparación (§3) y de las fuentes (§4), o prefieres que el restorán pague menos (hoy el bar paga 60.000 por noche con ferry)?
 3. ¿«Deep house» como estilo nuevo, o lo cubrimos con «House»?
 4. ¿Daniela como nombre de la dueña del café? Si no, uno de tu lista.

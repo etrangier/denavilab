@@ -567,7 +567,7 @@ poco o nada."
 - `config/perfiles/arquetipos/protagonista.json` ("Cuarenta y empezando"): 40 años, sin hijos ni pareja, profesor de
   Historia en un liceo con contrato indefinido (44 h, $950.000 líquidos; era administrativo de oficina hasta que el dueño
   confirmó «Sí, profesor» el 6 de diciembre de 2026, §13k), deuda de $9.000.000 con cuota de $260.000 por 42 meses, $250.000 de
-  ahorro, arriendo $330.000; conocimiento musical 0 a 1 en todo, un controlador usado y software gratis; dos personas
+  ahorro, arriendo $330.000; conocimiento musical 0 a 1 en todo, un controlador usado, software gratis y, desde el 2026-12-07 (el dueño: «el EP-133 (K.O. II) es un sampler y estaba en el setup definido al inicio»), el sampler EP-133 K.O. II con su ficha (sim pareado de 200 partidas por política: Game Over y Circuito sin cambio fuera del ruido, ±3 puntos); dos personas
   cercanas (hermana y un colega que tocó en bandas). Datos de ficción, no del dueño.
 - La pantalla de inicio presenta al protagonista sin elegir (el puente solo ofrece este arquetipo); los otros tres
   JSON quedan en reserva en la misma carpeta, sin cargarse. Las partidas guardadas con otro arquetipo siguen con su

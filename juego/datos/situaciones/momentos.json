@@ -155,7 +155,7 @@
     {
       "id": "madrugada_en_la_cocina",
       "persona": { "nombre": "Las cinco de la mañana", "rol": "una hora que nadie te pide", "institucion": true },
-      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
       "repetible": true,
       "peso": 0.8,
       "opciones": [
@@ -169,7 +169,7 @@
     {
       "id": "set_en_el_suelo",
       "persona": { "nombre": "Tu pieza, de noche", "rol": "la alfombra, los equipos y los cables", "institucion": true },
-      "texto": "Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+      "texto": "Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
       "etapaMin": 0,
       "etapaMax": 1,
       "peso": 0.8,

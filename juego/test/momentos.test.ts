@@ -52,6 +52,9 @@ describe('momentos: escuchar, crear y descansar', () => {
     expect(juego).toContain('plan.escucha.estilo');
     expect(juego).toContain('plan.estiloProduccion');
     expect(juego).toContain('plan.cuidar');
+    // Los textos de los pasajes pasan por conTuEquipo: nada de «{secuenciar}» literal en pantalla (dueño, 2026-12-07).
+    expect(juego).toContain('function conEquipo');
+    expect(juego).toMatch(/texto: conEquipo\(lineas\[0\]/);
   });
 
   it('los retratos del diálogo son los de 48 píxeles: el navegador solo los agranda y no los desenfoca', () => {

@@ -315,7 +315,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 
   setup.textoSituacion = function (s) {
     var p = pasaje(s.id);
-    return p && p.texto ? p.texto : s.texto;
+    return conEquipo(p && p.texto ? p.texto : s.texto);
   };
   setup.escenaDeSituacion = function (s) {
     var p = pasaje(s.id);
@@ -325,12 +325,17 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     }
     return 'pieza';
   };
+  /* Los textos de los pasajes llevan {secuenciar}, {samplear}… que el motor cambia por tu equipo («tu K.O. II») o por
+     «algo para secuenciar» (DISENO_SETUP.md §3). Como el texto se lee del pasaje y no del motor, se sustituye aquí. */
+  function conEquipo(texto) {
+    try { return texto && /\{\w+\}/.test(texto) ? D.conTuEquipo(texto) : texto; } catch (e) { return texto; }
+  }
   setup.textoOpcion = function (s, o) {
     var p = pasaje(s.id + '/' + o.id);
-    if (!p || !p.texto) return { texto: o.texto, consecuencia: o.consecuencia || '' };
+    if (!p || !p.texto) return { texto: conEquipo(o.texto), consecuencia: conEquipo(o.consecuencia || '') };
     var lineas = p.texto.split('\n');
     var cons = lineas.slice(1).join('\n').trim();
-    return { texto: lineas[0].trim() || o.texto, consecuencia: cons === SIN_CONSECUENCIA ? '' : cons };
+    return { texto: conEquipo(lineas[0].trim() || o.texto), consecuencia: conEquipo(cons === SIN_CONSECUENCIA ? '' : cons) };
   };
   setup.escena = function (id) {
     var p = pasaje(id);
