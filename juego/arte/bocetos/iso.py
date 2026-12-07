@@ -221,6 +221,8 @@ def cortinas(d, pts, color=None):
     """Dos paños a los lados de una ventana (pts: los cuatro puntos de la ventana)."""
     color = color or P['tela']
     (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+    if x1 < x0:                                                     # en el muro izquierdo los puntos vienen al revés: la barra se iba al techo
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = (x1, y1), (x0, y0), (x3, y3), (x2, y2)
     dy = (y1 - y0) / max(1, (x1 - x0))
     for sx in (-3, x1 - x0 + 1):
         x = x0 + sx; yt = y0 + int(sx * dy) - 2; yb = y3 + int(sx * dy) + 3
@@ -234,6 +236,15 @@ def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY):
     d.polygon([(X - 3, Y - 6), (X + 3, Y - 6), (X + 2, Y - 10), (X - 2, Y - 10)], fill=P['coral'] if encendida else P['crema_osc'], outline=LINEA)
     if encendida:
         d.point([(X - 4, Y - 4), (X + 4, Y - 4), (X, Y - 2)], fill=P['amarillo'])
+        im = getattr(d, '_image', None)                                     # halo cálido (afinado de 2026-12-07)
+        if im is not None and im.mode == 'RGBA':
+            capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+            dc.ellipse([X - 14, Y - 18, X + 14, Y + 2], fill=(255, 200, 120, 22)); dc.ellipse([X - 8, Y - 14, X + 8, Y - 2], fill=(255, 210, 140, 26))
+            px, pc = im.load(), capa.load()                                 # el halo no sale de la pieza: nada sobre el fondo del lienzo
+            for yy in range(max(0, Y - 18), min(im.height, Y + 3)):
+                for xx in range(max(0, X - 14), min(im.width, X + 15)):
+                    if px[xx, yy][:3] in (FONDO, NOCHE): pc[xx, yy] = (0, 0, 0, 0)
+            im.alpha_composite(capa)
 
 
 def estante(d, x=4, w=6, alto=26, ox=OX, oy=OY):
@@ -390,9 +401,50 @@ def arbusto(d, x, y, noche=False, ox=OX, oy=OY):
     d.ellipse([X - 3, Y - 5, X + 2, Y - 2], fill=claro)
 
 
-def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False, arboles=True):
-    """Sin muros: cielo con bandas, mar o cerros nevados al fondo, suelo continuo (pasto, o mar) y una losa de vereda
-    encima; de día árboles y arbustos detrás de la losa, de noche luna y estrellas."""
+def pavimento(d, y0, a=(96, 98, 108), b=(84, 86, 96), paso=10):
+    """Suelo pavimentado que llena el cuadro desde y0: dos familias de juntas en las diagonales iso."""
+    d.rectangle([0, y0, N, N], fill=a)
+    for c in range(-2 * N, 3 * N, paso):
+        d.line([(c, y0), (c + 2 * (N - y0), N)], fill=b); d.line([(c, y0), (c - 2 * (N - y0), N)], fill=b)
+
+
+def baranda(d, y, color=(70, 110, 130), postes=16):
+    """Baranda de costanera o terminal: dos barras y postes, a lo ancho del cuadro."""
+    for x in range(4, N, postes): d.line([(x, y - 9), (x, y)], fill=color); d.point((x, y - 10), fill=(120, 160, 176))
+    d.line([(0, y - 8), (N, y - 8)], fill=color); d.line([(0, y - 4), (N, y - 4)], fill=color)
+
+
+def fachada(d, y0, alto=38, noche=False, color=(150, 120, 100), vitrina=None):
+    """Una fachada de calle a lo ancho del cuadro, vista de frente detrás de la vereda: muro con ventanas (con luz de
+    noche), una puerta y una cornisa; vitrina=(x, w) deja un ventanal iluminado para una tienda."""
+    osc = tuple(max(0, c - 40) for c in color)
+    d.rectangle([0, y0 - alto, N, y0], fill=color); d.rectangle([0, y0 - alto - 3, N, y0 - alto], fill=osc)
+    for x in range(8, N, 12):                                                   # líneas de ladrillo/estuco
+        d.line([(x, y0 - alto + 2), (x, y0 - 2)], fill=osc) if x % 24 == 8 else None
+    luz = (240, 200, 120) if noche else (120, 150, 170)
+    for x in range(6, N - 8, 22):
+        d.rectangle([x, y0 - alto + 8, x + 7, y0 - alto + 17], fill=luz if (x // 22) % 3 else (60, 70, 90), outline=LINEA)
+        d.line([(x + 3, y0 - alto + 8), (x + 3, y0 - alto + 17)], fill=LINEA)
+    d.rectangle([N - 30, y0 - 16, N - 22, y0], fill=P['madera_osc'], outline=LINEA); d.point((N - 24, y0 - 8), fill=P['amarillo'])   # la puerta
+    if vitrina:
+        x, w = vitrina
+        d.rectangle([x, y0 - alto + 6, x + w, y0 - 2], fill=(90, 110, 130) if noche else (120, 150, 170), outline=P['madera_osc'])
+        d.rectangle([x, y0 - alto + 4, x + w, y0 - alto + 6], fill=P['coral'])                                    # el letrero
+    d.line([(0, y0), (N, y0)], fill=osc)
+
+
+def vapor(d, X, Y, f=0, c=(214, 214, 222)):
+    """Vapor que sube de una tetera o una taza: tres puntos que suben y se corren con el cuadro."""
+    for k in range(3):
+        y = Y - 2 - ((k * 3 + f * 2) % 9); x = X + ((k + f + (y // 3)) % 3) - 1
+        d.point((x, y), fill=c)
+
+
+def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False, arboles=True, calle=False, vitrina=None):
+    """Al aire libre, con el cuadro entero (crítica del dueño, 2026-12-07: nada de losa flotando): cielo con bandas o
+    estrellas y luna; al fondo cerros nevados, el mar con baranda, o una fachada de calle; el suelo llega hasta el
+    borde: pasto con un sendero y árboles a los lados, o pavimento con juntas iso (calle, terminal). Los objetos y la
+    gente siguen en coordenadas iso; el suelo del plano iso empieza en la línea del horizonte (y ≈ 52)."""
     cielo = cielo or (NOCHE if noche else P['cielo_dia'])
     im, d = lienzo(cielo)
     if noche and not lluvia:
@@ -401,25 +453,36 @@ def exterior(cielo=None, suelo=None, f=0, mar=False, noche=False, lluvia=False, 
         d.ellipse([128, 14, 138, 24], fill=(226, 222, 200)); d.ellipse([131, 12, 140, 21], fill=cielo)
     if not noche:
         for k, m in enumerate((0.9, 0.82, 0.74)):
-            d.rectangle([0, 20 + k * 8, N, 28 + k * 8], fill=tuple(int(c * m) for c in cielo))
-    if mar:
-        d.rectangle([0, 44, N, N], fill=P['mar'] if not noche else (20, 34, 56))
-        for k in range(10):
-            x = (k * 23 + f * 3) % N
-            y = 50 + (k * 11) % 90
-            d.line([(x, y), (x + 5, y)], fill=P['mar_claro'] if not noche else (50, 74, 110))
+            d.rectangle([0, 14 + k * 8, N, 22 + k * 8], fill=tuple(int(c * m) for c in cielo))
+    cerro = (40, 58, 70) if not noche else (18, 24, 36); nieve = (200, 206, 214) if not noche else (70, 80, 100)
+    if calle:
+        pav = ((70, 72, 82), (58, 60, 70)) if noche else (P['vereda'], P['vereda_b'])
+        fachada(d, 56, noche=noche, vitrina=vitrina); pavimento(d, 56, *pav)
+        d.rectangle([0, 56, N, 58], fill=(120, 122, 132) if not noche else (90, 92, 104))                          # el zócalo de la fachada
+        d.rectangle([0, 124, N, 126], fill=(150, 152, 160) if not noche else (110, 112, 124))                      # la solera
+        d.rectangle([0, 127, N, N], fill=(70, 72, 80) if not noche else (40, 42, 52))                               # la calle
+        for x in range(-8, N + 8, 12): d.line([(x, 142), (x + 5, 142)], fill=(190, 180, 120) if not noche else (120, 112, 80))
+    elif mar:
+        d.polygon([(0, 44), (30, 30), (62, 40), (98, 26), (130, 38), (160, 32), (160, 48), (0, 48)], fill=cerro)
+        for (x, y) in ((30, 30), (98, 26)): d.polygon([(x - 4, y + 3), (x, y), (x + 4, y + 3)], fill=nieve)
+        d.rectangle([0, 46, N, 56], fill=P['mar'] if not noche else (20, 34, 56))
+        for k in range(9): x = (k * 19 + f * 2) % N; d.line([(x, 48 + (k * 5) % 8), (x + 5, 48 + (k * 5) % 8)], fill=P['mar_claro'] if not noche else (50, 74, 110))
+        pavimento(d, 56, *(suelo or ((96, 98, 108), (84, 86, 96)))); baranda(d, 56)
     else:
-        # cerros con nieve en las cumbres, y pasto hasta abajo
-        cerro = (40, 58, 70) if not noche else (18, 24, 36)
-        d.polygon([(0, 60), (40, 38), (80, 56), (120, 34), (N, 54), (N, 70), (0, 70)], fill=cerro)
-        nieve = (200, 206, 214) if not noche else (70, 80, 100)
-        d.polygon([(35, 41), (40, 38), (45, 41)], fill=nieve); d.polygon([(114, 37), (120, 34), (126, 37)], fill=nieve)
-        d.rectangle([0, 70, N, N], fill=(48, 74, 56) if not noche else (20, 32, 30))
+        d.polygon([(0, 46), (34, 30), (70, 42), (104, 28), (136, 40), (160, 34), (160, 52), (0, 52)], fill=cerro)
+        for (x, y) in ((34, 30), (104, 28)): d.polygon([(x - 4, y + 3), (x, y), (x + 4, y + 3)], fill=nieve)
+        pasto = (48, 74, 56) if not noche else (20, 32, 30); mata = (62, 96, 66) if not noche else (28, 44, 40)
+        d.rectangle([0, 50, N, N], fill=pasto)
+        for k in range(60): x = (k * 37 + 5) % N; y = 54 + (k * 23) % 104; d.point([(x, y), (x + 1, y - 1)], fill=mata)
+        if suelo:                                                                     # una explanada pisada (maicillo) donde pasa la escena
+            a, b = suelo; d.polygon([(0, 150), (0, 118), (60, 70), (150, 70), (160, 76), (60, 160), (0, 160)], fill=a)
+            for c in range(-2 * N, 3 * N, 10): d.line([(c, 70), (c - 180, 160)], fill=b)
+        else:
+            d.polygon([(0, 142), (0, 126), (96, 60), (116, 60), (26, 160), (0, 160)], fill=(150, 136, 104) if not noche else (60, 60, 56))
+            d.line([(0, 126), (96, 60)], fill=(176, 160, 124) if not noche else (74, 74, 70))
         if arboles:
-            arbol(d, -3, 6, noche); arbol(d, 23, -4, noche, alto=8)
-            arbusto(d, -2, 14, noche); arbusto(d, 30, -2, noche)
-    a, b = suelo or (P['vereda'], P['vereda_b'])
-    piso(d, a=a, b=b, baldosa=5)
+            for (x, y) in ((-12, 2), (34, -8), (-16, 24), (38, 14)): arbol(d, x, y, noche, alto=12)
+            arbusto(d, 36, 26, noche); arbusto(d, -14, 36, noche)
     if lluvia:
         for k in range(26):
             x = (k * 13 + f * 4) % N
@@ -541,7 +604,7 @@ def poste(d, x, y, alt=46, luz=True):
 
 TAMANOS = {  # celdas (ancho, fondo) de la cara superior de cada equipo, a la escala del cuerpo (ESCENAS.md: ~27 px por metro)
     'ep133': (3, 3), 'd1': (4, 2), 'b1': (4, 2), 'mpk': (6, 3), 'xenyx': (3, 3), 'notebook': (4, 3), 'libreta': (4, 3),
-    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1),
+    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1), 'sp404': (4, 5),
 }
 
 
@@ -556,6 +619,18 @@ def equipo(d, x, y, z, tipo):
         for rr in (1, 2):
             for c in range(3): d.point(celda(A, c, rr), fill=P['coral'] if (c + rr) % 2 else P['coral_osc'])
         d.point(celda(A, 2, 0), fill=P['negro'])
+    elif tipo == 'sp404':
+        # sampler de mesa (18 x 28 cm, 7 cm de alto; se dibuja algo más grande, 4 x 5 celdas, para que se lea; referencia:
+        # roland.com/global/products/sp-404mk2/media): cuerpo grafito, cuatro perillas atrás, la pantalla al centro entre los
+        # botones de efectos, y adelante la grilla de pads con luces celestes y rosadas más la columna de botones a la derecha
+        r = prisma(d, x, y, z, 4, 5, 2, NEGRO)
+        A = r['At']
+        for c in range(4): d.point(celda(A, c, 0), fill=P['plata'])                                        # las perillas
+        d.point(celda(A, 0, 1), fill=P['gris']); d.point(celda(A, 3, 1), fill=P['gris'])                   # botones de efectos
+        for c in (1, 2): d.point(celda(A, c, 1), fill=P['blanco'])                                          # la pantalla
+        for rr in (2, 3, 4):
+            for c in range(3): d.point(celda(A, c, rr), fill=(120, 220, 240) if (c + rr) % 2 else (236, 110, 200))  # los pads
+            d.point(celda(A, 3, rr), fill=P['gris_osc'])                                                    # botones de la derecha
     elif tipo == 'notebook':
         # notebook de 13" (30 cm ≈ 4 celdas): base con teclado y trackpad, pantalla levantada sobre el borde de atrás
         r = prisma(d, x, y, z, 4, 3, 1, METAL)

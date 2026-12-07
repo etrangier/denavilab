@@ -880,6 +880,96 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_78.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_79",
+      "numero": 79,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Sampleando la tetera en la cocina",
+      "texto": "En la cocina con los audífonos puestos y el grabador en alto, apuntando al pico de la tetera que silba.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_79.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_80",
+      "numero": 80,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Madrugada en la mesa de la cocina",
+      "texto": "La ventana azul del amanecer, el notebook y el EP-133 sobre la mesa de la cocina, la taza humeando y una idea que llega.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_80.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_81",
+      "numero": 81,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "La idea en el trabajo",
+      "texto": "En tu escritorio de la oficina, tarareando bajito una idea al celular para no perderla, con el notebook del trabajo esperando.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_81.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_82",
+      "numero": 82,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Armando el set en el suelo de la pieza",
+      "texto": "De noche, sentado en la alfombra: el EP-133, el notebook y el D1 en el suelo, los cables, la mochila abierta y la lámpara prendida.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_82.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_83",
+      "numero": 83,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Percusión de cocina",
+      "texto": "Tres ollas boca abajo sobre la mesa de la cocina, dos cucharas y el grabador al frente: buscando un sonido de batería.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_83.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_84",
+      "numero": 84,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Ukelele en la orilla",
+      "texto": "Sentado en el tronco varado de la orilla, con gorra, rasgueando el ukelele frente al sol que baja.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_84.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_85",
+      "numero": 85,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Ukelele de noche junto a la ventana",
+      "texto": "En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelele bajito para no despertar a nadie.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_85.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_86",
+      "numero": 86,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Ukelele en la banca de la plaza",
+      "texto": "La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_86.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_87",
+      "numero": 87,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "El sampler nuevo sobre la mesa",
+      "texto": "El sampler recién sacado de la caja sobre el escritorio, junto al notebook y el manual abierto: otra curva de aprendizaje.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_87.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

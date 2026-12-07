@@ -123,6 +123,8 @@ export type OpcionPreparada = {
   sampledelia?: { reclamo: number; accion: 'bajar' | 'negociar' | 'reemplazar' };
   /** Capacidad de equipo que pide; `prestado` si no la tienes en uso y la pides prestada. */
   pide?: Capacidad;
+  /** Compra este equipo del catálogo al elegirla (DISENO_SETUP.md §8). */
+  compra?: string;
   prestado?: boolean;
   origen: OrigenOpcion;
 };
@@ -370,6 +372,8 @@ export type Equipo = {
   ficha?: string; catalogo?: string;
   /** Ronda en que lo compraste (los del perfil no la tienen). */
   comprado?: number;
+  /** Curva de aprendizaje propia (del catálogo): fracción de horas que rinde menos, cuántos trimestres, y cuánto más cuesta cada nivel de dominio. */
+  aprendizaje?: { curva: number; rondas: number; horasPorNivel: number };
   /** Ronda en que lo usaste por última vez. */
   ultimoUso: number;
   averiado: boolean;

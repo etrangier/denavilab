@@ -9,7 +9,7 @@ import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
 from bahia import bahia, bote, bote_frente, sombra_larga, PIEDRA, BRILLO
-from tanda2_iso import yo, otro, cabeza, al_escritorio, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
+from tanda2_iso import yo, otro, cabeza, al_escritorio, poner, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE   # poner: con sombra de contacto
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
 GRUPO = 'Tocar en vivo: público y lugares'
@@ -62,9 +62,11 @@ def luces_escenario(im, x, y, f, colores=(P['teal'], P['coral'], P['verde'], P['
         d.polygon([(X - 1, Y - 62), (X + 1, Y - 62), (Xb + 6, Yb), (Xb - 6, Yb)], fill=cc + (56,))
         d.ellipse([Xb - 6, Yb - 2, Xb + 6, Yb + 2], fill=cc + (70,))
     im.alpha_composite(capa); d = ImageDraw.Draw(im)
+    A, B = iso(x + 2, y + 1), iso(x + 2 + (len(colores) - 1) * 4, y + 1)
+    d.line([(A[0] - 4, A[1] - 66), (B[0] + 4, B[1] - 66)], fill=(60, 62, 72), width=2)             # la barra de la que cuelgan los focos
     for k in range(len(colores)):
         X, Y = iso(x + 2 + k * 4, y + 1)
-        d.rectangle([X - 1, Y - 64, X + 1, Y - 61], fill=P['gris'], outline=LINEA)
+        d.rectangle([X - 2, Y - 65, X + 2, Y - 61], fill=P['gris_osc'], outline=LINEA); d.point((X, Y - 61), fill=colores[(k + f) % len(colores)])
     return d
 
 
@@ -268,8 +270,8 @@ def e67(f):  # fonda: la gente pasa con bolsas, una sola baila
 
 
 def e68(f):  # en el terminal del ferry, con viento y dos personas que esperan
-    q = cuadro3(f); im, d = exterior(f=f, mar=True); poste(d, 26, 2, luz=False)
-    banca(d, 4, 12, 10)
+    q = cuadro3(f); im, d = exterior(f=f, mar=True); poste(d, 30, -2, luz=False)
+    banca(d, 2, 12, 14)
     X, Y = poner(im, pose_sentado(yo(q)), 8, 14, dz=5); d = ImageDraw.Draw(im)
     mesa_sampler(d, 7, 16, 0)
     g = gente(im, q, [('mayor', 18, 20, 'quieto'), ('morena', 22, 16, 'bob')])
@@ -520,17 +522,7 @@ def e75(f):  # tocando en el ciclo de electrónica: club oscuro, láseres, la ge
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'], (214, 70, 150)); return im
 
 
-def _pavimento(d, y0, a=(96, 98, 108), b=(84, 86, 96), paso=10):
-    """Suelo pavimentado que llena el cuadro desde y0: dos familias de juntas en las diagonales iso."""
-    d.rectangle([0, y0, N, N], fill=a)
-    for c in range(-2 * N, 3 * N, paso):
-        d.line([(c, y0), (c + 2 * (N - y0), N)], fill=b); d.line([(c, y0), (c - 2 * (N - y0), N)], fill=b)
-
-
-def _baranda(d, y, color=(70, 110, 130), postes=16):
-    """La baranda de la costanera: dos barras y postes, a lo ancho del cuadro."""
-    for x in range(4, N, postes): d.line([(x, y - 9), (x, y)], fill=color); d.point((x, y - 10), fill=(120, 160, 176))
-    d.line([(0, y - 8), (N, y - 8)], fill=color); d.line([(0, y - 4), (N, y - 4)], fill=color)
+_pavimento, _baranda = pavimento, baranda                                      # ahora viven en iso.py
 
 
 def e76(f):  # tocando de día en la costanera (redibujada: entorno completo, pedido del dueño): mar, baranda, pavimento, farol
@@ -623,6 +615,177 @@ def e78(f):  # festival de electrónica de noche (redibujado: entorno completo):
     ex, ey = cabeza(X, Y); exclamacion(d, ex + 2, ey + q['fl']); nota(d, ex - 26, ey + 2 - q['fl'], (214, 70, 150)); return im
 
 
+# ---------- creación con los equipos y ukelele (pedido del dueño, 2026-12-07) ----------
+def ukelele_tocando(d, X, Y, f=0):
+    """El ukelele de iso.py con la mano que rasguea: sube y baja con el cuadro."""
+    ukelele(d, X, Y)
+    d.rectangle([X + 3, Y + 1, X + 4, Y + 2], fill=(220, 200, 170))                        # borra la mano quieta (color de las cuerdas)
+    d.point([(X + 3, Y + 1), (X + 4, Y + 1)], fill=LINEA)
+    mano(d, X + 3 + (0, 1, 1, 0)[f % 4], Y + (0, 1, 2, 1)[f % 4])
+
+
+def ondas(d, X, Y, f=0, c=None, n=3):
+    """Ondas de sonido que salen de algo que suena: arcos que se abren con el cuadro."""
+    c = c or ENLACE
+    for k in range(n):
+        r = 3 + k * 3 + (f % 2)
+        d.arc([X - r, Y - r, X + r, Y + r], 300, 60, fill=c)
+
+
+def cocina(f=0, amanecer=False):
+    """La cocina de la casa: muros de cerámica clara, piso ajedrezado, mesón con la cocina y la tetera, ventana,
+    refrigerador en el rincón y repisa con frascos. De madrugada la ventana es azul oscuro."""
+    im, d = lienzo((24, 30, 34) if amanecer else FONDO)
+    muros(d, izq=(186, 190, 170), der=(204, 206, 186)); piso(d, a=(150, 128, 104), b=(126, 104, 84), baldosa=3)
+    A = iso(0, 0)
+    for k in range(0, 60, 6):                                                               # el zócalo de cerámica en los dos muros
+        d.line([(A[0] - k, A[1] + k // 2 - 20), (A[0] - k, A[1] + k // 2 - 16)], fill=(150, 160, 150))
+        d.line([(A[0] + k, A[1] + k // 2 - 20), (A[0] + k, A[1] + k // 2 - 16)], fill=(150, 160, 150))
+    pts = ventana(d, 'der', 13, 22, 9, 16, noche=amanecer, f=f)
+    if amanecer:
+        d.polygon([pts[0], pts[1], (pts[1][0], pts[1][1] + 6), (pts[0][0], pts[0][1] + 6)], fill=(40, 60, 96))     # franja azul del amanecer
+    prisma(d, LADO - 5, 1, 0, 4, 4, 30, ((228, 230, 232), (120, 124, 130), (186, 190, 194)))                            # el refrigerador
+    prisma(d, 1, 1, 0, 12, 4, 12, ((196, 196, 200), (84, 84, 92), (150, 150, 156)))                                      # el mesón
+    prisma(d, 9, 1, 12, 4, 4, 1, ((40, 40, 48), (14, 14, 20), (28, 28, 34)))                                             # la cocina (hornillas), al final del mesón
+    for (cx, cy) in ((10, 2), (12, 3)):
+        X, Y = iso(cx, cy); d.ellipse([X - 2, Y - 14, X + 2, Y - 12], outline=P['gris'])
+    repisa(d, 'izq', 16, 36, 10)
+    for k, c in enumerate((P['coral'], P['amarillo'], P['verde'], P['teal'])):                                            # frascos en la repisa
+        X, Y = iso(0, 17 + k * 2); d.rectangle([X - 1, Y - 42, X + 1, Y - 38], fill=c, outline=LINEA)
+    return im, d
+
+
+def tetera(d, x, y, z, f=0, hirviendo=True):
+    """Tetera sobre la cocina: cuerpo redondo, pico y asa; si hierve, vapor del pico."""
+    X, Y = iso(x + 1, y + 1); Y -= z
+    d.ellipse([X - 4, Y - 7, X + 4, Y - 1], fill=(120, 150, 160), outline=LINEA)
+    d.line([(X + 4, Y - 5), (X + 7, Y - 8)], fill=LINEA, width=2); d.arc([X - 3, Y - 12, X + 3, Y - 6], 180, 360, fill=LINEA)
+    if hirviendo: vapor(d, X + 8, Y - 9, f)
+    return X + 8, Y - 9
+
+
+def mesa_cocina(d, x=10, y=12, w=8, h=6, alt=10):
+    prisma(d, x, y, 0, w, h, alt, ((214, 196, 160), (120, 100, 70), (176, 150, 112)))
+
+
+def plaza(f=0):
+    """La plaza del pueblo, cuadro entero (nada de losa flotante): cielo, cerros, pasto hasta el borde, un sendero de
+    maicillo en diagonal, árboles, un farol y una banca."""
+    im, d = lienzo(P['cielo_dia'])
+    for k, m in enumerate((0.9, 0.82, 0.74)): d.rectangle([0, 14 + k * 8, N, 22 + k * 8], fill=tuple(int(c * m) for c in P['cielo_dia']))
+    d.polygon([(0, 46), (34, 30), (70, 42), (104, 28), (136, 40), (160, 34), (160, 52), (0, 52)], fill=(40, 58, 70))
+    for (x, y) in ((34, 30), (104, 28)): d.polygon([(x - 4, y + 3), (x, y), (x + 4, y + 3)], fill=(200, 206, 214))
+    d.rectangle([0, 50, N, N], fill=(48, 74, 56))
+    for k in range(60):                                                                     # matas de pasto
+        x = (k * 37 + 5) % N; y = 54 + (k * 23) % 104; d.point([(x, y), (x + 1, y - 1)], fill=(62, 96, 66))
+    d.polygon([(0, 142), (0, 126), (96, 60), (116, 60), (26, 160), (0, 160)], fill=(150, 136, 104))                     # el sendero
+    d.line([(0, 126), (96, 60)], fill=(176, 160, 124)); d.line([(26, 160), (116, 60)], fill=(110, 96, 72))
+    for (x, y, n) in ((-12, 2, 1), (34, -8, 1), (-16, 24, 1), (38, 14, 1)): arbol(d, x, y, alto=12)
+    arbusto(d, 36, 26); arbusto(d, -14, 36)
+    poste(d, 30, -2, 40)
+    return im, d
+
+
+def e79(f):  # sampleando la tetera: en la cocina, con audífonos, el grabador apuntando al pico que silba
+    q = cuadro3(f); im, d = cocina(f)
+    tx, ty = tetera(d, 11, 1, 12, f)
+    X, Y = poner(im, yo(q, audifonos), 7, 9, dz=0); d = ImageDraw.Draw(im)
+    d.rectangle([X + 9, Y - 30, X + 10, Y - 23], fill=LINEA); d.point((X + 9, Y - 31), fill=P['rojo'])       # el grabador en alto, hacia la tetera
+    mano(d, X + 8, Y - 24)
+    ondas(d, tx, ty - 2, f, P['amarillo'])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); exclamacion(d, ex + 9, ey + 3 - q['fl']); return im
+
+
+def e80(f):  # de madrugada en la mesa de la cocina: el notebook, el EP-133, la taza humeando y la ventana azul
+    q = cuadro3(f); im, d = cocina(f, amanecer=True)
+    tetera(d, 11, 1, 12, f, hirviendo=False)
+    d, X, Y, sal = al_escritorio(im, q, 6, 13, yo(q, audifonos), w=8, h=6, alt=10,
+                                 mat=((214, 196, 160), (120, 100, 70), (176, 150, 112)), equipos=[('ep133', 1, 2), ('notebook', 4, 1), ('taza', 0, 0)])
+    pantalla_encendida(d, sal['notebook'], f, 'logic')
+    TX, TY = iso(6.5, 13.5); vapor(d, TX, TY - 12, f, (200, 200, 210))
+    ex, ey = cabeza(X, Y); rayo(d, ex + 2, ey + q['fl']); nota(d, ex + 10, ey + 4 - q['fl'], P['coral']); return im
+
+
+def e81(f):  # la idea en el trabajo: en la oficina, tarareando bajito al celular mientras el notebook espera
+    q = cuadro3(f); im, d = oficina(f)
+    d, X, Y, sal = al_escritorio(im, q, 6, 10, yo(q, boca_abierta), w=12, h=6, alt=11, mat=GRIS, equipos=[('notebook', 6, 1), ('taza', 1, 1)], manos=False)
+    pantalla_encendida(d, sal['notebook'], f, 'video')
+    d.rectangle([X + 6, Y - 25 - q['bob'], X + 8, Y - 20 - q['bob']], fill=LINEA); d.point((X + 7, Y - 24 - q['bob']), fill=P['rojo'])   # el celular grabando, pegado a la boca
+    mano(d, X + 5, Y - 21 - q['bob'])
+    ex, ey = cabeza(X, Y); rayo(d, ex + 2, ey + q['fl']); nota(d, ex + 9, ey + 5 - q['fl'])
+    for k in range(2): nota(d, ex - 30 - k * 8, ey + 10 + ((k + f) % 3) * 2, (P['teal'], P['amarillo'])[k]); return im
+
+
+def e82(f):  # armando el set en el suelo de la pieza, de noche: sentado en la alfombra con el EP-133, el notebook, cables y la mochila
+    q = cuadro3(f); im, d = pieza(noche=True, f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    sp = pose_sentado(audifonos(yo(q)))
+    X, Y = poner(im, sp, 12, 18, dz=0); d = ImageDraw.Draw(im)
+    pts = equipo(d, 14, 21, 0, 'notebook'); pantalla_encendida(d, pts, f, 'logic')
+    equipo(d, 9, 21, 0, 'ep133'); equipo(d, 17, 17, 0, 'd1')
+    cables(d, [iso(11, 22), iso(13, 23), iso(15, 22)]); cables(d, [iso(17, 20), iso(16, 22)])
+    manos_tocando(d, yo(q), iso(10.5, 22.5)[0], iso(10.5, 22.5)[1] - 1, f)
+    prisma(d, 20, 24, 0, 3, 2, 7, ((110, 70, 60), (50, 30, 26), (80, 50, 44)))                          # la mochila abierta
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); nota(d, ex + 9, ey + 6 - q['fl'], P['coral']); return im
+
+
+def e83(f):  # percusión de cocina: golpeando ollas con cucharas sobre la mesa, el grabador al frente
+    q = cuadro3(f); im, d = cocina(f)
+    tetera(d, 11, 1, 12, f, hirviendo=False)
+    d, X, Y, _ = al_escritorio(im, q, 6, 13, yo(q, boca_abierta), w=8, h=6, alt=10,
+                               mat=((214, 196, 160), (120, 100, 70), (176, 150, 112)), equipos=[('grabador', 6, 4)], manos=False)
+    for k, (ox_, oy_, r) in enumerate(((7, 14, 4), (10, 14, 3), (8, 17, 3))):                        # las ollas boca abajo, de tres tamaños
+        OX_, OY_ = iso(ox_ + 0.5, oy_ + 0.5); OY_ -= 10
+        d.ellipse([OX_ - r - 1, OY_ - r // 2 - 1, OX_ + r + 1, OY_ + r // 2 + 1], fill=(70, 74, 84), outline=LINEA)
+        d.ellipse([OX_ - r, OY_ - r // 2 - 3, OX_ + r, OY_ + r // 2 - 1], fill=(150, 154, 164), outline=LINEA)
+        if (k + f) % 3 == 0: ondas(d, OX_, OY_ - 6, f, P['amarillo'], n=2)
+    for k in range(2):                                                                                   # las cucharas, una arriba y otra abajo
+        MX, MY = iso(7 + k * 3, 15); MY -= 12
+        arriba = (f + k) % 2 == 0
+        d.line([(MX, MY - (6 if arriba else 2)), (MX + 1, MY - (12 if arriba else 8))], fill=P['plata']); mano(d, MX - 1, MY - (5 if arriba else 1))
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); exclamacion(d, ex + 9, ey + 3 - q['fl']); return im
+
+
+def e84(f):  # ukelele en la orilla: sentado en el tronco varado, con gorra, rasgueando frente al atardecer
+    q = cuadro3(f); im, d = bahia(f, sombra_en=None)
+    prisma(d, 12, 30, 0, 11, 3, 6, MADERA_OSC)
+    X, Y = poner(im, pose_sentado(gorra(yo(q))), 15, 33, dz=1); d = ImageDraw.Draw(im)
+    ukelele_tocando(d, X - 6, Y - 20, f)
+    ex, ey = cabeza(X, Y); nota(d, ex + 3, ey - 2 + q['fl']); nota(d, ex + 10, ey + 4 - q['fl'], P['coral'])
+    viento(d, X + 30, Y - 54, f, n=2); return im
+
+
+def e85(f):  # ukelele de noche junto a la ventana de la pieza: en la silla, la lámpara prendida, la luna afuera
+    q = cuadro3(f); im, d = pieza(noche=True, f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    X, Y = poner(im, pose_sentado(yo(q)), LADO - 6, 12, dz=8); d = ImageDraw.Draw(im)            # sentado en el borde de la cama, bajo la ventana
+    ukelele_tocando(d, X - 6, Y - 20, f)
+    ex, ey = cabeza(X, Y); nota(d, ex + 3, ey - 2 + q['fl']); zeta(d, ex - 44, ey - 12 + ((f % 2) * -2)); return im
+
+
+def e86(f):  # ukelele en la banca de la plaza, con gorra; una niña pasa con su mamá y un perro mira
+    q = cuadro3(f); im, d = plaza(f)
+    banca(d, 5, 14, 20)
+    X, Y = poner(im, pose_sentado(gorra(yo(q))), 15, 17, dz=0); d = ImageDraw.Draw(im)
+    ukelele_tocando(d, X - 6, Y - 20, f)
+    g = gente(im, q, [('publico2', 4, 33, 'camina'), ('rubia', 7, 32, 'camina')])
+    d = ImageDraw.Draw(im)
+    PX, PY = iso(26, 24)                                                                                 # un perro chico sentado mirando
+    d.ellipse([PX - 4, PY - 6, PX + 4, PY], fill=(150, 120, 90), outline=LINEA); d.ellipse([PX + 1, PY - 10, PX + 6, PY - 5], fill=(150, 120, 90), outline=LINEA)
+    d.point((PX + 4, PY - 8), fill=LINEA); d.line([(PX - 5, PY - 2), (PX - 8, PY - 5 + (f % 2))], fill=(150, 120, 90))
+    ex, ey = cabeza(X, Y); nota(d, ex + 3, ey - 2 + q['fl']); nota(d, ex + 10, ey + 4 - q['fl'], P['coral'])
+    for k, (quien, gx, gy) in enumerate(g):
+        if k == 0: ex2, ey2 = cabeza(gx, gy); corazon(d, ex2 - 2, ey2 + q['fl'])
+    return im
+
+
+def e87(f):  # el sampler nuevo recién sacado de la caja: sentado en la alfombra con el equipo al frente, el manual abierto y la caja al lado
+    q = cuadro3(f); im, d = pieza(f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    sp = pose_sentado(yo(q))
+    X, Y = poner(im, sp, 12, 18, dz=0); d = ImageDraw.Draw(im)
+    equipo(d, 10, 21, 0, 'sp404'); equipo(d, 15, 20, 0, 'libreta')                                       # el sampler y el manual abierto
+    equipo(d, 17, 24, 0, 'caja'); cables(d, [iso(14, 22), iso(15, 23)])                                    # la caja vacía y un cable suelto
+    ex, ey = cabeza(X, Y); pregunta(d, ex, ey + q['fl']); exclamacion(d, ex + 8, ey - 6 - q['fl']); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -648,6 +811,15 @@ ESCENAS = {
     'escena_75': (e75, 'Tocando en el ciclo de electrónica', 'Club oscuro: láseres que giran, haces de color sobre la tarima y la gente bailando de espaldas frente a ti, que tocas con los audífonos puestos.'),
     'escena_76': (e76, 'Tocando de día en la costanera', 'Una tarima chica en la costanera, con banderines que se mecen y el mar atrás: tú con gorra en el sampler, gente que baila, una niña, y otros que pasan.'),
     'escena_77': (e77, 'En un concierto de electrónica, entre el público', 'Tú de espaldas entre la gente que baila, en un club: el DJ al fondo bajo una pantalla LED con el ecualizador, láseres y haces de color.'),
+    'escena_79': (e79, 'Sampleando la tetera en la cocina', 'En la cocina con los audífonos puestos y el grabador en alto, apuntando al pico de la tetera que silba.'),
+    'escena_80': (e80, 'Madrugada en la mesa de la cocina', 'La ventana azul del amanecer, el notebook y el EP-133 sobre la mesa de la cocina, la taza humeando y una idea que llega.'),
+    'escena_81': (e81, 'La idea en el trabajo', 'En tu escritorio de la oficina, tarareando bajito una idea al celular para no perderla, con el notebook del trabajo esperando.'),
+    'escena_82': (e82, 'Armando el set en el suelo de la pieza', 'De noche, sentado en la alfombra: el EP-133, el notebook y el D1 en el suelo, los cables, la mochila abierta y la lámpara prendida.'),
+    'escena_83': (e83, 'Percusión de cocina', 'Tres ollas boca abajo sobre la mesa de la cocina, dos cucharas y el grabador al frente: buscando un sonido de batería.'),
+    'escena_84': (e84, 'Ukelele en la orilla', 'Sentado en el tronco varado de la orilla, con gorra, rasgueando el ukelele frente al sol que baja.'),
+    'escena_85': (e85, 'Ukelele de noche junto a la ventana', 'En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelele bajito para no despertar a nadie.'),
+    'escena_86': (e86, 'Ukelele en la banca de la plaza', 'La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.'),
+    'escena_87': (e87, 'El sampler nuevo sobre la mesa', 'Sentado en la alfombra con el sampler nuevo al frente, el manual abierto y la caja vacía al lado: otra curva de aprendizaje.'),
     'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }
 

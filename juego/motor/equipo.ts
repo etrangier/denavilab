@@ -116,9 +116,10 @@ export function usarEquipo(b: Estado, horas: number, r: Reglas): number {
     const porEquipo = horas / uso.length;
     for (const x of uso) {
       const d = b.equipo.dominio[x.id] ?? 0;
-      b.equipo.dominio[x.id] = redondear(Math.min(10, d + porEquipo / (c.dominio.horasPorNivel * (Math.floor(d) + 1))));
+      b.equipo.dominio[x.id] = redondear(Math.min(10, d + porEquipo / (c.dominio.horasPorNivel * (x.aprendizaje?.horasPorNivel ?? 1) * (Math.floor(d) + 1))));
       x.ultimoUso = b.ronda;
-      if (x.comprado === b.ronda) rinde -= porEquipo * c.curva;
+      // Curva de aprendizaje: el primer trimestre rinde menos; un equipo con curva propia (catálogo) la alarga y la hace más honda.
+      if (x.comprado !== undefined && b.ronda - x.comprado < (x.aprendizaje?.rondas ?? 1)) rinde -= porEquipo * (x.aprendizaje?.curva ?? c.curva);
     }
   }
   for (const x of b.equipo.tengo) {
@@ -137,16 +138,17 @@ export function usarEquipo(b: Estado, horas: number, r: Reglas): number {
 export class EquipoInvalido extends Error {}
 
 /** Compras del trimestre: pesos de tu caja, y el equipo queda en uso si elegías equipos. */
-export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, r: Reglas): void {
+export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, r: Reglas, cobrar = true): void {
   for (const id of ids) {
     const def = equipos?.catalogo.find((x) => x.id === id);
     if (!def) throw new EquipoInvalido(`No existe el equipo "${id}" en el catálogo.`);
-    if (b.finanzas.pesos < def.precioNuevo) throw new EquipoInvalido(`No te alcanza para ${def.nombre} ($${def.precioNuevo.toLocaleString('es-CL')}).`);
+    if (cobrar && b.finanzas.pesos < def.precioNuevo) throw new EquipoInvalido(`No te alcanza para ${def.nombre} ($${def.precioNuevo.toLocaleString('es-CL')}).`);
     const eq: Equipo = {
       id: `e${b.equipo.siguienteId++}`, nombre: def.nombre, apodo: apodoDe(def.nombre), tipo: def.tipo, capacidades: [...def.capacidades],
-      catalogo: def.id, comprado: b.ronda, ultimoUso: 0, averiado: false,
+      catalogo: def.id, comprado: b.ronda, ultimoUso: 0, averiado: false, ...(def.aprendizaje ? { aprendizaje: def.aprendizaje } : {}),
     };
-    gastarEnMusica(b, def.precioNuevo, `Compra: ${def.nombre}`, r);
+    // Desde una situación (opción con `compra`) el precio ya se cobró como costo de la opción (DISENO_SETUP.md §8).
+    if (cobrar) gastarEnMusica(b, def.precioNuevo, `Compra: ${def.nombre}`, r);
     b.equipo.tengo.push(eq);
     b.equipo.dominio[eq.id] = 0;
     b.equipo.compras.push({ ronda: b.ronda, id: eq.id, nombre: def.nombre });

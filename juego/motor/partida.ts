@@ -118,9 +118,11 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   if ((e.carrera.ofertasEnPausa[s.id] ?? 0) > e.ronda) return false;
   // Una persona con quien rompiste no vuelve a aparecer hasta que reparen.
   if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
-  return s.condiciones.every((c) => c.variable === undefined
-    ? cumpleCondicionPersona(e, c)
-    : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));
+  return s.condiciones.every((c) => c.equipo !== undefined
+    ? e.equipo.tengo.some((x) => x.catalogo === c.equipo)
+    : c.variable === undefined
+      ? cumpleCondicionPersona(e, c)
+      : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));
 }
 
 /** Elige la situación de la ronda y arma sus opciones (con recuperación y apoyo si corresponde). */
@@ -143,7 +145,12 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
 
   const conQuien = personaDeSituacion(b, s)?.id;
   // Lo que pide equipo y no usas, lo pides prestado; los textos nombran tu equipo (DISENO_SETUP.md §3).
-  const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado({ ...o, ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }, b, r));
+  // Una opción que compra un equipo cobra su precio del catálogo como costo, así se ve antes de elegir (DISENO_SETUP.md §8).
+  const conCompra = (o: Situacion['opciones'][number]) => {
+    const def = o.compra ? m.equipos?.catalogo.find((x) => x.id === o.compra) : undefined;
+    return def ? { ...o, costoPesos: (o.costoPesos ?? 0) + def.precioNuevo } : o;
+  };
+  const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }, b, r));
 
   // Recuperación: la ronda siguiente a quedar en la cuerda trae una opción de ≥55%.
   for (const v of b.cuerda.recuperacionPendiente) {
@@ -297,6 +304,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   const mods = modificadoresDe(b, o, inversion, m); // se calculan antes de pagar costos
   if (inversion > 0) gastarEnMusica(b, inversion * pesosPorPuntoInversion(b, r), `Inversión personal (${inversion})`, r);
   gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
+  if (o.compra) comprar(b, [o.compra], m.equipos, r, false); // el precio ya va en costoPesos (prepararRonda)
   pagarCuidado(b, o, r);
   alElegirConPersona(b, o, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);
