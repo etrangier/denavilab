@@ -526,12 +526,14 @@ def e45(f):  # dentro del ferry (pedido del dueño, 2026-12-06): salón de pasaj
     c = en_muro(d, 'izq', 3, 24, 3, 9, P['coral'], LINEA); d.line([(c[0][0] + 2, c[0][1] + 3), (c[3][0] + 2, c[3][1] - 2)], fill=LINEA)
     # filas de asientos azules mirando al frente (hacia quien mira), con respaldo y patas
     AZUL = ((78, 104, 150), (44, 62, 100), (60, 84, 126))
-    for (x, y) in ((4, 12), (12, 12), (4, 20), (12, 20), (20, 20)):
-        prisma(d, x, y, 0, 6, 3, 6, AZUL)                                   # el asiento
-        prisma(d, x, y, 6, 6, 1, 9, AZUL)                                   # el respaldo
+    # tres filas de cuatro, con un pasillo al medio; la fila de atrás se dibuja primero para que las de adelante la tapen
+    for y in (9, 15, 21):
+        for x in (1, 7, 16, 22):
+            prisma(d, x, y, 0, 5, 3, 6, AZUL)                               # el asiento
+            prisma(d, x, y, 6, 5, 1, 9, AZUL)                               # el respaldo
     # el protagonista de pie junto a la ventana de la derecha, de espaldas, con gorra y el grabador en alto
     sp = gorra(pose_de_espaldas(yo(q)))
-    X, Y = poner(im, sp, 17, 3, dz=0); d = ImageDraw.Draw(im)
+    X, Y = poner(im, sp, 22, 3, dz=0); d = ImageDraw.Draw(im)
     d.rectangle([X + 8, Y - 38, X + 9, Y - 30], fill=LINEA); d.point((X + 8, Y - 39), fill=P['rojo'])   # grabador en alto
     d.rectangle([X + 7, Y - 30, X + 9, Y - 28], fill=P['piel'])                                          # la mano que lo sostiene
     viento(d, X - 2, Y - 50, f, n=2)                                        # el viento, afuera, tras el vidrio
