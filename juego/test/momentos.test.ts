@@ -57,6 +57,11 @@ describe('momentos: escuchar, crear y descansar', () => {
   it('los retratos del diálogo son los de 48 píxeles: el navegador solo los agranda y no los desenfoca', () => {
     const r = JSON.parse(readFileSync(`${RAIZ}arte/retratos.json`, 'utf8')).retratos as { imagen: string }[];
     for (const x of r) expect(x.imagen).toMatch(/-48\.png$/);
+    // Y se pintan en un canvas del tamaño exacto en píxeles de pantalla, sin suavizado (Safari suaviza igual el <img>).
+    const juego = readFileSync(`${RAIZ}twine/denavi-prototipo/src/juego.twee`, 'utf8');
+    expect(juego).toContain('setup.retratoNitido = function');
+    expect(juego).toContain('imageSmoothingEnabled = false');
+    expect(juego).not.toMatch(/el\('img', 'retrato'\)/);
   });
 
   it('renovar equipo desde una escena (DISENO_SETUP §8): la opción cobra el precio del catálogo, el equipo entra con su curva y abre su situación', () => {

@@ -35371,6 +35371,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return e;
   };
 
+  /* Retrato nítido en cualquier navegador (pedido del dueño, 2026-12-07: la cara seguía borrosa). En vez de dejar que
+     el navegador agrande el PNG (Safari y otros lo suavizan aunque se pida image-rendering), se pinta en un canvas del
+     tamaño exacto en píxeles de pantalla, sin suavizado, y se vuelve a pintar si cambia el zoom. */
+  setup.retratoNitido = function (ruta, nombre, cssPx) {
+    var c = document.createElement('canvas'); c.className = 'retrato';
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', nombre || '');
+    var im = new Image(); im.decoding = 'sync';
+    function pintar() {
+      var dpr = window.devicePixelRatio || 1, n = Math.max(1, Math.round(cssPx * dpr));
+      c.width = n; c.height = n; c.style.width = (n / dpr) + 'px'; c.style.height = (n / dpr) + 'px';
+      var ctx = c.getContext('2d'); if (!ctx) return;
+      ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, n, n); ctx.drawImage(im, 0, 0, n, n);
+    }
+    im.onload = pintar;
+    window.addEventListener('resize', function () { if (im.complete && im.naturalWidth && c.isConnected) pintar(); });
+    im.src = setup.ruta(ruta);
+    return c;
+  };
+
   setup.retrato = function (nombre) {
     // El pasaje Retratos: «Nombre | ruta». Devuelve la ruta del retrato de esa persona, o '' si no tiene.
     var p = pasaje('Retratos');
@@ -35769,7 +35788,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     v.gente.forEach(function (p) {
       var ficha = el('div', 'ficha' + (p.estado !== 'abierto' ? ' ' + p.estado : ''));
       var r = setup.retrato(p.nombre);
-      if (r) { var img = el('img', 'retrato'); img.src = setup.ruta(r); img.alt = ''; ficha.appendChild(img); }
+      if (r) ficha.appendChild(setup.retratoNitido(r, '', 48));
       var txt = el('div', 'habla');
       txt.appendChild(wiki('div', 'persona', "''" + p.nombre + "'', " + p.rol));
       var conoce = p.anios > 0 ? 'Se conocen desde ' + p.desde + ' (' + p.anios + (p.anios === 1 ? ' año)' : ' años)') : 'Se conocen de este año';
@@ -35888,7 +35907,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (s.persona) {
       var dialogo = el('div', 'dialogo');
       var retrato = setup.retrato(s.persona.nombre);
-      if (retrato) { var cara = el('img', 'retrato'); cara.src = setup.ruta(retrato); cara.alt = s.persona.nombre; dialogo.appendChild(cara); }
+      if (retrato) dialogo.appendChild(setup.retratoNitido(retrato, s.persona.nombre, 96));
       var habla = el('div', 'habla');
       habla.appendChild(el('div', 'persona', s.persona.nombre + ', ' + s.persona.rol));
       habla.appendChild(relato);
