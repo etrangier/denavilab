@@ -195,7 +195,8 @@
             "vinculos": -1,
             "salud": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:sigues_igual}"
         }
       ],
       "escena": "escena_09"
@@ -369,7 +370,8 @@
           "fracaso": {
             "vinculos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_17"
@@ -625,7 +627,8 @@
           "fracaso": {
             "vinculos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "etapaMax": 3,
@@ -779,7 +782,8 @@
           "fracaso": {
             "contactos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_51"
@@ -854,7 +858,8 @@
           "fracaso": {
             "vinculos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_48"
@@ -1083,7 +1088,8 @@
           "fracaso": {
             "vinculos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "etapaMax": 3,
@@ -1238,7 +1244,8 @@
           "fracaso": {
             "vinculos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_20"
@@ -1634,7 +1641,8 @@
           "exito": {
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:vas_de_publico}"
         },
         {
           "id": "grabar",
@@ -1695,7 +1703,8 @@
           "exito": {
             "salud": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:duermes}"
         },
         {
           "id": "copiar",
@@ -1857,7 +1866,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_58"
@@ -1921,7 +1931,8 @@
           "fracaso": {
             "contactos": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_38"
@@ -2145,7 +2156,8 @@
           "exito": {
             "salud": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_67"
@@ -2461,7 +2473,8 @@
           "exito": {
             "credibilidad": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_07"
@@ -2711,7 +2724,8 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "exito": {}
+          "exito": {},
+          "consecuencia": "{frag:postergas}"
         }
       ],
       "escena": "escena_76"
@@ -2863,7 +2877,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "{frag:declinas}"
         }
       ],
       "escena": "escena_45"

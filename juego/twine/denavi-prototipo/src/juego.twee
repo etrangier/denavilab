@@ -7,7 +7,16 @@ Denavi: Life
   "format": "SugarCube",
   "format-version": "2.37.3",
   "start": "Portada",
-  "zoom": 0.6
+  "zoom": 0.6,
+  "tag-colors": {
+    "situacion": "green",
+    "opcion": "blue",
+    "escena": "purple",
+    "lugar": "yellow",
+    "hub": "orange",
+    "plantilla": "red",
+    "fragmento": "orange"
+  }
 }
 
 :: Estilos [stylesheet]
@@ -327,8 +336,11 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   };
   /* Los textos de los pasajes llevan {secuenciar}, {samplear}… que el motor cambia por tu equipo («tu K.O. II») o por
      «algo para secuenciar» (DISENO_SETUP.md §3). Como el texto se lee del pasaje y no del motor, se sustituye aquí. */
+  /* Y los fragmentos {frag:id} (DISENO_FRAGMENTOS.md): el pasaje frag_<id> si existe (así lo que editas en Twine se ve
+     al tiro), si no el catálogo del motor. Se pegan antes que el equipo. */
+  function fragmento(id) { var p = pasaje('frag_' + id); return p && p.texto ? p.texto : undefined; }
   function conEquipo(texto) {
-    try { return texto && /\{\w+\}/.test(texto) ? D.conTuEquipo(texto) : texto; } catch (e) { return texto; }
+    try { return texto && /\{[\w:]+\}/.test(texto) ? D.conTexto(texto, fragmento) : texto; } catch (e) { return texto; }
   }
   setup.textoOpcion = function (s, o) {
     var p = pasaje(s.id + '/' + o.id);
@@ -346,7 +358,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       if (m) campos[m[1] === 'título' ? 'titulo' : m[1]] = m[2].trim();
       else { if (l.trim()) enCampos = false; resto.push(l); }
     });
-    campos.id = id; campos.texto = resto.join('\n').trim();
+    campos.id = id; campos.texto = conEquipo(resto.join('\n').trim());
     return campos;
   };
   // La escena con el acompañante del retrato de quien habla (pedido del dueño, 2026-12-06: el sprite de la escena es el

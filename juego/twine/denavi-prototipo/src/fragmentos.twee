@@ -1,0 +1,91 @@
+:: Fragmentos [hub]
+Trozos de texto que se escriben una vez y se leen en varias situaciones (DISENO_FRAGMENTOS.md). Se citan con `{frag:nombre}` en cualquier situación, opción, consecuencia o escena; el juego los pega al mostrar, igual que `{secuenciar}` con tu equipo. Corregir un fragmento corrige todos los textos que lo citan.
+Para uno nuevo: crea un pasaje `frag_nombre` con la etiqueta `fragmento`, escribe la nota en la primera línea como `/* nota: … */` y el texto debajo; al importar entra solo al catálogo.
+
+* [[frag_declinas]] (17 textos): productor_opinion/no, ciclo_electronica/no, micro_sello/no, beats_productora/no, sincronizacion/no, francisca_arreglo/no, carolina_estreno/no, valentina_podcast/no, hugo_sesion/no, matias_jingle/no, carolina_serie/no, telonear_banda_nacional/no, matrimonio_dj/no, fonda_fiestas_patrias/no, remix_para_otro/no, intercambio_fechas/no, living_de_pamela/no
+* [[frag_postergas]] (2 textos): fecha_concepcion/postergar, lanzamiento_en_vivo/postergar
+* [[frag_duermes]] (3 textos): tutorial_nocturno/dormir, noche_de_discos/dormir, ukelele_de_noche/dormir
+* [[frag_sigues_igual]] (2 textos): agotamiento/seguir, vecino_ruido/seguir
+* [[frag_vas_de_publico]] (1 texto): jam_garage/mirar
+* [[frag_vuelves_en_micro]] (0 textos)
+* [[frag_cierre_cafe]] (0 textos)
+* [[frag_escuchas_con_atencion]] (0 textos)
+* [[frag_gran_exito_en_vivo]] (0 textos)
+* [[frag_fracaso_en_vivo]] (0 textos)
+* [[frag_el_ferry]] (0 textos)
+* [[frag_fin_de_trimestre]] (0 textos)
+
+[[Situaciones]]
+
+:: frag_declinas [fragmento]
+/* nota: Cierre de las opciones «no» que rechazan una oferta sin pelea. Sirve en cualquier etapa. */
+Dices que no con amabilidad. La puerta no se cierra, pero nadie la va a sostener abierta por ti.
+
+/* [[Fragmentos]] */
+
+:: frag_postergas [fragmento]
+/* nota: Cierre de «postergar»: la espera pesa en la relación (DISENO_PERSONAS_INICIATIVA.md). */
+Lo dejas para más adelante. Alguien queda esperando una respuesta que no llega, y ese silencio también se recuerda.
+
+/* [[Fragmentos]] */
+
+:: frag_duermes [fragmento]
+/* nota: Cierre de «dormir» en los momentos nocturnos: descansar es una decisión, no una derrota. */
+Apagas todo y te acuestas. Mañana el problema sigue ahí, pero tú llegas con más cuerpo.
+
+/* [[Fragmentos]] */
+
+:: frag_sigues_igual [fragmento]
+/* nota: Cierre de «seguir» cuando el cuerpo o la cabeza piden parar y no paras. */
+Sigues igual, con la idea de que ya pasará. A veces pasa. A veces se acumula sin ruido hasta que un día no te levantas.
+
+/* [[Fragmentos]] */
+
+:: frag_vas_de_publico [fragmento]
+/* nota: Cierre de «mirar»: ir sin tocar también enseña y suma caras conocidas. */
+Vas de público. Miras cómo arman el sonido, quién saluda a quién, cuánto dura un set que funciona. Nadie te vio tocar, pero ahora sabes cómo se ve desde la puerta.
+
+/* [[Fragmentos]] */
+
+:: frag_vuelves_en_micro [fragmento]
+/* nota: La vuelta a casa del circuito de los restoranes (DISENO_RESTORANES.md): sin ferry, sin auto, el equipo en la mochila. Nombra tu equipo en vivo. */
+Guardas {en_vivo} en la mochila, con los cables enrollados, y tomas la micro de vuelta. La ciudad de noche se ve distinta cuando acabas de tocar en ella.
+
+/* [[Fragmentos]] */
+
+:: frag_cierre_cafe [fragmento]
+/* nota: Cierre de una tarde que salió bien en el café de Daniela. Para los cafés y restoranes del circuito. */
+Daniela cierra la caja, te paga en efectivo y te pregunta si la otra semana puedes a la misma hora.
+
+/* [[Fragmentos]] */
+
+:: frag_escuchas_con_atencion [fragmento]
+/* nota: Cierre de escuchar con atención (momentos de discos, radio, conciertos): mueve la dirección musical. */
+Al tercer tema entiendes cómo entra y sale cada capa, y por qué el bajo espera. Escuchar así cansa, y deja algo.
+
+/* [[Fragmentos]] */
+
+:: frag_gran_exito_en_vivo [fragmento]
+/* nota: Lo que pasa cuando un set en vivo sale muy bien: alguien quiere saber tu nombre. */
+Al terminar alguien se acerca a preguntarte cómo se llama el proyecto. Lo anotas en el teléfono mientras te lo dicta, mal escrito, y te da lo mismo.
+
+/* [[Fragmentos]] */
+
+:: frag_fracaso_en_vivo [fragmento]
+/* nota: Lo que pasa cuando un set de fondo no funciona: indiferencia, no abucheo. */
+El local sigue comiendo. Nadie aplaude ni abuchea; simplemente nadie estaba escuchando. Guardas todo más rápido de lo que lo sacaste.
+
+/* [[Fragmentos]] */
+
+:: frag_el_ferry [fragmento]
+/* nota: Ir a tocar al otro lado del estrecho (bar de Jonathan, fechas afuera): el viaje cuesta plata y horas. */
+Cruzas el estrecho con el equipo en dos bolsos, el viento de costado y la cuenta del pasaje en la cabeza.
+
+/* [[Fragmentos]] */
+
+:: frag_fin_de_trimestre [fragmento]
+/* nota: Cierre genérico de un trimestre sin apuesta grande. Para consecuencias que no necesitan más. */
+El trimestre se cierra como se cierran todos: con menos hecho de lo que pensabas y una o dos cosas que sí quedaron.
+
+/* [[Fragmentos]] */
+

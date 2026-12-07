@@ -1,0 +1,17 @@
+{
+  "_nota": "Fragmentos de texto (DISENO_FRAGMENTOS.md): se citan con {frag:id} desde situaciones, opciones, consecuencias y escenas, y el motor los pega al mostrar. Son texto, nunca reglas. Se editan en Twine (pasajes frag_<id>) y vuelven con npm run twine:importar. La nota dice para qué está cada uno.",
+  "fragmentos": [
+    { "id": "declinas", "texto": "Dices que no con amabilidad. La puerta no se cierra, pero nadie la va a sostener abierta por ti.", "nota": "Cierre de las opciones «no» que rechazan una oferta sin pelea. Sirve en cualquier etapa." },
+    { "id": "postergas", "texto": "Lo dejas para más adelante. Alguien queda esperando una respuesta que no llega, y ese silencio también se recuerda.", "nota": "Cierre de «postergar»: la espera pesa en la relación (DISENO_PERSONAS_INICIATIVA.md)." },
+    { "id": "duermes", "texto": "Apagas todo y te acuestas. Mañana el problema sigue ahí, pero tú llegas con más cuerpo.", "nota": "Cierre de «dormir» en los momentos nocturnos: descansar es una decisión, no una derrota." },
+    { "id": "sigues_igual", "texto": "Sigues igual, con la idea de que ya pasará. A veces pasa. A veces se acumula sin ruido hasta que un día no te levantas.", "nota": "Cierre de «seguir» cuando el cuerpo o la cabeza piden parar y no paras." },
+    { "id": "vas_de_publico", "texto": "Vas de público. Miras cómo arman el sonido, quién saluda a quién, cuánto dura un set que funciona. Nadie te vio tocar, pero ahora sabes cómo se ve desde la puerta.", "nota": "Cierre de «mirar»: ir sin tocar también enseña y suma caras conocidas." },
+    { "id": "vuelves_en_micro", "texto": "Guardas {en_vivo} en la mochila, con los cables enrollados, y tomas la micro de vuelta. La ciudad de noche se ve distinta cuando acabas de tocar en ella.", "nota": "La vuelta a casa del circuito de los restoranes (DISENO_RESTORANES.md): sin ferry, sin auto, el equipo en la mochila. Nombra tu equipo en vivo." },
+    { "id": "cierre_cafe", "texto": "Daniela cierra la caja, te paga en efectivo y te pregunta si la otra semana puedes a la misma hora.", "nota": "Cierre de una tarde que salió bien en el café de Daniela. Para los cafés y restoranes del circuito." },
+    { "id": "escuchas_con_atencion", "texto": "Al tercer tema entiendes cómo entra y sale cada capa, y por qué el bajo espera. Escuchar así cansa, y deja algo.", "nota": "Cierre de escuchar con atención (momentos de discos, radio, conciertos): mueve la dirección musical." },
+    { "id": "gran_exito_en_vivo", "texto": "Al terminar alguien se acerca a preguntarte cómo se llama el proyecto. Lo anotas en el teléfono mientras te lo dicta, mal escrito, y te da lo mismo.", "nota": "Lo que pasa cuando un set en vivo sale muy bien: alguien quiere saber tu nombre." },
+    { "id": "fracaso_en_vivo", "texto": "El local sigue comiendo. Nadie aplaude ni abuchea; simplemente nadie estaba escuchando. Guardas todo más rápido de lo que lo sacaste.", "nota": "Lo que pasa cuando un set de fondo no funciona: indiferencia, no abucheo." },
+    { "id": "el_ferry", "texto": "Cruzas el estrecho con el equipo en dos bolsos, el viento de costado y la cuenta del pasaje en la cabeza.", "nota": "Ir a tocar al otro lado del estrecho (bar de Jonathan, fechas afuera): el viaje cuesta plata y horas." },
+    { "id": "fin_de_trimestre", "texto": "El trimestre se cierra como se cierran todos: con menos hecho de lo que pensabas y una o dos cosas que sí quedaron.", "nota": "Cierre genérico de un trimestre sin apuesta grande. Para consecuencias que no necesitan más." }
+  ]
+}

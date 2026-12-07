@@ -3,13 +3,13 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tipoDe } from './etiquetas.ts';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const ESCENAS = join(AQUI, '..', 'arte', 'escenas.json');
 const SALIDA = join(AQUI, 'denavi-prototipo', 'src', 'escenas.twee');
 type Escena = { id: string; numero: number; grupo: string; titulo: string; texto: string; imagen: string | null; musica: string | null; notas: string; variantes?: Record<string, string> };
 const { escenas } = JSON.parse(readFileSync(ESCENAS, 'utf8')) as { escenas: Escena[] };
-const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 let twee = `:: Escenas [hub]
 Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambiar el título, el texto, las notas y la música
@@ -24,7 +24,7 @@ for (const g of grupos) {
 }
 twee += '[[Inicio]]\n\n';
 for (const e of escenas) {
-  twee += `:: ${e.id} [escena ${slug(e.grupo)}]\n`;
+  twee += `:: ${e.id} [escena ${tipoDe(e.grupo)}]\n`;
   const variantes = e.variantes ? `variantes: ${Object.entries(e.variantes).map(([k, v]) => `${k}=${v}`).join('; ')}\n` : '';
   twee += `título: ${e.titulo}\nimagen: ${e.imagen ?? ''}\nmusica: ${e.musica ?? ''}\n${variantes}notas: ${e.notas}\n\n${e.texto}\n\n/* [[Escenas]] */\n\n`;
 }

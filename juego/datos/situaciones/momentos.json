@@ -12,7 +12,7 @@
         { "id": "techno", "texto": "Un disco de techno entero, de corrido, siguiendo la batería", "prob": 75, "habilidad": null, "horas": 3, "estilo": "Techno", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Al tercer tema entiendes cómo entra y sale cada capa. Te duermes con el patrón en la cabeza." },
         { "id": "jazz", "texto": "Un disco de jazz, para entender algo que no es lo tuyo", "prob": 60, "habilidad": "teoria", "horas": 3, "estilo": "Jazz", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Las armonías te pierden y te vuelven a encontrar. Anotas dos acordes que no sabías que existían." },
         { "id": "raiz", "texto": "Un disco de música chilena de raíz que tenía tu familia", "prob": 70, "habilidad": null, "horas": 2, "estilo": "Música chilena de raíz", "exito": { "motivacion": 1, "vinculos": 1 }, "fracaso": {}, "consecuencia": "Te acuerdas de la casa donde sonaba. Hay un ritmo de guitarra que querrías samplear." },
-        { "id": "dormir", "texto": "Te quedas dormido a la mitad del lado A", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+        { "id": "dormir", "texto": "Te quedas dormido a la mitad del lado A", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {}, "consecuencia": "{frag:duermes}" }
       ],
       "escena": "escena_48"
     },
@@ -219,7 +219,7 @@
         { "id": "acorde", "texto": "Aprendes un acorde que te faltaba, hasta que sale limpio", "prob": 60, "habilidad": "cuerdas", "horas": 3, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Los dedos duelen y el acorde suena. Mañana lo repites sin mirar." },
         { "id": "temas", "texto": "Tocas canciones que te gustan, de oído, como salgan", "prob": 70, "habilidad": "teoria", "horas": 3, "estilo": "Pop", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Descubres que tres de tus canciones favoritas usan los mismos acordes. Eso también es teoría." },
         { "id": "maqueta", "texto": "Grabas una maqueta de voz y ukelele con el celular", "prob": 50, "habilidad": "produccion", "horas": 4, "estilo": "Folk", "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Sin arreglos ni capas. Al escucharla te das cuenta de que no le falta nada." },
-        { "id": "dormir", "texto": "Tocas diez minutos y te vas a dormir", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+        { "id": "dormir", "texto": "Tocas diez minutos y te vas a dormir", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {}, "consecuencia": "{frag:duermes}" }
       ],
       "escena": "escena_85"
     },
@@ -307,7 +307,7 @@
         { "id": "tocar", "texto": "Tocas dos temas tuyos con el sampler, aunque nadie los conozca", "prob": 55, "habilidad": "directo", "horas": 2, "exito": { "motivacion": 1, "vinculos": 1 }, "fracaso": {}, "hitos": { "exito": ["primera_vez_en_vivo"] }, "cantidades": { "oyentes": 5 }, "consecuencia": "Silencio raro al principio y aplausos de familia al final. Tu sobrina pide repetir." },
         { "id": "conocido", "texto": "Sacas el ukelele y tocas algo conocido que todos canten", "prob": 70, "habilidad": "cuerdas", "horas": 2, "estilo": "Pop", "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "Cantan todos, desafinados y felices. Pamela te abraza en la cocina." },
         { "id": "fondo", "texto": "Pones tus maquetas de fondo mientras siguen conversando", "prob": 60, "habilidad": "difusion", "horas": 1, "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 3 }, "consecuencia": "Nadie comenta, pero un primo te pregunta después dónde se escucha." },
-        { "id": "no", "texto": "Dices que no, que otro día", "prob": 90, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+        { "id": "no", "texto": "Dices que no, que otro día", "prob": 90, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {}, "consecuencia": "{frag:declinas}" }
       ],
       "escena": "escena_60"
     },

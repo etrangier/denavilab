@@ -29,6 +29,8 @@ export const zOpcion = z.object({
   // toda opción la declara; null dice "esta opción no pide oficio" a propósito (un test lo exige).
   habilidad: zAptitudId.nullable().optional().transform((x) => x ?? undefined),
   consecuencia: z.string().optional(),
+  // Nota del autor (de qué se trata y para qué está): viaja a Twine como /* nota: … */ y vuelve. El motor no la lee.
+  nota: z.string().optional(),
   // Pesos (gasto musical) que cuesta, pase lo que pase. Precios de juego hasta tener fuente.
   costoPesos: z.number().int().min(0).optional(),
   // Pesos (ingreso musical) si sale bien.
@@ -95,6 +97,7 @@ export const zSituacion = z.object({
   // institucion: no es una persona (un sello, una agencia, tu cuerpo): no entra a tu red.
   persona: z.object({ nombre: z.string(), rol: z.string(), id: z.string().optional(), institucion: z.boolean().optional() }),
   texto: z.string().min(1),
+  nota: z.string().optional(),
   peso: z.number().positive().default(1),
   repetible: z.boolean().default(false),
   // Escena (arte/escenas.json) que acompaña a la situación en Twine; se edita desde el .twee.
@@ -152,6 +155,20 @@ export type Apoyo = z.infer<typeof zApoyo>;
 
 export function cargarCatalogo(ruta: string | URL): Catalogo {
   return zCatalogo.parse(JSON.parse(readFileSync(ruta, 'utf8')));
+}
+
+// ── Fragmentos de texto (DISENO_FRAGMENTOS.md): se citan con {frag:id}; texto, nunca reglas ──
+export const zFragmento = z.object({
+  id: z.string().regex(/^[a-z0-9_]+$/, 'id en minúsculas, números y guiones bajos'),
+  texto: z.string().min(1).refine((t) => !t.includes('{frag:'), 'un fragmento no cita otro fragmento'),
+  nota: z.string().optional(),
+});
+export type Fragmento = z.infer<typeof zFragmento>;
+export function cargarFragmentos(ruta: string | URL): Fragmento[] {
+  const fs = z.object({ _nota: z.string(), fragmentos: z.array(zFragmento) }).parse(JSON.parse(readFileSync(ruta, 'utf8'))).fragmentos;
+  const ids = new Set<string>();
+  for (const f of fs) { if (ids.has(f.id)) throw new Error(`Fragmento repetido: ${f.id}`); ids.add(f.id); }
+  return fs;
 }
 
 export function cargarRedes(ruta: string | URL): Redes {

@@ -20,7 +20,8 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
-import { averias, comprar, conPrestado, EquipoInvalido, equipoDelAnio, equipoInicial, modificadoresDePreparacion, usarEquipo, vender } from './equipo.ts';
+import { buscadorDe, conFragmentos } from './texto.ts';
+import { averias, comprar, conPrestado, conTuEquipo, EquipoInvalido, equipoDelAnio, equipoInicial, modificadoresDePreparacion, usarEquipo, vender } from './equipo.ts';
 import { cerrarEstudio, estudioInicial, modificadoresDeEstudio, prepararEstudio, responderEstudio } from './estudio.ts';
 import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
@@ -171,7 +172,11 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
     }
     return { ...o, costoPesos: (o.costoPesos ?? 0) + precio };
   };
-  const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }, b, r));
+  // Los fragmentos ({frag:id}) se pegan antes que el equipo ({secuenciar}), así un fragmento puede nombrar tu equipo (DISENO_FRAGMENTOS.md).
+  const frag = buscadorDe(m.fragmentos);
+  const conTexto = (t: string) => conTuEquipo(conFragmentos(t, frag), b);
+  const conFrag = <T extends { texto: string; consecuencia?: string }>(o: T): T => ({ ...o, texto: conFragmentos(o.texto, frag), ...(o.consecuencia ? { consecuencia: conTexto(o.consecuencia) } : {}) });
+  const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado(conFrag({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }), b, r));
 
   // Recuperación: la ronda siguiente a quedar en la cuerda trae una opción de ≥55%.
   for (const v of b.cuerda.recuperacionPendiente) {
@@ -222,7 +227,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
     });
   }
 
-  const sit: SituacionPreparada = { id: s.id, persona: s.persona, texto: s.texto, opciones };
+  const sit: SituacionPreparada = { id: s.id, persona: s.persona, texto: conTexto(s.texto), opciones };
   b.situacion = sit;
   return b;
 }
