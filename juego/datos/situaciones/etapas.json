@@ -6,7 +6,7 @@
     {
       "id": "hugo_caja",
       "persona": {
-        "nombre": "Julio Ampuero",
+        "nombre": "Julio",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
@@ -295,7 +295,7 @@
     {
       "id": "francisca_arreglo",
       "persona": {
-        "nombre": "Carolyn Soto",
+        "nombre": "Carolyn",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
@@ -377,7 +377,7 @@
     {
       "id": "rodrigo_mezcla",
       "persona": {
-        "nombre": "David Vera",
+        "nombre": "David",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
@@ -458,7 +458,7 @@
     {
       "id": "matias_festival_cerveza",
       "persona": {
-        "nombre": "Brian Cárcamo",
+        "nombre": "Brian",
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
@@ -542,7 +542,7 @@
     {
       "id": "carolina_estreno",
       "persona": {
-        "nombre": "Carla Bahamonde",
+        "nombre": "Carla",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
@@ -634,7 +634,7 @@
     {
       "id": "hugo_cierra",
       "persona": {
-        "nombre": "Julio Ampuero",
+        "nombre": "Julio",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
@@ -787,7 +787,7 @@
     {
       "id": "hugo_sesion",
       "persona": {
-        "nombre": "Julio Ampuero",
+        "nombre": "Julio",
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
@@ -862,7 +862,7 @@
     {
       "id": "rodrigo_estudio_cierra",
       "persona": {
-        "nombre": "David Vera",
+        "nombre": "David",
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
@@ -938,7 +938,7 @@
     {
       "id": "francisca_disco",
       "persona": {
-        "nombre": "Carolyn Soto",
+        "nombre": "Carolyn",
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
@@ -1020,7 +1020,7 @@
     {
       "id": "matias_jingle",
       "persona": {
-        "nombre": "Brian Cárcamo",
+        "nombre": "Brian",
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
@@ -1092,7 +1092,7 @@
     {
       "id": "ignacio_despedida",
       "persona": {
-        "nombre": "Jonathan Barrientos",
+        "nombre": "Jonathan",
         "rol": "programador de un bar con música en vivo",
         "id": "ignacio"
       },
@@ -1169,7 +1169,7 @@
     {
       "id": "carolina_serie",
       "persona": {
-        "nombre": "Carla Bahamonde",
+        "nombre": "Carla",
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
@@ -2153,7 +2153,7 @@
     {
       "id": "musico_mayor",
       "persona": {
-        "nombre": "Julian Vidal",
+        "nombre": "Julián",
         "rol": "músico de toda la vida de la ciudad",
         "id": "armando"
       },
@@ -2469,7 +2469,7 @@
     {
       "id": "nicolas_manager",
       "persona": {
-        "nombre": "Jaime Mansilla",
+        "nombre": "Jaime",
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },

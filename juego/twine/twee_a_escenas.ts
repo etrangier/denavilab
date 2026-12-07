@@ -8,14 +8,14 @@ import { leerTwee } from './twee.ts';
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const ESCENAS = join(AQUI, '..', 'arte', 'escenas.json');
 const TWEE = join(AQUI, 'denavi-prototipo', 'src', 'escenas.twee');
-const CAMPOS = ['título', 'imagen', 'musica', 'notas'] as const;
+const CAMPOS = ['título', 'imagen', 'musica', 'variantes', 'notas'] as const;
 
 export function leerEscena(texto: string) {
   const campos: Record<string, string> = {}; const resto: string[] = [];
   for (const l of texto.split('\n')) {
     const t = l.trim();
     if (t.startsWith('/*') && t.endsWith('*/')) continue;
-    const m = /^(título|imagen|musica|notas):\s*(.*)$/.exec(t);
+    const m = /^(título|imagen|musica|variantes|notas):\s*(.*)$/.exec(t);
     if (m && !(m[1]! in campos) && resto.join('').trim() === '') campos[m[1]!] = m[2]!.trim(); else resto.push(l);
   }
   return { campos, texto: resto.join('\n').trim() };
@@ -30,9 +30,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const p = pasajes.get(String(e.id)); if (!p) continue;
     const { campos, texto } = leerEscena(p.texto);
     const nuevo: Record<string, unknown> = { titulo: campos['título'], imagen: campos.imagen || null, musica: campos.musica || null, notas: campos.notas ?? '', texto };
+    // «variantes: quien=ruta; quien=ruta» (la escena con el acompañante del retrato): vuelve como objeto
+    if (campos.variantes !== undefined) {
+      const obj: Record<string, string> = {};
+      for (const par of campos.variantes.split(';')) { const [k, v] = par.split('=').map((x) => x.trim()); if (k && v) obj[k] = v; }
+      nuevo.variantes = Object.keys(obj).length ? obj : undefined;
+    }
     for (const [k, v] of Object.entries(nuevo)) {
       if (v === undefined) continue;
-      if ((e[k] ?? null) !== (v ?? null) && !(k === 'texto' && v === '')) { console.log(`${e.id}.${k}:\n  - ${e[k] ?? ''}\n  + ${v ?? ''}`); e[k] = v; n++; }
+      const igual = typeof v === 'object' && v !== null ? JSON.stringify(e[k] ?? null) === JSON.stringify(v) : (e[k] ?? null) === (v ?? null);
+      if (!igual && !(k === 'texto' && v === '')) { console.log(`${e.id}.${k}:\n  - ${JSON.stringify(e[k] ?? '')}\n  + ${JSON.stringify(v ?? '')}`); e[k] = v; n++; }
     }
   }
   void CAMPOS;

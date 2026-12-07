@@ -121,6 +121,14 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .cabecera .puntaje b { color: var(--texto); font-weight: 400; }
 .cabecera .progreso { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: .3em; min-width: 0; }
 .cabecera .etapa { white-space: nowrap; }
+.cabecera .barras { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: .3em 1.4em; padding-top: .1em; }
+.cabecera .barra2 { display: inline-flex; align-items: center; gap: .45em; flex: 1 1 12em; max-width: 22em; }
+.cabecera .barra2 .nombre { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
+.cabecera .barra2 .barra { flex: 1 1 auto; height: 6px; border: 1px solid var(--borde); background: transparent; }
+.cabecera .barra2 .barra i { background: var(--texto); }
+.cabecera .barra2.ambar .barra i { background: var(--ambar); }
+.cabecera .barra2.rojo .barra i { background: var(--rojo); }
+.cabecera .barra2.rojo .nombre { color: var(--rojo); }
 .menu { display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin: .5em 0 0; }
 .menu .item { color: var(--suave); border-bottom: 1px solid transparent; display: inline-flex; align-items: center; padding: .15em 0; }
 .menu .item:hover { color: var(--enlace); border-bottom-color: var(--enlace); }
@@ -151,11 +159,14 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 /* Situación y opciones */
 .persona { color: var(--suave); font-size: .85em; }
 .dialogo { display: flex; gap: 1em; align-items: flex-start; margin: 0 auto 1em; max-width: 100%; padding: .6em; border: 1px solid var(--borde); border-radius: 6px; background: rgba(255, 255, 255, .03); }
-.dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: pixelated; }
+.dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
 .dialogo .habla { flex: 1 1 auto; min-width: 0; }
 .dialogo .persona { margin-bottom: .3em; }
-.situacion { font-family: var(--pixel); font-size: 1.3em; line-height: 1.5; margin: .2em 0 1.4em; }
-.opcion > div { font-family: var(--pixel); font-size: 1.15em; }
+/* La letra pixel de los relatos, más fina (pedido del dueño, 2026-12-06): Pixelify Sans no baja de 400, así que se
+   dibuja un poco más chica y con un trazo del color del fondo que le come medio píxel al borde. */
+.situacion { font-family: var(--pixel); font-weight: 400; font-size: 1.2em; line-height: 1.55; margin: .2em 0 1.4em; -webkit-text-stroke: .35px var(--fondo); }
+.opcion > div { font-family: var(--pixel); font-weight: 400; font-size: 1.08em; -webkit-text-stroke: .3px var(--fondo); }
+.opcion .mueve { -webkit-text-stroke: 0; }
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
@@ -168,7 +179,9 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .opcion:hover { color: var(--enlace); }
 .opcion .n { color: var(--suave); font-variant-numeric: tabular-nums; }
-.opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opcion .prob .icono { width: 11px; height: 11px; margin-right: .3em; vertical-align: baseline; }
+.resultado .tirada .dado .icono { margin-right: .35em; }
 .opcion .prob.baja { color: var(--ambar); }
 .opcion .prob.muy-baja { color: var(--rojo); }
 .opcion .prob.sin { color: var(--suave); font-size: .85em; font-weight: 400; }
@@ -190,12 +203,18 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 
 /* Resultado */
 .resultado .tirada { font-size: 1.05em; margin: .3em 0; }
-.resultado .tirada b { font-size: 1.6em; color: var(--ambar); font-variant-numeric: tabular-nums; }
+.resultado .tirada .que { font-size: 1.15em; font-weight: 700; }
+.resultado .tirada .dado { display: block; font-size: .8em; color: var(--suave); font-variant-numeric: tabular-nums; }
 .resultado .ok { color: var(--verde); }
 .resultado .mal { color: var(--rojo); }
-.cambios { display: flex; flex-wrap: wrap; gap: .3em 1em; margin: .8em 0; font-size: .9em; color: var(--suave); }
-.cambios .sube { color: var(--verde); }
-.cambios .baja { color: var(--rojo); }
+.cambios { margin: .8em 0; font-size: .9em; color: var(--suave); border-collapse: collapse; width: 100%; }
+.cambios td { padding: .25em .6em .25em 0; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.cambios td.nombre { white-space: nowrap; }
+.cambios td.numeros { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--texto); }
+.cambios td.numeros .delta { font-size: .85em; opacity: .8; }
+.cambios td.causa { width: 100%; }
+.cambios tr.sube td.nombre, .cambios tr.sube .delta { color: var(--verde); }
+.cambios tr.baja td.nombre, .cambios tr.baja .delta { color: var(--rojo); }
 .eventos { list-style: none; padding: 0; margin: 1em 0; border-top: 1px solid var(--borde); }
 .eventos li { padding: .5em 0; border-bottom: 1px solid var(--borde); }
 .eventos li .tipo { display: none; }
@@ -212,6 +231,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .inicio label.arquetipo { display: block; padding: .7em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .inicio label.arquetipo:first-of-type { border-top: 1px solid var(--borde); }
 .inicio input[type=text] { width: 9em; }
+.instrucciones h3 { margin-top: 0; }
+.instrucciones ul { margin: 0 0 1.2em; padding-left: 1.2em; color: var(--suave); }
+.instrucciones li { margin: .3em 0; }
+.inicio .instrucciones { margin-bottom: 1.6em; }
 .fin h2 { color: var(--ambar); }
 
 :: Puente [script]
@@ -300,14 +323,32 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   setup.escena = function (id) {
     var p = pasaje(id);
     if (!p) return { id: id, titulo: id, imagen: '', musica: '', notas: '', texto: '' };
-    var campos = { titulo: '', imagen: '', musica: '', notas: '' }, resto = [], enCampos = true;
+    var campos = { titulo: '', imagen: '', musica: '', notas: '', variantes: '' }, resto = [], enCampos = true;
     p.texto.split('\n').forEach(function (l) {
-      var m = enCampos && /^(título|titulo|imagen|musica|notas):\s*(.*)$/.exec(l.trim());
+      var m = enCampos && /^(título|titulo|imagen|musica|notas|variantes):\s*(.*)$/.exec(l.trim());
       if (m) campos[m[1] === 'título' ? 'titulo' : m[1]] = m[2].trim();
       else { if (l.trim()) enCampos = false; resto.push(l); }
     });
     campos.id = id; campos.texto = resto.join('\n').trim();
     return campos;
+  };
+  // La escena con el acompañante del retrato de quien habla (pedido del dueño, 2026-12-06: el sprite de la escena es el
+  // del cuadro de diálogo). «variantes: schair=ruta; pelirroja=ruta» en el pasaje de la escena; si la persona tiene
+  // retrato y la escena tiene esa variante, se usa esa imagen; si no, la escena de siempre.
+  setup.varianteDe = function (persona) {
+    var r = persona && setup.retrato(persona.nombre);
+    var m = r && /([a-z0-9_-]+)\.png$/i.exec(r);
+    return m ? m[1] : '';
+  };
+  setup.escenaCon = function (id, variante) {
+    var e = setup.escena(id);
+    if (variante && e.variantes) {
+      var partes = e.variantes.split(';');
+      for (var i = 0; i < partes.length; i++) {
+        var kv = partes[i].split('='); if (kv.length === 2 && kv[0].trim() === variante) { e.imagen = kv[1].trim(); break; }
+      }
+    }
+    return e;
   };
 
   setup.retrato = function (nombre) {
@@ -453,7 +494,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     c.appendChild(wiki('span', '', "''" + v.cantidades.pesosTexto + "''"));
     c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
     c.appendChild(wiki('span', '', "''" + v.cantidades.oyentes + "'' oyentes · ''" + v.cantidades.publicadas + "'' canciones publicadas · ''" + v.cantidades.terminadas + "'' terminadas"));
-    if (v.riesgo > 0) c.appendChild(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%'));
+    if (v.riesgo > 0) c.appendChild(conDado(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%')));
     var sinUsar = v.sampledelia.caja.filter(function (d) { return !d.usado; });
     if (v.sampledelia.caja.length || v.sampledelia.capturas) c.appendChild(wiki('span', '', "Caja: ''" + sinUsar.length + "'' " + (sinUsar.length === 1 ? 'disco' : 'discos') + ' sin usar · ' + v.sampledelia.capturas + ' capturas'));
     var reclamos = v.sampledelia.reclamos.filter(function (x) { return x.llego; });
@@ -580,9 +621,27 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
     var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10')); prog.appendChild(conIcono(linea, 'progreso'));
-    var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(100 * Math.min(1, (v.ronda - 1) / RONDAS)) + '%'; b.appendChild(f); prog.appendChild(b);
     c.appendChild(prog);
+    // Dos barras (pedido del dueño, 2026-12-06): el progreso (trimestres vividos de 40) y la vida (el promedio de lo que
+    // termina la partida si llega a cero: caja, trabajo, salud y motivación; en rojo si alguna está por caer).
+    var barras = el('span', 'barras');
+    barras.appendChild(barra2('Progreso', Math.min(1, (v.ronda - 1) / RONDAS), '', 'fecha'));
+    var criticas = v.vida.concat(v.carrera).filter(function (x) { return x.critica; });
+    var tope = criticas.length ? Math.max.apply(null, criticas.map(function (x) { return x.max || 10; })) : 10;
+    var vida = criticas.length ? criticas.reduce(function (s, x) { return s + x.valor; }, 0) / (criticas.length * tope) : 1;
+    // Los colores siguen las alertas del motor: rojo si alguna crítica está en rojo, ámbar si alguna está en amarillo.
+    var rojo = criticas.some(function (x) { return x.alerta === 'roja'; });
+    var amarillo = criticas.some(function (x) { return x.alerta === 'amarilla'; });
+    barras.appendChild(barra2('Vida', vida, rojo ? 'rojo' : amarillo ? 'ambar' : '', 'salud'));
+    c.appendChild(barras);
     out.appendChild(c);
+  }
+  function barra2(nombre, frac, tono, ico) {
+    var s = el('span', 'barra2 ' + tono);
+    s.appendChild(conIcono(el('span', 'nombre', nombre), ico));
+    var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(100 * Math.max(0, Math.min(1, frac))) + '%'; b.appendChild(f); s.appendChild(b);
+    s.title = nombre + ': ' + Math.round(frac * 100) + ' %';
+    return s;
   }
 
   /* El menú: lo que no hace falta ver en cada decisión, para consultar cuando se requiera. */
@@ -604,6 +663,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     maquetas: ['....##...', '....#.#..', '....#..#.', '....#....', '....#....', '..###....', '.####....', '.####....', '..##.....'],
     partida:  ['########.', '#.####.##', '#.####..#', '#.......#', '#.......#', '#.#####.#', '#.#...#.#', '#.#...#.#', '#########'],
     creditos: ['..#####..', '.#.....#.', '#..###..#', '#....#..#', '#...#...#', '#...#...#', '.#.....#.', '..#####..', '....#....'],
+    reglas:   ['#########', '#.......#', '#.##....#', '#.##....#', '#...##..#', '#...##..#', '#.....###', '#.....###', '#########'],
     // Recursos (los ocho de config/reglas.json), para el resultado, el HUD y las opciones.
     caja:         ['.........', '..#####..', '.#.....#.', '#..###..#', '#.#.#.#.#', '#..###..#', '.#.....#.', '..#####..', '.........'],
     trabajo:      ['...###...', '...#.#...', '#########', '#.......#', '#...#...#', '#.......#', '#.......#', '#########', '.........'],
@@ -627,6 +687,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     return svg;
   }
   function conIcono(nodo, nombre) { var i = icono(nombre); if (i) nodo.insertBefore(i, nodo.firstChild); return nodo; }
+  // El dadito va donde el juego dice que intervino el azar: la probabilidad de una opción, el riesgo y la tirada (pedido del dueño).
+  function conDado(nodo, si) { return si === false ? nodo : conIcono(nodo, 'reglas'); }
   function menu(out, v) {
     var m = el('nav', 'menu');
     function item(texto, accion, ico) {
@@ -648,6 +710,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
         d.appendChild(fila);
       });
     }, 'partida');
+    item('Cómo se juega', function () { dialogo('Cómo se juega', function (d) { d.appendChild(instrucciones()); d.querySelector('h3').remove(); }); }, 'reglas');
     item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
     out.appendChild(m);
   }
@@ -685,7 +748,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       if (o.mods && o.mods.length) centro.appendChild(el('div', 'mods', 'A favor o en contra: ' + o.mods.join(' · ')));
       if (o.inversionMax) centro.appendChild(el('div', 'mods', 'Tope para jugártela: ' + o.inversionMax));
       li.appendChild(centro);
-      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
+      li.appendChild(conDado(el('span', 'prob' + (o.prob == null ? ' sin' : ''), o.prob == null ? 'seguro' : o.prob + '%'), o.prob != null));
       ul.appendChild(li);
     });
     out.appendChild(ul);
@@ -711,19 +774,24 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     }
   }
 
-  function pintarRonda(out, v) {
-    var s = v.situacion;
-    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
-    // Encabezado y menú arriba de la ilustración, chicos (pedido del dueño, 2026-12-06).
+  // El encabezado fijo (trimestre, puntaje, etapa y menú) va en todas las pantallas de la partida, no solo en la
+  // decisión (pedido del dueño, 2026-12-06).
+  function encabezado(out, v) {
     var enc = el('header', 'encabezado');
     cabecera(enc, v);
     menu(enc, v);
     out.appendChild(enc);
+  }
+  function pintarRonda(out, v) {
+    var s = v.situacion;
+    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    encabezado(out, v);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
     var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(setup.escenaDeSituacion(s)));
+    var variante = setup.varianteDe(s.persona);
+    pintarEscena(izq, setup.escenaCon(setup.escenaDeSituacion(s), variante));
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -744,10 +812,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       var centro = wiki('div', '', setup.textoOpcion(s, o).texto);
       var mv = mueve(o); if (mv) centro.appendChild(mv);
       li.appendChild(centro);
-      li.appendChild(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'));
+      li.appendChild(conDado(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'), o.prob != null));
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
-        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = false;
+        State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = false;
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -756,7 +824,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    // Tomarse el trimestre con calma es irse a la bahía (pedido del dueño, 2026-12-06): a caminar por la orilla o a un bote con el sampler.
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = v.ronda % 2 ? 'escena_39' : 'escena_71'; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
@@ -814,9 +883,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     return lista.filter(Boolean).slice(0, 2);
   }
   function pintarResultado(out, v) {
-    var ronda = el('div', 'ronda'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    encabezado(out, v);
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
-    pintarEscena(izq, setup.escena(State.variables.escenaJugada || 'pieza'));
+    pintarEscena(izq, setup.escenaCon(State.variables.escenaJugada || 'pieza', State.variables.varianteJugada));
     var marco = izq.querySelector('.marco');
     if (marco) emotesDelResultado(v).forEach(function (nombre) {
       var e = el('img', 'emote'); e.src = setup.ruta('arte/bocetos/vinetas/emotes/' + nombre + '.png'); e.alt = ''; marco.appendChild(e);
@@ -828,32 +898,48 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       var p = el('p', 'tirada');
       var bien = /exito|renovado|sin_evento/.test(t.resultado);
       // Primero el dado, después qué significó (DISENO_ORIENTACION §5).
+      // Primero qué pasó, en palabras llanas; el dado va después, chico, para quien quiera mirarlo (pedido del dueño,
+      // 2026-12-06: «sacaste N y necesitabas U» sonaba técnico).
+      function dado(t, texto) {
+        return conDado(el('span', 'dado', '(el dado: ' + t.dado + ' de 100; ' + texto + ' ' + t.umbral + ')'));
+      }
       if (t.tipo === 'opcion') {
-        p.appendChild(document.createTextNode('Sacaste '));
-        p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos: '));
-        p.appendChild(el('span', bien ? 'ok' : 'mal', (FRASES[t.resultado] || t.resultado).toLowerCase() + '.'));
+        p.appendChild(el('span', 'que ' + (bien ? 'ok' : 'mal'), (FRASES[t.resultado] || t.resultado) + '.'));
+        p.appendChild(document.createTextNode(' '));
+        p.appendChild(dado(t, 'salía bien hasta'));
       } else if (t.tipo === 'renovacion') {
-        p.appendChild(document.createTextNode('El contrato: sacaste '));
-        p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(' y necesitabas ' + t.umbral + ' o menos: '));
-        p.appendChild(el('span', bien ? 'ok' : 'mal', bien ? 'te renovaron.' : 'no te renovaron.'));
+        p.appendChild(el('span', 'que ' + (bien ? 'ok' : 'mal'), bien ? 'Te renovaron el contrato.' : 'No te renovaron el contrato.'));
+        p.appendChild(document.createTextNode(' '));
+        p.appendChild(dado(t, 'te renovaban hasta'));
       } else {
-        p.appendChild(document.createTextNode('El imprevisto: sacaste '));
-        p.appendChild(el('b', '', String(t.dado)));
-        p.appendChild(document.createTextNode(' y se rompía con ' + t.umbral + ' o menos: '));
-        p.appendChild(el('span', bien ? '' : 'mal', bien ? 'nada se rompió.' : 'algo se rompió.'));
+        p.appendChild(el('span', 'que ' + (bien ? '' : 'mal'), bien ? 'Nada se rompió.' : 'Algo se rompió.'));
+        p.appendChild(document.createTextNode(' '));
+        p.appendChild(dado(t, 'se rompía hasta'));
       }
       caja.appendChild(p);
     });
     if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Este trimestre nada dependió de la suerte.'));
     if (v.cambios.length) {
-      var c = el('div', 'cambios');
+      // Una tabla, una fila por recurso (pedido del dueño, 2026-12-06): de dónde a dónde fue y por qué, en pocas palabras.
+      var filas = [], porVar = {};
       v.cambios.forEach(function (x) {
-        var d = x.despues - x.antes;
-        c.appendChild(conIcono(el('span', d > 0 ? 'sube' : d < 0 ? 'baja' : '', (D.nombresVariables[x.variable] || x.variable) + ' ' + x.antes + '→' + x.despues + ' (' + x.causa + ')'), x.variable));
+        var f = porVar[x.variable];
+        if (!f) { f = porVar[x.variable] = { variable: x.variable, antes: x.antes, despues: x.despues, causas: [] }; filas.push(f); }
+        f.despues = x.despues;
+        causaCorta(x.causa).forEach(function (c) { if (f.causas.indexOf(c) < 0) f.causas.push(c); });
       });
-      caja.appendChild(c);
+      var tabla = el('table', 'cambios');
+      filas.forEach(function (f) {
+        var d = f.despues - f.antes;
+        var tr = el('tr', d > 0 ? 'sube' : d < 0 ? 'baja' : '');
+        tr.appendChild(conIcono(el('td', 'nombre', D.nombresVariables[f.variable] || f.variable), f.variable));
+        var n = el('td', 'numeros'); n.appendChild(document.createTextNode(f.antes + ' → ' + f.despues));
+        n.appendChild(el('span', 'delta', d > 0 ? ' +' + d : d < 0 ? ' ' + d : ' igual'));
+        tr.appendChild(n);
+        tr.appendChild(el('td', 'causa', f.causas.join(' · ')));
+        tabla.appendChild(tr);
+      });
+      caja.appendChild(tabla);
     }
     var ul = el('ul', 'eventos');
     v.eventos.forEach(function (e) {
@@ -866,12 +952,21 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     out.appendChild(caja);
     out.appendChild(wiki('p', '', v.fin ? '[[Ver cómo termina|Fin]]' : '[[Siguiente trimestre|Ronda]]'));
   }
+  // «Éxito grande, el doble: Dedicas el trimestre a… · +1 de impulso (2)» → ['Éxito grande, el doble', '+1 de impulso (2)'].
+  // La causa repite el texto de la opción; en la tabla basta con el motivo.
+  function causaCorta(causa) {
+    return String(causa).split(' · ').map(function (c) {
+      var i = c.indexOf(': ');
+      return i > 0 && c.length - i > 20 ? c.slice(0, i) : c;
+    }).filter(Boolean);
+  }
   var NOMBRES = { produccion: 'producción', teclado: 'teclado', teoria: 'teoría', mezcla: 'mezcla', canto: 'canto', letras: 'letras', difusion: 'difusión', directo: 'directo', cuerdas: 'cuerdas',
     pinta: 'a tu pinta', metodo: 'con método', profesor: 'con profesor',
     sueno: 'dormir bien', movimiento: 'moverte', alimentacion: 'comer bien', alcohol: 'poco alcohol', pantallas: 'menos pantallas',
     completa: 'jornada completa', media: 'media jornada', renuncia: 'renunciar' };
   var nombre = function (id) { return NOMBRES[id] || id; };
   function pintarSemana(out, v) {
+    encabezado(out, v);
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
     var proy = el('div', 'proyeccion');
@@ -947,8 +1042,25 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     out.appendChild(caja);
   }
   /* Pantalla de inicio: quién eres (arquetipo), la semilla y si usas DenaviLab. */
+  // Instrucciones generales, muy breves (pedido del dueño, 2026-12-06): se leen en el inicio y quedan fijas en el menú
+  // («Cómo se juega»). Sin jerga: lo que hace falta para la primera decisión.
+  function instrucciones() {
+    var caja = el('div', 'instrucciones');
+    caja.appendChild(el('h3', '', 'Cómo se juega'));
+    var ul = el('ul');
+    [
+      'Cada trimestre pasa algo: lees la escena y eliges una opción, o la dejas pasar.',
+      'Cada opción dice su probabilidad y qué sube o baja. Donde veas el dadito interviene el azar: un dado de cien decide, y si sacas ese número o menos, sale bien.',
+      'Cuidas ocho cosas: caja, trabajo, salud, motivación, vínculos, reputación, credibilidad y contactos. Si la caja, la salud, la motivación o el trabajo llegan a cero, se acaba.',
+      'En «Mi semana» repartes tus horas libres entre practicar, crear y descansar; en «Estado» ves tus números.',
+      'Son diez años: cuarenta trimestres para llegar a vivir de la música.'
+    ].forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    caja.appendChild(ul);
+    return caja;
+  }
   function pintarInicio(out) {
     var caja = el('div', 'inicio');
+    caja.appendChild(instrucciones());
     caja.appendChild(el('h2', '', 'Quién eres al empezar'));
     var arquetipos = D.arquetipos();
     var elegido = State.variables.arquetipo || arquetipos[0].id;
@@ -964,14 +1076,14 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       lab.appendChild(wiki('span', '', (arquetipos.length > 1 ? ' ' : '') + "''" + a.nombre + "''")); lab.appendChild(el('div', 'nota', a.descripcion));
       caja.appendChild(lab);
     });
-    var sem = el('p'); sem.appendChild(document.createTextNode('Una palabra para tu mundo (la misma palabra, el mismo mundo): '));
-    var input = el('input'); input.type = 'text'; input.value = State.variables.semillaTexto || 'denavi';
+    // El nombre del jugador hace de semilla del mundo (pedido del dueño, 2026-12-06: pedir el nombre en vez de «una
+    // palabra para tu mundo»; la casilla de DenaviLab salió de la pantalla de inicio).
+    var sem = el('p'); sem.appendChild(document.createTextNode('Tu nombre: '));
+    var input = el('input'); input.type = 'text'; input.value = State.variables.semillaTexto || ''; input.placeholder = 'escríbelo aquí';
+    input.setAttribute('autocomplete', 'off'); input.setAttribute('maxlength', '40');
     input.addEventListener('input', function () { State.variables.semillaTexto = input.value; });
     sem.appendChild(input); caja.appendChild(sem);
-    var dl = el('label', 'nota'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!State.variables.denavilab;
-    cb.addEventListener('change', function () { State.variables.denavilab = cb.checked; });
-    dl.appendChild(cb); dl.appendChild(document.createTextNode(' Uso DenaviLab (el taller de maquetas): podré agregar mis .denavi y el juego los tendrá en cuenta.'));
-    caja.appendChild(dl);
+    caja.appendChild(el('p', 'nota', 'Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
     var ir = el('p'); var btn = el('button', 'sc', 'Empezar una vida');
     btn.addEventListener('click', function () { setup.nueva(input.value, State.variables.arquetipo); Engine.play('Prólogo'); });
     ir.appendChild(btn);
@@ -980,10 +1092,11 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     out.appendChild(caja);
   }
   function pintarFin(out, v) {
+    encabezado(out, v);
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
-    caja.appendChild(el('p', 'nota', 'Mundo: ' + D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con la misma palabra y las mismas decisiones, la historia se repite igual.'));
+    caja.appendChild(el('p', 'nota', D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
     caja.appendChild(wiki('p', '', '[[Empezar otra vida|Inicio]]'));
     out.appendChild(caja);
   }

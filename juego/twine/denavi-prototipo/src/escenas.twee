@@ -47,6 +47,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_31]] ✓
 * [[escena_32]] ✓
 * [[escena_33]] ✓
+* [[escena_70]] ✓
 
 ''Relaciones''
 * [[escena_34]] ✓
@@ -91,6 +92,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_67]] ✓
 * [[escena_68]] ✓
 * [[escena_69]] ✓
+* [[escena_71]] ✓
 
 [[Inicio]]
 
@@ -258,6 +260,7 @@ Un tutorial en el notebook y tú imitando con el ukelele, medio compás atrás.
 título: Clase con alguien que sabe más
 imagen: arte/bocetos/vinetas/tanda2/escena_16.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_16--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_16--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_16--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_16--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_16--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_16--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_16--schair.gif
 notas: Boceto: Clase con alguien que sabe más: dos sprites, uno señala el bajo. Clase con alguien que sabe más: dos sprites, uno señala el bajo (nota).
 
 Alguien que sabe más te muestra dónde poner los dedos.
@@ -358,6 +361,7 @@ Un escenario chico y tres personas de público.
 título: Tocando para nadie, el barman mirando el celular
 imagen: arte/bocetos/vinetas/tanda2/escena_26.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_26--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_26--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_26--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_26--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_26--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_26--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_26--schair.gif
 notas: Boceto: Tocando para nadie, el barman mirando el celular. Tocando para nadie, el barman mirando el celular (nota chueca).
 
 Tocas para nadie; el barman mira el celular.
@@ -398,6 +402,7 @@ Miras la vitrina de la tienda de instrumentos. Solo miras.
 título: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes
 imagen: arte/bocetos/vinetas/tanda2/escena_30.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_30--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_30--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_30--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_30--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_30--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_30--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_30--schair.gif
 notas: Boceto: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes. Vendiendo un equipo: caja con el D1 y una mano que entrega billetes (moneda).
 
 Entregas el equipo en su caja y recibes los billetes.
@@ -438,6 +443,7 @@ Pagas el pasaje para ir al ensayo pensando en el almuerzo.
 título: Mostrándole una canción a alguien, los dos con un audífono cada uno
 imagen: arte/bocetos/vinetas/tanda2/escena_34.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_34--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_34--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_34--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_34--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_34--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_34--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_34--schair.gif
 notas: Boceto: Mostrándole una canción a alguien, los dos con un audífono cada uno. Mostrándole una canción a alguien, los dos con un audífono cada uno (corazón).
 
 Le muestras una canción a alguien, un audífono cada uno.
@@ -448,6 +454,7 @@ Le muestras una canción a alguien, un audífono cada uno.
 título: Alguien se aburre mientras él no suelta el MPK
 imagen: arte/bocetos/vinetas/tanda2/escena_35.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_35--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_35--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_35--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_35--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_35--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_35--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_35--schair.gif
 notas: Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
 
 Alguien se aburre mientras tú no sueltas el controlador.
@@ -458,6 +465,7 @@ Alguien se aburre mientras tú no sueltas el controlador.
 título: Ensayo con banda, uno llega tarde
 imagen: arte/bocetos/vinetas/tanda2/escena_36.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_36--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_36--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_36--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_36--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_36--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_36--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_36--schair.gif
 notas: Boceto: Ensayo con banda: tres sprites, uno llega tarde. Ensayo con banda: tres sprites, uno llega tarde (reloj).
 
 Ensayo con la banda; uno llega tarde.
@@ -538,6 +546,7 @@ En la tienda de vinilos, revisando una caja de discos con la cabeza ladeada.
 título: Pagando un disco y mirando la billetera
 imagen: arte/bocetos/vinetas/tanda2/escena_44.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_44--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_44--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_44--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_44--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_44--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_44--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_44--schair.gif
 notas: Boceto: Pagando un disco y mirando la billetera. Pagando un disco y mirando la billetera (moneda).
 
 Pagas un disco y miras la billetera.
@@ -588,6 +597,7 @@ La aguja baja sobre el disco y escuchas con los ojos cerrados.
 título: Alguien mayor le pasa una caja de cassettes
 imagen: arte/bocetos/vinetas/tanda2/escena_49.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_49--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_49--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_49--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_49--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_49--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_49--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_49--schair.gif
 notas: Boceto: Alguien mayor le pasa una caja de cassettes. Alguien mayor le pasa una caja de cassettes (corazón).
 
 Alguien mayor te pasa una caja de cassettes.
@@ -758,6 +768,7 @@ Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
 título: Jam en el garage con bajo y teclado
 imagen: arte/bocetos/vinetas/tanda3/escena_66.gif
 musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_66--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_66--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_66--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_66--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_66--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_66--schair.gif
 notas: 
 
 Jam en el garage: bajo, teclado y sampler, cada uno con su nota.
@@ -791,6 +802,27 @@ musica:
 notas: 
 
 Festival de noche: escenario mediano, luces de colores y público grande que baila.
+
+/* [[Escenas]] */
+
+:: escena_70 [escena plata-y-horas]
+título: Almuerzo en el trabajo, un audífono cada uno
+imagen: arte/bocetos/vinetas/tanda3/escena_70.gif
+musica: 
+variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_70--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_70--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_70--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_70--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_70--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_70--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_70--schair.gif
+notas: Escena pedida el 2026-12-06 para «mostrar_tema» (la colega del retrato, en la oficina y no en la pieza).
+
+Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.
+
+/* [[Escenas]] */
+
+:: escena_71 [escena tocar-en-vivo-publico-y-lugares]
+título: En un bote en la bahía, tocando el sampler
+imagen: arte/bocetos/vinetas/tanda3/escena_71.gif
+musica: 
+notas: 
+
+Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.
 
 /* [[Escenas]] */
 

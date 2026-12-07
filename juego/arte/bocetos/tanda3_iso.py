@@ -8,7 +8,8 @@ import json
 import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
-from tanda2_iso import yo, otro, cabeza
+from bahia import bahia, bote, bote_frente
+from tanda2_iso import yo, otro, cabeza, al_escritorio, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
 GRUPO = 'Tocar en vivo: público y lugares'
@@ -292,6 +293,31 @@ def e69(f):  # festival de noche: escenario mediano, luces y público grande
     ex, ey = cabeza(X, Y); exclamacion(d, ex + 2, ey + q['fl']); return im
 
 
+def e70(f):  # almuerzo en el trabajo: tú en tu escritorio de la oficina, una colega al lado, un audífono cada uno
+    q = cuadro3(f); im, d = oficina(f)
+    d, X, Y, s = al_escritorio(im, q, 4, 10, yo(q), w=14, equipos=[('notebook', 4, 1), ('taza', 11, 2)], mat=GRIS)
+    X2, Y2 = poner(im, otro('amiga', q), 21, 13, dz=0); d = ImageDraw.Draw(im)   # de pie al lado del escritorio, no delante
+    # el cable del audífono compartido, de una cabeza a la otra, y el teléfono en la mano de la colega
+    cables(d, [(X + 5, Y - 24), (X + 10, Y - 14), (X2 - 6, Y2 - 24)], P['plata'])
+    for xx, yy in ((X + 6, Y - 25), (X2 - 7, Y2 - 25)): d.rectangle([xx - 1, yy, xx + 1, yy + 2], fill=LINEA)
+    d.rectangle([X2 + 6, Y2 - 11, X2 + 8, Y2 - 7], fill=P['pantalla'], outline=LINEA)
+    ex, ey = cabeza(X2, Y2); nota(d, ex + 2, ey - 4 + q['fl'], P['teal']); return im
+
+
+def e71(f):  # en un bote de remos en la bahía, al atardecer, sentado con el sampler sobre las rodillas (pedido del dueño)
+    q = cuadro3(f); im, d = bahia(f, sombra_en=None)                        # la orilla de la portada abajo, el bote en el agua
+    BX, BY = 24, 72 + (0, 1, 1, 0)[f]                                       # el bote se mece un píxel
+    bote(d, BX, BY, f)
+    sp = pose_sentado(gorra(yo(q)))
+    X, Y = BX + 7, BY + 17                                                  # sentado en la banca de popa, los pies al fondo del bote
+    im.alpha_composite(sp, (X - sp.width // 2, Y - sp.height)); d = ImageDraw.Draw(im)
+    d.rectangle([X - 4, Y - 7, X + 4, Y - 5], fill=P['crema'], outline=LINEA)               # el EP-133 sobre las rodillas
+    d.point([(X - 2, Y - 6), (X, Y - 6), (X + 2, Y - 6)], fill=P['coral'])
+    bote_frente(d, BX, BY, f)
+    ex, ey = cabeza(X, Y); nota(d, ex + 4, ey - 2 + q['fl']); nota(d, ex + 11, ey + 4 - q['fl'], P['coral'])
+    viento(d, X + 30, Y - 50, f, n=2); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -309,6 +335,8 @@ ESCENAS = {
     'escena_67': (e67, 'Fonda: la gente pasa y una sola baila', 'En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.'),
     'escena_68': (e68, 'En el terminal del ferry con viento', 'En una banca del terminal del ferry, con viento y dos personas que esperan.'),
     'escena_69': (e69, 'Festival de noche con luces y público grande', 'Festival de noche: escenario mediano, luces de colores y público grande que baila.'),
+    'escena_71': (e71, 'En un bote en la bahía, tocando el sampler', 'Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.'),
+    'escena_70': (e70, 'Almuerzo en el trabajo, un audífono cada uno', 'Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.'),
 }
 
 
@@ -316,9 +344,17 @@ def main():
     cols = 4
     filas = (len(ESCENAS) + cols - 1) // cols
     hoja = Image.new('RGB', (cols * (N * ESCALA // 2 + 8), filas * (N * ESCALA // 2 + 8)), FONDO)
+    variantes = {}
     for i, (nombre, (fn, titulo, texto)) in enumerate(ESCENAS.items()):
         frames = [fn(f) for f in range(4)]
         guardar(nombre, frames, SALIDA)
+        if nombre in VARIANTES:  # el acompañante según el retrato de quien habla (ver tanda2_iso.VARIANTES)
+            variantes[nombre] = {}
+            for quien in PERSONAJES_CON_SPRITE:
+                ACOMPANANTE['rol'], ACOMPANANTE['quien'] = VARIANTES[nombre], quien
+                guardar(f'{nombre}--{quien}', [fn(f) for f in range(4)], SALIDA)
+                variantes[nombre][quien] = f'arte/bocetos/vinetas/tanda3/{nombre}--{quien}.gif'
+            ACOMPANANTE['rol'] = ACOMPANANTE['quien'] = None
         chica = frames[0].resize((N * ESCALA // 2, N * ESCALA // 2), Image.NEAREST).convert('RGB')
         hoja.paste(chica, ((i % cols) * (N * ESCALA // 2 + 8), (i // cols) * (N * ESCALA // 2 + 8)))
     hoja.save(AQUI / 'vinetas' / 'tanda3-hoja.png')
@@ -333,6 +369,7 @@ def main():
                      'imagen': None, 'musica': None, 'notas': ''}
                 datos['escenas'].append(e)
             e['imagen'] = f'arte/bocetos/vinetas/tanda3/{nombre}.gif'
+            if nombre in variantes: e['variantes'] = variantes[nombre]
         datos['escenas'].sort(key=lambda e: e['numero'])
         ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + '\n')
     print('listo', len(ESCENAS), 'escenas en', SALIDA)

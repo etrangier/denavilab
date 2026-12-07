@@ -678,7 +678,8 @@ def cables(d, puntos, color=None):
 def recolorear(sp, pelo, ropa, pantalon):
     s = sp.copy()
     px = s.load()
-    mapa = {**dict(zip(PELO, pelo)), **dict(zip(ROPA, ropa)), **dict(zip(PANTALON, pantalon))}
+    mapa = {**dict(zip(PELO, pelo)), **dict(zip(ROPA, ropa)), **dict(zip(PANTALON, pantalon)),
+            (176, 64, 68): ropa[0], (126, 42, 50): ropa[0]}   # la polera roja del protagonista: en los demás, el tono oscuro de su ropa
     for yy in range(s.height):
         for xx in range(s.width):
             r, g, b, a = px[xx, yy]
@@ -733,6 +734,22 @@ def gorro(sp, color=(60, 60, 72)):
     d = ImageDraw.Draw(s)
     d.rectangle([8, 0, 23, 4], fill=color)
     d.line([(8, 5), (23, 5)], fill=LINEA)
+    return s
+
+
+def gorra(sp, color=(58, 84, 110), visera=None):
+    """Una gorra con visera sobre el pelo (pedido del dueño): la copa tapa la parte alta de la cabeza en dos tonos,
+    con botón arriba, y la visera sale hacia donde mira la cara (la derecha). El flequillo sigue asomando debajo."""
+    s = sp.copy(); d = ImageDraw.Draw(s); px = s.load()
+    osc = tuple(max(0, c - 26) for c in color); visera = visera or osc
+    for y in range(0, 6):                                                   # la copa: solo donde ya había pelo
+        for x in range(32):
+            if px[x, y][3]:
+                px[x, y] = (*(color if y < 3 else osc), 255)
+    d.line([(9, 6), (22, 6)], fill=LINEA)                                   # el borde de la copa
+    d.rectangle([15, 0, 16, 0], fill=osc)                                   # el botón
+    d.rectangle([17, 6, 26, 7], fill=visera, outline=LINEA)                 # la visera, hacia la derecha
+    d.line([(18, 6), (25, 6)], fill=color)
     return s
 
 
@@ -959,10 +976,15 @@ def bajo(d, X, Y):
         d.point((px, py), fill=LINEA)
         d.point((px, py + 1), fill=(235, 225, 205) if k % 3 else (120, 100, 80))
         d.point((px, py + 2), fill=LINEA)
+    # El cuerpo negro con borde claro y un brillo, más grande que antes, para que se note contra el piso oscuro
+    # (pedido del dueño, 2026-12-06).
     cx, cy = X + largo + 3, Y + largo // 2 + 2
-    d.ellipse([cx - 4, cy - 3, cx + 4, cy + 4], fill=(24, 24, 32), outline=P['gris'])
-    d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=P['gris'])
-    d.rectangle([X - 4, Y - 2, X - 1, Y + 2], fill=(24, 24, 32), outline=P['gris'])
+    d.ellipse([cx - 6, cy - 4, cx + 6, cy + 6], fill=(24, 24, 32), outline=(150, 150, 164))
+    d.line([(cx - 3, cy - 3), (cx + 1, cy - 3)], fill=(90, 90, 104))          # brillo del barniz
+    d.rectangle([cx - 2, cy - 1, cx + 2, cy], fill=P['gris'])                 # pastilla
+    d.rectangle([cx - 2, cy + 2, cx + 2, cy + 2], fill=P['gris_osc'])         # pastilla del puente
+    d.point((cx + 4, cy + 3), fill=P['plata'])                                # perilla
+    d.rectangle([X - 4, Y - 2, X - 1, Y + 2], fill=(24, 24, 32), outline=(150, 150, 164))  # clavijero
     mano(d, X + 6, Y + 3)
     mano(d, cx - 2, cy - 2)
 

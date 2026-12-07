@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
+from bahia import bahia, sombra_larga
 
 SALIDA = AQUI / 'vinetas' / 'tanda2'
 PREVIS = AQUI.parent / 'previsualizacion' / 'img'
@@ -19,7 +20,18 @@ def yo(q, *mods):
     return sp
 
 
+# Variantes por acompañante (pedido del dueño, 2026-12-06: el sprite de la escena debe ser el mismo del retrato del
+# cuadro de diálogo). En las escenas de VARIANTES el acompañante genérico (rol) se reemplaza por el personaje con
+# sprite propio que diga ACOMPANANTE, y la escena se guarda además como escena_NN--<personaje>.gif.
+VARIANTES = {'escena_16': 'musico', 'escena_26': 'barman', 'escena_30': 'amiga', 'escena_34': 'amiga', 'escena_35': 'amiga',
+             'escena_36': 'amiga', 'escena_44': 'mayor', 'escena_49': 'mayor', 'escena_66': 'musico', 'escena_70': 'amiga'}
+PERSONAJES_CON_SPRITE = ['pelirroja', 'morena', 'rizada', 'rubia', 'molly', 'alejandra', 'schair']
+ACOMPANANTE = {'rol': None, 'quien': None}
+
+
 def otro(quien, q=None, *mods):
+    if ACOMPANANTE['quien'] and quien == ACOMPANANTE['rol']:
+        quien = ACOMPANANTE['quien']
     sp = persona(quien, bool(q and q['cerrado']))
     if q: sp = respira(sp, q['bob'])
     for m in mods:
@@ -50,6 +62,13 @@ def al_escritorio(im, q, x, y, sp=None, w=12, h=6, alt=11, equipos=(), mat=MADER
     return d, X, Y, salidas
 
 
+def mesa_vacia(d, x=1, y=8):
+    """El escritorio de la pieza sin equipos, en su lugar de siempre: el escritorio nunca desaparece de la pieza (pedido del
+    dueño, 2026-12-06); a veces con el setup encima, a veces vacío."""
+    silla(d, x + 4, y - 3, mirando='atras')
+    escritorio(d, x, y, 12, 6, 11)
+
+
 def cabeza(X, Y):
     """Punto base para un emote: arriba a la derecha de la cabeza de un sprite con los pies en (X, Y)."""
     return X + 10, Y - 42
@@ -72,7 +91,7 @@ def e02(f):
 
 
 def e03(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); amplificador(d, 2, 10)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); mesa_vacia(d); amplificador(d, 2, 17)
     X, Y = poner(im, yo(q, audifonos), 14, 16, dz=0); d = ImageDraw.Draw(im)
     bajo(d, X - 18, Y - 16)
     if f % 2: d.rectangle([X + 2, Y - 1, X + 4, Y], fill=P['coral_osc'])  # el pie marcando
@@ -80,7 +99,7 @@ def e03(f):
 
 
 def e04(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17); mesa_vacia(d)
     X, Y = poner(im, yo(q), LADO - 7, 14, dz=8); d = ImageDraw.Draw(im)
     ukelele(d, X - 6, Y - 20); equipo(d, LADO - 5, 10, 8, 'libreta')
     ex, ey = cabeza(X, Y); nota(d, ex, ey - 8 + q['fl']); return im
@@ -143,7 +162,7 @@ def e11(f):
 
 
 def e12(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); mesa_vacia(d)
     X, Y = poner(im, yo(q), 12, 18, dz=0); d = ImageDraw.Draw(im)
     d.rectangle([X + 8, Y - 20, X + 10, Y - 18], fill=P['piel'])
     for k in range((f % 4) + 1): d.point((X + 8 + k - 1, Y - 21), fill=P['piel'])  # dedos que cuentan
@@ -202,7 +221,7 @@ def e18(f):
 
 
 def e19(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17); mesa_vacia(d, 1, 1)
     prisma(d, 0, 14, 14, 1, 7, 9, CREMA)  # la almohada contra el muro, a la altura de la boca
     X, Y = poner(im, pose_cantando(yo(q), f), 5, 14, dz=0); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); gota(d, ex + 12, ey + 10 - q['fl']); return im
@@ -258,8 +277,10 @@ def e25(f):
     parlante(d, 2, 10, 14); parlante(d, 13, 2, 12); microfono(d, 9, 9, 30)
     X, Y = poner(im, yo(q), 8, 8, dz=6); d = ImageDraw.Draw(im)
     equipo(d, 6, 6, 6, 'ep133')
-    for k, (quien, x, y) in enumerate((('publico', 20, 14), ('publico2', 24, 20), ('publico3', 18, 22))):
-        poner(im, otro(quien, q if k == 1 else None), x, y, dz=0)
+    # El público un poco más lejos de la tarima, para que se vea al protagonista tocar sobre la mesita (pedido del dueño).
+    # El público de espaldas al que mira, o sea mirando al escenario (pedido del dueño).
+    for k, (quien, x, y) in enumerate((('publico', 23, 17), ('publico2', 27, 23), ('publico3', 21, 26))):
+        poner(im, pose_de_espaldas(otro(quien, q if k == 1 else None)), x, y, dz=0)
     d = ImageDraw.Draw(im); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey - 6 + q['fl']); return im
 
 
@@ -309,8 +330,8 @@ def e29(f):
 
 
 def e30(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1)
-    equipo(d, 8, 14, 0, 'caja'); equipo(d, 9, 15, 5, 'd1')
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); mesa_vacia(d)
+    equipo(d, 9, 17, 0, 'caja'); equipo(d, 10, 18, 5, 'd1')
     X, Y = poner(im, yo(q), 6, 22, dz=0); d = ImageDraw.Draw(im)
     X2, Y2 = poner(im, otro('amiga', q), 18, 20, dz=0); d = ImageDraw.Draw(im)
     bx = X2 - 10 - (f % 2); d.rectangle([bx, Y2 - 18, bx + 5, Y2 - 16], fill=P['verde'], outline=LINEA)  # billetes
@@ -318,10 +339,10 @@ def e30(f):
 
 
 def e31(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); mesa_vacia(d)
     X, Y = poner(im, yo(q), 12, 18, dz=0); d = ImageDraw.Draw(im)
     bajo(d, X - 18, Y - 16)
-    d.line([(X - 6, Y - 20), (X - 10, Y - 26)], fill=P['crema']); d.line([(X - 2, Y - 18), (X - 4, Y - 25)], fill=P['crema'])  # cuerdas sueltas
+    d.line([(X - 20, Y - 15), (X - 24, Y - 10)], fill=P['crema']); d.line([(X - 21, Y - 17), (X - 26, Y - 14)], fill=P['crema'])  # cuerdas sueltas, colgando del clavijero hacia afuera (no sobre la cara)
     equipo(d, 16, 20, 0, 'billetera')
     ex, ey = cabeza(X, Y); gota(d, ex, ey + 4 + q['fl']); moneda(d, ex + 8, ey - 2 - q['fl'], tachada=True); return im
 
@@ -347,12 +368,14 @@ def e33(f):
 
 # ---------- Relaciones ----------
 def e34(f):
+    # Mostrar el tema a alguien en la pieza: tú al escritorio con el EP-133 y un parlante, la visita sentada en el borde
+    # de la cama escuchando (pedido del dueño, 2026-12-06: nadie de pie sobre la cama; la visita según el retrato;
+    # después prefirió la visita de pie en el piso, junto a la cama, porque sentada no se leía bien).
     q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 12, 1, 11, 17)
-    X, Y = poner(im, yo(q), LADO - 9, 13, dz=8); d = ImageDraw.Draw(im)
-    X2, Y2 = poner(im, otro('amiga', q), LADO - 5, 17, dz=8); d = ImageDraw.Draw(im)
-    cables(d, [(X + 6, Y - 24), (X + 9, Y - 20), (X2 - 6, Y2 - 24)], P['plata'])
-    for xx, yy in ((X + 7, Y - 24), (X2 - 7, Y2 - 24)): d.rectangle([xx - 1, yy, xx + 1, yy + 2], fill=LINEA)
-    ex, ey = cabeza(X2, Y2); corazon(d, ex + 2, ey - 6 + q['fl']); return im
+    d, X, Y, _ = al_escritorio(im, q, 1, 8, equipos=[('d1', 4, 1), ('notebook', 8, 1)])
+    X2, Y2 = poner(im, otro('amiga', q), LADO - 15, 21, dz=0); d = ImageDraw.Draw(im)
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl'], P['coral'])
+    ex2, ey2 = cabeza(X2, Y2); corazon(d, ex2 + 2, ey2 - 6 + q['fl']); return im
 
 
 def e35(f):
@@ -380,23 +403,51 @@ def e37(f):
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); nube(d, cx - 10, cy - 24 - q['fl'], P['crema_osc']); return im
 
 
+def copa(d, X, Y):
+    """Una copa en la mano: pie, tallo y cuerpo claro con el vino adentro. (X, Y) es la base del pie."""
+    d.line([(X - 1, Y), (X + 1, Y)], fill=P['plata'])
+    d.point((X, Y - 1), fill=P['plata'])
+    d.rectangle([X - 1, Y - 4, X + 1, Y - 2], fill=P['crema'], outline=None)
+    d.rectangle([X - 1, Y - 3, X + 1, Y - 2], fill=(150, 50, 70))
+
+
+def picoteo(d, x, y):
+    """Mesita baja con cosas para picar: platos, un bol y una botella."""
+    escritorio(d, x, y, 5, 4, 8)
+    X, Y = iso(x + 1, y + 1); Y -= 8
+    d.ellipse([X - 1, Y - 1, X + 4, Y + 1], fill=P['crema'], outline=P['gris'])          # plato
+    d.ellipse([X + 6, Y - 1, X + 10, Y + 2], fill=(190, 120, 60), outline=LINEA)        # bol con papas
+    d.point((X + 7, Y - 1), fill=P['amarillo']); d.point((X + 9, Y), fill=P['amarillo'])
+    d.ellipse([X + 1, Y + 3, X + 5, Y + 5], fill=P['verde'], outline=P['gris'])          # plato con aceitunas
+    d.rectangle([X + 11, Y - 5, X + 12, Y + 1], fill=(40, 90, 60), outline=LINEA)       # botella
+    d.point((X + 11, Y - 6), fill=LINEA)
+
+
 def e38(f):
+    # Carrete en casa de un amigo (pedido del dueño, 2026-12-06): el protagonista poniendo música en una mesita con la
+    # tornamesa, los demás con una copa en la mano, y una mesita baja con picoteo.
     q = cuadro(f); q['f'] = f; im, d = bar(f); meson(d, 2, 2, 12, 4, 12)
-    gente = (('yo', 12, 14), ('amiga', 18, 10), ('musico', 20, 18), ('publico2', 12, 22))
+    d, X0, Y0, _ = al_escritorio(im, q, 20, 7, w=7, h=6, alt=10, equipos=[('tornamesa', 0, 0)])
+    picoteo(d, 12, 22)   # la mesita del picoteo al centro, y la gente alrededor
+    gente = (('amiga', 7, 18), ('musico', 22, 18), ('publico2', 23, 27))
     for k, (quien, x, y) in enumerate(gente):
-        sp = yo(q) if quien == 'yo' else otro(quien, q if k % 2 else None)
-        poner(im, sp, x, y, dz=0)
+        sp = otro(quien, q if k % 2 else None)
+        X, Y = poner(im, sp, x, y, dz=0); d = ImageDraw.Draw(im)
+        copa(d, X + 7, Y - 8)
     d = ImageDraw.Draw(im)
+    ex, ey = cabeza(X0, Y0)
     for k, c in enumerate((P['teal'], P['coral'], P['verde'], P['amarillo'], P['rojo'])):
-        X, Y = iso(10 + k * 3, 10 + (k % 2) * 6); nota(d, X - 2, Y - 48 + ((k + f) % 3) * 2, c)
+        nota(d, ex - 14 + k * 7, ey - 6 + ((k + f) % 3) * 3, c)
     return im
 
 
 # ---------- Salud y descanso ----------
-def e39(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, mar=True)
-    X, Y = poner(im, yo(q), 10 + f, 16 - (f // 2), dz=0); d = ImageDraw.Draw(im)
-    viento(d, X - 30, Y - 30, f); viento(d, X + 14, Y - 20, f + 1); return im
+def e39(f):  # caminando por la orilla de la bahía (la de la portada), sin audífonos, pensando
+    q = cuadro(f); q['f'] = f
+    ix, iy = 21 + (f % 2), 31 - f
+    im, d = bahia(f, sombra_en=(ix, iy))
+    X, Y = poner(im, gorra(yo(q)), ix, iy, dz=0); d = ImageDraw.Draw(im)
+    viento(d, X - 30, Y - 30, f); viento(d, X + 14, Y - 24, f + 1); return im
 
 
 def e40(f):
@@ -461,11 +512,13 @@ def e45(f):
     viento(d, X - 34, Y - 34, f); viento(d, X + 14, Y - 40, f + 2); return im
 
 
-def e46(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, mar=True)
-    X, Y = poner(im, yo(q, audifonos), 14, 14, dz=0); d = ImageDraw.Draw(im)
-    d.rectangle([X + 8, Y - 22, X + 9, Y - 16], fill=LINEA); d.point((X + 8, Y - 23), fill=P['rojo'])
-    viento(d, X - 30, Y - 28, f); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+def e46(f):  # en la orilla con audífonos, el grabador en alto contra el viento
+    q = cuadro(f); q['f'] = f
+    ix, iy = 23, 26
+    im, d = bahia(f, sombra_en=(ix, iy))
+    X, Y = poner(im, yo(q, gorra, audifonos), ix, iy, dz=0); d = ImageDraw.Draw(im)
+    d.rectangle([X + 8, Y - 36, X + 9, Y - 28], fill=LINEA); d.point((X + 8, Y - 37), fill=P['rojo'])  # grabador en alto
+    viento(d, X - 34, Y - 34, f); viento(d, X + 14, Y - 40, f + 2); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
 
 
 def e47(f):
@@ -483,7 +536,7 @@ def e48(f):
 
 
 def e49(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); mesa_vacia(d)
     X2, Y2 = poner(im, otro('mayor', q), 8, 16, dz=0); d = ImageDraw.Draw(im)
     equipo(d, 10, 17, 14, 'cassettes')
     X, Y = poner(im, yo(q), 18, 20, dz=0); d = ImageDraw.Draw(im)
@@ -506,7 +559,7 @@ def e51(f):
 
 
 def e52(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(noche=True, f=f, lluvia=True); cama(d, LADO - 10, 1)
+    q = cuadro(f); q['f'] = f; im, d = pieza(noche=True, f=f, lluvia=True); cama(d, LADO - 10, 1); mesa_vacia(d)
     microfono(d, 16, 2, 22)
     X, Y = poner(im, yo(q, audifonos), 14, 14, dz=0); d = ImageDraw.Draw(im)
     cables(d, [(X + 2, Y - 20), (X + 8, Y - 10), (X + 14, Y - 30)])
@@ -547,9 +600,17 @@ ESCENAS = {f'escena_{n:02d}': fn for n, fn in enumerate(
 
 def main():
     hoja = Image.new('RGB', (6 * (N * ESCALA // 2 + 8), 9 * (N * ESCALA // 2 + 8)), FONDO)
+    variantes = {}
     for i, (nombre, fn) in enumerate(ESCENAS.items()):
         frames = [fn(f) for f in range(4)]
         guardar(nombre, frames, SALIDA)
+        if nombre in VARIANTES:
+            variantes[nombre] = {}
+            for quien in PERSONAJES_CON_SPRITE:
+                ACOMPANANTE['rol'], ACOMPANANTE['quien'] = VARIANTES[nombre], quien
+                guardar(f'{nombre}--{quien}', [fn(f) for f in range(4)], SALIDA)
+                variantes[nombre][quien] = f'arte/bocetos/vinetas/tanda2/{nombre}--{quien}.gif'
+            ACOMPANANTE['rol'] = ACOMPANANTE['quien'] = None
         chica = frames[0].resize((N * ESCALA // 2, N * ESCALA // 2), Image.NEAREST).convert('RGB')
         hoja.paste(chica, ((i % 6) * (N * ESCALA // 2 + 8), (i // 6) * (N * ESCALA // 2 + 8)))
     hoja.save(AQUI / 'vinetas' / 'tanda2-hoja.png')
@@ -561,6 +622,7 @@ def main():
         for e in datos['escenas']:
             if e['id'] in ESCENAS:
                 e['imagen'] = f"arte/bocetos/vinetas/tanda2/{e['id']}.gif"
+                if e['id'] in variantes: e['variantes'] = variantes[e['id']]
         ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + '\n')
         print('escenas.json actualizado')
     print('listo', len(ESCENAS), 'escenas en', SALIDA)

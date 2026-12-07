@@ -28,7 +28,7 @@ RETRATOS = {
 }
 
 
-def adaptar(im, umbral_linea=0.5):
+def adaptar(im, umbral_linea=0.45):
     """Cada píxel de salida resume un bloque 3x3 de la fuente: línea (LINEA) si al menos la mitad del bloque es oscuro,
     si no el color más común del bloque (colores planos, sin el ruido que dejaba el LANCZOS + cuantización). Después se
     quitan los píxeles de color sin ningún vecino igual y las líneas sueltas, y se dibuja el contorno de la silueta.
@@ -58,8 +58,9 @@ def adaptar(im, umbral_linea=0.5):
             if oscuros / len(opacos) >= umbral_linea:
                 px[x, y] = (*LINEA, 255); es_linea[y][x] = True
             else:
-                claros = [c for c in opacos if sum(c) >= 150] or opacos
-                px[x, y] = (*Counter(claros).most_common(1)[0][0], 255)
+                # el color más común del bloque, sin preferir los claros: así la piel y las sombras quedan como en el
+                # dibujo del dueño (antes salían demasiado claras, 2026-12-06)
+                px[x, y] = (*Counter(opacos).most_common(1)[0][0], 255)
 
     def vecinos(x, y, diag=False):
         pasos = [(1, 0), (-1, 0), (0, 1), (0, -1)] + ([(1, 1), (-1, -1), (1, -1), (-1, 1)] if diag else [])
@@ -77,6 +78,19 @@ def adaptar(im, umbral_linea=0.5):
                     cambios.append((x, y, Counter(vec).most_common(1)[0][0]))
         for x, y, c in cambios:
             px[x, y] = (*c, 255)
+    # una pasada de mayoría: cada píxel de color toma el color más común de su vecindad 3x3 (sin contar líneas), para
+    # que las áreas queden planas y no moteadas (el dueño las veía borrosas, 2026-12-06)
+    cambios = []
+    for y in range(LADO):
+        for x in range(LADO):
+            if px[x, y][3] == 0 or es_linea[y][x]:
+                continue
+            vec = [px[X, Y][:3] for X, Y in vecinos(x, y, diag=True) + [(x, y)] if px[X, Y][3] and not es_linea[Y][X]]
+            c, n = Counter(vec).most_common(1)[0]
+            if n >= 5 and c != px[x, y][:3]:
+                cambios.append((x, y, c))
+    for x, y, c in cambios:
+        px[x, y] = (*c, 255)
     # línea suelta (sin otra línea alrededor) -> color vecino
     for y in range(LADO):
         for x in range(LADO):
@@ -100,8 +114,9 @@ def main():
     for i, (nombre, (archivo, caja)) in enumerate(RETRATOS.items()):
         im = Image.open(FUENTE / archivo).crop(caja)
         r = adaptar(im)
-        r.save(SALIDA / f'{nombre}.png')
         g = r.resize((LADO * 4, LADO * 4), Image.NEAREST)
+        g.save(SALIDA / f'{nombre}.png')   # a 4x (192 px): el navegador lo muestra a 96 px sin tener que agrandarlo, y queda nítido en pantallas Retina
+        r.save(SALIDA / f'{nombre}-48.png')  # el original de 48 px, por si hace falta
         hoja.paste(g, (i * (LADO * 4 + 8) + 4, 4), g)
     hoja.save(SALIDA / 'hoja.png')
     print('listo', ', '.join(RETRATOS))
