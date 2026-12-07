@@ -308,6 +308,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .inicio label.arquetipo { display: block; padding: .7em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .inicio label.arquetipo:first-of-type { border-top: 1px solid var(--borde); }
 .inicio input[type=text] { width: 9em; }
+.instrucciones h3 { margin-top: 0; }
+.instrucciones ul { margin: 0 0 1.2em; padding-left: 1.2em; color: var(--suave); }
+.instrucciones li { margin: .3em 0; }
+.inicio .instrucciones { margin-bottom: 1.6em; }
 .fin h2 { color: var(--ambar); }</style><script role="script" id="twine-user-script" type="text/twine-javascript">"use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -35107,6 +35111,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     maquetas: ['....##...', '....#.#..', '....#..#.', '....#....', '....#....', '..###....', '.####....', '.####....', '..##.....'],
     partida:  ['########.', '#.####.##', '#.####..#', '#.......#', '#.......#', '#.#####.#', '#.#...#.#', '#.#...#.#', '#########'],
     creditos: ['..#####..', '.#.....#.', '#..###..#', '#....#..#', '#...#...#', '#...#...#', '.#.....#.', '..#####..', '....#....'],
+    reglas:   ['#########', '#.......#', '#.##....#', '#.##....#', '#...##..#', '#...##..#', '#.....###', '#.....###', '#########'],
     // Recursos (los ocho de config/reglas.json), para el resultado, el HUD y las opciones.
     caja:         ['.........', '..#####..', '.#.....#.', '#..###..#', '#.#.#.#.#', '#..###..#', '.#.....#.', '..#####..', '.........'],
     trabajo:      ['...###...', '...#.#...', '#########', '#.......#', '#...#...#', '#.......#', '#.......#', '#########', '.........'],
@@ -35151,6 +35156,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         d.appendChild(fila);
       });
     }, 'partida');
+    item('Cómo se juega', function () { dialogo('Cómo se juega', function (d) { d.appendChild(instrucciones()); d.querySelector('h3').remove(); }); }, 'reglas');
     item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
     out.appendChild(m);
   }
@@ -35457,8 +35463,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     out.appendChild(caja);
   }
   /* Pantalla de inicio: quién eres (arquetipo), la semilla y si usas DenaviLab. */
+  // Instrucciones generales, muy breves (pedido del dueño, 2026-12-06): se leen en el inicio y quedan fijas en el menú
+  // («Cómo se juega»). Sin jerga: lo que hace falta para la primera decisión.
+  function instrucciones() {
+    var caja = el('div', 'instrucciones');
+    caja.appendChild(el('h3', '', 'Cómo se juega'));
+    var ul = el('ul');
+    [
+      'Cada trimestre pasa algo: lees la escena y eliges una opción, o la dejas pasar.',
+      'Cada opción dice su probabilidad y qué sube o baja. Un dado de cien decide: si sacas ese número o menos, sale bien.',
+      'Cuidas ocho cosas: caja, trabajo, salud, motivación, vínculos, reputación, credibilidad y contactos. Si la caja, la salud, la motivación o el trabajo llegan a cero, se acaba.',
+      'En «Mi semana» repartes tus horas libres entre practicar, crear y descansar; en «Estado» ves tus números.',
+      'Son diez años: cuarenta trimestres para llegar a vivir de la música.'
+    ].forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    caja.appendChild(ul);
+    return caja;
+  }
   function pintarInicio(out) {
     var caja = el('div', 'inicio');
+    caja.appendChild(instrucciones());
     caja.appendChild(el('h2', '', 'Quién eres al empezar'));
     var arquetipos = D.arquetipos();
     var elegido = State.variables.arquetipo || arquetipos[0].id;
