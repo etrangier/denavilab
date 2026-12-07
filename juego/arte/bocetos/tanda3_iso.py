@@ -394,11 +394,27 @@ def e72(f):  # caminando por el pueblo con audífonos; el fondo pasa lento mient
     for x in range(-8, N + 8, 8):
         d.line([(x - f, 86), (x - f + 3, 86)], fill=(190, 180, 120))
     d.rectangle([0, 92, N, N], fill=(48, 74, 56))                           # el pasto de este lado
-    OYV = 86                                                                # la vereda isométrica, fija, bajo la calle
-    piso(d, a=P['vereda'], b=P['vereda_b'], baldosa=5, oy=OYV)
+    # el camino (pedido del dueño): una huella de tierra que cruza de lado a lado con los bordes ondulados, el borde de
+    # adelante en sombra, piedritas y pasto que entra; las piedritas corren con el fondo, así el suelo también avanza
+    TIERRA, TIERRA_OSC, TIERRA_CLARA = (128, 108, 84), (96, 80, 62), (156, 136, 108)
+    import math
+    arriba = [(x, 104 + round(3 * math.sin(x / 13.0))) for x in range(0, N + 1, 4)]             # borde de atrás, ondulado
+    abajo = [(x, 127 + round(2 * math.sin(x / 9.0 + 2))) for x in range(N, -1, -4)]             # borde de adelante
+    arriba[-1] = (N, arriba[-1][1]); abajo[0] = (N, abajo[0][1])
+    d.polygon(arriba + abajo, fill=TIERRA)
+    d.polygon([(x, y + 2) for (x, y) in abajo] + [(x, y - 1) for (x, y) in reversed(abajo)], fill=TIERRA_OSC)   # el borde de adelante
+    d.line(arriba, fill=TIERRA_CLARA)
+    for k in range(40):                                                     # piedritas y manchas, con periodo 8 para que la vuelta no salte
+        x = (k * 8 + (k * 5) % 8 - f) % N; y = 107 + (k * 7) % 17
+        d.point((x, y), fill=TIERRA_CLARA if k % 3 else TIERRA_OSC)
+        if k % 4 == 0: d.point((x + 1, y), fill=TIERRA_OSC)
+    for x in range(3, N, 8):                                                # matas de pasto que entran al camino
+        d.point([(x - f % 8, 105), (x - f % 8 + 1, 104)], fill=(62, 96, 66)); d.point((x - f % 8 + 5, 125), fill=(62, 96, 66))
     paso = f // 2
     sp = pose_caminando(gorra(audifonos(yo(q))), paso)
-    X, Y = poner(im, sp, 15, 15, dz=(0, 1, 0, 1)[paso], dx=(-1, 0, 1, 0)[paso], oy=OYV); d = ImageDraw.Draw(im)
+    X, Y = 80 + (-1, 0, 1, 0)[paso], 122 - (0, 1, 0, 1)[paso]
+    sombra = ImageDraw.Draw(im); sombra.ellipse([X - 6, Y - 2, X + 6, Y + 1], fill=TIERRA_OSC)
+    im.alpha_composite(sp, (X - sp.width // 2, Y - sp.height)); d = ImageDraw.Draw(im)
     ex, ey = cabeza(X, Y)
     nota(d, ex + 4, ey - 4 + q['fl']); 
     if f % 8 >= 4: nota(d, ex + 11, ey + 2 - q['fl'], P['coral'])
