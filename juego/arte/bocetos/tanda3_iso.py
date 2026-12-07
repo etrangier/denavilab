@@ -786,6 +786,15 @@ def e87(f):  # el sampler nuevo recién sacado de la caja: sentado en la alfombr
     ex, ey = cabeza(X, Y); pregunta(d, ex, ey + q['fl']); exclamacion(d, ex + 8, ey - 6 - q['fl']); return im
 
 
+def e88(f):  # el SX de segunda mano: sentado en la alfombra, el equipo plateado al frente, la tarjeta del dueño anterior y el celular con el manual
+    q = cuadro3(f); im, d = pieza(f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    sp = pose_sentado(yo(q))
+    X, Y = poner(im, sp, 12, 18, dz=0); d = ImageDraw.Draw(im)
+    equipo(d, 10, 21, 0, 'sp404sx'); equipo(d, 15, 20, 0, 'celular'); equipo(d, 16, 23, 0, 'libreta')        # el SX, el manual en el celular y la libreta
+    cables(d, [iso(14, 22), iso(15, 23)])                                                                   # el cable del adaptador
+    ex, ey = cabeza(X, Y); exclamacion(d, ex + 4, ey - 4 - q['fl']); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -820,6 +829,7 @@ ESCENAS = {
     'escena_85': (e85, 'Ukelele de noche junto a la ventana', 'En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelele bajito para no despertar a nadie.'),
     'escena_86': (e86, 'Ukelele en la banca de la plaza', 'La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.'),
     'escena_87': (e87, 'El sampler nuevo sobre la mesa', 'Sentado en la alfombra con el sampler nuevo al frente, el manual abierto y la caja vacía al lado: otra curva de aprendizaje.'),
+    'escena_88': (e88, 'El SX de segunda mano en la alfombra', 'Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.'),
     'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }
 

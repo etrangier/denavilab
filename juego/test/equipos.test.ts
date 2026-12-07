@@ -28,6 +28,6 @@ describe('las fichas técnicas de los equipos', () => {
   });
 
   it('el setup del dueño está completo (8 equipos) más el SP-404MKII del catálogo (DISENO_SETUP §8)', () => {
-    expect(fichas.equipos.map((e) => e.id).sort()).toEqual(['bajo', 'donner_b1', 'donner_d1', 'ep133', 'logic11', 'mpk_mini_plus', 'sp404mk2', 'ukelele', 'xenyx']);
+    expect(fichas.equipos.map((e) => e.id).sort()).toEqual(['bajo', 'donner_b1', 'donner_d1', 'ep133', 'logic11', 'mpk_mini_plus', 'sp404mk2', 'sp404sx', 'ukelele', 'xenyx']);
   });
 });

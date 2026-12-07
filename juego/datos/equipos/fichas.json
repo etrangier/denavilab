@@ -503,6 +503,99 @@
           "oficial": false
         }
       ]
+    },
+    {
+      "id": "sp404sx",
+      "nombre": "Roland SP-404SX",
+      "apodo": "SP-404SX",
+      "tipo": "sampler",
+      "capacidades": [
+        "samplear",
+        "secuenciar",
+        "en_vivo"
+      ],
+      "datos": [
+        {
+          "dato": "Pads",
+          "valor": "12 pads más un sub pad, iluminados; 3 perillas de control",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "LED de 7 segmentos y 3 caracteres (sin pantalla gráfica)",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Muestreo",
+          "valor": "44,1 kHz, 16 bits lineal (WAV/AIFF); micrófono incorporado mono",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Memoria",
+          "valor": "Tarjeta SD (1 GB incluida, hasta 32 GB SDHC); 120 samples (12 por 10 bancos) y 120 patrones",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Efectos",
+          "valor": "29 tipos de efectos DSP, con cambio sin cortes",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Secuenciador",
+          "valor": "Patrones de 1 a 99 compases, grabación en tiempo real con cuantización y shuffle",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Adaptador o 6 pilas AA (aprox. 4 h alcalinas, 5 h Ni-MH)",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Medidas",
+          "valor": "178 × 257 × 72 mm, 1,2 kg",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Conexiones",
+          "valor": "Entrada y salida de línea RCA, audífonos de 1/4\", entrada de micrófono de 1/4\", MIDI IN, ranura SD",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Estado del producto",
+          "valor": "Descontinuado por Roland; el sucesor es el SP-404MKII",
+          "fuente": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Precio en Chile (usado)",
+          "valor": "Entre $250.000 y $300.000 en avisos de segunda mano (2026-12-07); el catálogo del juego usa $280.000 como precio usado y $450.000 como referencia de nuevo (ya no se vende nuevo)",
+          "fuente": "avisos de segunda mano (sin fuente fija)",
+          "estado": "sin_verificar"
+        }
+      ],
+      "documentacion": [
+        {
+          "titulo": "Especificaciones del SP-404SX (Roland)",
+          "url": "https://www.roland.com/global/products/sp-404sx/specifications/",
+          "consultado": "2026-12-07",
+          "oficial": true
+        },
+        {
+          "titulo": "Página del SP-404SX (producto descontinuado)",
+          "url": "https://www.roland.com/global/products/sp-404sx/",
+          "consultado": "2026-12-07",
+          "oficial": true
+        }
+      ]
     }
   ]
 }

@@ -155,7 +155,7 @@
     {
       "id": "madrugada_en_la_cocina",
       "persona": { "nombre": "Las cinco de la mañana", "rol": "una hora que nadie te pide", "institucion": true },
-      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
       "repetible": true,
       "peso": 0.8,
       "opciones": [
@@ -169,7 +169,7 @@
     {
       "id": "set_en_el_suelo",
       "persona": { "nombre": "Tu pieza, de noche", "rol": "la alfombra, los equipos y los cables", "institucion": true },
-      "texto": "Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+      "texto": "Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
       "etapaMin": 0,
       "etapaMax": 1,
       "peso": 0.8,
@@ -314,14 +314,14 @@
     {
       "id": "vitrina_del_sampler",
       "persona": { "nombre": "La tienda de instrumentos", "rol": "un sampler nuevo en la vitrina", "institucion": true },
-      "texto": "En la vitrina de la tienda apareció un sampler de mesa, con pantalla, efectos y dieciséis pads. Te quedas mirándolo más de la cuenta. Es otra forma de trabajar, más honda, y cuesta un sueldo.",
+      "texto": "En la vitrina de la tienda apareció el sampler de mesa de último modelo: pantalla, efectos, dieciséis pads y casi un millón. En el mesón de usados, el mismo aparato de hace quince años por menos de trescientos mil: doce pads, tres dígitos rojos, la mitad de los efectos y las mismas pilas. Te quedas comparando más de la cuenta.",
       "etapaMin": 0,
       "peso": 0.6,
       "condiciones": [{ "variable": "caja", "min": 4 }],
       "opciones": [
-        { "id": "comprar", "texto": "Lo compras: renuevas tu equipo y aceptas aprenderlo de cero", "prob": 90, "habilidad": null, "compra": "sp404", "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva." },
-        { "id": "usado", "texto": "Preguntas por uno usado, más simple, y te lo llevas", "prob": 90, "habilidad": null, "compra": "sampler", "usado": true, "horas": 2, "exito": {}, "fracaso": {}, "consecuencia": "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
-        { "id": "probar", "texto": "Pides probarlo media hora, sin comprar", "prob": 65, "habilidad": "produccion", "horas": 2, "exito": { "motivacion": 1, "contactos": 1 }, "fracaso": {}, "consecuencia": "El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta." },
+        { "id": "comprar", "texto": "Te llevas el nuevo: lo último, con la curva más larga y la caja casi vacía", "prob": 90, "habilidad": null, "compra": "sp404", "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Pantalla, resampleo, dieciséis pads: los primeros dos trimestres rinden menos, y la plata del colchón se fue en esto." },
+        { "id": "usado", "texto": "Te llevas el usado: más simple, se aprende en un trimestre y te deja plata", "prob": 90, "habilidad": null, "compra": "sp404sx", "usado": true, "horas": 2, "exito": {}, "fracaso": {}, "consecuencia": "Plateado, con rayas de uso y la tarjeta del dueño anterior adentro. Doce pads y tres dígitos bastan para empezar; en un trimestre lo tienes en las manos, y te quedó plata para lo demás." },
+        { "id": "probar", "texto": "Pides probar los dos media hora, sin comprar", "prob": 65, "habilidad": "produccion", "horas": 2, "exito": { "motivacion": 1, "contactos": 1 }, "fracaso": {}, "consecuencia": "El vendedor te deja solo con los audífonos y los dos aparatos. El nuevo suena más hondo; el viejo se entiende al tiro. Sales con la cabeza llena y la billetera intacta." },
         { "id": "dominar", "texto": "Te vas a casa a dominar lo que ya tienes", "prob": 70, "habilidad": "produccion", "horas": 6, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada." }
       ],
       "escena": "escena_29"
@@ -339,6 +339,73 @@
         { "id": "cajon", "texto": "Lo dejas en la caja hasta tener tiempo", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {}, "consecuencia": "La caja sigue en el suelo un mes más. El equipo no se aprende solo." }
       ],
       "escena": "escena_87"
+    },
+    {
+      "id": "primer_trimestre_con_el_sx",
+      "persona": {
+        "nombre": "El SX de segunda mano",
+        "rol": "plateado, con rayas de uso, sobre la alfombra",
+        "institucion": true
+      },
+      "texto": "El SX usado en la alfombra, el manual en el celular y la tarjeta del dueño anterior adentro: ciento veinte samples que no son tuyos. Tres dígitos rojos y doce pads; se entiende rápido, pero no hace nada solo.",
+      "condiciones": [
+        {
+          "equipo": "sp404sx"
+        }
+      ],
+      "peso": 1.2,
+      "opciones": [
+        {
+          "id": "tarjeta",
+          "texto": "Escuchas entera la tarjeta del dueño anterior antes de borrarla",
+          "prob": 70,
+          "habilidad": "teoria",
+          "horas": 4,
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "consecuencia": "Baterías de otra época, una voz cortada, un bajo que no sabes de dónde salió. Guardas tres y borras el resto: ahora es tuyo."
+        },
+        {
+          "id": "solo",
+          "texto": "Guardas todo lo demás y produces un trimestre solo con él",
+          "prob": 60,
+          "habilidad": "produccion",
+          "horas": 12,
+          "exito": {
+            "credibilidad": 1,
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "cantidades": {
+            "cancionesTerminadas": 1
+          },
+          "consecuencia": "Doce pads y nada más. Lo que sale es más crudo que todo lo tuyo, y te gusta."
+        },
+        {
+          "id": "efectos",
+          "texto": "Lo conectas al final de tu setup, solo por sus efectos",
+          "prob": 70,
+          "habilidad": "mezcla",
+          "horas": 6,
+          "exito": {
+            "motivacion": 1
+          },
+          "fracaso": {},
+          "consecuencia": "El aislador y el looper viejo le dan a tus beats un grano que no tenían. Después, casi sin notarlo, te quedas en él."
+        },
+        {
+          "id": "cajon",
+          "texto": "Lo dejas en la mochila hasta tener tiempo",
+          "prob": 90,
+          "habilidad": null,
+          "exito": {},
+          "fracaso": {},
+          "consecuencia": "La mochila sigue en el rincón un mes más. El equipo no se aprende solo."
+        }
+      ],
+      "escena": "escena_88"
     }
   ]
 }

@@ -86,6 +86,7 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[living_de_pamela]]
 * [[vitrina_del_sampler]]
 * [[primer_trimestre_con_el_sampler]]
+* [[primer_trimestre_con_el_sx]]
 
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
@@ -2350,7 +2351,7 @@ Se te pasa; la tetera se enfría y tú también
 
 :: madrugada_en_la_cocina [situacion momentos]
 /* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
-Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
+Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
 
 /* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */
 
@@ -2384,7 +2385,7 @@ Sigues después del trabajo también, sin parar
 
 :: set_en_el_suelo [situacion momentos]
 /* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
-Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
+Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
 
 /* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */
 
@@ -2724,28 +2725,28 @@ Dices que no, que otro día
 
 :: vitrina_del_sampler [situacion momentos]
 /* La tienda de instrumentos, un sampler nuevo en la vitrina · escena: escena_29 */
-En la vitrina de la tienda apareció un sampler de mesa, con pantalla, efectos y dieciséis pads. Te quedas mirándolo más de la cuenta. Es otra forma de trabajar, más honda, y cuesta un sueldo.
+En la vitrina de la tienda apareció el sampler de mesa de último modelo: pantalla, efectos, dieciséis pads y casi un millón. En el mesón de usados, el mismo aparato de hace quince años por menos de trescientos mil: doce pads, tres dígitos rojos, la mitad de los efectos y las mismas pilas. Te quedas comparando más de la cuenta.
 
 /* opciones: [[vitrina_del_sampler/comprar]] [[vitrina_del_sampler/usado]] [[vitrina_del_sampler/probar]] [[vitrina_del_sampler/dominar]] · [[Situaciones]] */
 
 :: vitrina_del_sampler/comprar [opcion]
-Lo compras: renuevas tu equipo y aceptas aprenderlo de cero
+Te llevas el nuevo: lo último, con la curva más larga y la caja casi vacía
 /* 90% de éxito, 2 h, sin oficio */
-Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva.
+Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Pantalla, resampleo, dieciséis pads: los primeros dos trimestres rinden menos, y la plata del colchón se fue en esto.
 
 /* [[vitrina_del_sampler]] */
 
 :: vitrina_del_sampler/usado [opcion]
-Preguntas por uno usado, más simple, y te lo llevas
+Te llevas el usado: más simple, se aprende en un trimestre y te deja plata
 /* 90% de éxito, 2 h, sin oficio */
-Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás.
+Plateado, con rayas de uso y la tarjeta del dueño anterior adentro. Doce pads y tres dígitos bastan para empezar; en un trimestre lo tienes en las manos, y te quedó plata para lo demás.
 
 /* [[vitrina_del_sampler]] */
 
 :: vitrina_del_sampler/probar [opcion]
-Pides probarlo media hora, sin comprar
+Pides probar los dos media hora, sin comprar
 /* 65% de éxito, 2 h, oficio: produccion */
-El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta.
+El vendedor te deja solo con los audífonos y los dos aparatos. El nuevo suena más hondo; el viejo se entiende al tiro. Sales con la cabeza llena y la billetera intacta.
 
 /* [[vitrina_del_sampler]] */
 
@@ -2789,6 +2790,40 @@ Lo dejas en la caja hasta tener tiempo
 La caja sigue en el suelo un mes más. El equipo no se aprende solo.
 
 /* [[primer_trimestre_con_el_sampler]] */
+
+:: primer_trimestre_con_el_sx [situacion momentos]
+/* El SX de segunda mano, plateado, con rayas de uso, sobre la alfombra · escena: escena_88 */
+El SX usado en la alfombra, el manual en el celular y la tarjeta del dueño anterior adentro: ciento veinte samples que no son tuyos. Tres dígitos rojos y doce pads; se entiende rápido, pero no hace nada solo.
+
+/* opciones: [[primer_trimestre_con_el_sx/tarjeta]] [[primer_trimestre_con_el_sx/solo]] [[primer_trimestre_con_el_sx/efectos]] [[primer_trimestre_con_el_sx/cajon]] · [[Situaciones]] */
+
+:: primer_trimestre_con_el_sx/tarjeta [opcion]
+Escuchas entera la tarjeta del dueño anterior antes de borrarla
+/* 70% de éxito, 4 h, oficio: teoria */
+Baterías de otra época, una voz cortada, un bajo que no sabes de dónde salió. Guardas tres y borras el resto: ahora es tuyo.
+
+/* [[primer_trimestre_con_el_sx]] */
+
+:: primer_trimestre_con_el_sx/solo [opcion]
+Guardas todo lo demás y produces un trimestre solo con él
+/* 60% de éxito, 12 h, oficio: produccion */
+Doce pads y nada más. Lo que sale es más crudo que todo lo tuyo, y te gusta.
+
+/* [[primer_trimestre_con_el_sx]] */
+
+:: primer_trimestre_con_el_sx/efectos [opcion]
+Lo conectas al final de tu setup, solo por sus efectos
+/* 70% de éxito, 6 h, oficio: mezcla */
+El aislador y el looper viejo le dan a tus beats un grano que no tenían. Después, casi sin notarlo, te quedas en él.
+
+/* [[primer_trimestre_con_el_sx]] */
+
+:: primer_trimestre_con_el_sx/cajon [opcion]
+Lo dejas en la mochila hasta tener tiempo
+/* 90% de éxito, sin oficio */
+La mochila sigue en el rincón un mes más. El equipo no se aprende solo.
+
+/* [[primer_trimestre_con_el_sx]] */
 
 :: acreditacion [situacion provisional]
 /* Paula, tu jefa · escena: escena_32 */

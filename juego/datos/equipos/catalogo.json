@@ -213,6 +213,24 @@
     "rondas": 2,
     "horasPorNivel": 1.5
    }
+  },
+  {
+   "id": "sp404sx",
+   "nombre": "Roland SP-404SX",
+   "tipo": "sampler",
+   "capacidades": [
+    "samplear",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "precioNuevo": 450000,
+   "precioUsado": 280000,
+   "descripcion": "El SP-404 de hace quince años, de segunda mano: doce pads, pantalla de tres dígitos, la mitad de los efectos y las mismas pilas. Más simple y más rápido de aprender (ficha sp404sx).",
+   "aprendizaje": {
+    "curva": 0.15,
+    "rondas": 1,
+    "horasPorNivel": 1.2
+   }
   }
  ]
 }

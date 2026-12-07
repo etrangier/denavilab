@@ -24,6 +24,11 @@
     ],
     "instrumentos": [
       {
+        "nombre": "Teenage Engineering EP-133 K.O. II",
+        "tipo": "sampler",
+        "ficha": "ep133"
+      },
+      {
         "nombre": "Teclado controlador de 25 teclas, usado",
         "tipo": "controlador"
       },

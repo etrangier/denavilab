@@ -52,11 +52,19 @@ describe('momentos: escuchar, crear y descansar', () => {
     expect(juego).toContain('plan.escucha.estilo');
     expect(juego).toContain('plan.estiloProduccion');
     expect(juego).toContain('plan.cuidar');
+    // Los textos de los pasajes pasan por conTuEquipo: nada de «{secuenciar}» literal en pantalla (dueño, 2026-12-07).
+    expect(juego).toContain('function conEquipo');
+    expect(juego).toMatch(/texto: conEquipo\(lineas\[0\]/);
   });
 
   it('los retratos del diálogo son los de 48 píxeles: el navegador solo los agranda y no los desenfoca', () => {
     const r = JSON.parse(readFileSync(`${RAIZ}arte/retratos.json`, 'utf8')).retratos as { imagen: string }[];
     for (const x of r) expect(x.imagen).toMatch(/-48\.png$/);
+    // Y se pintan en un canvas del tamaño exacto en píxeles de pantalla, sin suavizado (Safari suaviza igual el <img>).
+    const juego = readFileSync(`${RAIZ}twine/denavi-prototipo/src/juego.twee`, 'utf8');
+    expect(juego).toContain('setup.retratoNitido = function');
+    expect(juego).toContain('imageSmoothingEnabled = false');
+    expect(juego).not.toMatch(/el\('img', 'retrato'\)/);
   });
 
   it('renovar equipo desde una escena (DISENO_SETUP §8): la opción cobra el precio del catálogo, el equipo entra con su curva y abre su situación', () => {
@@ -80,9 +88,13 @@ describe('momentos: escuchar, crear y descansar', () => {
     expect(e.equipo.dominio[nuevo.id]).toBeGreaterThanOrEqual(0);
     // Se cobró una sola vez: como costo de la opción, no además como compra (el saldo neto también mueve el sueldo del trimestre).
     const movs = e.registro.pesos.filter((x) => x.ronda === antesRonda).map((x) => x.concepto);
-    expect(movs.some((c) => /^Costo: Lo compras/.test(c))).toBe(true);
+    expect(movs.some((c) => /^Costo: Te llevas el nuevo/.test(c))).toBe(true);
     expect(movs.some((c) => /^Compra:/.test(c))).toBe(false);
     expect(cumpleCondiciones(primer, e, m2.reglas)).toBe(true);
+    // El SX abre su propio primer trimestre (escena 88), no el del MKII.
+    const primerSx = m2.catalogo.situaciones.find((s) => s.id === 'primer_trimestre_con_el_sx')!;
+    expect(primerSx.escena).toBe('escena_88');
+    expect(cumpleCondiciones(primerSx, e, m2.reglas)).toBe(false);
   });
 
   it('todo `compra` apunta a un equipo del catálogo, y la opción usada cobra el precio usado', () => {
@@ -93,15 +105,19 @@ describe('momentos: escuchar, crear y descansar', () => {
     let e = estadoCon(solo, { caja: 8 });
     e.finanzas.pesos = 3_000_000;
     e = prepararRonda(e, solo);
-    const sampler = m2.equipos!.catalogo.find((x) => x.id === 'sampler')!;
-    expect(e.situacion!.opciones.find((o) => o.id === 'usado')!.costoPesos).toBe(sampler.precioUsado);
+    const sx = m2.equipos!.catalogo.find((x) => x.id === 'sp404sx')!;
+    expect(e.situacion!.opciones.find((o) => o.id === 'usado')!.costoPesos).toBe(sx.precioUsado);
+    // El SX se aprende en un trimestre y con menos castigo que el MKII (pedido del dueño: sopesar curva y plata).
+    expect(sx.aprendizaje!.rondas).toBeLessThan(2);
+    expect(sx.aprendizaje!.curva).toBeLessThan(0.25);
+    expect(sx.precioUsado).toBeLessThan(300_000);
   });
 
   it('si no te alcanza, la opción de compra queda sin compra: no te endeudas por un equipo sin verlo venir', () => {
     const m2 = mundo();
     const solo = { ...m2, catalogo: { ...m2.catalogo, situaciones: m2.catalogo.situaciones.filter((s) => s.id === 'vitrina_del_sampler') } };
     let e = estadoCon(solo, { caja: 5 });
-    e.finanzas.pesos = 300_000; // menos que el usado (180.000 sí alcanza) y que el nuevo (950.000 no)
+    e.finanzas.pesos = 300_000; // alcanza para el SX usado (280.000) y no para el MKII nuevo (950.000)
     e = prepararRonda(e, solo);
     const ops = e.situacion!.opciones;
     expect(ops.find((o) => o.id === 'usado')).toBeDefined();
