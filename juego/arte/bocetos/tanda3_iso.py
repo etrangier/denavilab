@@ -62,9 +62,11 @@ def luces_escenario(im, x, y, f, colores=(P['teal'], P['coral'], P['verde'], P['
         d.polygon([(X - 1, Y - 62), (X + 1, Y - 62), (Xb + 6, Yb), (Xb - 6, Yb)], fill=cc + (56,))
         d.ellipse([Xb - 6, Yb - 2, Xb + 6, Yb + 2], fill=cc + (70,))
     im.alpha_composite(capa); d = ImageDraw.Draw(im)
+    A, B = iso(x + 2, y + 1), iso(x + 2 + (len(colores) - 1) * 4, y + 1)
+    d.line([(A[0] - 4, A[1] - 66), (B[0] + 4, B[1] - 66)], fill=(60, 62, 72), width=2)             # la barra de la que cuelgan los focos
     for k in range(len(colores)):
         X, Y = iso(x + 2 + k * 4, y + 1)
-        d.rectangle([X - 1, Y - 64, X + 1, Y - 61], fill=P['gris'], outline=LINEA)
+        d.rectangle([X - 2, Y - 65, X + 2, Y - 61], fill=P['gris_osc'], outline=LINEA); d.point((X, Y - 61), fill=colores[(k + f) % len(colores)])
     return d
 
 
@@ -754,8 +756,7 @@ def e84(f):  # ukelele en la orilla: sentado en el tronco varado, con gorra, ras
 
 def e85(f):  # ukelele de noche junto a la ventana de la pieza: en la silla, la lámpara prendida, la luna afuera
     q = cuadro3(f); im, d = pieza(noche=True, f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
-    silla(d, 18, 10, mirando='atras')
-    X, Y = poner(im, pose_sentado(yo(q)), 20, 12, dz=6); d = ImageDraw.Draw(im)
+    X, Y = poner(im, pose_sentado(yo(q)), LADO - 6, 12, dz=8); d = ImageDraw.Draw(im)            # sentado en el borde de la cama, bajo la ventana
     ukelele_tocando(d, X - 6, Y - 20, f)
     ex, ey = cabeza(X, Y); nota(d, ex + 3, ey - 2 + q['fl']); zeta(d, ex - 44, ey - 12 + ((f % 2) * -2)); return im
 

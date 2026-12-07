@@ -10,7 +10,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Tienda de discos usados en Punta Arenas, una tarde de sábado. Julio te muestra una caja que llegó de una casa que vaciaron y te deja mirar con la cabeza ladeada. «Llévatela por quince lucas. Ni yo sé qué hay adentro.»",
+      "texto": "Tienda de discos usados, sábado en la tarde. Julio te muestra una caja que llegó de una casa vaciada: «Llévatela por quince lucas. Ni yo sé qué hay adentro.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -72,7 +72,7 @@
         "rol": "escuchó tu maqueta en internet",
         "institucion": true
       },
-      "texto": "Noche en la pieza, el notebook abierto. Tu maqueta tiene un comentario nuevo, de alguien que escribe desde otro país: le gustó el bajo y dice que el final se corta. Es la primera persona que no conoces que opina de lo tuyo.",
+      "texto": "Tu maqueta tiene un comentario nuevo, de alguien de otro país: le gustó el bajo y dice que el final se corta. La primera opinión de un desconocido.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [
@@ -145,7 +145,7 @@
         "rol": "tu vecino de al lado",
         "institucion": true
       },
-      "texto": "Once de la noche, tú feliz con el bajo y la pared devolviéndote golpes. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa».",
+      "texto": "Once de la noche, feliz con el bajo. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa».",
       "etapaMin": 0,
       "etapaMax": 1,
       "repetible": true,
@@ -207,7 +207,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Refrescas el correo esperando otra respuesta cuando entra una que no esperabas: Alejandra, periodista de un medio digital de la región, está armando una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada, y me mandas dos fotos.»",
+      "texto": "Entra un correo de Alejandra, periodista de un medio digital de la región: arma una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -299,7 +299,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "La libreta abierta en la mesa, «Do Re Mi» escrito a mano y el lápiz en la boca, tratando de pasar a notas lo que te pidió Carolyn. Desde que te dijo a la salida del coro que le gustaría cantar algo tuyo, la idea creció: un arreglo para el concierto de fin de año, una canción popular con una base electrónica debajo de las voces. «Tenemos seis semanas y cero presupuesto, pero el teatro se llena.»",
+      "texto": "La libreta con «Do Re Mi» a mano y el lápiz en la boca. Carolyn quiere un arreglo para el concierto de fin de año: una canción popular con base electrónica. «Seis semanas, cero presupuesto, teatro lleno.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -381,7 +381,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Llevas una hora mezclando en la pieza antes de notar que un cable estaba suelto. Justo entonces te escribe David, el que te dio su opinión honesta sobre la maqueta: te ofrece una tarde en su estudio para mezclar juntos un tema tuyo, con monitores de verdad. «Trae las pistas sueltas. Yo pongo los monitores, tú el café.»",
+      "texto": "Una hora mezclando antes de notar el cable suelto. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con monitores de verdad. «Yo pongo los monitores, tú el café.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -462,7 +462,7 @@
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "La plaza de Porvenir un sábado de feria, un parlante con cumbia y tú con el grabador escondido en la chaqueta, cazando sonidos. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza artesanal aquí mismo y quiere música en vivo. «Una hora, al atardecer. Te pago en plata y en cerveza, mitad y mitad.»",
+      "texto": "Feria en la plaza, el grabador escondido en la chaqueta. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza y quiere música en vivo. «Una hora. Mitad plata, mitad cerveza.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -546,7 +546,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Celebrando con amigos después de un toque, Carla te aparta un momento: el documental con tu música se estrena en un festival en Valdivia y quiere que toques la banda sonora en vivo después de la función. «Te pagan el pasaje; el resto lo vemos.»",
+      "texto": "Celebrando después de un toque, Carla te aparta: el documental se estrena en un festival en Valdivia y quiere la banda sonora en vivo. «Te pagan el pasaje; el resto lo vemos.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -638,7 +638,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "La tienda de Julio, tú pagando un disco y mirando la billetera, cuando te lo dice: cierra. El arriendo subió y ya no da. Te llamó antes que a nadie. «Lo que no se venda esta semana va a parar a una bodega. Elige lo que quieras.»",
+      "texto": "Pagando un disco donde Julio cuando te lo dice: cierra, el arriendo ya no da. «Lo que no se venda esta semana va a una bodega. Elige lo que quieras.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -715,7 +715,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "La radio vieja sintonizada en la pieza y el grabador al frente, probando sonidos, cuando escribe Alejandra, la de la nota sobre música nueva en el sur: arma un pódcast de música hecha acá y te quiere como primer invitado. Una hora de conversación y tres temas tuyos al aire. «Sale en todas las plataformas; no paga, pero se escucha.»",
+      "texto": "La radio vieja y el grabador al frente cuando escribe Alejandra: arma un pódcast de música hecha acá y te quiere de primer invitado. «No paga, pero se escucha.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -791,7 +791,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "La tienda de Julio, un sábado cerca del cierre, meses después de la caja que te vendió a ciegas. Baja la aguja sobre un disco y los dos escuchan con los ojos cerrados. Cuando termina el lado, te lo propone: una sesión de escucha aquí mismo, él pone discos y tú pones tus temas entre medio. «Caben quince personas paradas. Nunca lo he hecho.»",
+      "texto": "Sábado cerca del cierre, Julio baja la aguja y los dos escuchan con los ojos cerrados. Te propone una sesión de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -866,7 +866,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "El estudio de David a medio desarmar, cajas en el suelo y una mano que entrega billetes por un equipo. Se va a Santiago. Antes de cerrar te ofrece dos cosas: una última semana grabando lo que quieras, o sus monitores a precio de amigo.",
+      "texto": "El estudio de David a medio desarmar: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus monitores a precio de amigo.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -942,7 +942,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Grabando voz en la pieza con la almohada contra la pared, como siempre, cuando Carolyn te manda el mensaje: quiere grabar un EP de verdad. Su voz y tu electrónica, cuatro temas, con nombre propio. «Si lo hacemos, lo hacemos bien. Y lo firmamos los dos.»",
+      "texto": "Grabando voz con la almohada contra la pared cuando escribe Carolyn: quiere grabar un EP de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1024,7 +1024,7 @@
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Contando compases con los dedos para ver cuánto cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle para radio y redes. «Les mostré tu música. Tienen plata y poco tiempo.»",
+      "texto": "Contando compases con los dedos para ver qué cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle. «Tienen plata y poco tiempo.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1096,7 +1096,7 @@
         "rol": "programador de un bar con música en vivo",
         "id": "ignacio"
       },
-      "texto": "Un martes flojo en el bar, tocando para nadie y el barman mirando el celular. Al terminar, Jonathan te lo cuenta: deja el bar, se va a vivir al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»",
+      "texto": "Un martes flojo, tocando para nadie. Al terminar Jonathan te lo cuenta: deja el bar y se va al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1173,7 +1173,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "La pantalla llena de regiones y tú con la cabeza entre las manos: así te pilla el mensaje de Carla. Después del documental, firmó una serie de seis capítulos para una plataforma y quiere que hagas toda la música. «Son nueve meses. Pagan por mes. Y es mucho.»",
+      "texto": "La cabeza entre las manos cuando llega el mensaje de Carla: firmó una serie de seis capítulos y quiere que hagas toda la música. «Nueve meses. Pagan por mes. Y es mucho.»",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1250,7 +1250,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "El celular con un mensaje sin responder sobre la mesa y tú tocando igual. Es el enlace a la crítica que publicó Alejandra sobre tu último trabajo. Es dura: dice que suenas igual que hace tres años. La comparten más que la nota que te hizo.",
+      "texto": "Un mensaje sin responder sobre la mesa y tú tocando igual: es la crítica de Alejandra a tu último trabajo. Dice que suenas igual que hace tres años, y se comparte.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1322,7 +1322,7 @@
         "rol": "agencia de management de Santiago",
         "institucion": true
       },
-      "texto": "Refrescando el correo, como siempre, cuando entra el de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento de lo que entre.",
+      "texto": "Entra el correo de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1387,7 +1387,7 @@
         "rol": "una sociedad de gestión te manda la primera liquidación",
         "institucion": true
       },
-      "texto": "El formulario de la sociedad de gestión abierto y el reloj encima. Llegó la primera liquidación de derechos: poco, pero llega. Falta inscribir la mitad de tus temas y ordenar quién compuso qué en cada colaboración.",
+      "texto": "El formulario de la sociedad de gestión abierto. Llegó la primera liquidación de derechos: poca, pero llega. Falta inscribir la mitad de tus temas.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1459,7 +1459,7 @@
         "rol": "centro cultural de Punta Arenas",
         "institucion": true
       },
-      "texto": "Una sala del Centro Cultural del Estrecho, un grupo chico alrededor del sampler. Te piden un taller de producción musical: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.",
+      "texto": "En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1531,7 +1531,7 @@
         "rol": "un tema con cuarenta versiones",
         "institucion": true
       },
-      "texto": "Noche en la pieza, el cursor sobre «borrar todo». Abriste el tema más viejo que tienes: cuarenta versiones, ninguna final, ocho meses «casi listo». Hoy toca decidir qué pasa con él.",
+      "texto": "El cursor sobre «borrar todo». Es tu tema más viejo: cuarenta versiones, ocho meses «casi listo». Hoy toca decidir qué pasa con él.",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -1603,7 +1603,7 @@
         "rol": "tocan los sábados en una casa de Porvenir",
         "institucion": true
       },
-      "texto": "Un garaje helado en Porvenir, sábado en la tarde: una batería, dos guitarras y un teclado enchufado a lo que había. Unos conocidos te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»",
+      "texto": "Un garaje helado en Porvenir: batería, dos guitarras y un teclado enchufado a lo que había. Te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -1669,7 +1669,7 @@
         "rol": "un tutorial lleva a otro",
         "institucion": true
       },
-      "texto": "Tres de la mañana en la pieza, el ukelele en la falda y el séptimo tutorial corriendo en el notebook. Sabes más de compresores que hace dos horas y no has tocado una nota.",
+      "texto": "Tres de la mañana, el ukelele en la falda y el séptimo tutorial corriendo. Sabes más de compresores que hace dos horas y no has tocado una nota.",
       "etapaMin": 0,
       "etapaMax": 0,
       "repetible": true,
@@ -1729,7 +1729,7 @@
         "rol": "pide un nombre de artista y una foto antes de subir",
         "institucion": true
       },
-      "texto": "Noche en la pieza, el formulario de la plataforma abierto y el reloj encima. Para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
+      "texto": "El formulario de la plataforma abierto: para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [
@@ -1790,7 +1790,7 @@
         "rol": "trae a una banda conocida del país a la región",
         "institucion": true
       },
-      "texto": "Un escenario grande, con luces, la banda principal esperando al costado y el público todavía en la barra: así se ve abrir para alguien conocido. Una banda del país viene a tocar a la región y la productora busca un telonero local. Hay una fila de nombres; el tuyo podría estar.",
+      "texto": "Un escenario grande, la banda principal al costado y el público aún en la barra. Una banda del país viene a la región y buscan telonero local. Tu nombre podría estar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -1869,7 +1869,7 @@
         "rol": "buscan quien ponga música en la fiesta",
         "institucion": true
       },
-      "texto": "Después de un toque, celebrando con amigos, alguien te presenta a una pareja que se casa en dos meses. Buscan quien ponga música en la fiesta: cinco horas, lo que pida la gente, y pagan bien. No es tu música; es plata.",
+      "texto": "Celebrando después de un toque, te presentan a una pareja que se casa en dos meses: quieren música para la fiesta, cinco horas, lo que pida la gente. No es tu música; es plata.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1933,7 +1933,7 @@
         "rol": "una sala de ensayo compartida entre varios proyectos",
         "institucion": true
       },
-      "texto": "Una sala de ensayo en Punta Arenas, con una banda a medio llegar y uno que entra tarde pidiendo disculpas. El colectivo Sala Común la arma entre varios proyectos: se paga entre todos, hay horario y una regla de no dejar nada botado. Te ofrecen un cupo.",
+      "texto": "Una sala de ensayo en Punta Arenas que el colectivo Sala Común paga entre varios proyectos, con horario y reglas. Te ofrecen un cupo.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1998,7 +1998,7 @@
         "rol": "usó tu tema de fondo en un video que se comparte",
         "institucion": true
       },
-      "texto": "Estás tocando en la pieza y el celular no para de vibrar sobre la mesa. Lo miras al final: un video de alguien que no conoces, con un tema tuyo de fondo, se está compartiendo. Tiene más vistas que todo lo que subiste junto.",
+      "texto": "El celular no para de vibrar mientras tocas. Un video de un desconocido con un tema tuyo de fondo se está compartiendo: más vistas que todo lo que subiste junto.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -2078,7 +2078,7 @@
         "rol": "busca música en vivo para septiembre",
         "institucion": true
       },
-      "texto": "Septiembre, bajo el toldo de la fonda del barrio: la gente pasa con bolsas, el olor a parrilla y una sola persona bailando. Quieren música en vivo para el dieciocho. Pagan, hay público seguro y nadie espera tus temas: esperan bailar.",
+      "texto": "Septiembre bajo el toldo de la fonda: olor a parrilla y una sola persona bailando. Quieren música en vivo para el dieciocho. Nadie espera tus temas; esperan bailar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "meses": [
@@ -2157,7 +2157,7 @@
         "rol": "músico de toda la vida de la ciudad",
         "id": "armando"
       },
-      "texto": "La casa de Julián, lleno de cassettes y recortes. Lleva cuarenta años tocando en la ciudad y te pasa una caja de cintas sin decir nada. Después, la invitación: escuchar tu disco completo con él, de corrido, «y te digo la verdad».",
+      "texto": "La casa de Julián, llena de cassettes y recortes. Te pasa una caja de cintas y te invita a escuchar tu disco completo con él, de corrido, «y te digo la verdad».",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -2232,7 +2232,7 @@
         "rol": "ofrece tiradas cortas de vinilo",
         "institucion": true
       },
-      "texto": "La aguja baja sobre un disco ajeno y escuchas con los ojos cerrados, pensando en el correo de la mañana: una planta ofrece tiradas cortas, cien vinilos de siete pulgadas con dos temas tuyos. Es plata que no vuelve entera, y es un objeto que existe.",
+      "texto": "La aguja sobre un disco ajeno y el correo de la mañana en la cabeza: una planta ofrece cien vinilos de siete pulgadas con dos temas tuyos. Plata que no vuelve entera, y un objeto que existe.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2303,7 +2303,7 @@
         "rol": "abre postulaciones para artistas emergentes",
         "institucion": true
       },
-      "texto": "El formulario abierto y el reloj encima. Un festival grande del país abrió cupos para artistas emergentes de regiones: piden material en vivo, una ficha y una razón. La razón es lo que llevas más rato sin escribir.",
+      "texto": "El formulario abierto y el reloj encima. Un festival grande del país abrió cupos para emergentes de regiones: piden material en vivo, una ficha y una razón.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2395,7 +2395,7 @@
         "rol": "busca remixes para su próximo single",
         "institucion": true
       },
-      "texto": "Trasnochando frente al programa, la ventana oscura y la taza fría. En la pantalla, las pistas de otro: el equipo de un artista de Santiago, con más público que tú, te pidió un remix de su próximo single. Pagan poco; la escucha es mucha.",
+      "texto": "Trasnochando con las pistas de otro en la pantalla: el equipo de un artista de Santiago te pidió un remix de su próximo single. Pagan poco; la escucha es mucha.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2473,7 +2473,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Cada uno con un audífono, escuchando tu tema nuevo en la cocina de Jaime, el del asado de los viernes. Cuando termina, te lo dice en serio: «Yo te manejo las fechas y los correos. Tú haces música. Me pagas cuando entre plata.»",
+      "texto": "Un audífono cada uno en la cocina de Jaime. Cuando termina el tema te lo dice en serio: «Yo te manejo las fechas y los correos. Me pagas cuando entre plata.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2544,7 +2544,7 @@
         "rol": "te pide una entrevista por correo",
         "institucion": true
       },
-      "texto": "Refrescando el correo por costumbre, cuando entra uno distinto: un medio nacional te manda ocho preguntas para una nota sobre música de regiones. «Para el viernes, si puedes.» Es la primera vez que te preguntan desde fuera del sur.",
+      "texto": "Entra un correo distinto: un medio nacional manda ocho preguntas para una nota sobre música de regiones. «Para el viernes.» La primera vez que preguntan desde fuera del sur.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2636,7 +2636,7 @@
         "rol": "pide una fecha de lanzamiento",
         "institucion": true
       },
-      "texto": "Te acuerdas del primer toque: un escenario chico y tres personas de público. Ahora el disco está terminado y falta lanzarlo. Una fecha en vivo en la ciudad cuesta plata y semanas; subirlo un jueves sin más, nada.",
+      "texto": "El disco está terminado y falta lanzarlo. Una fecha en vivo en la costanera cuesta plata y semanas; subirlo un jueves sin más, nada.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2723,7 +2723,7 @@
         "rol": "sube la tarifa y baja lo que paga",
         "institucion": true
       },
-      "texto": "Noche en la pieza, el correo abierto: tu distribuidora digital cambia las condiciones. Cobra más por año y paga menos por reproducción. Cambiarse significa mover todo el catálogo, tema por tema.",
+      "texto": "Tu distribuidora digital cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2792,7 +2792,7 @@
         "rol": "propone un intercambio de fechas",
         "institucion": true
       },
-      "texto": "En el ferry, con el grabador en alto y el viento en contra, lees la propuesta de un colectivo de otra región: tú tocas tres fechas allá, ellos tres fechas acá. Cada uno pone la cama y la comida del otro.",
+      "texto": "En el ferry, con el viento en contra, lees la propuesta de un colectivo de otra región: tres fechas allá por tres fechas acá. Cada uno pone cama y comida.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2875,7 +2875,7 @@
         "rol": "después de un mes de fechas",
         "institucion": true
       },
-      "texto": "Tres de la mañana, los audífonos puestos y la ventana oscura, rezongando porque la muñeca derecha duele al tocar. Fue un mes de fechas y mezclas. No es grave todavía. Lo sabes porque ya te pasó antes.",
+      "texto": "Tres de la mañana, rezongando porque la muñeca derecha duele al tocar. Fue un mes de fechas y mezclas. No es grave todavía; ya te pasó antes.",
       "etapaMin": 2,
       "etapaMax": 3,
       "repetible": true,
@@ -2937,7 +2937,7 @@
         "rol": "ofrece un contrato por tres discos",
         "institucion": true
       },
-      "texto": "Un afiche con tu nombre, pegado chueco en un poste de la ciudad. Lo fotografías y el mismo día llega el correo de un sello mediano de Santiago: contrato por tres discos. Ellos ponen la plata y la prensa, y se quedan con una parte de todo, fechas incluidas.",
+      "texto": "Un afiche con tu nombre, chueco en un poste. Ese mismo día llega el correo de un sello mediano de Santiago: tres discos, ellos ponen la plata y la prensa y se quedan con una parte de todo.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [

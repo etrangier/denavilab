@@ -221,6 +221,8 @@ def cortinas(d, pts, color=None):
     """Dos paños a los lados de una ventana (pts: los cuatro puntos de la ventana)."""
     color = color or P['tela']
     (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+    if x1 < x0:                                                     # en el muro izquierdo los puntos vienen al revés: la barra se iba al techo
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = (x1, y1), (x0, y0), (x3, y3), (x2, y2)
     dy = (y1 - y0) / max(1, (x1 - x0))
     for sx in (-3, x1 - x0 + 1):
         x = x0 + sx; yt = y0 + int(sx * dy) - 2; yb = y3 + int(sx * dy) + 3

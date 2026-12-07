@@ -10,7 +10,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Madrugada, la pantalla del programa llena de regiones y tú con la cabeza entre las manos. Suena un mensaje: David, el del estudio en Punta Arenas. Un conocido le pasó tu maqueta. «La escuché. ¿Quieres mi opinión honesta?»",
+      "texto": "Madrugada, la cabeza entre las manos frente a la mezcla. Suena un mensaje de David, el del estudio: «La escuché. ¿Quieres mi opinión honesta?»",
       "etapaMax": 1,
       "opciones": [
         {
@@ -83,7 +83,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Carolyn, soprano del coro, pasó por tu pieza después del ensayo: tú al escritorio con el EP-133, ella de pie junto a la cama con el tema sonando. Llegó porque alguien le habló de ti; lo escuchó entero el fin de semana y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
+      "texto": "Carolyn, soprano del coro, pasó por tu pieza a escuchar el tema. Lo oyó entero y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
       "etapaMax": 2,
       "opciones": [
         {
@@ -159,7 +159,7 @@
         "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir",
         "id": "matias"
       },
-      "texto": "Noche en la pieza, los ojos cerrados sobre la mezcla, cuando te escribe Brian: está grabando un video para la cervecería y necesita música de fondo. «¿Cuánto me cobrarías?». Nunca le has puesto precio a nada tuyo.",
+      "texto": "Noche en la pieza, los ojos cerrados sobre la mezcla, cuando escribe Brian: graba un video para la cervecería y necesita música. «¿Cuánto me cobrarías?»",
       "opciones": [
         {
           "id": "cobrar",
@@ -221,7 +221,7 @@
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
-      "texto": "El bar de Jonathan un viernes: por primera vez la gente deja la barra y se pone a bailar con un tema tuyo. Eso te ofrece para la otra semana, en plata: sesenta mil más una cena. El ferry va por tu cuenta y el pronóstico anuncia viento.",
+      "texto": "El bar de Jonathan un viernes: por primera vez bailan con un tema tuyo. Te ofrece repetir la otra semana por sesenta mil y una cena; el ferry va por tu cuenta.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -320,7 +320,7 @@
         "rol": "apoderada de un liceo de Porvenir",
         "id": "javiera_apoderada"
       },
-      "texto": "Un taller chico, de dos o tres, cada uno con su notebook y tú mostrando dónde se aprieta. Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador y pregunta si harías clases.",
+      "texto": "Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -388,7 +388,7 @@
         "institucion": true,
         "rol": "ciclo mensual de música electrónica en Punta Arenas"
       },
-      "texto": "El bar lleno, el último tema, los aplausos. Cuando bajas, los del colectivo Pulso Austral te esperan al lado del escenario: arman el ciclo mensual de electrónica en Punta Arenas y buscan residentes para el próximo año. Una fecha al mes, pago fijo y difusión en sus redes.",
+      "texto": "El club lleno, el último tema, los aplausos. Al bajar te esperan los del colectivo Pulso Austral: buscan residentes para su ciclo mensual de electrónica. Una fecha al mes, pago fijo.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -477,7 +477,7 @@
         "institucion": true,
         "rol": "organiza un festival de verano en la costanera"
       },
-      "texto": "La costanera de noche, el escenario mediano con luces de colores y el público que baila: así se ve el festival de verano todos los años, desde abajo. La corporación cultural acaba de abrir la convocatoria para el escenario de artistas locales. Este año podrías mirarlo desde arriba.",
+      "texto": "La costanera de noche, luces de colores y el público bailando: el festival de verano, visto desde abajo. Acaban de abrir la convocatoria para artistas locales.",
       "etapaMin": 1,
       "repetible": true,
       "meses": [
@@ -557,7 +557,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "En el ferry, con el grabador en alto contra el viento, cuando vibra el teléfono: Schair, el de las letras sin plazos. Le salió una fecha en un centro cultural de Concepción y quiere que por fin toquen juntos, en vivo, los dos. Los pasajes salen unos doscientos cincuenta mil.",
+      "texto": "En el ferry, con el grabador al viento, vibra el teléfono: Schair consiguió una fecha en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil.",
       "etapaMin": 2,
       "repetible": true,
       "opciones": [
@@ -639,7 +639,7 @@
         "institucion": true,
         "rol": "micro sello independiente de Santiago"
       },
-      "texto": "Noche en la pieza, el correo abierto. Entre la publicidad hay uno de Faro Negro, un micro sello independiente de Santiago: escucharon tus temas en una playlist y quieren editar un EP de cinco canciones. Avisan que responden en un par de meses.",
+      "texto": "Noche en la pieza, el correo abierto. Faro Negro, un micro sello de Santiago, escuchó tus temas en una playlist y quiere editar un EP de cinco canciones. Responden en un par de meses.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -724,7 +724,7 @@
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
-      "texto": "Noche en la pieza, el correo abierto y el dedo en «actualizar» sin razón. Jonathan, que además cura la playlist «Sur Sintético», abrió el envío de temas para la próxima renovación de su lista de electrónica del sur. Tú todavía no mandas nada.",
+      "texto": "El dedo en «actualizar» sin razón. Jonathan abrió el envío de temas para renovar «Sur Sintético», su playlist de electrónica del sur. Tú todavía no mandas nada.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.6,
@@ -803,7 +803,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Los ojos cerrados sobre la mezcla final, los audífonos puestos, y al abrirlos un mensaje de Carla, documentalista de Tierra del Fuego: está terminando una película sobre la estancia ganadera y busca música original. Tiene cuatrocientos mil para eso.",
+      "texto": "Al abrir los ojos sobre la mezcla final, un mensaje de Carla, documentalista de Tierra del Fuego: termina una película sobre la estancia y busca música original. Tiene cuatrocientos mil.",
       "etapaMin": 2,
       "opciones": [
         {
@@ -876,7 +876,7 @@
         "nombre": "Thomas",
         "rol": "productor de giras en el sur de Chile"
       },
-      "texto": "Cargando el setup en bolsas bajo la lluvia, a la salida de un toque, cuando te llama Thomas, productor de giras en el sur: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos y las bolsas, las mismas.",
+      "texto": "Cargando el setup en bolsas bajo la lluvia cuando llama Thomas: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.",
       "etapaMin": 3,
       "edadMax": 62,
       "repetible": true,
@@ -963,7 +963,7 @@
         "institucion": true,
         "rol": "productora de Santiago que trabaja con artistas urbanos y pop"
       },
-      "texto": "Trasnochando frente al programa, la ventana oscura y la taza fría, con el correo de Estudio Cumbre abierto al lado: una productora de Santiago que trabaja con artistas urbanos y pop. Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.",
+      "texto": "Madrugada en la mesa de la cocina, el correo de Estudio Cumbre abierto: una productora de Santiago quiere que produzcas bases para sus artistas, por encargo mensual.",
       "etapaMin": 3,
       "repetible": true,
       "opciones": [
@@ -1032,7 +1032,7 @@
         "institucion": true,
         "rol": "agencia de sincronización para publicidad"
       },
-      "texto": "Noche en la pieza, el notebook abierto y un correo que no esperabas: Agencia Banda Sonora, sincronización para publicidad. Una marca de turismo quiere uno de tus temas para un comercial. Piden exclusividad por un año.",
+      "texto": "Un correo que no esperabas: una agencia de sincronización quiere uno de tus temas para un comercial de turismo. Piden exclusividad por un año.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1101,7 +1101,7 @@
         "institucion": true,
         "rol": "lleva meses avisando"
       },
-      "texto": "Tres de la mañana, los audífonos puestos y la ventana oscura, rezongando frente a un proyecto que no abres. Llevas un año sin parar: trabajo, fechas, clases, encargos. Te despiertas cansado y el cuerpo lleva meses avisando.",
+      "texto": "Tres de la mañana, rezongando frente a un proyecto que no abres. Llevas un año sin parar y el cuerpo lleva meses avisando.",
       "etapaMin": 3,
       "repetible": true,
       "peso": 0.5,
@@ -1159,7 +1159,7 @@
         "institucion": true,
         "rol": "programa regional para músicos jóvenes"
       },
-      "texto": "Una clase por videollamada, pero al revés: en la pantalla hay chicos de quince que recién parten. El programa Sonido Joven busca gente con algo de camino para acompañarlos. No eres experto, y lo sabes. Pero sabes más que ellos.",
+      "texto": "Una clase por videollamada, al revés: chicos de quince que recién parten. El programa Sonido Joven busca quien los acompañe. No eres experto, pero sabes más que ellos.",
       "edadMin": 50,
       "opciones": [
         {
