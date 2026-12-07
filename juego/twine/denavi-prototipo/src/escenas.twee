@@ -93,6 +93,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_68]] ✓
 * [[escena_69]] ✓
 * [[escena_71]] ✓
+* [[escena_72]] ✓
 
 [[Inicio]]
 
@@ -823,6 +824,16 @@ musica:
 notas: 
 
 Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.
+
+/* [[Escenas]] */
+
+:: escena_72 [escena tocar-en-vivo-publico-y-lugares]
+título: Caminando por el pueblo con audífonos
+imagen: arte/bocetos/vinetas/tanda3/escena_72.gif
+musica: 
+notas: 
+
+Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.
 
 /* [[Escenas]] */
 

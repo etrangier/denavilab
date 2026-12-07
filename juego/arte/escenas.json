@@ -810,6 +810,16 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_71.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_72",
+      "numero": 72,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Caminando por el pueblo con audífonos",
+      "texto": "Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_72.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

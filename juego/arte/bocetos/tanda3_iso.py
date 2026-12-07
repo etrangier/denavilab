@@ -318,6 +318,97 @@ def e71(f):  # en un bote de remos en la bahía, al atardecer, sentado con el sa
     viento(d, X + 30, Y - 50, f, n=2); return im
 
 
+# ---------- el pueblo, caminando con audífonos (pedido del dueño, 2026-12-06) ----------
+# Ocho cuadros: el protagonista camina en el lugar sobre la vereda y el pueblo pasa detrás, lento, en dos planos:
+# los cerros a medio píxel por cuadro y la hilera de casas a un píxel por cuadro. Cada plano se dibuja una vez en una
+# franja de 160 px que no tiene nada cruzando el borde, y se desplaza con vuelta: al cerrar el ciclo no salta.
+# Las casas siguen las referencias isométricas de pueblos (techos a dos aguas, chimeneas, cercos de postes).
+def _franja(alto, dibujar):
+    im = Image.new('RGBA', (N, alto), (0, 0, 0, 0)); dibujar(ImageDraw.Draw(im)); return im
+
+
+def _pegar_rodada(im, franja, y, k):
+    k %= N
+    im.alpha_composite(franja, (-k, y)); im.alpha_composite(franja, (N - k, y))
+
+
+def _casa(d, x, y, ancho, alto, frente, techo, lado=None, chimenea=True, ventanas=2):
+    """Una casa vista en iso suave: frente a la izquierda, costado a la derecha (más oscuro), techo a dos aguas
+    de calamina, chimenea y ventanas con luz tibia. (x, y) es la esquina de abajo a la izquierda del frente."""
+    lado = lado or tuple(max(0, c - 28) for c in frente)
+    w2 = ancho // 2
+    d.rectangle([x, y - alto, x + ancho, y], fill=frente, outline=LINEA)
+    d.polygon([(x + ancho, y), (x + ancho + w2, y - w2 // 2), (x + ancho + w2, y - alto - w2 // 2), (x + ancho, y - alto)], fill=lado, outline=LINEA)
+    pico = y - alto - 6
+    d.polygon([(x - 1, y - alto), (x + ancho // 2, pico), (x + ancho + 1, y - alto)], fill=techo, outline=LINEA)
+    techo_osc = tuple(max(0, c - 30) for c in techo)
+    d.polygon([(x + ancho // 2, pico), (x + ancho + 1, y - alto), (x + ancho + w2 + 1, y - alto - w2 // 2), (x + ancho // 2 + w2, pico - w2 // 2)], fill=techo_osc, outline=LINEA)
+    for k in range(2, ancho + w2, 3):                                       # las canaletas de la calamina
+        if k < ancho: d.line([(x + ancho // 2, pico), (x + ancho // 2, pico)], fill=techo)
+    if chimenea:
+        d.rectangle([x + ancho - 5, pico - 3, x + ancho - 3, y - alto - 2], fill=P['gris'], outline=LINEA)
+    paso = ancho // (ventanas + 1)
+    for k in range(1, ventanas + 1):
+        vx = x + k * paso - 2
+        d.rectangle([vx, y - alto + 5, vx + 3, y - alto + 9], fill=P['amarillo'], outline=LINEA)
+    d.rectangle([x + 2, y - 7, x + 5, y], fill=P['madera_osc'], outline=LINEA)       # la puerta
+
+
+def _cerros72(d):
+    d.polygon([(0, 30), (24, 14), (50, 26), (78, 8), (104, 24), (130, 12), (160, 26), (160, 40), (0, 40)], fill=(40, 58, 70))
+    for (x, y) in ((78, 8), (130, 12)): d.polygon([(x - 6, y + 4), (x, y), (x + 6, y + 4)], fill=(200, 206, 214))
+    d.polygon([(0, 40), (40, 28), (90, 36), (140, 26), (160, 34), (160, 44), (0, 44)], fill=(48, 70, 76))
+
+
+def _pueblo72(d):
+    y = 36                                                                  # la línea de la calle de atrás
+    d.rectangle([0, 20, N, y], fill=(48, 74, 56))                           # el pasto tras las casas
+    _casa(d, 4, y, 18, 12, (214, 196, 160), (168, 72, 62))
+    _casa(d, 36, y, 22, 14, (120, 140, 150), (70, 110, 92), ventanas=3)
+    _casa(d, 70, y, 16, 11, (190, 150, 110), (60, 84, 110), chimenea=False)
+    _casa(d, 96, y, 20, 13, (200, 200, 190), (150, 54, 60))
+    _casa(d, 128, y, 18, 12, (150, 120, 100), (80, 120, 76))
+    for x in range(0, N, 6):                                                # el cerco de postes, continuo (cruza el borde sin verse)
+        d.line([(x, y - 4), (x, y)], fill=P['madera_osc'])
+    d.line([(0, y - 3), (N, y - 3)], fill=P['madera'])
+    for x in (28, 62, 122, 152): arbol(d, 0, 0) if False else None
+    for (x, alto) in ((29, 12), (90, 10), (152, 11)):                       # árboles entre las casas
+        d.rectangle([x, y - alto + 6, x + 1, y], fill=P['madera_osc'])
+        d.ellipse([x - 4, y - alto, x + 5, y - alto + 8], fill=(60, 110, 70), outline=LINEA)
+        d.point((x, y - alto + 2), fill=(100, 150, 100))
+    px, py = 118, y                                                          # un farol
+    d.line([(px, py - 16), (px, py)], fill=P['metal']); d.rectangle([px - 1, py - 18, px + 1, py - 16], fill=P['amarillo'], outline=LINEA)
+
+
+def e72(f):  # caminando por el pueblo con audífonos; el fondo pasa lento mientras él camina en el lugar
+    q = cuadro(f % 4); q['f'] = f
+    im, d = lienzo(P['cielo_dia'])
+    for k, m in enumerate((0.9, 0.82, 0.74)):                               # bandas del cielo
+        d.rectangle([0, 16 + k * 8, N, 24 + k * 8], fill=tuple(int(c * m) for c in P['cielo_dia']))
+    nubes = _franja(20, lambda dd: [dd.rectangle([x, yy, x + w, yy + 1], fill=(214, 220, 226)) for (x, yy, w) in ((10, 6, 18), (70, 12, 12), (120, 4, 22))])
+    _pegar_rodada(im, nubes, 0, f // 4)
+    _pegar_rodada(im, _franja(44, _cerros72), 0, f // 2)
+    _pegar_rodada(im, _franja(37, _pueblo72), 44, f)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 80, N, 92], fill=(70, 72, 80))                          # la calle, con la línea discontinua que corre
+    for x in range(-8, N + 8, 8):
+        d.line([(x - f, 86), (x - f + 3, 86)], fill=(190, 180, 120))
+    d.rectangle([0, 92, N, N], fill=(48, 74, 56))                           # el pasto de este lado
+    OYV = 86                                                                # la vereda isométrica, fija, bajo la calle
+    piso(d, a=P['vereda'], b=P['vereda_b'], baldosa=5, oy=OYV)
+    paso = f // 2
+    sp = pose_caminando(gorra(audifonos(yo(q))), paso)
+    X, Y = poner(im, sp, 15, 15, dz=(0, 1, 0, 1)[paso], dx=(-1, 0, 1, 0)[paso], oy=OYV); d = ImageDraw.Draw(im)
+    ex, ey = cabeza(X, Y)
+    nota(d, ex + 4, ey - 4 + q['fl']); 
+    if f % 8 >= 4: nota(d, ex + 11, ey + 2 - q['fl'], P['coral'])
+    return im
+
+
+e72.cuadros = 8
+e72.duraciones = [180] * 8
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -336,6 +427,7 @@ ESCENAS = {
     'escena_68': (e68, 'En el terminal del ferry con viento', 'En una banca del terminal del ferry, con viento y dos personas que esperan.'),
     'escena_69': (e69, 'Festival de noche con luces y público grande', 'Festival de noche: escenario mediano, luces de colores y público grande que baila.'),
     'escena_71': (e71, 'En un bote en la bahía, tocando el sampler', 'Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.'),
+    'escena_72': (e72, 'Caminando por el pueblo con audífonos', 'Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.'),
     'escena_70': (e70, 'Almuerzo en el trabajo, un audífono cada uno', 'Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.'),
 }
 
@@ -346,13 +438,14 @@ def main():
     hoja = Image.new('RGB', (cols * (N * ESCALA // 2 + 8), filas * (N * ESCALA // 2 + 8)), FONDO)
     variantes = {}
     for i, (nombre, (fn, titulo, texto)) in enumerate(ESCENAS.items()):
-        frames = [fn(f) for f in range(4)]
-        guardar(nombre, frames, SALIDA)
+        n, dur = getattr(fn, 'cuadros', 4), getattr(fn, 'duraciones', None)   # una escena puede pedir más cuadros (la 72)
+        frames = [fn(f) for f in range(n)]
+        guardar(nombre, frames, SALIDA, duraciones=dur)
         if nombre in VARIANTES:  # el acompañante según el retrato de quien habla (ver tanda2_iso.VARIANTES)
             variantes[nombre] = {}
             for quien in PERSONAJES_CON_SPRITE:
                 ACOMPANANTE['rol'], ACOMPANANTE['quien'] = VARIANTES[nombre], quien
-                guardar(f'{nombre}--{quien}', [fn(f) for f in range(4)], SALIDA)
+                guardar(f'{nombre}--{quien}', [fn(f) for f in range(n)], SALIDA, duraciones=dur)
                 variantes[nombre][quien] = f'arte/bocetos/vinetas/tanda3/{nombre}--{quien}.gif'
             ACOMPANANTE['rol'] = ACOMPANANTE['quien'] = None
         chica = frames[0].resize((N * ESCALA // 2, N * ESCALA // 2), Image.NEAREST).convert('RGB')

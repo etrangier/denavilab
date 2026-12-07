@@ -824,8 +824,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    // Tomarse el trimestre con calma es irse a la bahía (pedido del dueño, 2026-12-06): a caminar por la orilla o a un bote con el sampler.
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = v.ronda % 2 ? 'escena_39' : 'escena_71'; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    // Tomarse el trimestre con calma es salir (pedido del dueño, 2026-12-06): a la orilla de la bahía, a un bote con el sampler o a caminar por el pueblo con audífonos.
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = ['escena_39', 'escena_71', 'escena_72'][v.ronda % 3]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
