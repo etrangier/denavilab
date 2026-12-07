@@ -1,0 +1,698 @@
+{
+ "nombre": "El circuito de los restoranes: tocar con el sampler, de fondo, en la ciudad (DISENO_RESTORANES.md)",
+ "ficticio": true,
+ "situaciones": [
+  {
+   "id": "micro_abierto_con_el_sampler",
+   "persona": {
+    "nombre": "Molly",
+    "rol": "profesora de música, organiza el micrófono abierto del centro cultural",
+    "id": "molly"
+   },
+   "texto": "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
+   "repetible": true,
+   "peso": 1.5,
+   "etapaMax": 1,
+   "escena": "escena_55",
+   "opciones": [
+    {
+     "id": "set_corto",
+     "texto": "Un set de diez minutos con {samplear}, lo que tienes más armado",
+     "prob": 50,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "estilo": "Lo-fi",
+     "horas": 4,
+     "costo": {
+      "salud": -1
+     },
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "hitos": {
+      "exito": [
+       "primera_vez_en_vivo"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 2
+     },
+     "consecuencia": "Diez minutos que pasan rápido. Al bajar, una mujer de pelo tomado te dice que tiene un café y que eso sonaría bien de fondo."
+    },
+    {
+     "id": "de_fondo",
+     "texto": "Lo mismo, pero avisas que es música de fondo: que sigan conversando",
+     "prob": 55,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "estilo": "Ambient",
+     "horas": 4,
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {},
+     "hitos": {
+      "exito": [
+       "primera_vez_en_vivo"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 2
+     },
+     "consecuencia": "Nadie se calla y está bien: la sala suena distinta con tu música debajo. Al final, la dueña de un café te deja su número."
+    },
+    {
+     "id": "antes_del_programa",
+     "texto": "Preguntas si puedes tocar mientras la gente llega, antes del programa",
+     "prob": 65,
+     "habilidad": "difusion",
+     "pide": "en_vivo",
+     "estilo": "Ambient",
+     "horas": 3,
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {},
+     "hitos": {
+      "exito": [
+       "primera_vez_en_vivo"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 1
+     },
+     "consecuencia": "Tocas con las luces prendidas y la gente entrando. Dos personas te preguntan qué es eso que suena; una tiene un café."
+    },
+    {
+     "id": "no",
+     "texto": "No: te anotaste y te borras antes de que empiece",
+     "prob": 90,
+     "habilidad": null,
+     "exito": {},
+     "fracaso": {},
+     "consecuencia": "Te vas con el sampler en la mochila sin haberlo sacado."
+    }
+   ]
+  },
+  {
+   "id": "cafe_de_la_tarde",
+   "persona": {
+    "nombre": "Daniela",
+    "rol": "dueña de un café en el centro, te escuchó en el micrófono abierto",
+    "id": "daniela"
+   },
+   "texto": "Daniela te escribe: tiene un café chico en el centro y los sábados en la tarde se le llena de gente que conversa. Te ofrece dos horas de fondo con {samplear}, el consumo y veinte mil. «Nada fuerte, que se pueda hablar encima».",
+   "condiciones": [
+    {
+     "hito": "primera_vez_en_vivo"
+    }
+   ],
+   "etapaMax": 1,
+   "peso": 2,
+   "escena": "escena_91",
+   "opciones": [
+    {
+     "id": "tocar_lo_tuyo",
+     "texto": "Aceptas y tocas lo tuyo, bajito",
+     "prob": 60,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "estilo": "Lo-fi",
+     "horas": 4,
+     "ingreso": 20000,
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 3
+     },
+     "consecuencia": "Dos horas de lo-fi entre tazas. Nadie aplaude y nadie se va; Daniela te paga en la caja y te pregunta si vuelves."
+    },
+    {
+     "id": "set_largo",
+     "texto": "Aceptas y preparas un set largo solo para eso",
+     "prob": 60,
+     "habilidad": "produccion",
+     "pide": "en_vivo",
+     "estilo": "Ambient",
+     "horas": 8,
+     "ingreso": 20000,
+     "exito": {
+      "motivacion": 1,
+      "credibilidad": 1
+     },
+     "fracaso": {},
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 3
+     },
+     "consecuencia": "Armas dos horas de ambient que no se repiten. Las preparas en la semana y las tocas con la ventana empañada. Te vas contento."
+    },
+    {
+     "id": "quincenal",
+     "texto": "Le propones que sea cada quince días, desde ya",
+     "prob": 40,
+     "habilidad": "difusion",
+     "pide": "en_vivo",
+     "estilo": "Lo-fi",
+     "horas": 4,
+     "fuente": {
+      "id": "cafe",
+      "nombre": "Tardes en el café de Daniela",
+      "pesosMes": 40000,
+      "horasSemana": 2
+     },
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {},
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 3
+     },
+     "consecuencia": "Daniela lo piensa un segundo y dice que sí: dos sábados al mes, cuarenta mil. Tu primera fecha fija, a diez cuadras de tu casa."
+    },
+    {
+     "id": "no",
+     "texto": "Le dices que gracias, pero que lo tuyo no es música de fondo",
+     "prob": 90,
+     "habilidad": null,
+     "exito": {},
+     "fracaso": {},
+     "consecuencia": "Daniela te dice que la puerta queda abierta. Te quedas pensando en eso camino a casa."
+    }
+   ]
+  },
+  {
+   "id": "restoran_de_la_costanera",
+   "persona": {
+    "nombre": "El restorán de la costanera",
+    "rol": "el dueño te escuchó en el café de Daniela",
+    "institucion": true
+   },
+   "texto": "El dueño de un restorán de la costanera comió en el café de Daniela un sábado y te quiere los jueves y viernes: música de fondo mientras la gente cena, volumen bajo, sin hablar por el micrófono. Ochenta mil al mes. El parlante es el del local.",
+   "condiciones": [
+    {
+     "persona": "daniela",
+     "min": 1
+    }
+   ],
+   "etapaMax": 3,
+   "peso": 1.5,
+   "escena": "escena_89",
+   "opciones": [
+    {
+     "id": "ambient",
+     "texto": "Ambient para la cena: aceptas",
+     "prob": 55,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 3,
+     "fuente": {
+      "id": "restoran",
+      "nombre": "Jueves y viernes en el restorán de la costanera",
+      "pesosMes": 80000,
+      "horasSemana": 3,
+      "rondas": 4
+     },
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 5
+     },
+     "consecuencia": "Los jueves y viernes se vuelven parte de la semana. Tocas mirando el mar por la ventana y la gente come sin saber que la música tiene autor."
+    },
+    {
+     "id": "deep_house",
+     "texto": "Deep house suave hacia el cierre, cuando quedan las mesas de amigos",
+     "prob": 45,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Deep house",
+     "horas": 3,
+     "fuente": {
+      "id": "restoran",
+      "nombre": "Jueves y viernes en el restorán de la costanera",
+      "pesosMes": 80000,
+      "horasSemana": 3,
+      "rondas": 4
+     },
+     "exito": {
+      "contactos": 2
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 5
+     },
+     "consecuencia": "Las últimas mesas se quedan más de lo que pensaban. El dueño te presenta a gente que vuelve todas las semanas."
+    },
+    {
+     "id": "negociar",
+     "texto": "Lo mismo, pero por ciento veinte: dos noches son dos noches",
+     "prob": 35,
+     "habilidad": "difusion",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 3,
+     "fuente": {
+      "id": "restoran",
+      "nombre": "Jueves y viernes en el restorán de la costanera (negociado)",
+      "pesosMes": 120000,
+      "horasSemana": 3,
+      "rondas": 4
+     },
+     "exito": {
+      "credibilidad": 1
+     },
+     "fracaso": {
+      "contactos": -1
+     },
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "consecuencia": "Te mira un rato largo y acepta. Aprendes que pedir no cuesta nada más que ese rato."
+    },
+    {
+     "id": "una_noche",
+     "texto": "Solo una noche, a prueba, por treinta mil",
+     "prob": 65,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 3,
+     "ingreso": 30000,
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {},
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 3
+     },
+     "consecuencia": "Una noche de viernes. Suena bien, cobras y te vas en micro. El dueño dice que te va a llamar."
+    }
+   ]
+  },
+  {
+   "id": "la_mochila_y_la_micro",
+   "persona": {
+    "nombre": "La micro de las siete",
+    "rol": "un jueves de lluvia, camino al restorán",
+    "institucion": true
+   },
+   "texto": "Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.",
+   "condiciones": [
+    {
+     "fuente": "restoran"
+    }
+   ],
+   "repetible": true,
+   "peso": 1,
+   "escena": "escena_18",
+   "opciones": [
+    {
+     "id": "en_micro",
+     "texto": "Vas en micro, como siempre, con la mochila en las piernas",
+     "prob": 85,
+     "habilidad": null,
+     "exito": {
+      "motivacion": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Llegas mojado y a tiempo. Diez minutos después estás tocando con el abrigo puesto y nadie se da cuenta."
+    },
+    {
+     "id": "en_auto",
+     "texto": "Pides que te lleven en auto y pagas la vuelta",
+     "prob": 90,
+     "habilidad": null,
+     "costoPesos": 8000,
+     "exito": {
+      "salud": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Llegas seco. Te costó lo que ganas en media noche, pero el abrigo no gotea sobre el sampler."
+    },
+    {
+     "id": "te_quedas",
+     "texto": "Te quedas en casa y avisas que con este tiempo no",
+     "prob": 90,
+     "habilidad": null,
+     "costo": {
+      "credibilidad": -1
+     },
+     "exito": {
+      "salud": 1
+     },
+     "fracaso": {},
+     "consecuencia": "El dueño contesta un «ok» corto. La noche que no fuiste no se paga, y la próxima te saluda con menos ganas."
+    },
+    {
+     "id": "con_teclado",
+     "texto": "Llevas también el teclado, por si acaso",
+     "prob": 55,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 2,
+     "exito": {
+      "credibilidad": 1
+     },
+     "fracaso": {
+      "salud": -1
+     },
+     "consecuencia": "El teclado no cabe en la mochila: lo llevas abrazado en la micro. Tocas dos temas con acordes de verdad y el dueño lo nota."
+    }
+   ]
+  },
+  {
+   "id": "invertir_en_el_circuito",
+   "persona": {
+    "nombre": "El parlante del local",
+    "rol": "zumba desde el primer set",
+    "institucion": true
+   },
+   "texto": "El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.",
+   "condiciones": [
+    {
+     "fuente": "restoran"
+    }
+   ],
+   "peso": 1.5,
+   "escena": "escena_89",
+   "opciones": [
+    {
+     "id": "comprar",
+     "texto": "Compras un parlante portátil a batería y un atril, nuevos",
+     "prob": 95,
+     "habilidad": null,
+     "compra": "parlante_portatil",
+     "exito": {
+      "motivacion": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Lo pruebas en la pieza a volumen de café. Desde ahora el sonido de tus sets lo pones tú, en cualquier local."
+    },
+    {
+     "id": "usado",
+     "texto": "Compras uno usado, de una banda que se separó",
+     "prob": 85,
+     "habilidad": null,
+     "compra": "parlante_portatil",
+     "usado": true,
+     "exito": {
+      "motivacion": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Tiene una abolladura y suena perfecto. Desde ahora el sonido de tus sets lo pones tú."
+    },
+    {
+     "id": "prestado",
+     "texto": "Le pides uno prestado a Pablo por un tiempo",
+     "prob": 55,
+     "habilidad": "difusion",
+     "exito": {
+      "vinculos": 1
+     },
+     "fracaso": {
+      "vinculos": -1
+     },
+     "consecuencia": "Pablo te lo pasa con la condición de que lo cuides más que a él. Suena bien, pero no es tuyo: en cualquier momento te lo pide."
+    },
+    {
+     "id": "del_local",
+     "texto": "Sigues con el del local y aprendes a esquivar el zumbido",
+     "prob": 70,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 2,
+     "exito": {
+      "credibilidad": 1
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "consecuencia": "Encuentras el volumen donde zumba menos. Funciona hasta que no funciona."
+    }
+   ]
+  },
+  {
+   "id": "temporada_de_verano",
+   "persona": {
+    "nombre": "La terraza con turistas",
+    "rol": "enero y febrero en la costanera",
+    "institucion": true
+   },
+   "texto": "Verano. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas.",
+   "condiciones": [
+    {
+     "equipo": "parlante_portatil"
+    },
+    {
+     "fuente": "restoran"
+    }
+   ],
+   "meses": [
+    12,
+    1,
+    2
+   ],
+   "etapaMin": 1,
+   "etapaMax": 3,
+   "peso": 2,
+   "escena": "escena_90",
+   "opciones": [
+    {
+     "id": "los_tres",
+     "texto": "Tomas los tres: un verano de tocar todas las noches",
+     "prob": 55,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "estilo": "Deep house",
+     "horas": 10,
+     "costo": {
+      "salud": -1
+     },
+     "fuente": {
+      "id": "verano",
+      "nombre": "Temporada de verano en tres locales",
+      "pesosMes": 200000,
+      "horasSemana": 8,
+      "rondas": 1
+     },
+     "exito": {
+      "contactos": 2
+     },
+     "fracaso": {
+      "salud": -1
+     },
+     "hitos": {
+      "exito": [
+       "primer_concierto_pagado"
+      ]
+     },
+     "cantidades": {
+      "oyentes": 15
+     },
+     "consecuencia": "Enero y febrero pasan en micro, entre terrazas. Duermes poco, cobras bien y el sampler aprende contigo."
+    },
+    {
+     "id": "uno",
+     "texto": "Tomas uno y cuidas el cuerpo",
+     "prob": 65,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "estilo": "Ambient",
+     "horas": 5,
+     "fuente": {
+      "id": "verano",
+      "nombre": "Temporada de verano en la terraza",
+      "pesosMes": 100000,
+      "horasSemana": 4,
+      "rondas": 1
+     },
+     "exito": {
+      "contactos": 1,
+      "salud": 1
+     },
+     "fracaso": {},
+     "cantidades": {
+      "oyentes": 8
+     },
+     "consecuencia": "La terraza, tres noches a la semana. El resto del verano es tuyo."
+    },
+    {
+     "id": "ciclo",
+     "texto": "Les propones un ciclo con otros músicos de la ciudad, turnándose",
+     "prob": 45,
+     "habilidad": "difusion",
+     "horas": 6,
+     "exito": {
+      "credibilidad": 1,
+      "contactos": 1
+     },
+     "fracaso": {
+      "contactos": -1
+     },
+     "hitos": {
+      "exito": [
+       "colaborador"
+      ]
+     },
+     "consecuencia": "Armas una lista de cinco personas que tocan en la ciudad y una tabla de fechas. Por primera vez el circuito tiene nombre y no es solo tuyo."
+    },
+    {
+     "id": "no",
+     "texto": "No: el verano es para producir",
+     "prob": 90,
+     "habilidad": null,
+     "exito": {
+      "motivacion": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Dices que no a plata de verdad. La pieza con la ventana abierta y el sampler sobre el escritorio también es una decisión."
+    }
+   ]
+  },
+  {
+   "id": "el_local_cambia_de_dueno",
+   "persona": {
+    "nombre": "El dueño nuevo del restorán",
+    "rol": "quiere «algo más alegre»",
+    "institucion": true
+   },
+   "texto": "El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.",
+   "condiciones": [
+    {
+     "fuente": "restoran",
+     "min": 3
+    }
+   ],
+   "peso": 2,
+   "escena": "escena_89",
+   "opciones": [
+    {
+     "id": "house_suave",
+     "texto": "Le propones house, pero suave: que se mueva sin que nadie grite",
+     "prob": 55,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "House",
+     "horas": 3,
+     "exito": {
+      "credibilidad": 1
+     },
+     "fracaso": {
+      "contactos": -1
+     },
+     "cantidades": {
+      "oyentes": 3
+     },
+     "consecuencia": "Subes el pulso un poco y bajas los agudos. El dueño asiente desde la caja. Sigues."
+    },
+    {
+     "id": "te_vas",
+     "texto": "Le dices que lo tuyo es esto, y te vas",
+     "prob": 90,
+     "habilidad": null,
+     "suelta": [
+      "restoran"
+     ],
+     "exito": {
+      "motivacion": 1,
+      "credibilidad": 1
+     },
+     "fracaso": {},
+     "consecuencia": "Guardas el sampler con calma. Pierdes las dos noches, pero sales sabiendo qué haces y qué no."
+    },
+    {
+     "id": "cumbia",
+     "texto": "Aceptas tocar cumbia con el sampler, a ver qué pasa",
+     "prob": 45,
+     "habilidad": "directo",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Cumbia",
+     "horas": 4,
+     "exito": {
+      "contactos": 1
+     },
+     "fracaso": {
+      "credibilidad": -1
+     },
+     "cantidades": {
+      "oyentes": 4
+     },
+     "consecuencia": "Samplear cumbia resulta más difícil y más entretenido de lo que creías. La gente baila entre las mesas. No era tu plan."
+    },
+    {
+     "id": "mes_de_prueba",
+     "texto": "Negocias un mes de prueba con lo tuyo, y después hablan",
+     "prob": 40,
+     "habilidad": "difusion",
+     "pide": "en_vivo",
+     "sonido": "local",
+     "estilo": "Ambient",
+     "horas": 3,
+     "exito": {
+      "credibilidad": 1
+     },
+     "fracaso": {
+      "contactos": -1
+     },
+     "consecuencia": "Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti."
+    }
+   ]
+  }
+ ]
+}

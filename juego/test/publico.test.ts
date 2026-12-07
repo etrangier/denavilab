@@ -81,7 +81,7 @@ describe('retratos del cuadro de diálogo', () => {
   const retratos = JSON.parse(readFileSync(join(RAIZ, 'arte', 'retratos.json'), 'utf8')) as { retratos: { id: string; imagen: string; personas: string[] }[] };
   it('cada retrato tiene su imagen en el repo y sus personas existen en las situaciones', () => {
     const nombres = new Set<string>();
-    for (const f of ['provisional.json', 'escalera.json', 'etapas.json']) {
+    for (const f of ['provisional.json', 'escalera.json', 'etapas.json', 'restoranes.json']) {
       const txt = readFileSync(join(RAIZ, 'datos', 'situaciones', f), 'utf8');
       for (const m of txt.matchAll(/"nombre":\s*"([^"]+)"/g)) nombres.add(m[1]!);
     }

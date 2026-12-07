@@ -749,7 +749,8 @@
         "rubia": "arte/bocetos/vinetas/tanda3/escena_66--rubia.gif",
         "molly": "arte/bocetos/vinetas/tanda3/escena_66--molly.gif",
         "alejandra": "arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif",
-        "schair": "arte/bocetos/vinetas/tanda3/escena_66--schair.gif"
+        "schair": "arte/bocetos/vinetas/tanda3/escena_66--schair.gif",
+        "daniela": "arte/bocetos/vinetas/tanda3/escena_66--daniela.gif"
       }
     },
     {
@@ -798,7 +799,8 @@
         "rubia": "arte/bocetos/vinetas/tanda3/escena_70--rubia.gif",
         "molly": "arte/bocetos/vinetas/tanda3/escena_70--molly.gif",
         "alejandra": "arte/bocetos/vinetas/tanda3/escena_70--alejandra.gif",
-        "schair": "arte/bocetos/vinetas/tanda3/escena_70--schair.gif"
+        "schair": "arte/bocetos/vinetas/tanda3/escena_70--schair.gif",
+        "daniela": "arte/bocetos/vinetas/tanda3/escena_70--daniela.gif"
       }
     },
     {
@@ -978,6 +980,36 @@
       "titulo": "El SX de segunda mano en la alfombra",
       "texto": "Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_88.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_89",
+      "numero": 89,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "De fondo en el restorán de la costanera",
+      "texto": "El restorán de tarde: parejas comiendo en mesas con vela, la caja al fondo y tú en el rincón con el sampler sobre el atril, tocando bajito.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_89.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_90",
+      "numero": 90,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "La terraza de verano con turistas",
+      "texto": "La costanera en verano: mesas afuera con sombrilla, turistas conversando y tú con gorra, el sampler sobre el atril y tu parlante a batería al lado.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_90.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_91",
+      "numero": 91,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "El café de Daniela",
+      "texto": "El café chico del centro: Daniela detrás de la barra con una taza humeando, dos mesas de gente conversando y tú en el rincón con el sampler sobre una mesa chica.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_91.gif",
       "musica": null,
       "notas": ""
     }

@@ -110,6 +110,9 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_86]] ✓
 * [[escena_87]] ✓
 * [[escena_88]] ✓
+* [[escena_89]] ✓
+* [[escena_90]] ✓
+* [[escena_91]] ✓
 
 [[Inicio]]
 
@@ -785,7 +788,7 @@ Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
 título: Jam en el garage con bajo y teclado
 imagen: arte/bocetos/vinetas/tanda3/escena_66.gif
 musica: 
-variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_66--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_66--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_66--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_66--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_66--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_66--schair.gif
+variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_66--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_66--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_66--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_66--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_66--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_66--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_66--schair.gif; daniela=arte/bocetos/vinetas/tanda3/escena_66--daniela.gif
 notas: 
 
 Jam en el garage: bajo, teclado y sampler, cada uno con su nota.
@@ -826,7 +829,7 @@ Festival de noche: escenario mediano, luces de colores y público grande que bai
 título: Almuerzo en el trabajo, un audífono cada uno
 imagen: arte/bocetos/vinetas/tanda3/escena_70.gif
 musica: 
-variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_70--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_70--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_70--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_70--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_70--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_70--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_70--schair.gif
+variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_70--pelirroja.gif; morena=arte/bocetos/vinetas/tanda3/escena_70--morena.gif; rizada=arte/bocetos/vinetas/tanda3/escena_70--rizada.gif; rubia=arte/bocetos/vinetas/tanda3/escena_70--rubia.gif; molly=arte/bocetos/vinetas/tanda3/escena_70--molly.gif; alejandra=arte/bocetos/vinetas/tanda3/escena_70--alejandra.gif; schair=arte/bocetos/vinetas/tanda3/escena_70--schair.gif; daniela=arte/bocetos/vinetas/tanda3/escena_70--daniela.gif
 notas: Escena pedida el 2026-12-06 para «mostrar_tema» (la colega del retrato, en la oficina y no en la pieza).
 
 Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.
@@ -1010,6 +1013,36 @@ musica:
 notas: 
 
 Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.
+
+/* [[Escenas]] */
+
+:: escena_89 [escena tocar-en-vivo-publico-y-lugares]
+título: De fondo en el restorán de la costanera
+imagen: arte/bocetos/vinetas/tanda3/escena_89.gif
+musica: 
+notas: 
+
+El restorán de tarde: parejas comiendo en mesas con vela, la caja al fondo y tú en el rincón con el sampler sobre el atril, tocando bajito.
+
+/* [[Escenas]] */
+
+:: escena_90 [escena tocar-en-vivo-publico-y-lugares]
+título: La terraza de verano con turistas
+imagen: arte/bocetos/vinetas/tanda3/escena_90.gif
+musica: 
+notas: 
+
+La costanera en verano: mesas afuera con sombrilla, turistas conversando y tú con gorra, el sampler sobre el atril y tu parlante a batería al lado.
+
+/* [[Escenas]] */
+
+:: escena_91 [escena tocar-en-vivo-publico-y-lugares]
+título: El café de Daniela
+imagen: arte/bocetos/vinetas/tanda3/escena_91.gif
+musica: 
+notas: 
+
+El café chico del centro: Daniela detrás de la barra con una taza humeando, dos mesas de gente conversando y tú en el rincón con el sampler sobre una mesa chica.
 
 /* [[Escenas]] */
 

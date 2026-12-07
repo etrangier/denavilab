@@ -102,6 +102,80 @@ def bar_con_escenario(f, w=12, h=10):
     return im, d
 
 
+def local(f, noche=False, ventana_en='der', muro_izq=(132, 104, 84), muro_der=(152, 122, 98), piso_a=(96, 68, 50), piso_b=(84, 58, 42)):
+    """Un café o restorán chico: muros cálidos, piso de madera, ventana al frente y una repisa con tazas. Devuelve (im, d)."""
+    im, d = lienzo((30, 22, 26) if noche else (214, 196, 170))
+    muros(d, izq=muro_izq, der=muro_der); piso(d, a=piso_a, b=piso_b)
+    ventana(d, ventana_en, 10, 22, 10, 18, noche=noche, f=f)
+    X, Y = iso(2, 0)                                                                    # repisa de tazas en el muro del fondo
+    d.line([(X, Y - 34), (X + 30, Y - 19)], fill=P['madera_osc'])
+    for k in range(4): d.rectangle([X + 3 + k * 7, Y - 36 + int(k * 3.5), X + 5 + k * 7, Y - 34 + int(k * 3.5)], fill=P['crema'], outline=LINEA)
+    return im, d
+
+
+def pizarra(d, muro='der', a=2, z=26, w=7, alt=14):
+    """Pizarra de menú en el muro: marco de madera, fondo oscuro y tres líneas de tiza de colores."""
+    pts = en_muro(d, muro, a, z, w, alt, (34, 40, 38), P['madera_osc'])
+    (x0, y0), (x1, y1) = pts[0], pts[1]
+    dy = (y1 - y0) / max(1, (x1 - x0))
+    for k, c in enumerate((P['crema'], P['coral'], P['teal'])):
+        sx0, sx1 = 2, w * 2 - 3 - (k % 2) * 3
+        d.line([(x0 + sx0, y0 + 4 + k * 4 + int(sx0 * dy)), (x0 + sx1, y0 + 4 + k * 4 + int(sx1 * dy))], fill=c)
+
+
+def lampara_colgante(d, x, y, z=34, color=P['coral']):
+    """Ampolleta colgando del cielo sobre una mesa: cable, pantalla cónica y luz."""
+    X, Y = iso(x, y); Y -= z
+    d.line([(X, Y - 18), (X, Y - 6)], fill=LINEA)
+    d.polygon([(X - 4, Y), (X, Y - 6), (X + 4, Y)], fill=color, outline=LINEA)
+    d.point((X, Y + 1), fill=P['amarillo']); d.point((X - 1, Y + 1), fill=(255, 236, 160)); d.point((X + 1, Y + 1), fill=(255, 236, 160))
+
+
+def cafetera(d, x, y, z, f=0):
+    """Máquina de café sobre la barra: cuerpo plateado, boquilla, una taza debajo y vapor."""
+    r = prisma(d, x, y, z, 2, 2, 7, METAL)
+    cx, cy = (r['Ct'][0] + r['Bt'][0]) // 2, r['C'][1] - 2
+    d.point((cx, cy), fill=P['rojo']); d.point((cx, cy - 3), fill=P['teal'])
+    vapor(d, r['Ct'][0], r['Ct'][1] - 8, f=f)
+
+
+def macetero(d, x, y, alto=8, flor=None):
+    """Macetero cuadrado con una mata y, si se pide, un par de flores."""
+    prisma(d, x, y, 0, 2, 2, 4, (P['coral'], P['coral_osc'], (210, 150, 80)))
+    X, Y = iso(x + 1, y + 1); Y -= 4
+    d.ellipse([X - 4, Y - alto, X + 4, Y - 1], fill=(62, 96, 66), outline=LINEA)
+    d.point((X - 1, Y - alto + 2), fill=(82, 120, 90)); d.point((X + 2, Y - 3), fill=(82, 120, 90))
+    if flor:
+        d.point((X - 2, Y - alto + 1), fill=flor); d.point((X + 2, Y - alto), fill=flor)
+
+
+def mesa_con_gente(im, q, x, y, quienes, f=0, platos=True):
+    """Una mesa con una o dos personas sentadas detrás, mirando al que mira (como el sofá de la escena 60): primero las
+    sillas y la gente, después la mesa delante, que les tapa las piernas y queda a la vista con los platos y la vela.
+    Devuelve [(quien, X, Y)] de los sentados."""
+    d = ImageDraw.Draw(im)
+    salida = []
+    for k, quien in enumerate(quienes):
+        if quien is None: continue
+        silla(d, x + k * 8, y - 1, 'atras')
+        sp = pose_sentado(otro(quien, q if k == 0 else dict(q, bob=1 - q['bob'])))
+        X, Y = poner(im, sp, x + k * 8, y, dz=6); salida.append((quien, X, Y)); d = ImageDraw.Draw(im)
+    ancho = 10 if len([x_ for x_ in quienes if x_]) > 1 else 6
+    mesa_chica(d, x - 1, y + 3, ancho, 4, 9)
+    if platos:                                                                          # mantel: franjas claras sobre la cubierta
+        for k in range(1, ancho, 3):
+            A, B = iso(x - 1 + k, y + 3), iso(x - 1 + k, y + 7); d.line([(A[0], A[1] - 9), (B[0], B[1] - 9)], fill=P['crema_osc'])
+        for k in range(1, 4, 2):
+            A, B = iso(x - 1, y + 3 + k), iso(x - 1 + ancho, y + 3 + k); d.line([(A[0], A[1] - 9), (B[0], B[1] - 9)], fill=P['crema_osc'])
+    if platos:
+        for k, quien in enumerate(quienes):
+            if quien is None: continue
+            cx, cy = iso(x + 1 + k * 7, y + 4); d.ellipse([cx - 2, cy - 10, cx + 2, cy - 8], fill=P['crema'], outline=LINEA)
+            d.line([(cx + 5, cy - 12), (cx + 5, cy - 9)], fill=(200, 214, 224)); d.point((cx + 5, cy - 13), fill=P['blanco'])   # una copa
+        cx, cy = iso(x + 3, y + 6); d.line([(cx, cy - 10), (cx, cy - 13)], fill=P['crema']); d.point((cx, cy - 14), fill=P['amarillo'] if f % 2 else P['coral'])
+    return salida
+
+
 # ---------- escenas ----------
 def e54(f):  # micro abierto, solo con el sampler, público indiferente mirando el celular en la barra
     q = cuadro3(f); im, d = bar_con_escenario(f)
@@ -786,6 +860,65 @@ def e87(f):  # el sampler nuevo recién sacado de la caja: sentado en la alfombr
     ex, ey = cabeza(X, Y); pregunta(d, ex, ey + q['fl']); exclamacion(d, ex + 8, ey - 6 - q['fl']); return im
 
 
+def e89(f):  # el restorán de la costanera de tarde: parejas comiendo al fondo, tú adelante en el rincón con el sampler sobre el atril
+    q = cuadro3(f); im, d = local(f, ventana_en='izq')
+    pizarra(d, 'izq', 22, 26, 6, 12); botellas(d, 'der', 21, 32, 8); planta(d, LADO - 3, LADO - 4, 16)   # el menú en la pizarra, la repisa sobre la caja, la planta del rincón
+    meson(d, LADO - 7, 1, 6, 3, 12)                                                      # la caja, al fondo a la derecha
+    for (lx, ly) in ((6, 5), (25, 7), (22, 23)): lampara_colgante(d, lx, ly)             # una lámpara sobre cada mesa
+    g = mesa_con_gente(im, q, 2, 2, ('publico', 'pelirroja'), f) + mesa_con_gente(im, q, 21, 4, ('mayor', 'publico2'), f) + \
+        mesa_con_gente(im, q, 20, 20, ('rizada', None), f)
+    d = ImageDraw.Draw(im)
+    hm = mesa_sampler(d, 4, 23, 0)                                                       # el atril adelante, en el rincón izquierdo
+    X, Y = poner(im, yo(q), 5, 21, dz=0); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    for k, (quien, gx, gy) in enumerate(g):
+        if k == 1: ex, ey = cabeza(gx, gy); corazon(d, ex, ey + q['fl'])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e90(f):  # la terraza de verano con turistas: la costanera, mesas afuera con sombrilla, tú con gorra y tu parlante a batería al lado
+    q = cuadro3(f); im, d = exterior(f=f, mar=True, suelo=((176, 160, 124), (150, 136, 104)))
+    prisma(d, 0, 0, 0, LADO, LADO, 3, MADERA)                                            # la tarima de madera de la terraza: el plano isométrico donde pasa todo
+    for k in range(3, LADO, 3):
+        A, B = iso(k, 0), iso(k, LADO); d.line([(A[0], A[1] - 3), (B[0], B[1] - 3)], fill=MADERA_OSC[0])   # las tablas
+    sp = gorra(yo(q))
+    g = mesa_con_gente(im, q, 2, 2, ('publico3', 'rubia'), f) + mesa_con_gente(im, q, 21, 4, ('mayor', 'musico'), f)
+    d = ImageDraw.Draw(im)
+    px, py = iso(29, 1)
+    d.ellipse([px - 14, py - 6, px + 14, py + 2], fill=(150, 112, 80))                                   # la sombra de la sombrilla sobre la tarima
+    d.line([(px, py - 2), (px, py - 44)], fill=P['madera_osc'])                                           # la sombrilla del rincón, por encima de las cabezas
+    d.polygon([(px - 18, py - 40), (px, py - 52), (px + 18, py - 40)], fill=P['coral'], outline=LINEA)
+    for k in range(-16, 17, 8): d.line([(px + k, py - 40 + abs(k) * 12 // 18), (px + k, py - 38 + abs(k) * 12 // 18)], fill=P['coral_osc'])   # el fleco
+    for (mx, my) in ((0, 27), (27, 0), (12, 27)): macetero(d, mx, my, 8, P['rojo'] if mx else P['amarillo'])   # maceteros en los bordes de la tarima
+    g += mesa_con_gente(im, q, 20, 20, ('alejandra', None), f)
+    d = ImageDraw.Draw(im)
+    hm = mesa_sampler(d, 4, 23, 3)
+    X, Y = poner(im, sp, 5, 21, dz=3); d = ImageDraw.Draw(im)
+    manos_tocando(d, sp, *hm, f)
+    parlante(d, 2, 27, 12, 3, 3)                                                         # el parlante portátil, chico, a tu izquierda y delante
+    for k, (quien, gx, gy) in enumerate(g):
+        if k % 2 == 0: ex, ey = cabeza(gx, gy); nota(d, ex + 3, ey - 2 + q['fl'], (P['teal'], P['coral'], P['amarillo'])[(k // 2) % 3])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
+def e91(f):  # el café de Daniela: ella detrás de la barra, dos mesas de gente conversando y tú adelante con el sampler sobre una mesa chica
+    q = cuadro3(f); im, d = local(f, ventana_en='izq', muro_izq=(170, 150, 120), muro_der=(190, 170, 140), piso_a=(120, 96, 70), piso_b=(106, 84, 60))
+    pizarra(d, 'der', 15, 28, 6, 12); afiche(d, 'izq', 22, 26, 5, 10, P['rosa']); planta(d, LADO - 3, LADO - 4, 14)   # el menú, un afiche de un ciclo y la planta del rincón
+    X2, Y2 = poner(im, otro('daniela', q), LADO - 6, 0, dz=0); d = ImageDraw.Draw(im)   # Daniela, detrás de la barra
+    meson(d, LADO - 9, 3, 8, 3, 12); equipo(d, LADO - 6, 4, 12, 'taza'); vapor(d, *iso(LADO - 5, 4), f=f)
+    cafetera(d, LADO - 9, 3, 12, f)                                                      # la máquina de café en la punta de la barra
+    for (lx, ly) in ((6, 5), (22, 17)): lampara_colgante(d, lx, ly, 34, P['teal'])        # una lámpara sobre cada mesa
+    g = mesa_con_gente(im, q, 2, 2, ('molly', 'morena'), f, platos=False) + mesa_con_gente(im, q, 20, 15, ('amiga', None), f, platos=False)
+    d = ImageDraw.Draw(im)
+    for k, (quien, gx, gy) in enumerate(g):
+        d.rectangle([gx - 1, gy - 7, gx + 1, gy - 5], fill=P['crema'], outline=LINEA)     # una taza delante de cada uno, sobre la mesa
+    hm = mesa_sampler(d, 4, 23, 0)                                                       # tu mesa chica adelante, el sampler encima
+    X, Y = poner(im, yo(q), 5, 21, dz=0); d = ImageDraw.Draw(im)
+    manos_tocando(d, yo(q), *hm, f)
+    ex2, ey2 = cabeza(X2, Y2); corazon(d, ex2, ey2 + q['fl'])
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+
+
 def e88(f):  # el SX de segunda mano: sentado en la alfombra, el equipo plateado al frente, la tarjeta del dueño anterior y el celular con el manual
     q = cuadro3(f); im, d = pieza(f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
     sp = pose_sentado(yo(q))
@@ -830,6 +963,9 @@ ESCENAS = {
     'escena_86': (e86, 'Ukelele en la banca de la plaza', 'La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.'),
     'escena_87': (e87, 'El sampler nuevo sobre la mesa', 'Sentado en la alfombra con el sampler nuevo al frente, el manual abierto y la caja vacía al lado: otra curva de aprendizaje.'),
     'escena_88': (e88, 'El SX de segunda mano en la alfombra', 'Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.'),
+    'escena_89': (e89, 'De fondo en el restorán de la costanera', 'El restorán de tarde: parejas comiendo en mesas con vela, la caja al fondo y tú en el rincón con el sampler sobre el atril, tocando bajito.'),
+    'escena_90': (e90, 'La terraza de verano con turistas', 'La costanera en verano: mesas afuera con sombrilla, turistas conversando y tú con gorra, el sampler sobre el atril y tu parlante a batería al lado.'),
+    'escena_91': (e91, 'El café de Daniela', 'El café chico del centro: Daniela detrás de la barra con una taza humeando, dos mesas de gente conversando y tú en el rincón con el sampler sobre una mesa chica.'),
     'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }
 

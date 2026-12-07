@@ -36,7 +36,7 @@ def yo(q, *mods):
 # sprite propio que diga ACOMPANANTE, y la escena se guarda además como escena_NN--<personaje>.gif.
 VARIANTES = {'escena_16': 'musico', 'escena_26': 'barman', 'escena_30': 'amiga', 'escena_34': 'amiga', 'escena_35': 'amiga',
              'escena_36': 'amiga', 'escena_44': 'mayor', 'escena_49': 'mayor', 'escena_66': 'musico', 'escena_70': 'amiga'}
-PERSONAJES_CON_SPRITE = ['pelirroja', 'morena', 'rizada', 'rubia', 'molly', 'alejandra', 'schair']
+PERSONAJES_CON_SPRITE = ['pelirroja', 'morena', 'rizada', 'rubia', 'molly', 'alejandra', 'schair', 'daniela']
 ACOMPANANTE = {'rol': None, 'quien': None}
 
 

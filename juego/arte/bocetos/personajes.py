@@ -181,6 +181,32 @@ PEINADOS = {
             ".......#DM............MD#",
             "........##............##",
         ], atras=[]),
+    'daniela': dict(  # pelo negro largo y liso con raya al medio, vincha gris con una piedra rosada al centro, cae por delante de los hombros
+        frente=[
+            "............#MMMMMM#",
+            "..........#MMMMMMMMMM#",
+            ".........#MMLMMMMMMMMM#",
+            "........#MMLMMMMDMMMMMM#",
+            "........#MMMMMMMDMMMMMM#",
+            ".......#MGGGGGGPGGGGGGGM#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            "......#DM#............#MD#",
+            ".......#DM............MD#",
+            ".......#DM............MD#",
+            "......#DMM............MMD#",
+            "......#DMM............MMD#",
+            ".......#DM............MD#",
+            ".......#DM............MD#",
+            "........##............##",
+        ], atras=[]),
     'alejandra': dict(  # chasquilla en puntas que tapa la frente, pelo corto y una cola alta al lado con elástico rojo
         frente=[
             "............#MMMMMMM#",
@@ -289,6 +315,8 @@ PERSONAJES = {
                     pantalon=[(50, 60, 90), (76, 92, 130)], piel=PIEL, iris=(60, 140, 60), extras=['cuello']),
     'alejandra': dict(pelo=[(26, 30, 84), (40, 50, 124), (76, 92, 170)], ropa=[(190, 190, 200), (228, 228, 236), (250, 250, 252)],
                  pantalon=[(40, 40, 50), (70, 70, 84)], piel=PIEL, iris=(50, 140, 130), extras=['cuello', 'corbata_naranja']),
+    'daniela': dict(pelo=[(16, 14, 22), (34, 32, 46), (70, 68, 90)], ropa=[(84, 86, 100), (124, 126, 142), (164, 166, 182)],
+                    pantalon=[(36, 36, 46), (62, 62, 76)], piel=PIEL, iris=(70, 46, 30), extras=['collar', 'aro_dorado']),
     'rubia': dict(pelo=[(176, 136, 30), (228, 192, 60), (250, 230, 120)], ropa=[(200, 200, 206), (230, 230, 236), (250, 250, 252)],
                   pantalon=[(60, 50, 44), (96, 80, 70)], piel=PIEL, iris=(60, 110, 170), extras=['tirantes', 'pecas']),
 }
@@ -296,7 +324,7 @@ PERSONAJES = {
 
 def pintar_mapa(px, mapa, pelo):
     osc, med, cla = pelo
-    colores = {'#': TRAZO, 'D': osc, 'M': med, 'L': cla, 'B': (178, 190, 72), 'R': (200, 60, 60)}
+    colores = {'#': TRAZO, 'D': osc, 'M': med, 'L': cla, 'B': (178, 190, 72), 'R': (200, 60, 60), 'G': (118, 118, 136), 'P': (214, 96, 168)}
     for y, fila in enumerate(mapa):
         for x, ch in enumerate(fila.ljust(32, '.')):
             if ch in colores:
@@ -336,6 +364,8 @@ def extras(s, lista, ropa, piel):
         if e == 'aros_verdes':
             for x in (8, 23):
                 d.point((x, 15), fill=(60, 150, 90)); d.point((x, 16), fill=(60, 150, 90))
+        elif e == 'aro_dorado':   # un solo aro grande, al lado izquierdo de la cara (como en el retrato del dueño)
+            d.rectangle([7, 12, 8, 14], fill=(226, 184, 64)); d.point((8, 13), fill=(250, 226, 130))
         elif e == 'aros_rojos':
             for x in (7, 24):
                 d.point((x, 12), fill=(200, 60, 60))

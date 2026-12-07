@@ -31,7 +31,7 @@ describe('R2: toda opción del catálogo declara su oficio', () => {
     const sinDeclarar = m.catalogo.situaciones.flatMap((s) => s.opciones.filter((o) => !Object.hasOwn(o, 'habilidad')).map((o) => `${s.id}/${o.id}`));
     expect(sinDeclarar).toEqual([]);
     const conOficio = m.catalogo.situaciones.flatMap((s) => s.opciones).filter((o) => o.habilidad).length;
-    expect(conOficio).toBe(216); // 75 hasta la fase 1 + 23 + 24 + 23 + 24 de las tandas 1 a 4 + 47 de los momentos (con el primer trimestre del SX); 107 + 48 quedan en null a propósito
+    expect(conOficio).toBe(235); // 75 hasta la fase 1 + 23 + 24 + 23 + 24 de las tandas 1 a 4 + 47 de los momentos (con el primer trimestre del SX) + 19 de los restoranes; 107 + 48 + 9 quedan en null a propósito
   });
 });
 

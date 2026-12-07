@@ -20,7 +20,7 @@ import {
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
-import { averias, comprar, conPrestado, EquipoInvalido, equipoDelAnio, equipoInicial, usarEquipo, vender } from './equipo.ts';
+import { averias, comprar, conPrestado, EquipoInvalido, equipoDelAnio, equipoInicial, modificadoresDePreparacion, usarEquipo, vender } from './equipo.ts';
 import { cerrarEstudio, estudioInicial, modificadoresDeEstudio, prepararEstudio, responderEstudio } from './estudio.ts';
 import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
@@ -121,9 +121,19 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
   return s.condiciones.every((c) => c.equipo !== undefined
     ? e.equipo.tengo.some((x) => x.catalogo === c.equipo)
+    : c.hito !== undefined
+    ? c.hito in e.hitos
+    : c.fuente !== undefined
+    ? cumpleCondicionFuente(e, c.fuente, c.min)
     : c.variable === undefined
       ? cumpleCondicionPersona(e, c)
       : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));
+}
+
+/** Una fuente de ingreso activa; con `min`, que lleve al menos esos trimestres abierta (DISENO_RESTORANES.md §5). */
+function cumpleCondicionFuente(e: Estado, id: string, min?: number): boolean {
+  const f = e.carrera.fuentes.find((x) => x.id === id);
+  return !!f && (min === undefined || e.ronda - f.desde >= min);
 }
 
 /** Elige la situación de la ronda y arma sus opciones (con recuperación y apoyo si corresponde). */
@@ -235,6 +245,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   mods.push(...modificadoresDePersona(e, o, r));
   mods.push(...modificadoresDeRed(e, o, r));
   mods.push(...modificadoresDeEstudio(e));
+  mods.push(...modificadoresDePreparacion(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -316,6 +327,7 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   if (inversion > 0) gastarEnMusica(b, inversion * pesosPorPuntoInversion(b, r), `Inversión personal (${inversion})`, r);
   gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
   if (o.compra) comprar(b, [o.compra], m.equipos, r, false); // el precio ya va en costoPesos (prepararRonda)
+  if (o.suelta?.length) soltarFuentes(b, o.suelta);
   pagarCuidado(b, o, r);
   alElegirConPersona(b, o, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);

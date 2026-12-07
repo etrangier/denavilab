@@ -21,6 +21,7 @@ RETRATOS = {
     'alejandra': ('caras-2.png', (146, 146, 290, 290)),
     'rubia': ('caras-2.png', (290, 146, 434, 290)),
     'alex': ('caras-2.png', (290, 0, 434, 144)),
+    'daniela': ('caras-2.png', (434, 0, 578, 144)),             # pelo negro, vincha y aro grande: la dueña del café (DISENO_RESTORANES.md)
     'schair': ('caras-3-schair.png', (0, 0, 144, 150)),           # neutro
     'schair-habla': ('caras-3-schair.png', (144, 0, 288, 150)),
     'schair-molesto': ('caras-3-schair.png', (288, 0, 432, 150)),

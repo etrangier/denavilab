@@ -231,6 +231,17 @@
     "rondas": 1,
     "horasPorNivel": 1.2
    }
+  },
+  {
+   "id": "parlante_portatil",
+   "nombre": "Parlante portátil a batería con atril",
+   "tipo": "otro",
+   "capacidades": [
+    "amplificar"
+   ],
+   "precioNuevo": 250000,
+   "precioUsado": 150000,
+   "descripcion": "Un parlante a batería que cabe en la mochila, con su atril: para no depender del sonido del local en cafés y restoranes (DISENO_RESTORANES.md). Precio de juego, sin verificar."
   }
  ]
 }

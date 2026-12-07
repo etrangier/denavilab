@@ -103,6 +103,15 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[subir_tema]]
 * [[aniversario_instituto]]
 
+''El circuito de los restoranes: tocar con el sampler, de fondo, en la ciudad (DISENO_RESTORANES.md)'' (restoranes.json)
+* [[micro_abierto_con_el_sampler]]
+* [[cafe_de_la_tarde]]
+* [[restoran_de_la_costanera]]
+* [[la_mochila_y_la_micro]]
+* [[invertir_en_el_circuito]]
+* [[temporada_de_verano]]
+* [[el_local_cambia_de_dueno]]
+
 [[Inicio]]
 
 :: productor_opinion [situacion escalera]
@@ -3266,4 +3275,242 @@ Dices que no: prefieres no mezclar el trabajo con la música
 (sin consecuencia escrita todavía)
 
 /* [[aniversario_instituto]] */
+
+:: micro_abierto_con_el_sampler [situacion restoranes]
+/* Molly, profesora de música, organiza el micrófono abierto del centro cultural · escena: escena_55 */
+El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
+
+/* opciones: [[micro_abierto_con_el_sampler/set_corto]] [[micro_abierto_con_el_sampler/de_fondo]] [[micro_abierto_con_el_sampler/antes_del_programa]] [[micro_abierto_con_el_sampler/no]] · [[Situaciones]] */
+
+:: micro_abierto_con_el_sampler/set_corto [opcion]
+Un set de diez minutos con {samplear}, lo que tienes más armado
+/* 50% de éxito, 4 h, salud -1, oficio: directo */
+Diez minutos que pasan rápido. Al bajar, una mujer de pelo tomado te dice que tiene un café y que eso sonaría bien de fondo.
+
+/* [[micro_abierto_con_el_sampler]] */
+
+:: micro_abierto_con_el_sampler/de_fondo [opcion]
+Lo mismo, pero avisas que es música de fondo: que sigan conversando
+/* 55% de éxito, 4 h, oficio: directo */
+Nadie se calla y está bien: la sala suena distinta con tu música debajo. Al final, la dueña de un café te deja su número.
+
+/* [[micro_abierto_con_el_sampler]] */
+
+:: micro_abierto_con_el_sampler/antes_del_programa [opcion]
+Preguntas si puedes tocar mientras la gente llega, antes del programa
+/* 65% de éxito, 3 h, oficio: difusion */
+Tocas con las luces prendidas y la gente entrando. Dos personas te preguntan qué es eso que suena; una tiene un café.
+
+/* [[micro_abierto_con_el_sampler]] */
+
+:: micro_abierto_con_el_sampler/no [opcion]
+No: te anotaste y te borras antes de que empiece
+/* 90% de éxito, sin oficio */
+Te vas con el sampler en la mochila sin haberlo sacado.
+
+/* [[micro_abierto_con_el_sampler]] */
+
+:: cafe_de_la_tarde [situacion restoranes]
+/* Daniela, dueña de un café en el centro, te escuchó en el micrófono abierto · escena: escena_91 */
+Daniela te escribe: tiene un café chico en el centro y los sábados en la tarde se le llena de gente que conversa. Te ofrece dos horas de fondo con {samplear}, el consumo y veinte mil. «Nada fuerte, que se pueda hablar encima».
+
+/* opciones: [[cafe_de_la_tarde/tocar_lo_tuyo]] [[cafe_de_la_tarde/set_largo]] [[cafe_de_la_tarde/quincenal]] [[cafe_de_la_tarde/no]] · [[Situaciones]] */
+
+:: cafe_de_la_tarde/tocar_lo_tuyo [opcion]
+Aceptas y tocas lo tuyo, bajito
+/* 60% de éxito, 4 h, oficio: directo */
+Dos horas de lo-fi entre tazas. Nadie aplaude y nadie se va; Daniela te paga en la caja y te pregunta si vuelves.
+
+/* [[cafe_de_la_tarde]] */
+
+:: cafe_de_la_tarde/set_largo [opcion]
+Aceptas y preparas un set largo solo para eso
+/* 60% de éxito, 8 h, oficio: produccion */
+Armas dos horas de ambient que no se repiten. Las preparas en la semana y las tocas con la ventana empañada. Te vas contento.
+
+/* [[cafe_de_la_tarde]] */
+
+:: cafe_de_la_tarde/quincenal [opcion]
+Le propones que sea cada quince días, desde ya
+/* 40% de éxito, 4 h, oficio: difusion */
+Daniela lo piensa un segundo y dice que sí: dos sábados al mes, cuarenta mil. Tu primera fecha fija, a diez cuadras de tu casa.
+
+/* [[cafe_de_la_tarde]] */
+
+:: cafe_de_la_tarde/no [opcion]
+Le dices que gracias, pero que lo tuyo no es música de fondo
+/* 90% de éxito, sin oficio */
+Daniela te dice que la puerta queda abierta. Te quedas pensando en eso camino a casa.
+
+/* [[cafe_de_la_tarde]] */
+
+:: restoran_de_la_costanera [situacion restoranes]
+/* El restorán de la costanera, el dueño te escuchó en el café de Daniela · escena: escena_89 */
+El dueño de un restorán de la costanera comió en el café de Daniela un sábado y te quiere los jueves y viernes: música de fondo mientras la gente cena, volumen bajo, sin hablar por el micrófono. Ochenta mil al mes. El parlante es el del local.
+
+/* opciones: [[restoran_de_la_costanera/ambient]] [[restoran_de_la_costanera/deep_house]] [[restoran_de_la_costanera/negociar]] [[restoran_de_la_costanera/una_noche]] · [[Situaciones]] */
+
+:: restoran_de_la_costanera/ambient [opcion]
+Ambient para la cena: aceptas
+/* 55% de éxito, 3 h, oficio: directo */
+Los jueves y viernes se vuelven parte de la semana. Tocas mirando el mar por la ventana y la gente come sin saber que la música tiene autor.
+
+/* [[restoran_de_la_costanera]] */
+
+:: restoran_de_la_costanera/deep_house [opcion]
+Deep house suave hacia el cierre, cuando quedan las mesas de amigos
+/* 45% de éxito, 3 h, oficio: directo */
+Las últimas mesas se quedan más de lo que pensaban. El dueño te presenta a gente que vuelve todas las semanas.
+
+/* [[restoran_de_la_costanera]] */
+
+:: restoran_de_la_costanera/negociar [opcion]
+Lo mismo, pero por ciento veinte: dos noches son dos noches
+/* 35% de éxito, 3 h, oficio: difusion */
+Te mira un rato largo y acepta. Aprendes que pedir no cuesta nada más que ese rato.
+
+/* [[restoran_de_la_costanera]] */
+
+:: restoran_de_la_costanera/una_noche [opcion]
+Solo una noche, a prueba, por treinta mil
+/* 65% de éxito, 3 h, oficio: directo */
+Una noche de viernes. Suena bien, cobras y te vas en micro. El dueño dice que te va a llamar.
+
+/* [[restoran_de_la_costanera]] */
+
+:: la_mochila_y_la_micro [situacion restoranes]
+/* La micro de las siete, un jueves de lluvia, camino al restorán · escena: escena_18 */
+Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.
+
+/* opciones: [[la_mochila_y_la_micro/en_micro]] [[la_mochila_y_la_micro/en_auto]] [[la_mochila_y_la_micro/te_quedas]] [[la_mochila_y_la_micro/con_teclado]] · [[Situaciones]] */
+
+:: la_mochila_y_la_micro/en_micro [opcion]
+Vas en micro, como siempre, con la mochila en las piernas
+/* 85% de éxito, sin oficio */
+Llegas mojado y a tiempo. Diez minutos después estás tocando con el abrigo puesto y nadie se da cuenta.
+
+/* [[la_mochila_y_la_micro]] */
+
+:: la_mochila_y_la_micro/en_auto [opcion]
+Pides que te lleven en auto y pagas la vuelta
+/* 90% de éxito, $8.000, sin oficio */
+Llegas seco. Te costó lo que ganas en media noche, pero el abrigo no gotea sobre el sampler.
+
+/* [[la_mochila_y_la_micro]] */
+
+:: la_mochila_y_la_micro/te_quedas [opcion]
+Te quedas en casa y avisas que con este tiempo no
+/* 90% de éxito, credibilidad -1, sin oficio */
+El dueño contesta un «ok» corto. La noche que no fuiste no se paga, y la próxima te saluda con menos ganas.
+
+/* [[la_mochila_y_la_micro]] */
+
+:: la_mochila_y_la_micro/con_teclado [opcion]
+Llevas también el teclado, por si acaso
+/* 55% de éxito, 2 h, oficio: directo */
+El teclado no cabe en la mochila: lo llevas abrazado en la micro. Tocas dos temas con acordes de verdad y el dueño lo nota.
+
+/* [[la_mochila_y_la_micro]] */
+
+:: invertir_en_el_circuito [situacion restoranes]
+/* El parlante del local, zumba desde el primer set · escena: escena_89 */
+El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.
+
+/* opciones: [[invertir_en_el_circuito/comprar]] [[invertir_en_el_circuito/usado]] [[invertir_en_el_circuito/prestado]] [[invertir_en_el_circuito/del_local]] · [[Situaciones]] */
+
+:: invertir_en_el_circuito/comprar [opcion]
+Compras un parlante portátil a batería y un atril, nuevos
+/* 95% de éxito, sin oficio */
+Lo pruebas en la pieza a volumen de café. Desde ahora el sonido de tus sets lo pones tú, en cualquier local.
+
+/* [[invertir_en_el_circuito]] */
+
+:: invertir_en_el_circuito/usado [opcion]
+Compras uno usado, de una banda que se separó
+/* 85% de éxito, sin oficio */
+Tiene una abolladura y suena perfecto. Desde ahora el sonido de tus sets lo pones tú.
+
+/* [[invertir_en_el_circuito]] */
+
+:: invertir_en_el_circuito/prestado [opcion]
+Le pides uno prestado a Pablo por un tiempo
+/* 55% de éxito, oficio: difusion */
+Pablo te lo pasa con la condición de que lo cuides más que a él. Suena bien, pero no es tuyo: en cualquier momento te lo pide.
+
+/* [[invertir_en_el_circuito]] */
+
+:: invertir_en_el_circuito/del_local [opcion]
+Sigues con el del local y aprendes a esquivar el zumbido
+/* 70% de éxito, 2 h, oficio: directo */
+Encuentras el volumen donde zumba menos. Funciona hasta que no funciona.
+
+/* [[invertir_en_el_circuito]] */
+
+:: temporada_de_verano [situacion restoranes]
+/* La terraza con turistas, enero y febrero en la costanera · escena: escena_90 */
+Verano. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas.
+
+/* opciones: [[temporada_de_verano/los_tres]] [[temporada_de_verano/uno]] [[temporada_de_verano/ciclo]] [[temporada_de_verano/no]] · [[Situaciones]] */
+
+:: temporada_de_verano/los_tres [opcion]
+Tomas los tres: un verano de tocar todas las noches
+/* 55% de éxito, 10 h, salud -1, oficio: directo */
+Enero y febrero pasan en micro, entre terrazas. Duermes poco, cobras bien y el sampler aprende contigo.
+
+/* [[temporada_de_verano]] */
+
+:: temporada_de_verano/uno [opcion]
+Tomas uno y cuidas el cuerpo
+/* 65% de éxito, 5 h, oficio: directo */
+La terraza, tres noches a la semana. El resto del verano es tuyo.
+
+/* [[temporada_de_verano]] */
+
+:: temporada_de_verano/ciclo [opcion]
+Les propones un ciclo con otros músicos de la ciudad, turnándose
+/* 45% de éxito, 6 h, oficio: difusion */
+Armas una lista de cinco personas que tocan en la ciudad y una tabla de fechas. Por primera vez el circuito tiene nombre y no es solo tuyo.
+
+/* [[temporada_de_verano]] */
+
+:: temporada_de_verano/no [opcion]
+No: el verano es para producir
+/* 90% de éxito, sin oficio */
+Dices que no a plata de verdad. La pieza con la ventana abierta y el sampler sobre el escritorio también es una decisión.
+
+/* [[temporada_de_verano]] */
+
+:: el_local_cambia_de_dueno [situacion restoranes]
+/* El dueño nuevo del restorán, quiere «algo más alegre» · escena: escena_89 */
+El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.
+
+/* opciones: [[el_local_cambia_de_dueno/house_suave]] [[el_local_cambia_de_dueno/te_vas]] [[el_local_cambia_de_dueno/cumbia]] [[el_local_cambia_de_dueno/mes_de_prueba]] · [[Situaciones]] */
+
+:: el_local_cambia_de_dueno/house_suave [opcion]
+Le propones house, pero suave: que se mueva sin que nadie grite
+/* 55% de éxito, 3 h, oficio: directo */
+Subes el pulso un poco y bajas los agudos. El dueño asiente desde la caja. Sigues.
+
+/* [[el_local_cambia_de_dueno]] */
+
+:: el_local_cambia_de_dueno/te_vas [opcion]
+Le dices que lo tuyo es esto, y te vas
+/* 90% de éxito, sin oficio */
+Guardas el sampler con calma. Pierdes las dos noches, pero sales sabiendo qué haces y qué no.
+
+/* [[el_local_cambia_de_dueno]] */
+
+:: el_local_cambia_de_dueno/cumbia [opcion]
+Aceptas tocar cumbia con el sampler, a ver qué pasa
+/* 45% de éxito, 4 h, oficio: directo */
+Samplear cumbia resulta más difícil y más entretenido de lo que creías. La gente baila entre las mesas. No era tu plan.
+
+/* [[el_local_cambia_de_dueno]] */
+
+:: el_local_cambia_de_dueno/mes_de_prueba [opcion]
+Negocias un mes de prueba con lo tuyo, y después hablan
+/* 40% de éxito, 3 h, oficio: difusion */
+Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti.
+
+/* [[el_local_cambia_de_dueno]] */
 
