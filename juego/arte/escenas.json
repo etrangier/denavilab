@@ -800,6 +800,16 @@
         "alejandra": "arte/bocetos/vinetas/tanda3/escena_70--alejandra.gif",
         "schair": "arte/bocetos/vinetas/tanda3/escena_70--schair.gif"
       }
+    },
+    {
+      "id": "escena_71",
+      "numero": 71,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "En un bote en la bahía, tocando el sampler",
+      "texto": "Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_71.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

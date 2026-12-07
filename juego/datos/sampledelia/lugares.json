@@ -51,6 +51,15 @@
    "estilos": ["Folclor", "Bolero", "Grabaciones caseras"]
   },
   {
+   "id": "bahia",
+   "tipo": "grabar",
+   "nombre": "la orilla de la bahía",
+   "texto": "Caminas por la arena negra con el grabador encendido: el agua que se retira entre las piedras, un cormorán, tus pasos. Vuelves con la cabeza más despejada que el micrófono.",
+   "horas": 3,
+   "pesos": 0,
+   "estilos": ["Ambient", "Experimental"]
+  },
+  {
    "id": "costanera",
    "tipo": "grabar",
    "nombre": "la costanera con viento",

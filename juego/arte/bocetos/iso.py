@@ -737,6 +737,22 @@ def gorro(sp, color=(60, 60, 72)):
     return s
 
 
+def gorra(sp, color=(58, 84, 110), visera=None):
+    """Una gorra con visera sobre el pelo (pedido del dueño): la copa tapa la parte alta de la cabeza en dos tonos,
+    con botón arriba, y la visera sale hacia donde mira la cara (la derecha). El flequillo sigue asomando debajo."""
+    s = sp.copy(); d = ImageDraw.Draw(s); px = s.load()
+    osc = tuple(max(0, c - 26) for c in color); visera = visera or osc
+    for y in range(0, 6):                                                   # la copa: solo donde ya había pelo
+        for x in range(32):
+            if px[x, y][3]:
+                px[x, y] = (*(color if y < 3 else osc), 255)
+    d.line([(9, 6), (22, 6)], fill=LINEA)                                   # el borde de la copa
+    d.rectangle([15, 0, 16, 0], fill=osc)                                   # el botón
+    d.rectangle([17, 6, 26, 7], fill=visera, outline=LINEA)                 # la visera, hacia la derecha
+    d.line([(18, 6), (25, 6)], fill=color)
+    return s
+
+
 def mochila(sp):
     s = sp.copy()
     d = ImageDraw.Draw(s)

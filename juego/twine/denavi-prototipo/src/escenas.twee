@@ -92,6 +92,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_67]] ✓
 * [[escena_68]] ✓
 * [[escena_69]] ✓
+* [[escena_71]] ✓
 
 [[Inicio]]
 
@@ -812,6 +813,16 @@ variantes: pelirroja=arte/bocetos/vinetas/tanda3/escena_70--pelirroja.gif; moren
 notas: Escena pedida el 2026-12-06 para «mostrar_tema» (la colega del retrato, en la oficina y no en la pieza).
 
 Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.
+
+/* [[Escenas]] */
+
+:: escena_71 [escena tocar-en-vivo-publico-y-lugares]
+título: En un bote en la bahía, tocando el sampler
+imagen: arte/bocetos/vinetas/tanda3/escena_71.gif
+musica: 
+notas: 
+
+Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.
 
 /* [[Escenas]] */
 

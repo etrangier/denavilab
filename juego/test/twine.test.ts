@@ -45,7 +45,7 @@ describe('twee', () => {
     expect(juego.map((p) => p.nombre)).toEqual(expect.arrayContaining(['StoryTitle', 'StoryData', 'Inicio', 'Ronda', 'Resultado', 'Semana', 'Fin']));
     expect(juego.find((p) => p.etiquetas.includes('script'))!.texto).toContain("Macro.add('denavi'");
     const lugares = leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/lugares.twee'), 'utf8')).filter((p) => p.etiquetas.includes('lugar'));
-    expect(lugares.length).toBe(9);
+    expect(lugares.length).toBe(10);
     expect(leerLugar(lugares[0]!.texto).nombre).toBe('una tienda de vinilos en Punta Arenas');
   });
 });

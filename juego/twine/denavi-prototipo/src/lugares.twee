@@ -9,6 +9,7 @@ que se lee al volver; horas, pesos y estilos siguen en datos/sampledelia/lugares
 * [[lugar_tu_gente]]
 
 ''Grabar afuera''
+* [[lugar_bahia]]
 * [[lugar_costanera]]
 * [[lugar_ferry]]
 * [[lugar_micro]]
@@ -42,6 +43,13 @@ Alguien limpió la bodega y te dejó una caja: cassettes de radio, un disco de i
 nombre: los discos de tu gente
 /* 3 h, 1 discos, prestado, estilos: Folclor, Bolero, Grabaciones caseras */
 Le pides a alguien cercano los discos o cassettes de su familia. Te los presta con una historia por cada uno.
+
+/* [[Lugares]] */
+
+:: lugar_bahia [lugar grabar]
+nombre: la orilla de la bahía
+/* 3 h, estilos: Ambient, Experimental */
+Caminas por la arena negra con el grabador encendido: el agua que se retira entre las piedras, un cormorán, tus pasos. Vuelves con la cabeza más despejada que el micrófono.
 
 /* [[Lugares]] */
 

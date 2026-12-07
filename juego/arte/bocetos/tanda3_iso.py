@@ -8,6 +8,7 @@ import json
 import sys
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
+from bahia import bahia, bote, bote_frente
 from tanda2_iso import yo, otro, cabeza, al_escritorio, VARIANTES, PERSONAJES_CON_SPRITE, ACOMPANANTE
 
 SALIDA = AQUI / 'vinetas' / 'tanda3'
@@ -303,6 +304,20 @@ def e70(f):  # almuerzo en el trabajo: tú en tu escritorio de la oficina, una c
     ex, ey = cabeza(X2, Y2); nota(d, ex + 2, ey - 4 + q['fl'], P['teal']); return im
 
 
+def e71(f):  # en un bote de remos en la bahía, al atardecer, sentado con el sampler sobre las rodillas (pedido del dueño)
+    q = cuadro3(f); im, d = bahia(f, con_orilla=False)
+    BX, BY = 62, 112 + (0, 1, 1, 0)[f]                                      # el bote se mece un píxel
+    bote(d, BX, BY, f)
+    sp = pose_sentado(gorra(yo(q)))
+    X, Y = BX - 8, BY + 8                                                   # sentado en la banca de popa, los pies al fondo del bote
+    im.alpha_composite(sp, (X - sp.width // 2, Y - sp.height)); d = ImageDraw.Draw(im)
+    d.rectangle([X - 4, Y - 7, X + 4, Y - 5], fill=P['crema'], outline=LINEA)               # el EP-133 sobre las rodillas
+    d.point([(X - 2, Y - 6), (X, Y - 6), (X + 2, Y - 6)], fill=P['coral'])
+    bote_frente(d, BX, BY, f)
+    ex, ey = cabeza(X, Y); nota(d, ex + 4, ey - 2 + q['fl']); nota(d, ex + 11, ey + 4 - q['fl'], P['coral'])
+    viento(d, X - 40, Y - 50, f, n=2); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -320,6 +335,7 @@ ESCENAS = {
     'escena_67': (e67, 'Fonda: la gente pasa y una sola baila', 'En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.'),
     'escena_68': (e68, 'En el terminal del ferry con viento', 'En una banca del terminal del ferry, con viento y dos personas que esperan.'),
     'escena_69': (e69, 'Festival de noche con luces y público grande', 'Festival de noche: escenario mediano, luces de colores y público grande que baila.'),
+    'escena_71': (e71, 'En un bote en la bahía, tocando el sampler', 'Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.'),
     'escena_70': (e70, 'Almuerzo en el trabajo, un audífono cada uno', 'Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, una colega de pie al lado, un audífono cada uno y el teléfono en su mano.'),
 }
 

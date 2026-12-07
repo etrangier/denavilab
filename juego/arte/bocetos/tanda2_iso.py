@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 from iso import *  # noqa: F401,F403
+from bahia import bahia, sombra_larga
 
 SALIDA = AQUI / 'vinetas' / 'tanda2'
 PREVIS = AQUI.parent / 'previsualizacion' / 'img'
@@ -441,10 +442,12 @@ def e38(f):
 
 
 # ---------- Salud y descanso ----------
-def e39(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, mar=True)
-    X, Y = poner(im, yo(q), 10 + f, 16 - (f // 2), dz=0); d = ImageDraw.Draw(im)
-    viento(d, X - 30, Y - 30, f); viento(d, X + 14, Y - 20, f + 1); return im
+def e39(f):  # caminando por la orilla de la bahía (la de la portada), sin audífonos, pensando
+    q = cuadro(f); q['f'] = f
+    ix, iy = 21 + (f % 2), 31 - f
+    im, d = bahia(f, sombra_en=(ix, iy))
+    X, Y = poner(im, gorra(yo(q)), ix, iy, dz=0); d = ImageDraw.Draw(im)
+    viento(d, X - 30, Y - 30, f); viento(d, X + 14, Y - 24, f + 1); return im
 
 
 def e40(f):
@@ -509,11 +512,13 @@ def e45(f):
     viento(d, X - 34, Y - 34, f); viento(d, X + 14, Y - 40, f + 2); return im
 
 
-def e46(f):
-    q = cuadro(f); q['f'] = f; im, d = exterior(f=f, mar=True)
-    X, Y = poner(im, yo(q, audifonos), 14, 14, dz=0); d = ImageDraw.Draw(im)
-    d.rectangle([X + 8, Y - 22, X + 9, Y - 16], fill=LINEA); d.point((X + 8, Y - 23), fill=P['rojo'])
-    viento(d, X - 30, Y - 28, f); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
+def e46(f):  # en la orilla con audífonos, el grabador en alto contra el viento
+    q = cuadro(f); q['f'] = f
+    ix, iy = 23, 26
+    im, d = bahia(f, sombra_en=(ix, iy))
+    X, Y = poner(im, yo(q, gorra, audifonos), ix, iy, dz=0); d = ImageDraw.Draw(im)
+    d.rectangle([X + 8, Y - 36, X + 9, Y - 28], fill=LINEA); d.point((X + 8, Y - 37), fill=P['rojo'])  # grabador en alto
+    viento(d, X - 34, Y - 34, f); viento(d, X + 14, Y - 40, f + 2); ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
 
 
 def e47(f):
