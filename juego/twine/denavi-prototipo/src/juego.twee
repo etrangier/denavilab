@@ -651,7 +651,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     c.appendChild(conIcono(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"), 'puntaje'));
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
-    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10')); prog.appendChild(conIcono(linea, 'progreso'));
+    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.ceil(v.ronda / 4) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
     c.appendChild(prog);
     // Dos barras (pedido del dueño, 2026-12-06): el progreso (trimestres vividos de 40) y la vida (el promedio de lo que
     // termina la partida si llega a cero: caja, trabajo, salud y motivación; en rojo si alguna está por caer).

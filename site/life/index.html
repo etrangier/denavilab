@@ -20939,6 +20939,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pide: zCapacidad.optional(),
     // Comprar un equipo del catálogo al elegir la opción (DISENO_SETUP.md §8): el precio se cobra como costo de la opción.
     compra: external_exports.string().optional(),
+    // Con `usado`, la compra cobra el precio usado del catálogo.
+    usado: external_exports.boolean().optional(),
     multiplicaOyentes: external_exports.number().min(1).optional(),
     // 'fondo': si sale bien, firmas un convenio con hitos.
     especial: external_exports.enum(["fondo"]).optional(),
@@ -27648,7 +27650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "lista_de_schair",
         persona: { nombre: "Schair", rol: "tu socio del dúo Denavi, en Concepción (voz y letras)", id: "amigo_concepcion" },
-        texto: "Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.",
+        texto: "Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a dos mil kilómetros.",
         repetible: true,
         peso: 0.7,
         opciones: [
@@ -27707,7 +27709,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "madrugada_en_la_cocina",
         persona: { nombre: "Las cinco de la mañana", rol: "una hora que nadie te pide", institucion: true },
-        texto: "Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+        texto: "Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
         repetible: true,
         peso: 0.8,
         opciones: [
@@ -27721,7 +27723,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       {
         id: "set_en_el_suelo",
         persona: { nombre: "Tu pieza, de noche", rol: "la alfombra, los equipos y los cables", institucion: true },
-        texto: "Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+        texto: "Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
         etapaMin: 0,
         etapaMax: 1,
         peso: 0.8,
@@ -27872,7 +27874,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         condiciones: [{ variable: "caja", min: 4 }],
         opciones: [
           { id: "comprar", texto: "Lo compras: renuevas tu equipo y aceptas aprenderlo de cero", prob: 90, habilidad: null, compra: "sp404", horas: 2, exito: { motivacion: 1 }, fracaso: {}, consecuencia: "Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva." },
-          { id: "usado", texto: "Preguntas por uno usado, más simple, y te lo llevas", prob: 90, habilidad: null, compra: "sampler", horas: 2, exito: {}, fracaso: {}, consecuencia: "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
+          { id: "usado", texto: "Preguntas por uno usado, más simple, y te lo llevas", prob: 90, habilidad: null, compra: "sampler", usado: true, horas: 2, exito: {}, fracaso: {}, consecuencia: "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
           { id: "probar", texto: "Pides probarlo media hora, sin comprar", prob: 65, habilidad: "produccion", horas: 2, exito: { motivacion: 1, contactos: 1 }, fracaso: {}, consecuencia: "El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta." },
           { id: "dominar", texto: "Te vas a casa a dominar lo que ya tienes", prob: 70, habilidad: "produccion", horas: 6, exito: { credibilidad: 1 }, fracaso: {}, consecuencia: "Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada." }
         ],
@@ -33335,7 +33337,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       b.equipo.dominio[eq.id] = 0;
       b.equipo.compras.push({ ronda: b.ronda, id: eq.id, nombre: def.nombre });
       if (b.plan.equipo) b.plan.equipo = [...b.plan.equipo, eq.id];
-      b.registro.eventos.push({ ronda: b.ronda, tipo: "musica", id: "compra", texto: `Compraste ${def.nombre}: ${def.descripcion} El primer trimestre rinde menos mientras lo aprendes; después trae ideas.` });
+      const rondas = def.aprendizaje?.rondas ?? 1;
+      const curva = rondas === 1 ? "El primer trimestre rinde menos" : `Los primeros ${rondas} trimestres rinden menos`;
+      b.registro.eventos.push({ ronda: b.ronda, tipo: "musica", id: "compra", texto: `Compraste ${def.nombre}: ${def.descripcion} ${curva} mientras lo aprendes; después trae ideas.` });
     }
   }
   function precioVenta(eq, equipos) {
@@ -34254,6 +34258,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 
   // motor/partida.ts
   var PAUSA = "pausa";
+  var clp3 = (n) => "$" + Math.round(n).toLocaleString("es-CL");
   function cantidadesIniciales(p) {
     return {
       oyentes: oyentesTotales(p),
@@ -34339,7 +34344,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const conQuien = personaDeSituacion(b, s)?.id;
     const conCompra = (o) => {
       const def = o.compra ? m.equipos?.catalogo.find((x) => x.id === o.compra) : void 0;
-      return def ? { ...o, costoPesos: (o.costoPesos ?? 0) + def.precioNuevo } : o;
+      if (!def) return o;
+      const precio = o.usado ? def.precioUsado : def.precioNuevo;
+      if (b.finanzas.pesos < (o.costoPesos ?? 0) + precio) {
+        const { compra: _c, usado: _u, ...resto } = o;
+        return {
+          ...resto,
+          id: `${o.id}_sin_plata`,
+          texto: `${o.texto} (no te alcanza: cuesta ${clp3(precio)})`,
+          exito: {},
+          fracaso: {},
+          consecuencia: `Preguntas el precio y lo repites en la cabeza camino a casa. No te alcanza; otro trimestre, quizás.`
+        };
+      }
+      return { ...o, costoPesos: (o.costoPesos ?? 0) + precio };
     };
     const opciones = s.opciones.map((o) => conPrestado({ ...conCompra(o), ...conQuien ? { persona: conQuien } : {}, origen: "situacion" }, b, r));
     for (const v of b.cuerda.recuperacionPendiente) {
@@ -34906,11 +34924,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     for (const c of CANTIDADES) {
       lineas.push(`  ${NOMBRE_CANTIDAD[c].padEnd(22)} ${e.inicio.cantidades[c]} → ${e.cantidades[c]}`);
     }
-    const clp4 = (n) => "$" + Math.round(n).toLocaleString("es-CL");
-    lineas.push(`  ${"Saldo".padEnd(22)} ${clp4(e.inicio.pesos)} → ${clp4(e.finanzas.pesos)}`);
-    lineas.push(`  ${"Deuda".padEnd(22)} ${clp4(e.inicio.deuda)} → ${clp4(deudaTotal(e.finanzas))}`);
+    const clp5 = (n) => "$" + Math.round(n).toLocaleString("es-CL");
+    lineas.push(`  ${"Saldo".padEnd(22)} ${clp5(e.inicio.pesos)} → ${clp5(e.finanzas.pesos)}`);
+    lineas.push(`  ${"Deuda".padEnd(22)} ${clp5(e.inicio.deuda)} → ${clp5(deudaTotal(e.finanzas))}`);
     const musica = e.finanzas.historial.reduce((s, h) => s + h.neto, 0);
-    lineas.push(`  ${"Neto de la música".padEnd(22)} ${clp4(musica)} en total`);
+    lineas.push(`  ${"Neto de la música".padEnd(22)} ${clp5(musica)} en total`);
     const dec2 = (x) => (Math.round(x * 10) / 10).toLocaleString("es-CL");
     const aprendiste = HABILIDADES.filter((h) => Math.abs(e.habilidades[h] - e.inicio.habilidades[h]) >= 0.05);
     lineas.push(aprendiste.length ? "Lo que aprendiste: " + aprendiste.map((h) => `${h} ${dec2(e.inicio.habilidades[h])} → ${dec2(e.habilidades[h])}`).join(", ") : "Lo que aprendiste: tus habilidades quedaron donde estaban.");
@@ -35034,7 +35052,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var perfil = perfilNuevo;
   var estado = null;
   var semilla = "";
-  var clp3 = (n) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("es-CL");
+  var clp4 = (n) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("es-CL");
   var dec = (n) => (Math.round(n * 10) / 10).toLocaleString("es-CL");
   var nombreVar = (k) => k in mundo.reglas.variables ? mundo.reglas.variables[k].nombre.toLowerCase() : k;
   var fmtEfectos = (ef) => Object.entries(ef).filter(([, v]) => v).map(([k, v]) => `${nombreVar(k)} ${v > 0 ? "+" : ""}${v}`).join(", ");
@@ -35067,7 +35085,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       },
       vida: vars("vida"),
       carrera: vars("carrera"),
-      cantidades: { oyentes: e.cantidades.oyentes, publicadas: e.cantidades.cancionesPublicadas, terminadas: e.cantidades.cancionesTerminadas, pesos: e.finanzas.pesos, pesosTexto: clp3(e.finanzas.pesos) },
+      cantidades: { oyentes: e.cantidades.oyentes, publicadas: e.cantidades.cancionesPublicadas, terminadas: e.cantidades.cancionesTerminadas, pesos: e.finanzas.pesos, pesosTexto: clp4(e.finanzas.pesos) },
       horasLibres: dec(tiempoLibre(e, r)),
       descanso: dec(descanso(e, r)),
       riesgo: Math.min(r.riesgo.tope, probabilidadRiesgo(e.vars, r)),
@@ -35096,17 +35114,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           exito: fmtEfectos(o.exito),
           fracaso: fmtEfectos(o.fracaso),
           pesos: costoEnPesos(e, o, r),
-          pesosTexto: costoEnPesos(e, o, r) ? clp3(costoEnPesos(e, o, r)) : "",
+          pesosTexto: costoEnPesos(e, o, r) ? clp4(costoEnPesos(e, o, r)) : "",
           horas: o.horas ?? 0,
           ingreso: o.ingreso ?? 0,
-          ingresoTexto: o.ingreso ? clp3(o.ingreso) : "",
+          ingresoTexto: o.ingreso ? clp4(o.ingreso) : "",
           habilidad: o.habilidad ?? null,
           consecuencia: o.consecuencia ?? "",
           diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.rondas, r).texto : "",
           inversionMax: inversionMaxima(e, o, r)
         })),
         pausa: { id: PAUSA, texto: `Te tomas el trimestre con calma (${fmtEfectos(r.pausa.efectos)})` },
-        pesosPorPunto: clp3(pesosPorPuntoInversion(e, r)),
+        pesosPorPunto: clp4(pesosPorPuntoInversion(e, r)),
         porPunto: r.inversion.porPunto
       } : null,
       desafio: desafio ? { id: desafio.id, tema: desafio.tema, nivel: desafio.nivel, pregunta: desafio.pregunta, grilla: grillaEnTexto(desafio.grilla), opciones: desafio.opciones, correcta: desafio.correcta, explica: desafio.explica, enlace: desafio.enlace ?? "", bono: r.estudio.bono } : null,
@@ -35114,7 +35132,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       pendientes: e.carrera.pendientes.map((p) => ({ texto: p.opcion.texto, cuando: periodoDeRonda(p.ronda, r).texto, umbral: p.umbral })),
       plan: e.plan,
       // Sampledelia (DISENO_SAMPLEDELIA.md): a dónde puedes salir y qué tienes en la caja.
-      lugares: (mundo.lugares ?? []).map((l) => ({ id: l.id, tipo: l.tipo, nombre: l.nombre, texto: l.texto, horas: l.horas, pesos: l.pesos, pesosTexto: l.pesos ? clp3(l.pesos) : "", discos: l.discos ?? 0, comercial: l.comercial, prestado: l.prestado, joya: l.joya, estilos: l.estilos })),
+      lugares: (mundo.lugares ?? []).map((l) => ({ id: l.id, tipo: l.tipo, nombre: l.nombre, texto: l.texto, horas: l.horas, pesos: l.pesos, pesosTexto: l.pesos ? clp4(l.pesos) : "", discos: l.discos ?? 0, comercial: l.comercial, prestado: l.prestado, joya: l.joya, estilos: l.estilos })),
       tienesAQuien: cercanas(e, r).length > 0,
       sampledelia: {
         caja: e.sampledelia.caja.map((d) => ({ id: d.id, nombre: d.nombre, estilo: d.estilo, energia: d.energia, comercial: d.comercial, prestado: d.prestado, usado: d.usado })),
@@ -35233,7 +35251,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Las maquetas que la partida todavía no contó. */
     maquetasNuevas: (ms) => maquetasNuevas(exigir(), ms),
     conTuEquipo: (texto) => conTuEquipo(texto, exigir()),
-    clp: clp3,
+    clp: clp4,
     dec
   };
   if (typeof window !== "undefined") window.Denavi = Denavi;
@@ -35641,7 +35659,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     c.appendChild(conIcono(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"), 'puntaje'));
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
-    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.min(10, Math.ceil(v.ronda / 4)) + ' de 10')); prog.appendChild(conIcono(linea, 'progreso'));
+    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.ceil(v.ronda / 4) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
     c.appendChild(prog);
     // Dos barras (pedido del dueño, 2026-12-06): el progreso (trimestres vividos de 40) y la vida (el promedio de lo que
     // termina la partida si llega a cero: caja, trabajo, salud y motivación; en rojo si alguna está por caer).
@@ -38341,7 +38359,7 @@ Dos fines de semana de cintas y ruido. Julián te presenta a medio pueblo por es
 (sin consecuencia escrita todavía)
 
 /* [[cassettes_de_julian]] */</tw-passagedata><tw-passagedata pid="421" name="lista_de_schair" tags="situacion momentos" position="700,7900" size="100,100">/* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
-Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.
+Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a dos mil kilómetros.
 
 /* opciones: [[lista_de_schair/entera]] [[lista_de_schair/indie]] [[lista_de_schair/tu_lista]] [[lista_de_schair/no_alcanzas]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="422" name="lista_de_schair/entera" tags="opcion" position="850,7900" size="100,100">La escuchas entera y le comentas tema por tema
 /* 70% de éxito, 4 h, sin oficio */
@@ -38417,7 +38435,7 @@ Un paisaje de cocina de cuatro minutos. Lo usas de fondo en un tema lento.
 (sin consecuencia escrita todavía)
 
 /* [[tetera_que_canta]] */</tw-passagedata><tw-passagedata pid="441" name="madrugada_en_la_cocina" tags="situacion momentos" position="100,8350" size="100,100">/* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
-Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
+Despiertas a las cinco con una idea. La ventana azul, el notebook y el teclado sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
 
 /* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="442" name="madrugada_en_la_cocina/producir" tags="opcion" position="250,8350" size="100,100">Te sientas y la trabajas hasta que amanece
 /* 60% de éxito, 6 h, oficio: produccion */
@@ -38436,7 +38454,7 @@ Treinta segundos de tarareo. A la noche, la idea sigue ahí.
 (sin consecuencia escrita todavía)
 
 /* [[madrugada_en_la_cocina]] */</tw-passagedata><tw-passagedata pid="446" name="set_en_el_suelo" tags="situacion momentos" position="850,8350" size="100,100">/* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
-Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
+Sacas todo al suelo: el notebook, el teclado, el parlante y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
 
 /* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="447" name="set_en_el_suelo/set" tags="opcion" position="1000,8350" size="100,100">Armas un set de veinte minutos y lo tocas de corrido
 /* 55% de éxito, 8 h, oficio: directo */

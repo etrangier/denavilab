@@ -51,6 +51,8 @@ export const zOpcion = z.object({
   pide: zCapacidad.optional(),
   // Comprar un equipo del catálogo al elegir la opción (DISENO_SETUP.md §8): el precio se cobra como costo de la opción.
   compra: z.string().optional(),
+  // Con `usado`, la compra cobra el precio usado del catálogo.
+  usado: z.boolean().optional(),
   multiplicaOyentes: z.number().min(1).optional(),
   // 'fondo': si sale bien, firmas un convenio con hitos.
   especial: z.enum(['fondo']).optional(),

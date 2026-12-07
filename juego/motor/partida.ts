@@ -43,6 +43,7 @@ import type { Situacion } from '../datos/esquema.ts';
 import { alResolverSampledelia, lugarDe, opcionesDeReclamo, reclamosIgnorados, salirPorSonidos, sampledeliaDelAnio, sampledeliaInicial } from './sampledelia.ts';
 
 export const PAUSA = 'pausa';
+const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
 
 function cantidadesIniciales(p: Perfil): Record<CantidadId, number> {
   return {
@@ -146,9 +147,19 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   const conQuien = personaDeSituacion(b, s)?.id;
   // Lo que pide equipo y no usas, lo pides prestado; los textos nombran tu equipo (DISENO_SETUP.md §3).
   // Una opción que compra un equipo cobra su precio del catálogo como costo, así se ve antes de elegir (DISENO_SETUP.md §8).
+  // Si no te alcanza, la opción queda pero no compra nada: nadie se endeuda por un equipo sin verlo venir.
   const conCompra = (o: Situacion['opciones'][number]) => {
     const def = o.compra ? m.equipos?.catalogo.find((x) => x.id === o.compra) : undefined;
-    return def ? { ...o, costoPesos: (o.costoPesos ?? 0) + def.precioNuevo } : o;
+    if (!def) return o;
+    const precio = o.usado ? def.precioUsado : def.precioNuevo;
+    if (b.finanzas.pesos < (o.costoPesos ?? 0) + precio) {
+      const { compra: _c, usado: _u, ...resto } = o;
+      return {
+        ...resto, id: `${o.id}_sin_plata`, texto: `${o.texto} (no te alcanza: cuesta ${clp(precio)})`, exito: {}, fracaso: {},
+        consecuencia: `Preguntas el precio y lo repites en la cabeza camino a casa. No te alcanza; otro trimestre, quizás.`,
+      };
+    }
+    return { ...o, costoPesos: (o.costoPesos ?? 0) + precio };
   };
   const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }, b, r));
 
