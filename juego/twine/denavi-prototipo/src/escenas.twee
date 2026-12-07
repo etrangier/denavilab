@@ -100,6 +100,14 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_76]] ✓
 * [[escena_77]] ✓
 * [[escena_78]] ✓
+* [[escena_79]] ✓
+* [[escena_80]] ✓
+* [[escena_81]] ✓
+* [[escena_82]] ✓
+* [[escena_83]] ✓
+* [[escena_84]] ✓
+* [[escena_85]] ✓
+* [[escena_86]] ✓
 
 [[Inicio]]
 
@@ -900,6 +908,86 @@ musica:
 notas: 
 
 Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.
+
+/* [[Escenas]] */
+
+:: escena_79 [escena tocar-en-vivo-publico-y-lugares]
+título: Sampleando la tetera en la cocina
+imagen: arte/bocetos/vinetas/tanda3/escena_79.gif
+musica: 
+notas: 
+
+En la cocina con los audífonos puestos y el grabador en alto, apuntando al pico de la tetera que silba.
+
+/* [[Escenas]] */
+
+:: escena_80 [escena tocar-en-vivo-publico-y-lugares]
+título: Madrugada en la mesa de la cocina
+imagen: arte/bocetos/vinetas/tanda3/escena_80.gif
+musica: 
+notas: 
+
+La ventana azul del amanecer, el notebook y el EP-133 sobre la mesa de la cocina, la taza humeando y una idea que llega.
+
+/* [[Escenas]] */
+
+:: escena_81 [escena tocar-en-vivo-publico-y-lugares]
+título: La idea en el trabajo
+imagen: arte/bocetos/vinetas/tanda3/escena_81.gif
+musica: 
+notas: 
+
+En tu escritorio de la oficina, tarareando bajito una idea al celular para no perderla, con el notebook del trabajo esperando.
+
+/* [[Escenas]] */
+
+:: escena_82 [escena tocar-en-vivo-publico-y-lugares]
+título: Armando el set en el suelo de la pieza
+imagen: arte/bocetos/vinetas/tanda3/escena_82.gif
+musica: 
+notas: 
+
+De noche, sentado en la alfombra: el EP-133, el notebook y el D1 en el suelo, los cables, la mochila abierta y la lámpara prendida.
+
+/* [[Escenas]] */
+
+:: escena_83 [escena tocar-en-vivo-publico-y-lugares]
+título: Percusión de cocina
+imagen: arte/bocetos/vinetas/tanda3/escena_83.gif
+musica: 
+notas: 
+
+Tres ollas boca abajo sobre la mesa de la cocina, dos cucharas y el grabador al frente: buscando un sonido de batería.
+
+/* [[Escenas]] */
+
+:: escena_84 [escena tocar-en-vivo-publico-y-lugares]
+título: Ukelele en la orilla
+imagen: arte/bocetos/vinetas/tanda3/escena_84.gif
+musica: 
+notas: 
+
+Sentado en el tronco varado de la orilla, con gorra, rasgueando el ukelele frente al sol que baja.
+
+/* [[Escenas]] */
+
+:: escena_85 [escena tocar-en-vivo-publico-y-lugares]
+título: Ukelele de noche junto a la ventana
+imagen: arte/bocetos/vinetas/tanda3/escena_85.gif
+musica: 
+notas: 
+
+En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelele bajito para no despertar a nadie.
+
+/* [[Escenas]] */
+
+:: escena_86 [escena tocar-en-vivo-publico-y-lugares]
+título: Ukelele en la banca de la plaza
+imagen: arte/bocetos/vinetas/tanda3/escena_86.gif
+musica: 
+notas: 
+
+La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.
 
 /* [[Escenas]] */
 

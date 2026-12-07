@@ -488,7 +488,7 @@ Tu cuerpo ya no está para cinco noches de bus
 /* [[gira_sur]] */
 
 :: beats_productora [situacion escalera]
-/* Estudio Cumbre, productora de Santiago que trabaja con artistas urbanos y pop · escena: escena_07 */
+/* Estudio Cumbre, productora de Santiago que trabaja con artistas urbanos y pop · escena: escena_80 */
 Trasnochando frente al programa, la ventana oscura y la taza fría, con el correo de Estudio Cumbre abierto al lado: una productora de Santiago que trabaja con artistas urbanos y pop. Les gustó tu sonido y te ofrecen producir bases para sus artistas, por encargo mensual.
 
 /* opciones: [[beats_productora/mensual]] [[beats_productora/pack]] [[beats_productora/regalias]] [[beats_productora/no]] · [[Situaciones]] */
