@@ -1,0 +1,344 @@
+{
+  "nombre": "Momentos: escuchar, crear y descansar",
+  "ficticio": true,
+  "situaciones": [
+    {
+      "id": "noche_de_discos",
+      "persona": { "nombre": "Tu tocadiscos", "rol": "una noche sin nada que entregar", "institucion": true },
+      "texto": "Noche libre. La aguja baja sobre el disco y te quedas con los ojos cerrados, sin hacer nada más. Hoy toca escuchar: ¿qué pones?",
+      "repetible": true,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "techno", "texto": "Un disco de techno entero, de corrido, siguiendo la batería", "prob": 75, "habilidad": null, "horas": 3, "estilo": "Techno", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Al tercer tema entiendes cómo entra y sale cada capa. Te duermes con el patrón en la cabeza." },
+        { "id": "jazz", "texto": "Un disco de jazz, para entender algo que no es lo tuyo", "prob": 60, "habilidad": "teoria", "horas": 3, "estilo": "Jazz", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Las armonías te pierden y te vuelven a encontrar. Anotas dos acordes que no sabías que existían." },
+        { "id": "raiz", "texto": "Un disco de música chilena de raíz que tenía tu familia", "prob": 70, "habilidad": null, "horas": 2, "estilo": "Música chilena de raíz", "exito": { "motivacion": 1, "vinculos": 1 }, "fracaso": {}, "consecuencia": "Te acuerdas de la casa donde sonaba. Hay un ritmo de guitarra que querrías samplear." },
+        { "id": "dormir", "texto": "Te quedas dormido a la mitad del lado A", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+      ],
+      "escena": "escena_48"
+    },
+    {
+      "id": "audifonos_en_la_micro",
+      "persona": { "nombre": "El viaje en la micro", "rol": "cuarenta minutos con la lluvia en la ventana", "institucion": true },
+      "texto": "Cuarenta minutos de micro con la lluvia en la ventana. Los audífonos puestos y una pregunta chica: ¿qué escuchas en este rato que es tuyo?",
+      "etapaMin": 0,
+      "etapaMax": 2,
+      "repetible": true,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "disco_nuevo", "texto": "Un disco de synth pop que no conocías, con atención, sin saltar temas", "prob": 70, "habilidad": null, "horas": 3, "estilo": "Synth pop", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Un arreglo de teclado te da una idea que anotas en el celular antes de bajarte." },
+        { "id": "tus_maquetas", "texto": "Tus propias maquetas, como si fueran de otro", "prob": 55, "habilidad": "mezcla", "horas": 3, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "En la micro suenan distinto: el bajo se pierde y la voz pide aire. Lo anotas para la próxima mezcla." },
+        { "id": "hip_hop", "texto": "Un disco de hip hop viejo, buscando los samples", "prob": 65, "habilidad": "teoria", "horas": 3, "estilo": "Hip hop", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Reconoces dos samples y entiendes cómo los cortaron. El resto, lo buscas en casa." },
+        { "id": "mirar", "texto": "Nada: miras la lluvia", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+      ],
+      "escena": "escena_18"
+    },
+    {
+      "id": "radio_de_medianoche",
+      "persona": { "nombre": "La radio vieja", "rol": "un programa de medianoche", "institucion": true },
+      "texto": "La radio vieja de la cocina agarra un programa de medianoche que no sabías que existía: ponen música rara, sin hablar casi. Tienes el grabador a mano.",
+      "etapaMin": 0,
+      "etapaMax": 2,
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "escuchar", "texto": "Lo escuchas completo, anotando lo que te gusta", "prob": 70, "habilidad": null, "horas": 2, "estilo": "Electrónica", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Tres nombres nuevos en la libreta. Al día siguiente los buscas y uno te cambia la semana." },
+        { "id": "grabar", "texto": "Grabas un pedazo de la transmisión, con la estática y todo", "prob": 60, "habilidad": "produccion", "horas": 2, "estilo": "Lo-fi", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "La estática queda preciosa. Un trozo de la voz del locutor termina en una intro tuya." },
+        { "id": "cumbia", "texto": "Cambias el dial: hay un programa de cumbia y te quedas ahí", "prob": 75, "habilidad": null, "horas": 2, "estilo": "Cumbia", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "El güiro te hace mover el pie. Piensas que un patrón así le vendría bien a un beat tuyo." },
+        { "id": "apagar", "texto": "Apagas la radio y te vas a dormir", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+      ],
+      "escena": "escena_51"
+    },
+    {
+      "id": "concierto_de_publico",
+      "persona": { "nombre": "Un club de la ciudad", "rol": "trae a alguien de afuera a tocar electrónica", "institucion": true },
+      "texto": "El club trae a alguien de afuera. Tú podrías ir de público, nada más que a escuchar y mirar cómo arma el set. La entrada cuesta y es de noche.",
+      "etapaMin": 0,
+      "repetible": true,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "ir", "texto": "Vas, te paras cerca de la mesa y miras cómo trabaja", "prob": 75, "habilidad": null, "costoPesos": 12000, "horas": 5, "estilo": "House", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Ves cuándo sube y cuándo baja la energía. Vuelves con ganas de rehacer tu set." },
+        { "id": "hablar", "texto": "Vas y, al final, te acercas a conversar con quien tocó", "prob": 45, "habilidad": "difusion", "costoPesos": 12000, "horas": 5, "estilo": "Electrónica", "exito": { "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "consecuencia": "Hablan diez minutos de equipos. Te deja un contacto y una frase: «Manda lo que tengas»." },
+        { "id": "con_alguien", "texto": "Invitas a alguien cercano y van juntos", "prob": 70, "habilidad": null, "costoPesos": 24000, "horas": 5, "estilo": "House", "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "No hablan de música casi nada. Igual fue una buena noche." },
+        { "id": "casa", "texto": "Te quedas produciendo; ya habrá otra", "prob": 60, "habilidad": "produccion", "horas": 5, "exito": {}, "fracaso": { "salud": -1 }, "cantidades": { "cancionesTerminadas": 1 } }
+      ],
+      "escena": "escena_77"
+    },
+    {
+      "id": "festival_de_publico",
+      "persona": { "nombre": "Un festival de electrónica", "rol": "de noche, al aire libre, en otra región", "institucion": true },
+      "texto": "Un festival de electrónica al aire libre, de noche, en otra región. Pasaje, entrada y dos días sin tocar nada tuyo. Pero son los artistas que escuchas en la pieza.",
+      "etapaMin": 1,
+      "etapaMax": 3,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "ir", "texto": "Vas, con los audífonos guardados, a escuchar en grande", "prob": 75, "habilidad": null, "costoPesos": 120000, "horas": 20, "estilo": "Techno", "exito": { "motivacion": 2 }, "fracaso": { "salud": -1 }, "consecuencia": "El sistema de sonido te enseña algo que ningún audífono: dónde vive el bajo. Vuelves cansado y despierto." },
+        { "id": "contactos", "texto": "Vas y buscas a la gente de los sellos y colectivos que andan ahí", "prob": 40, "habilidad": "difusion", "costoPesos": 120000, "horas": 20, "exito": { "contactos": 2 }, "fracaso": { "credibilidad": -1 }, "consecuencia": "Repartes tu música en tres conversaciones. Una de ellas te vuelve a escribir." },
+        { "id": "ambient", "texto": "Vas solo al escenario chico, el de ambient, y te quedas ahí toda la noche", "prob": 70, "habilidad": null, "costoPesos": 120000, "horas": 20, "estilo": "Ambient", "exito": { "motivacion": 1, "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Sin golpe, sin apuro. Entiendes que lo tuyo también puede ser lento." },
+        { "id": "no", "texto": "No alcanza la plata; lo ves por internet", "prob": 90, "habilidad": null, "horas": 3, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_78"
+    },
+    {
+      "id": "cassettes_de_julian",
+      "persona": { "nombre": "Julián", "rol": "músico de toda la vida de la ciudad", "id": "armando" },
+      "texto": "Julián, que tocó en todas las bandas de la ciudad, te abre una caja de cassettes grabados en los noventa. «Llévate los que quieras, pero escúchalos enteros.»",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "escuchar", "texto": "Te los llevas y los escuchas enteros, uno por noche", "prob": 70, "habilidad": null, "horas": 6, "estilo": "Rock", "exito": { "vinculos": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Bandas que nadie recuerda, grabadas en un living. Hay una guitarra que te persigue una semana." },
+        { "id": "samplear", "texto": "Le pides permiso para samplear una cinta", "prob": 50, "habilidad": "produccion", "horas": 6, "estilo": "Lo-fi", "exito": { "credibilidad": 1, "contactos": 1 }, "fracaso": { "vinculos": -1 }, "consecuencia": "Dice que sí, con una condición: que le mandes el resultado. La cinta suena a casa." },
+        { "id": "digitalizar", "texto": "Le ofreces digitalizar la caja completa", "prob": 55, "habilidad": "mezcla", "horas": 12, "exito": { "vinculos": 1, "contactos": 1 }, "fracaso": {}, "consecuencia": "Dos fines de semana de cintas y ruido. Julián te presenta a medio pueblo por eso." },
+        { "id": "no", "texto": "Le dices que otro día, y no vuelves", "prob": 90, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_49"
+    },
+    {
+      "id": "lista_de_schair",
+      "persona": { "nombre": "Schair", "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)", "id": "amigo_concepcion" },
+      "texto": "Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.",
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "entera", "texto": "La escuchas entera y le comentas tema por tema", "prob": 70, "habilidad": null, "horas": 4, "estilo": "Trip hop", "exito": { "vinculos": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "La conversación dura más que la lista. Quedan en probar una canción lenta, con voz." },
+        { "id": "indie", "texto": "Te quedas pegado en los temas indie y le pides más", "prob": 65, "habilidad": null, "horas": 4, "estilo": "Indie", "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "Te manda otra lista al día siguiente. Tu sonido se abre un poco." },
+        { "id": "tu_lista", "texto": "Le mandas tu propia lista de vuelta, con tus maquetas al final", "prob": 50, "habilidad": "difusion", "horas": 4, "exito": { "credibilidad": 1, "vinculos": 1 }, "fracaso": { "vinculos": -1 }, "consecuencia": "Te responde con un audio largo sobre tus maquetas. Dos cosas duras y una que te alegra la semana." },
+        { "id": "no_alcanzas", "texto": "No alcanzas a escucharla; le dices que después", "prob": 90, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_34"
+    },
+    {
+      "id": "escuchar_en_la_tienda",
+      "persona": { "nombre": "La tienda de vinilos", "rol": "una caja de discos usados recién llegada", "institucion": true },
+      "texto": "Llegó una caja de usados a la tienda de vinilos. Revisas con la cabeza ladeada, leyendo contratapas. El dueño te deja escuchar antes de comprar, si quieres.",
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "escuchar", "texto": "Escuchas tres discos completos en la tienda antes de decidir", "prob": 70, "habilidad": null, "horas": 3, "estilo": "House", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Uno de los tres te sorprende. Te lo llevas sabiendo lo que compras." },
+        { "id": "ciegas", "texto": "Compras uno a ciegas, por la portada", "prob": 50, "habilidad": null, "costoPesos": 8000, "horas": 1, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "La portada prometía más que el disco. Pero hay un corte de dos segundos que vale la compra." },
+        { "id": "conversar", "texto": "Te quedas conversando con el dueño sobre lo que escucha", "prob": 60, "habilidad": "difusion", "horas": 2, "estilo": "Dub", "exito": { "contactos": 1 }, "fracaso": {}, "consecuencia": "Te pone un disco de dub y te cuenta quién más compra lo mismo que tú. Te presenta por nombre." },
+        { "id": "mirar", "texto": "Solo miras y te vas", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_43"
+    },
+    {
+      "id": "disco_de_pablo",
+      "persona": { "nombre": "Pablo", "rol": "colega del liceo que tocó en bandas", "id": "colega" },
+      "texto": "Pablo te pasa el disco de la banda en que tocaba hace veinte años, grabado en un estudio chico. «Escúchalo entero y dime la verdad.» Lo pones con los ojos cerrados.",
+      "etapaMin": 0,
+      "etapaMax": 2,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "entero", "texto": "Lo escuchas entero, con atención, y le cuentas lo que oíste", "prob": 70, "habilidad": "mezcla", "horas": 3, "estilo": "Rock", "exito": { "vinculos": 1, "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Le hablas de la batería y de un coro que todavía funciona. Se le ilumina la cara." },
+        { "id": "verdad", "texto": "Le dices la verdad sin suavizar: la mezcla no ayuda", "prob": 45, "habilidad": "letras", "horas": 3, "exito": { "credibilidad": 1 }, "fracaso": { "vinculos": -1 }, "consecuencia": "Se queda callado un rato. Después te pregunta si lo podrías arreglar." },
+        { "id": "remezcla", "texto": "Le propones remezclar un tema con tus equipos", "prob": 50, "habilidad": "produccion", "horas": 10, "estilo": "Rock", "exito": { "vinculos": 1, "contactos": 1 }, "fracaso": {}, "hitos": { "exito": ["colaborador"] }, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Su guitarra de hace veinte años sobre tu base. Se lo manda a la banda entera." },
+        { "id": "zafar", "texto": "Le dices que está bueno y cambias de tema", "prob": 80, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_22"
+    },
+    {
+      "id": "tetera_que_canta",
+      "persona": { "nombre": "La tetera", "rol": "silba en la cocina a la hora del té", "institucion": true },
+      "texto": "La tetera silba en la cocina y te quedas escuchando: el tono sube, baja, vuelve. Tienes el grabador en el bolsillo. El té puede esperar.",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "samplear", "texto": "Grabas el silbido y lo conviertes en una nota del sampler", "prob": 65, "habilidad": "produccion", "horas": 3, "estilo": "Electrónica", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "La tetera afinada en Do suena a flauta rota. Es el sonido más tuyo que tienes." },
+        { "id": "cocina", "texto": "Grabas la cocina entera: la tetera, el refrigerador, la llave", "prob": 55, "habilidad": "produccion", "horas": 4, "estilo": "Ambient", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Un paisaje de cocina de cuatro minutos. Lo usas de fondo en un tema lento." },
+        { "id": "anotar", "texto": "Solo anotas la idea y te tomas el té", "prob": 85, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} },
+        { "id": "olvidar", "texto": "Se te pasa; la tetera se enfría y tú también", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_79"
+    },
+    {
+      "id": "madrugada_en_la_cocina",
+      "persona": { "nombre": "Las cinco de la mañana", "rol": "una hora que nadie te pide", "institucion": true },
+      "texto": "Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.",
+      "repetible": true,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "producir", "texto": "Te sientas y la trabajas hasta que amanece", "prob": 60, "habilidad": "produccion", "horas": 6, "exito": { "motivacion": 1 }, "fracaso": { "salud": -1 }, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "A las siete tienes un boceto que se sostiene. Llegas al trabajo contento y con sueño." },
+        { "id": "escuchar", "texto": "Escuchas con audífonos lo que hiciste ayer, con oídos nuevos", "prob": 65, "habilidad": "mezcla", "horas": 2, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "A esa hora se escucha todo lo que sobra. Borras la mitad y queda mejor." },
+        { "id": "anotar", "texto": "Grabas la idea al celular y vuelves a la cama", "prob": 85, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {}, "consecuencia": "Treinta segundos de tarareo. A la noche, la idea sigue ahí." },
+        { "id": "seguir", "texto": "Sigues después del trabajo también, sin parar", "prob": 45, "habilidad": "produccion", "horas": 10, "exito": { "credibilidad": 1 }, "fracaso": { "salud": -1 }, "cantidades": { "cancionesTerminadas": 1 } }
+      ],
+      "escena": "escena_80"
+    },
+    {
+      "id": "set_en_el_suelo",
+      "persona": { "nombre": "Tu pieza, de noche", "rol": "la alfombra, los equipos y los cables", "institucion": true },
+      "texto": "Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "peso": 0.8,
+      "opciones": [
+        { "id": "set", "texto": "Armas un set de veinte minutos y lo tocas de corrido", "prob": 55, "habilidad": "directo", "horas": 8, "exito": { "credibilidad": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Se cae dos veces y lo vuelves a levantar. Al final sabes qué orden funciona." },
+        { "id": "grabar", "texto": "Grabas el set en video y lo subes tal cual", "prob": 45, "habilidad": "difusion", "horas": 8, "exito": { "contactos": 1 }, "fracaso": { "credibilidad": -1 }, "cantidades": { "oyentes": 8 }, "consecuencia": "Poca gente lo ve, pero una persona te escribe: «¿Dónde tocas?»." },
+        { "id": "desarmar", "texto": "Lo pruebas una hora y lo vuelves a guardar", "prob": 80, "habilidad": null, "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {} },
+        { "id": "tarde", "texto": "Te quedas hasta las cuatro ordenando cables", "prob": 60, "habilidad": null, "horas": 6, "exito": {}, "fracaso": { "salud": -1 } }
+      ],
+      "escena": "escena_82"
+    },
+    {
+      "id": "ollas_en_la_cocina",
+      "persona": { "nombre": "Pamela", "rol": "tu hermana, vive en la misma ciudad", "id": "hermana" },
+      "texto": "Pamela entra a su cocina y te encuentra con tres ollas boca abajo, dos cucharas y el grabador prendido. Te mira. Tú ibas en la mitad de un patrón.",
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "explicar", "texto": "Le explicas y la haces tocar la olla grande", "prob": 75, "habilidad": null, "horas": 2, "exito": { "vinculos": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Se ríe, pero toca. Su golpe de olla termina en un tema tuyo." },
+        { "id": "seguir", "texto": "Le pides cinco minutos y terminas de grabar", "prob": 60, "habilidad": "produccion", "horas": 2, "exito": { "credibilidad": 1 }, "fracaso": { "vinculos": -1 }, "consecuencia": "Las ollas quedan grabadas. Pamela, un poco menos paciente." },
+        { "id": "mostrar", "texto": "Esa noche le mandas el beat con las ollas, para que escuche en qué quedó", "prob": 65, "habilidad": "mezcla", "horas": 3, "exito": { "vinculos": 1, "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Te responde con tres signos de exclamación. Se lo manda a la familia." },
+        { "id": "guardar", "texto": "Te da vergüenza y guardas todo", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_83"
+    },
+    {
+      "id": "ukelele_en_la_orilla",
+      "persona": { "nombre": "La orilla, un domingo", "rol": "el tronco varado y el mar quieto", "institucion": true },
+      "texto": "Domingo sin viento. Te vas a la orilla con el ukelele y la gorra, te sientas en el tronco varado y tocas para el mar. Nada que entregar, nadie que escuche.",
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "tocar", "texto": "Tocas lo que sabes, sin grabar nada", "prob": 85, "habilidad": null, "horas": 3, "estilo": "Folk", "exito": { "salud": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Las manos se sueltan solas. Vuelves con la cabeza vacía, que era lo que hacía falta." },
+        { "id": "cantar", "texto": "Te atreves a cantar bajito, que nadie oye", "prob": 55, "habilidad": "canto", "horas": 3, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "La voz sale mejor sin paredes. Te prometes grabarla alguna vez." },
+        { "id": "componer", "texto": "Buscas una progresión nueva hasta que algo suena a canción", "prob": 50, "habilidad": "cuerdas", "horas": 4, "estilo": "Folk", "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Cuatro acordes y una melodía que tararea el viento. La grabas al celular antes de que se vaya." },
+        { "id": "frio", "texto": "Hace más frío del que pensabas; vuelves temprano", "prob": 90, "habilidad": null, "horas": 1, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_84"
+    },
+    {
+      "id": "ukelele_de_noche",
+      "persona": { "nombre": "La ventana de noche", "rol": "la lámpara prendida y la casa quieta", "institucion": true },
+      "texto": "La casa quieta, la lámpara prendida y el ukelele en las rodillas, junto a la ventana. No vas a producir nada hoy. Solo tocar un rato antes de dormir.",
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "acorde", "texto": "Aprendes un acorde que te faltaba, hasta que sale limpio", "prob": 60, "habilidad": "cuerdas", "horas": 3, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Los dedos duelen y el acorde suena. Mañana lo repites sin mirar." },
+        { "id": "temas", "texto": "Tocas canciones que te gustan, de oído, como salgan", "prob": 70, "habilidad": "teoria", "horas": 3, "estilo": "Pop", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Descubres que tres de tus canciones favoritas usan los mismos acordes. Eso también es teoría." },
+        { "id": "maqueta", "texto": "Grabas una maqueta de voz y ukelele con el celular", "prob": 50, "habilidad": "produccion", "horas": 4, "estilo": "Folk", "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Sin arreglos ni capas. Al escucharla te das cuenta de que no le falta nada." },
+        { "id": "dormir", "texto": "Tocas diez minutos y te vas a dormir", "prob": 90, "habilidad": null, "exito": { "salud": 1 }, "fracaso": {} }
+      ],
+      "escena": "escena_85"
+    },
+    {
+      "id": "ukelele_en_la_plaza",
+      "persona": { "nombre": "Una banca de la plaza", "rol": "de día, con gente que pasa", "institucion": true },
+      "texto": "Te sentaste en una banca de la plaza a tocar el ukelele, con la gorra puesta. Un perro se echó a tu lado y dos personas se detuvieron a escuchar. Siguen ahí.",
+      "etapaMin": 0,
+      "etapaMax": 2,
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "seguir", "texto": "Sigues tocando como si nada, para ellos", "prob": 65, "habilidad": "directo", "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {}, "hitos": { "exito": ["primera_vez_en_vivo"] }, "cantidades": { "oyentes": 2 }, "consecuencia": "Aplauden con una mano, porque en la otra llevan bolsas. Es tu primer público de verdad." },
+        { "id": "conversar", "texto": "Paras y conversas con ellos", "prob": 70, "habilidad": null, "horas": 2, "exito": { "contactos": 1 }, "fracaso": {}, "consecuencia": "Uno de los dos organiza algo en un centro de barrio. Te pide el número." },
+        { "id": "gorra", "texto": "Dejas la gorra en el suelo, a ver qué pasa", "prob": 40, "habilidad": "directo", "horas": 2, "ingreso": 5000, "exito": { "motivacion": 1 }, "fracaso": { "credibilidad": -1 }, "consecuencia": "Monedas y un boleto de micro. Tu primer ingreso musical, en moneda chica." },
+        { "id": "guardar", "texto": "Te da vergüenza y guardas el ukelele", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_86"
+    },
+    {
+      "id": "letra_para_schair",
+      "persona": { "nombre": "Schair", "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)", "id": "amigo_concepcion" },
+      "texto": "Por una vez, Schair te pide a ti la letra: «Escribe tú, yo la canto». Te vas a la orilla con el bloc y el sampler y te sientas en una piedra frente a la bahía.",
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "escribir", "texto": "Escribes toda la tarde hasta tener una letra entera", "prob": 50, "habilidad": "letras", "horas": 6, "exito": { "vinculos": 1, "credibilidad": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Tres estrofas sobre el frío y una sobre volver. Schair la canta esa misma noche y te la manda." },
+        { "id": "mar", "texto": "Grabas el mar para la intro y escribes solo el coro", "prob": 60, "habilidad": "produccion", "horas": 4, "estilo": "Ambient", "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "El coro es corto y el mar lo llena. Schair escribe el resto encima." },
+        { "id": "vieja", "texto": "Le mandas una letra vieja, de la libreta del liceo", "prob": 40, "habilidad": "letras", "horas": 1, "exito": { "vinculos": 1 }, "fracaso": { "vinculos": -1 }, "consecuencia": "Se da cuenta de que no es nueva. Igual le encuentra una línea que sirve." },
+        { "id": "no", "texto": "Le dices que tú no escribes letras", "prob": 85, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_73"
+    },
+    {
+      "id": "caminata_sin_audifonos",
+      "persona": { "nombre": "La costanera", "rol": "un atardecer con viento", "institucion": true },
+      "texto": "Sales a caminar por la costanera al atardecer. Los audífonos van en el bolsillo. Puedes dejarlos ahí, o no.",
+      "repetible": true,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "silencio", "texto": "Caminas sin música, solo con el viento, para descansar los oídos", "prob": 85, "habilidad": null, "horas": 2, "exito": { "salud": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "A la media hora escuchas el ritmo de tus pasos y el de las olas. Vuelves con el oído limpio." },
+        { "id": "ambient", "texto": "Te pones un disco de ambient y caminas hasta que termine", "prob": 75, "habilidad": null, "horas": 2, "estilo": "Ambient", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "El disco y el mar se mezclan. No sabes dónde termina uno y empieza el otro." },
+        { "id": "llamar", "texto": "Llamas a alguien que no ves hace tiempo y caminan juntos por teléfono", "prob": 70, "habilidad": null, "horas": 2, "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "Una hora de conversación. Te pregunta por tu música antes de colgar." },
+        { "id": "corto", "texto": "Das la vuelta a la primera cuadra; hace frío", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {} }
+      ],
+      "escena": "escena_39"
+    },
+    {
+      "id": "bote_con_pablo",
+      "persona": { "nombre": "Pablo", "rol": "colega del liceo que tocó en bandas", "id": "colega" },
+      "texto": "Pablo te invita a su bote un sábado de tarde: dar una vuelta por la bahía, nada más. Te pregunta, medio en broma, si vas a llevar el sampler.",
+      "etapaMin": 0,
+      "etapaMax": 2,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "sampler", "texto": "Llevas el sampler y tocas algo mientras él rema", "prob": 65, "habilidad": "directo", "horas": 5, "estilo": "Electrónica", "exito": { "vinculos": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "El atardecer, el cerro nevado y un beat a pilas. Pablo dice que es lo más raro que ha escuchado en ese bote." },
+        { "id": "grabar", "texto": "Grabas el motor, el agua y las gaviotas", "prob": 70, "habilidad": "produccion", "horas": 5, "estilo": "Ambient", "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Veinte minutos de bahía. Una capa de agua termina debajo de todo un disco." },
+        { "id": "acompanar", "texto": "Vas sin equipos, solo a acompañarlo", "prob": 85, "habilidad": null, "horas": 5, "exito": { "vinculos": 1, "salud": 1 }, "fracaso": {}, "consecuencia": "Hablan de la vida, no de música. Vuelves con la cara quemada por el viento." },
+        { "id": "no", "texto": "Le dices que tienes que producir", "prob": 80, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_71"
+    },
+    {
+      "id": "manana_de_sol",
+      "persona": { "nombre": "Una mañana de sol", "rol": "rara en esta ciudad", "institucion": true },
+      "texto": "Mañana de sol, rara en esta ciudad. La ventana abierta, los equipos apagados y nada en la agenda. ¿Qué haces con un día así?",
+      "repetible": true,
+      "peso": 0.6,
+      "opciones": [
+        { "id": "descansar", "texto": "Nada: dejas todo apagado y descansas", "prob": 90, "habilidad": null, "exito": { "salud": 1, "motivacion": 1 }, "fracaso": {}, "consecuencia": "Un día sin pantallas. Esa noche duermes como hace meses." },
+        { "id": "disco", "texto": "Pones un disco entero de synth pop y lo escuchas con la ventana abierta, sin hacer nada más", "prob": 80, "habilidad": null, "horas": 2, "estilo": "Synth pop", "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Con sol, el disco suena distinto. Entiendes por qué te gusta." },
+        { "id": "producir", "texto": "Aprovechas la luz y produces con la ventana abierta", "prob": 60, "habilidad": "produccion", "horas": 6, "exito": { "motivacion": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Un tema luminoso, raro en ti. Lo guardas con el nombre del día." },
+        { "id": "ordenar", "texto": "Ordenas los cables y limpias los equipos", "prob": 85, "habilidad": null, "horas": 3, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Encuentras un cable que dabas por perdido y una idea anotada hace un año." }
+      ],
+      "escena": "escena_41"
+    },
+    {
+      "id": "living_de_pamela",
+      "persona": { "nombre": "Pamela", "rol": "tu hermana, vive en la misma ciudad", "id": "hermana" },
+      "texto": "Almuerzo familiar en el living de Pamela. Alguien dice «toca algo» y de pronto todos te miran. Tienes el ukelele en el auto y el sampler en la mochila.",
+      "etapaMin": 0,
+      "etapaMax": 1,
+      "peso": 0.7,
+      "opciones": [
+        { "id": "tocar", "texto": "Tocas dos temas tuyos con el sampler, aunque nadie los conozca", "prob": 55, "habilidad": "directo", "horas": 2, "exito": { "motivacion": 1, "vinculos": 1 }, "fracaso": {}, "hitos": { "exito": ["primera_vez_en_vivo"] }, "cantidades": { "oyentes": 5 }, "consecuencia": "Silencio raro al principio y aplausos de familia al final. Tu sobrina pide repetir." },
+        { "id": "conocido", "texto": "Sacas el ukelele y tocas algo conocido que todos canten", "prob": 70, "habilidad": "cuerdas", "horas": 2, "estilo": "Pop", "exito": { "vinculos": 1 }, "fracaso": {}, "consecuencia": "Cantan todos, desafinados y felices. Pamela te abraza en la cocina." },
+        { "id": "fondo", "texto": "Pones tus maquetas de fondo mientras siguen conversando", "prob": 60, "habilidad": "difusion", "horas": 1, "exito": { "credibilidad": 1 }, "fracaso": {}, "cantidades": { "oyentes": 3 }, "consecuencia": "Nadie comenta, pero un primo te pregunta después dónde se escucha." },
+        { "id": "no", "texto": "Dices que no, que otro día", "prob": 90, "habilidad": null, "fracaso": { "vinculos": -1 }, "exito": {} }
+      ],
+      "escena": "escena_60"
+    },
+    {
+      "id": "vitrina_del_sampler",
+      "persona": { "nombre": "La tienda de instrumentos", "rol": "un sampler nuevo en la vitrina", "institucion": true },
+      "texto": "En la vitrina de la tienda apareció un sampler de mesa, con pantalla, efectos y dieciséis pads. Te quedas mirándolo más de la cuenta. Es otra forma de trabajar, más honda, y cuesta un sueldo.",
+      "etapaMin": 0,
+      "peso": 0.6,
+      "condiciones": [{ "variable": "caja", "min": 4 }],
+      "opciones": [
+        { "id": "comprar", "texto": "Lo compras: renuevas tu equipo y aceptas aprenderlo de cero", "prob": 90, "habilidad": null, "compra": "sp404", "horas": 2, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva." },
+        { "id": "usado", "texto": "Preguntas por uno usado, más simple, y te lo llevas", "prob": 90, "habilidad": null, "compra": "sampler", "horas": 2, "exito": {}, "fracaso": {}, "consecuencia": "Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás." },
+        { "id": "probar", "texto": "Pides probarlo media hora, sin comprar", "prob": 65, "habilidad": "produccion", "horas": 2, "exito": { "motivacion": 1, "contactos": 1 }, "fracaso": {}, "consecuencia": "El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta." },
+        { "id": "dominar", "texto": "Te vas a casa a dominar lo que ya tienes", "prob": 70, "habilidad": "produccion", "horas": 6, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada." }
+      ],
+      "escena": "escena_29"
+    },
+    {
+      "id": "primer_trimestre_con_el_sampler",
+      "persona": { "nombre": "El sampler nuevo", "rol": "recién salido de la caja, sobre tu mesa", "institucion": true },
+      "texto": "El sampler nuevo sobre la mesa, el manual abierto y la caja en el suelo. Es otra lógica que la de tu equipo de antes: cada botón hace dos cosas y ninguna la que esperabas.",
+      "condiciones": [{ "equipo": "sp404" }],
+      "peso": 1.2,
+      "opciones": [
+        { "id": "manual", "texto": "Lees el manual entero antes de tocar un pad", "prob": 65, "habilidad": "teoria", "horas": 8, "exito": { "credibilidad": 1 }, "fracaso": {}, "consecuencia": "Dos noches de manual. Al tercer día entiendes la lógica y el equipo deja de pelearte." },
+        { "id": "solo", "texto": "Guardas todo lo demás y produces un trimestre solo con él", "prob": 55, "habilidad": "produccion", "horas": 12, "exito": { "credibilidad": 1, "motivacion": 1 }, "fracaso": {}, "cantidades": { "cancionesTerminadas": 1 }, "consecuencia": "Un trimestre de un solo equipo. Lo que sale suena distinto a todo lo tuyo." },
+        { "id": "ambos", "texto": "Lo conectas a tu setup de siempre y lo usas de efectos, de a poco", "prob": 70, "habilidad": "mezcla", "horas": 6, "exito": { "motivacion": 1 }, "fracaso": {}, "consecuencia": "Al principio solo le pasas tus beats por los efectos. Después, casi sin notarlo, te quedas en él." },
+        { "id": "cajon", "texto": "Lo dejas en la caja hasta tener tiempo", "prob": 90, "habilidad": null, "exito": {}, "fracaso": {}, "consecuencia": "La caja sigue en el suelo un mes más. El equipo no se aprende solo." }
+      ],
+      "escena": "escena_87"
+    }
+  ]
+}

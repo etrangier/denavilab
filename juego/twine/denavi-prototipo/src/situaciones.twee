@@ -62,6 +62,31 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[manos_cansadas]]
 * [[sello_mediano]]
 
+''Momentos: escuchar, crear y descansar'' (momentos.json)
+* [[noche_de_discos]]
+* [[audifonos_en_la_micro]]
+* [[radio_de_medianoche]]
+* [[concierto_de_publico]]
+* [[festival_de_publico]]
+* [[cassettes_de_julian]]
+* [[lista_de_schair]]
+* [[escuchar_en_la_tienda]]
+* [[disco_de_pablo]]
+* [[tetera_que_canta]]
+* [[madrugada_en_la_cocina]]
+* [[set_en_el_suelo]]
+* [[ollas_en_la_cocina]]
+* [[ukelele_en_la_orilla]]
+* [[ukelele_de_noche]]
+* [[ukelele_en_la_plaza]]
+* [[letra_para_schair]]
+* [[caminata_sin_audifonos]]
+* [[bote_con_pablo]]
+* [[manana_de_sol]]
+* [[living_de_pamela]]
+* [[vitrina_del_sampler]]
+* [[primer_trimestre_con_el_sampler]]
+
 ''Catálogo provisional (H1 + etapas)'' (provisional.json)
 * [[acreditacion]]
 * [[amigo_letra]]
@@ -1982,6 +2007,788 @@ Pides consejo a alguien que ya firmó
 (sin consecuencia escrita todavía)
 
 /* [[sello_mediano]] */
+
+:: noche_de_discos [situacion momentos]
+/* Tu tocadiscos, una noche sin nada que entregar · escena: escena_48 */
+Noche libre. La aguja baja sobre el disco y te quedas con los ojos cerrados, sin hacer nada más. Hoy toca escuchar: ¿qué pones?
+
+/* opciones: [[noche_de_discos/techno]] [[noche_de_discos/jazz]] [[noche_de_discos/raiz]] [[noche_de_discos/dormir]] · [[Situaciones]] */
+
+:: noche_de_discos/techno [opcion]
+Un disco de techno entero, de corrido, siguiendo la batería
+/* 75% de éxito, 3 h, sin oficio */
+Al tercer tema entiendes cómo entra y sale cada capa. Te duermes con el patrón en la cabeza.
+
+/* [[noche_de_discos]] */
+
+:: noche_de_discos/jazz [opcion]
+Un disco de jazz, para entender algo que no es lo tuyo
+/* 60% de éxito, 3 h, oficio: teoria */
+Las armonías te pierden y te vuelven a encontrar. Anotas dos acordes que no sabías que existían.
+
+/* [[noche_de_discos]] */
+
+:: noche_de_discos/raiz [opcion]
+Un disco de música chilena de raíz que tenía tu familia
+/* 70% de éxito, 2 h, sin oficio */
+Te acuerdas de la casa donde sonaba. Hay un ritmo de guitarra que querrías samplear.
+
+/* [[noche_de_discos]] */
+
+:: noche_de_discos/dormir [opcion]
+Te quedas dormido a la mitad del lado A
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[noche_de_discos]] */
+
+:: audifonos_en_la_micro [situacion momentos]
+/* El viaje en la micro, cuarenta minutos con la lluvia en la ventana · escena: escena_18 */
+Cuarenta minutos de micro con la lluvia en la ventana. Los audífonos puestos y una pregunta chica: ¿qué escuchas en este rato que es tuyo?
+
+/* opciones: [[audifonos_en_la_micro/disco_nuevo]] [[audifonos_en_la_micro/tus_maquetas]] [[audifonos_en_la_micro/hip_hop]] [[audifonos_en_la_micro/mirar]] · [[Situaciones]] */
+
+:: audifonos_en_la_micro/disco_nuevo [opcion]
+Un disco de synth pop que no conocías, con atención, sin saltar temas
+/* 70% de éxito, 3 h, sin oficio */
+Un arreglo de teclado te da una idea que anotas en el celular antes de bajarte.
+
+/* [[audifonos_en_la_micro]] */
+
+:: audifonos_en_la_micro/tus_maquetas [opcion]
+Tus propias maquetas, como si fueran de otro
+/* 55% de éxito, 3 h, oficio: mezcla */
+En la micro suenan distinto: el bajo se pierde y la voz pide aire. Lo anotas para la próxima mezcla.
+
+/* [[audifonos_en_la_micro]] */
+
+:: audifonos_en_la_micro/hip_hop [opcion]
+Un disco de hip hop viejo, buscando los samples
+/* 65% de éxito, 3 h, oficio: teoria */
+Reconoces dos samples y entiendes cómo los cortaron. El resto, lo buscas en casa.
+
+/* [[audifonos_en_la_micro]] */
+
+:: audifonos_en_la_micro/mirar [opcion]
+Nada: miras la lluvia
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[audifonos_en_la_micro]] */
+
+:: radio_de_medianoche [situacion momentos]
+/* La radio vieja, un programa de medianoche · escena: escena_51 */
+La radio vieja de la cocina agarra un programa de medianoche que no sabías que existía: ponen música rara, sin hablar casi. Tienes el grabador a mano.
+
+/* opciones: [[radio_de_medianoche/escuchar]] [[radio_de_medianoche/grabar]] [[radio_de_medianoche/cumbia]] [[radio_de_medianoche/apagar]] · [[Situaciones]] */
+
+:: radio_de_medianoche/escuchar [opcion]
+Lo escuchas completo, anotando lo que te gusta
+/* 70% de éxito, 2 h, sin oficio */
+Tres nombres nuevos en la libreta. Al día siguiente los buscas y uno te cambia la semana.
+
+/* [[radio_de_medianoche]] */
+
+:: radio_de_medianoche/grabar [opcion]
+Grabas un pedazo de la transmisión, con la estática y todo
+/* 60% de éxito, 2 h, oficio: produccion */
+La estática queda preciosa. Un trozo de la voz del locutor termina en una intro tuya.
+
+/* [[radio_de_medianoche]] */
+
+:: radio_de_medianoche/cumbia [opcion]
+Cambias el dial: hay un programa de cumbia y te quedas ahí
+/* 75% de éxito, 2 h, sin oficio */
+El güiro te hace mover el pie. Piensas que un patrón así le vendría bien a un beat tuyo.
+
+/* [[radio_de_medianoche]] */
+
+:: radio_de_medianoche/apagar [opcion]
+Apagas la radio y te vas a dormir
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[radio_de_medianoche]] */
+
+:: concierto_de_publico [situacion momentos]
+/* Un club de la ciudad, trae a alguien de afuera a tocar electrónica · escena: escena_77 */
+El club trae a alguien de afuera. Tú podrías ir de público, nada más que a escuchar y mirar cómo arma el set. La entrada cuesta y es de noche.
+
+/* opciones: [[concierto_de_publico/ir]] [[concierto_de_publico/hablar]] [[concierto_de_publico/con_alguien]] [[concierto_de_publico/casa]] · [[Situaciones]] */
+
+:: concierto_de_publico/ir [opcion]
+Vas, te paras cerca de la mesa y miras cómo trabaja
+/* 75% de éxito, 5 h, $12.000, sin oficio */
+Ves cuándo sube y cuándo baja la energía. Vuelves con ganas de rehacer tu set.
+
+/* [[concierto_de_publico]] */
+
+:: concierto_de_publico/hablar [opcion]
+Vas y, al final, te acercas a conversar con quien tocó
+/* 45% de éxito, 5 h, $12.000, oficio: difusion */
+Hablan diez minutos de equipos. Te deja un contacto y una frase: «Manda lo que tengas».
+
+/* [[concierto_de_publico]] */
+
+:: concierto_de_publico/con_alguien [opcion]
+Invitas a alguien cercano y van juntos
+/* 70% de éxito, 5 h, $24.000, sin oficio */
+No hablan de música casi nada. Igual fue una buena noche.
+
+/* [[concierto_de_publico]] */
+
+:: concierto_de_publico/casa [opcion]
+Te quedas produciendo; ya habrá otra
+/* 60% de éxito, 5 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[concierto_de_publico]] */
+
+:: festival_de_publico [situacion momentos]
+/* Un festival de electrónica, de noche, al aire libre, en otra región · escena: escena_78 */
+Un festival de electrónica al aire libre, de noche, en otra región. Pasaje, entrada y dos días sin tocar nada tuyo. Pero son los artistas que escuchas en la pieza.
+
+/* opciones: [[festival_de_publico/ir]] [[festival_de_publico/contactos]] [[festival_de_publico/ambient]] [[festival_de_publico/no]] · [[Situaciones]] */
+
+:: festival_de_publico/ir [opcion]
+Vas, con los audífonos guardados, a escuchar en grande
+/* 75% de éxito, 20 h, $120.000, sin oficio */
+El sistema de sonido te enseña algo que ningún audífono: dónde vive el bajo. Vuelves cansado y despierto.
+
+/* [[festival_de_publico]] */
+
+:: festival_de_publico/contactos [opcion]
+Vas y buscas a la gente de los sellos y colectivos que andan ahí
+/* 40% de éxito, 20 h, $120.000, oficio: difusion */
+Repartes tu música en tres conversaciones. Una de ellas te vuelve a escribir.
+
+/* [[festival_de_publico]] */
+
+:: festival_de_publico/ambient [opcion]
+Vas solo al escenario chico, el de ambient, y te quedas ahí toda la noche
+/* 70% de éxito, 20 h, $120.000, sin oficio */
+Sin golpe, sin apuro. Entiendes que lo tuyo también puede ser lento.
+
+/* [[festival_de_publico]] */
+
+:: festival_de_publico/no [opcion]
+No alcanza la plata; lo ves por internet
+/* 90% de éxito, 3 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[festival_de_publico]] */
+
+:: cassettes_de_julian [situacion momentos]
+/* Julián, músico de toda la vida de la ciudad · escena: escena_49 */
+Julián, que tocó en todas las bandas de la ciudad, te abre una caja de cassettes grabados en los noventa. «Llévate los que quieras, pero escúchalos enteros.»
+
+/* opciones: [[cassettes_de_julian/escuchar]] [[cassettes_de_julian/samplear]] [[cassettes_de_julian/digitalizar]] [[cassettes_de_julian/no]] · [[Situaciones]] */
+
+:: cassettes_de_julian/escuchar [opcion]
+Te los llevas y los escuchas enteros, uno por noche
+/* 70% de éxito, 6 h, sin oficio */
+Bandas que nadie recuerda, grabadas en un living. Hay una guitarra que te persigue una semana.
+
+/* [[cassettes_de_julian]] */
+
+:: cassettes_de_julian/samplear [opcion]
+Le pides permiso para samplear una cinta
+/* 50% de éxito, 6 h, oficio: produccion */
+Dice que sí, con una condición: que le mandes el resultado. La cinta suena a casa.
+
+/* [[cassettes_de_julian]] */
+
+:: cassettes_de_julian/digitalizar [opcion]
+Le ofreces digitalizar la caja completa
+/* 55% de éxito, 12 h, oficio: mezcla */
+Dos fines de semana de cintas y ruido. Julián te presenta a medio pueblo por eso.
+
+/* [[cassettes_de_julian]] */
+
+:: cassettes_de_julian/no [opcion]
+Le dices que otro día, y no vuelves
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[cassettes_de_julian]] */
+
+:: lista_de_schair [situacion momentos]
+/* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
+Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a mil kilómetros.
+
+/* opciones: [[lista_de_schair/entera]] [[lista_de_schair/indie]] [[lista_de_schair/tu_lista]] [[lista_de_schair/no_alcanzas]] · [[Situaciones]] */
+
+:: lista_de_schair/entera [opcion]
+La escuchas entera y le comentas tema por tema
+/* 70% de éxito, 4 h, sin oficio */
+La conversación dura más que la lista. Quedan en probar una canción lenta, con voz.
+
+/* [[lista_de_schair]] */
+
+:: lista_de_schair/indie [opcion]
+Te quedas pegado en los temas indie y le pides más
+/* 65% de éxito, 4 h, sin oficio */
+Te manda otra lista al día siguiente. Tu sonido se abre un poco.
+
+/* [[lista_de_schair]] */
+
+:: lista_de_schair/tu_lista [opcion]
+Le mandas tu propia lista de vuelta, con tus maquetas al final
+/* 50% de éxito, 4 h, oficio: difusion */
+Te responde con un audio largo sobre tus maquetas. Dos cosas duras y una que te alegra la semana.
+
+/* [[lista_de_schair]] */
+
+:: lista_de_schair/no_alcanzas [opcion]
+No alcanzas a escucharla; le dices que después
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[lista_de_schair]] */
+
+:: escuchar_en_la_tienda [situacion momentos]
+/* La tienda de vinilos, una caja de discos usados recién llegada · escena: escena_43 */
+Llegó una caja de usados a la tienda de vinilos. Revisas con la cabeza ladeada, leyendo contratapas. El dueño te deja escuchar antes de comprar, si quieres.
+
+/* opciones: [[escuchar_en_la_tienda/escuchar]] [[escuchar_en_la_tienda/ciegas]] [[escuchar_en_la_tienda/conversar]] [[escuchar_en_la_tienda/mirar]] · [[Situaciones]] */
+
+:: escuchar_en_la_tienda/escuchar [opcion]
+Escuchas tres discos completos en la tienda antes de decidir
+/* 70% de éxito, 3 h, sin oficio */
+Uno de los tres te sorprende. Te lo llevas sabiendo lo que compras.
+
+/* [[escuchar_en_la_tienda]] */
+
+:: escuchar_en_la_tienda/ciegas [opcion]
+Compras uno a ciegas, por la portada
+/* 50% de éxito, 1 h, $8.000, sin oficio */
+La portada prometía más que el disco. Pero hay un corte de dos segundos que vale la compra.
+
+/* [[escuchar_en_la_tienda]] */
+
+:: escuchar_en_la_tienda/conversar [opcion]
+Te quedas conversando con el dueño sobre lo que escucha
+/* 60% de éxito, 2 h, oficio: difusion */
+Te pone un disco de dub y te cuenta quién más compra lo mismo que tú. Te presenta por nombre.
+
+/* [[escuchar_en_la_tienda]] */
+
+:: escuchar_en_la_tienda/mirar [opcion]
+Solo miras y te vas
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[escuchar_en_la_tienda]] */
+
+:: disco_de_pablo [situacion momentos]
+/* Pablo, colega del liceo que tocó en bandas · escena: escena_22 */
+Pablo te pasa el disco de la banda en que tocaba hace veinte años, grabado en un estudio chico. «Escúchalo entero y dime la verdad.» Lo pones con los ojos cerrados.
+
+/* opciones: [[disco_de_pablo/entero]] [[disco_de_pablo/verdad]] [[disco_de_pablo/remezcla]] [[disco_de_pablo/zafar]] · [[Situaciones]] */
+
+:: disco_de_pablo/entero [opcion]
+Lo escuchas entero, con atención, y le cuentas lo que oíste
+/* 70% de éxito, 3 h, oficio: mezcla */
+Le hablas de la batería y de un coro que todavía funciona. Se le ilumina la cara.
+
+/* [[disco_de_pablo]] */
+
+:: disco_de_pablo/verdad [opcion]
+Le dices la verdad sin suavizar: la mezcla no ayuda
+/* 45% de éxito, 3 h, oficio: letras */
+Se queda callado un rato. Después te pregunta si lo podrías arreglar.
+
+/* [[disco_de_pablo]] */
+
+:: disco_de_pablo/remezcla [opcion]
+Le propones remezclar un tema con tus equipos
+/* 50% de éxito, 10 h, oficio: produccion */
+Su guitarra de hace veinte años sobre tu base. Se lo manda a la banda entera.
+
+/* [[disco_de_pablo]] */
+
+:: disco_de_pablo/zafar [opcion]
+Le dices que está bueno y cambias de tema
+/* 80% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[disco_de_pablo]] */
+
+:: tetera_que_canta [situacion momentos]
+/* La tetera, silba en la cocina a la hora del té · escena: escena_79 */
+La tetera silba en la cocina y te quedas escuchando: el tono sube, baja, vuelve. Tienes el grabador en el bolsillo. El té puede esperar.
+
+/* opciones: [[tetera_que_canta/samplear]] [[tetera_que_canta/cocina]] [[tetera_que_canta/anotar]] [[tetera_que_canta/olvidar]] · [[Situaciones]] */
+
+:: tetera_que_canta/samplear [opcion]
+Grabas el silbido y lo conviertes en una nota del sampler
+/* 65% de éxito, 3 h, oficio: produccion */
+La tetera afinada en Do suena a flauta rota. Es el sonido más tuyo que tienes.
+
+/* [[tetera_que_canta]] */
+
+:: tetera_que_canta/cocina [opcion]
+Grabas la cocina entera: la tetera, el refrigerador, la llave
+/* 55% de éxito, 4 h, oficio: produccion */
+Un paisaje de cocina de cuatro minutos. Lo usas de fondo en un tema lento.
+
+/* [[tetera_que_canta]] */
+
+:: tetera_que_canta/anotar [opcion]
+Solo anotas la idea y te tomas el té
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[tetera_que_canta]] */
+
+:: tetera_que_canta/olvidar [opcion]
+Se te pasa; la tetera se enfría y tú también
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[tetera_que_canta]] */
+
+:: madrugada_en_la_cocina [situacion momentos]
+/* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
+Despiertas a las cinco con una idea. La ventana azul, el notebook y el EP-133 sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
+
+/* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */
+
+:: madrugada_en_la_cocina/producir [opcion]
+Te sientas y la trabajas hasta que amanece
+/* 60% de éxito, 6 h, oficio: produccion */
+A las siete tienes un boceto que se sostiene. Llegas al trabajo contento y con sueño.
+
+/* [[madrugada_en_la_cocina]] */
+
+:: madrugada_en_la_cocina/escuchar [opcion]
+Escuchas con audífonos lo que hiciste ayer, con oídos nuevos
+/* 65% de éxito, 2 h, oficio: mezcla */
+A esa hora se escucha todo lo que sobra. Borras la mitad y queda mejor.
+
+/* [[madrugada_en_la_cocina]] */
+
+:: madrugada_en_la_cocina/anotar [opcion]
+Grabas la idea al celular y vuelves a la cama
+/* 85% de éxito, sin oficio */
+Treinta segundos de tarareo. A la noche, la idea sigue ahí.
+
+/* [[madrugada_en_la_cocina]] */
+
+:: madrugada_en_la_cocina/seguir [opcion]
+Sigues después del trabajo también, sin parar
+/* 45% de éxito, 10 h, oficio: produccion */
+(sin consecuencia escrita todavía)
+
+/* [[madrugada_en_la_cocina]] */
+
+:: set_en_el_suelo [situacion momentos]
+/* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
+Sacas todo al suelo: el EP-133, el notebook, el D1 y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
+
+/* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */
+
+:: set_en_el_suelo/set [opcion]
+Armas un set de veinte minutos y lo tocas de corrido
+/* 55% de éxito, 8 h, oficio: directo */
+Se cae dos veces y lo vuelves a levantar. Al final sabes qué orden funciona.
+
+/* [[set_en_el_suelo]] */
+
+:: set_en_el_suelo/grabar [opcion]
+Grabas el set en video y lo subes tal cual
+/* 45% de éxito, 8 h, oficio: difusion */
+Poca gente lo ve, pero una persona te escribe: «¿Dónde tocas?».
+
+/* [[set_en_el_suelo]] */
+
+:: set_en_el_suelo/desarmar [opcion]
+Lo pruebas una hora y lo vuelves a guardar
+/* 80% de éxito, 2 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[set_en_el_suelo]] */
+
+:: set_en_el_suelo/tarde [opcion]
+Te quedas hasta las cuatro ordenando cables
+/* 60% de éxito, 6 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[set_en_el_suelo]] */
+
+:: ollas_en_la_cocina [situacion momentos]
+/* Pamela, tu hermana, vive en la misma ciudad · escena: escena_83 */
+Pamela entra a su cocina y te encuentra con tres ollas boca abajo, dos cucharas y el grabador prendido. Te mira. Tú ibas en la mitad de un patrón.
+
+/* opciones: [[ollas_en_la_cocina/explicar]] [[ollas_en_la_cocina/seguir]] [[ollas_en_la_cocina/mostrar]] [[ollas_en_la_cocina/guardar]] · [[Situaciones]] */
+
+:: ollas_en_la_cocina/explicar [opcion]
+Le explicas y la haces tocar la olla grande
+/* 75% de éxito, 2 h, sin oficio */
+Se ríe, pero toca. Su golpe de olla termina en un tema tuyo.
+
+/* [[ollas_en_la_cocina]] */
+
+:: ollas_en_la_cocina/seguir [opcion]
+Le pides cinco minutos y terminas de grabar
+/* 60% de éxito, 2 h, oficio: produccion */
+Las ollas quedan grabadas. Pamela, un poco menos paciente.
+
+/* [[ollas_en_la_cocina]] */
+
+:: ollas_en_la_cocina/mostrar [opcion]
+Esa noche le mandas el beat con las ollas, para que escuche en qué quedó
+/* 65% de éxito, 3 h, oficio: mezcla */
+Te responde con tres signos de exclamación. Se lo manda a la familia.
+
+/* [[ollas_en_la_cocina]] */
+
+:: ollas_en_la_cocina/guardar [opcion]
+Te da vergüenza y guardas todo
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ollas_en_la_cocina]] */
+
+:: ukelele_en_la_orilla [situacion momentos]
+/* La orilla, un domingo, el tronco varado y el mar quieto · escena: escena_84 */
+Domingo sin viento. Te vas a la orilla con el ukelele y la gorra, te sientas en el tronco varado y tocas para el mar. Nada que entregar, nadie que escuche.
+
+/* opciones: [[ukelele_en_la_orilla/tocar]] [[ukelele_en_la_orilla/cantar]] [[ukelele_en_la_orilla/componer]] [[ukelele_en_la_orilla/frio]] · [[Situaciones]] */
+
+:: ukelele_en_la_orilla/tocar [opcion]
+Tocas lo que sabes, sin grabar nada
+/* 85% de éxito, 3 h, sin oficio */
+Las manos se sueltan solas. Vuelves con la cabeza vacía, que era lo que hacía falta.
+
+/* [[ukelele_en_la_orilla]] */
+
+:: ukelele_en_la_orilla/cantar [opcion]
+Te atreves a cantar bajito, que nadie oye
+/* 55% de éxito, 3 h, oficio: canto */
+La voz sale mejor sin paredes. Te prometes grabarla alguna vez.
+
+/* [[ukelele_en_la_orilla]] */
+
+:: ukelele_en_la_orilla/componer [opcion]
+Buscas una progresión nueva hasta que algo suena a canción
+/* 50% de éxito, 4 h, oficio: cuerdas */
+Cuatro acordes y una melodía que tararea el viento. La grabas al celular antes de que se vaya.
+
+/* [[ukelele_en_la_orilla]] */
+
+:: ukelele_en_la_orilla/frio [opcion]
+Hace más frío del que pensabas; vuelves temprano
+/* 90% de éxito, 1 h, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ukelele_en_la_orilla]] */
+
+:: ukelele_de_noche [situacion momentos]
+/* La ventana de noche, la lámpara prendida y la casa quieta · escena: escena_85 */
+La casa quieta, la lámpara prendida y el ukelele en las rodillas, junto a la ventana. No vas a producir nada hoy. Solo tocar un rato antes de dormir.
+
+/* opciones: [[ukelele_de_noche/acorde]] [[ukelele_de_noche/temas]] [[ukelele_de_noche/maqueta]] [[ukelele_de_noche/dormir]] · [[Situaciones]] */
+
+:: ukelele_de_noche/acorde [opcion]
+Aprendes un acorde que te faltaba, hasta que sale limpio
+/* 60% de éxito, 3 h, oficio: cuerdas */
+Los dedos duelen y el acorde suena. Mañana lo repites sin mirar.
+
+/* [[ukelele_de_noche]] */
+
+:: ukelele_de_noche/temas [opcion]
+Tocas canciones que te gustan, de oído, como salgan
+/* 70% de éxito, 3 h, oficio: teoria */
+Descubres que tres de tus canciones favoritas usan los mismos acordes. Eso también es teoría.
+
+/* [[ukelele_de_noche]] */
+
+:: ukelele_de_noche/maqueta [opcion]
+Grabas una maqueta de voz y ukelele con el celular
+/* 50% de éxito, 4 h, oficio: produccion */
+Sin arreglos ni capas. Al escucharla te das cuenta de que no le falta nada.
+
+/* [[ukelele_de_noche]] */
+
+:: ukelele_de_noche/dormir [opcion]
+Tocas diez minutos y te vas a dormir
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ukelele_de_noche]] */
+
+:: ukelele_en_la_plaza [situacion momentos]
+/* Una banca de la plaza, de día, con gente que pasa · escena: escena_86 */
+Te sentaste en una banca de la plaza a tocar el ukelele, con la gorra puesta. Un perro se echó a tu lado y dos personas se detuvieron a escuchar. Siguen ahí.
+
+/* opciones: [[ukelele_en_la_plaza/seguir]] [[ukelele_en_la_plaza/conversar]] [[ukelele_en_la_plaza/gorra]] [[ukelele_en_la_plaza/guardar]] · [[Situaciones]] */
+
+:: ukelele_en_la_plaza/seguir [opcion]
+Sigues tocando como si nada, para ellos
+/* 65% de éxito, 2 h, oficio: directo */
+Aplauden con una mano, porque en la otra llevan bolsas. Es tu primer público de verdad.
+
+/* [[ukelele_en_la_plaza]] */
+
+:: ukelele_en_la_plaza/conversar [opcion]
+Paras y conversas con ellos
+/* 70% de éxito, 2 h, sin oficio */
+Uno de los dos organiza algo en un centro de barrio. Te pide el número.
+
+/* [[ukelele_en_la_plaza]] */
+
+:: ukelele_en_la_plaza/gorra [opcion]
+Dejas la gorra en el suelo, a ver qué pasa
+/* 40% de éxito, 2 h, oficio: directo */
+Monedas y un boleto de micro. Tu primer ingreso musical, en moneda chica.
+
+/* [[ukelele_en_la_plaza]] */
+
+:: ukelele_en_la_plaza/guardar [opcion]
+Te da vergüenza y guardas el ukelele
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[ukelele_en_la_plaza]] */
+
+:: letra_para_schair [situacion momentos]
+/* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_73 */
+Por una vez, Schair te pide a ti la letra: «Escribe tú, yo la canto». Te vas a la orilla con el bloc y el sampler y te sientas en una piedra frente a la bahía.
+
+/* opciones: [[letra_para_schair/escribir]] [[letra_para_schair/mar]] [[letra_para_schair/vieja]] [[letra_para_schair/no]] · [[Situaciones]] */
+
+:: letra_para_schair/escribir [opcion]
+Escribes toda la tarde hasta tener una letra entera
+/* 50% de éxito, 6 h, oficio: letras */
+Tres estrofas sobre el frío y una sobre volver. Schair la canta esa misma noche y te la manda.
+
+/* [[letra_para_schair]] */
+
+:: letra_para_schair/mar [opcion]
+Grabas el mar para la intro y escribes solo el coro
+/* 60% de éxito, 4 h, oficio: produccion */
+El coro es corto y el mar lo llena. Schair escribe el resto encima.
+
+/* [[letra_para_schair]] */
+
+:: letra_para_schair/vieja [opcion]
+Le mandas una letra vieja, de la libreta del liceo
+/* 40% de éxito, 1 h, oficio: letras */
+Se da cuenta de que no es nueva. Igual le encuentra una línea que sirve.
+
+/* [[letra_para_schair]] */
+
+:: letra_para_schair/no [opcion]
+Le dices que tú no escribes letras
+/* 85% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[letra_para_schair]] */
+
+:: caminata_sin_audifonos [situacion momentos]
+/* La costanera, un atardecer con viento · escena: escena_39 */
+Sales a caminar por la costanera al atardecer. Los audífonos van en el bolsillo. Puedes dejarlos ahí, o no.
+
+/* opciones: [[caminata_sin_audifonos/silencio]] [[caminata_sin_audifonos/ambient]] [[caminata_sin_audifonos/llamar]] [[caminata_sin_audifonos/corto]] · [[Situaciones]] */
+
+:: caminata_sin_audifonos/silencio [opcion]
+Caminas sin música, solo con el viento, para descansar los oídos
+/* 85% de éxito, 2 h, sin oficio */
+A la media hora escuchas el ritmo de tus pasos y el de las olas. Vuelves con el oído limpio.
+
+/* [[caminata_sin_audifonos]] */
+
+:: caminata_sin_audifonos/ambient [opcion]
+Te pones un disco de ambient y caminas hasta que termine
+/* 75% de éxito, 2 h, sin oficio */
+El disco y el mar se mezclan. No sabes dónde termina uno y empieza el otro.
+
+/* [[caminata_sin_audifonos]] */
+
+:: caminata_sin_audifonos/llamar [opcion]
+Llamas a alguien que no ves hace tiempo y caminan juntos por teléfono
+/* 70% de éxito, 2 h, sin oficio */
+Una hora de conversación. Te pregunta por tu música antes de colgar.
+
+/* [[caminata_sin_audifonos]] */
+
+:: caminata_sin_audifonos/corto [opcion]
+Das la vuelta a la primera cuadra; hace frío
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[caminata_sin_audifonos]] */
+
+:: bote_con_pablo [situacion momentos]
+/* Pablo, colega del liceo que tocó en bandas · escena: escena_71 */
+Pablo te invita a su bote un sábado de tarde: dar una vuelta por la bahía, nada más. Te pregunta, medio en broma, si vas a llevar el sampler.
+
+/* opciones: [[bote_con_pablo/sampler]] [[bote_con_pablo/grabar]] [[bote_con_pablo/acompanar]] [[bote_con_pablo/no]] · [[Situaciones]] */
+
+:: bote_con_pablo/sampler [opcion]
+Llevas el sampler y tocas algo mientras él rema
+/* 65% de éxito, 5 h, oficio: directo */
+El atardecer, el cerro nevado y un beat a pilas. Pablo dice que es lo más raro que ha escuchado en ese bote.
+
+/* [[bote_con_pablo]] */
+
+:: bote_con_pablo/grabar [opcion]
+Grabas el motor, el agua y las gaviotas
+/* 70% de éxito, 5 h, oficio: produccion */
+Veinte minutos de bahía. Una capa de agua termina debajo de todo un disco.
+
+/* [[bote_con_pablo]] */
+
+:: bote_con_pablo/acompanar [opcion]
+Vas sin equipos, solo a acompañarlo
+/* 85% de éxito, 5 h, sin oficio */
+Hablan de la vida, no de música. Vuelves con la cara quemada por el viento.
+
+/* [[bote_con_pablo]] */
+
+:: bote_con_pablo/no [opcion]
+Le dices que tienes que producir
+/* 80% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[bote_con_pablo]] */
+
+:: manana_de_sol [situacion momentos]
+/* Una mañana de sol, rara en esta ciudad · escena: escena_41 */
+Mañana de sol, rara en esta ciudad. La ventana abierta, los equipos apagados y nada en la agenda. ¿Qué haces con un día así?
+
+/* opciones: [[manana_de_sol/descansar]] [[manana_de_sol/disco]] [[manana_de_sol/producir]] [[manana_de_sol/ordenar]] · [[Situaciones]] */
+
+:: manana_de_sol/descansar [opcion]
+Nada: dejas todo apagado y descansas
+/* 90% de éxito, sin oficio */
+Un día sin pantallas. Esa noche duermes como hace meses.
+
+/* [[manana_de_sol]] */
+
+:: manana_de_sol/disco [opcion]
+Pones un disco entero de synth pop y lo escuchas con la ventana abierta, sin hacer nada más
+/* 80% de éxito, 2 h, sin oficio */
+Con sol, el disco suena distinto. Entiendes por qué te gusta.
+
+/* [[manana_de_sol]] */
+
+:: manana_de_sol/producir [opcion]
+Aprovechas la luz y produces con la ventana abierta
+/* 60% de éxito, 6 h, oficio: produccion */
+Un tema luminoso, raro en ti. Lo guardas con el nombre del día.
+
+/* [[manana_de_sol]] */
+
+:: manana_de_sol/ordenar [opcion]
+Ordenas los cables y limpias los equipos
+/* 85% de éxito, 3 h, sin oficio */
+Encuentras un cable que dabas por perdido y una idea anotada hace un año.
+
+/* [[manana_de_sol]] */
+
+:: living_de_pamela [situacion momentos]
+/* Pamela, tu hermana, vive en la misma ciudad · escena: escena_60 */
+Almuerzo familiar en el living de Pamela. Alguien dice «toca algo» y de pronto todos te miran. Tienes el ukelele en el auto y el sampler en la mochila.
+
+/* opciones: [[living_de_pamela/tocar]] [[living_de_pamela/conocido]] [[living_de_pamela/fondo]] [[living_de_pamela/no]] · [[Situaciones]] */
+
+:: living_de_pamela/tocar [opcion]
+Tocas dos temas tuyos con el sampler, aunque nadie los conozca
+/* 55% de éxito, 2 h, oficio: directo */
+Silencio raro al principio y aplausos de familia al final. Tu sobrina pide repetir.
+
+/* [[living_de_pamela]] */
+
+:: living_de_pamela/conocido [opcion]
+Sacas el ukelele y tocas algo conocido que todos canten
+/* 70% de éxito, 2 h, oficio: cuerdas */
+Cantan todos, desafinados y felices. Pamela te abraza en la cocina.
+
+/* [[living_de_pamela]] */
+
+:: living_de_pamela/fondo [opcion]
+Pones tus maquetas de fondo mientras siguen conversando
+/* 60% de éxito, 1 h, oficio: difusion */
+Nadie comenta, pero un primo te pregunta después dónde se escucha.
+
+/* [[living_de_pamela]] */
+
+:: living_de_pamela/no [opcion]
+Dices que no, que otro día
+/* 90% de éxito, sin oficio */
+(sin consecuencia escrita todavía)
+
+/* [[living_de_pamela]] */
+
+:: vitrina_del_sampler [situacion momentos]
+/* La tienda de instrumentos, un sampler nuevo en la vitrina · escena: escena_29 */
+En la vitrina de la tienda apareció un sampler de mesa, con pantalla, efectos y dieciséis pads. Te quedas mirándolo más de la cuenta. Es otra forma de trabajar, más honda, y cuesta un sueldo.
+
+/* opciones: [[vitrina_del_sampler/comprar]] [[vitrina_del_sampler/usado]] [[vitrina_del_sampler/probar]] [[vitrina_del_sampler/dominar]] · [[Situaciones]] */
+
+:: vitrina_del_sampler/comprar [opcion]
+Lo compras: renuevas tu equipo y aceptas aprenderlo de cero
+/* 90% de éxito, 2 h, sin oficio */
+Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Los primeros dos trimestres rinden menos: tiene su propia curva.
+
+/* [[vitrina_del_sampler]] */
+
+:: vitrina_del_sampler/usado [opcion]
+Preguntas por uno usado, más simple, y te lo llevas
+/* 90% de éxito, 2 h, sin oficio */
+Un sampler básico de segunda mano. Menos fondo, menos curva, y te deja plata para lo demás.
+
+/* [[vitrina_del_sampler]] */
+
+:: vitrina_del_sampler/probar [opcion]
+Pides probarlo media hora, sin comprar
+/* 65% de éxito, 2 h, oficio: produccion */
+El vendedor te deja solo con los audífonos. Sales con la cabeza llena y la billetera intacta.
+
+/* [[vitrina_del_sampler]] */
+
+:: vitrina_del_sampler/dominar [opcion]
+Te vas a casa a dominar lo que ya tienes
+/* 70% de éxito, 6 h, oficio: produccion */
+Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada.
+
+/* [[vitrina_del_sampler]] */
+
+:: primer_trimestre_con_el_sampler [situacion momentos]
+/* El sampler nuevo, recién salido de la caja, sobre tu mesa · escena: escena_87 */
+El sampler nuevo sobre la mesa, el manual abierto y la caja en el suelo. Es otra lógica que la de tu equipo de antes: cada botón hace dos cosas y ninguna la que esperabas.
+
+/* opciones: [[primer_trimestre_con_el_sampler/manual]] [[primer_trimestre_con_el_sampler/solo]] [[primer_trimestre_con_el_sampler/ambos]] [[primer_trimestre_con_el_sampler/cajon]] · [[Situaciones]] */
+
+:: primer_trimestre_con_el_sampler/manual [opcion]
+Lees el manual entero antes de tocar un pad
+/* 65% de éxito, 8 h, oficio: teoria */
+Dos noches de manual. Al tercer día entiendes la lógica y el equipo deja de pelearte.
+
+/* [[primer_trimestre_con_el_sampler]] */
+
+:: primer_trimestre_con_el_sampler/solo [opcion]
+Guardas todo lo demás y produces un trimestre solo con él
+/* 55% de éxito, 12 h, oficio: produccion */
+Un trimestre de un solo equipo. Lo que sale suena distinto a todo lo tuyo.
+
+/* [[primer_trimestre_con_el_sampler]] */
+
+:: primer_trimestre_con_el_sampler/ambos [opcion]
+Lo conectas a tu setup de siempre y lo usas de efectos, de a poco
+/* 70% de éxito, 6 h, oficio: mezcla */
+Al principio solo le pasas tus beats por los efectos. Después, casi sin notarlo, te quedas en él.
+
+/* [[primer_trimestre_con_el_sampler]] */
+
+:: primer_trimestre_con_el_sampler/cajon [opcion]
+Lo dejas en la caja hasta tener tiempo
+/* 90% de éxito, sin oficio */
+La caja sigue en el suelo un mes más. El equipo no se aprende solo.
+
+/* [[primer_trimestre_con_el_sampler]] */
 
 :: acreditacion [situacion provisional]
 /* Paula, tu jefa · escena: escena_32 */

@@ -108,6 +108,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_84]] ✓
 * [[escena_85]] ✓
 * [[escena_86]] ✓
+* [[escena_87]] ✓
 
 [[Inicio]]
 
@@ -988,6 +989,16 @@ musica:
 notas: 
 
 La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.
+
+/* [[Escenas]] */
+
+:: escena_87 [escena tocar-en-vivo-publico-y-lugares]
+título: El sampler nuevo sobre la mesa
+imagen: arte/bocetos/vinetas/tanda3/escena_87.gif
+musica: 
+notas: 
+
+El sampler recién sacado de la caja sobre el escritorio, junto al notebook y el manual abierto: otra curva de aprendizaje.
 
 /* [[Escenas]] */
 

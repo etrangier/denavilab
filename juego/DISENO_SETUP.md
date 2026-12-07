@@ -141,3 +141,14 @@ Aprobado por el dueño con todas las recomendaciones: capacidades en vez de marc
 - **Habilidad media** baja de 2,63 a 2,34 en la cuidadosa porque `cuerdas` es una habilidad más que parte en 0; no es una pérdida real.
 - **La fiebre del equipo** (`compra_equipo` contra cuidadosa, mismas semillas pero distinta política, así que no es pareada): Game Over 15,6% contra 16,2%; Circuito 12% contra 15%; neto música $3,24 M contra $3,42 M; oyentes 176 contra 173. Comprar un equipo al año cuesta carrera y plata y casi no suma oyentes: el juego muestra la tensión sin castigar de más.
 - **Lo que falta medir:** jugar con un solo equipo (foco). Ninguna política lo hace todavía; queda para cuando el dueño pruebe el foco en su partida.
+
+## 8. Renovar equipo desde las escenas (2026-12-07)
+
+Pedido del dueño: "dentro de las escenas también está el poder renovar los equipos, por ejemplo adquirir un SP-404, pero que tiene otra curva de aprendizaje". Hasta aquí comprar y vender vivían solo en la consola (`e`); en Twine no había cómo.
+
+- **Una opción puede comprar** (`compra: <id del catálogo>`). El precio del catálogo se suma al costo en pesos de la opción, así se ve antes de elegir y se cobra como cualquier costo; al elegirla, el equipo entra a tu setup con la regla de siempre (dominio desde 0, luna de miel con semillas).
+- **Curva propia por equipo** (`aprendizaje` en el catálogo: `curva`, `rondas`, `horasPorNivel`). Sin ella rige la regla general (10 % menos el primer trimestre). El **Roland SP-404MKII** (`sp404`) rinde 25 % menos durante dos trimestres y cada nivel de dominio cuesta 1,5 veces más horas: es más hondo y más lento de aprender que un sampler simple.
+- **Condición por equipo** en las situaciones (`condiciones: [{ "equipo": "sp404" }]`): la situación aparece solo si lo tienes. Así existe «el primer trimestre con el sampler» sin inventar una variable.
+- **Datos:** ficha `sp404mk2` en `datos/equipos/fichas.json` con fuente (página y especificaciones de Roland; precio chileno `sin_verificar`, de una tienda por departamentos el 2026-12-07) y entrada `sp404` en el catálogo. El dibujo (`sp404` en `iso.py`, escena 87) sigue la foto superior de la galería oficial: cuerpo grafito, cuatro perillas atrás, pantalla al centro entre los botones de efectos, pads adelante con luces celestes y rosadas y la columna de botones a la derecha.
+- **Situaciones:** `vitrina_del_sampler` (escena 29, pide caja 4 o más; comprar el SP-404, uno usado y simple, probarlo, o dominar lo que tienes) y `primer_trimestre_con_el_sampler` (escena 87, solo con el SP-404). Catálogo `datos/situaciones/momentos.json`.
+- **Lo que no cambia:** vender sigue solo en la consola; los precios siguen siendo de juego hasta tener fuente con fecha.

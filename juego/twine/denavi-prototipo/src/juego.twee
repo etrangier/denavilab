@@ -106,6 +106,18 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 .hud .cantidades { color: var(--suave); display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin-top: .6em; }
 .hud .cantidades b { color: var(--texto); font-weight: 400; }
 .hud .falta { color: var(--rojo); }
+.hud .musica { margin-top: .8em; }
+.hud .musica .titulo { color: var(--suave); margin-bottom: .3em; }
+.hud .musica .titulo b { color: var(--texto); font-weight: 400; }
+.hud .musica .explorando .nombre { font-style: italic; }
+.gente .ficha { display: flex; gap: .8em; align-items: flex-start; padding: .6em 0; border-top: 1px solid var(--borde); font-size: .9em; }
+.gente .ficha:first-child { border-top: 0; }
+.gente .retrato { flex: 0 0 auto; width: 48px; height: 48px; image-rendering: pixelated; }
+.gente .habla { flex: 1 1 auto; min-width: 0; }
+.gente .pausa, .gente .cerrado { opacity: .7; }
+.gente .vars { margin: .3em 0; }
+.gente .historia { margin: .3em 0 0; padding-left: 1.1em; color: var(--suave); font-size: .85em; }
+.plan .cuidar label { margin-right: .8em; white-space: nowrap; }
 
 /* Cabecera mínima y menú */
 .encabezado { position: sticky; top: 0; z-index: 3; margin: -1.6em -1em .8em; padding: .9em 1em .4em; font-size: .78em; background: var(--fondo); box-shadow: 0 .4em .6em -.4em rgba(0, 0, 0, .5); }
@@ -490,6 +502,25 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       vars.appendChild(fila);
     });
     hud.appendChild(vars);
+    // Tu dirección musical (pedido del dueño, 2026-12-07: que se vea hacia dónde va tu música a medida que el juego avanza).
+    var dm = v.direccion;
+    if (dm && dm.estilos.length) {
+      var mus = el('div', 'musica');
+      mus.appendChild(wiki('div', 'titulo', "''Tu música'' · " + dm.identidad + (dm.principal ? " · tu centro: ''" + dm.principal + "''" : '')));
+      var lista = el('div', 'vars');
+      dm.estilos.forEach(function (x) {
+        var fila = el('div', 'var' + (x.tuyo ? '' : ' explorando'));
+        fila.title = x.tuyo ? 'Un estilo tuyo' : 'Lo estás probando: con afinidad 5 pasa a ser tuyo';
+        fila.appendChild(el('span', 'nombre', x.nombre + (x.tuyo ? '' : ' (probando)') + (x.dormido ? ', dormido' : '')));
+        var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(10 * x.afinidad) + '%'; b.appendChild(f); fila.appendChild(b);
+        fila.appendChild(el('span', 'valor', String(x.afinidad)));
+        lista.appendChild(fila);
+      });
+      mus.appendChild(lista);
+      mus.appendChild(el('div', 'nota', 'Produces ' + (dm.produces || 'en tu estilo principal') + ' · escuchas con atención ' + (dm.escuchas || 'lo que caiga') + '. Lo cambias en «Mi semana»; lo que eliges en cada trimestre también mueve tus estilos.'));
+      if (dm.anio.length) mus.appendChild(el('div', 'nota', dm.anio[dm.anio.length - 1]));
+      hud.appendChild(mus);
+    }
     var c = el('div', 'cantidades');
     c.appendChild(wiki('span', '', "''" + v.cantidades.pesosTexto + "''"));
     c.appendChild(wiki('span', '', "''" + v.horasLibres + " h'' libres a la semana, ''" + v.descanso + " h'' de descanso"));
@@ -697,6 +728,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       m.appendChild(a);
     }
     item('Estado', function () { dialogo('Estado', function (d) { pintarHud(d, v); pintarCaja(d, v); }); }, 'estado');
+    if (v.gente && v.gente.length) item('Tu gente' + (v.gente.some(function (p) { return p.espera || p.pelea; }) ? ' •' : ''), function () { dialogo('Tu gente', function (d) { pintarGente(d, v); }); }, 'vinculos');
     item('Mi semana' + (State.variables.planPendiente ? ' •' : ''), function () { Engine.play('Semana'); }, 'semana');
     item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); }, 'detalle');
     if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); }, 'desafio');
@@ -713,6 +745,57 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     item('Cómo se juega', function () { dialogo('Cómo se juega', function (d) { d.appendChild(instrucciones()); d.querySelector('h3').remove(); }); }, 'reglas');
     item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
     out.appendChild(m);
+  }
+  /* Tu gente (pedido del dueño, 2026-12-07): quiénes son, desde cuándo se conocen, cómo está el vínculo y la confianza,
+     y lo que pasó entre ustedes. Los números vienen del motor (DISENO_RELACIONES.md, DISENO_PERSONAS_INICIATIVA.md). */
+  function pintarGente(out, v) {
+    var caja = el('div', 'gente');
+    var ESTADO = { abierto: '', pausa: 'en pausa: hace mucho que no se hablan', cerrado: 'relación rota, hasta que la repares' };
+    function medida(nombre, valor, ayuda) {
+      var fila = el('div', 'var'); fila.title = ayuda;
+      fila.appendChild(el('span', 'nombre', nombre));
+      var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(10 * valor) + '%'; b.appendChild(f); fila.appendChild(b);
+      fila.appendChild(el('span', 'valor', String(valor)));
+      return fila;
+    }
+    v.gente.forEach(function (p) {
+      var ficha = el('div', 'ficha' + (p.estado !== 'abierto' ? ' ' + p.estado : ''));
+      var r = setup.retrato(p.nombre);
+      if (r) { var img = el('img', 'retrato'); img.src = setup.ruta(r); img.alt = ''; ficha.appendChild(img); }
+      var txt = el('div', 'habla');
+      txt.appendChild(wiki('div', 'persona', "''" + p.nombre + "'', " + p.rol));
+      var conoce = p.anios > 0 ? 'Se conocen desde ' + p.desde + ' (' + p.anios + (p.anios === 1 ? ' año)' : ' años)') : 'Se conocen de este año';
+      txt.appendChild(el('div', 'nota', conoce + (p.cercana ? ' · alguien cercano' : '')));
+      var m = el('div', 'vars');
+      m.appendChild(medida('Vínculo', p.vinculo, 'Cuán cerca están hoy. Sube con las horas que le dedicas y con lo que sale bien entre ustedes.'));
+      m.appendChild(medida('Confianza', p.confianza, 'Lo que se construyó con los años: sube lento y solo baja con heridas. Pone un piso al vínculo.'));
+      txt.appendChild(m);
+      var notas = [];
+      if (ESTADO[p.estado]) notas.push(ESTADO[p.estado]);
+      if (p.cuidas) notas.push('le dedicas horas esta semana');
+      if (p.estado === 'abierto' && p.sinVerse >= 4) notas.push('sin verse hace ' + p.sinVerse + ' trimestres');
+      if (p.pelea) notas.push('una pelea sin conversar');
+      var veces = p.postergaciones ? p.postergaciones + (p.postergaciones === 1 ? ' vez' : ' veces') : '';
+      if (p.espera) notas.push('te espera: ' + p.espera + (veces ? ' (la postergaste ' + veces + ')' : ''));
+      else if (veces) notas.push('la postergaste ' + veces);
+      if (p.callo) notas.push('dejó de escribirte');
+      if (notas.length) txt.appendChild(el('div', (p.pelea || p.espera ? 'nota falta' : 'nota'), notas.join(' · ')));
+      if (p.historia.length) {
+        var ul = el('ul', 'historia');
+        p.historia.forEach(function (h) { ul.appendChild(el('li', '', h.cuando + ': ' + h.texto)); });
+        txt.appendChild(ul);
+      }
+      ficha.appendChild(txt); caja.appendChild(ficha);
+    });
+    var cercanas = v.gente.filter(function (p) { return p.cercana; }).map(function (p) { return p.nombre; });
+    caja.appendChild(el('p', 'nota', (cercanas.length ? 'Cercanas: ' + cercanas.join(', ') : 'Nadie cercano por ahora') +
+      (v.red.teCuida > 0 ? ' · si te enfermas, ' + v.red.teCuida + '% de que alguien te cuide' : ' · con ' + v.red.minCercanas + ' o más personas cercanas, alguien te cuida si te enfermas') +
+      '. En «Mi semana» eliges a quién le dedicas tus horas (hasta ' + v.red.maxCuidar + ').'));
+    if (v.diario.length) {
+      caja.appendChild(el('h3', '', 'Tu diario'));
+      var dl = el('ul'); v.diario.forEach(function (d) { dl.appendChild(el('li', '', d.cuando + ': ' + d.texto)); }); caja.appendChild(dl);
+    }
+    out.appendChild(caja);
   }
   function pintarCaja(out, v) {
     var sd = v.sampledelia;
@@ -989,10 +1072,47 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       cont.appendChild(document.createTextNode(' h a la semana, ')); cont.appendChild(sel);
       fila('Practicar ' + nombre(h), cont, 'nivel ' + D.dec(v.habilidades[h]));
     });
-    fila('Producir', numero(plan.produccion, function (x) { plan.produccion = x; }), 'horas a la semana en tus canciones');
+    // El estilo en que produces y el que escuchas (DISENO_DIRECCION_MUSICAL.md §2), y a quién cuidas (DISENO_RELACIONES.md §2):
+    // el motor ya lo leía del plan; ahora se elige aquí (pedido del dueño, 2026-12-07).
+    function estiloSelect(valor, vacio, cambiar) {
+      var sel = el('select'); var vistos = {};
+      var o0 = el('option', '', vacio); o0.value = ''; sel.appendChild(o0);
+      var nombres = v.direccion ? v.direccion.estilos.map(function (x) { return x.nombre; }).concat(v.direccion.sugeridos) : [];
+      nombres.forEach(function (n) {
+        if (vistos[n.toLowerCase()]) return; vistos[n.toLowerCase()] = true;
+        var o = el('option', '', n); o.value = n; if ((valor || '') === n) o.selected = true; sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { cambiar(sel.value); refrescar(); });
+      return sel;
+    }
+    var prod = el('span');
+    prod.appendChild(numero(plan.produccion, function (x) { plan.produccion = x; }));
+    prod.appendChild(document.createTextNode(' h a la semana, en '));
+    prod.appendChild(estiloSelect(plan.estiloProduccion, 'tu estilo principal', function (x) { if (x) plan.estiloProduccion = x; else delete plan.estiloProduccion; }));
+    fila('Producir', prod, 'tus canciones; el estilo en que produces crece contigo');
     fila('Difundir', numero(plan.difusion, function (x) { plan.difusion = x; }), 'redes, contactos, mandar música');
-    fila('Vínculos', numero(plan.vinculos, function (x) { plan.vinculos = x; }), 'horas para tu gente');
-    fila('Escuchar con atención', numero(plan.escucha.horas, function (x) { plan.escucha.horas = x; }), 'horas a la semana');
+    plan.cuidar = plan.cuidar || [];
+    var vinc = el('span', 'cuidar');
+    vinc.appendChild(numero(plan.vinculos, function (x) { plan.vinculos = x; }));
+    var abiertas = (v.gente || []).filter(function (p) { return p.estado === 'abierto'; });
+    if (abiertas.length) {
+      vinc.appendChild(document.createTextNode(' h a la semana, para: '));
+      abiertas.forEach(function (p) {
+        var lab = el('label'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = plan.cuidar.indexOf(p.id) >= 0;
+        cb.addEventListener('change', function () {
+          if (cb.checked) { if (plan.cuidar.length >= v.red.maxCuidar) { cb.checked = false; return; } plan.cuidar = plan.cuidar.concat([p.id]); }
+          else plan.cuidar = plan.cuidar.filter(function (x) { return x !== p.id; });
+          refrescar();
+        });
+        lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + p.nombre)); vinc.appendChild(lab);
+      });
+    }
+    fila('Vínculos', vinc, abiertas.length ? 'hasta ' + v.red.maxCuidar + ' personas; con 2 h o más para cada una, el vínculo sube' : 'horas para tu gente');
+    var esc = el('span');
+    esc.appendChild(numero(plan.escucha.horas, function (x) { plan.escucha.horas = x; }));
+    esc.appendChild(document.createTextNode(' h a la semana, de '));
+    esc.appendChild(estiloSelect(plan.escucha.estilo, 'lo que caiga', function (x) { if (x) plan.escucha.estilo = x; else delete plan.escucha.estilo; }));
+    fila('Escuchar con atención', esc, 'cada 10 horas suben tu afinidad con ese estilo y enseñan algo de teoría');
     fila('Publicar', numero(plan.publicar, function (x) { plan.publicar = x; }), 'canciones terminadas que subes este trimestre (tienes ' + v.cantidades.terminadas + ')');
     var jor = el('select');
     ['completa', 'media', 'renuncia'].forEach(function (j) { var o = el('option', '', nombre(j)); o.value = j; if (plan.jornada === j) o.selected = true; jor.appendChild(o); });

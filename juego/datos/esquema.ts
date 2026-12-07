@@ -49,6 +49,8 @@ export const zOpcion = z.object({
   formula: z.enum(['fondo', 'playlist']).optional(),
   // Capacidad de equipo que pide (DISENO_SETUP.md §3): sin ella, la opción sale como "pides prestado".
   pide: zCapacidad.optional(),
+  // Comprar un equipo del catálogo al elegir la opción (DISENO_SETUP.md §8): el precio se cobra como costo de la opción.
+  compra: z.string().optional(),
   multiplicaOyentes: z.number().min(1).optional(),
   // 'fondo': si sale bien, firmas un convenio con hitos.
   especial: z.enum(['fondo']).optional(),
@@ -70,9 +72,11 @@ export type Opcion = z.infer<typeof zOpcion>;
 const zCondicion = z.object({
   variable: zVarId.optional(),
   persona: z.string().optional(),
+  // Un equipo del catálogo que tienes (DISENO_SETUP.md §8): la situación aparece solo si lo compraste.
+  equipo: z.string().optional(),
   min: z.number().optional(),
   max: z.number().optional(),
-}).refine((c) => (c.variable === undefined) !== (c.persona === undefined), 'Una condición es sobre una variable o sobre una persona.');
+}).refine((c) => [c.variable, c.persona, c.equipo].filter((x) => x !== undefined).length === 1, 'Una condición es sobre una variable, sobre una persona o sobre un equipo.');
 
 export const zSituacion = z.object({
   id: z.string().min(1),
@@ -215,6 +219,8 @@ export const zEquipoCatalogo = z.object({
   id: z.string(), nombre: z.string(), tipo: zTipoEquipo, capacidades: z.array(zCapacidad).min(1),
   // Precios de juego hasta tener fuente (DISENO_SETUP.md §4).
   precioNuevo: z.number().int().min(0), precioUsado: z.number().int().min(0), descripcion: z.string(),
+  // Curva de aprendizaje propia (DISENO_SETUP.md §8): sin ella rige la regla general (curva del primer trimestre).
+  aprendizaje: z.object({ curva: z.number().min(0).max(1), rondas: z.number().int().min(1), horasPorNivel: z.number().min(0.5) }).optional(),
 });
 export type EquipoCatalogo = z.infer<typeof zEquipoCatalogo>;
 export type Equipos = { fichas: FichaEquipo[]; catalogo: EquipoCatalogo[] };

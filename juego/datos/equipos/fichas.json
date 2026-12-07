@@ -425,6 +425,84 @@
       ],
       "documentacion": [],
       "apodo": "ukelele"
+    },
+    {
+      "id": "sp404mk2",
+      "nombre": "Roland SP-404MKII",
+      "apodo": "SP-404",
+      "tipo": "sampler",
+      "capacidades": [
+        "samplear",
+        "secuenciar",
+        "en_vivo"
+      ],
+      "datos": [
+        {
+          "dato": "Pads",
+          "valor": "16 pads sensibles a la velocidad más un sub pad, con luz RGB",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Controles",
+          "valor": "3 perillas de control (más volumen) y pantalla OLED gráfica",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Muestreo",
+          "valor": "48 kHz, 16 bits lineal; importa WAV, AIFF y MP3",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Memoria",
+          "valor": "16 GB internos (con el material de fábrica); 2.560 samples y 2.560 patrones; tarjeta SD para respaldo e importar",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Adaptador, USB-C o 6 pilas AA (2,5 h alcalinas, 3,5 h Ni-MH)",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Medidas",
+          "valor": "177,5 × 275,8 × 70,5 mm, 1,1 kg",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Conexiones",
+          "valor": "Salida de línea balanceada, dos salidas de audífonos, entrada de línea, entrada de micrófono o guitarra, MIDI por miniplug, USB-C",
+          "fuente": "https://www.roland.com/global/products/sp-404mk2/specs/",
+          "estado": "verificado"
+        },
+        {
+          "dato": "Precio en Chile",
+          "valor": "Alrededor de $950.000 en una tienda por departamentos (2026-12-07); el catálogo del juego usa esa cifra como precio de juego",
+          "fuente": "https://www.falabella.com/falabella-cl/brand/ROLAND",
+          "estado": "sin_verificar"
+        }
+      ],
+      "documentacion": [
+        {
+          "titulo": "Página del producto y especificaciones (Roland)",
+          "url": "https://www.roland.com/global/products/sp-404mk2/",
+          "oficial": true
+        },
+        {
+          "titulo": "Galería de fotos (vista superior, referencia del pixel art)",
+          "url": "https://www.roland.com/global/products/sp-404mk2/media/",
+          "oficial": true
+        },
+        {
+          "titulo": "Reseña de Sound On Sound",
+          "url": "https://www.soundonsound.com/reviews/roland-sp-404-mkii",
+          "oficial": false
+        }
+      ]
     }
   ]
 }

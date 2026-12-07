@@ -1,16 +1,16 @@
 {
   "nota": "Retratos para el cuadro de diálogo bajo la escena (arte/bocetos/retratos.py, a partir de los dibujos del dueño en arte/retratos/fuente/). Asignación persona → retrato confirmada por el dueño el 6 de diciembre de 2026 («Usar la propuesta»). Schair es el socio del dúo (id amigo_concepcion); sus otras tres expresiones (habla, molesto, triste) y el retrato de Alex quedan sin persona hasta que haya una regla que los use.",
   "retratos": [
-    { "id": "molly", "imagen": "arte/retratos/molly.png", "personas": ["Molly"] },
-    { "id": "alejandra", "imagen": "arte/retratos/alejandra.png", "personas": ["Alejandra"] },
-    { "id": "pelirroja", "imagen": "arte/retratos/pelirroja.png", "personas": ["Carolyn"] },
-    { "id": "morena", "imagen": "arte/retratos/morena.png", "personas": ["Carla"] },
-    { "id": "rizada", "imagen": "arte/retratos/rizada.png", "personas": ["Eli"] },
-    { "id": "rubia", "imagen": "arte/retratos/rubia.png", "personas": ["Paula"] },
-    { "id": "schair", "imagen": "arte/retratos/schair.png", "personas": ["Schair"] },
-    { "id": "schair-habla", "imagen": "arte/retratos/schair-habla.png", "personas": [] },
-    { "id": "schair-molesto", "imagen": "arte/retratos/schair-molesto.png", "personas": [] },
-    { "id": "schair-triste", "imagen": "arte/retratos/schair-triste.png", "personas": [] },
-    { "id": "alex", "imagen": "arte/retratos/alex.png", "personas": [] }
+    { "id": "molly", "imagen": "arte/retratos/molly-48.png", "personas": ["Molly"] },
+    { "id": "alejandra", "imagen": "arte/retratos/alejandra-48.png", "personas": ["Alejandra"] },
+    { "id": "pelirroja", "imagen": "arte/retratos/pelirroja-48.png", "personas": ["Carolyn"] },
+    { "id": "morena", "imagen": "arte/retratos/morena-48.png", "personas": ["Carla"] },
+    { "id": "rizada", "imagen": "arte/retratos/rizada-48.png", "personas": ["Eli"] },
+    { "id": "rubia", "imagen": "arte/retratos/rubia-48.png", "personas": ["Paula"] },
+    { "id": "schair", "imagen": "arte/retratos/schair-48.png", "personas": ["Schair"] },
+    { "id": "schair-habla", "imagen": "arte/retratos/schair-habla-48.png", "personas": [] },
+    { "id": "schair-molesto", "imagen": "arte/retratos/schair-molesto-48.png", "personas": [] },
+    { "id": "schair-triste", "imagen": "arte/retratos/schair-triste-48.png", "personas": [] },
+    { "id": "alex", "imagen": "arte/retratos/alex-48.png", "personas": [] }
   ]
 }

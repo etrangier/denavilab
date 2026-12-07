@@ -777,6 +777,15 @@ def e86(f):  # ukelele en la banca de la plaza, con gorra; una niña pasa con su
     return im
 
 
+def e87(f):  # el sampler nuevo recién sacado de la caja: sentado en la alfombra con el equipo al frente, el manual abierto y la caja al lado
+    q = cuadro3(f); im, d = pieza(f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    sp = pose_sentado(yo(q))
+    X, Y = poner(im, sp, 12, 18, dz=0); d = ImageDraw.Draw(im)
+    equipo(d, 10, 21, 0, 'sp404'); equipo(d, 15, 20, 0, 'libreta')                                       # el sampler y el manual abierto
+    equipo(d, 17, 24, 0, 'caja'); cables(d, [iso(14, 22), iso(15, 23)])                                    # la caja vacía y un cable suelto
+    ex, ey = cabeza(X, Y); pregunta(d, ex, ey + q['fl']); exclamacion(d, ex + 8, ey - 6 - q['fl']); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -810,6 +819,7 @@ ESCENAS = {
     'escena_84': (e84, 'Ukelele en la orilla', 'Sentado en el tronco varado de la orilla, con gorra, rasgueando el ukelele frente al sol que baja.'),
     'escena_85': (e85, 'Ukelele de noche junto a la ventana', 'En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelele bajito para no despertar a nadie.'),
     'escena_86': (e86, 'Ukelele en la banca de la plaza', 'La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un perro que mira y una niña que pasa con su mamá.'),
+    'escena_87': (e87, 'El sampler nuevo sobre la mesa', 'Sentado en la alfombra con el sampler nuevo al frente, el manual abierto y la caja vacía al lado: otra curva de aprendizaje.'),
     'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }
 

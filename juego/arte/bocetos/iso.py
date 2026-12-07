@@ -604,7 +604,7 @@ def poste(d, x, y, alt=46, luz=True):
 
 TAMANOS = {  # celdas (ancho, fondo) de la cara superior de cada equipo, a la escala del cuerpo (ESCENAS.md: ~27 px por metro)
     'ep133': (3, 3), 'd1': (4, 2), 'b1': (4, 2), 'mpk': (6, 3), 'xenyx': (3, 3), 'notebook': (4, 3), 'libreta': (4, 3),
-    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1),
+    'taza': (2, 2), 'tornamesa': (6, 6), 'radio': (5, 3), 'grabador': (2, 3), 'celular': (2, 1), 'sp404': (4, 5),
 }
 
 
@@ -619,6 +619,18 @@ def equipo(d, x, y, z, tipo):
         for rr in (1, 2):
             for c in range(3): d.point(celda(A, c, rr), fill=P['coral'] if (c + rr) % 2 else P['coral_osc'])
         d.point(celda(A, 2, 0), fill=P['negro'])
+    elif tipo == 'sp404':
+        # sampler de mesa (18 x 28 cm, 7 cm de alto; se dibuja algo más grande, 4 x 5 celdas, para que se lea; referencia:
+        # roland.com/global/products/sp-404mk2/media): cuerpo grafito, cuatro perillas atrás, la pantalla al centro entre los
+        # botones de efectos, y adelante la grilla de pads con luces celestes y rosadas más la columna de botones a la derecha
+        r = prisma(d, x, y, z, 4, 5, 2, NEGRO)
+        A = r['At']
+        for c in range(4): d.point(celda(A, c, 0), fill=P['plata'])                                        # las perillas
+        d.point(celda(A, 0, 1), fill=P['gris']); d.point(celda(A, 3, 1), fill=P['gris'])                   # botones de efectos
+        for c in (1, 2): d.point(celda(A, c, 1), fill=P['blanco'])                                          # la pantalla
+        for rr in (2, 3, 4):
+            for c in range(3): d.point(celda(A, c, rr), fill=(120, 220, 240) if (c + rr) % 2 else (236, 110, 200))  # los pads
+            d.point(celda(A, 3, rr), fill=P['gris_osc'])                                                    # botones de la derecha
     elif tipo == 'notebook':
         # notebook de 13" (30 cm ≈ 4 celdas): base con teclado y trackpad, pantalla levantada sobre el borde de atrás
         r = prisma(d, x, y, z, 4, 3, 1, METAL)

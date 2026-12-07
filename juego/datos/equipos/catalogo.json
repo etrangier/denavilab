@@ -195,6 +195,24 @@
    "precioNuevo": 200000,
    "precioUsado": 200000,
    "descripcion": "El estudio completo en el computador. No se vende usado."
+  },
+  {
+   "id": "sp404",
+   "nombre": "Roland SP-404MKII",
+   "tipo": "sampler",
+   "capacidades": [
+    "samplear",
+    "secuenciar",
+    "en_vivo"
+   ],
+   "precioNuevo": 950000,
+   "precioUsado": 650000,
+   "descripcion": "Sampler de mesa con efectos, pantalla y dieciséis pads: otra forma de trabajar, más honda y más lenta de aprender (ficha sp404mk2).",
+   "aprendizaje": {
+    "curva": 0.25,
+    "rondas": 2,
+    "horasPorNivel": 1.5
+   }
   }
  ]
 }

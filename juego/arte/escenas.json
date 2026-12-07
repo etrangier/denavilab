@@ -960,6 +960,16 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_86.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_87",
+      "numero": 87,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "El sampler nuevo sobre la mesa",
+      "texto": "El sampler recién sacado de la caja sobre el escritorio, junto al notebook y el manual abierto: otra curva de aprendizaje.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_87.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

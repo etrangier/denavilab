@@ -3,12 +3,12 @@ Quién aparece dibujado en el cuadro de diálogo bajo la escena: una línea por 
 Los nombres son los de `persona.nombre` en las situaciones; una persona sin línea sale solo con su nombre y rol.
 Se genera desde arte/retratos.json (npm run twine:exportar); los retratos salen de arte/bocetos/retratos.py.
 
-Molly | arte/retratos/molly.png
-Alejandra | arte/retratos/alejandra.png
-Carolyn | arte/retratos/pelirroja.png
-Carla | arte/retratos/morena.png
-Eli | arte/retratos/rizada.png
-Paula | arte/retratos/rubia.png
-Schair | arte/retratos/schair.png
+Molly | arte/retratos/molly-48.png
+Alejandra | arte/retratos/alejandra-48.png
+Carolyn | arte/retratos/pelirroja-48.png
+Carla | arte/retratos/morena-48.png
+Eli | arte/retratos/rizada-48.png
+Paula | arte/retratos/rubia-48.png
+Schair | arte/retratos/schair-48.png
 
 /* [[Inicio]] */

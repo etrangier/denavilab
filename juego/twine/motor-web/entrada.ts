@@ -17,6 +17,7 @@ import protagonistaJson from '../../config/perfiles/arquetipos/protagonista.json
 import provisionalJson from '../../datos/situaciones/provisional.json' with { type: 'json' };
 import escaleraJson from '../../datos/situaciones/escalera.json' with { type: 'json' };
 import etapasJson from '../../datos/situaciones/etapas.json' with { type: 'json' };
+import momentosJson from '../../datos/situaciones/momentos.json' with { type: 'json' };
 import redesJson from '../../datos/redes.json' with { type: 'json' };
 import rubinJson from '../../datos/crear/rubin.json' with { type: 'json' };
 import mazoJson from '../../datos/crear/mazo.json' with { type: 'json' };
@@ -39,7 +40,8 @@ import { conTuEquipo } from '../../motor/equipo.ts';
 import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../../motor/reglas.ts';
 import { maquetaDe } from '../../datos/denavilab.ts';
 import { maquetasNuevas } from '../../motor/gustos.ts';
-import { cercanas } from '../../motor/vinculos.ts';
+import { cercanas, probRedTeCuida } from '../../motor/vinculos.ts';
+import { identidad, NOMBRE_IDENTIDAD, principal } from '../../motor/direccion.ts';
 import type { Maqueta } from '../../motor/tipos.ts';
 import type { Estado, Jugada, Mundo, Plan } from '../../motor/tipos.ts';
 
@@ -52,7 +54,7 @@ function unirCatalogos(cs: Catalogo[]): Catalogo {
 
 const mundo: Mundo = {
   reglas: zReglas.parse(reglasJson),
-  catalogo: unirCatalogos([zCatalogo.parse(provisionalJson), zCatalogo.parse(escaleraJson), zCatalogo.parse(etapasJson)]),
+  catalogo: unirCatalogos([zCatalogo.parse(provisionalJson), zCatalogo.parse(escaleraJson), zCatalogo.parse(etapasJson), zCatalogo.parse(momentosJson)]),
   redes: zRedes.parse(redesJson),
   rubin: zRubin.parse(rubinJson).areas,
   mazo: zMazo.parse(mazoJson).cartas,
@@ -161,6 +163,31 @@ export function vista() {
     },
     // Tus gustos (DISENO_GUSTOS.md): lo que la partida ya contó de tus maquetas de DenaviLab.
     gustos: { maquetas: e.gustos.vistas.length, generos: Object.entries(e.gustos.generos).sort((a, b) => b[1] - a[1]) },
+    // Tu dirección musical (DISENO_DIRECCION_MUSICAL.md): lo que el motor ya lleva, visible en el juego (pedido del dueño, 2026-12-07).
+    direccion: {
+      estilos: [...e.direccion.estilos].sort((a, b) => b.afinidad - a.afinidad).map((x) => ({
+        nombre: x.nombre, afinidad: Math.round(x.afinidad * 10) / 10, tuyo: x.tuyo, dormido: e.ronda - x.ultima >= r.direccion.olvidoTrasRondas,
+      })),
+      principal: principal(e.direccion)?.nombre ?? '',
+      identidad: NOMBRE_IDENTIDAD[identidad(e.direccion, r)],
+      rumbo: e.direccion.rumbo,
+      anio: e.registro.eventos.filter((x) => x.tipo === 'musica' && x.id === 'anio').map((x) => x.texto),
+      cambios: e.registro.eventos.filter((x) => x.tipo === 'musica' && x.id !== 'anio').map((x) => ({ cuando: periodoDeRonda(x.ronda, r).texto, texto: x.texto })),
+      sugeridos: r.direccion.estilosSugeridos,
+      produces: e.plan.estiloProduccion ?? principal(e.direccion)?.nombre ?? '',
+      escuchas: e.plan.escucha.estilo ?? '',
+    },
+    // Tu gente (DISENO_RELACIONES.md, DISENO_PERSONAS_INICIATIVA.md): vínculo, confianza, desde cuándo y lo que pasó entre ustedes.
+    gente: [...e.personas].sort((a, b) => b.vinculo - a.vinculo).map((p) => ({
+      id: p.id, nombre: p.nombre, rol: p.rol, desde: p.desde, anios: periodoDeRonda(e.ronda, r).anio - p.desde,
+      vinculo: Math.round(p.vinculo * 10) / 10, confianza: Math.round(p.confianza * 10) / 10, estado: p.estado,
+      cuidas: e.plan.cuidar.includes(p.id), sinVerse: e.ronda - p.ultimoContacto, pelea: !!p.pelea,
+      espera: p.espera ? p.espera.texto : '', postergaciones: p.postergaciones, callo: p.sinResponder >= r.vinculos.iniciativa.mensajesMax,
+      cercana: p.estado === 'abierto' && p.vinculo >= r.vinculos.red.cercanaMin,
+      historia: p.historia.slice(-4).map((h) => ({ cuando: periodoDeRonda(h.ronda, r).texto, texto: h.texto })),
+    })),
+    red: { teCuida: probRedTeCuida(e, r), minCercanas: r.vinculos.red.minCercanas, maxCuidar: r.vinculos.maxCuidar, sinCercanas: e.crecimiento.sinCercanas },
+    diario: e.crecimiento.diario.slice(-5).map((d) => ({ cuando: periodoDeRonda(d.ronda, r).texto, texto: d.texto })),
     habilidades: Object.fromEntries(HABILIDADES.map((h) => [h, e.habilidades[h]])) as Record<HabilidadId, number>,
     fin: e.fin, epilogo: e.fin ? epilogo(e, mundo) : null, meta: e.meta,
     jugadas: e.jugadas.length,
