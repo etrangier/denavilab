@@ -53,6 +53,14 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
 5. `npm run twine:build` y abres el HTML. `npm test` sigue pasando: hay tests de ida y vuelta
    (`test/twine.test.ts`) que exigen que exportar e importar, y juntar y partir, no cambien nada.
 
+## Cómo está ordenada la historia en Twine (2026-12-07)
+
+- **Colores por familia** (`StoryData` → `tag-colors`): situaciones verde, opciones azul, escenas morado, lugares amarillo, hubs naranjo, plantillas rojo. En la barra de etiquetas de Twine se filtra por cualquiera.
+- **Etiquetas de navegación** (`twine/etiquetas.ts`), en cada situación y en sus opciones: el catálogo (`provisional`, `escalera`, `etapas`, `momentos`, `restoranes`), la etapa en que puede salir (`etapa-maquetas`, `etapa-escena-local`, `etapa-circuito`, `etapa-media-jornada`, `etapa-vivir`, o `toda-etapa`) y la escena tipo según el grupo de la escena que la acompaña (`tipo-en-vivo`, `tipo-practicar`, `tipo-crear`, `tipo-relaciones`, `tipo-plata`, `tipo-salud`, `tipo-aprender`, `tipo-convocatorias`, `tipo-sampledelia`, `tipo-pantalla`). Las escenas llevan su `tipo-…`. Resaltar una etiqueta en Twine muestra juntos todos los textos de ese tipo.
+- **Índices**: además de `Situaciones`, los hubs `Por tipo` y `Por etapa` listan las mismas situaciones agrupadas.
+- **Grafo ordenado** (`twine/posiciones.ts`, solo en `denavi-life.twee`): arriba las pantallas y los hubs; debajo una columna por catálogo con cada situación en su fila y sus cuatro opciones a la derecha; al final las plantillas; a la derecha de todo las escenas por tipo y, debajo, los lugares. Al importar se descartan las posiciones, así que mover cajas no cambia nada en `src/`.
+- **Plantillas** (`plantilla_en_vivo`, `plantilla_persona`, `plantilla_momento`, con sus cuatro opciones): la forma de una situación nueva, para copiarla, renombrarla y rellenarla en Twine. Al importar, Claude la pasa al JSON con sus reglas y su test; no entran solas al juego.
+
 También puedes editar los `.twee` de `src/` como texto, o con Claude a través del servidor MCP `twine` (twine-mcp,
 raíz `juego/twine`).
 

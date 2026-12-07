@@ -116,7 +116,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 
 [[Inicio]]
 
-:: pieza [escena pantalla]
+:: pieza [escena tipo-pantalla]
 título: Tu pieza
 imagen: arte/previsualizacion/img/pieza-sentado.gif
 musica: 
@@ -126,7 +126,7 @@ Tu mesa de trabajo, la cama y la ventana. Aquí pasan la mayoría de las noches.
 
 /* [[Escenas]] */
 
-:: escena_01 [escena tocar-y-practicar]
+:: escena_01 [escena tipo-practicar]
 título: Tocando el EP-133 con audífonos de noche
 imagen: arte/bocetos/vinetas/tanda2/escena_01.gif
 musica: 
@@ -136,7 +136,7 @@ De noche, con los audífonos puestos, le sacas sonidos al sampler hasta que la p
 
 /* [[Escenas]] */
 
-:: escena_02 [escena tocar-y-practicar]
+:: escena_02 [escena tipo-practicar]
 título: Golpeando pads del D1 con la lengua afuera
 imagen: arte/bocetos/vinetas/tanda2/escena_02.gif
 musica: 
@@ -146,7 +146,7 @@ Golpeas los pads con la lengua afuera: hoy sí está saliendo.
 
 /* [[Escenas]] */
 
-:: escena_03 [escena tocar-y-practicar]
+:: escena_03 [escena tipo-practicar]
 título: Bajo con audífonos, pie marcando
 imagen: arte/bocetos/vinetas/tanda2/escena_03.gif
 musica: 
@@ -156,7 +156,7 @@ El bajo colgado, los audífonos y el pie marcando el pulso.
 
 /* [[Escenas]] */
 
-:: escena_04 [escena tocar-y-practicar]
+:: escena_04 [escena tipo-practicar]
 título: Ukelele en la cama, con partitura en Do-Re-Mi al lado
 imagen: arte/bocetos/vinetas/tanda2/escena_04.gif
 musica: 
@@ -166,7 +166,7 @@ El ukelele sobre la cama y una partitura en Do-Re-Mi que todavía lees letra por
 
 /* [[Escenas]] */
 
-:: escena_05 [escena tocar-y-practicar]
+:: escena_05 [escena tipo-practicar]
 título: Probando el B1 con cara de "¿qué hace esta perilla?"
 imagen: arte/bocetos/vinetas/tanda2/escena_05.gif
 musica: 
@@ -176,7 +176,7 @@ Giras una perilla, después otra. Alguna de las dos hace algo.
 
 /* [[Escenas]] */
 
-:: escena_06 [escena tocar-y-practicar]
+:: escena_06 [escena tipo-practicar]
 título: Mezclando en la Xenyx con un cable desenchufado
 imagen: arte/bocetos/vinetas/tanda2/escena_06.gif
 musica: 
@@ -186,7 +186,7 @@ Llevas un rato mezclando antes de notar que el cable estaba suelto.
 
 /* [[Escenas]] */
 
-:: escena_07 [escena tocar-y-practicar]
+:: escena_07 [escena tipo-practicar]
 título: Trasnochando en Logic, ventana oscura, taza
 imagen: arte/bocetos/vinetas/tanda2/escena_07.gif
 musica: 
@@ -196,7 +196,7 @@ La ventana ya está oscura, la taza vacía y la sesión sigue.
 
 /* [[Escenas]] */
 
-:: escena_08 [escena tocar-y-practicar]
+:: escena_08 [escena tipo-practicar]
 título: Dormido encima del D1 con audífonos puestos
 imagen: arte/bocetos/vinetas/tanda2/escena_08.gif
 musica: 
@@ -206,7 +206,7 @@ Te quedaste dormido encima del equipo con los audífonos puestos.
 
 /* [[Escenas]] */
 
-:: escena_09 [escena tocar-y-practicar]
+:: escena_09 [escena tipo-practicar]
 título: Tocando feliz mientras el vecino golpea la pared
 imagen: arte/bocetos/vinetas/tanda2/escena_09.gif
 musica: 
@@ -216,7 +216,7 @@ Tocas contento. Del otro lado de la pared, el vecino no tanto.
 
 /* [[Escenas]] */
 
-:: escena_10 [escena tocar-y-practicar]
+:: escena_10 [escena tipo-practicar]
 título: Dos equipos conectados a la vez, cables por todos lados
 imagen: arte/bocetos/vinetas/tanda2/escena_10.gif
 musica: 
@@ -226,7 +226,7 @@ Dos equipos conectados a la vez y cables por todos lados: primer setup.
 
 /* [[Escenas]] */
 
-:: escena_11 [escena aprender-de-verdad]
+:: escena_11 [escena tipo-aprender]
 título: Frente al MPK con dos signos de pregunta
 imagen: arte/bocetos/vinetas/tanda2/escena_11.gif
 musica: 
@@ -236,7 +236,7 @@ Frente al controlador, sin entender qué acaba de pasar.
 
 /* [[Escenas]] */
 
-:: escena_12 [escena aprender-de-verdad]
+:: escena_12 [escena tipo-aprender]
 título: Contando compases con los dedos
 imagen: arte/bocetos/vinetas/tanda2/escena_12.gif
 musica: 
@@ -246,7 +246,7 @@ Cuentas los compases con los dedos para no perderte.
 
 /* [[Escenas]] */
 
-:: escena_13 [escena aprender-de-verdad]
+:: escena_13 [escena tipo-aprender]
 título: Cara de "¡ahí está!" cuando sale un acorde
 imagen: arte/bocetos/vinetas/tanda2/escena_13.gif
 musica: 
@@ -256,7 +256,7 @@ Sale el acorde y la cara te cambia: ahí está.
 
 /* [[Escenas]] */
 
-:: escena_14 [escena aprender-de-verdad]
+:: escena_14 [escena tipo-aprender]
 título: Repitiendo lo mismo por décima vez
 imagen: arte/bocetos/vinetas/tanda2/escena_14.gif
 musica: 
@@ -266,7 +266,7 @@ La misma frase por décima vez. Todavía no.
 
 /* [[Escenas]] */
 
-:: escena_15 [escena aprender-de-verdad]
+:: escena_15 [escena tipo-aprender]
 título: Video tutorial en el notebook, él imitando con el ukelele
 imagen: arte/bocetos/vinetas/tanda2/escena_15.gif
 musica: 
@@ -276,7 +276,7 @@ Un tutorial en el notebook y tú imitando con el ukelele, medio compás atrás.
 
 /* [[Escenas]] */
 
-:: escena_16 [escena aprender-de-verdad]
+:: escena_16 [escena tipo-aprender]
 título: Clase con alguien que sabe más
 imagen: arte/bocetos/vinetas/tanda2/escena_16.gif
 musica: 
@@ -287,7 +287,7 @@ Alguien que sabe más te muestra dónde poner los dedos.
 
 /* [[Escenas]] */
 
-:: escena_17 [escena aprender-de-verdad]
+:: escena_17 [escena tipo-aprender]
 título: Libreta con "Do Re Mi" escrito, lápiz en la boca
 imagen: arte/bocetos/vinetas/tanda2/escena_17.gif
 musica: 
@@ -297,7 +297,7 @@ La libreta con «Do Re Mi» escrito y el lápiz en la boca.
 
 /* [[Escenas]] */
 
-:: escena_18 [escena crear]
+:: escena_18 [escena tipo-crear]
 título: Idea en la micro: audífonos, ventana con lluvia, rayo sobre la cabeza
 imagen: arte/bocetos/vinetas/tanda2/escena_18.gif
 musica: 
@@ -307,7 +307,7 @@ En la micro, con audífonos y la lluvia en la ventana, aparece una idea.
 
 /* [[Escenas]] */
 
-:: escena_19 [escena crear]
+:: escena_19 [escena tipo-crear]
 título: Grabando voz con la almohada contra la pared
 imagen: arte/bocetos/vinetas/tanda2/escena_19.gif
 musica: 
@@ -317,7 +317,7 @@ Grabas la voz con la almohada contra la pared para que no se escuche en el pasil
 
 /* [[Escenas]] */
 
-:: escena_20 [escena crear]
+:: escena_20 [escena tipo-crear]
 título: Pantalla de Logic llena de regiones, él con la cabeza entre las manos
 imagen: arte/bocetos/vinetas/tanda2/escena_20.gif
 musica: 
@@ -327,7 +327,7 @@ La pantalla llena de regiones y tú con la cabeza entre las manos.
 
 /* [[Escenas]] */
 
-:: escena_21 [escena crear]
+:: escena_21 [escena tipo-crear]
 título: Borrando todo y empezando de nuevo
 imagen: arte/bocetos/vinetas/tanda2/escena_21.gif
 musica: 
@@ -337,7 +337,7 @@ Borras todo y empiezas de nuevo.
 
 /* [[Escenas]] */
 
-:: escena_22 [escena crear]
+:: escena_22 [escena tipo-crear]
 título: Escuchando la mezcla final con los ojos cerrados
 imagen: arte/bocetos/vinetas/tanda2/escena_22.gif
 musica: 
@@ -347,7 +347,7 @@ Escuchas la mezcla final con los ojos cerrados.
 
 /* [[Escenas]] */
 
-:: escena_23 [escena convocatorias-y-escenario]
+:: escena_23 [escena tipo-convocatorias]
 título: Llenando un formulario con el reloj encima
 imagen: arte/bocetos/vinetas/tanda2/escena_23.gif
 musica: 
@@ -357,7 +357,7 @@ Llenas el formulario con el reloj encima: el plazo vence hoy.
 
 /* [[Escenas]] */
 
-:: escena_24 [escena convocatorias-y-escenario]
+:: escena_24 [escena tipo-convocatorias]
 título: Esperando el correo de respuesta, refrescando
 imagen: arte/bocetos/vinetas/tanda2/escena_24.gif
 musica: 
@@ -367,7 +367,7 @@ Refrescas el correo esperando la respuesta.
 
 /* [[Escenas]] */
 
-:: escena_25 [escena convocatorias-y-escenario]
+:: escena_25 [escena tipo-convocatorias]
 título: Tocando en un escenario chico con tres personas de público
 imagen: arte/bocetos/vinetas/tanda2/escena_25.gif
 musica: 
@@ -377,7 +377,7 @@ Un escenario chico y tres personas de público.
 
 /* [[Escenas]] */
 
-:: escena_26 [escena convocatorias-y-escenario]
+:: escena_26 [escena tipo-convocatorias]
 título: Tocando para nadie, el barman mirando el celular
 imagen: arte/bocetos/vinetas/tanda2/escena_26.gif
 musica: 
@@ -388,7 +388,7 @@ Tocas para nadie; el barman mira el celular.
 
 /* [[Escenas]] */
 
-:: escena_27 [escena convocatorias-y-escenario]
+:: escena_27 [escena tipo-convocatorias]
 título: Cargando el setup en bolsas bajo la lluvia
 imagen: arte/bocetos/vinetas/tanda2/escena_27.gif
 musica: 
@@ -398,7 +398,7 @@ Cargas el setup en bolsas bajo la lluvia.
 
 /* [[Escenas]] */
 
-:: escena_28 [escena convocatorias-y-escenario]
+:: escena_28 [escena tipo-convocatorias]
 título: Afiche con su nombre pegado chueco en un poste
 imagen: arte/bocetos/vinetas/tanda2/escena_28.gif
 musica: 
@@ -408,7 +408,7 @@ Un afiche con tu nombre, pegado chueco en un poste.
 
 /* [[Escenas]] */
 
-:: escena_29 [escena plata-y-horas]
+:: escena_29 [escena tipo-plata]
 título: Mirando la vitrina de una tienda de instrumentos
 imagen: arte/bocetos/vinetas/tanda2/escena_29.gif
 musica: 
@@ -418,7 +418,7 @@ Miras la vitrina de la tienda de instrumentos. Solo miras.
 
 /* [[Escenas]] */
 
-:: escena_30 [escena plata-y-horas]
+:: escena_30 [escena tipo-plata]
 título: Vendiendo un equipo: caja con el D1 y una mano que entrega billetes
 imagen: arte/bocetos/vinetas/tanda2/escena_30.gif
 musica: 
@@ -429,7 +429,7 @@ Entregas el equipo en su caja y recibes los billetes.
 
 /* [[Escenas]] */
 
-:: escena_31 [escena plata-y-horas]
+:: escena_31 [escena tipo-plata]
 título: Cuerdas rotas del bajo, billetera vacía
 imagen: arte/bocetos/vinetas/tanda2/escena_31.gif
 musica: 
@@ -439,7 +439,7 @@ Cuerdas rotas y billetera vacía, la misma semana.
 
 /* [[Escenas]] */
 
-:: escena_32 [escena plata-y-horas]
+:: escena_32 [escena tipo-plata]
 título: Trabajando de día, con el sampler en la mochila
 imagen: arte/bocetos/vinetas/tanda2/escena_32.gif
 musica: 
@@ -449,7 +449,7 @@ El trabajo de día, en un escritorio ajeno, con el sampler asomando en la mochil
 
 /* [[Escenas]] */
 
-:: escena_33 [escena plata-y-horas]
+:: escena_33 [escena tipo-plata]
 título: Pagando el pasaje para ir al ensayo, pensando en el almuerzo
 imagen: arte/bocetos/vinetas/tanda2/escena_33.gif
 musica: 
@@ -459,7 +459,7 @@ Pagas el pasaje para ir al ensayo pensando en el almuerzo.
 
 /* [[Escenas]] */
 
-:: escena_34 [escena relaciones]
+:: escena_34 [escena tipo-relaciones]
 título: Mostrándole una canción a alguien, los dos con un audífono cada uno
 imagen: arte/bocetos/vinetas/tanda2/escena_34.gif
 musica: 
@@ -470,7 +470,7 @@ Le muestras una canción a alguien, un audífono cada uno.
 
 /* [[Escenas]] */
 
-:: escena_35 [escena relaciones]
+:: escena_35 [escena tipo-relaciones]
 título: Alguien se aburre mientras él no suelta el MPK
 imagen: arte/bocetos/vinetas/tanda2/escena_35.gif
 musica: 
@@ -481,7 +481,7 @@ Alguien se aburre mientras tú no sueltas el controlador.
 
 /* [[Escenas]] */
 
-:: escena_36 [escena relaciones]
+:: escena_36 [escena tipo-relaciones]
 título: Ensayo con banda, uno llega tarde
 imagen: arte/bocetos/vinetas/tanda2/escena_36.gif
 musica: 
@@ -492,7 +492,7 @@ Ensayo con la banda; uno llega tarde.
 
 /* [[Escenas]] */
 
-:: escena_37 [escena relaciones]
+:: escena_37 [escena tipo-relaciones]
 título: Mensaje sin responder en el celular, él tocando igual
 imagen: arte/bocetos/vinetas/tanda2/escena_37.gif
 musica: 
@@ -502,7 +502,7 @@ Un mensaje sin responder en el celular. Sigues tocando.
 
 /* [[Escenas]] */
 
-:: escena_38 [escena relaciones]
+:: escena_38 [escena tipo-relaciones]
 título: Celebrando con amigos después de tocar
 imagen: arte/bocetos/vinetas/tanda2/escena_38.gif
 musica: 
@@ -512,7 +512,7 @@ Celebrando con amigos después de tocar.
 
 /* [[Escenas]] */
 
-:: escena_39 [escena salud-y-descanso]
+:: escena_39 [escena tipo-salud]
 título: Caminando sin audífonos por la costanera
 imagen: arte/bocetos/vinetas/tanda2/escena_39.gif
 musica: 
@@ -522,7 +522,7 @@ Caminas por la costanera sin audífonos, solo con el viento.
 
 /* [[Escenas]] */
 
-:: escena_40 [escena salud-y-descanso]
+:: escena_40 [escena tipo-salud]
 título: Enfermo en cama, el ukelele apoyado en la pared
 imagen: arte/bocetos/vinetas/tanda2/escena_40.gif
 musica: 
@@ -532,7 +532,7 @@ Enfermo en cama, con el ukelele apoyado en la pared.
 
 /* [[Escenas]] */
 
-:: escena_41 [escena salud-y-descanso]
+:: escena_41 [escena tipo-salud]
 título: Mañana de sol, ventana abierta, equipos apagados
 imagen: arte/bocetos/vinetas/tanda2/escena_41.gif
 musica: 
@@ -542,7 +542,7 @@ Mañana de sol, la ventana abierta y los equipos apagados.
 
 /* [[Escenas]] */
 
-:: escena_42 [escena salud-y-descanso]
+:: escena_42 [escena tipo-salud]
 título: Rezongando con audífonos puestos a las 3 am, ventana oscura
 imagen: arte/bocetos/vinetas/tanda2/escena_42.gif
 musica: 
@@ -552,7 +552,7 @@ Las tres de la mañana, los audífonos puestos y la ventana oscura.
 
 /* [[Escenas]] */
 
-:: escena_43 [escena sampledelia]
+:: escena_43 [escena tipo-sampledelia]
 título: Tienda de vinilos, revisando una caja de discos con la cabeza ladeada
 imagen: arte/bocetos/vinetas/tanda2/escena_43.gif
 musica: 
@@ -562,7 +562,7 @@ En la tienda de vinilos, revisando una caja de discos con la cabeza ladeada.
 
 /* [[Escenas]] */
 
-:: escena_44 [escena sampledelia]
+:: escena_44 [escena tipo-sampledelia]
 título: Pagando un disco y mirando la billetera
 imagen: arte/bocetos/vinetas/tanda2/escena_44.gif
 musica: 
@@ -573,7 +573,7 @@ Pagas un disco y miras la billetera.
 
 /* [[Escenas]] */
 
-:: escena_45 [escena sampledelia]
+:: escena_45 [escena tipo-sampledelia]
 título: En el ferry con el grabador en alto, viento
 imagen: arte/bocetos/vinetas/tanda2/escena_45.gif
 musica: 
@@ -583,7 +583,7 @@ En el ferry, con el grabador en alto y el viento en contra.
 
 /* [[Escenas]] */
 
-:: escena_46 [escena sampledelia]
+:: escena_46 [escena tipo-sampledelia]
 título: Costanera con audífonos, grabando el viento
 imagen: arte/bocetos/vinetas/tanda2/escena_46.gif
 musica: 
@@ -593,7 +593,7 @@ En la costanera con audífonos, grabando el viento.
 
 /* [[Escenas]] */
 
-:: escena_47 [escena sampledelia]
+:: escena_47 [escena tipo-sampledelia]
 título: Chopeando en el EP-133 con el vinilo al lado y audífonos
 imagen: arte/bocetos/vinetas/tanda2/escena_47.gif
 musica: 
@@ -603,7 +603,7 @@ Cortas el vinilo en pedazos dentro del sampler, con el disco al lado.
 
 /* [[Escenas]] */
 
-:: escena_48 [escena sampledelia]
+:: escena_48 [escena tipo-sampledelia]
 título: La aguja sobre el disco, él escuchando con los ojos cerrados
 imagen: arte/bocetos/vinetas/tanda2/escena_48.gif
 musica: 
@@ -613,7 +613,7 @@ La aguja baja sobre el disco y escuchas con los ojos cerrados.
 
 /* [[Escenas]] */
 
-:: escena_49 [escena sampledelia]
+:: escena_49 [escena tipo-sampledelia]
 título: Alguien mayor le pasa una caja de cassettes
 imagen: arte/bocetos/vinetas/tanda2/escena_49.gif
 musica: 
@@ -624,7 +624,7 @@ Alguien mayor te pasa una caja de cassettes.
 
 /* [[Escenas]] */
 
-:: escena_50 [escena sampledelia]
+:: escena_50 [escena tipo-sampledelia]
 título: Correo "te escribieron por el sample" en el notebook
 imagen: arte/bocetos/vinetas/tanda2/escena_50.gif
 musica: 
@@ -634,7 +634,7 @@ Un correo en el notebook: te escribieron por el sample.
 
 /* [[Escenas]] */
 
-:: escena_51 [escena sampledelia]
+:: escena_51 [escena tipo-sampledelia]
 título: Radio vieja sintonizada, grabador al frente
 imagen: arte/bocetos/vinetas/tanda2/escena_51.gif
 musica: 
@@ -644,7 +644,7 @@ La radio vieja sintonizada y el grabador al frente.
 
 /* [[Escenas]] */
 
-:: escena_52 [escena sampledelia]
+:: escena_52 [escena tipo-sampledelia]
 título: Lluvia en el zinc, micrófono apoyado en la ventana
 imagen: arte/bocetos/vinetas/tanda2/escena_52.gif
 musica: 
@@ -654,7 +654,7 @@ Lluvia en el zinc y el micrófono apoyado en la ventana.
 
 /* [[Escenas]] */
 
-:: escena_53 [escena sampledelia]
+:: escena_53 [escena tipo-sampledelia]
 título: Feria con parlante sonando cumbia, él con el grabador escondido en la chaqueta
 imagen: arte/bocetos/vinetas/tanda2/escena_53.gif
 musica: 
@@ -664,7 +664,7 @@ La feria, un parlante con cumbia y el grabador escondido en la chaqueta.
 
 /* [[Escenas]] */
 
-:: escena_54 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_54 [escena tipo-en-vivo]
 título: Micro abierto solo con el sampler, público indiferente
 imagen: arte/bocetos/vinetas/tanda3/escena_54.gif
 musica: 
@@ -674,7 +674,7 @@ Micro abierto solo con el sampler: la gente mira el celular en la barra. Públic
 
 /* [[Escenas]] */
 
-:: escena_55 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_55 [escena tipo-en-vivo]
 título: Micro abierto con público pequeño pero atento
 imagen: arte/bocetos/vinetas/tanda3/escena_55.gif
 musica: 
@@ -684,7 +684,7 @@ Micro abierto con tres personas pegadas al escenario, una aplaude. Público chic
 
 /* [[Escenas]] */
 
-:: escena_56 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_56 [escena tipo-en-vivo]
 título: Bar lleno que aplaude
 imagen: arte/bocetos/vinetas/tanda3/escena_56.gif
 musica: 
@@ -694,7 +694,7 @@ El bar lleno aplaude al final del tema. Toque que salió bien.
 
 /* [[Escenas]] */
 
-:: escena_57 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_57 [escena tipo-en-vivo]
 título: Tocando en la plaza con el sampler a pilas
 imagen: arte/bocetos/vinetas/tanda3/escena_57.gif
 musica: 
@@ -704,7 +704,7 @@ En una banca de la plaza con el sampler a pilas: una señora y una niña se deti
 
 /* [[Escenas]] */
 
-:: escena_58 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_58 [escena tipo-en-vivo]
 título: Telonero en un escenario grande
 imagen: arte/bocetos/vinetas/tanda3/escena_58.gif
 musica: 
@@ -714,7 +714,7 @@ Telonero: escenario grande con luces, la banda principal espera al costado y el 
 
 /* [[Escenas]] */
 
-:: escena_59 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_59 [escena tipo-en-vivo]
 título: Prueba de sonido con el sonidista mirando el reloj
 imagen: arte/bocetos/vinetas/tanda3/escena_59.gif
 musica: 
@@ -724,7 +724,7 @@ Prueba de sonido en el bar vacío; el sonidista mira el reloj.
 
 /* [[Escenas]] */
 
-:: escena_60 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_60 [escena tipo-en-vivo]
 título: Tocando en el living de la hermana
 imagen: arte/bocetos/vinetas/tanda3/escena_60.gif
 musica: 
@@ -734,7 +734,7 @@ Tocando en el living para la hermana y la familia, sentados en el sofá.
 
 /* [[Escenas]] */
 
-:: escena_61 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_61 [escena tipo-en-vivo]
 título: El primer tema con el que bailan
 imagen: arte/bocetos/vinetas/tanda3/escena_61.gif
 musica: 
@@ -744,7 +744,7 @@ El primer tema con el que la gente se pone a bailar.
 
 /* [[Escenas]] */
 
-:: escena_62 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_62 [escena tipo-en-vivo]
 título: Alguien se acerca después del toque
 imagen: arte/bocetos/vinetas/tanda3/escena_62.gif
 musica: 
@@ -754,7 +754,7 @@ Después del toque alguien se acerca a conversar mientras el barman ordena.
 
 /* [[Escenas]] */
 
-:: escena_63 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_63 [escena tipo-en-vivo]
 título: Guardando los cables solo
 imagen: arte/bocetos/vinetas/tanda3/escena_63.gif
 musica: 
@@ -764,7 +764,7 @@ Guardando los cables sentado en el borde del escenario, con el bar vacío.
 
 /* [[Escenas]] */
 
-:: escena_64 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_64 [escena tipo-en-vivo]
 título: Tema en vivo en una radio
 imagen: arte/bocetos/vinetas/tanda3/escena_64.gif
 musica: 
@@ -774,7 +774,7 @@ En la cabina de una radio con audífonos, la locutora pregunta y el tema suena e
 
 /* [[Escenas]] */
 
-:: escena_65 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_65 [escena tipo-en-vivo]
 título: Taller del sampler para un grupo chico
 imagen: arte/bocetos/vinetas/tanda3/escena_65.gif
 musica: 
@@ -784,7 +784,7 @@ Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
 
 /* [[Escenas]] */
 
-:: escena_66 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_66 [escena tipo-en-vivo]
 título: Jam en el garage con bajo y teclado
 imagen: arte/bocetos/vinetas/tanda3/escena_66.gif
 musica: 
@@ -795,7 +795,7 @@ Jam en el garage: bajo, teclado y sampler, cada uno con su nota.
 
 /* [[Escenas]] */
 
-:: escena_67 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_67 [escena tipo-en-vivo]
 título: Fonda: la gente pasa y una sola baila
 imagen: arte/bocetos/vinetas/tanda3/escena_67.gif
 musica: 
@@ -805,7 +805,7 @@ En la fonda, bajo el toldo: la gente pasa con bolsas y una sola persona baila.
 
 /* [[Escenas]] */
 
-:: escena_68 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_68 [escena tipo-en-vivo]
 título: En el terminal del ferry con viento
 imagen: arte/bocetos/vinetas/tanda3/escena_68.gif
 musica: 
@@ -815,7 +815,7 @@ En una banca del terminal del ferry, con viento y dos personas que esperan.
 
 /* [[Escenas]] */
 
-:: escena_69 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_69 [escena tipo-en-vivo]
 título: Festival de noche con luces y público grande
 imagen: arte/bocetos/vinetas/tanda3/escena_69.gif
 musica: 
@@ -825,7 +825,7 @@ Festival de noche: escenario mediano, luces de colores y público grande que bai
 
 /* [[Escenas]] */
 
-:: escena_70 [escena plata-y-horas]
+:: escena_70 [escena tipo-plata]
 título: Almuerzo en el trabajo, un audífono cada uno
 imagen: arte/bocetos/vinetas/tanda3/escena_70.gif
 musica: 
@@ -836,7 +836,7 @@ Hora de almuerzo en la oficina: tú en tu escritorio con el notebook y la taza, 
 
 /* [[Escenas]] */
 
-:: escena_71 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_71 [escena tipo-en-vivo]
 título: En un bote en la bahía, tocando el sampler
 imagen: arte/bocetos/vinetas/tanda3/escena_71.gif
 musica: 
@@ -846,7 +846,7 @@ Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sob
 
 /* [[Escenas]] */
 
-:: escena_72 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_72 [escena tipo-en-vivo]
 título: Caminando por el pueblo con audífonos
 imagen: arte/bocetos/vinetas/tanda3/escena_72.gif
 musica: 
@@ -856,7 +856,7 @@ Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento
 
 /* [[Escenas]] */
 
-:: escena_73 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_73 [escena tipo-en-vivo]
 título: Escribiendo letras frente a la bahía
 imagen: arte/bocetos/vinetas/tanda3/escena_73.gif
 musica: 
@@ -866,7 +866,7 @@ Sentado en una piedra de la orilla, de espaldas al que mira y de frente a la bah
 
 /* [[Escenas]] */
 
-:: escena_74 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_74 [escena tipo-en-vivo]
 título: Escribiendo letras en el tronco varado
 imagen: arte/bocetos/vinetas/tanda3/escena_74.gif
 musica: 
@@ -876,7 +876,7 @@ Sentado en un tronco varado de la orilla, con el bloc de notas en las rodillas y
 
 /* [[Escenas]] */
 
-:: escena_75 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_75 [escena tipo-en-vivo]
 título: Tocando en el ciclo de electrónica
 imagen: arte/bocetos/vinetas/tanda3/escena_75.gif
 musica: 
@@ -886,7 +886,7 @@ Club oscuro: láseres que giran, haces de color sobre la tarima y la gente baila
 
 /* [[Escenas]] */
 
-:: escena_76 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_76 [escena tipo-en-vivo]
 título: Tocando de día en la costanera
 imagen: arte/bocetos/vinetas/tanda3/escena_76.gif
 musica: 
@@ -896,7 +896,7 @@ Una tarima chica en la costanera, con banderines que se mecen y el mar atrás: t
 
 /* [[Escenas]] */
 
-:: escena_77 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_77 [escena tipo-en-vivo]
 título: En un concierto de electrónica, entre el público
 imagen: arte/bocetos/vinetas/tanda3/escena_77.gif
 musica: 
@@ -906,7 +906,7 @@ Tú de espaldas entre la gente que baila, en un club: el DJ al fondo bajo una pa
 
 /* [[Escenas]] */
 
-:: escena_78 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_78 [escena tipo-en-vivo]
 título: Festival de electrónica de noche, entre el público
 imagen: arte/bocetos/vinetas/tanda3/escena_78.gif
 musica: 
@@ -916,7 +916,7 @@ Festival al aire libre de noche: una pantalla LED grande detrás del DJ, lásere
 
 /* [[Escenas]] */
 
-:: escena_79 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_79 [escena tipo-en-vivo]
 título: Sampleando la tetera en la cocina
 imagen: arte/bocetos/vinetas/tanda3/escena_79.gif
 musica: 
@@ -926,7 +926,7 @@ En la cocina con los audífonos puestos y el grabador en alto, apuntando al pico
 
 /* [[Escenas]] */
 
-:: escena_80 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_80 [escena tipo-en-vivo]
 título: Madrugada en la mesa de la cocina
 imagen: arte/bocetos/vinetas/tanda3/escena_80.gif
 musica: 
@@ -936,7 +936,7 @@ La ventana azul del amanecer, el notebook y el EP-133 sobre la mesa de la cocina
 
 /* [[Escenas]] */
 
-:: escena_81 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_81 [escena tipo-en-vivo]
 título: La idea en el trabajo
 imagen: arte/bocetos/vinetas/tanda3/escena_81.gif
 musica: 
@@ -946,7 +946,7 @@ En tu escritorio de la oficina, tarareando bajito una idea al celular para no pe
 
 /* [[Escenas]] */
 
-:: escena_82 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_82 [escena tipo-en-vivo]
 título: Armando el set en el suelo de la pieza
 imagen: arte/bocetos/vinetas/tanda3/escena_82.gif
 musica: 
@@ -956,7 +956,7 @@ De noche, sentado en la alfombra: el EP-133, el notebook y el D1 en el suelo, lo
 
 /* [[Escenas]] */
 
-:: escena_83 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_83 [escena tipo-en-vivo]
 título: Percusión de cocina
 imagen: arte/bocetos/vinetas/tanda3/escena_83.gif
 musica: 
@@ -966,7 +966,7 @@ Tres ollas boca abajo sobre la mesa de la cocina, dos cucharas y el grabador al 
 
 /* [[Escenas]] */
 
-:: escena_84 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_84 [escena tipo-en-vivo]
 título: Ukelele en la orilla
 imagen: arte/bocetos/vinetas/tanda3/escena_84.gif
 musica: 
@@ -976,7 +976,7 @@ Sentado en el tronco varado de la orilla, con gorra, rasgueando el ukelele frent
 
 /* [[Escenas]] */
 
-:: escena_85 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_85 [escena tipo-en-vivo]
 título: Ukelele de noche junto a la ventana
 imagen: arte/bocetos/vinetas/tanda3/escena_85.gif
 musica: 
@@ -986,7 +986,7 @@ En la silla, junto a la ventana de la pieza, con la lámpara prendida: el ukelel
 
 /* [[Escenas]] */
 
-:: escena_86 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_86 [escena tipo-en-vivo]
 título: Ukelele en la banca de la plaza
 imagen: arte/bocetos/vinetas/tanda3/escena_86.gif
 musica: 
@@ -996,7 +996,7 @@ La plaza del pueblo de día: tú con gorra en una banca tocando el ukelele, un p
 
 /* [[Escenas]] */
 
-:: escena_87 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_87 [escena tipo-en-vivo]
 título: El sampler nuevo sobre la mesa
 imagen: arte/bocetos/vinetas/tanda3/escena_87.gif
 musica: 
@@ -1006,7 +1006,7 @@ El sampler recién sacado de la caja sobre el escritorio, junto al notebook y el
 
 /* [[Escenas]] */
 
-:: escena_88 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_88 [escena tipo-en-vivo]
 título: El SX de segunda mano en la alfombra
 imagen: arte/bocetos/vinetas/tanda3/escena_88.gif
 musica: 
@@ -1016,7 +1016,7 @@ Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celul
 
 /* [[Escenas]] */
 
-:: escena_89 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_89 [escena tipo-en-vivo]
 título: De fondo en el restorán de la costanera
 imagen: arte/bocetos/vinetas/tanda3/escena_89.gif
 musica: 
@@ -1026,7 +1026,7 @@ El restorán de tarde: parejas comiendo en mesas con vela, la caja al fondo y t�
 
 /* [[Escenas]] */
 
-:: escena_90 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_90 [escena tipo-en-vivo]
 título: La terraza de verano con turistas
 imagen: arte/bocetos/vinetas/tanda3/escena_90.gif
 musica: 
@@ -1036,7 +1036,7 @@ La costanera en verano: mesas afuera con sombrilla, turistas conversando y tú c
 
 /* [[Escenas]] */
 
-:: escena_91 [escena tocar-en-vivo-publico-y-lugares]
+:: escena_91 [escena tipo-en-vivo]
 título: El café de Daniela
 imagen: arte/bocetos/vinetas/tanda3/escena_91.gif
 musica: 

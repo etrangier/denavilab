@@ -112,3405 +112,3849 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[temporada_de_verano]]
 * [[el_local_cambia_de_dueno]]
 
+Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva).
+
 [[Inicio]]
 
-:: productor_opinion [situacion escalera]
+:: Por tipo [hub]
+Las situaciones según la escena que las acompaña (etiqueta `tipo-…`): para revisar juntos todos los textos que pasan en el mismo lugar.
+
+''tipo-aprender''
+* [[mentoria]]
+* [[francisca_arreglo]]
+* [[matias_jingle]]
+* [[tutorial_nocturno]]
+* [[clases_teclado]]
+
+''tipo-convocatorias''
+* [[playlist_sur_sintetico]]
+* [[gira_sur]]
+* [[nota_medio]]
+* [[ignacio_despedida]]
+* [[agencia_management]]
+* [[derechos_autor]]
+* [[nombre_artistico]]
+* [[festival_nacional]]
+* [[prensa_nacional]]
+* [[sello_mediano]]
+
+''tipo-crear''
+* [[productor_opinion]]
+* [[video_emprendimiento]]
+* [[documental]]
+* [[francisca_disco]]
+* [[carolina_serie]]
+* [[tema_que_no_terminas]]
+* [[audifonos_en_la_micro]]
+* [[disco_de_pablo]]
+* [[subir_tema]]
+* [[la_mochila_y_la_micro]]
+
+''tipo-en-vivo''
+* [[bar_viernes]]
+* [[alumnos_produccion]]
+* [[ciclo_electronica]]
+* [[festival_verano]]
+* [[beats_productora]]
+* [[taller_produccion]]
+* [[jam_garage]]
+* [[telonear_banda_nacional]]
+* [[fonda_fiestas_patrias]]
+* [[lanzamiento_en_vivo]]
+* [[concierto_de_publico]]
+* [[festival_de_publico]]
+* [[tetera_que_canta]]
+* [[madrugada_en_la_cocina]]
+* [[set_en_el_suelo]]
+* [[ollas_en_la_cocina]]
+* [[ukelele_en_la_orilla]]
+* [[ukelele_de_noche]]
+* [[ukelele_en_la_plaza]]
+* [[letra_para_schair]]
+* [[bote_con_pablo]]
+* [[living_de_pamela]]
+* [[primer_trimestre_con_el_sampler]]
+* [[primer_trimestre_con_el_sx]]
+* [[telonero]]
+* [[radio]]
+* [[microfono_abierto]]
+* [[micro_abierto_con_el_sampler]]
+* [[cafe_de_la_tarde]]
+* [[restoran_de_la_costanera]]
+* [[invertir_en_el_circuito]]
+* [[temporada_de_verano]]
+* [[el_local_cambia_de_dueno]]
+
+''tipo-plata''
+* [[rodrigo_estudio_cierra]]
+* [[vitrina_del_sampler]]
+* [[acreditacion]]
+* [[deuda_banco]]
+* [[mostrar_tema]]
+* [[aniversario_instituto]]
+
+''tipo-practicar''
+* [[vecino_ruido]]
+* [[rodrigo_mezcla]]
+* [[remix_para_otro]]
+
+''tipo-relaciones''
+* [[voz_coro]]
+* [[carolina_estreno]]
+* [[valentina_critica]]
+* [[matrimonio_dj]]
+* [[sala_ensayo_colectivo]]
+* [[video_que_se_comparte]]
+* [[nicolas_manager]]
+* [[lista_de_schair]]
+* [[amigo_letra]]
+* [[carrete]]
+
+''tipo-salud''
+* [[agotamiento]]
+* [[manos_cansadas]]
+* [[caminata_sin_audifonos]]
+* [[manana_de_sol]]
+* [[control_salud]]
+
+''tipo-sampledelia''
+* [[fecha_concepcion]]
+* [[micro_sello]]
+* [[sincronizacion]]
+* [[hugo_caja]]
+* [[comentario_lejano]]
+* [[matias_festival_cerveza]]
+* [[hugo_cierra]]
+* [[valentina_podcast]]
+* [[hugo_sesion]]
+* [[musico_mayor]]
+* [[vinilo_corto]]
+* [[distribuidora_digital]]
+* [[intercambio_fechas]]
+* [[noche_de_discos]]
+* [[radio_de_medianoche]]
+* [[cassettes_de_julian]]
+* [[escuchar_en_la_tienda]]
+* [[playlist_pagada]]
+
+[[Situaciones]]
+
+:: Por etapa [hub]
+Las situaciones según la etapa de la carrera en que pueden salir (etiqueta `etapa-…`). Una situación puede estar en varias.
+
+''Maquetas'' (etapa-maquetas)
+* [[productor_opinion]]
+* [[hugo_caja]]
+* [[comentario_lejano]]
+* [[vecino_ruido]]
+* [[tema_que_no_terminas]]
+* [[jam_garage]]
+* [[tutorial_nocturno]]
+* [[nombre_artistico]]
+* [[audifonos_en_la_micro]]
+* [[radio_de_medianoche]]
+* [[cassettes_de_julian]]
+* [[disco_de_pablo]]
+* [[tetera_que_canta]]
+* [[set_en_el_suelo]]
+* [[ukelele_en_la_plaza]]
+* [[bote_con_pablo]]
+* [[living_de_pamela]]
+* [[microfono_abierto]]
+* [[mostrar_tema]]
+* [[subir_tema]]
+* [[aniversario_instituto]]
+* [[micro_abierto_con_el_sampler]]
+* [[cafe_de_la_tarde]]
+* [[restoran_de_la_costanera]]
+
+''Escena local'' (etapa-escena-local)
+* [[productor_opinion]]
+* [[voz_coro]]
+* [[bar_viernes]]
+* [[alumnos_produccion]]
+* [[ciclo_electronica]]
+* [[festival_verano]]
+* [[playlist_sur_sintetico]]
+* [[hugo_caja]]
+* [[vecino_ruido]]
+* [[nota_medio]]
+* [[francisca_arreglo]]
+* [[rodrigo_mezcla]]
+* [[matias_festival_cerveza]]
+* [[hugo_sesion]]
+* [[tema_que_no_terminas]]
+* [[jam_garage]]
+* [[telonear_banda_nacional]]
+* [[matrimonio_dj]]
+* [[sala_ensayo_colectivo]]
+* [[video_que_se_comparte]]
+* [[fonda_fiestas_patrias]]
+* [[musico_mayor]]
+* [[audifonos_en_la_micro]]
+* [[radio_de_medianoche]]
+* [[festival_de_publico]]
+* [[cassettes_de_julian]]
+* [[disco_de_pablo]]
+* [[tetera_que_canta]]
+* [[set_en_el_suelo]]
+* [[ukelele_en_la_plaza]]
+* [[bote_con_pablo]]
+* [[living_de_pamela]]
+* [[telonero]]
+* [[radio]]
+* [[microfono_abierto]]
+* [[subir_tema]]
+* [[aniversario_instituto]]
+* [[micro_abierto_con_el_sampler]]
+* [[cafe_de_la_tarde]]
+* [[restoran_de_la_costanera]]
+* [[temporada_de_verano]]
+
+''Circuito emergente'' (etapa-circuito)
+* [[voz_coro]]
+* [[bar_viernes]]
+* [[alumnos_produccion]]
+* [[ciclo_electronica]]
+* [[festival_verano]]
+* [[fecha_concepcion]]
+* [[micro_sello]]
+* [[playlist_sur_sintetico]]
+* [[documental]]
+* [[nota_medio]]
+* [[francisca_arreglo]]
+* [[rodrigo_mezcla]]
+* [[matias_festival_cerveza]]
+* [[carolina_estreno]]
+* [[hugo_cierra]]
+* [[valentina_podcast]]
+* [[hugo_sesion]]
+* [[rodrigo_estudio_cierra]]
+* [[francisca_disco]]
+* [[matias_jingle]]
+* [[ignacio_despedida]]
+* [[telonear_banda_nacional]]
+* [[matrimonio_dj]]
+* [[sala_ensayo_colectivo]]
+* [[video_que_se_comparte]]
+* [[fonda_fiestas_patrias]]
+* [[musico_mayor]]
+* [[vinilo_corto]]
+* [[festival_nacional]]
+* [[remix_para_otro]]
+* [[nicolas_manager]]
+* [[prensa_nacional]]
+* [[lanzamiento_en_vivo]]
+* [[distribuidora_digital]]
+* [[intercambio_fechas]]
+* [[manos_cansadas]]
+* [[sello_mediano]]
+* [[audifonos_en_la_micro]]
+* [[radio_de_medianoche]]
+* [[festival_de_publico]]
+* [[disco_de_pablo]]
+* [[ukelele_en_la_plaza]]
+* [[bote_con_pablo]]
+* [[telonero]]
+* [[radio]]
+* [[restoran_de_la_costanera]]
+* [[temporada_de_verano]]
+
+''Media jornada'' (etapa-media-jornada)
+* [[bar_viernes]]
+* [[alumnos_produccion]]
+* [[ciclo_electronica]]
+* [[festival_verano]]
+* [[fecha_concepcion]]
+* [[micro_sello]]
+* [[playlist_sur_sintetico]]
+* [[documental]]
+* [[gira_sur]]
+* [[beats_productora]]
+* [[sincronizacion]]
+* [[agotamiento]]
+* [[carolina_estreno]]
+* [[hugo_cierra]]
+* [[valentina_podcast]]
+* [[hugo_sesion]]
+* [[rodrigo_estudio_cierra]]
+* [[francisca_disco]]
+* [[matias_jingle]]
+* [[ignacio_despedida]]
+* [[carolina_serie]]
+* [[valentina_critica]]
+* [[agencia_management]]
+* [[derechos_autor]]
+* [[taller_produccion]]
+* [[vinilo_corto]]
+* [[festival_nacional]]
+* [[remix_para_otro]]
+* [[nicolas_manager]]
+* [[prensa_nacional]]
+* [[lanzamiento_en_vivo]]
+* [[distribuidora_digital]]
+* [[intercambio_fechas]]
+* [[manos_cansadas]]
+* [[sello_mediano]]
+* [[festival_de_publico]]
+* [[restoran_de_la_costanera]]
+* [[temporada_de_verano]]
+
+''Vivir de la música'' (etapa-vivir)
+* [[bar_viernes]]
+* [[alumnos_produccion]]
+* [[ciclo_electronica]]
+* [[festival_verano]]
+* [[playlist_sur_sintetico]]
+* [[gira_sur]]
+* [[beats_productora]]
+* [[sincronizacion]]
+* [[agotamiento]]
+* [[hugo_sesion]]
+* [[carolina_serie]]
+* [[valentina_critica]]
+* [[agencia_management]]
+* [[derechos_autor]]
+* [[taller_produccion]]
+
+''En toda etapa'' (toda-etapa)
+* [[video_emprendimiento]]
+* [[mentoria]]
+* [[noche_de_discos]]
+* [[concierto_de_publico]]
+* [[lista_de_schair]]
+* [[escuchar_en_la_tienda]]
+* [[madrugada_en_la_cocina]]
+* [[ollas_en_la_cocina]]
+* [[ukelele_en_la_orilla]]
+* [[ukelele_de_noche]]
+* [[letra_para_schair]]
+* [[caminata_sin_audifonos]]
+* [[manana_de_sol]]
+* [[vitrina_del_sampler]]
+* [[primer_trimestre_con_el_sampler]]
+* [[primer_trimestre_con_el_sx]]
+* [[acreditacion]]
+* [[amigo_letra]]
+* [[playlist_pagada]]
+* [[deuda_banco]]
+* [[control_salud]]
+* [[clases_teclado]]
+* [[carrete]]
+* [[la_mochila_y_la_micro]]
+* [[invertir_en_el_circuito]]
+* [[el_local_cambia_de_dueno]]
+
+[[Situaciones]]
+
+:: productor_opinion [situacion escalera etapa-maquetas etapa-escena-local tipo-crear]
 /* David, productor con estudio en Punta Arenas · escena: escena_20 */
 Madrugada, la cabeza entre las manos frente a la mezcla. Suena un mensaje de David, el del estudio: «La escuché. ¿Quieres mi opinión honesta?»
 
 /* opciones: [[productor_opinion/mandar]] [[productor_opinion/sesion]] [[productor_opinion/tres]] [[productor_opinion/no]] · [[Situaciones]] */
 
-:: productor_opinion/mandar [opcion]
+:: productor_opinion/mandar [opcion escalera etapa-maquetas etapa-escena-local tipo-crear]
 Le dices que sí y le mandas tu tema más terminado
 /* 55% de éxito, 4 h, oficio: sonido */
 Una crítica dura también enseña, si la escuchas.
 
 /* [[productor_opinion]] */
 
-:: productor_opinion/sesion [opcion]
+:: productor_opinion/sesion [opcion escalera etapa-maquetas etapa-escena-local tipo-crear]
 Le pagas una sesión de escucha en su estudio
 /* 75% de éxito, 6 h, $40.000, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[productor_opinion]] */
 
-:: productor_opinion/tres [opcion]
+:: productor_opinion/tres [opcion escalera etapa-maquetas etapa-escena-local tipo-crear]
 Le mandas tres temas a medio terminar para que elija
 /* 30% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[productor_opinion]] */
 
-:: productor_opinion/no [opcion]
+:: productor_opinion/no [opcion escalera etapa-maquetas etapa-escena-local tipo-crear]
 Le agradeces, pero todavía no te sientes listo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[productor_opinion]] */
 
-:: voz_coro [situacion escalera]
+:: voz_coro [situacion escalera etapa-escena-local etapa-circuito tipo-relaciones]
 /* Carolyn, soprano de un coro de la ciudad · escena: escena_34 */
 Carolyn, soprano del coro, pasó por tu pieza a escuchar el tema. Lo oyó entero y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.
 
 /* opciones: [[voz_coro/grabar]] [[voz_coro/proyecto]] [[voz_coro/cantar_tu]] [[voz_coro/instrumental]] · [[Situaciones]] */
 
-:: voz_coro/grabar [opcion]
+:: voz_coro/grabar [opcion escalera etapa-escena-local etapa-circuito tipo-relaciones]
 La invitas a grabar la voz de un tema
 /* 50% de éxito, 10 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[voz_coro]] */
 
-:: voz_coro/proyecto [opcion]
+:: voz_coro/proyecto [opcion escalera etapa-escena-local etapa-circuito tipo-relaciones]
 Le propones un proyecto con calendario: un tema al mes
 /* 40% de éxito, 20 h, oficio: sonido */
 Las colaboraciones sin compromiso se enfrían; con calendario, también pesan.
 
 /* [[voz_coro]] */
 
-:: voz_coro/cantar_tu [opcion]
+:: voz_coro/cantar_tu [opcion escalera etapa-escena-local etapa-circuito tipo-relaciones]
 Le pides que te enseñe a cantar tus propias líneas
 /* 60% de éxito, 12 h, oficio: canto */
 (sin consecuencia escrita todavía)
 
 /* [[voz_coro]] */
 
-:: voz_coro/instrumental [opcion]
+:: voz_coro/instrumental [opcion escalera etapa-escena-local etapa-circuito tipo-relaciones]
 Le agradeces: tu música es instrumental
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[voz_coro]] */
 
-:: video_emprendimiento [situacion escalera]
+:: video_emprendimiento [situacion escalera toda-etapa tipo-crear]
 /* Brian, amigo con un emprendimiento de cerveza artesanal en Porvenir · escena: escena_22 */
 Noche en la pieza, los ojos cerrados sobre la mezcla, cuando escribe Brian: graba un video para la cervecería y necesita música. «¿Cuánto me cobrarías?»
 
 /* opciones: [[video_emprendimiento/cobrar]] [[video_emprendimiento/gratis]] [[video_emprendimiento/licencia]] [[video_emprendimiento/no]] · [[Situaciones]] */
 
-:: video_emprendimiento/cobrar [opcion]
+:: video_emprendimiento/cobrar [opcion escalera toda-etapa tipo-crear]
 Le cobras $40.000 y haces algo a medida
 /* 60% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[video_emprendimiento]] */
 
-:: video_emprendimiento/gratis [opcion]
+:: video_emprendimiento/gratis [opcion escalera toda-etapa tipo-crear]
 Lo haces gratis, a cambio de que te nombre
 /* 75% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[video_emprendimiento]] */
 
-:: video_emprendimiento/licencia [opcion]
+:: video_emprendimiento/licencia [opcion escalera toda-etapa tipo-crear]
 Le licencias un tema que ya tienes por $20.000
 /* 75% de éxito, 2 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[video_emprendimiento]] */
 
-:: video_emprendimiento/no [opcion]
+:: video_emprendimiento/no [opcion escalera toda-etapa tipo-crear]
 Le dices que no tienes tiempo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[video_emprendimiento]] */
 
-:: bar_viernes [situacion escalera]
+:: bar_viernes [situacion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* Jonathan, programador de un bar con música en vivo en Punta Arenas · escena: escena_61 */
 El bar de Jonathan un viernes: por primera vez bailan con un tema tuyo. Te ofrece repetir la otra semana por sesenta mil y una cena; el ferry va por tu cuenta.
 
 /* opciones: [[bar_viernes/set_ep]] [[bar_viernes/teclado]] [[bar_viernes/negociar]] [[bar_viernes/no]] · [[Situaciones]] */
 
-:: bar_viernes/set_ep [opcion]
+:: bar_viernes/set_ep [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Tocas un set con {secuenciar}
 /* 60% de éxito, 10 h, $30.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[bar_viernes]] */
 
-:: bar_viernes/teclado [opcion]
+:: bar_viernes/teclado [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Tocas en vivo con teclado y secuencias
 /* 40% de éxito, 16 h, $30.000, salud -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[bar_viernes]] */
 
-:: bar_viernes/negociar [opcion]
+:: bar_viernes/negociar [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Le pides $100.000 porque cruzas en ferry
 /* 35% de éxito, 10 h, $30.000, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[bar_viernes]] */
 
-:: bar_viernes/no [opcion]
+:: bar_viernes/no [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Esta vez no: el clima no da
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[bar_viernes]] */
 
-:: alumnos_produccion [situacion escalera]
+:: alumnos_produccion [situacion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* Javiera, apoderada de un liceo de Porvenir · escena: escena_65 */
 Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.
 
 /* opciones: [[alumnos_produccion/dos]] [[alumnos_produccion/uno]] [[alumnos_produccion/taller]] [[alumnos_produccion/no]] · [[Situaciones]] */
 
-:: alumnos_produccion/dos [opcion]
+:: alumnos_produccion/dos [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Aceptas a los dos: $50.000 al mes cada uno, 3 horas a la semana
 /* 65% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[alumnos_produccion]] */
 
-:: alumnos_produccion/uno [opcion]
+:: alumnos_produccion/uno [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Solo uno, para probar
 /* 75% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[alumnos_produccion]] */
 
-:: alumnos_produccion/taller [opcion]
+:: alumnos_produccion/taller [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Un taller de cuatro sábados, cobrado de una vez
 /* 60% de éxito, 12 h, oficio: teoria */
 (sin consecuencia escrita todavía)
 
 /* [[alumnos_produccion]] */
 
-:: alumnos_produccion/no [opcion]
+:: alumnos_produccion/no [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Prefieres usar ese tiempo en tu música
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[alumnos_produccion]] */
 
-:: ciclo_electronica [situacion escalera]
+:: ciclo_electronica [situacion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* Colectivo Pulso Austral, ciclo mensual de música electrónica en Punta Arenas · escena: escena_75 */
 El club lleno, el último tema, los aplausos. Al bajar te esperan los del colectivo Pulso Austral: buscan residentes para su ciclo mensual de electrónica. Una fecha al mes, pago fijo.
 
 /* opciones: [[ciclo_electronica/residente]] [[ciclo_electronica/una_fecha]] [[ciclo_electronica/ambient]] [[ciclo_electronica/no]] · [[Situaciones]] */
 
-:: ciclo_electronica/residente [opcion]
+:: ciclo_electronica/residente [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Postulas como residente
 /* 50% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[ciclo_electronica]] */
 
-:: ciclo_electronica/una_fecha [opcion]
+:: ciclo_electronica/una_fecha [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Les ofreces una fecha, para ver cómo funciona
 /* 60% de éxito, 10 h, $30.000, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[ciclo_electronica]] */
 
-:: ciclo_electronica/ambient [opcion]
+:: ciclo_electronica/ambient [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Les propones abrir cada fecha con un set ambient tuyo
 /* 35% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[ciclo_electronica]] */
 
-:: ciclo_electronica/no [opcion]
+:: ciclo_electronica/no [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 No te ves tocando de noche todos los meses
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ciclo_electronica]] */
 
-:: festival_verano [situacion escalera]
+:: festival_verano [situacion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* corporación cultural de la región, organiza un festival de verano en la costanera · escena: escena_69 */
 La costanera de noche, luces de colores y el público bailando: el festival de verano, visto desde abajo. Acaban de abrir la convocatoria para artistas locales.
 
 /* opciones: [[festival_verano/escenario]] [[festival_verano/after]] [[festival_verano/publico]] [[festival_verano/producir]] · [[Situaciones]] */
 
-:: festival_verano/escenario [opcion]
+:: festival_verano/escenario [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Postulas al escenario local con tu show
 /* 40% de éxito, 20 h, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[festival_verano]] */
 
-:: festival_verano/after [opcion]
+:: festival_verano/after [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Ofreces un DJ set en el after
 /* 55% de éxito, 8 h, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[festival_verano]] */
 
-:: festival_verano/publico [opcion]
+:: festival_verano/publico [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Vas de público, con tarjetas y un QR a tu música
 /* 70% de éxito, $30.000, oficio: difusion */
 Los festivales ruidosos no siempre sirven para conocer gente.
 
 /* [[festival_verano]] */
 
-:: festival_verano/producir [opcion]
+:: festival_verano/producir [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-en-vivo]
 Aprovechas el verano para producir
 /* 85% de éxito, 20 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[festival_verano]] */
 
-:: fecha_concepcion [situacion escalera]
+:: fecha_concepcion [situacion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_45 */
 En el ferry, con el grabador al viento, vibra el teléfono: Schair consiguió una fecha en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil.
 
 /* opciones: [[fecha_concepcion/viajar]] [[fecha_concepcion/pistas]] [[fecha_concepcion/streaming]] [[fecha_concepcion/postergar]] · [[Situaciones]] */
 
-:: fecha_concepcion/viajar [opcion]
+:: fecha_concepcion/viajar [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Viajas y tocan juntos
 /* 55% de éxito, 24 h, $250.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[fecha_concepcion]] */
 
-:: fecha_concepcion/pistas [opcion]
+:: fecha_concepcion/pistas [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Toca él con tus pistas, y tú lo ves por video
 /* 65% de éxito, 6 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[fecha_concepcion]] */
 
-:: fecha_concepcion/streaming [opcion]
+:: fecha_concepcion/streaming [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le propones transmitir en vivo desde los dos lugares
 /* 40% de éxito, 12 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[fecha_concepcion]] */
 
-:: fecha_concepcion/postergar [opcion]
+:: fecha_concepcion/postergar [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le pides dejarlo para cuando tengas más ahorros
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[fecha_concepcion]] */
 
-:: micro_sello [situacion escalera]
+:: micro_sello [situacion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Sello Faro Negro, micro sello independiente de Santiago · escena: escena_50 */
 Noche en la pieza, el correo abierto. Faro Negro, un micro sello de Santiago, escuchó tus temas en una playlist y quiere editar un EP de cinco canciones. Responden en un par de meses.
 
 /* opciones: [[micro_sello/firmar]] [[micro_sello/anticipo]] [[micro_sello/autoeditar]] [[micro_sello/no]] · [[Situaciones]] */
 
-:: micro_sello/firmar [opcion]
+:: micro_sello/firmar [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Les mandas el EP tal como está
 /* 45% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[micro_sello]] */
 
-:: micro_sello/anticipo [opcion]
+:: micro_sello/anticipo [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Les pides un anticipo de $300.000
 /* 25% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[micro_sello]] */
 
-:: micro_sello/autoeditar [opcion]
+:: micro_sello/autoeditar [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 Les agradeces y lo autoeditas con mejor mezcla
 /* 60% de éxito, 20 h, $200.000, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[micro_sello]] */
 
-:: micro_sello/no [opcion]
+:: micro_sello/no [opcion escalera etapa-circuito etapa-media-jornada tipo-sampledelia]
 No te convence ceder los derechos
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[micro_sello]] */
 
-:: playlist_sur_sintetico [situacion escalera]
+:: playlist_sur_sintetico [situacion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-convocatorias]
 /* Jonathan, curador de la playlist "Sur Sintético" · escena: escena_24 */
 El dedo en «actualizar» sin razón. Jonathan abrió el envío de temas para renovar «Sur Sintético», su playlist de electrónica del sur. Tú todavía no mandas nada.
 
 /* opciones: [[playlist_sur_sintetico/postular]] [[playlist_sur_sintetico/nota]] [[playlist_sur_sintetico/feedback]] [[playlist_sur_sintetico/no]] · [[Situaciones]] */
 
-:: playlist_sur_sintetico/postular [opcion]
+:: playlist_sur_sintetico/postular [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-convocatorias]
 Le mandas el tema que vas a publicar
 /* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_sur_sintetico]] */
 
-:: playlist_sur_sintetico/nota [opcion]
+:: playlist_sur_sintetico/nota [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-convocatorias]
 Se lo mandas con una nota sobre cómo lo hiciste
 /* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_sur_sintetico]] */
 
-:: playlist_sur_sintetico/feedback [opcion]
+:: playlist_sur_sintetico/feedback [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-convocatorias]
 Le pides que te diga qué le falta a tu tema
 /* 70% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_sur_sintetico]] */
 
-:: playlist_sur_sintetico/no [opcion]
+:: playlist_sur_sintetico/no [opcion escalera etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-convocatorias]
 No mandas nada: no tienes un tema listo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_sur_sintetico]] */
 
-:: documental [situacion escalera]
+:: documental [situacion escalera etapa-circuito etapa-media-jornada tipo-crear]
 /* Carla, documentalista de Tierra del Fuego · escena: escena_22 */
 Al abrir los ojos sobre la mezcla final, un mensaje de Carla, documentalista de Tierra del Fuego: termina una película sobre la estancia y busca música original. Tiene cuatrocientos mil.
 
 /* opciones: [[documental/encargo]] [[documental/tus_temas]] [[documental/con_amigo]] [[documental/no]] · [[Situaciones]] */
 
-:: documental/encargo [opcion]
+:: documental/encargo [opcion escalera etapa-circuito etapa-media-jornada tipo-crear]
 Aceptas el encargo completo
 /* 50% de éxito, 40 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[documental]] */
 
-:: documental/tus_temas [opcion]
+:: documental/tus_temas [opcion escalera etapa-circuito etapa-media-jornada tipo-crear]
 Le ofreces temas tuyos ya hechos
 /* 60% de éxito, 8 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[documental]] */
 
-:: documental/con_amigo [opcion]
+:: documental/con_amigo [opcion escalera etapa-circuito etapa-media-jornada tipo-crear]
 Lo haces con tu amigo de Concepción y se reparten
 /* 65% de éxito, 25 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[documental]] */
 
-:: documental/no [opcion]
+:: documental/no [opcion escalera etapa-circuito etapa-media-jornada tipo-crear]
 No llegas con los plazos
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[documental]] */
 
-:: gira_sur [situacion escalera]
+:: gira_sur [situacion escalera etapa-media-jornada etapa-vivir tipo-convocatorias]
 /* Thomas, productor de giras en el sur de Chile · escena: escena_27 */
 Cargando el setup en bolsas bajo la lluvia cuando llama Thomas: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.
 
 /* opciones: [[gira_sur/completa]] [[gira_sur/dos]] [[gira_sur/online]] [[gira_sur/no]] · [[Situaciones]] */
 
-:: gira_sur/completa [opcion]
+:: gira_sur/completa [opcion escalera etapa-media-jornada etapa-vivir tipo-convocatorias]
 Haces las cinco fechas
 /* 50% de éxito, 60 h, $350.000, salud -2, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[gira_sur]] */
 
-:: gira_sur/dos [opcion]
+:: gira_sur/dos [opcion escalera etapa-media-jornada etapa-vivir tipo-convocatorias]
 Solo dos fechas, el fin de semana
 /* 65% de éxito, 24 h, $150.000, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[gira_sur]] */
 
-:: gira_sur/online [opcion]
+:: gira_sur/online [opcion escalera etapa-media-jornada etapa-vivir tipo-convocatorias]
 Le propones una gira de transmisiones desde tu casa
 /* 40% de éxito, 20 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[gira_sur]] */
 
-:: gira_sur/no [opcion]
+:: gira_sur/no [opcion escalera etapa-media-jornada etapa-vivir tipo-convocatorias]
 Tu cuerpo ya no está para cinco noches de bus
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[gira_sur]] */
 
-:: beats_productora [situacion escalera]
+:: beats_productora [situacion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* Estudio Cumbre, productora de Santiago que trabaja con artistas urbanos y pop · escena: escena_80 */
 Madrugada en la mesa de la cocina, el correo de Estudio Cumbre abierto: una productora de Santiago quiere que produzcas bases para sus artistas, por encargo mensual.
 
 /* opciones: [[beats_productora/mensual]] [[beats_productora/pack]] [[beats_productora/regalias]] [[beats_productora/no]] · [[Situaciones]] */
 
-:: beats_productora/mensual [opcion]
+:: beats_productora/mensual [opcion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 Aceptas el encargo mensual
 /* 55% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[beats_productora]] */
 
-:: beats_productora/pack [opcion]
+:: beats_productora/pack [opcion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 Les vendes un pack de bases de una vez
 /* 60% de éxito, 30 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[beats_productora]] */
 
-:: beats_productora/regalias [opcion]
+:: beats_productora/regalias [opcion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 Pides menos al mes, pero con porcentaje de regalías
 /* 35% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[beats_productora]] */
 
-:: beats_productora/no [opcion]
+:: beats_productora/no [opcion escalera etapa-media-jornada etapa-vivir tipo-en-vivo]
 No quieres hacer música que no es tuya
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[beats_productora]] */
 
-:: sincronizacion [situacion escalera]
+:: sincronizacion [situacion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 /* Agencia Banda Sonora, agencia de sincronización para publicidad · escena: escena_50 */
 Un correo que no esperabas: una agencia de sincronización quiere uno de tus temas para un comercial de turismo. Piden exclusividad por un año.
 
 /* opciones: [[sincronizacion/aceptar]] [[sincronizacion/negociar]] [[sincronizacion/abogado]] [[sincronizacion/no]] · [[Situaciones]] */
 
-:: sincronizacion/aceptar [opcion]
+:: sincronizacion/aceptar [opcion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 Aceptas su oferta
 /* 60% de éxito, 6 h, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[sincronizacion]] */
 
-:: sincronizacion/negociar [opcion]
+:: sincronizacion/negociar [opcion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 Negocias más plata y menos exclusividad
 /* 35% de éxito, 6 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[sincronizacion]] */
 
-:: sincronizacion/abogado [opcion]
+:: sincronizacion/abogado [opcion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 Pagas a un abogado para revisar el contrato
 /* 70% de éxito, 4 h, $150.000, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[sincronizacion]] */
 
-:: sincronizacion/no [opcion]
+:: sincronizacion/no [opcion escalera etapa-media-jornada etapa-vivir tipo-sampledelia]
 No quieres tu tema en un comercial
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[sincronizacion]] */
 
-:: agotamiento [situacion escalera]
+:: agotamiento [situacion escalera etapa-media-jornada etapa-vivir tipo-salud]
 /* Tu cuerpo, lleva meses avisando · escena: escena_42 */
 Tres de la mañana, rezongando frente a un proyecto que no abres. Llevas un año sin parar y el cuerpo lleva meses avisando.
 
 /* opciones: [[agotamiento/parar]] [[agotamiento/medico]] [[agotamiento/ayuda]] [[agotamiento/seguir]] · [[Situaciones]] */
 
-:: agotamiento/parar [opcion]
+:: agotamiento/parar [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
 Te tomas un trimestre sin fechas nuevas
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agotamiento]] */
 
-:: agotamiento/medico [opcion]
+:: agotamiento/medico [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
 Vas al médico y ordenas el sueño
 /* 75% de éxito, $60.000, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agotamiento]] */
 
-:: agotamiento/ayuda [opcion]
+:: agotamiento/ayuda [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
 Le pides ayuda a alguien cercano para repartir la carga
 /* 60% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agotamiento]] */
 
-:: agotamiento/seguir [opcion]
+:: agotamiento/seguir [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
 Sigues igual: ya pasará
 /* 40% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agotamiento]] */
 
-:: mentoria [situacion escalera]
+:: mentoria [situacion escalera toda-etapa tipo-aprender]
 /* Programa Sonido Joven, programa regional para músicos jóvenes · escena: escena_16 */
 Una clase por videollamada, al revés: chicos de quince que recién parten. El programa Sonido Joven busca quien los acompañe. No eres experto, pero sabes más que ellos.
 
 /* opciones: [[mentoria/mentor]] [[mentoria/charla]] [[mentoria/escuchar]] [[mentoria/no]] · [[Situaciones]] */
 
-:: mentoria/mentor [opcion]
+:: mentoria/mentor [opcion escalera toda-etapa tipo-aprender]
 Aceptas ser mentor durante un año
 /* 65% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[mentoria]] */
 
-:: mentoria/charla [opcion]
+:: mentoria/charla [opcion escalera toda-etapa tipo-aprender]
 Das una charla sobre cómo empezaste
 /* 75% de éxito, 6 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[mentoria]] */
 
-:: mentoria/escuchar [opcion]
+:: mentoria/escuchar [opcion escalera toda-etapa tipo-aprender]
 Te ofreces a escuchar lo que hacen, sin cobrar
 /* 80% de éxito, 10 h, sin oficio */
 Escuchar música nueva también te cambia a ti.
 
 /* [[mentoria]] */
 
-:: mentoria/no [opcion]
+:: mentoria/no [opcion escalera toda-etapa tipo-aprender]
 Todavía te sientes aprendiz
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[mentoria]] */
 
-:: hugo_caja [situacion etapas]
+:: hugo_caja [situacion etapas etapa-maquetas etapa-escena-local tipo-sampledelia]
 /* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_43 */
 Tienda de discos usados, sábado en la tarde. Julio te muestra una caja que llegó de una casa vaciada: «Llévatela por quince lucas. Ni yo sé qué hay adentro.»
 
 /* opciones: [[hugo_caja/comprar]] [[hugo_caja/revisar]] [[hugo_caja/mitad]] [[hugo_caja/no]] · [[Situaciones]] */
 
-:: hugo_caja/comprar [opcion]
+:: hugo_caja/comprar [opcion etapas etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le compras la caja sin mirar
 /* 70% de éxito, 4 h, $15.000, oficio: produccion */
 Veinte discos, la mitad rayados. En dos hay algo que vas a samplear por años.
 
 /* [[hugo_caja]] */
 
-:: hugo_caja/revisar [opcion]
+:: hugo_caja/revisar [opcion etapas etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le pides una tarde para revisarla ahí mismo
 /* 60% de éxito, 6 h, oficio: teoria */
 Te quedas hasta que cierra, escuchando con él. Te llevas cinco y una conversación larga.
 
 /* [[hugo_caja]] */
 
-:: hugo_caja/mitad [opcion]
+:: hugo_caja/mitad [opcion etapas etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le ofreces la mitad
 /* 45% de éxito, $8.000, sin oficio */
 Si acepta, te la llevas por ocho. Si no, igual te la llevas: la diferencia se la debes, y él lo recuerda.
 
 /* [[hugo_caja]] */
 
-:: hugo_caja/no [opcion]
+:: hugo_caja/no [opcion etapas etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le dices que ahora no
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_caja]] */
 
-:: comentario_lejano [situacion etapas]
+:: comentario_lejano [situacion etapas etapa-maquetas tipo-sampledelia]
 /* Alguien de otro país, escuchó tu maqueta en internet · escena: escena_50 */
 Tu maqueta tiene un comentario nuevo, de alguien de otro país: le gustó el bajo y dice que el final se corta. La primera opinión de un desconocido.
 
 /* opciones: [[comentario_lejano/responder]] [[comentario_lejano/arreglar]] [[comentario_lejano/mostrar]] [[comentario_lejano/cerrar]] · [[Situaciones]] */
 
-:: comentario_lejano/responder [opcion]
+:: comentario_lejano/responder [opcion etapas etapa-maquetas tipo-sampledelia]
 Le respondes y le preguntas qué más escucharía
 /* 75% de éxito, 1 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[comentario_lejano]] */
 
-:: comentario_lejano/arreglar [opcion]
+:: comentario_lejano/arreglar [opcion etapas etapa-maquetas tipo-sampledelia]
 Vuelves al tema y arreglas el final
 /* 60% de éxito, 6 h, oficio: produccion */
 Le mandas la versión nueva. Te responde con un solo signo de exclamación.
 
 /* [[comentario_lejano]] */
 
-:: comentario_lejano/mostrar [opcion]
+:: comentario_lejano/mostrar [opcion etapas etapa-maquetas tipo-sampledelia]
 Compartes el comentario con tu gente
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[comentario_lejano]] */
 
-:: comentario_lejano/cerrar [opcion]
+:: comentario_lejano/cerrar [opcion etapas etapa-maquetas tipo-sampledelia]
 Lo lees dos veces y cierras la pestaña
 /* 95% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[comentario_lejano]] */
 
-:: vecino_ruido [situacion etapas]
+:: vecino_ruido [situacion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 /* Don Luis, tu vecino de al lado · escena: escena_09 */
 Once de la noche, feliz con el bajo. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa».
 
 /* opciones: [[vecino_ruido/audifonos]] [[vecino_ruido/horario]] [[vecino_ruido/aislar]] [[vecino_ruido/seguir]] · [[Situaciones]] */
 
-:: vecino_ruido/audifonos [opcion]
+:: vecino_ruido/audifonos [opcion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 Le prometes trabajar con audífonos de noche
 /* 80% de éxito, sin oficio */
 Cumples. Mezclar con audífonos engaña en los graves; lo aprendes a la mala.
 
 /* [[vecino_ruido]] */
 
-:: vecino_ruido/horario [opcion]
+:: vecino_ruido/horario [opcion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 Cambias tu horario: música temprano, dormir de noche
 /* 65% de éxito, sin oficio */
 Las primeras semanas cuestan. Después descubres que a las siete de la mañana se te ocurren cosas.
 
 /* [[vecino_ruido]] */
 
-:: vecino_ruido/aislar [opcion]
+:: vecino_ruido/aislar [opcion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 Compras paneles y una alfombra para la pieza
 /* 70% de éxito, 6 h, $60.000, oficio: mezcla */
 La pieza suena más seca y tus mezclas, más claras. El vecino te saluda otra vez.
 
 /* [[vecino_ruido]] */
 
-:: vecino_ruido/seguir [opcion]
+:: vecino_ruido/seguir [opcion etapas etapa-maquetas etapa-escena-local tipo-practicar]
 Sigues igual; es tu casa
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[vecino_ruido]] */
 
-:: nota_medio [situacion etapas]
+:: nota_medio [situacion etapas etapa-escena-local etapa-circuito tipo-convocatorias]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_24 */
 Entra un correo de Alejandra, periodista de un medio digital de la región: arma una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada.»
 
 /* opciones: [[nota_medio/preparar]] [[nota_medio/improvisar]] [[nota_medio/escrita]] [[nota_medio/no]] · [[Situaciones]] */
 
-:: nota_medio/preparar [opcion]
+:: nota_medio/preparar [opcion etapas etapa-escena-local etapa-circuito tipo-convocatorias]
 Aceptas y preparas qué decir
 /* 70% de éxito, 3 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[nota_medio]] */
 
-:: nota_medio/improvisar [opcion]
+:: nota_medio/improvisar [opcion etapas etapa-escena-local etapa-circuito tipo-convocatorias]
 Aceptas y hablas como te salga
 /* 50% de éxito, 1 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[nota_medio]] */
 
-:: nota_medio/escrita [opcion]
+:: nota_medio/escrita [opcion etapas etapa-escena-local etapa-circuito tipo-convocatorias]
 Le pides mandar las respuestas por escrito
 /* 65% de éxito, 3 h, oficio: letras */
 (sin consecuencia escrita todavía)
 
 /* [[nota_medio]] */
 
-:: nota_medio/no [opcion]
+:: nota_medio/no [opcion etapas etapa-escena-local etapa-circuito tipo-convocatorias]
 Le dices que todavía no tienes nada que mostrar
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[nota_medio]] */
 
-:: francisca_arreglo [situacion etapas]
+:: francisca_arreglo [situacion etapas etapa-escena-local etapa-circuito tipo-aprender]
 /* Carolyn, soprano de un coro de la ciudad · escena: escena_17 */
 La libreta con «Do Re Mi» a mano y el lápiz en la boca. Carolyn quiere un arreglo para el concierto de fin de año: una canción popular con base electrónica. «Seis semanas, cero presupuesto, teatro lleno.»
 
 /* opciones: [[francisca_arreglo/arreglo]] [[francisca_arreglo/base]] [[francisca_arreglo/cobrar]] [[francisca_arreglo/no]] · [[Situaciones]] */
 
-:: francisca_arreglo/arreglo [opcion]
+:: francisca_arreglo/arreglo [opcion etapas etapa-escena-local etapa-circuito tipo-aprender]
 Escribes el arreglo y vas a los ensayos
 /* 60% de éxito, 16 h, oficio: teoria */
 Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande.
 
 /* [[francisca_arreglo]] */
 
-:: francisca_arreglo/base [opcion]
+:: francisca_arreglo/base [opcion etapas etapa-escena-local etapa-circuito tipo-aprender]
 Solo haces la base y se la mandas
 /* 70% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[francisca_arreglo]] */
 
-:: francisca_arreglo/cobrar [opcion]
+:: francisca_arreglo/cobrar [opcion etapas etapa-escena-local etapa-circuito tipo-aprender]
 Le dices que sí, pero pagado
 /* 40% de éxito, 12 h, sin oficio */
 El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirla.
 
 /* [[francisca_arreglo]] */
 
-:: francisca_arreglo/no [opcion]
+:: francisca_arreglo/no [opcion etapas etapa-escena-local etapa-circuito tipo-aprender]
 No alcanzas; se lo dices con tiempo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[francisca_arreglo]] */
 
-:: rodrigo_mezcla [situacion etapas]
+:: rodrigo_mezcla [situacion etapas etapa-escena-local etapa-circuito tipo-practicar]
 /* David, productor con estudio en Punta Arenas · escena: escena_06 */
 Una hora mezclando antes de notar el cable suelto. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con monitores de verdad. «Yo pongo los monitores, tú el café.»
 
 /* opciones: [[rodrigo_mezcla/ir]] [[rodrigo_mezcla/publicar]] [[rodrigo_mezcla/pagar]] [[rodrigo_mezcla/otro_dia]] · [[Situaciones]] */
 
-:: rodrigo_mezcla/ir [opcion]
+:: rodrigo_mezcla/ir [opcion etapas etapa-escena-local etapa-circuito tipo-practicar]
 Vas con las pistas y aprendes mirando
 /* 70% de éxito, 8 h, oficio: mezcla */
 El tema suena distinto en sus monitores: aprendes dónde estaban tus graves de más.
 
 /* [[rodrigo_mezcla]] */
 
-:: rodrigo_mezcla/publicar [opcion]
+:: rodrigo_mezcla/publicar [opcion etapas etapa-escena-local etapa-circuito tipo-practicar]
 Mezclan y lo publicas esa misma semana
 /* 55% de éxito, 10 h, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[rodrigo_mezcla]] */
 
-:: rodrigo_mezcla/pagar [opcion]
+:: rodrigo_mezcla/pagar [opcion etapas etapa-escena-local etapa-circuito tipo-practicar]
 Le pides que lo mezcle él y le pagas
 /* 75% de éxito, 2 h, $50.000, sin oficio */
 Queda bien. Pero no sabes qué hizo, y la próxima vez vas a tener que pagar de nuevo.
 
 /* [[rodrigo_mezcla]] */
 
-:: rodrigo_mezcla/otro_dia [opcion]
+:: rodrigo_mezcla/otro_dia [opcion etapas etapa-escena-local etapa-circuito tipo-practicar]
 Le dices que otro día
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[rodrigo_mezcla]] */
 
-:: matias_festival_cerveza [situacion etapas]
+:: matias_festival_cerveza [situacion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 /* Brian, amigo con una cervecería en Porvenir · escena: escena_53 */
 Feria en la plaza, el grabador escondido en la chaqueta. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza y quiere música en vivo. «Una hora. Mitad plata, mitad cerveza.»
 
 /* opciones: [[matias_festival_cerveza/set]] [[matias_festival_cerveza/corto]] [[matias_festival_cerveza/dj]] [[matias_festival_cerveza/no]] · [[Situaciones]] */
 
-:: matias_festival_cerveza/set [opcion]
+:: matias_festival_cerveza/set [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Preparas un set de una hora
 /* 55% de éxito, 14 h, oficio: directo */
 Viento, frío y gente bailando con parka. Una hora que se te pasa en diez minutos.
 
 /* [[matias_festival_cerveza]] */
 
-:: matias_festival_cerveza/corto [opcion]
+:: matias_festival_cerveza/corto [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Tocas media hora, lo que ya tienes firme
 /* 70% de éxito, 8 h, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[matias_festival_cerveza]] */
 
-:: matias_festival_cerveza/dj [opcion]
+:: matias_festival_cerveza/dj [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Vas de DJ con tus temas y los de otros
 /* 75% de éxito, 6 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[matias_festival_cerveza]] */
 
-:: matias_festival_cerveza/no [opcion]
+:: matias_festival_cerveza/no [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Le dices que en vivo todavía no
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[matias_festival_cerveza]] */
 
-:: carolina_estreno [situacion etapas]
+:: carolina_estreno [situacion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 /* Carla, documentalista de Tierra del Fuego · escena: escena_38 */
 Celebrando después de un toque, Carla te aparta: el documental se estrena en un festival en Valdivia y quiere la banda sonora en vivo. «Te pagan el pasaje; el resto lo vemos.»
 
 /* opciones: [[carolina_estreno/en_vivo]] [[carolina_estreno/grabado]] [[carolina_estreno/video]] [[carolina_estreno/no]] · [[Situaciones]] */
 
-:: carolina_estreno/en_vivo [opcion]
+:: carolina_estreno/en_vivo [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Viajas y tocas en vivo
 /* 55% de éxito, 20 h, $40.000, oficio: directo */
 La sala a oscuras, la pantalla arriba y tú abajo. Cuando prenden la luz, hay gente que se queda.
 
 /* [[carolina_estreno]] */
 
-:: carolina_estreno/grabado [opcion]
+:: carolina_estreno/grabado [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Vas, pero la música va grabada; tú presentas
 /* 75% de éxito, 10 h, $40.000, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_estreno]] */
 
-:: carolina_estreno/video [opcion]
+:: carolina_estreno/video [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 No viajas; mandas un video para la sala
 /* 70% de éxito, 6 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_estreno]] */
 
-:: carolina_estreno/no [opcion]
+:: carolina_estreno/no [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 No puedes viajar ahora
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_estreno]] */
 
-:: hugo_cierra [situacion etapas]
+:: hugo_cierra [situacion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_44 */
 Pagando un disco donde Julio cuando te lo dice: cierra, el arriendo ya no da. «Lo que no se venda esta semana va a una bodega. Elige lo que quieras.»
 
 /* opciones: [[hugo_cierra/comprar]] [[hugo_cierra/sesion]] [[hugo_cierra/ayudar]] [[hugo_cierra/no]] · [[Situaciones]] */
 
-:: hugo_cierra/comprar [opcion]
+:: hugo_cierra/comprar [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le compras una selección a precio justo
 /* 75% de éxito, 6 h, $80.000, oficio: teoria */
 Te vas con tres cajas y la sensación de haber pagado por algo más que discos.
 
 /* [[hugo_cierra]] */
 
-:: hugo_cierra/sesion [opcion]
+:: hugo_cierra/sesion [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le propones una última sesión abierta en la tienda, con tus temas y sus discos
 /* 55% de éxito, 12 h, oficio: directo */
 La tienda llena por primera vez en años. Julio vende más esa noche que en el mes.
 
 /* [[hugo_cierra]] */
 
-:: hugo_cierra/ayudar [opcion]
+:: hugo_cierra/ayudar [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Lo ayudas a embalar y te llevas lo que él te regale
 /* 80% de éxito, 10 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_cierra]] */
 
-:: hugo_cierra/no [opcion]
+:: hugo_cierra/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 No alcanzas a ir
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_cierra]] */
 
-:: valentina_podcast [situacion etapas]
+:: valentina_podcast [situacion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_51 */
 La radio vieja y el grabador al frente cuando escribe Alejandra: arma un pódcast de música hecha acá y te quiere de primer invitado. «No paga, pero se escucha.»
 
 /* opciones: [[valentina_podcast/ir]] [[valentina_podcast/estrenar]] [[valentina_podcast/musica]] [[valentina_podcast/no]] · [[Situaciones]] */
 
-:: valentina_podcast/ir [opcion]
+:: valentina_podcast/ir [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Vas y preparas qué temas poner y qué historia contar
 /* 70% de éxito, 4 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_podcast]] */
 
-:: valentina_podcast/estrenar [opcion]
+:: valentina_podcast/estrenar [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Vas y llevas un tema nuevo para estrenarlo ahí
 /* 55% de éxito, 10 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_podcast]] */
 
-:: valentina_podcast/musica [opcion]
+:: valentina_podcast/musica [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Le propones hacer la música del pódcast, pagada
 /* 45% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_podcast]] */
 
-:: valentina_podcast/no [opcion]
+:: valentina_podcast/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 No te tinca hablar una hora; le dices que no
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_podcast]] */
 
-:: hugo_sesion [situacion etapas]
+:: hugo_sesion [situacion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 /* Julio, dueño de una tienda de discos usados en Punta Arenas · escena: escena_48 */
 Sábado cerca del cierre, Julio baja la aguja y los dos escuchan con los ojos cerrados. Te propone una sesión de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»
 
 /* opciones: [[hugo_sesion/tocar]] [[hugo_sesion/escuchar]] [[hugo_sesion/grabar]] [[hugo_sesion/no]] · [[Situaciones]] */
 
-:: hugo_sesion/tocar [opcion]
+:: hugo_sesion/tocar [opcion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 Llevas tus temas y los mezclas con sus discos
 /* 65% de éxito, 6 h, oficio: directo */
 Quince personas que escuchan de verdad. Alguien pregunta de quién era el tercer tema.
 
 /* [[hugo_sesion]] */
 
-:: hugo_sesion/escuchar [opcion]
+:: hugo_sesion/escuchar [opcion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 Vas solo a escuchar y a conversar
 /* 85% de éxito, 3 h, oficio: teoria */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_sesion]] */
 
-:: hugo_sesion/grabar [opcion]
+:: hugo_sesion/grabar [opcion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 Grabas la sesión y la subes como un programa
 /* 60% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_sesion]] */
 
-:: hugo_sesion/no [opcion]
+:: hugo_sesion/no [opcion etapas etapa-escena-local etapa-circuito etapa-media-jornada etapa-vivir tipo-sampledelia]
 No puedes ese sábado
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[hugo_sesion]] */
 
-:: rodrigo_estudio_cierra [situacion etapas]
+:: rodrigo_estudio_cierra [situacion etapas etapa-circuito etapa-media-jornada tipo-plata]
 /* David, productor con estudio en Punta Arenas · escena: escena_30 */
 El estudio de David a medio desarmar: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus monitores a precio de amigo.
 
 /* opciones: [[rodrigo_estudio_cierra/grabar]] [[rodrigo_estudio_cierra/monitores]] [[rodrigo_estudio_cierra/ayudar]] [[rodrigo_estudio_cierra/no]] · [[Situaciones]] */
 
-:: rodrigo_estudio_cierra/grabar [opcion]
+:: rodrigo_estudio_cierra/grabar [opcion etapas etapa-circuito etapa-media-jornada tipo-plata]
 Te tomas la semana y grabas tu EP con él
 /* 60% de éxito, 24 h, oficio: produccion */
 Cinco días sin mirar el teléfono. Terminan dos temas que llevaban un año a medias.
 
 /* [[rodrigo_estudio_cierra]] */
 
-:: rodrigo_estudio_cierra/monitores [opcion]
+:: rodrigo_estudio_cierra/monitores [opcion etapas etapa-circuito etapa-media-jornada tipo-plata]
 Le compras los monitores
 /* 80% de éxito, 4 h, $250.000, oficio: mezcla */
 Por primera vez escuchas tus mezclas como las escuchaba él.
 
 /* [[rodrigo_estudio_cierra]] */
 
-:: rodrigo_estudio_cierra/ayudar [opcion]
+:: rodrigo_estudio_cierra/ayudar [opcion etapas etapa-circuito etapa-media-jornada tipo-plata]
 Lo ayudas a desarmar y cargar el camión
 /* 85% de éxito, 10 h, sin oficio */
 Te regala la silla del estudio. "Para que te sientes a terminar las cosas."
 
 /* [[rodrigo_estudio_cierra]] */
 
-:: rodrigo_estudio_cierra/no [opcion]
+:: rodrigo_estudio_cierra/no [opcion etapas etapa-circuito etapa-media-jornada tipo-plata]
 No alcanzas a despedirte
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[rodrigo_estudio_cierra]] */
 
-:: francisca_disco [situacion etapas]
+:: francisca_disco [situacion etapas etapa-circuito etapa-media-jornada tipo-crear]
 /* Carolyn, soprano de un coro de la ciudad · escena: escena_19 */
 Grabando voz con la almohada contra la pared cuando escribe Carolyn: quiere grabar un EP de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»
 
 /* opciones: [[francisca_disco/ep]] [[francisca_disco/single]] [[francisca_disco/producir]] [[francisca_disco/no]] · [[Situaciones]] */
 
-:: francisca_disco/ep [opcion]
+:: francisca_disco/ep [opcion etapas etapa-circuito etapa-media-jornada tipo-crear]
 Graban el EP a medias y lo publican
 /* 55% de éxito, 24 h, oficio: produccion */
 Cuatro temas con dos nombres en la portada. Lo escuchas en la radio del taxi y no dices nada.
 
 /* [[francisca_disco]] */
 
-:: francisca_disco/single [opcion]
+:: francisca_disco/single [opcion etapas etapa-circuito etapa-media-jornada tipo-crear]
 Un solo tema, para ver cómo suena juntos
 /* 70% de éxito, 10 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[francisca_disco]] */
 
-:: francisca_disco/producir [opcion]
+:: francisca_disco/producir [opcion etapas etapa-circuito etapa-media-jornada tipo-crear]
 Se lo produces tú, con tu nombre chico atrás
 /* 65% de éxito, 16 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[francisca_disco]] */
 
-:: francisca_disco/no [opcion]
+:: francisca_disco/no [opcion etapas etapa-circuito etapa-media-jornada tipo-crear]
 Le dices que no es tu momento
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[francisca_disco]] */
 
-:: matias_jingle [situacion etapas]
+:: matias_jingle [situacion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 /* Brian, amigo con una cervecería en Porvenir · escena: escena_12 */
 Contando compases con los dedos para ver qué cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle. «Tienen plata y poco tiempo.»
 
 /* opciones: [[matias_jingle/hacerlo]] [[matias_jingle/licenciar]] [[matias_jingle/mas]] [[matias_jingle/no]] · [[Situaciones]] */
 
-:: matias_jingle/hacerlo [opcion]
+:: matias_jingle/hacerlo [opcion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 Haces el jingle a medida
 /* 70% de éxito, 12 h, oficio: produccion */
 Treinta segundos que vas a escuchar en todas las radios del año. Nadie sabe que son tuyos.
 
 /* [[matias_jingle]] */
 
-:: matias_jingle/licenciar [opcion]
+:: matias_jingle/licenciar [opcion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 Les licencias un tema tuyo que ya existe
 /* 75% de éxito, 2 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[matias_jingle]] */
 
-:: matias_jingle/mas [opcion]
+:: matias_jingle/mas [opcion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 Pides el doble: es trabajo profesional
 /* 40% de éxito, 12 h, oficio: difusion */
 Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos.
 
 /* [[matias_jingle]] */
 
-:: matias_jingle/no [opcion]
+:: matias_jingle/no [opcion etapas etapa-circuito etapa-media-jornada tipo-aprender]
 No haces publicidad
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[matias_jingle]] */
 
-:: ignacio_despedida [situacion etapas]
+:: ignacio_despedida [situacion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 /* Jonathan, programador de un bar con música en vivo · escena: escena_26 */
 Un martes flojo, tocando para nadie. Al terminar Jonathan te lo cuenta: deja el bar y se va al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»
 
 /* opciones: [[ignacio_despedida/programar]] [[ignacio_despedida/ultima]] [[ignacio_despedida/despedir]] [[ignacio_despedida/no]] · [[Situaciones]] */
 
-:: ignacio_despedida/programar [opcion]
+:: ignacio_despedida/programar [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Tomas la programación de los viernes
 /* 60% de éxito, 8 h, oficio: difusion */
 Ahora eres tú quien le dice que sí o que no a los que empiezan.
 
 /* [[ignacio_despedida]] */
 
-:: ignacio_despedida/ultima [opcion]
+:: ignacio_despedida/ultima [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Arman una última fecha juntos
 /* 65% de éxito, 10 h, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[ignacio_despedida]] */
 
-:: ignacio_despedida/despedir [opcion]
+:: ignacio_despedida/despedir [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Lo vas a despedir al aeropuerto
 /* 90% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ignacio_despedida]] */
 
-:: ignacio_despedida/no [opcion]
+:: ignacio_despedida/no [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 No alcanzas a verlo antes de que se vaya
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ignacio_despedida]] */
 
-:: carolina_serie [situacion etapas]
+:: carolina_serie [situacion etapas etapa-media-jornada etapa-vivir tipo-crear]
 /* Carla, documentalista de Tierra del Fuego · escena: escena_20 */
 La cabeza entre las manos cuando llega el mensaje de Carla: firmó una serie de seis capítulos y quiere que hagas toda la música. «Nueve meses. Pagan por mes. Y es mucho.»
 
 /* opciones: [[carolina_serie/toda]] [[carolina_serie/tema]] [[carolina_serie/recomendar]] [[carolina_serie/no]] · [[Situaciones]] */
 
-:: carolina_serie/toda [opcion]
+:: carolina_serie/toda [opcion etapas etapa-media-jornada etapa-vivir tipo-crear]
 Tomas la serie completa
 /* 55% de éxito, 30 h, oficio: produccion */
 Nueve meses de entregas con fecha. Aprendes a terminar aunque no te guste.
 
 /* [[carolina_serie]] */
 
-:: carolina_serie/tema [opcion]
+:: carolina_serie/tema [opcion etapas etapa-media-jornada etapa-vivir tipo-crear]
 Haces el tema principal y nada más
 /* 70% de éxito, 12 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_serie]] */
 
-:: carolina_serie/recomendar [opcion]
+:: carolina_serie/recomendar [opcion etapas etapa-media-jornada etapa-vivir tipo-crear]
 Le recomiendas a alguien de tu red y los juntas
 /* 80% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_serie]] */
 
-:: carolina_serie/no [opcion]
+:: carolina_serie/no [opcion etapas etapa-media-jornada etapa-vivir tipo-crear]
 No puedes comprometerte nueve meses
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[carolina_serie]] */
 
-:: valentina_critica [situacion etapas]
+:: valentina_critica [situacion etapas etapa-media-jornada etapa-vivir tipo-relaciones]
 /* Alejandra, periodista de un medio digital de la región · escena: escena_37 */
 Un mensaje sin responder sobre la mesa y tú tocando igual: es la crítica de Alejandra a tu último trabajo. Dice que suenas igual que hace tres años, y se comparte.
 
 /* opciones: [[valentina_critica/rehacer]] [[valentina_critica/conversar]] [[valentina_critica/responder]] [[valentina_critica/ignorar]] · [[Situaciones]] */
 
-:: valentina_critica/rehacer [opcion]
+:: valentina_critica/rehacer [opcion etapas etapa-media-jornada etapa-vivir tipo-relaciones]
 La lees tres veces y te metes a trabajar en lo que dice
 /* 55% de éxito, 14 h, oficio: produccion */
 Lo que más duele es que tenía razón en dos cosas. Las arreglas.
 
 /* [[valentina_critica]] */
 
-:: valentina_critica/conversar [opcion]
+:: valentina_critica/conversar [opcion etapas etapa-media-jornada etapa-vivir tipo-relaciones]
 La llamas y conversan una hora
 /* 65% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_critica]] */
 
-:: valentina_critica/responder [opcion]
+:: valentina_critica/responder [opcion etapas etapa-media-jornada etapa-vivir tipo-relaciones]
 Respondes en público, punto por punto
 /* 35% de éxito, 3 h, oficio: letras */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_critica]] */
 
-:: valentina_critica/ignorar [opcion]
+:: valentina_critica/ignorar [opcion etapas etapa-media-jornada etapa-vivir tipo-relaciones]
 No la lees entera
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[valentina_critica]] */
 
-:: agencia_management [situacion etapas]
+:: agencia_management [situacion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 /* Agencia Latitud Sur, agencia de management de Santiago · escena: escena_24 */
 Entra el correo de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento.
 
 /* opciones: [[agencia_management/firmar]] [[agencia_management/prueba]] [[agencia_management/consultar]] [[agencia_management/solo]] · [[Situaciones]] */
 
-:: agencia_management/firmar [opcion]
+:: agencia_management/firmar [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Firmas por dos años
 /* 55% de éxito, 6 h, oficio: difusion */
 Alguien más contesta los correos. Cuesta soltar, y se nota en lo que entra.
 
 /* [[agencia_management]] */
 
-:: agencia_management/prueba [opcion]
+:: agencia_management/prueba [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Pides un año de prueba, solo fechas
 /* 65% de éxito, 4 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[agencia_management]] */
 
-:: agencia_management/consultar [opcion]
+:: agencia_management/consultar [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Lo conversas con tu gente antes de responder
 /* 80% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agencia_management]] */
 
-:: agencia_management/solo [opcion]
+:: agencia_management/solo [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Sigues solo: te gusta saber dónde está cada cosa
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[agencia_management]] */
 
-:: derechos_autor [situacion etapas]
+:: derechos_autor [situacion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 /* Tu carpeta de contratos, una sociedad de gestión te manda la primera liquidación · escena: escena_23 */
 El formulario de la sociedad de gestión abierto. Llegó la primera liquidación de derechos: poca, pero llega. Falta inscribir la mitad de tus temas.
 
 /* opciones: [[derechos_autor/todo]] [[derechos_autor/nuevo]] [[derechos_autor/gestor]] [[derechos_autor/despues]] · [[Situaciones]] */
 
-:: derechos_autor/todo [opcion]
+:: derechos_autor/todo [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Inscribes todo el catálogo y ordenas las partes
 /* 80% de éxito, 8 h, oficio: difusion */
 Un fin de semana de planillas. Desde ahora, cada trimestre entra algo sin que hagas nada.
 
 /* [[derechos_autor]] */
 
-:: derechos_autor/nuevo [opcion]
+:: derechos_autor/nuevo [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Inscribes solo lo nuevo
 /* 85% de éxito, 3 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[derechos_autor]] */
 
-:: derechos_autor/gestor [opcion]
+:: derechos_autor/gestor [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Le pagas a alguien para que lo haga
 /* 70% de éxito, 1 h, $60.000, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[derechos_autor]] */
 
-:: derechos_autor/despues [opcion]
+:: derechos_autor/despues [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Lo dejas para después
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[derechos_autor]] */
 
-:: taller_produccion [situacion etapas]
+:: taller_produccion [situacion etapas etapa-media-jornada etapa-vivir tipo-en-vivo]
 /* Centro Cultural del Estrecho, centro cultural de Punta Arenas · escena: escena_65 */
 En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.
 
 /* opciones: [[taller_produccion/taller]] [[taller_produccion/corto]] [[taller_produccion/ciclo]] [[taller_produccion/no]] · [[Situaciones]] */
 
-:: taller_produccion/taller [opcion]
+:: taller_produccion/taller [opcion etapas etapa-media-jornada etapa-vivir tipo-en-vivo]
 Das el taller completo
 /* 70% de éxito, 24 h, oficio: produccion */
 Doce personas te muestran sus primeros temas. Te acuerdas del tuyo.
 
 /* [[taller_produccion]] */
 
-:: taller_produccion/corto [opcion]
+:: taller_produccion/corto [opcion etapas etapa-media-jornada etapa-vivir tipo-en-vivo]
 Un taller corto, cuatro sesiones
 /* 80% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[taller_produccion]] */
 
-:: taller_produccion/ciclo [opcion]
+:: taller_produccion/ciclo [opcion etapas etapa-media-jornada etapa-vivir tipo-en-vivo]
 Propones un ciclo permanente
 /* 45% de éxito, 24 h, oficio: difusion */
 Si aceptan, tienes una entrada fija y un grupo que crece contigo.
 
 /* [[taller_produccion]] */
 
-:: taller_produccion/no [opcion]
+:: taller_produccion/no [opcion etapas etapa-media-jornada etapa-vivir tipo-en-vivo]
 Enseñar no es lo tuyo; les recomiendas a alguien
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[taller_produccion]] */
 
-:: tema_que_no_terminas [situacion etapas]
+:: tema_que_no_terminas [situacion etapas etapa-maquetas etapa-escena-local tipo-crear]
 /* Tu carpeta de proyectos, un tema con cuarenta versiones · escena: escena_21 */
 El cursor sobre «borrar todo». Es tu tema más viejo: cuarenta versiones, ocho meses «casi listo». Hoy toca decidir qué pasa con él.
 
 /* opciones: [[tema_que_no_terminas/publicar]] [[tema_que_no_terminas/semana]] [[tema_que_no_terminas/oido]] [[tema_que_no_terminas/archivar]] · [[Situaciones]] */
 
-:: tema_que_no_terminas/publicar [opcion]
+:: tema_que_no_terminas/publicar [opcion etapas etapa-maquetas etapa-escena-local tipo-crear]
 Lo publicas como está
 /* 70% de éxito, 2 h, oficio: difusion */
 Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías.
 
 /* [[tema_que_no_terminas]] */
 
-:: tema_que_no_terminas/semana [opcion]
+:: tema_que_no_terminas/semana [opcion etapas etapa-maquetas etapa-escena-local tipo-crear]
 Una semana más, con una lista de tres cosas y nada más
 /* 60% de éxito, 8 h, oficio: produccion */
 Tres cosas. Las haces. Está terminado porque dijiste que estaba terminado.
 
 /* [[tema_que_no_terminas]] */
 
-:: tema_que_no_terminas/oido [opcion]
+:: tema_que_no_terminas/oido [opcion etapas etapa-maquetas etapa-escena-local tipo-crear]
 Se lo mandas a alguien de confianza para que te diga qué le falta
 /* 75% de éxito, 1 h, sin oficio */
 Te responde con una sola frase. Era eso.
 
 /* [[tema_que_no_terminas]] */
 
-:: tema_que_no_terminas/archivar [opcion]
+:: tema_que_no_terminas/archivar [opcion etapas etapa-maquetas etapa-escena-local tipo-crear]
 Lo archivas y empiezas otro
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[tema_que_no_terminas]] */
 
-:: jam_garage [situacion etapas]
+:: jam_garage [situacion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Unos conocidos con una banda de garaje, tocan los sábados en una casa de Porvenir · escena: escena_66 */
 Un garaje helado en Porvenir: batería, dos guitarras y un teclado enchufado a lo que había. Te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»
 
 /* opciones: [[jam_garage/tocar]] [[jam_garage/mirar]] [[jam_garage/grabar]] [[jam_garage/no]] · [[Situaciones]] */
 
-:: jam_garage/tocar [opcion]
+:: jam_garage/tocar [opcion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 Vas con tu teclado y te sumas
 /* 60% de éxito, 4 h, oficio: directo */
 Tocan mal y fuerte durante tres horas. Te duelen las manos y te ríes.
 
 /* [[jam_garage]] */
 
-:: jam_garage/mirar [opcion]
+:: jam_garage/mirar [opcion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 Vas a mirar y a conversar
 /* 85% de éxito, 3 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[jam_garage]] */
 
-:: jam_garage/grabar [opcion]
+:: jam_garage/grabar [opcion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 Les propones grabarlos con lo que tienes
 /* 55% de éxito, 6 h, oficio: produccion */
 Dos micrófonos mal puestos y una grabación que a ellos les parece un disco.
 
 /* [[jam_garage]] */
 
-:: jam_garage/no [opcion]
+:: jam_garage/no [opcion etapas etapa-maquetas etapa-escena-local tipo-en-vivo]
 Prefieres quedarte produciendo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[jam_garage]] */
 
-:: tutorial_nocturno [situacion etapas]
+:: tutorial_nocturno [situacion etapas etapa-maquetas tipo-aprender]
 /* Tu pantalla a las tres de la mañana, un tutorial lleva a otro · escena: escena_15 */
 Tres de la mañana, el ukelele en la falda y el séptimo tutorial corriendo. Sabes más de compresores que hace dos horas y no has tocado una nota.
 
 /* opciones: [[tutorial_nocturno/aplicar]] [[tutorial_nocturno/dormir]] [[tutorial_nocturno/copiar]] [[tutorial_nocturno/seguir]] · [[Situaciones]] */
 
-:: tutorial_nocturno/aplicar [opcion]
+:: tutorial_nocturno/aplicar [opcion etapas etapa-maquetas tipo-aprender]
 Cierras todo y aplicas uno solo en un tema tuyo
 /* 65% de éxito, 4 h, oficio: produccion */
 Aprendes más en la media hora de probarlo que en las dos de mirar.
 
 /* [[tutorial_nocturno]] */
 
-:: tutorial_nocturno/dormir [opcion]
+:: tutorial_nocturno/dormir [opcion etapas etapa-maquetas tipo-aprender]
 Te vas a dormir; mañana sigues
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[tutorial_nocturno]] */
 
-:: tutorial_nocturno/copiar [opcion]
+:: tutorial_nocturno/copiar [opcion etapas etapa-maquetas tipo-aprender]
 Copias un tema que te gusta de principio a fin, para entenderlo
 /* 55% de éxito, 10 h, oficio: teoria */
 Al terminar la copia entiendes por qué funciona. No se la muestras a nadie.
 
 /* [[tutorial_nocturno]] */
 
-:: tutorial_nocturno/seguir [opcion]
+:: tutorial_nocturno/seguir [opcion etapas etapa-maquetas tipo-aprender]
 Sigues hasta que amanece
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[tutorial_nocturno]] */
 
-:: nombre_artistico [situacion etapas]
+:: nombre_artistico [situacion etapas etapa-maquetas tipo-convocatorias]
 /* La plataforma, pide un nombre de artista y una foto antes de subir · escena: escena_23 */
 El formulario de la plataforma abierto: para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí.
 
 /* opciones: [[nombre_artistico/propio]] [[nombre_artistico/alias]] [[nombre_artistico/portada]] [[nombre_artistico/postergar]] · [[Situaciones]] */
 
-:: nombre_artistico/propio [opcion]
+:: nombre_artistico/propio [opcion etapas etapa-maquetas tipo-convocatorias]
 Usas tu nombre y una foto tuya
 /* 80% de éxito, 1 h, oficio: difusion */
 Es tu nombre el que aparece. Da más miedo y más orgullo.
 
 /* [[nombre_artistico]] */
 
-:: nombre_artistico/alias [opcion]
+:: nombre_artistico/alias [opcion etapas etapa-maquetas tipo-convocatorias]
 Inventas un alias y haces la portada tú
 /* 70% de éxito, 4 h, oficio: difusion */
 Un nombre que nadie va a saber pronunciar. Te gusta igual.
 
 /* [[nombre_artistico]] */
 
-:: nombre_artistico/portada [opcion]
+:: nombre_artistico/portada [opcion etapas etapa-maquetas tipo-convocatorias]
 Le pides a alguien que dibuje la portada
 /* 65% de éxito, 1 h, $20.000, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[nombre_artistico]] */
 
-:: nombre_artistico/postergar [opcion]
+:: nombre_artistico/postergar [opcion etapas etapa-maquetas tipo-convocatorias]
 Cierras el formulario; otro día
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[nombre_artistico]] */
 
-:: telonear_banda_nacional [situacion etapas]
+:: telonear_banda_nacional [situacion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 /* La productora del show, trae a una banda conocida del país a la región · escena: escena_58 */
 Un escenario grande, la banda principal al costado y el público aún en la barra. Una banda del país viene a la región y buscan telonero local. Tu nombre podría estar.
 
 /* opciones: [[telonear_banda_nacional/postular]] [[telonear_banda_nacional/adentro]] [[telonear_banda_nacional/publico]] [[telonear_banda_nacional/no]] · [[Situaciones]] */
 
-:: telonear_banda_nacional/postular [opcion]
+:: telonear_banda_nacional/postular [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Postulas con tu mejor set grabado
 /* 45% de éxito, 10 h, oficio: directo */
 Treinta minutos frente a gente que vino a ver a otros. Algunos se quedan escuchando.
 
 /* [[telonear_banda_nacional]] */
 
-:: telonear_banda_nacional/adentro [opcion]
+:: telonear_banda_nacional/adentro [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Te ofreces para trabajar en el show y ver desde adentro
 /* 80% de éxito, 8 h, sin oficio */
 Cargas cajas, miras la prueba de sonido, aprendes cómo se arma una fecha grande.
 
 /* [[telonear_banda_nacional]] */
 
-:: telonear_banda_nacional/publico [opcion]
+:: telonear_banda_nacional/publico [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Vas de público y saludas a la banda después
 /* 70% de éxito, 3 h, $15.000, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[telonear_banda_nacional]] */
 
-:: telonear_banda_nacional/no [opcion]
+:: telonear_banda_nacional/no [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 No postulas; no te sientes listo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[telonear_banda_nacional]] */
 
-:: matrimonio_dj [situacion etapas]
+:: matrimonio_dj [situacion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 /* Una pareja que se casa, buscan quien ponga música en la fiesta · escena: escena_38 */
 Celebrando después de un toque, te presentan a una pareja que se casa en dos meses: quieren música para la fiesta, cinco horas, lo que pida la gente. No es tu música; es plata.
 
 /* opciones: [[matrimonio_dj/aceptar]] [[matrimonio_dj/colar]] [[matrimonio_dj/recomendar]] [[matrimonio_dj/no]] · [[Situaciones]] */
 
-:: matrimonio_dj/aceptar [opcion]
+:: matrimonio_dj/aceptar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Aceptas y preparas cinco horas de lo que pidan
 /* 75% de éxito, 10 h, oficio: difusion */
 A las dos de la mañana pide la cumbia la abuela. La pones. Es un oficio también.
 
 /* [[matrimonio_dj]] */
 
-:: matrimonio_dj/colar [opcion]
+:: matrimonio_dj/colar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Aceptas y cuelas tus temas entre medio
 /* 50% de éxito, 10 h, oficio: directo */
 Si funciona, alguien pregunta de quién era. Si no, la pista se vacía y lo sabes.
 
 /* [[matrimonio_dj]] */
 
-:: matrimonio_dj/recomendar [opcion]
+:: matrimonio_dj/recomendar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Recomiendas a otro DJ y te quedas con el contacto
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[matrimonio_dj]] */
 
-:: matrimonio_dj/no [opcion]
+:: matrimonio_dj/no [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 No pones música de otros
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[matrimonio_dj]] */
 
-:: sala_ensayo_colectivo [situacion etapas]
+:: sala_ensayo_colectivo [situacion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 /* Colectivo Sala Común, una sala de ensayo compartida entre varios proyectos · escena: escena_36 */
 Una sala de ensayo en Punta Arenas que el colectivo Sala Común paga entre varios proyectos, con horario y reglas. Te ofrecen un cupo.
 
 /* opciones: [[sala_ensayo_colectivo/entrar]] [[sala_ensayo_colectivo/abiertos]] [[sala_ensayo_colectivo/canje]] [[sala_ensayo_colectivo/no]] · [[Situaciones]] */
 
-:: sala_ensayo_colectivo/entrar [opcion]
+:: sala_ensayo_colectivo/entrar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Entras y pagas tu parte
 /* 80% de éxito, 6 h, $90.000, oficio: directo */
 Un lugar donde sonar fuerte. Y gente al lado que escucha lo que haces.
 
 /* [[sala_ensayo_colectivo]] */
 
-:: sala_ensayo_colectivo/abiertos [opcion]
+:: sala_ensayo_colectivo/abiertos [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Vas solo a los ensayos abiertos de los viernes
 /* 65% de éxito, 6 h, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[sala_ensayo_colectivo]] */
 
-:: sala_ensayo_colectivo/canje [opcion]
+:: sala_ensayo_colectivo/canje [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Ofreces clases de producción a cambio del cupo
 /* 55% de éxito, 8 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[sala_ensayo_colectivo]] */
 
-:: sala_ensayo_colectivo/no [opcion]
+:: sala_ensayo_colectivo/no [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Prefieres tu pieza
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[sala_ensayo_colectivo]] */
 
-:: video_que_se_comparte [situacion etapas]
+:: video_que_se_comparte [situacion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 /* Una cuenta que no conoces, usó tu tema de fondo en un video que se comparte · escena: escena_37 */
 El celular no para de vibrar mientras tocas. Un video de un desconocido con un tema tuyo de fondo se está compartiendo: más vistas que todo lo que subiste junto.
 
 /* opciones: [[video_que_se_comparte/empujar]] [[video_que_se_comparte/publicar]] [[video_que_se_comparte/credito]] [[video_que_se_comparte/mirar]] · [[Situaciones]] */
 
-:: video_que_se_comparte/empujar [opcion]
+:: video_que_se_comparte/empujar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Subes contenido toda la semana para aprovechar el envión
 /* 60% de éxito, 8 h, oficio: difusion */
 Una semana de publicar todos los días. Agotador, y se nota en los números.
 
 /* [[video_que_se_comparte]] */
 
-:: video_que_se_comparte/publicar [opcion]
+:: video_que_se_comparte/publicar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Publicas el tema completo esa misma semana
 /* 65% de éxito, 6 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[video_que_se_comparte]] */
 
-:: video_que_se_comparte/credito [opcion]
+:: video_que_se_comparte/credito [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Le escribes a la cuenta para que te nombre
 /* 55% de éxito, 1 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[video_que_se_comparte]] */
 
-:: video_que_se_comparte/mirar [opcion]
+:: video_que_se_comparte/mirar [opcion etapas etapa-escena-local etapa-circuito tipo-relaciones]
 Lo miras pasar
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[video_que_se_comparte]] */
 
-:: fonda_fiestas_patrias [situacion etapas]
+:: fonda_fiestas_patrias [situacion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 /* La fonda del barrio, busca música en vivo para septiembre · escena: escena_67 */
 Septiembre bajo el toldo de la fonda: olor a parrilla y una sola persona bailando. Quieren música en vivo para el dieciocho. Nadie espera tus temas; esperan bailar.
 
 /* opciones: [[fonda_fiestas_patrias/tuyo]] [[fonda_fiestas_patrias/repertorio]] [[fonda_fiestas_patrias/grabada]] [[fonda_fiestas_patrias/no]] · [[Situaciones]] */
 
-:: fonda_fiestas_patrias/tuyo [opcion]
+:: fonda_fiestas_patrias/tuyo [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Tocas lo tuyo y que bailen como puedan
 /* 50% de éxito, 10 h, oficio: directo */
 Cueca no es. Pero a la tercera canción hay gente moviéndose.
 
 /* [[fonda_fiestas_patrias]] */
 
-:: fonda_fiestas_patrias/repertorio [opcion]
+:: fonda_fiestas_patrias/repertorio [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Armas un repertorio de lo que sabe todo el mundo
 /* 70% de éxito, 12 h, oficio: directo */
 Cumbias, cuecas y un par de clásicos. Te pagan y te piden para el próximo año.
 
 /* [[fonda_fiestas_patrias]] */
 
-:: fonda_fiestas_patrias/grabada [opcion]
+:: fonda_fiestas_patrias/grabada [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Pones música grabada y te llevas algo
 /* 80% de éxito, 5 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[fonda_fiestas_patrias]] */
 
-:: fonda_fiestas_patrias/no [opcion]
+:: fonda_fiestas_patrias/no [opcion etapas etapa-escena-local etapa-circuito tipo-en-vivo]
 Pasas; el dieciocho es para descansar
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[fonda_fiestas_patrias]] */
 
-:: musico_mayor [situacion etapas]
+:: musico_mayor [situacion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 /* Julián, músico de toda la vida de la ciudad · escena: escena_49 */
 La casa de Julián, llena de cassettes y recortes. Te pasa una caja de cintas y te invita a escuchar tu disco completo con él, de corrido, «y te digo la verdad».
 
 /* opciones: [[musico_mayor/escuchar]] [[musico_mayor/discutir]] [[musico_mayor/tocar]] [[musico_mayor/no]] · [[Situaciones]] */
 
-:: musico_mayor/escuchar [opcion]
+:: musico_mayor/escuchar [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Escuchas todo sin defenderte
 /* 70% de éxito, 3 h, sin oficio */
 Te dice dos cosas duras y una que no olvidas: "Esto es tuyo. Lo demás se aprende."
 
 /* [[musico_mayor]] */
 
-:: musico_mayor/discutir [opcion]
+:: musico_mayor/discutir [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Le discutes punto por punto
 /* 40% de éxito, 3 h, oficio: letras */
 (sin consecuencia escrita todavía)
 
 /* [[musico_mayor]] */
 
-:: musico_mayor/tocar [opcion]
+:: musico_mayor/tocar [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Le propones tocar algo juntos
 /* 45% de éxito, 8 h, oficio: directo */
 Su guitarra sobre tu base. Te pregunta si puede grabarlo para él.
 
 /* [[musico_mayor]] */
 
-:: musico_mayor/no [opcion]
+:: musico_mayor/no [opcion etapas etapa-escena-local etapa-circuito tipo-sampledelia]
 Le dices que otro día
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[musico_mayor]] */
 
-:: vinilo_corto [situacion etapas]
+:: vinilo_corto [situacion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Una planta de prensado, ofrece tiradas cortas de vinilo · escena: escena_48 */
 La aguja sobre un disco ajeno y el correo de la mañana en la cabeza: una planta ofrece cien vinilos de siete pulgadas con dos temas tuyos. Plata que no vuelve entera, y un objeto que existe.
 
 /* opciones: [[vinilo_corto/prensar]] [[vinilo_corto/casete]] [[vinilo_corto/preventa]] [[vinilo_corto/no]] · [[Situaciones]] */
 
-:: vinilo_corto/prensar [opcion]
+:: vinilo_corto/prensar [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Prensas cien copias y las vendes en tus fechas
 /* 55% de éxito, 10 h, $450.000, oficio: difusion */
 La caja llega un martes. Abres una y la pones. Nadie te lo puede quitar.
 
 /* [[vinilo_corto]] */
 
-:: vinilo_corto/casete [opcion]
+:: vinilo_corto/casete [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Haces casetes a mano, treinta, y los regalas a quien importa
 /* 75% de éxito, 8 h, $40.000, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[vinilo_corto]] */
 
-:: vinilo_corto/preventa [opcion]
+:: vinilo_corto/preventa [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Abres una preventa y prensas solo si se junta la plata
 /* 50% de éxito, 12 h, oficio: difusion */
 Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo.
 
 /* [[vinilo_corto]] */
 
-:: vinilo_corto/no [opcion]
+:: vinilo_corto/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Lo digital basta por ahora
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[vinilo_corto]] */
 
-:: festival_nacional [situacion etapas]
+:: festival_nacional [situacion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 /* La convocatoria de un festival grande del país, abre postulaciones para artistas emergentes · escena: escena_23 */
 El formulario abierto y el reloj encima. Un festival grande del país abrió cupos para emergentes de regiones: piden material en vivo, una ficha y una razón.
 
 /* opciones: [[festival_nacional/postular]] [[festival_nacional/duo]] [[festival_nacional/publico]] [[festival_nacional/no]] · [[Situaciones]] */
 
-:: festival_nacional/postular [opcion]
+:: festival_nacional/postular [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Postulas con tu mejor set grabado en vivo
 /* 40% de éxito, 16 h, $60.000, oficio: directo */
 Un escenario chico de un festival grande, a las cuatro de la tarde. Hay cien personas y dos te buscan después.
 
 /* [[festival_nacional]] */
 
-:: festival_nacional/duo [opcion]
+:: festival_nacional/duo [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Postulas con alguien de tu red, como dúo
 /* 50% de éxito, 16 h, $60.000, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[festival_nacional]] */
 
-:: festival_nacional/publico [opcion]
+:: festival_nacional/publico [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Vas de público, con tus tarjetas y tus discos
 /* 75% de éxito, 6 h, $120.000, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[festival_nacional]] */
 
-:: festival_nacional/no [opcion]
+:: festival_nacional/no [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Este año no
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[festival_nacional]] */
 
-:: remix_para_otro [situacion etapas]
+:: remix_para_otro [situacion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 /* El equipo de un artista de Santiago, busca remixes para su próximo single · escena: escena_07 */
 Trasnochando con las pistas de otro en la pantalla: el equipo de un artista de Santiago te pidió un remix de su próximo single. Pagan poco; la escucha es mucha.
 
 /* opciones: [[remix_para_otro/pagado]] [[remix_para_otro/credito]] [[remix_para_otro/colaborar]] [[remix_para_otro/no]] · [[Situaciones]] */
 
-:: remix_para_otro/pagado [opcion]
+:: remix_para_otro/pagado [opcion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 Lo haces y cobras lo que corresponde
 /* 60% de éxito, 12 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[remix_para_otro]] */
 
-:: remix_para_otro/credito [opcion]
+:: remix_para_otro/credito [opcion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 Lo haces por el crédito y la escucha
 /* 70% de éxito, 12 h, oficio: produccion */
 Tu nombre después del suyo en todas las plataformas. Entra gente que no sabía que existías.
 
 /* [[remix_para_otro]] */
 
-:: remix_para_otro/colaborar [opcion]
+:: remix_para_otro/colaborar [opcion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 Propones un tema juntos en vez de un remix
 /* 40% de éxito, 4 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[remix_para_otro]] */
 
-:: remix_para_otro/no [opcion]
+:: remix_para_otro/no [opcion etapas etapa-circuito etapa-media-jornada tipo-practicar]
 No remezclas música que no te gusta
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[remix_para_otro]] */
 
-:: nicolas_manager [situacion etapas]
+:: nicolas_manager [situacion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 /* Jaime, amigo de Porvenir · escena: escena_34 */
 Un audífono cada uno en la cocina de Jaime. Cuando termina el tema te lo dice en serio: «Yo te manejo las fechas y los correos. Me pagas cuando entre plata.»
 
 /* opciones: [[nicolas_manager/aceptar]] [[nicolas_manager/prueba]] [[nicolas_manager/porcentaje]] [[nicolas_manager/no]] · [[Situaciones]] */
 
-:: nicolas_manager/aceptar [opcion]
+:: nicolas_manager/aceptar [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Aceptas y le das acceso a todo
 /* 55% de éxito, 4 h, sin oficio */
 Un amigo que te cobra o un socio que te quiere: depende del mes.
 
 /* [[nicolas_manager]] */
 
-:: nicolas_manager/prueba [opcion]
+:: nicolas_manager/prueba [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Tres meses de prueba, solo las fechas
 /* 65% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[nicolas_manager]] */
 
-:: nicolas_manager/porcentaje [opcion]
+:: nicolas_manager/porcentaje [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Le propones un porcentaje por escrito
 /* 50% de éxito, 3 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[nicolas_manager]] */
 
-:: nicolas_manager/no [opcion]
+:: nicolas_manager/no [opcion etapas etapa-circuito etapa-media-jornada tipo-relaciones]
 Le dices que prefieres seguir siendo amigos
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[nicolas_manager]] */
 
-:: prensa_nacional [situacion etapas]
+:: prensa_nacional [situacion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 /* Un medio nacional, te pide una entrevista por correo · escena: escena_24 */
 Entra un correo distinto: un medio nacional manda ocho preguntas para una nota sobre música de regiones. «Para el viernes.» La primera vez que preguntan desde fuera del sur.
 
 /* opciones: [[prensa_nacional/cuidado]] [[prensa_nacional/video]] [[prensa_nacional/rapido]] [[prensa_nacional/no]] · [[Situaciones]] */
 
-:: prensa_nacional/cuidado [opcion]
+:: prensa_nacional/cuidado [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Respondes con cuidado, releyendo cada respuesta
 /* 70% de éxito, 5 h, oficio: letras */
 (sin consecuencia escrita todavía)
 
 /* [[prensa_nacional]] */
 
-:: prensa_nacional/video [opcion]
+:: prensa_nacional/video [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Pides una videollamada en vez del correo
 /* 55% de éxito, 2 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[prensa_nacional]] */
 
-:: prensa_nacional/rapido [opcion]
+:: prensa_nacional/rapido [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Respondes rápido, lo primero que sale
 /* 60% de éxito, 1 h, oficio: letras */
 (sin consecuencia escrita todavía)
 
 /* [[prensa_nacional]] */
 
-:: prensa_nacional/no [opcion]
+:: prensa_nacional/no [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 No alcanzas para el viernes
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[prensa_nacional]] */
 
-:: lanzamiento_en_vivo [situacion etapas]
+:: lanzamiento_en_vivo [situacion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 /* Tu disco terminado, pide una fecha de lanzamiento · escena: escena_76 */
 El disco está terminado y falta lanzarlo. Una fecha en vivo en la costanera cuesta plata y semanas; subirlo un jueves sin más, nada.
 
 /* opciones: [[lanzamiento_en_vivo/show]] [[lanzamiento_en_vivo/chico]] [[lanzamiento_en_vivo/digital]] [[lanzamiento_en_vivo/postergar]] · [[Situaciones]] */
 
-:: lanzamiento_en_vivo/show [opcion]
+:: lanzamiento_en_vivo/show [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 Produces el lanzamiento en vivo tú mismo
 /* 50% de éxito, 24 h, $150.000, oficio: directo */
 Sala llena a medias, sonido justo, y la gente cantando una que no sabías que conocían.
 
 /* [[lanzamiento_en_vivo]] */
 
-:: lanzamiento_en_vivo/chico [opcion]
+:: lanzamiento_en_vivo/chico [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 Un lanzamiento chico, en la sala de ensayo, para cincuenta
 /* 65% de éxito, 12 h, $40.000, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[lanzamiento_en_vivo]] */
 
-:: lanzamiento_en_vivo/digital [opcion]
+:: lanzamiento_en_vivo/digital [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 Solo digital, con un video de un tema
 /* 70% de éxito, 10 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[lanzamiento_en_vivo]] */
 
-:: lanzamiento_en_vivo/postergar [opcion]
+:: lanzamiento_en_vivo/postergar [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
 Postergas el lanzamiento un trimestre más
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[lanzamiento_en_vivo]] */
 
-:: distribuidora_digital [situacion etapas]
+:: distribuidora_digital [situacion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Tu distribuidora digital, sube la tarifa y baja lo que paga · escena: escena_50 */
 Tu distribuidora digital cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.
 
 /* opciones: [[distribuidora_digital/migrar]] [[distribuidora_digital/quedarte]] [[distribuidora_digital/anticipo]] [[distribuidora_digital/propia]] · [[Situaciones]] */
 
-:: distribuidora_digital/migrar [opcion]
+:: distribuidora_digital/migrar [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Migras todo el catálogo a una que paga mejor
 /* 75% de éxito, 8 h, oficio: difusion */
 Una semana de planillas y códigos. Desde ahí cada mes entra un poco más.
 
 /* [[distribuidora_digital]] */
 
-:: distribuidora_digital/quedarte [opcion]
+:: distribuidora_digital/quedarte [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Te quedas; no vale la pena el lío
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[distribuidora_digital]] */
 
-:: distribuidora_digital/anticipo [opcion]
+:: distribuidora_digital/anticipo [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Firmas con un agregador que da anticipo
 /* 55% de éxito, 4 h, oficio: difusion */
 Plata ahora, menos por tres años. Lo sabías al firmar.
 
 /* [[distribuidora_digital]] */
 
-:: distribuidora_digital/propia [opcion]
+:: distribuidora_digital/propia [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Vendes directo desde tu página y dejas solo lo mínimo en plataformas
 /* 45% de éxito, 12 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[distribuidora_digital]] */
 
-:: intercambio_fechas [situacion etapas]
+:: intercambio_fechas [situacion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 /* Un colectivo de otra región, propone un intercambio de fechas · escena: escena_45 */
 En el ferry, con el viento en contra, lees la propuesta de un colectivo de otra región: tres fechas allá por tres fechas acá. Cada uno pone cama y comida.
 
 /* opciones: [[intercambio_fechas/ir]] [[intercambio_fechas/recibir]] [[intercambio_fechas/una]] [[intercambio_fechas/no]] · [[Situaciones]] */
 
-:: intercambio_fechas/ir [opcion]
+:: intercambio_fechas/ir [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Vas las tres fechas
 /* 55% de éxito, 24 h, $120.000, oficio: directo */
 Tres ciudades en cinco días, durmiendo en sillones. Vuelves cansado y con tres lugares donde volver.
 
 /* [[intercambio_fechas]] */
 
-:: intercambio_fechas/recibir [opcion]
+:: intercambio_fechas/recibir [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Los recibes acá primero y ves cómo resulta
 /* 75% de éxito, 10 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[intercambio_fechas]] */
 
-:: intercambio_fechas/una [opcion]
+:: intercambio_fechas/una [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 Vas a una sola fecha, la más grande
 /* 65% de éxito, 10 h, $60.000, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[intercambio_fechas]] */
 
-:: intercambio_fechas/no [opcion]
+:: intercambio_fechas/no [opcion etapas etapa-circuito etapa-media-jornada tipo-sampledelia]
 No puedes salir de la región ahora
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[intercambio_fechas]] */
 
-:: manos_cansadas [situacion etapas]
+:: manos_cansadas [situacion etapas etapa-circuito etapa-media-jornada tipo-salud]
 /* Tus manos, después de un mes de fechas · escena: escena_42 */
 Tres de la mañana, rezongando porque la muñeca derecha duele al tocar. Fue un mes de fechas y mezclas. No es grave todavía; ya te pasó antes.
 
 /* opciones: [[manos_cansadas/parar]] [[manos_cansadas/kine]] [[manos_cansadas/tecnica]] [[manos_cansadas/seguir]] · [[Situaciones]] */
 
-:: manos_cansadas/parar [opcion]
+:: manos_cansadas/parar [opcion etapas etapa-circuito etapa-media-jornada tipo-salud]
 Paras dos semanas de verdad
 /* 70% de éxito, sin oficio */
 Dos semanas sin tocar. Escuchas más. Vuelves con menos dolor y más ideas.
 
 /* [[manos_cansadas]] */
 
-:: manos_cansadas/kine [opcion]
+:: manos_cansadas/kine [opcion etapas etapa-circuito etapa-media-jornada tipo-salud]
 Vas al kinesiólogo y haces los ejercicios
 /* 75% de éxito, 4 h, $60.000, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[manos_cansadas]] */
 
-:: manos_cansadas/tecnica [opcion]
+:: manos_cansadas/tecnica [opcion etapas etapa-circuito etapa-media-jornada tipo-salud]
 Cambias la técnica: postura, altura del teclado, pausas
 /* 55% de éxito, 8 h, oficio: teclado */
 Bajas el teclado cinco centímetros. Aprendes a soltar el hombro.
 
 /* [[manos_cansadas]] */
 
-:: manos_cansadas/seguir [opcion]
+:: manos_cansadas/seguir [opcion etapas etapa-circuito etapa-media-jornada tipo-salud]
 Sigues; hay fechas comprometidas
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[manos_cansadas]] */
 
-:: sello_mediano [situacion etapas]
+:: sello_mediano [situacion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 /* Un sello mediano de Santiago, ofrece un contrato por tres discos · escena: escena_28 */
 Un afiche con tu nombre, chueco en un poste. Ese mismo día llega el correo de un sello mediano de Santiago: tres discos, ellos ponen la plata y la prensa y se quedan con una parte de todo.
 
 /* opciones: [[sello_mediano/firmar]] [[sello_mediano/distribucion]] [[sello_mediano/independiente]] [[sello_mediano/consejo]] · [[Situaciones]] */
 
-:: sello_mediano/firmar [opcion]
+:: sello_mediano/firmar [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Firmas los tres discos
 /* 55% de éxito, 8 h, oficio: difusion */
 Por primera vez alguien más pone la plata. También opina.
 
 /* [[sello_mediano]] */
 
-:: sello_mediano/distribucion [opcion]
+:: sello_mediano/distribucion [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Negocias solo un disco y solo distribución
 /* 45% de éxito, 8 h, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[sello_mediano]] */
 
-:: sello_mediano/independiente [opcion]
+:: sello_mediano/independiente [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Rechazas y sigues independiente
 /* 85% de éxito, 1 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[sello_mediano]] */
 
-:: sello_mediano/consejo [opcion]
+:: sello_mediano/consejo [opcion etapas etapa-circuito etapa-media-jornada tipo-convocatorias]
 Pides consejo a alguien que ya firmó
 /* 80% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[sello_mediano]] */
 
-:: noche_de_discos [situacion momentos]
+:: noche_de_discos [situacion momentos toda-etapa tipo-sampledelia]
 /* Tu tocadiscos, una noche sin nada que entregar · escena: escena_48 */
 Noche libre. La aguja baja sobre el disco y te quedas con los ojos cerrados, sin hacer nada más. Hoy toca escuchar: ¿qué pones?
 
 /* opciones: [[noche_de_discos/techno]] [[noche_de_discos/jazz]] [[noche_de_discos/raiz]] [[noche_de_discos/dormir]] · [[Situaciones]] */
 
-:: noche_de_discos/techno [opcion]
+:: noche_de_discos/techno [opcion momentos toda-etapa tipo-sampledelia]
 Un disco de techno entero, de corrido, siguiendo la batería
 /* 75% de éxito, 3 h, sin oficio */
 Al tercer tema entiendes cómo entra y sale cada capa. Te duermes con el patrón en la cabeza.
 
 /* [[noche_de_discos]] */
 
-:: noche_de_discos/jazz [opcion]
+:: noche_de_discos/jazz [opcion momentos toda-etapa tipo-sampledelia]
 Un disco de jazz, para entender algo que no es lo tuyo
 /* 60% de éxito, 3 h, oficio: teoria */
 Las armonías te pierden y te vuelven a encontrar. Anotas dos acordes que no sabías que existían.
 
 /* [[noche_de_discos]] */
 
-:: noche_de_discos/raiz [opcion]
+:: noche_de_discos/raiz [opcion momentos toda-etapa tipo-sampledelia]
 Un disco de música chilena de raíz que tenía tu familia
 /* 70% de éxito, 2 h, sin oficio */
 Te acuerdas de la casa donde sonaba. Hay un ritmo de guitarra que querrías samplear.
 
 /* [[noche_de_discos]] */
 
-:: noche_de_discos/dormir [opcion]
+:: noche_de_discos/dormir [opcion momentos toda-etapa tipo-sampledelia]
 Te quedas dormido a la mitad del lado A
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[noche_de_discos]] */
 
-:: audifonos_en_la_micro [situacion momentos]
+:: audifonos_en_la_micro [situacion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 /* El viaje en la micro, cuarenta minutos con la lluvia en la ventana · escena: escena_18 */
 Cuarenta minutos de micro con la lluvia en la ventana. Los audífonos puestos y una pregunta chica: ¿qué escuchas en este rato que es tuyo?
 
 /* opciones: [[audifonos_en_la_micro/disco_nuevo]] [[audifonos_en_la_micro/tus_maquetas]] [[audifonos_en_la_micro/hip_hop]] [[audifonos_en_la_micro/mirar]] · [[Situaciones]] */
 
-:: audifonos_en_la_micro/disco_nuevo [opcion]
+:: audifonos_en_la_micro/disco_nuevo [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Un disco de synth pop que no conocías, con atención, sin saltar temas
 /* 70% de éxito, 3 h, sin oficio */
 Un arreglo de teclado te da una idea que anotas en el celular antes de bajarte.
 
 /* [[audifonos_en_la_micro]] */
 
-:: audifonos_en_la_micro/tus_maquetas [opcion]
+:: audifonos_en_la_micro/tus_maquetas [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Tus propias maquetas, como si fueran de otro
 /* 55% de éxito, 3 h, oficio: mezcla */
 En la micro suenan distinto: el bajo se pierde y la voz pide aire. Lo anotas para la próxima mezcla.
 
 /* [[audifonos_en_la_micro]] */
 
-:: audifonos_en_la_micro/hip_hop [opcion]
+:: audifonos_en_la_micro/hip_hop [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Un disco de hip hop viejo, buscando los samples
 /* 65% de éxito, 3 h, oficio: teoria */
 Reconoces dos samples y entiendes cómo los cortaron. El resto, lo buscas en casa.
 
 /* [[audifonos_en_la_micro]] */
 
-:: audifonos_en_la_micro/mirar [opcion]
+:: audifonos_en_la_micro/mirar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Nada: miras la lluvia
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[audifonos_en_la_micro]] */
 
-:: radio_de_medianoche [situacion momentos]
+:: radio_de_medianoche [situacion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-sampledelia]
 /* La radio vieja, un programa de medianoche · escena: escena_51 */
 La radio vieja de la cocina agarra un programa de medianoche que no sabías que existía: ponen música rara, sin hablar casi. Tienes el grabador a mano.
 
 /* opciones: [[radio_de_medianoche/escuchar]] [[radio_de_medianoche/grabar]] [[radio_de_medianoche/cumbia]] [[radio_de_medianoche/apagar]] · [[Situaciones]] */
 
-:: radio_de_medianoche/escuchar [opcion]
+:: radio_de_medianoche/escuchar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-sampledelia]
 Lo escuchas completo, anotando lo que te gusta
 /* 70% de éxito, 2 h, sin oficio */
 Tres nombres nuevos en la libreta. Al día siguiente los buscas y uno te cambia la semana.
 
 /* [[radio_de_medianoche]] */
 
-:: radio_de_medianoche/grabar [opcion]
+:: radio_de_medianoche/grabar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-sampledelia]
 Grabas un pedazo de la transmisión, con la estática y todo
 /* 60% de éxito, 2 h, oficio: produccion */
 La estática queda preciosa. Un trozo de la voz del locutor termina en una intro tuya.
 
 /* [[radio_de_medianoche]] */
 
-:: radio_de_medianoche/cumbia [opcion]
+:: radio_de_medianoche/cumbia [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-sampledelia]
 Cambias el dial: hay un programa de cumbia y te quedas ahí
 /* 75% de éxito, 2 h, sin oficio */
 El güiro te hace mover el pie. Piensas que un patrón así le vendría bien a un beat tuyo.
 
 /* [[radio_de_medianoche]] */
 
-:: radio_de_medianoche/apagar [opcion]
+:: radio_de_medianoche/apagar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-sampledelia]
 Apagas la radio y te vas a dormir
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[radio_de_medianoche]] */
 
-:: concierto_de_publico [situacion momentos]
+:: concierto_de_publico [situacion momentos toda-etapa tipo-en-vivo]
 /* Un club de la ciudad, trae a alguien de afuera a tocar electrónica · escena: escena_77 */
 El club trae a alguien de afuera. Tú podrías ir de público, nada más que a escuchar y mirar cómo arma el set. La entrada cuesta y es de noche.
 
 /* opciones: [[concierto_de_publico/ir]] [[concierto_de_publico/hablar]] [[concierto_de_publico/con_alguien]] [[concierto_de_publico/casa]] · [[Situaciones]] */
 
-:: concierto_de_publico/ir [opcion]
+:: concierto_de_publico/ir [opcion momentos toda-etapa tipo-en-vivo]
 Vas, te paras cerca de la mesa y miras cómo trabaja
 /* 75% de éxito, 5 h, $12.000, sin oficio */
 Ves cuándo sube y cuándo baja la energía. Vuelves con ganas de rehacer tu set.
 
 /* [[concierto_de_publico]] */
 
-:: concierto_de_publico/hablar [opcion]
+:: concierto_de_publico/hablar [opcion momentos toda-etapa tipo-en-vivo]
 Vas y, al final, te acercas a conversar con quien tocó
 /* 45% de éxito, 5 h, $12.000, oficio: difusion */
 Hablan diez minutos de equipos. Te deja un contacto y una frase: «Manda lo que tengas».
 
 /* [[concierto_de_publico]] */
 
-:: concierto_de_publico/con_alguien [opcion]
+:: concierto_de_publico/con_alguien [opcion momentos toda-etapa tipo-en-vivo]
 Invitas a alguien cercano y van juntos
 /* 70% de éxito, 5 h, $24.000, sin oficio */
 No hablan de música casi nada. Igual fue una buena noche.
 
 /* [[concierto_de_publico]] */
 
-:: concierto_de_publico/casa [opcion]
+:: concierto_de_publico/casa [opcion momentos toda-etapa tipo-en-vivo]
 Te quedas produciendo; ya habrá otra
 /* 60% de éxito, 5 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[concierto_de_publico]] */
 
-:: festival_de_publico [situacion momentos]
+:: festival_de_publico [situacion momentos etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 /* Un festival de electrónica, de noche, al aire libre, en otra región · escena: escena_78 */
 Un festival de electrónica al aire libre, de noche, en otra región. Pasaje, entrada y dos días sin tocar nada tuyo. Pero son los artistas que escuchas en la pieza.
 
 /* opciones: [[festival_de_publico/ir]] [[festival_de_publico/contactos]] [[festival_de_publico/ambient]] [[festival_de_publico/no]] · [[Situaciones]] */
 
-:: festival_de_publico/ir [opcion]
+:: festival_de_publico/ir [opcion momentos etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Vas, con los audífonos guardados, a escuchar en grande
 /* 75% de éxito, 20 h, $120.000, sin oficio */
 El sistema de sonido te enseña algo que ningún audífono: dónde vive el bajo. Vuelves cansado y despierto.
 
 /* [[festival_de_publico]] */
 
-:: festival_de_publico/contactos [opcion]
+:: festival_de_publico/contactos [opcion momentos etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Vas y buscas a la gente de los sellos y colectivos que andan ahí
 /* 40% de éxito, 20 h, $120.000, oficio: difusion */
 Repartes tu música en tres conversaciones. Una de ellas te vuelve a escribir.
 
 /* [[festival_de_publico]] */
 
-:: festival_de_publico/ambient [opcion]
+:: festival_de_publico/ambient [opcion momentos etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Vas solo al escenario chico, el de ambient, y te quedas ahí toda la noche
 /* 70% de éxito, 20 h, $120.000, sin oficio */
 Sin golpe, sin apuro. Entiendes que lo tuyo también puede ser lento.
 
 /* [[festival_de_publico]] */
 
-:: festival_de_publico/no [opcion]
+:: festival_de_publico/no [opcion momentos etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 No alcanza la plata; lo ves por internet
 /* 90% de éxito, 3 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[festival_de_publico]] */
 
-:: cassettes_de_julian [situacion momentos]
+:: cassettes_de_julian [situacion momentos etapa-maquetas etapa-escena-local tipo-sampledelia]
 /* Julián, músico de toda la vida de la ciudad · escena: escena_49 */
 Julián, que tocó en todas las bandas de la ciudad, te abre una caja de cassettes grabados en los noventa. «Llévate los que quieras, pero escúchalos enteros.»
 
 /* opciones: [[cassettes_de_julian/escuchar]] [[cassettes_de_julian/samplear]] [[cassettes_de_julian/digitalizar]] [[cassettes_de_julian/no]] · [[Situaciones]] */
 
-:: cassettes_de_julian/escuchar [opcion]
+:: cassettes_de_julian/escuchar [opcion momentos etapa-maquetas etapa-escena-local tipo-sampledelia]
 Te los llevas y los escuchas enteros, uno por noche
 /* 70% de éxito, 6 h, sin oficio */
 Bandas que nadie recuerda, grabadas en un living. Hay una guitarra que te persigue una semana.
 
 /* [[cassettes_de_julian]] */
 
-:: cassettes_de_julian/samplear [opcion]
+:: cassettes_de_julian/samplear [opcion momentos etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le pides permiso para samplear una cinta
 /* 50% de éxito, 6 h, oficio: produccion */
 Dice que sí, con una condición: que le mandes el resultado. La cinta suena a casa.
 
 /* [[cassettes_de_julian]] */
 
-:: cassettes_de_julian/digitalizar [opcion]
+:: cassettes_de_julian/digitalizar [opcion momentos etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le ofreces digitalizar la caja completa
 /* 55% de éxito, 12 h, oficio: mezcla */
 Dos fines de semana de cintas y ruido. Julián te presenta a medio pueblo por eso.
 
 /* [[cassettes_de_julian]] */
 
-:: cassettes_de_julian/no [opcion]
+:: cassettes_de_julian/no [opcion momentos etapa-maquetas etapa-escena-local tipo-sampledelia]
 Le dices que otro día, y no vuelves
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[cassettes_de_julian]] */
 
-:: lista_de_schair [situacion momentos]
+:: lista_de_schair [situacion momentos toda-etapa tipo-relaciones]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
 Schair te manda una lista de lo que está escuchando: trip hop, indie lento, cosas con voz. «Escúchala entera y después hablamos.» Un audífono para cada uno, aunque estén a dos mil kilómetros.
 
 /* opciones: [[lista_de_schair/entera]] [[lista_de_schair/indie]] [[lista_de_schair/tu_lista]] [[lista_de_schair/no_alcanzas]] · [[Situaciones]] */
 
-:: lista_de_schair/entera [opcion]
+:: lista_de_schair/entera [opcion momentos toda-etapa tipo-relaciones]
 La escuchas entera y le comentas tema por tema
 /* 70% de éxito, 4 h, sin oficio */
 La conversación dura más que la lista. Quedan en probar una canción lenta, con voz.
 
 /* [[lista_de_schair]] */
 
-:: lista_de_schair/indie [opcion]
+:: lista_de_schair/indie [opcion momentos toda-etapa tipo-relaciones]
 Te quedas pegado en los temas indie y le pides más
 /* 65% de éxito, 4 h, sin oficio */
 Te manda otra lista al día siguiente. Tu sonido se abre un poco.
 
 /* [[lista_de_schair]] */
 
-:: lista_de_schair/tu_lista [opcion]
+:: lista_de_schair/tu_lista [opcion momentos toda-etapa tipo-relaciones]
 Le mandas tu propia lista de vuelta, con tus maquetas al final
 /* 50% de éxito, 4 h, oficio: difusion */
 Te responde con un audio largo sobre tus maquetas. Dos cosas duras y una que te alegra la semana.
 
 /* [[lista_de_schair]] */
 
-:: lista_de_schair/no_alcanzas [opcion]
+:: lista_de_schair/no_alcanzas [opcion momentos toda-etapa tipo-relaciones]
 No alcanzas a escucharla; le dices que después
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[lista_de_schair]] */
 
-:: escuchar_en_la_tienda [situacion momentos]
+:: escuchar_en_la_tienda [situacion momentos toda-etapa tipo-sampledelia]
 /* La tienda de vinilos, una caja de discos usados recién llegada · escena: escena_43 */
 Llegó una caja de usados a la tienda de vinilos. Revisas con la cabeza ladeada, leyendo contratapas. El dueño te deja escuchar antes de comprar, si quieres.
 
 /* opciones: [[escuchar_en_la_tienda/escuchar]] [[escuchar_en_la_tienda/ciegas]] [[escuchar_en_la_tienda/conversar]] [[escuchar_en_la_tienda/mirar]] · [[Situaciones]] */
 
-:: escuchar_en_la_tienda/escuchar [opcion]
+:: escuchar_en_la_tienda/escuchar [opcion momentos toda-etapa tipo-sampledelia]
 Escuchas tres discos completos en la tienda antes de decidir
 /* 70% de éxito, 3 h, sin oficio */
 Uno de los tres te sorprende. Te lo llevas sabiendo lo que compras.
 
 /* [[escuchar_en_la_tienda]] */
 
-:: escuchar_en_la_tienda/ciegas [opcion]
+:: escuchar_en_la_tienda/ciegas [opcion momentos toda-etapa tipo-sampledelia]
 Compras uno a ciegas, por la portada
 /* 50% de éxito, 1 h, $8.000, sin oficio */
 La portada prometía más que el disco. Pero hay un corte de dos segundos que vale la compra.
 
 /* [[escuchar_en_la_tienda]] */
 
-:: escuchar_en_la_tienda/conversar [opcion]
+:: escuchar_en_la_tienda/conversar [opcion momentos toda-etapa tipo-sampledelia]
 Te quedas conversando con el dueño sobre lo que escucha
 /* 60% de éxito, 2 h, oficio: difusion */
 Te pone un disco de dub y te cuenta quién más compra lo mismo que tú. Te presenta por nombre.
 
 /* [[escuchar_en_la_tienda]] */
 
-:: escuchar_en_la_tienda/mirar [opcion]
+:: escuchar_en_la_tienda/mirar [opcion momentos toda-etapa tipo-sampledelia]
 Solo miras y te vas
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[escuchar_en_la_tienda]] */
 
-:: disco_de_pablo [situacion momentos]
+:: disco_de_pablo [situacion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 /* Pablo, colega del liceo que tocó en bandas · escena: escena_22 */
 Pablo te pasa el disco de la banda en que tocaba hace veinte años, grabado en un estudio chico. «Escúchalo entero y dime la verdad.» Lo pones con los ojos cerrados.
 
 /* opciones: [[disco_de_pablo/entero]] [[disco_de_pablo/verdad]] [[disco_de_pablo/remezcla]] [[disco_de_pablo/zafar]] · [[Situaciones]] */
 
-:: disco_de_pablo/entero [opcion]
+:: disco_de_pablo/entero [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Lo escuchas entero, con atención, y le cuentas lo que oíste
 /* 70% de éxito, 3 h, oficio: mezcla */
 Le hablas de la batería y de un coro que todavía funciona. Se le ilumina la cara.
 
 /* [[disco_de_pablo]] */
 
-:: disco_de_pablo/verdad [opcion]
+:: disco_de_pablo/verdad [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Le dices la verdad sin suavizar: la mezcla no ayuda
 /* 45% de éxito, 3 h, oficio: letras */
 Se queda callado un rato. Después te pregunta si lo podrías arreglar.
 
 /* [[disco_de_pablo]] */
 
-:: disco_de_pablo/remezcla [opcion]
+:: disco_de_pablo/remezcla [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Le propones remezclar un tema con tus equipos
 /* 50% de éxito, 10 h, oficio: produccion */
 Su guitarra de hace veinte años sobre tu base. Se lo manda a la banda entera.
 
 /* [[disco_de_pablo]] */
 
-:: disco_de_pablo/zafar [opcion]
+:: disco_de_pablo/zafar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-crear]
 Le dices que está bueno y cambias de tema
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[disco_de_pablo]] */
 
-:: tetera_que_canta [situacion momentos]
+:: tetera_que_canta [situacion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* La tetera, silba en la cocina a la hora del té · escena: escena_79 */
 La tetera silba en la cocina y te quedas escuchando: el tono sube, baja, vuelve. Tienes el grabador en el bolsillo. El té puede esperar.
 
 /* opciones: [[tetera_que_canta/samplear]] [[tetera_que_canta/cocina]] [[tetera_que_canta/anotar]] [[tetera_que_canta/olvidar]] · [[Situaciones]] */
 
-:: tetera_que_canta/samplear [opcion]
+:: tetera_que_canta/samplear [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Grabas el silbido y lo conviertes en una nota del sampler
 /* 65% de éxito, 3 h, oficio: produccion */
 La tetera afinada en Do suena a flauta rota. Es el sonido más tuyo que tienes.
 
 /* [[tetera_que_canta]] */
 
-:: tetera_que_canta/cocina [opcion]
+:: tetera_que_canta/cocina [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Grabas la cocina entera: la tetera, el refrigerador, la llave
 /* 55% de éxito, 4 h, oficio: produccion */
 Un paisaje de cocina de cuatro minutos. Lo usas de fondo en un tema lento.
 
 /* [[tetera_que_canta]] */
 
-:: tetera_que_canta/anotar [opcion]
+:: tetera_que_canta/anotar [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Solo anotas la idea y te tomas el té
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[tetera_que_canta]] */
 
-:: tetera_que_canta/olvidar [opcion]
+:: tetera_que_canta/olvidar [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Se te pasa; la tetera se enfría y tú también
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[tetera_que_canta]] */
 
-:: madrugada_en_la_cocina [situacion momentos]
+:: madrugada_en_la_cocina [situacion momentos toda-etapa tipo-en-vivo]
 /* Las cinco de la mañana, una hora que nadie te pide · escena: escena_80 */
 Despiertas a las cinco con una idea. La ventana azul, el notebook y el sampler sobre la mesa de la cocina. Tienes dos horas antes de salir al trabajo.
 
 /* opciones: [[madrugada_en_la_cocina/producir]] [[madrugada_en_la_cocina/escuchar]] [[madrugada_en_la_cocina/anotar]] [[madrugada_en_la_cocina/seguir]] · [[Situaciones]] */
 
-:: madrugada_en_la_cocina/producir [opcion]
+:: madrugada_en_la_cocina/producir [opcion momentos toda-etapa tipo-en-vivo]
 Te sientas y la trabajas hasta que amanece
 /* 60% de éxito, 6 h, oficio: produccion */
 A las siete tienes un boceto que se sostiene. Llegas al trabajo contento y con sueño.
 
 /* [[madrugada_en_la_cocina]] */
 
-:: madrugada_en_la_cocina/escuchar [opcion]
+:: madrugada_en_la_cocina/escuchar [opcion momentos toda-etapa tipo-en-vivo]
 Escuchas con audífonos lo que hiciste ayer, con oídos nuevos
 /* 65% de éxito, 2 h, oficio: mezcla */
 A esa hora se escucha todo lo que sobra. Borras la mitad y queda mejor.
 
 /* [[madrugada_en_la_cocina]] */
 
-:: madrugada_en_la_cocina/anotar [opcion]
+:: madrugada_en_la_cocina/anotar [opcion momentos toda-etapa tipo-en-vivo]
 Grabas la idea al celular y vuelves a la cama
 /* 85% de éxito, sin oficio */
 Treinta segundos de tarareo. A la noche, la idea sigue ahí.
 
 /* [[madrugada_en_la_cocina]] */
 
-:: madrugada_en_la_cocina/seguir [opcion]
+:: madrugada_en_la_cocina/seguir [opcion momentos toda-etapa tipo-en-vivo]
 Sigues después del trabajo también, sin parar
 /* 45% de éxito, 10 h, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[madrugada_en_la_cocina]] */
 
-:: set_en_el_suelo [situacion momentos]
+:: set_en_el_suelo [situacion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Tu pieza, de noche, la alfombra, los equipos y los cables · escena: escena_82 */
 Sacas todo al suelo: el sampler, el notebook, el teclado y los cables. Por primera vez lo conectas como si fueras a tocar en vivo. Nadie te está mirando.
 
 /* opciones: [[set_en_el_suelo/set]] [[set_en_el_suelo/grabar]] [[set_en_el_suelo/desarmar]] [[set_en_el_suelo/tarde]] · [[Situaciones]] */
 
-:: set_en_el_suelo/set [opcion]
+:: set_en_el_suelo/set [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Armas un set de veinte minutos y lo tocas de corrido
 /* 55% de éxito, 8 h, oficio: directo */
 Se cae dos veces y lo vuelves a levantar. Al final sabes qué orden funciona.
 
 /* [[set_en_el_suelo]] */
 
-:: set_en_el_suelo/grabar [opcion]
+:: set_en_el_suelo/grabar [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Grabas el set en video y lo subes tal cual
 /* 45% de éxito, 8 h, oficio: difusion */
 Poca gente lo ve, pero una persona te escribe: «¿Dónde tocas?».
 
 /* [[set_en_el_suelo]] */
 
-:: set_en_el_suelo/desarmar [opcion]
+:: set_en_el_suelo/desarmar [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Lo pruebas una hora y lo vuelves a guardar
 /* 80% de éxito, 2 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[set_en_el_suelo]] */
 
-:: set_en_el_suelo/tarde [opcion]
+:: set_en_el_suelo/tarde [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Te quedas hasta las cuatro ordenando cables
 /* 60% de éxito, 6 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[set_en_el_suelo]] */
 
-:: ollas_en_la_cocina [situacion momentos]
+:: ollas_en_la_cocina [situacion momentos toda-etapa tipo-en-vivo]
 /* Pamela, tu hermana, vive en la misma ciudad · escena: escena_83 */
 Pamela entra a su cocina y te encuentra con tres ollas boca abajo, dos cucharas y el grabador prendido. Te mira. Tú ibas en la mitad de un patrón.
 
 /* opciones: [[ollas_en_la_cocina/explicar]] [[ollas_en_la_cocina/seguir]] [[ollas_en_la_cocina/mostrar]] [[ollas_en_la_cocina/guardar]] · [[Situaciones]] */
 
-:: ollas_en_la_cocina/explicar [opcion]
+:: ollas_en_la_cocina/explicar [opcion momentos toda-etapa tipo-en-vivo]
 Le explicas y la haces tocar la olla grande
 /* 75% de éxito, 2 h, sin oficio */
 Se ríe, pero toca. Su golpe de olla termina en un tema tuyo.
 
 /* [[ollas_en_la_cocina]] */
 
-:: ollas_en_la_cocina/seguir [opcion]
+:: ollas_en_la_cocina/seguir [opcion momentos toda-etapa tipo-en-vivo]
 Le pides cinco minutos y terminas de grabar
 /* 60% de éxito, 2 h, oficio: produccion */
 Las ollas quedan grabadas. Pamela, un poco menos paciente.
 
 /* [[ollas_en_la_cocina]] */
 
-:: ollas_en_la_cocina/mostrar [opcion]
+:: ollas_en_la_cocina/mostrar [opcion momentos toda-etapa tipo-en-vivo]
 Esa noche le mandas el beat con las ollas, para que escuche en qué quedó
 /* 65% de éxito, 3 h, oficio: mezcla */
 Te responde con tres signos de exclamación. Se lo manda a la familia.
 
 /* [[ollas_en_la_cocina]] */
 
-:: ollas_en_la_cocina/guardar [opcion]
+:: ollas_en_la_cocina/guardar [opcion momentos toda-etapa tipo-en-vivo]
 Te da vergüenza y guardas todo
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ollas_en_la_cocina]] */
 
-:: ukelele_en_la_orilla [situacion momentos]
+:: ukelele_en_la_orilla [situacion momentos toda-etapa tipo-en-vivo]
 /* La orilla, un domingo, el tronco varado y el mar quieto · escena: escena_84 */
 Domingo sin viento. Te vas a la orilla con el ukelele y la gorra, te sientas en el tronco varado y tocas para el mar. Nada que entregar, nadie que escuche.
 
 /* opciones: [[ukelele_en_la_orilla/tocar]] [[ukelele_en_la_orilla/cantar]] [[ukelele_en_la_orilla/componer]] [[ukelele_en_la_orilla/frio]] · [[Situaciones]] */
 
-:: ukelele_en_la_orilla/tocar [opcion]
+:: ukelele_en_la_orilla/tocar [opcion momentos toda-etapa tipo-en-vivo]
 Tocas lo que sabes, sin grabar nada
 /* 85% de éxito, 3 h, sin oficio */
 Las manos se sueltan solas. Vuelves con la cabeza vacía, que era lo que hacía falta.
 
 /* [[ukelele_en_la_orilla]] */
 
-:: ukelele_en_la_orilla/cantar [opcion]
+:: ukelele_en_la_orilla/cantar [opcion momentos toda-etapa tipo-en-vivo]
 Te atreves a cantar bajito, que nadie oye
 /* 55% de éxito, 3 h, oficio: canto */
 La voz sale mejor sin paredes. Te prometes grabarla alguna vez.
 
 /* [[ukelele_en_la_orilla]] */
 
-:: ukelele_en_la_orilla/componer [opcion]
+:: ukelele_en_la_orilla/componer [opcion momentos toda-etapa tipo-en-vivo]
 Buscas una progresión nueva hasta que algo suena a canción
 /* 50% de éxito, 4 h, oficio: cuerdas */
 Cuatro acordes y una melodía que tararea el viento. La grabas al celular antes de que se vaya.
 
 /* [[ukelele_en_la_orilla]] */
 
-:: ukelele_en_la_orilla/frio [opcion]
+:: ukelele_en_la_orilla/frio [opcion momentos toda-etapa tipo-en-vivo]
 Hace más frío del que pensabas; vuelves temprano
 /* 90% de éxito, 1 h, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ukelele_en_la_orilla]] */
 
-:: ukelele_de_noche [situacion momentos]
+:: ukelele_de_noche [situacion momentos toda-etapa tipo-en-vivo]
 /* La ventana de noche, la lámpara prendida y la casa quieta · escena: escena_85 */
 La casa quieta, la lámpara prendida y el ukelele en las rodillas, junto a la ventana. No vas a producir nada hoy. Solo tocar un rato antes de dormir.
 
 /* opciones: [[ukelele_de_noche/acorde]] [[ukelele_de_noche/temas]] [[ukelele_de_noche/maqueta]] [[ukelele_de_noche/dormir]] · [[Situaciones]] */
 
-:: ukelele_de_noche/acorde [opcion]
+:: ukelele_de_noche/acorde [opcion momentos toda-etapa tipo-en-vivo]
 Aprendes un acorde que te faltaba, hasta que sale limpio
 /* 60% de éxito, 3 h, oficio: cuerdas */
 Los dedos duelen y el acorde suena. Mañana lo repites sin mirar.
 
 /* [[ukelele_de_noche]] */
 
-:: ukelele_de_noche/temas [opcion]
+:: ukelele_de_noche/temas [opcion momentos toda-etapa tipo-en-vivo]
 Tocas canciones que te gustan, de oído, como salgan
 /* 70% de éxito, 3 h, oficio: teoria */
 Descubres que tres de tus canciones favoritas usan los mismos acordes. Eso también es teoría.
 
 /* [[ukelele_de_noche]] */
 
-:: ukelele_de_noche/maqueta [opcion]
+:: ukelele_de_noche/maqueta [opcion momentos toda-etapa tipo-en-vivo]
 Grabas una maqueta de voz y ukelele con el celular
 /* 50% de éxito, 4 h, oficio: produccion */
 Sin arreglos ni capas. Al escucharla te das cuenta de que no le falta nada.
 
 /* [[ukelele_de_noche]] */
 
-:: ukelele_de_noche/dormir [opcion]
+:: ukelele_de_noche/dormir [opcion momentos toda-etapa tipo-en-vivo]
 Tocas diez minutos y te vas a dormir
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ukelele_de_noche]] */
 
-:: ukelele_en_la_plaza [situacion momentos]
+:: ukelele_en_la_plaza [situacion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 /* Una banca de la plaza, de día, con gente que pasa · escena: escena_86 */
 Te sentaste en una banca de la plaza a tocar el ukelele, con la gorra puesta. Un perro se echó a tu lado y dos personas se detuvieron a escuchar. Siguen ahí.
 
 /* opciones: [[ukelele_en_la_plaza/seguir]] [[ukelele_en_la_plaza/conversar]] [[ukelele_en_la_plaza/gorra]] [[ukelele_en_la_plaza/guardar]] · [[Situaciones]] */
 
-:: ukelele_en_la_plaza/seguir [opcion]
+:: ukelele_en_la_plaza/seguir [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Sigues tocando como si nada, para ellos
 /* 65% de éxito, 2 h, oficio: directo */
 Aplauden con una mano, porque en la otra llevan bolsas. Es tu primer público de verdad.
 
 /* [[ukelele_en_la_plaza]] */
 
-:: ukelele_en_la_plaza/conversar [opcion]
+:: ukelele_en_la_plaza/conversar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Paras y conversas con ellos
 /* 70% de éxito, 2 h, sin oficio */
 Uno de los dos organiza algo en un centro de barrio. Te pide el número.
 
 /* [[ukelele_en_la_plaza]] */
 
-:: ukelele_en_la_plaza/gorra [opcion]
+:: ukelele_en_la_plaza/gorra [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Dejas la gorra en el suelo, a ver qué pasa
 /* 40% de éxito, 2 h, oficio: directo */
 Monedas y un boleto de micro. Tu primer ingreso musical, en moneda chica.
 
 /* [[ukelele_en_la_plaza]] */
 
-:: ukelele_en_la_plaza/guardar [opcion]
+:: ukelele_en_la_plaza/guardar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Te da vergüenza y guardas el ukelele
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[ukelele_en_la_plaza]] */
 
-:: letra_para_schair [situacion momentos]
+:: letra_para_schair [situacion momentos toda-etapa tipo-en-vivo]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_73 */
 Por una vez, Schair te pide a ti la letra: «Escribe tú, yo la canto». Te vas a la orilla con el bloc y el sampler y te sientas en una piedra frente a la bahía.
 
 /* opciones: [[letra_para_schair/escribir]] [[letra_para_schair/mar]] [[letra_para_schair/vieja]] [[letra_para_schair/no]] · [[Situaciones]] */
 
-:: letra_para_schair/escribir [opcion]
+:: letra_para_schair/escribir [opcion momentos toda-etapa tipo-en-vivo]
 Escribes toda la tarde hasta tener una letra entera
 /* 50% de éxito, 6 h, oficio: letras */
 Tres estrofas sobre el frío y una sobre volver. Schair la canta esa misma noche y te la manda.
 
 /* [[letra_para_schair]] */
 
-:: letra_para_schair/mar [opcion]
+:: letra_para_schair/mar [opcion momentos toda-etapa tipo-en-vivo]
 Grabas el mar para la intro y escribes solo el coro
 /* 60% de éxito, 4 h, oficio: produccion */
 El coro es corto y el mar lo llena. Schair escribe el resto encima.
 
 /* [[letra_para_schair]] */
 
-:: letra_para_schair/vieja [opcion]
+:: letra_para_schair/vieja [opcion momentos toda-etapa tipo-en-vivo]
 Le mandas una letra vieja, de la libreta del liceo
 /* 40% de éxito, 1 h, oficio: letras */
 Se da cuenta de que no es nueva. Igual le encuentra una línea que sirve.
 
 /* [[letra_para_schair]] */
 
-:: letra_para_schair/no [opcion]
+:: letra_para_schair/no [opcion momentos toda-etapa tipo-en-vivo]
 Le dices que tú no escribes letras
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[letra_para_schair]] */
 
-:: caminata_sin_audifonos [situacion momentos]
+:: caminata_sin_audifonos [situacion momentos toda-etapa tipo-salud]
 /* La costanera, un atardecer con viento · escena: escena_39 */
 Sales a caminar por la costanera al atardecer. Los audífonos van en el bolsillo. Puedes dejarlos ahí, o no.
 
 /* opciones: [[caminata_sin_audifonos/silencio]] [[caminata_sin_audifonos/ambient]] [[caminata_sin_audifonos/llamar]] [[caminata_sin_audifonos/corto]] · [[Situaciones]] */
 
-:: caminata_sin_audifonos/silencio [opcion]
+:: caminata_sin_audifonos/silencio [opcion momentos toda-etapa tipo-salud]
 Caminas sin música, solo con el viento, para descansar los oídos
 /* 85% de éxito, 2 h, sin oficio */
 A la media hora escuchas el ritmo de tus pasos y el de las olas. Vuelves con el oído limpio.
 
 /* [[caminata_sin_audifonos]] */
 
-:: caminata_sin_audifonos/ambient [opcion]
+:: caminata_sin_audifonos/ambient [opcion momentos toda-etapa tipo-salud]
 Te pones un disco de ambient y caminas hasta que termine
 /* 75% de éxito, 2 h, sin oficio */
 El disco y el mar se mezclan. No sabes dónde termina uno y empieza el otro.
 
 /* [[caminata_sin_audifonos]] */
 
-:: caminata_sin_audifonos/llamar [opcion]
+:: caminata_sin_audifonos/llamar [opcion momentos toda-etapa tipo-salud]
 Llamas a alguien que no ves hace tiempo y caminan juntos por teléfono
 /* 70% de éxito, 2 h, sin oficio */
 Una hora de conversación. Te pregunta por tu música antes de colgar.
 
 /* [[caminata_sin_audifonos]] */
 
-:: caminata_sin_audifonos/corto [opcion]
+:: caminata_sin_audifonos/corto [opcion momentos toda-etapa tipo-salud]
 Das la vuelta a la primera cuadra; hace frío
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[caminata_sin_audifonos]] */
 
-:: bote_con_pablo [situacion momentos]
+:: bote_con_pablo [situacion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 /* Pablo, colega del liceo que tocó en bandas · escena: escena_71 */
 Pablo te invita a su bote un sábado de tarde: dar una vuelta por la bahía, nada más. Te pregunta, medio en broma, si vas a llevar el sampler.
 
 /* opciones: [[bote_con_pablo/sampler]] [[bote_con_pablo/grabar]] [[bote_con_pablo/acompanar]] [[bote_con_pablo/no]] · [[Situaciones]] */
 
-:: bote_con_pablo/sampler [opcion]
+:: bote_con_pablo/sampler [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Llevas el sampler y tocas algo mientras él rema
 /* 65% de éxito, 5 h, oficio: directo */
 El atardecer, el cerro nevado y un beat a pilas. Pablo dice que es lo más raro que ha escuchado en ese bote.
 
 /* [[bote_con_pablo]] */
 
-:: bote_con_pablo/grabar [opcion]
+:: bote_con_pablo/grabar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Grabas el motor, el agua y las gaviotas
 /* 70% de éxito, 5 h, oficio: produccion */
 Veinte minutos de bahía. Una capa de agua termina debajo de todo un disco.
 
 /* [[bote_con_pablo]] */
 
-:: bote_con_pablo/acompanar [opcion]
+:: bote_con_pablo/acompanar [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Vas sin equipos, solo a acompañarlo
 /* 85% de éxito, 5 h, sin oficio */
 Hablan de la vida, no de música. Vuelves con la cara quemada por el viento.
 
 /* [[bote_con_pablo]] */
 
-:: bote_con_pablo/no [opcion]
+:: bote_con_pablo/no [opcion momentos etapa-maquetas etapa-escena-local etapa-circuito tipo-en-vivo]
 Le dices que tienes que producir
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[bote_con_pablo]] */
 
-:: manana_de_sol [situacion momentos]
+:: manana_de_sol [situacion momentos toda-etapa tipo-salud]
 /* Una mañana de sol, rara en esta ciudad · escena: escena_41 */
 Mañana de sol, rara en esta ciudad. La ventana abierta, los equipos apagados y nada en la agenda. ¿Qué haces con un día así?
 
 /* opciones: [[manana_de_sol/descansar]] [[manana_de_sol/disco]] [[manana_de_sol/producir]] [[manana_de_sol/ordenar]] · [[Situaciones]] */
 
-:: manana_de_sol/descansar [opcion]
+:: manana_de_sol/descansar [opcion momentos toda-etapa tipo-salud]
 Nada: dejas todo apagado y descansas
 /* 90% de éxito, sin oficio */
 Un día sin pantallas. Esa noche duermes como hace meses.
 
 /* [[manana_de_sol]] */
 
-:: manana_de_sol/disco [opcion]
+:: manana_de_sol/disco [opcion momentos toda-etapa tipo-salud]
 Pones un disco entero de synth pop y lo escuchas con la ventana abierta, sin hacer nada más
 /* 80% de éxito, 2 h, sin oficio */
 Con sol, el disco suena distinto. Entiendes por qué te gusta.
 
 /* [[manana_de_sol]] */
 
-:: manana_de_sol/producir [opcion]
+:: manana_de_sol/producir [opcion momentos toda-etapa tipo-salud]
 Aprovechas la luz y produces con la ventana abierta
 /* 60% de éxito, 6 h, oficio: produccion */
 Un tema luminoso, raro en ti. Lo guardas con el nombre del día.
 
 /* [[manana_de_sol]] */
 
-:: manana_de_sol/ordenar [opcion]
+:: manana_de_sol/ordenar [opcion momentos toda-etapa tipo-salud]
 Ordenas los cables y limpias los equipos
 /* 85% de éxito, 3 h, sin oficio */
 Encuentras un cable que dabas por perdido y una idea anotada hace un año.
 
 /* [[manana_de_sol]] */
 
-:: living_de_pamela [situacion momentos]
+:: living_de_pamela [situacion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Pamela, tu hermana, vive en la misma ciudad · escena: escena_60 */
 Almuerzo familiar en el living de Pamela. Alguien dice «toca algo» y de pronto todos te miran. Tienes el ukelele en el auto y el sampler en la mochila.
 
 /* opciones: [[living_de_pamela/tocar]] [[living_de_pamela/conocido]] [[living_de_pamela/fondo]] [[living_de_pamela/no]] · [[Situaciones]] */
 
-:: living_de_pamela/tocar [opcion]
+:: living_de_pamela/tocar [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Tocas dos temas tuyos con el sampler, aunque nadie los conozca
 /* 55% de éxito, 2 h, oficio: directo */
 Silencio raro al principio y aplausos de familia al final. Tu sobrina pide repetir.
 
 /* [[living_de_pamela]] */
 
-:: living_de_pamela/conocido [opcion]
+:: living_de_pamela/conocido [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Sacas el ukelele y tocas algo conocido que todos canten
 /* 70% de éxito, 2 h, oficio: cuerdas */
 Cantan todos, desafinados y felices. Pamela te abraza en la cocina.
 
 /* [[living_de_pamela]] */
 
-:: living_de_pamela/fondo [opcion]
+:: living_de_pamela/fondo [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Pones tus maquetas de fondo mientras siguen conversando
 /* 60% de éxito, 1 h, oficio: difusion */
 Nadie comenta, pero un primo te pregunta después dónde se escucha.
 
 /* [[living_de_pamela]] */
 
-:: living_de_pamela/no [opcion]
+:: living_de_pamela/no [opcion momentos etapa-maquetas etapa-escena-local tipo-en-vivo]
 Dices que no, que otro día
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[living_de_pamela]] */
 
-:: vitrina_del_sampler [situacion momentos]
+:: vitrina_del_sampler [situacion momentos toda-etapa tipo-plata]
 /* La tienda de instrumentos, un sampler nuevo en la vitrina · escena: escena_29 */
 En la vitrina de la tienda apareció el sampler de mesa de último modelo: pantalla, efectos, dieciséis pads y casi un millón. En el mesón de usados, el mismo aparato de hace quince años por menos de trescientos mil: doce pads, tres dígitos rojos, la mitad de los efectos y las mismas pilas. Te quedas comparando más de la cuenta.
 
 /* opciones: [[vitrina_del_sampler/comprar]] [[vitrina_del_sampler/usado]] [[vitrina_del_sampler/probar]] [[vitrina_del_sampler/dominar]] · [[Situaciones]] */
 
-:: vitrina_del_sampler/comprar [opcion]
+:: vitrina_del_sampler/comprar [opcion momentos toda-etapa tipo-plata]
 Te llevas el nuevo: lo último, con la curva más larga y la caja casi vacía
 /* 90% de éxito, 2 h, sin oficio */
 Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Pantalla, resampleo, dieciséis pads: los primeros dos trimestres rinden menos, y la plata del colchón se fue en esto.
 
 /* [[vitrina_del_sampler]] */
 
-:: vitrina_del_sampler/usado [opcion]
+:: vitrina_del_sampler/usado [opcion momentos toda-etapa tipo-plata]
 Te llevas el usado: más simple, se aprende en un trimestre y te deja plata
 /* 90% de éxito, 2 h, sin oficio */
 Plateado, con rayas de uso y la tarjeta del dueño anterior adentro. Doce pads y tres dígitos bastan para empezar; en un trimestre lo tienes en las manos, y te quedó plata para lo demás.
 
 /* [[vitrina_del_sampler]] */
 
-:: vitrina_del_sampler/probar [opcion]
+:: vitrina_del_sampler/probar [opcion momentos toda-etapa tipo-plata]
 Pides probar los dos media hora, sin comprar
 /* 65% de éxito, 2 h, oficio: produccion */
 El vendedor te deja solo con los audífonos y los dos aparatos. El nuevo suena más hondo; el viejo se entiende al tiro. Sales con la cabeza llena y la billetera intacta.
 
 /* [[vitrina_del_sampler]] */
 
-:: vitrina_del_sampler/dominar [opcion]
+:: vitrina_del_sampler/dominar [opcion momentos toda-etapa tipo-plata]
 Te vas a casa a dominar lo que ya tienes
 /* 70% de éxito, 6 h, oficio: produccion */
 Descubres dos funciones de tu equipo que nunca habías tocado. No hacía falta comprar nada.
 
 /* [[vitrina_del_sampler]] */
 
-:: primer_trimestre_con_el_sampler [situacion momentos]
+:: primer_trimestre_con_el_sampler [situacion momentos toda-etapa tipo-en-vivo]
 /* El sampler nuevo, recién salido de la caja, sobre tu mesa · escena: escena_87 */
 El sampler nuevo sobre la mesa, el manual abierto y la caja en el suelo. Es otra lógica que la de tu equipo de antes: cada botón hace dos cosas y ninguna la que esperabas.
 
 /* opciones: [[primer_trimestre_con_el_sampler/manual]] [[primer_trimestre_con_el_sampler/solo]] [[primer_trimestre_con_el_sampler/ambos]] [[primer_trimestre_con_el_sampler/cajon]] · [[Situaciones]] */
 
-:: primer_trimestre_con_el_sampler/manual [opcion]
+:: primer_trimestre_con_el_sampler/manual [opcion momentos toda-etapa tipo-en-vivo]
 Lees el manual entero antes de tocar un pad
 /* 65% de éxito, 8 h, oficio: teoria */
 Dos noches de manual. Al tercer día entiendes la lógica y el equipo deja de pelearte.
 
 /* [[primer_trimestre_con_el_sampler]] */
 
-:: primer_trimestre_con_el_sampler/solo [opcion]
+:: primer_trimestre_con_el_sampler/solo [opcion momentos toda-etapa tipo-en-vivo]
 Guardas todo lo demás y produces un trimestre solo con él
 /* 55% de éxito, 12 h, oficio: produccion */
 Un trimestre de un solo equipo. Lo que sale suena distinto a todo lo tuyo.
 
 /* [[primer_trimestre_con_el_sampler]] */
 
-:: primer_trimestre_con_el_sampler/ambos [opcion]
+:: primer_trimestre_con_el_sampler/ambos [opcion momentos toda-etapa tipo-en-vivo]
 Lo conectas a tu setup de siempre y lo usas de efectos, de a poco
 /* 70% de éxito, 6 h, oficio: mezcla */
 Al principio solo le pasas tus beats por los efectos. Después, casi sin notarlo, te quedas en él.
 
 /* [[primer_trimestre_con_el_sampler]] */
 
-:: primer_trimestre_con_el_sampler/cajon [opcion]
+:: primer_trimestre_con_el_sampler/cajon [opcion momentos toda-etapa tipo-en-vivo]
 Lo dejas en la caja hasta tener tiempo
 /* 90% de éxito, sin oficio */
 La caja sigue en el suelo un mes más. El equipo no se aprende solo.
 
 /* [[primer_trimestre_con_el_sampler]] */
 
-:: primer_trimestre_con_el_sx [situacion momentos]
+:: primer_trimestre_con_el_sx [situacion momentos toda-etapa tipo-en-vivo]
 /* El SX de segunda mano, plateado, con rayas de uso, sobre la alfombra · escena: escena_88 */
 El SX usado en la alfombra, el manual en el celular y la tarjeta del dueño anterior adentro: ciento veinte samples que no son tuyos. Tres dígitos rojos y doce pads; se entiende rápido, pero no hace nada solo.
 
 /* opciones: [[primer_trimestre_con_el_sx/tarjeta]] [[primer_trimestre_con_el_sx/solo]] [[primer_trimestre_con_el_sx/efectos]] [[primer_trimestre_con_el_sx/cajon]] · [[Situaciones]] */
 
-:: primer_trimestre_con_el_sx/tarjeta [opcion]
+:: primer_trimestre_con_el_sx/tarjeta [opcion momentos toda-etapa tipo-en-vivo]
 Escuchas entera la tarjeta del dueño anterior antes de borrarla
 /* 70% de éxito, 4 h, oficio: teoria */
 Baterías de otra época, una voz cortada, un bajo que no sabes de dónde salió. Guardas tres y borras el resto: ahora es tuyo.
 
 /* [[primer_trimestre_con_el_sx]] */
 
-:: primer_trimestre_con_el_sx/solo [opcion]
+:: primer_trimestre_con_el_sx/solo [opcion momentos toda-etapa tipo-en-vivo]
 Guardas todo lo demás y produces un trimestre solo con él
 /* 60% de éxito, 12 h, oficio: produccion */
 Doce pads y nada más. Lo que sale es más crudo que todo lo tuyo, y te gusta.
 
 /* [[primer_trimestre_con_el_sx]] */
 
-:: primer_trimestre_con_el_sx/efectos [opcion]
+:: primer_trimestre_con_el_sx/efectos [opcion momentos toda-etapa tipo-en-vivo]
 Lo conectas al final de tu setup, solo por sus efectos
 /* 70% de éxito, 6 h, oficio: mezcla */
 El aislador y el looper viejo le dan a tus beats un grano que no tenían. Después, casi sin notarlo, te quedas en él.
 
 /* [[primer_trimestre_con_el_sx]] */
 
-:: primer_trimestre_con_el_sx/cajon [opcion]
+:: primer_trimestre_con_el_sx/cajon [opcion momentos toda-etapa tipo-en-vivo]
 Lo dejas en la mochila hasta tener tiempo
 /* 90% de éxito, sin oficio */
 La mochila sigue en el rincón un mes más. El equipo no se aprende solo.
 
 /* [[primer_trimestre_con_el_sx]] */
 
-:: acreditacion [situacion provisional]
+:: acreditacion [situacion provisional toda-etapa tipo-plata]
 /* Paula, tu jefa · escena: escena_32 */
 Sala de profesores, el sampler en la mochila. Paula se sienta al frente: viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar una mezcla.
 
 /* opciones: [[acreditacion/quedarse]] [[acreditacion/repartir]] [[acreditacion/dias]] [[acreditacion/taller]] · [[Situaciones]] */
 
-:: acreditacion/quedarse [opcion]
+:: acreditacion/quedarse [opcion provisional toda-etapa tipo-plata]
 Te quedas hasta tarde en el trabajo y dejas la música este mes
 /* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[acreditacion]] */
 
-:: acreditacion/repartir [opcion]
+:: acreditacion/repartir [opcion provisional toda-etapa tipo-plata]
 Cumples justo en el trabajo y produces de noche
 /* 55% de éxito, salud -1, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[acreditacion]] */
 
-:: acreditacion/dias [opcion]
+:: acreditacion/dias [opcion provisional toda-etapa tipo-plata]
 Pides dos días administrativos para terminar el tema
 /* 50% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[acreditacion]] */
 
-:: acreditacion/taller [opcion]
+:: acreditacion/taller [opcion provisional toda-etapa tipo-plata]
 Le propones un taller de producción musical para la gente de tu trabajo
 /* 40% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[acreditacion]] */
 
-:: amigo_letra [situacion provisional]
+:: amigo_letra [situacion provisional toda-etapa tipo-relaciones]
 /* Schair, tu socio del dúo Denavi, en Concepción (voz y letras) · escena: escena_34 */
 Volviendo a casa con un audífono: un audio de Schair con una letra nueva, leída despacio. Le gusta, pero lo de siempre: nada de fechas, «cuando salga, sale».
 
 /* opciones: [[amigo_letra/hobby]] [[amigo_letra/plan]] [[amigo_letra/otra_voz]] [[amigo_letra/instrumental]] · [[Situaciones]] */
 
-:: amigo_letra/hobby [opcion]
+:: amigo_letra/hobby [opcion provisional toda-etapa tipo-relaciones]
 Lo produces igual, sin fecha, como siempre
 /* 75% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[amigo_letra]] */
 
-:: amigo_letra/plan [opcion]
+:: amigo_letra/plan [opcion provisional toda-etapa tipo-relaciones]
 Le propones un plan: un single cada trimestre
 /* 30% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[amigo_letra]] */
 
-:: amigo_letra/otra_voz [opcion]
+:: amigo_letra/otra_voz [opcion provisional toda-etapa tipo-relaciones]
 Le cuentas que vas a buscar otra voz para tus temas
 /* 50% de éxito, vinculos -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[amigo_letra]] */
 
-:: amigo_letra/instrumental [opcion]
+:: amigo_letra/instrumental [opcion provisional toda-etapa tipo-relaciones]
 Haces una versión instrumental tuya, sin voz
 /* 60% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[amigo_letra]] */
 
-:: playlist_pagada [situacion provisional]
+:: playlist_pagada [situacion provisional toda-etapa tipo-sampledelia]
 /* "Equipo PlaylistBoost", correo de una empresa de promoción · escena: escena_50 */
 Antes de cerrar el correo aparece uno nuevo: «Equipo PlaylistBoost» ofrece diez mil oyentes garantizados por ciento veinte dólares. Tiene faltas de ortografía y ninguna dirección.
 
 /* opciones: [[playlist_pagada/pagar]] [[playlist_pagada/investigar]] [[playlist_pagada/editoriales]] [[playlist_pagada/preguntar]] · [[Situaciones]] */
 
-:: playlist_pagada/pagar [opcion]
+:: playlist_pagada/pagar [opcion provisional toda-etapa tipo-sampledelia]
 Pagas: necesitas que alguien te escuche
 /* 20% de éxito, caja -1, sin oficio */
 Las reproducciones artificiales no traen oyentes reales y pueden hacer que retiren tu música.
 
 /* [[playlist_pagada]] */
 
-:: playlist_pagada/investigar [opcion]
+:: playlist_pagada/investigar [opcion provisional toda-etapa tipo-sampledelia]
 Investigas la empresa antes de responder
 /* 70% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_pagada]] */
 
-:: playlist_pagada/editoriales [opcion]
+:: playlist_pagada/editoriales [opcion provisional toda-etapa tipo-sampledelia]
 Lo ignoras y postulas tu tema a playlists editoriales, que son gratis
 /* 35% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_pagada]] */
 
-:: playlist_pagada/preguntar [opcion]
+:: playlist_pagada/preguntar [opcion provisional toda-etapa tipo-sampledelia]
 Preguntas en un grupo de músicos si alguien los conoce
 /* 65% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[playlist_pagada]] */
 
-:: telonero [situacion provisional]
+:: telonero [situacion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 /* Jonathan, programador de un bar con música en vivo en Punta Arenas · escena: escena_68 */
 Terminal del ferry, el viento doblándote la chaqueta. Jonathan, que programa un bar en Punta Arenas, te ofrece abrir un viernes: treinta minutos, sin pago, y el cruce por tu cuenta.
 
 /* opciones: [[telonero/pista]] [[telonero/en_vivo]] [[telonero/reprogramar]] [[telonero/rechazar]] · [[Situaciones]] */
 
-:: telonero/pista [opcion]
+:: telonero/pista [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Aceptas y tocas sobre pistas con {secuenciar}
 /* 55% de éxito, caja -1, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[telonero]] */
 
-:: telonero/en_vivo [opcion]
+:: telonero/en_vivo [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Aceptas y ensayas para tocar todo en vivo con teclado
 /* 35% de éxito, caja -1, salud -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[telonero]] */
 
-:: telonero/reprogramar [opcion]
+:: telonero/reprogramar [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Le pides otra fecha, para cuando estés listo
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[telonero]] */
 
-:: telonero/rechazar [opcion]
+:: telonero/rechazar [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Rechazas: no es el momento
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[telonero]] */
 
-:: deuda_banco [situacion provisional]
+:: deuda_banco [situacion provisional toda-etapa tipo-plata]
 /* Carolina, ejecutiva de tu banco · escena: escena_31 */
 Fin de mes, la billetera con lo justo. Llama Carolina, del banco: juntar todas las deudas en un solo crédito, cuota más baja y más años por delante.
 
 /* opciones: [[deuda_banco/consolidar]] [[deuda_banco/credito_equipo]] [[deuda_banco/plan_agresivo]] [[deuda_banco/nada]] · [[Situaciones]] */
 
-:: deuda_banco/consolidar [opcion]
+:: deuda_banco/consolidar [opcion provisional toda-etapa tipo-plata]
 Consolidas: cuota más baja, más años pagando
 /* 70% de éxito, sin oficio */
 Pagas más intereses en total.
 
 /* [[deuda_banco]] */
 
-:: deuda_banco/credito_equipo [opcion]
+:: deuda_banco/credito_equipo [opcion provisional toda-etapa tipo-plata]
 Pides además un crédito para comprar equipo
 /* 60% de éxito, caja -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[deuda_banco]] */
 
-:: deuda_banco/plan_agresivo [opcion]
+:: deuda_banco/plan_agresivo [opcion provisional toda-etapa tipo-plata]
 Rechazas y armas un plan de pago agresivo, sin gastar en música
 /* 55% de éxito, motivacion -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[deuda_banco]] */
 
-:: deuda_banco/nada [opcion]
+:: deuda_banco/nada [opcion provisional toda-etapa tipo-plata]
 No haces nada por ahora
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[deuda_banco]] */
 
-:: control_salud [situacion provisional]
+:: control_salud [situacion provisional toda-etapa tipo-salud]
 /* Felipe, médico del CESFAM · escena: escena_40 */
 Dos días en cama, el ukelele apoyado en la pared. Felipe revisa tus exámenes en el consultorio: salieron en el límite. Moverte más, dormir mejor, comer bien. Lo dice sin drama.
 
 /* opciones: [[control_salud/caminar]] [[control_salud/gimnasio]] [[control_salud/postergar]] [[control_salud/dormir]] · [[Situaciones]] */
 
-:: control_salud/caminar [opcion]
+:: control_salud/caminar [opcion provisional toda-etapa tipo-salud]
 Caminas 30 minutos diarios por la costanera
 /* 55% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[control_salud]] */
 
-:: control_salud/gimnasio [opcion]
+:: control_salud/gimnasio [opcion provisional toda-etapa tipo-salud]
 Te inscribes en un gimnasio y pagas tres meses
 /* 45% de éxito, caja -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[control_salud]] */
 
-:: control_salud/postergar [opcion]
+:: control_salud/postergar [opcion provisional toda-etapa tipo-salud]
 Lo dejas para después del próximo lanzamiento
 /* 70% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[control_salud]] */
 
-:: control_salud/dormir [opcion]
+:: control_salud/dormir [opcion provisional toda-etapa tipo-salud]
 Cambias el trasnoche por dormir y produces de mañana
 /* 50% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[control_salud]] */
 
-:: clases_teclado [situacion provisional]
+:: clases_teclado [situacion provisional toda-etapa tipo-aprender]
 /* Javiera, profesora de piano online · escena: escena_11 */
 Sábado frente al teclado, repitiendo la mano izquierda que no sale. Aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero.
 
 /* opciones: [[clases_teclado/pagar_clases]] [[clases_teclado/youtube]] [[clases_teclado/solo_tus_temas]] [[clases_teclado/postergar_clases]] · [[Situaciones]] */
 
-:: clases_teclado/pagar_clases [opcion]
+:: clases_teclado/pagar_clases [opcion provisional toda-etapa tipo-aprender]
 Tomas clases semanales pagadas
 /* 70% de éxito, caja -1, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[clases_teclado]] */
 
-:: clases_teclado/youtube [opcion]
+:: clases_teclado/youtube [opcion provisional toda-etapa tipo-aprender]
 Aprendes con videos gratis, tres veces por semana
 /* 45% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[clases_teclado]] */
 
-:: clases_teclado/solo_tus_temas [opcion]
+:: clases_teclado/solo_tus_temas [opcion provisional toda-etapa tipo-aprender]
 Aprendes solo los acordes de tus propios temas
 /* 75% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[clases_teclado]] */
 
-:: clases_teclado/postergar_clases [opcion]
+:: clases_teclado/postergar_clases [opcion provisional toda-etapa tipo-aprender]
 Lo postergas: ahora no tienes cabeza
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[clases_teclado]] */
 
-:: carrete [situacion provisional]
+:: carrete [situacion provisional toda-etapa tipo-relaciones]
 /* Jaime, amigo de Porvenir · escena: escena_38 */
 Sales de clases y Jaime te escribe: asado el viernes con los de siempre. Hace semanas que no los ves, y tenías el fin de semana para cerrar una mezcla.
 
 /* opciones: [[carrete/ir_temprano]] [[carrete/quedarse_tema]] [[carrete/invitarlo]] [[carrete/ir_tarde]] · [[Situaciones]] */
 
-:: carrete/ir_temprano [opcion]
+:: carrete/ir_temprano [opcion provisional toda-etapa tipo-relaciones]
 Vas y vuelves temprano
 /* 60% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[carrete]] */
 
-:: carrete/quedarse_tema [opcion]
+:: carrete/quedarse_tema [opcion provisional toda-etapa tipo-relaciones]
 Te quedas en casa terminando el tema
 /* 65% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[carrete]] */
 
-:: carrete/invitarlo [opcion]
+:: carrete/invitarlo [opcion provisional toda-etapa tipo-relaciones]
 Lo invitas a escuchar el tema en tu casa
 /* 50% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[carrete]] */
 
-:: carrete/ir_tarde [opcion]
+:: carrete/ir_tarde [opcion provisional toda-etapa tipo-relaciones]
 Vas y te quedas hasta tarde
 /* 80% de éxito, salud -1, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[carrete]] */
 
-:: radio [situacion provisional]
+:: radio [situacion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 /* Benjamín, locutor de una radio comunitaria de Punta Arenas · escena: escena_64 */
 Benjamín, de una radio comunitaria de Punta Arenas, te escribe: tiene un programa de música local y busca artistas nuevos. Tu tema sonando en vivo para quien ande con la radio prendida.
 
 /* opciones: [[radio/mandar_tema]] [[radio/entrevista]] [[radio/contactos_radio]] [[radio/no_responder]] · [[Situaciones]] */
 
-:: radio/mandar_tema [opcion]
+:: radio/mandar_tema [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Le mandas tu tema más pulido
 /* 45% de éxito, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[radio]] */
 
-:: radio/entrevista [opcion]
+:: radio/entrevista [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Cruzas a Punta Arenas para una entrevista en vivo
 /* 50% de éxito, caja -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[radio]] */
 
-:: radio/contactos_radio [opcion]
+:: radio/contactos_radio [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Le pides contactos de otros músicos de la región
 /* 60% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[radio]] */
 
-:: radio/no_responder [opcion]
+:: radio/no_responder [opcion provisional etapa-escena-local etapa-circuito tipo-en-vivo]
 Te da vergüenza y no respondes
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[radio]] */
 
-:: microfono_abierto [situacion provisional]
+:: microfono_abierto [situacion provisional etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Molly, profesora de música en Porvenir, organiza un micrófono abierto · escena: escena_55 */
 Centro cultural de Porvenir, una vez al mes: veinte sillas, un micrófono y cinco minutos por persona. Molly te ve mirando desde la puerta y pregunta si esta vez te anotas.
 
 /* opciones: [[microfono_abierto/tocar_pista]] [[microfono_abierto/tocar_acordes]] [[microfono_abierto/ir_mirar]] [[microfono_abierto/no_ir]] · [[Situaciones]] */
 
-:: microfono_abierto/tocar_pista [opcion]
+:: microfono_abierto/tocar_pista [opcion provisional etapa-maquetas etapa-escena-local tipo-en-vivo]
 Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}
 /* 60% de éxito, salud -1, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[microfono_abierto]] */
 
-:: microfono_abierto/tocar_acordes [opcion]
+:: microfono_abierto/tocar_acordes [opcion provisional etapa-maquetas etapa-escena-local tipo-en-vivo]
 Tocas una versión simple, tres acordes en el teclado, sin pista
 /* 45% de éxito, oficio: teclado */
 (sin consecuencia escrita todavía)
 
 /* [[microfono_abierto]] */
 
-:: microfono_abierto/ir_mirar [opcion]
+:: microfono_abierto/ir_mirar [opcion provisional etapa-maquetas etapa-escena-local tipo-en-vivo]
 Vas solo a mirar y conversar con los que tocan
 /* 80% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[microfono_abierto]] */
 
-:: microfono_abierto/no_ir [opcion]
+:: microfono_abierto/no_ir [opcion provisional etapa-maquetas etapa-escena-local tipo-en-vivo]
 No vas: hace frío y mañana trabajas
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[microfono_abierto]] */
 
-:: mostrar_tema [situacion provisional]
+:: mostrar_tema [situacion provisional etapa-maquetas tipo-plata]
 /* Eli, colega del trabajo que escucha mucha música · escena: escena_70 */
 Hora de almuerzo, un audífono cada uno. Eli te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.
 
 /* opciones: [[mostrar_tema/mostrarlo]] [[mostrar_tema/mostrar_y_pedir]] [[mostrar_tema/guardarlo]] [[mostrar_tema/foro]] · [[Situaciones]] */
 
-:: mostrar_tema/mostrarlo [opcion]
+:: mostrar_tema/mostrarlo [opcion provisional etapa-maquetas tipo-plata]
 Le muestras el tema y le pides una opinión honesta
 /* 65% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
 /* [[mostrar_tema]] */
 
-:: mostrar_tema/mostrar_y_pedir [opcion]
+:: mostrar_tema/mostrar_y_pedir [opcion provisional etapa-maquetas tipo-plata]
 Se lo muestras y le pides que lo comparta con conocidos
 /* 40% de éxito, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[mostrar_tema]] */
 
-:: mostrar_tema/guardarlo [opcion]
+:: mostrar_tema/guardarlo [opcion provisional etapa-maquetas tipo-plata]
 Le dices que todavía no está listo
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[mostrar_tema]] */
 
-:: mostrar_tema/foro [opcion]
+:: mostrar_tema/foro [opcion provisional etapa-maquetas tipo-plata]
 Mejor lo subes a un foro de productores para recibir críticas de desconocidos
 /* 50% de éxito, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[mostrar_tema]] */
 
-:: subir_tema [situacion provisional]
+:: subir_tema [situacion provisional etapa-maquetas etapa-escena-local tipo-crear]
 /* Tu propio computador, una carpeta con cinco maquetas · escena: escena_22 */
 Los ojos cerrados sobre la mezcla final por quinta vez. En la carpeta hay cinco maquetas que nadie ha escuchado. Subir una cuesta poco; decidir cuál está terminada, no.
 
 /* opciones: [[subir_tema/bandcamp]] [[subir_tema/terminar_uno]] [[subir_tema/distribuidora]] [[subir_tema/seguir_guardando]] · [[Situaciones]] */
 
-:: subir_tema/bandcamp [opcion]
+:: subir_tema/bandcamp [opcion provisional etapa-maquetas etapa-escena-local tipo-crear]
 Subes una maqueta a Bandcamp o SoundCloud tal cual está
 /* 75% de éxito, oficio: difusion */
 Lo que subes queda ahí; una maqueta floja también habla de ti.
 
 /* [[subir_tema]] */
 
-:: subir_tema/terminar_uno [opcion]
+:: subir_tema/terminar_uno [opcion provisional etapa-maquetas etapa-escena-local tipo-crear]
 Dedicas el trimestre a terminar y mezclar bien un solo tema
 /* 55% de éxito, salud -1, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[subir_tema]] */
 
-:: subir_tema/distribuidora [opcion]
+:: subir_tema/distribuidora [opcion provisional etapa-maquetas etapa-escena-local tipo-crear]
 Pagas una distribuidora para tenerlo en Spotify y las demás plataformas
 /* 60% de éxito, caja -1, oficio: difusion */
 (sin consecuencia escrita todavía)
 
 /* [[subir_tema]] */
 
-:: subir_tema/seguir_guardando [opcion]
+:: subir_tema/seguir_guardando [opcion provisional etapa-maquetas etapa-escena-local tipo-crear]
 Sigues puliendo en privado
 /* 85% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[subir_tema]] */
 
-:: aniversario_instituto [situacion provisional]
+:: aniversario_instituto [situacion provisional etapa-maquetas etapa-escena-local tipo-plata]
 /* Eli, colega del trabajo, organiza el aniversario · escena: escena_32 */
 Un cartel del aniversario recién pegado en el pasillo. Eli lo organiza y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.
 
 /* opciones: [[aniversario_instituto/dj_set]] [[aniversario_instituto/un_tema]] [[aniversario_instituto/sonido]] [[aniversario_instituto/decir_no]] · [[Situaciones]] */
 
-:: aniversario_instituto/dj_set [opcion]
+:: aniversario_instituto/dj_set [opcion provisional etapa-maquetas etapa-escena-local tipo-plata]
 Armas un set con tus temas y otros, con {secuenciar} y {teclas}
 /* 65% de éxito, salud -1, oficio: produccion */
 (sin consecuencia escrita todavía)
 
 /* [[aniversario_instituto]] */
 
-:: aniversario_instituto/un_tema [opcion]
+:: aniversario_instituto/un_tema [opcion provisional etapa-maquetas etapa-escena-local tipo-plata]
 Tocas solo un tema tuyo, corto
 /* 55% de éxito, oficio: directo */
 (sin consecuencia escrita todavía)
 
 /* [[aniversario_instituto]] */
 
-:: aniversario_instituto/sonido [opcion]
+:: aniversario_instituto/sonido [opcion provisional etapa-maquetas etapa-escena-local tipo-plata]
 Te ofreces a hacer el sonido, no a tocar
 /* 80% de éxito, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
 /* [[aniversario_instituto]] */
 
-:: aniversario_instituto/decir_no [opcion]
+:: aniversario_instituto/decir_no [opcion provisional etapa-maquetas etapa-escena-local tipo-plata]
 Dices que no: prefieres no mezclar el trabajo con la música
 /* 90% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
 /* [[aniversario_instituto]] */
 
-:: micro_abierto_con_el_sampler [situacion restoranes]
+:: micro_abierto_con_el_sampler [situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Molly, profesora de música, organiza el micrófono abierto del centro cultural · escena: escena_55 */
 El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
 
 /* opciones: [[micro_abierto_con_el_sampler/set_corto]] [[micro_abierto_con_el_sampler/de_fondo]] [[micro_abierto_con_el_sampler/antes_del_programa]] [[micro_abierto_con_el_sampler/no]] · [[Situaciones]] */
 
-:: micro_abierto_con_el_sampler/set_corto [opcion]
+:: micro_abierto_con_el_sampler/set_corto [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Un set de diez minutos con {samplear}, lo que tienes más armado
 /* 50% de éxito, 4 h, salud -1, oficio: directo */
 Diez minutos que pasan rápido. Al bajar, una mujer de pelo tomado te dice que tiene un café y que eso sonaría bien de fondo.
 
 /* [[micro_abierto_con_el_sampler]] */
 
-:: micro_abierto_con_el_sampler/de_fondo [opcion]
+:: micro_abierto_con_el_sampler/de_fondo [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Lo mismo, pero avisas que es música de fondo: que sigan conversando
 /* 55% de éxito, 4 h, oficio: directo */
 Nadie se calla y está bien: la sala suena distinta con tu música debajo. Al final, la dueña de un café te deja su número.
 
 /* [[micro_abierto_con_el_sampler]] */
 
-:: micro_abierto_con_el_sampler/antes_del_programa [opcion]
+:: micro_abierto_con_el_sampler/antes_del_programa [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Preguntas si puedes tocar mientras la gente llega, antes del programa
 /* 65% de éxito, 3 h, oficio: difusion */
 Tocas con las luces prendidas y la gente entrando. Dos personas te preguntan qué es eso que suena; una tiene un café.
 
 /* [[micro_abierto_con_el_sampler]] */
 
-:: micro_abierto_con_el_sampler/no [opcion]
+:: micro_abierto_con_el_sampler/no [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 No: te anotaste y te borras antes de que empiece
 /* 90% de éxito, sin oficio */
 Te vas con el sampler en la mochila sin haberlo sacado.
 
 /* [[micro_abierto_con_el_sampler]] */
 
-:: cafe_de_la_tarde [situacion restoranes]
+:: cafe_de_la_tarde [situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* Daniela, dueña de un café en el centro, te escuchó en el micrófono abierto · escena: escena_91 */
 Daniela te escribe: tiene un café chico en el centro y los sábados en la tarde se le llena de gente que conversa. Te ofrece dos horas de fondo con {samplear}, el consumo y veinte mil. «Nada fuerte, que se pueda hablar encima».
 
 /* opciones: [[cafe_de_la_tarde/tocar_lo_tuyo]] [[cafe_de_la_tarde/set_largo]] [[cafe_de_la_tarde/quincenal]] [[cafe_de_la_tarde/no]] · [[Situaciones]] */
 
-:: cafe_de_la_tarde/tocar_lo_tuyo [opcion]
+:: cafe_de_la_tarde/tocar_lo_tuyo [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Aceptas y tocas lo tuyo, bajito
 /* 60% de éxito, 4 h, oficio: directo */
 Dos horas de lo-fi entre tazas. Nadie aplaude y nadie se va; Daniela te paga en la caja y te pregunta si vuelves.
 
 /* [[cafe_de_la_tarde]] */
 
-:: cafe_de_la_tarde/set_largo [opcion]
+:: cafe_de_la_tarde/set_largo [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Aceptas y preparas un set largo solo para eso
 /* 60% de éxito, 8 h, oficio: produccion */
 Armas dos horas de ambient que no se repiten. Las preparas en la semana y las tocas con la ventana empañada. Te vas contento.
 
 /* [[cafe_de_la_tarde]] */
 
-:: cafe_de_la_tarde/quincenal [opcion]
+:: cafe_de_la_tarde/quincenal [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Le propones que sea cada quince días, desde ya
 /* 40% de éxito, 4 h, oficio: difusion */
 Daniela lo piensa un segundo y dice que sí: dos sábados al mes, cuarenta mil. Tu primera fecha fija, a diez cuadras de tu casa.
 
 /* [[cafe_de_la_tarde]] */
 
-:: cafe_de_la_tarde/no [opcion]
+:: cafe_de_la_tarde/no [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 Le dices que gracias, pero que lo tuyo no es música de fondo
 /* 90% de éxito, sin oficio */
 Daniela te dice que la puerta queda abierta. Te quedas pensando en eso camino a casa.
 
 /* [[cafe_de_la_tarde]] */
 
-:: restoran_de_la_costanera [situacion restoranes]
+:: restoran_de_la_costanera [situacion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 /* El restorán de la costanera, el dueño te escuchó en el café de Daniela · escena: escena_89 */
 El dueño de un restorán de la costanera comió en el café de Daniela un sábado y te quiere los jueves y viernes: música de fondo mientras la gente cena, volumen bajo, sin hablar por el micrófono. Ochenta mil al mes. El parlante es el del local.
 
 /* opciones: [[restoran_de_la_costanera/ambient]] [[restoran_de_la_costanera/deep_house]] [[restoran_de_la_costanera/negociar]] [[restoran_de_la_costanera/una_noche]] · [[Situaciones]] */
 
-:: restoran_de_la_costanera/ambient [opcion]
+:: restoran_de_la_costanera/ambient [opcion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Ambient para la cena: aceptas
 /* 55% de éxito, 3 h, oficio: directo */
 Los jueves y viernes se vuelven parte de la semana. Tocas mirando el mar por la ventana y la gente come sin saber que la música tiene autor.
 
 /* [[restoran_de_la_costanera]] */
 
-:: restoran_de_la_costanera/deep_house [opcion]
+:: restoran_de_la_costanera/deep_house [opcion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Deep house suave hacia el cierre, cuando quedan las mesas de amigos
 /* 45% de éxito, 3 h, oficio: directo */
 Las últimas mesas se quedan más de lo que pensaban. El dueño te presenta a gente que vuelve todas las semanas.
 
 /* [[restoran_de_la_costanera]] */
 
-:: restoran_de_la_costanera/negociar [opcion]
+:: restoran_de_la_costanera/negociar [opcion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Lo mismo, pero por ciento veinte: dos noches son dos noches
 /* 35% de éxito, 3 h, oficio: difusion */
 Te mira un rato largo y acepta. Aprendes que pedir no cuesta nada más que ese rato.
 
 /* [[restoran_de_la_costanera]] */
 
-:: restoran_de_la_costanera/una_noche [opcion]
+:: restoran_de_la_costanera/una_noche [opcion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Solo una noche, a prueba, por treinta mil
 /* 65% de éxito, 3 h, oficio: directo */
 Una noche de viernes. Suena bien, cobras y te vas en micro. El dueño dice que te va a llamar.
 
 /* [[restoran_de_la_costanera]] */
 
-:: la_mochila_y_la_micro [situacion restoranes]
+:: la_mochila_y_la_micro [situacion restoranes toda-etapa tipo-crear]
 /* La micro de las siete, un jueves de lluvia, camino al restorán · escena: escena_18 */
 Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.
 
 /* opciones: [[la_mochila_y_la_micro/en_micro]] [[la_mochila_y_la_micro/en_auto]] [[la_mochila_y_la_micro/te_quedas]] [[la_mochila_y_la_micro/con_teclado]] · [[Situaciones]] */
 
-:: la_mochila_y_la_micro/en_micro [opcion]
+:: la_mochila_y_la_micro/en_micro [opcion restoranes toda-etapa tipo-crear]
 Vas en micro, como siempre, con la mochila en las piernas
 /* 85% de éxito, sin oficio */
 Llegas mojado y a tiempo. Diez minutos después estás tocando con el abrigo puesto y nadie se da cuenta.
 
 /* [[la_mochila_y_la_micro]] */
 
-:: la_mochila_y_la_micro/en_auto [opcion]
+:: la_mochila_y_la_micro/en_auto [opcion restoranes toda-etapa tipo-crear]
 Pides que te lleven en auto y pagas la vuelta
 /* 90% de éxito, $8.000, sin oficio */
 Llegas seco. Te costó lo que ganas en media noche, pero el abrigo no gotea sobre el sampler.
 
 /* [[la_mochila_y_la_micro]] */
 
-:: la_mochila_y_la_micro/te_quedas [opcion]
+:: la_mochila_y_la_micro/te_quedas [opcion restoranes toda-etapa tipo-crear]
 Te quedas en casa y avisas que con este tiempo no
 /* 90% de éxito, credibilidad -1, sin oficio */
 El dueño contesta un «ok» corto. La noche que no fuiste no se paga, y la próxima te saluda con menos ganas.
 
 /* [[la_mochila_y_la_micro]] */
 
-:: la_mochila_y_la_micro/con_teclado [opcion]
+:: la_mochila_y_la_micro/con_teclado [opcion restoranes toda-etapa tipo-crear]
 Llevas también el teclado, por si acaso
 /* 55% de éxito, 2 h, oficio: directo */
 El teclado no cabe en la mochila: lo llevas abrazado en la micro. Tocas dos temas con acordes de verdad y el dueño lo nota.
 
 /* [[la_mochila_y_la_micro]] */
 
-:: invertir_en_el_circuito [situacion restoranes]
+:: invertir_en_el_circuito [situacion restoranes toda-etapa tipo-en-vivo]
 /* El parlante del local, zumba desde el primer set · escena: escena_89 */
 El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.
 
 /* opciones: [[invertir_en_el_circuito/comprar]] [[invertir_en_el_circuito/usado]] [[invertir_en_el_circuito/prestado]] [[invertir_en_el_circuito/del_local]] · [[Situaciones]] */
 
-:: invertir_en_el_circuito/comprar [opcion]
+:: invertir_en_el_circuito/comprar [opcion restoranes toda-etapa tipo-en-vivo]
 Compras un parlante portátil a batería y un atril, nuevos
 /* 95% de éxito, sin oficio */
 Lo pruebas en la pieza a volumen de café. Desde ahora el sonido de tus sets lo pones tú, en cualquier local.
 
 /* [[invertir_en_el_circuito]] */
 
-:: invertir_en_el_circuito/usado [opcion]
+:: invertir_en_el_circuito/usado [opcion restoranes toda-etapa tipo-en-vivo]
 Compras uno usado, de una banda que se separó
 /* 85% de éxito, sin oficio */
 Tiene una abolladura y suena perfecto. Desde ahora el sonido de tus sets lo pones tú.
 
 /* [[invertir_en_el_circuito]] */
 
-:: invertir_en_el_circuito/prestado [opcion]
+:: invertir_en_el_circuito/prestado [opcion restoranes toda-etapa tipo-en-vivo]
 Le pides uno prestado a Pablo por un tiempo
 /* 55% de éxito, oficio: difusion */
 Pablo te lo pasa con la condición de que lo cuides más que a él. Suena bien, pero no es tuyo: en cualquier momento te lo pide.
 
 /* [[invertir_en_el_circuito]] */
 
-:: invertir_en_el_circuito/del_local [opcion]
+:: invertir_en_el_circuito/del_local [opcion restoranes toda-etapa tipo-en-vivo]
 Sigues con el del local y aprendes a esquivar el zumbido
 /* 70% de éxito, 2 h, oficio: directo */
 Encuentras el volumen donde zumba menos. Funciona hasta que no funciona.
 
 /* [[invertir_en_el_circuito]] */
 
-:: temporada_de_verano [situacion restoranes]
+:: temporada_de_verano [situacion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 /* La terraza con turistas, enero y febrero en la costanera · escena: escena_90 */
 Verano. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas.
 
 /* opciones: [[temporada_de_verano/los_tres]] [[temporada_de_verano/uno]] [[temporada_de_verano/ciclo]] [[temporada_de_verano/no]] · [[Situaciones]] */
 
-:: temporada_de_verano/los_tres [opcion]
+:: temporada_de_verano/los_tres [opcion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Tomas los tres: un verano de tocar todas las noches
 /* 55% de éxito, 10 h, salud -1, oficio: directo */
 Enero y febrero pasan en micro, entre terrazas. Duermes poco, cobras bien y el sampler aprende contigo.
 
 /* [[temporada_de_verano]] */
 
-:: temporada_de_verano/uno [opcion]
+:: temporada_de_verano/uno [opcion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Tomas uno y cuidas el cuerpo
 /* 65% de éxito, 5 h, oficio: directo */
 La terraza, tres noches a la semana. El resto del verano es tuyo.
 
 /* [[temporada_de_verano]] */
 
-:: temporada_de_verano/ciclo [opcion]
+:: temporada_de_verano/ciclo [opcion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Les propones un ciclo con otros músicos de la ciudad, turnándose
 /* 45% de éxito, 6 h, oficio: difusion */
 Armas una lista de cinco personas que tocan en la ciudad y una tabla de fechas. Por primera vez el circuito tiene nombre y no es solo tuyo.
 
 /* [[temporada_de_verano]] */
 
-:: temporada_de_verano/no [opcion]
+:: temporada_de_verano/no [opcion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 No: el verano es para producir
 /* 90% de éxito, sin oficio */
 Dices que no a plata de verdad. La pieza con la ventana abierta y el sampler sobre el escritorio también es una decisión.
 
 /* [[temporada_de_verano]] */
 
-:: el_local_cambia_de_dueno [situacion restoranes]
+:: el_local_cambia_de_dueno [situacion restoranes toda-etapa tipo-en-vivo]
 /* El dueño nuevo del restorán, quiere «algo más alegre» · escena: escena_89 */
 El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.
 
 /* opciones: [[el_local_cambia_de_dueno/house_suave]] [[el_local_cambia_de_dueno/te_vas]] [[el_local_cambia_de_dueno/cumbia]] [[el_local_cambia_de_dueno/mes_de_prueba]] · [[Situaciones]] */
 
-:: el_local_cambia_de_dueno/house_suave [opcion]
+:: el_local_cambia_de_dueno/house_suave [opcion restoranes toda-etapa tipo-en-vivo]
 Le propones house, pero suave: que se mueva sin que nadie grite
 /* 55% de éxito, 3 h, oficio: directo */
 Subes el pulso un poco y bajas los agudos. El dueño asiente desde la caja. Sigues.
 
 /* [[el_local_cambia_de_dueno]] */
 
-:: el_local_cambia_de_dueno/te_vas [opcion]
+:: el_local_cambia_de_dueno/te_vas [opcion restoranes toda-etapa tipo-en-vivo]
 Le dices que lo tuyo es esto, y te vas
 /* 90% de éxito, sin oficio */
 Guardas el sampler con calma. Pierdes las dos noches, pero sales sabiendo qué haces y qué no.
 
 /* [[el_local_cambia_de_dueno]] */
 
-:: el_local_cambia_de_dueno/cumbia [opcion]
+:: el_local_cambia_de_dueno/cumbia [opcion restoranes toda-etapa tipo-en-vivo]
 Aceptas tocar cumbia con el sampler, a ver qué pasa
 /* 45% de éxito, 4 h, oficio: directo */
 Samplear cumbia resulta más difícil y más entretenido de lo que creías. La gente baila entre las mesas. No era tu plan.
 
 /* [[el_local_cambia_de_dueno]] */
 
-:: el_local_cambia_de_dueno/mes_de_prueba [opcion]
+:: el_local_cambia_de_dueno/mes_de_prueba [opcion restoranes toda-etapa tipo-en-vivo]
 Negocias un mes de prueba con lo tuyo, y después hablan
 /* 40% de éxito, 3 h, oficio: difusion */
 Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti.
 
 /* [[el_local_cambia_de_dueno]] */
+
+:: Plantillas [hub]
+Para escribir una situación nueva desde Twine: copia la plantilla que más se parezca (y sus cuatro opciones), cámbiale el nombre por el id nuevo (minúsculas y guiones bajos; las opciones se llaman `id/opcion`), rellena los textos y deja los comentarios /* */ con los números que propones. Nada de esto entra al juego solo: al importar, Claude la pasa al JSON con sus reglas y su test.
+
+* [[plantilla_en_vivo]]: tocar en vivo (un set con el sampler, un bar, un café)
+* [[plantilla_persona]]: un encuentro con alguien de tu red (entra o vuelve a tu red si sale bien)
+* [[plantilla_momento]]: un momento sin mucha apuesta (escuchar, descansar, crear)
+
+[[Situaciones]]
+
+:: plantilla_en_vivo [plantilla etapa-maquetas tipo-en-vivo]
+/* Nombre de pila, quién es (o el lugar, si no es una persona) · escena: escena_55 */
+Dónde estás, quién te lo ofrece y qué te propone, en tres o cuatro frases. Nombra tu equipo con {samplear} o {en_vivo}: el juego lo cambia por el tuyo.
+
+/* opciones: [[plantilla_en_vivo/tocar]] [[plantilla_en_vivo/prudente]] [[plantilla_en_vivo/negociar]] [[plantilla_en_vivo/no]] · [[Plantillas]] */
+
+:: plantilla_en_vivo/tocar [plantilla]
+Lo que haces si te lanzas (pide tocar en vivo)
+/* 55% de éxito, 4 h, salud -1, oficio: directo, pide: en_vivo, estilo: Lo-fi, si sale bien: contactos +1, si falla: credibilidad -1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_en_vivo]] */
+
+:: plantilla_en_vivo/prudente [plantilla]
+La versión más segura de lo mismo
+/* 65% de éxito, 3 h, oficio: difusion, si sale bien: contactos +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_en_vivo]] */
+
+:: plantilla_en_vivo/negociar [plantilla]
+Pides algo a cambio (plata, otra fecha, otro trato)
+/* 40% de éxito, oficio: difusion, si sale bien: credibilidad +1, si falla: contactos -1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_en_vivo]] */
+
+:: plantilla_en_vivo/no [plantilla]
+No vas, con una razón que se lea
+/* 90% de éxito, sin oficio, si sale bien: salud +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_en_vivo]] */
+
+:: plantilla_persona [plantilla toda-etapa tipo-relaciones]
+/* Nombre de pila, su relación contigo · id de la persona en tu red · escena: escena_30 */
+Qué pasa con esa persona y qué te pide o te ofrece. Si sale bien y no era de tu red, entra a ella.
+
+/* opciones: [[plantilla_persona/escuchar]] [[plantilla_persona/ayudar]] [[plantilla_persona/proponer]] [[plantilla_persona/postergar]] · [[Plantillas]] */
+
+:: plantilla_persona/escuchar [plantilla]
+Le dedicas tiempo
+/* 70% de éxito, 3 h, sin oficio, si sale bien: vinculos +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_persona]] */
+
+:: plantilla_persona/ayudar [plantilla]
+Haces algo concreto por ella
+/* 60% de éxito, 4 h, costo caja -1 o pesos, si sale bien: vinculos +1, credibilidad +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_persona]] */
+
+:: plantilla_persona/proponer [plantilla]
+Le propones algo de música
+/* 50% de éxito, oficio: difusion, si sale bien: contactos +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_persona]] */
+
+:: plantilla_persona/postergar [plantilla]
+Lo dejas para después
+/* 90% de éxito, sin oficio, costo vinculos -1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_persona]] */
+
+:: plantilla_momento [plantilla toda-etapa tipo-practicar]
+/* El lugar o el objeto (institución: no entra a la red) · escena: escena_48 */
+Una noche o una tarde sin nada que entregar. Qué hay delante y qué eliges hacer con ese rato.
+
+/* opciones: [[plantilla_momento/escuchar]] [[plantilla_momento/practicar]] [[plantilla_momento/crear]] [[plantilla_momento/dormir]] · [[Plantillas]] */
+
+:: plantilla_momento/escuchar [plantilla]
+Escuchas algo con atención (lleva estilo)
+/* 75% de éxito, 3 h, sin oficio, estilo: Ambient, si sale bien: motivacion +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_momento]] */
+
+:: plantilla_momento/practicar [plantilla]
+Practicas algo concreto
+/* 65% de éxito, 3 h, oficio: produccion, si sale bien: motivacion +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_momento]] */
+
+:: plantilla_momento/crear [plantilla]
+Empiezas o terminas algo tuyo
+/* 55% de éxito, 4 h, oficio: produccion, si sale bien: credibilidad +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_momento]] */
+
+:: plantilla_momento/dormir [plantilla]
+Descansas
+/* 90% de éxito, sin oficio, si sale bien: salud +1 */
+Lo que pasa después, en una o dos frases (la consecuencia).
+
+/* [[plantilla_momento]] */
 

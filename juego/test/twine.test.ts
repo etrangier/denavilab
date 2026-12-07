@@ -50,6 +50,57 @@ describe('twee', () => {
   });
 });
 
+describe('estructura para editar en la app de Twine (colores, etiquetas, grafo, plantillas)', () => {
+  const src = (n: string) => readFileSync(join(RAIZ, 'twine', 'denavi-prototipo', 'src', n), 'utf8');
+
+  it('StoryData trae los colores de las seis familias de etiquetas', () => {
+    const data = leerTwee(src('juego.twee')).find((p) => p.nombre === 'StoryData')!;
+    expect(JSON.parse(data.texto)['tag-colors']).toEqual({ situacion: 'green', opcion: 'blue', escena: 'purple', lugar: 'yellow', hub: 'orange', plantilla: 'red' });
+  });
+
+  it('cada situación y cada opción llevan catálogo, etapa y escena tipo; cada escena, su tipo corto', () => {
+    const sits = leerTwee(src('situaciones.twee'));
+    const catalogos = ['provisional', 'escalera', 'etapas', 'momentos', 'restoranes'];
+    for (const p of sits.filter((x) => x.etiquetas.includes('situacion') || x.etiquetas.includes('opcion'))) {
+      expect(p.etiquetas.filter((e) => catalogos.includes(e)), p.nombre).toHaveLength(1);
+      expect(p.etiquetas.some((e) => e.startsWith('etapa-') || e === 'toda-etapa'), p.nombre).toBe(true);
+      expect(p.etiquetas.filter((e) => e.startsWith('tipo-')), p.nombre).toHaveLength(1);
+    }
+    const sit = sits.find((p) => p.nombre === 'bar_viernes')!;
+    expect(sit.etiquetas).toEqual(['situacion', 'escalera', 'etapa-escena-local', 'etapa-circuito', 'etapa-media-jornada', 'etapa-vivir', 'tipo-en-vivo']);
+    expect(sits.find((p) => p.nombre === 'noche_de_discos')!.etiquetas).toContain('toda-etapa');
+    for (const p of leerTwee(src('escenas.twee')).filter((x) => x.etiquetas.includes('escena'))) expect(p.etiquetas.filter((e) => e.startsWith('tipo-')), p.nombre).toHaveLength(1);
+    // Índices por tipo y por etapa, con todas las situaciones.
+    const porTipo = sits.find((p) => p.nombre === 'Por tipo')!.texto;
+    const porEtapa = sits.find((p) => p.nombre === 'Por etapa')!.texto;
+    for (const p of sits.filter((x) => x.etiquetas.includes('situacion'))) { expect(porTipo).toContain(`[[${p.nombre}]]`); expect(porEtapa).toContain(`[[${p.nombre}]]`); }
+  });
+
+  it('las plantillas (tres situaciones con sus cuatro opciones) no son situaciones del juego y vuelven a situaciones.twee', async () => {
+    const { destino } = await import('../twine/partir_twee.ts');
+    const plantillas = leerTwee(src('situaciones.twee')).filter((p) => p.etiquetas.includes('plantilla'));
+    expect(plantillas.filter((p) => !p.nombre.includes('/')).map((p) => p.nombre)).toEqual(['plantilla_en_vivo', 'plantilla_persona', 'plantilla_momento']);
+    expect(plantillas.filter((p) => p.nombre.includes('/'))).toHaveLength(12);
+    for (const p of plantillas) { expect(p.etiquetas).not.toContain('situacion'); expect(p.etiquetas).not.toContain('opcion'); expect(destino(p)).toBe('situaciones.twee'); }
+    expect(destino({ nombre: 'Plantillas', etiquetas: ['hub'], texto: '' })).toBe('situaciones.twee');
+  });
+
+  it('el twee juntado ordena el grafo por familias: catálogos en columnas con las opciones a la derecha, escenas aparte', async () => {
+    const { juntar } = await import('../twine/juntar_twee.ts');
+    const { PASO } = await import('../twine/posiciones.ts');
+    const ps = leerTwee(juntar());
+    const xy = (n: string) => (ps.find((p) => p.nombre === n)!.meta!.position as string).split(',').map(Number) as [number, number];
+    expect(ps.filter((p) => p.meta?.position).length).toBe(ps.length - 4); // todos menos StoryTitle, StoryData, Estilos y Puente
+    const [sx, sy] = xy('microfono_abierto');
+    expect(xy('microfono_abierto/tocar_pista')).toEqual([sx + PASO, sy]);
+    expect(xy('microfono_abierto/no_ir')).toEqual([sx + 4 * PASO, sy]);
+    expect(xy('bar_viernes')[0]).toBeGreaterThan(sx + 4 * PASO);           // la escalera, en otra columna
+    expect(xy('escena_01')[0]).toBeGreaterThan(xy('plantilla_en_vivo')[0]); // las escenas, a la derecha de todo
+    expect(xy('Portada')[1]).toBeLessThan(sy);                              // las pantallas y hubs, en la fila de arriba
+    expect(new Set(ps.filter((p) => p.meta?.position).map((p) => p.meta!.position)).size).toBe(ps.length - 4); // sin cajas encimadas
+  });
+});
+
 describe('twee único para la app de Twine', () => {
   it('juntar y partir devuelve los mismos archivos de src/, aunque Twine agregue posiciones y renombre el guion', async () => {
     const { juntar, ORDEN } = await import('../twine/juntar_twee.ts');

@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url';
 import { leerTwee, type Pasaje } from './twee.ts';
 import { JUNTADO, SRC } from './juntar_twee.ts';
 
-const HUBS: Record<string, string> = { Situaciones: 'situaciones.twee', Escenas: 'escenas.twee', Lugares: 'lugares.twee', Retratos: 'retratos.twee' };
+const HUBS: Record<string, string> = { Situaciones: 'situaciones.twee', 'Por tipo': 'situaciones.twee', 'Por etapa': 'situaciones.twee', Plantillas: 'situaciones.twee', Escenas: 'escenas.twee', Lugares: 'lugares.twee', Retratos: 'retratos.twee' };
 /** Twine exporta el guion y la hoja de estilo con estos nombres; aquí se llaman Puente y Estilos. */
 const RENOMBRES: Record<string, string> = { 'Story JavaScript': 'Puente', 'Story Stylesheet': 'Estilos' };
 
 export function destino(p: Pasaje): string {
   if (HUBS[p.nombre] && p.etiquetas.includes('hub')) return HUBS[p.nombre]!;
-  if (p.etiquetas.some((e) => e === 'situacion' || e === 'opcion')) return 'situaciones.twee';
+  if (p.etiquetas.some((e) => e === 'situacion' || e === 'opcion' || e === 'plantilla')) return 'situaciones.twee';
   if (p.etiquetas.includes('escena')) return 'escenas.twee';
   if (p.etiquetas.includes('lugar')) return 'lugares.twee';
   if (p.nombre === 'Retratos' && p.etiquetas.includes('datos')) return 'retratos.twee';

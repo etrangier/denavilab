@@ -7,7 +7,15 @@ Denavi: Life
   "format": "SugarCube",
   "format-version": "2.37.3",
   "start": "Portada",
-  "zoom": 0.6
+  "zoom": 0.6,
+  "tag-colors": {
+    "situacion": "green",
+    "opcion": "blue",
+    "escena": "purple",
+    "lugar": "yellow",
+    "hub": "orange",
+    "plantilla": "red"
+  }
 }
 
 :: Estilos [stylesheet]
