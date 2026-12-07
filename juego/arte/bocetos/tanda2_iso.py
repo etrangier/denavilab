@@ -499,50 +499,48 @@ def e44(f):
     ex, ey = cabeza(X, Y); moneda(d, ex + 2, ey + q['fl']); return im
 
 
-def e45(f):  # en la cubierta del ferry (redibujada 2026-12-06): casco blanco, caseta con ventanas, chimenea, baranda
+def e45(f):  # dentro del ferry (pedido del dueño, 2026-12-06): salón de pasajeros, el protagonista de espaldas mirando
+    # el mar por la ventana con el grabador en alto; filas de asientos azules, pasamanos, chaleco salvavidas, el mar y el
+    # cielo del atardecer en cada ventana, y el teléfono que vibra
     q = cuadro(f); q['f'] = f
-    im, d = bahia(f, con_orilla=False)
-    ALT = 10; oy = OY - ALT                                                 # la cubierta va ALT px sobre el agua
-    # la estela y el agua que levanta el casco
-    for k in range(5):
-        a = iso(-2 - k * 2, LADO + 1 + k); d.line([(a[0] - 10 - (f + k) % 3, a[1] + 2), (a[0] + 6, a[1] + 2)], fill=(206, 210, 194) if k % 2 else (108, 144, 132))
-    BLANCO, CASCO, CASCO_OSC = P['blanco'], (214, 212, 204), (164, 166, 162)
-    prisma(d, 0, 0, 0, LADO, LADO, ALT, (BLANCO, CASCO, CASCO_OSC))         # el casco; la franja azul por la línea de flotación
-    a, b, c = iso(0, LADO), iso(LADO, LADO), iso(LADO, 0)
-    d.line([(a[0], a[1] - 3), (b[0], b[1] - 3), (c[0], c[1] - 3)], fill=(58, 84, 110), width=2)
-    piso(d, a=P['madera'], b=P['madera_osc'], baldosa=5, oy=oy)             # la cubierta de tablas
-    # la caseta del puente al fondo: blanca, con ventanas oscuras en las dos caras y la chimenea con franja roja
-    prisma(d, 0, 0, 0, 11, 8, 22, (CASCO, BLANCO, CASCO), oy=oy)
-    for k in (1, 4, 7):
-        en_muro(d, 'der', k, 12, 2, 6, P['pantalla'], contorno=LINEA, oy=oy)
-    for k in (1, 4):
-        en_muro(d, 'izq', k, 12, 2, 6, P['pantalla'], contorno=LINEA, oy=oy)
-    prisma(d, 2, 2, 22, 3, 3, 12, (P['gris_osc'], P['gris'], P['gris_osc']), oy=oy)
-    cx, cy = iso(3, 5); d.line([(cx - 4, cy - 22 - ALT - 8), (cx + 4, cy - 22 - ALT - 8)], fill=P['rojo'], width=2)
-    for k in range(3):                                                      # el humo, que se va con el viento
-        d.point((cx + 2 + k * 5 + (f % 2), cy - 22 - ALT - 14 - k * 2 - (f + k) % 2), fill=(180, 184, 190))
-    # salvavidas naranjo colgado en la caseta y la baranda por los dos bordes de atrás
-    sx, sy = iso(11, 6); d.ellipse([sx - 3, sy - ALT - 16, sx + 3, sy - ALT - 10], outline=P['coral'], width=2)
-    for k in range(11, LADO + 1, 5):
-        a = iso(k, 0, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-    for k in range(8, LADO + 1, 5):
-        a = iso(0, k, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-    a, b, c = iso(0, LADO, oy=oy), iso(0, 8, oy=oy), iso(11, 0, oy=oy), 
-    e = iso(LADO, 0, oy=oy)
-    d.line([(a[0], a[1] - 9), (b[0], b[1] - 9)], fill=P['plata']); d.line([(c[0], c[1] - 9), (e[0], e[1] - 9)], fill=P['plata'])
-    # el protagonista con gorra en la cubierta, el grabador en alto contra el viento, y el teléfono que vibra
-    X, Y = poner(im, gorra(yo(q)), 17, 20, dz=0, oy=oy); d = ImageDraw.Draw(im)
-    d.rectangle([X + 8, Y - 36, X + 9, Y - 28], fill=LINEA); d.point((X + 8, Y - 37), fill=P['rojo'])
-    viento(d, X - 36, Y - 36, f); viento(d, X + 14, Y - 44, f + 2); viento(d, X - 20, Y + 2, f + 1, n=2)
-    ex, ey = cabeza(X, Y)
-    d.rectangle([ex - 14, ey - 4 + q['fl'], ex - 11, ey + 1 + q['fl']], fill=P['pantalla'], outline=LINEA)   # el teléfono
-    if f % 2: d.line([(ex - 17, ey - 3), (ex - 16, ey - 3)], fill=P['crema']); d.line([(ex - 9, ey - 3), (ex - 8, ey - 3)], fill=P['crema'])
-    # baranda del frente, por delante del personaje, con el poste de la esquina
-    for k in range(0, LADO + 1, 5):
-        a = iso(k, LADO, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-        a = iso(LADO, k, oy=oy); d.line([(a[0], a[1]), (a[0], a[1] - 9)], fill=P['plata'])
-    a, b, c = iso(0, LADO, oy=oy), iso(LADO, LADO, oy=oy), iso(LADO, 0, oy=oy)
-    d.line([(a[0], a[1] - 9), (b[0], b[1] - 9), (c[0], c[1] - 9)], fill=P['plata'])
+    im, d = lienzo((26, 30, 40))
+    muros(d, izq=(196, 198, 196), der=(214, 216, 212))                      # paredes claras de ferry, piso de linóleo gris
+    piso(d, a=(96, 100, 106), b=(88, 92, 98), baldosa=5)
+    # ventanales corridos en las dos paredes: cielo del atardecer arriba, el mar abajo, la ola que pasa con el cuadro
+    CIELO, MAR, MAR_LUZ = (214, 170, 130), (86, 122, 114), (218, 182, 112)
+    for muro, desde, n in (('der', 3, 3), ('izq', 9, 2)):
+        for k in range(n):
+            a = desde + k * 9
+            pts = en_muro(d, muro, a, 22, 7, 16, CIELO, (120, 122, 126))
+            en_muro(d, muro, a, 22, 7, 7, MAR, None)
+            (x0, y0), (x1, y1) = sorted((pts[0], pts[1]))                   # de izquierda a derecha en pantalla
+            dy = (y1 - y0) / max(1, x1 - x0)
+            for t in range(3):                                              # trazos de agua y uno de luz del sol
+                sx = 1 + (t * 4 + f * 2) % 9
+                yy = y0 + 10 + t * 2 + int(sx * dy)
+                d.line([(x0 + sx, yy), (x0 + sx + 2, yy)], fill=MAR_LUZ if t == 1 else (108, 144, 132))
+            d.line([pts[0], pts[1]], fill=(120, 122, 126)); d.line([pts[3], pts[2]], fill=(120, 122, 126))
+    # pasamanos amarillo bajo las ventanas de la pared derecha, chaleco salvavidas naranjo en la izquierda
+    r0, r1 = iso(2, 0), iso(LADO - 1, 0)
+    d.line([(r0[0], r0[1] - 18), (r1[0], r1[1] - 18)], fill=P['amarillo'], width=2)
+    c = en_muro(d, 'izq', 3, 24, 3, 9, P['coral'], LINEA); d.line([(c[0][0] + 2, c[0][1] + 3), (c[3][0] + 2, c[3][1] - 2)], fill=LINEA)
+    # filas de asientos azules mirando al frente (hacia quien mira), con respaldo y patas
+    AZUL = ((78, 104, 150), (44, 62, 100), (60, 84, 126))
+    for (x, y) in ((4, 12), (12, 12), (4, 20), (12, 20), (20, 20)):
+        prisma(d, x, y, 0, 6, 3, 6, AZUL)                                   # el asiento
+        prisma(d, x, y, 6, 6, 1, 9, AZUL)                                   # el respaldo
+    # el protagonista de pie junto a la ventana de la derecha, de espaldas, con gorra y el grabador en alto
+    sp = gorra(pose_de_espaldas(yo(q)))
+    X, Y = poner(im, sp, 17, 3, dz=0); d = ImageDraw.Draw(im)
+    d.rectangle([X + 8, Y - 38, X + 9, Y - 30], fill=LINEA); d.point((X + 8, Y - 39), fill=P['rojo'])   # grabador en alto
+    d.rectangle([X + 7, Y - 30, X + 9, Y - 28], fill=P['piel'])                                          # la mano que lo sostiene
+    viento(d, X - 2, Y - 50, f, n=2)                                        # el viento, afuera, tras el vidrio
+    ex, ey = cabeza(X, Y)                                                   # el teléfono vibrando a su lado
+    px_, py_ = X - 16, Y - 22 + q['fl']                                     # junto a la cadera izquierda, a la altura del bolsillo
+    d.rectangle([px_, py_, px_ + 4, py_ + 7], fill=P['pantalla'], outline=LINEA); d.point((px_ + 2, py_ + 1), fill=P['teal'])
+    if f % 2:
+        d.line([(px_ - 3, py_ + 1), (px_ - 2, py_ + 1)], fill=P['crema']); d.line([(px_ - 3, py_ + 5), (px_ - 2, py_ + 5)], fill=P['crema'])
+        d.line([(px_ + 6, py_ + 1), (px_ + 7, py_ + 1)], fill=P['crema']); d.line([(px_ + 6, py_ + 5), (px_ + 7, py_ + 5)], fill=P['crema'])
     return im
 
 
