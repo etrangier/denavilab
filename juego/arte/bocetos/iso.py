@@ -1153,14 +1153,30 @@ def viento(d, X, Y, f=0, n=3):
 DURACIONES = [400, 400, 250, 400]
 
 
+def con_mejora(nombre, frames):
+    """Los cuadros del dueño para ese nombre (arte/mejorados/), si existen y calzan en tamaño y cantidad; si no, los dados."""
+    try:
+        from aseprite import mejorado, _ajustar
+        m = mejorado(nombre)
+        if m is None: return frames
+        out = _ajustar(m[0], frames[0].size, len(frames), nombre)
+        print(f'  {nombre}: versión mejorada del dueño')
+        return out
+    except Exception as e:  # una mejora mal hecha no debe romper la tanda: se avisa y se usa el dibujo por código
+        print(f'  {nombre}: no se pudo usar la mejora ({e})')
+        return frames
+
+
 def cuadro(f):
     """Parámetros del cuadro f: respiración del personaje, pestañeo, flote del emote."""
     return dict(bob=(0, 1, 1, 0)[f], cerrado=(f == 2), fl=(0, -1, -2, -1)[f])  # el emote flota 2 px, en onda
 
 
 def guardar(nombre, frames, carpeta, escala=ESCALA, png=False):
-    """GIF animado (y PNG del primer cuadro si png=True) escalado sin suavizar."""
+    """GIF animado (y PNG del primer cuadro si png=True) escalado sin suavizar. Si el dueño dejó una versión mejorada
+    en arte/mejorados/ (aseprite.py), se guarda esa en vez de la dibujada por código."""
     carpeta.mkdir(parents=True, exist_ok=True)
+    frames = con_mejora(nombre, frames)
     grandes = [fr.resize((fr.width * escala, fr.height * escala), Image.NEAREST).convert('RGB') for fr in frames]
     if png: grandes[0].save(carpeta / f'{nombre}.png')
     grandes[0].save(carpeta / f'{nombre}.gif', save_all=True, append_images=grandes[1:], duration=DURACIONES[:len(frames)], loop=0)
