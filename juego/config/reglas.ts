@@ -494,7 +494,7 @@ export const zReglas = z.object({
     nivelMedio: z.number().default(5),
     porNivel: z.number().default(1),
     estilosSugeridos: z.array(z.string()).default([
-      'Electrónica', 'Synth pop', 'Indie', 'Ambient', 'House', 'Techno', 'French touch', 'Hip hop', 'Trap',
+      'Electrónica', 'Synth pop', 'Indie', 'Ambient', 'House', 'Deep house', 'Techno', 'French touch', 'Hip hop', 'Trap',
       'Pop', 'Rock', 'Folk', 'Cumbia', 'Música chilena de raíz', 'Jazz', 'Instrumental', 'Lo-fi', 'Bandas sonoras',
     ]),
     preguntasPorEdad: z.object({
@@ -685,6 +685,22 @@ export const zReglas = z.object({
     averia: z.object({ prob: z.number().int().default(2), reparar: z.number().default(0.2) }).prefault({}),
     // Equipo sin usar durante estos trimestres: el juego te pregunta por él en diciembre.
     sinUsarRondas: z.number().int().default(4),
+  }).prefault({}),
+  // ── Tocar en vivo: la preparación cuenta (DISENO_RESTORANES.md §3) ────────
+  enVivo: z.object({
+    preparacion: z.object({
+      // Dominio del equipo con `en_vivo` que usas: desde dominioMin suma bonoDominio; desde dominioAlto, bonoDominioAlto.
+      dominioMin: z.number().default(3), bonoDominio: z.number().int().default(5),
+      dominioAlto: z.number().default(6), bonoDominioAlto: z.number().int().default(10),
+      // Horas de práctica de `directo` a la semana este trimestre desde las que cuenta el ensayo.
+      horasEnsayo: z.number().default(2), bonoEnsayo: z.number().int().default(5),
+      // El equipo lleva menos de su curva contigo: todavía no lo conoces.
+      castigoCurva: z.number().int().default(-10),
+      // Tope de la suma de bonificaciones.
+      tope: z.number().int().default(15),
+      // Tocar con el sonido del local (opciones con `sonido: "local"`) sin equipo que amplifique.
+      sinAmplificar: z.number().int().default(-10),
+    }).prefault({}),
   }).prefault({}),
   // ── Aprender música de verdad (DISENO_CREAR.md, parte C) ──────────────────
   estudio: z.object({

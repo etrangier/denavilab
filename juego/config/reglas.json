@@ -614,6 +614,7 @@
       "Indie",
       "Ambient",
       "House",
+      "Deep house",
       "Techno",
       "French touch",
       "Hip hop",
@@ -849,6 +850,19 @@
       "reparar": 0.2
     },
     "sinUsarRondas": 4
+  },
+  "enVivo": {
+    "preparacion": {
+      "dominioMin": 3,
+      "bonoDominio": 5,
+      "dominioAlto": 6,
+      "bonoDominioAlto": 10,
+      "horasEnsayo": 2,
+      "bonoEnsayo": 5,
+      "castigoCurva": -10,
+      "tope": 15,
+      "sinAmplificar": -10
+    }
   },
   "estudio": {
     "bono": 2,

@@ -8,7 +8,7 @@ import { zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
 // ── Equipos (DISENO_SETUP.md) ───────────────────────────────────────────────
-export const CAPACIDADES = ['samplear', 'secuenciar', 'sintetizar', 'teclas', 'cuerdas', 'grabar', 'mezclar', 'monitorear', 'en_vivo'] as const;
+export const CAPACIDADES = ['samplear', 'secuenciar', 'sintetizar', 'teclas', 'cuerdas', 'grabar', 'mezclar', 'monitorear', 'en_vivo', 'amplificar'] as const;
 export type Capacidad = (typeof CAPACIDADES)[number];
 export const zCapacidad = z.enum(CAPACIDADES);
 export const TIPOS_EQUIPO = ['sampler', 'sintetizador', 'teclado', 'controlador', 'guitarra', 'bajo', 'cuerdas', 'bateria', 'voz', 'consola', 'software', 'otro'] as const;
@@ -53,6 +53,10 @@ export const zOpcion = z.object({
   compra: z.string().optional(),
   // Con `usado`, la compra cobra el precio usado del catálogo.
   usado: z.boolean().optional(),
+  // Fuentes de ingreso (por id) que sueltas al elegirla, pase lo que pase (DISENO_RESTORANES.md §4: irse del local).
+  suelta: z.array(z.string()).optional(),
+  // 'local': se toca con el sonido del lugar, que zumba (DISENO_RESTORANES.md §3): resta mientras no tengas `amplificar`.
+  sonido: z.enum(['local']).optional(),
   multiplicaOyentes: z.number().min(1).optional(),
   // 'fondo': si sale bien, firmas un convenio con hitos.
   especial: z.enum(['fondo']).optional(),
@@ -76,9 +80,14 @@ const zCondicion = z.object({
   persona: z.string().optional(),
   // Un equipo del catálogo que tienes (DISENO_SETUP.md §8): la situación aparece solo si lo compraste.
   equipo: z.string().optional(),
+  // Un hito ya logrado (DISENO_RESTORANES.md §5): la situación aparece solo después de él.
+  hito: z.string().optional(),
+  // Una fuente de ingreso activa (por id); con `min`, los trimestres que lleva abierta.
+  fuente: z.string().optional(),
   min: z.number().optional(),
   max: z.number().optional(),
-}).refine((c) => [c.variable, c.persona, c.equipo].filter((x) => x !== undefined).length === 1, 'Una condición es sobre una variable, sobre una persona o sobre un equipo.');
+}).refine((c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente].filter((x) => x !== undefined).length === 1,
+  'Una condición es sobre una variable, una persona, un equipo, un hito o una fuente.');
 
 export const zSituacion = z.object({
   id: z.string().min(1),

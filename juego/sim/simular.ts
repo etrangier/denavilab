@@ -198,6 +198,23 @@ export const POLITICAS: Politica[] = [
       return e.ronda === 1 ? { ...j, plan: { ...e.plan, vinculos: 0, cuidar: [] } } : j;
     },
   },
+  // El circuito de los restoranes (DISENO_RESTORANES.md §7): como cuida_nuevos, ensaya directo 2 h a la semana desde
+  // la primera ronda y toma toda opción del circuito que abra o mantenga una fuente, compre el parlante o toque en vivo.
+  {
+    nombre: 'restoranes',
+    descripcion: 'Como cuida_nuevos; practica directo 2 h, toma el micro abierto, el café, el restorán, el parlante y el verano',
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'cuida_nuevos')!.elegir(e, m);
+      const plan = { ...(j.plan ?? e.plan) };
+      if ((plan.practica.directo ?? 0) < 2) plan.practica = { ...plan.practica, directo: 2 };
+      const ids = new Set(['micro_abierto_con_el_sampler', 'cafe_de_la_tarde', 'restoran_de_la_costanera', 'la_mochila_y_la_micro',
+        'invertir_en_el_circuito', 'temporada_de_verano', 'el_local_cambia_de_dueno']);
+      if (!ids.has(e.situacion!.id)) return { ...j, plan };
+      const ops = e.situacion!.opciones.filter((o) => o.origen === 'situacion');
+      const preferida = ops.find((o) => o.id === 'usado') ?? ops.find((o) => o.fuente) ?? ops.find((o) => o.pide === 'en_vivo') ?? ops.find((o) => o.id === 'en_micro');
+      return preferida ? { opcion: preferida.id, inversion: 0, plan } : { ...j, plan };
+    },
+  },
   {
     nombre: 'azar',
     descripcion: 'Una opción cualquiera (referencia: jugar sin pensar)',

@@ -7,7 +7,7 @@ import type { Capacidad, Equipos, TipoEquipo } from '../datos/esquema.ts';
 import { d100En, dadoEn } from './azar.ts';
 import { guardarSemilla, tocarArea } from './crear.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
-import type { Equipo, Estado, EstadoEquipo, OpcionPreparada } from './tipos.ts';
+import type { Equipo, Estado, EstadoEquipo, Modificador, OpcionPreparada } from './tipos.ts';
 
 /** Capacidades que trae cada tipo cuando el perfil no las dice. */
 export const CAPACIDADES_POR_TIPO: Record<TipoEquipo, Capacidad[]> = {
@@ -27,7 +27,7 @@ export const CAPACIDADES_POR_TIPO: Record<TipoEquipo, Capacidad[]> = {
 
 export const NOMBRE_CAPACIDAD: Record<Capacidad, string> = {
   samplear: 'samplear', secuenciar: 'secuenciar', sintetizar: 'sintetizar', teclas: 'tocar teclas', cuerdas: 'tocar cuerdas',
-  grabar: 'grabar', mezclar: 'mezclar', monitorear: 'monitorear', en_vivo: 'tocar en vivo',
+  grabar: 'grabar', mezclar: 'mezclar', monitorear: 'monitorear', en_vivo: 'tocar en vivo', amplificar: 'amplificar',
 };
 
 /** Las capacidades de producción que cuentan para el sonido: producir es samplear, secuenciar o sintetizar. */
@@ -99,6 +99,40 @@ export function conPrestado(o: OpcionPreparada, e: Pick<Estado, 'equipo' | 'plan
     ...o, texto: `Pides prestado algo para ${NOMBRE_CAPACIDAD[o.pide]} y ${texto.charAt(0).toLowerCase()}${texto.slice(1)}`,
     prob: Math.max(1, o.prob + p.prob), horas: (o.horas ?? 0) + p.horas, prestado: true,
   };
+}
+
+/**
+ * La preparación cuenta en vivo (DISENO_RESTORANES.md §3): en una opción que pide `en_vivo`, el dominio del equipo con
+ * que tocas suma (no si es prestado), haber ensayado `directo` este trimestre suma, un equipo recién comprado resta,
+ * y tocar con el sonido del local (`sonido: "local"`) resta mientras nada tuyo amplifique. Las sumas tienen tope.
+ */
+export function modificadoresDePreparacion(
+  e: Pick<Estado, 'equipo' | 'plan' | 'ronda'>, o: Pick<OpcionPreparada, 'pide' | 'prestado' | 'sonido'>, r: Reglas,
+): Modificador[] {
+  if (o.pide !== 'en_vivo') return [];
+  const c = r.enVivo.preparacion;
+  const bonos: Modificador[] = [];
+  const mods: Modificador[] = [];
+  const vivo = enUso(e).filter((x) => x.capacidades.includes('en_vivo'));
+  const mejor = vivo.sort((a, b) => (e.equipo.dominio[b.id] ?? 0) - (e.equipo.dominio[a.id] ?? 0))[0];
+  if (mejor && !o.prestado) {
+    const d = e.equipo.dominio[mejor.id] ?? 0;
+    if (mejor.comprado !== undefined && e.ronda - mejor.comprado < (mejor.aprendizaje?.rondas ?? 1)) {
+      mods.push({ causa: `Todavía no conoces tu ${mejor.apodo}`, valor: c.castigoCurva });
+    } else if (d >= c.dominioAlto) {
+      bonos.push({ causa: `Dominas tu ${mejor.apodo} (${Math.floor(d)})`, valor: c.bonoDominioAlto });
+    } else if (d >= c.dominioMin) {
+      bonos.push({ causa: `Dominas tu ${mejor.apodo} (${Math.floor(d)})`, valor: c.bonoDominio });
+    }
+  }
+  if ((e.plan.practica.directo ?? 0) >= c.horasEnsayo) bonos.push({ causa: 'Ensayaste este trimestre', valor: c.bonoEnsayo });
+  let suma = 0;
+  for (const b of bonos) {
+    const cabe = Math.max(0, Math.min(b.valor, c.tope - suma));
+    if (cabe > 0) { mods.push({ ...b, valor: cabe }); suma += cabe; }
+  }
+  if (o.sonido === 'local' && !tienes(e, 'amplificar')) mods.push({ causa: 'El sonido del local zumba', valor: c.sinAmplificar });
+  return mods;
 }
 
 const redondear = (x: number) => Math.round(x * 1000) / 1000;

@@ -91,6 +91,10 @@ export type OpcionPreparada = {
   cantidades?: Partial<Record<CantidadId, number>>;
   /** Pesos que cuesta (gasto musical), pase lo que pase. */
   costoPesos?: number;
+  /** Se toca con el sonido del local (DISENO_RESTORANES.md §3): resta sin `amplificar`. */
+  sonido?: 'local';
+  /** Fuentes de ingreso que sueltas al elegirla. */
+  suelta?: string[];
   /** Pesos que entran si sale bien (ingreso musical). */
   ingreso?: number;
   /** Horas que toma en el trimestre. */
