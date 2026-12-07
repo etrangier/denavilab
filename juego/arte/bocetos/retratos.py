@@ -6,7 +6,7 @@ Uso: python3 retratos.py
 """
 from collections import Counter
 from PIL import Image, ImageDraw, ImageFilter
-from iso import AQUI, LINEA
+from iso import con_mejora, AQUI, LINEA
 
 FUENTE = AQUI.parent / 'retratos' / 'fuente'
 SALIDA = AQUI.parent / 'retratos'
@@ -114,6 +114,7 @@ def main():
     for i, (nombre, (archivo, caja)) in enumerate(RETRATOS.items()):
         im = Image.open(FUENTE / archivo).crop(caja)
         r = adaptar(im)
+        r = con_mejora(nombre, [r])[0]                                  # arte/mejorados/<nombre>.aseprite manda
         g = r.resize((LADO * 4, LADO * 4), Image.NEAREST)
         g.save(SALIDA / f'{nombre}.png')   # a 4x (192 px): el navegador lo muestra a 96 px sin tener que agrandarlo, y queda nítido en pantallas Retina
         r.save(SALIDA / f'{nombre}-48.png')  # el original de 48 px, por si hace falta

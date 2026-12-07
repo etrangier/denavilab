@@ -19,6 +19,7 @@ def dibujar(nombre, trazos):
     # margen de 1 px alrededor
     marco = Image.new('RGBA', (im.width + 2, im.height + 2), (0, 0, 0, 0))
     marco.paste(im, (1, 1))
+    marco = iso.con_mejora(nombre, [marco])[0]                               # arte/mejorados/<nombre>.aseprite manda
     grande = marco.resize((marco.width * ESCALA, marco.height * ESCALA), Image.NEAREST)
     SALIDA.mkdir(parents=True, exist_ok=True)
     grande.save(SALIDA / f'{nombre}.png')

@@ -7,7 +7,7 @@ cuerpo. Diseños a partir de dibujos del dueño.
 Uso: python3 personajes.py  ->  sprite/<nombre>-001.png, -002.png y vinetas/personajes-hoja.png
 """
 from PIL import Image, ImageDraw
-from iso import ABIERTO, recolorear, P, AQUI, sala_ensayo, poner, ESCALA, N
+from iso import ABIERTO, con_mejora, recolorear, P, AQUI, sala_ensayo, poner, ESCALA, N
 
 PIEL = (240, 184, 138)
 PIEL_CLARA = (255, 217, 174)
@@ -397,8 +397,10 @@ def hacer(nombre, c, masculino=False):
         pintar_mapa(px, peinado['frente'], c['pelo'])
         pulir_pelo(px, c['pelo'], c['piel'])
         extras(s, c['extras'], c['ropa'], c['piel'])
-        s.save(AQUI / 'sprite' / f'{nombre}-{sufijo}.png')
         salida.append(s)
+    salida = con_mejora(nombre, salida)                                     # arte/mejorados/<nombre>.aseprite manda (dos cuadros)
+    for s, sufijo in zip(salida, ('001', '002')):
+        s.save(AQUI / 'sprite' / f'{nombre}-{sufijo}.png')
     return salida
 
 
