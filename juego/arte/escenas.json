@@ -810,6 +810,76 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_71.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_72",
+      "numero": 72,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Caminando por el pueblo con audífonos",
+      "texto": "Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_72.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_73",
+      "numero": 73,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Escribiendo letras frente a la bahía",
+      "texto": "Sentado en una piedra de la orilla, de espaldas al que mira y de frente a la bahía: la gorra, el bloc en la rodilla, el EP-133 al lado sobre la piedra, y el viento.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_73.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_74",
+      "numero": 74,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Escribiendo letras en el tronco varado",
+      "texto": "Sentado en un tronco varado de la orilla, con el bloc de notas en las rodillas y el lápiz que avanza; el EP-133 a su lado y el sol bajando sobre el agua.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_74.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_75",
+      "numero": 75,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Tocando en el ciclo de electrónica",
+      "texto": "Club oscuro: láseres que giran, haces de color sobre la tarima y la gente bailando de espaldas frente a ti, que tocas con los audífonos puestos.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_75.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_76",
+      "numero": 76,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Tocando de día en la costanera",
+      "texto": "Una tarima chica en la costanera, con banderines que se mecen y el mar atrás: tú con gorra en el sampler, gente que baila, una niña, y otros que pasan.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_76.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_77",
+      "numero": 77,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "En un concierto de electrónica, entre el público",
+      "texto": "Tú de espaldas entre la gente que baila, en un club: el DJ al fondo bajo una pantalla LED con el ecualizador, láseres y haces de color.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_77.gif",
+      "musica": null,
+      "notas": ""
+    },
+    {
+      "id": "escena_78",
+      "numero": 78,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Festival de electrónica de noche, entre el público",
+      "texto": "Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_78.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

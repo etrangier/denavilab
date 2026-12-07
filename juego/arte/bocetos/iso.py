@@ -1172,11 +1172,13 @@ def cuadro(f):
     return dict(bob=(0, 1, 1, 0)[f], cerrado=(f == 2), fl=(0, -1, -2, -1)[f])  # el emote flota 2 px, en onda
 
 
-def guardar(nombre, frames, carpeta, escala=ESCALA, png=False):
+def guardar(nombre, frames, carpeta, escala=ESCALA, png=False, duraciones=None):
     """GIF animado (y PNG del primer cuadro si png=True) escalado sin suavizar. Si el dueño dejó una versión mejorada
     en arte/mejorados/ (aseprite.py), se guarda esa en vez de la dibujada por código."""
     carpeta.mkdir(parents=True, exist_ok=True)
     frames = con_mejora(nombre, frames)
     grandes = [fr.resize((fr.width * escala, fr.height * escala), Image.NEAREST).convert('RGB') for fr in frames]
     if png: grandes[0].save(carpeta / f'{nombre}.png')
-    grandes[0].save(carpeta / f'{nombre}.gif', save_all=True, append_images=grandes[1:], duration=DURACIONES[:len(frames)], loop=0)
+    dur = list(duraciones or DURACIONES)[:len(frames)]
+    dur += [dur[-1]] * (len(frames) - len(dur))
+    grandes[0].save(carpeta / f'{nombre}.gif', save_all=True, append_images=grandes[1:], duration=dur, loop=0)

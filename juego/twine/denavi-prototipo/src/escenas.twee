@@ -93,6 +93,13 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_68]] ✓
 * [[escena_69]] ✓
 * [[escena_71]] ✓
+* [[escena_72]] ✓
+* [[escena_73]] ✓
+* [[escena_74]] ✓
+* [[escena_75]] ✓
+* [[escena_76]] ✓
+* [[escena_77]] ✓
+* [[escena_78]] ✓
 
 [[Inicio]]
 
@@ -823,6 +830,76 @@ musica:
 notas: 
 
 Un bote en la bahía al atardecer, el cerro nevado al fondo y el sol bajando sobre el agua: tú sentado con el EP-133 sobre las rodillas, tocando para nadie.
+
+/* [[Escenas]] */
+
+:: escena_72 [escena tocar-en-vivo-publico-y-lugares]
+título: Caminando por el pueblo con audífonos
+imagen: arte/bocetos/vinetas/tanda3/escena_72.gif
+musica: 
+notas: 
+
+Caminas por la vereda con los audífonos puestos y el pueblo pasa detrás, lento: casas de calamina, cercos, un farol, los cerros nevados al fondo.
+
+/* [[Escenas]] */
+
+:: escena_73 [escena tocar-en-vivo-publico-y-lugares]
+título: Escribiendo letras frente a la bahía
+imagen: arte/bocetos/vinetas/tanda3/escena_73.gif
+musica: 
+notas: 
+
+Sentado en una piedra de la orilla, de espaldas al que mira y de frente a la bahía: la gorra, el bloc en la rodilla, el EP-133 al lado sobre la piedra, y el viento.
+
+/* [[Escenas]] */
+
+:: escena_74 [escena tocar-en-vivo-publico-y-lugares]
+título: Escribiendo letras en el tronco varado
+imagen: arte/bocetos/vinetas/tanda3/escena_74.gif
+musica: 
+notas: 
+
+Sentado en un tronco varado de la orilla, con el bloc de notas en las rodillas y el lápiz que avanza; el EP-133 a su lado y el sol bajando sobre el agua.
+
+/* [[Escenas]] */
+
+:: escena_75 [escena tocar-en-vivo-publico-y-lugares]
+título: Tocando en el ciclo de electrónica
+imagen: arte/bocetos/vinetas/tanda3/escena_75.gif
+musica: 
+notas: 
+
+Club oscuro: láseres que giran, haces de color sobre la tarima y la gente bailando de espaldas frente a ti, que tocas con los audífonos puestos.
+
+/* [[Escenas]] */
+
+:: escena_76 [escena tocar-en-vivo-publico-y-lugares]
+título: Tocando de día en la costanera
+imagen: arte/bocetos/vinetas/tanda3/escena_76.gif
+musica: 
+notas: 
+
+Una tarima chica en la costanera, con banderines que se mecen y el mar atrás: tú con gorra en el sampler, gente que baila, una niña, y otros que pasan.
+
+/* [[Escenas]] */
+
+:: escena_77 [escena tocar-en-vivo-publico-y-lugares]
+título: En un concierto de electrónica, entre el público
+imagen: arte/bocetos/vinetas/tanda3/escena_77.gif
+musica: 
+notas: 
+
+Tú de espaldas entre la gente que baila, en un club: el DJ al fondo bajo una pantalla LED con el ecualizador, láseres y haces de color.
+
+/* [[Escenas]] */
+
+:: escena_78 [escena tocar-en-vivo-publico-y-lugares]
+título: Festival de electrónica de noche, entre el público
+imagen: arte/bocetos/vinetas/tanda3/escena_78.gif
+musica: 
+notas: 
+
+Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.
 
 /* [[Escenas]] */
 

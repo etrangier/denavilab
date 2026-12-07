@@ -196,7 +196,11 @@ def inventario():
     for e in escenas:
         for ruta in [e['imagen']] + list((e.get('variantes') or {}).values()):
             nombre = Path(ruta).stem
-            items.append(('escenas', nombre, [RAIZ / ruta], (160, 160), 4))
+            ruta_abs = RAIZ / ruta
+            n = 4
+            if ruta_abs.exists():
+                with Image.open(ruta_abs) as im: n = getattr(im, 'n_frames', 1)
+            items.append(('escenas', nombre, [ruta_abs], (160, 160), n))
     items.append(('portada', 'portada', [AQUI / 'vinetas' / 'portada.gif'], (160, 160), 4))
     for p1 in sorted((AQUI / 'sprite').glob('*-001.png')):
         nombre = p1.name[:-8]
