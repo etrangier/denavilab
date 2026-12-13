@@ -75,7 +75,12 @@
           "consecuencia": "{frag:declinas}"
         }
       ],
-      "escena": "escena_20"
+      "escena": "escena_20",
+      "condiciones": [
+        {
+          "hito": "primer_tema_publicado"
+        }
+      ]
     },
     {
       "id": "voz_coro",
@@ -213,7 +218,12 @@
           }
         }
       ],
-      "escena": "escena_22"
+      "escena": "escena_22",
+      "condiciones": [
+        {
+          "hito": "primer_tema_publicado"
+        }
+      ]
     },
     {
       "id": "bar_viernes",

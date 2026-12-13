@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { leerTwee } from '../twine/twee.ts';
+import { conTextoNuevo, leerTwee, reemplazarPasaje, sinComentarios } from '../twine/twee.ts';
 import { leerSituaciones } from '../twine/twee_a_situaciones.ts';
 import { leerEscena } from '../twine/twee_a_escenas.ts';
 import { leerLugar } from '../twine/twee_a_lugares.ts';
@@ -48,6 +48,23 @@ describe('twee', () => {
     const lugares = leerTwee(readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/lugares.twee'), 'utf8')).filter((p) => p.etiquetas.includes('lugar'));
     expect(lugares.length).toBe(10);
     expect(leerLugar(lugares[0]!.texto).nombre).toBe('una tienda de vinilos en Punta Arenas');
+  });
+});
+
+describe('el editor de textos en local (menú «Editar textos», POST /editar de twine:servir)', () => {
+  const src = readFileSync(join(RAIZ, 'twine/denavi-prototipo/src/situaciones.twee'), 'utf8');
+
+  it('guardar el mismo texto visible no cambia ningún pasaje del archivo', () => {
+    for (const p of leerTwee(src)) expect(reemplazarPasaje(src, p.nombre, sinComentarios(p.texto)), p.nombre).toBe(src);
+  });
+
+  it('el texto nuevo deja cada comentario donde estaba: nota y escena arriba, el dado tras la primera línea de la opción, el enlace al final', () => {
+    const opcion = 'Diez minutos con {samplear}\n/* 50% de éxito, 4 h */\nAl bajar, alguien te habla.\n\n/* [[micro]] */';
+    expect(conTextoNuevo(opcion, 'Diez minutos\nOtra consecuencia, más larga.\nEn dos líneas.')).toBe('Diez minutos\n/* 50% de éxito, 4 h */\nOtra consecuencia, más larga.\nEn dos líneas.\n\n/* [[micro]] */');
+    const situacion = '/* nota: algo */\n/* Molly, profesora · escena: escena_55 */\nEl micrófono abierto.\n\n/* opciones: [[a]] */';
+    expect(conTextoNuevo(situacion, 'Nuevo relato.')).toBe('/* nota: algo */\n/* Molly, profesora · escena: escena_55 */\nNuevo relato.\n\n/* opciones: [[a]] */');
+    expect(reemplazarPasaje(':: a [x]\nhola\n\n:: b\nchao\n', 'a', 'HOLA')).toBe(':: a [x]\nHOLA\n\n:: b\nchao\n');
+    expect(reemplazarPasaje(':: a\nhola\n', 'no_existe', 'x')).toBeNull();
   });
 });
 

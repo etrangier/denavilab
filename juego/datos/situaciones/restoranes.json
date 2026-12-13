@@ -9,7 +9,7 @@
     "rol": "profesora de música, organiza el micrófono abierto del centro cultural",
     "id": "molly"
    },
-   "texto": "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
+   "texto": "El micrófono abierto del centro cultural, el de cada mes. Te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
    "nota": "Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez.",
    "repetible": true,
    "peso": 1.5,
@@ -710,10 +710,10 @@
    "id": "el_camino_del_sampler",
    "persona": {
     "nombre": "Daniela",
-    "rol": "dueña de un café chico del centro; el primero de tu lista",
+    "rol": "dueña de un café chico del centro; el primero de tu lista, todavía no sabe quién eres",
     "id": "daniela"
    },
-   "texto": "Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero y la dueña, Daniela, te dijo sin que preguntaras: «si tocas algo tranquilo, avísame». Podrías dedicarle el año a esto.",
+   "texto": "Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero: la dueña, Daniela, limpiaba mesas y había música bajita. No le dijiste nada todavía. Podrías dedicarle el año a esto.",
    "nota": "La decisión de entrada al camino del sampler (DISENO_SAMPLER_EN_VIVO.md §4.1): elegirlo ordena la semana solo (seis horas de componer, dos de ensayar), mete a Daniela en la red y abre la llave camino_del_sampler. Existe para que el circuito sea una decisión y no un azar.",
    "peso": 1.4,
    "etapaMax": 0,
@@ -746,7 +746,7 @@
        "camino_del_sampler"
       ]
      },
-     "consecuencia": "Anotas los ocho locales en la libreta y le escribes a Daniela esa misma noche. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente."
+     "consecuencia": "Anotas los ocho locales en la libreta y esa misma noche le escribes a Daniela: quién eres, qué tocas, un enlace. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente."
     },
     {
      "id": "camino_sx",

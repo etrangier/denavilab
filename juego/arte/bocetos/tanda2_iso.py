@@ -262,7 +262,7 @@ def e21(f):
 
 
 def e22(f):
-    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); parlante(d, 1, 16, 12, 3, 3); parlante(d, 14, 1, 12, 3, 3)
+    q = cuadro(f); q['f'] = f; im, d = pieza(f=f); cama(d, LADO - 10, 1); parlante(d, 1, 16, 12, 3, 3, f=f); parlante(d, 14, 1, 12, 3, 3, f=f)
     d, X, Y, _ = al_escritorio(im, q, 1, 8, audifonos(persona('yo', True)), equipos=[('notebook', 4, 1)])
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); corazon(d, ex + 10, ey + 6 - q['fl']); return im
 
@@ -287,7 +287,7 @@ def e24(f):
 
 def e25(f):
     q = cuadro(f); q['f'] = f; im, d = bar(f); escenario(d, 2, 2, 14, 12)
-    parlante(d, 2, 10, 14); parlante(d, 13, 2, 12); microfono(d, 9, 9, 30)
+    parlante(d, 2, 10, 14, f=f); parlante(d, 13, 2, 12, f=f); microfono(d, 9, 9, 30)
     X, Y = poner(im, yo(q), 8, 8, dz=6); d = ImageDraw.Draw(im)
     equipo(d, 6, 6, 6, 'ep133')
     # El público un poco más lejos de la tarima, para que se vea al protagonista tocar sobre la mesita (pedido del dueño).
@@ -298,7 +298,7 @@ def e25(f):
 
 
 def e26(f):
-    q = cuadro(f); q['f'] = f; im, d = bar(f); escenario(d, 2, 2, 14, 12); parlante(d, 2, 10, 14); microfono(d, 9, 9, 30)
+    q = cuadro(f); q['f'] = f; im, d = bar(f); escenario(d, 2, 2, 14, 12); parlante(d, 2, 10, 14, f=f); microfono(d, 9, 9, 30)
     X, Y = poner(im, yo(q), 8, 8, dz=6); d = ImageDraw.Draw(im)
     meson(d, 16, 20, 12, 4, 12)
     X2, Y2 = poner(im, otro('barman', q), 18, 18, dz=0); d = ImageDraw.Draw(im)
@@ -425,7 +425,7 @@ def e35(f):
 
 
 def e36(f):
-    q = cuadro(f); q['f'] = f; im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14)
+    q = cuadro(f); q['f'] = f; im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14, f=f)
     X, Y = poner(im, otro('musico', q), 10, 10, dz=0); d = ImageDraw.Draw(im); bajo(d, X - 18, Y - 16)
     X2, Y2 = poner(im, yo(q), 18, 14, dz=0); d = ImageDraw.Draw(im)
     X3, Y3 = poner(im, otro('amiga'), 24, 26, dz=0, dx=-(3 - f) * 2); d = ImageDraw.Draw(im)
@@ -645,7 +645,7 @@ def e53(f):
         for px, py in ((1 + k * 9, 1), (9 + k * 9, 1), (1 + k * 9, 7), (9 + k * 9, 7)):
             a = iso(px, py); d.line([(a[0], a[1]), (a[0], a[1] - 22)], fill=P['metal'])
         prisma(d, 1 + k * 9, 1, 22, 9, 7, 2, c, contorno=LINEA)
-    parlante(d, 20, 3, 14)
+    parlante(d, 20, 3, 14, f=f)
     sx, sy = iso(22, 5)
     for k in range(3): nota(d, sx - 6 + k * 6, sy - 40 - ((k + f) % 3) * 3, (P['amarillo'], P['coral'], P['teal'])[k])
     X, Y = poner(im, yo(q), 14, 18, dz=0); d = ImageDraw.Draw(im)

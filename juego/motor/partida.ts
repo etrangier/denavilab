@@ -126,6 +126,8 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
     ? c.hito in e.hitos
     : c.fuente !== undefined
     ? cumpleCondicionFuente(e, c.fuente, c.min)
+    : c.ronda
+    ? (c.min === undefined || e.ronda >= c.min) && (c.max === undefined || e.ronda <= c.max)
     : c.variable === undefined
       ? cumpleCondicionPersona(e, c)
       : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));

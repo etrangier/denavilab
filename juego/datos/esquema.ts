@@ -96,10 +96,12 @@ const zCondicion = z.object({
   hito: z.string().optional(),
   // Una fuente de ingreso activa (por id); con `min`, los trimestres que lleva abierta.
   fuente: z.string().optional(),
+  // La ronda (DISENO_PUBLICO.md §4d, «el trimestre 1 sin historia previa»): con `min`, desde qué trimestre puede aparecer.
+  ronda: z.literal(true).optional(),
   min: z.number().optional(),
   max: z.number().optional(),
-}).refine((c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente].filter((x) => x !== undefined).length === 1,
-  'Una condición es sobre una variable, una persona, un equipo, un hito o una fuente.');
+}).refine((c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente, c.ronda].filter((x) => x !== undefined).length === 1,
+  'Una condición es sobre una variable, una persona, un equipo, un hito, una fuente o la ronda.');
 
 export const zSituacion = z.object({
   id: z.string().min(1),

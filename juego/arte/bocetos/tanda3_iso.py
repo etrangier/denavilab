@@ -98,7 +98,7 @@ def cuadro3(f):
 def bar_con_escenario(f, w=12, h=10):
     im, d = bar(f); im.info['escenario'] = True
     telon(d, 'izq', 1, h + 1); telon(d, 'der', 1, w + 1)             # cortina detrás de la tarima
-    escenario(d, 2, 2, w, h); parlante(d, 2, h - 2, 14); microfono(d, w + 1, 5, 20, z=6)   # delante y a la derecha del cantante, la cápsula a la altura de la boca
+    escenario(d, 2, 2, w, h); parlante(d, 2, h - 2, 14, f=f); microfono(d, w + 1, 5, 20, z=6)   # delante y a la derecha del cantante, la cápsula a la altura de la boca
     return im, d
 
 
@@ -116,19 +116,19 @@ def local(f, noche=False, ventana_en='der', muro_izq=(132, 104, 84), muro_der=(1
 def pizarra(d, muro='der', a=2, z=26, w=7, alt=14):
     """Pizarra de menú en el muro: marco de madera, fondo oscuro y tres líneas de tiza de colores."""
     pts = en_muro(d, muro, a, z, w, alt, (34, 40, 38), P['madera_osc'])
-    (x0, y0), (x1, y1) = pts[0], pts[1]
-    dy = (y1 - y0) / max(1, (x1 - x0))
+    (x0, y0), dy = borde_superior(pts)
     for k, c in enumerate((P['crema'], P['coral'], P['teal'])):
         sx0, sx1 = 2, w * 2 - 3 - (k % 2) * 3
         d.line([(x0 + sx0, y0 + 4 + k * 4 + int(sx0 * dy)), (x0 + sx1, y0 + 4 + k * 4 + int(sx1 * dy))], fill=c)
 
 
-def lampara_colgante(d, x, y, z=34, color=P['coral']):
+def lampara_colgante(d, x, y, z=34, color=P['coral'], f=0):
     """Ampolleta colgando del cielo sobre una mesa: cable, pantalla cónica y luz."""
     X, Y = iso(x, y); Y -= z
     d.line([(X, Y - 18), (X, Y - 6)], fill=LINEA)
     d.polygon([(X - 4, Y), (X, Y - 6), (X + 4, Y)], fill=color, outline=LINEA)
-    d.point((X, Y + 1), fill=P['amarillo']); d.point((X - 1, Y + 1), fill=(255, 236, 160)); d.point((X + 1, Y + 1), fill=(255, 236, 160))
+    d.point((X, Y + 1), fill=P['amarillo'])
+    if f % 4 != 2: d.point((X - 1, Y + 1), fill=(255, 236, 160)); d.point((X + 1, Y + 1), fill=(255, 236, 160))   # titila
 
 
 def cafetera(d, x, y, z, f=0):
@@ -202,7 +202,7 @@ def e55(f):  # micro abierto con público pequeño pero interesado, pegado al es
 
 
 def e56(f):  # bar lleno que aplaude
-    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12)
+    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12, f=f)
     hm = mesa_sampler(d, 8, 5)
     X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
     manos_tocando(d, yo(q), *hm, f)
@@ -232,7 +232,7 @@ def e57(f):  # en la plaza con el sampler a pilas: una señora y una niña se de
 
 
 def e58(f):  # telonero: escenario grande, la banda principal espera al costado y el público todavía está en la barra
-    q = cuadro3(f); im, d = bar(f); im.info['escenario'] = True; telon(d, 'izq', 1, 13); telon(d, 'der', 1, 19); escenario(d, 2, 2, 18, 12, 7); parlante(d, 2, 11, 16); parlante(d, 17, 2, 16); microfono(d, 14, 4, 22, z=7)
+    q = cuadro3(f); im, d = bar(f); im.info['escenario'] = True; telon(d, 'izq', 1, 13); telon(d, 'der', 1, 19); escenario(d, 2, 2, 18, 12, 7); parlante(d, 2, 11, 16, f=f); parlante(d, 17, 2, 16, f=f); microfono(d, 14, 4, 22, z=7)
     d = luces_escenario(im, 2, 2, f)
     hm = mesa_sampler(d, 9, 6, 7)
     X, Y = poner(im, yo(q), 8, 5, dz=7); d = ImageDraw.Draw(im)
@@ -266,7 +266,7 @@ def e60(f):  # tocando en el living de la hermana para la familia
 
 
 def e61(f):  # el primer tema con el que la gente baila
-    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12)
+    q = cuadro3(f); im, d = bar_con_escenario(f, 14, 10); parlante(d, 13, 2, 12, f=f)
     hm = mesa_sampler(d, 8, 5)
     X, Y = poner(im, yo(q), 7, 4, dz=6); d = ImageDraw.Draw(im)
     manos_tocando(d, yo(q), *hm, f)
@@ -288,7 +288,7 @@ def e62(f):  # después del toque alguien se acerca a conversar
 
 
 def e63(f):  # guardando los cables solo, con el bar ya vacío
-    q = cuadro3(f); im, d = bar(f); escenario(d, 2, 2, 12, 10); parlante(d, 2, 8, 14)
+    q = cuadro3(f); im, d = bar(f); escenario(d, 2, 2, 12, 10); parlante(d, 2, 8, 14, f=f)
     cables(d, [iso(10, 10), iso(8, 6), iso(5, 9), iso(7, 12)])
     equipo(d, 4, 4, 6, 'caja'); equipo(d, 8, 4, 6, 'ep133')
     X, Y = poner(im, pose_sentado(yo(q)), 10, 13, dz=6); d = ImageDraw.Draw(im)
@@ -317,7 +317,7 @@ def e65(f):  # taller: enseñando el sampler a un grupo chico
 
 
 def e66(f):  # jam en el garage: bajo, teclado y sampler
-    q = cuadro3(f); im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14)
+    q = cuadro3(f); im, d = sala_ensayo(f); amplificador(d, 2, 4); parlante(d, LADO - 6, 2, 14, f=f)
     X, Y = poner(im, otro('musico', q), 8, 10, dz=0); d = ImageDraw.Draw(im); bajo(d, X - 18, Y - 16)
     X2, Y2 = poner(im, otro('rizada'), 18, 8, dz=0); d = ImageDraw.Draw(im)
     mesa_chica(d, 16, 10); equipo(d, 17, 11, 9, 'mpk')
@@ -334,7 +334,7 @@ def e67(f):  # fonda: la gente pasa con bolsas, una sola baila
     for px, py in ((1, 1), (11, 1), (1, 7), (11, 7)):
         a = iso(px, py); d.line([(a[0], a[1]), (a[0], a[1] - 22)], fill=P['metal'])
     prisma(d, 1, 1, 22, 11, 7, 2, ROSA, contorno=LINEA)
-    im.info['escenario'] = True; escenario(d, 14, 2, 10, 8); parlante(d, 22, 2, 12); mesa_sampler(d, 17, 5)
+    im.info['escenario'] = True; escenario(d, 14, 2, 10, 8); parlante(d, 22, 2, 12, f=f); mesa_sampler(d, 17, 5)
     X, Y = poner(im, yo(q), 16, 4, dz=6); d = ImageDraw.Draw(im)
     g = gente(im, q, [('morena', 18, 14, 'baila'), ('publico', 8, 18, 'camina'), ('pelirroja', 14, 24, 'camina'), ('mayor', 24, 22, 'quieto')])
     d = ImageDraw.Draw(im)
@@ -355,7 +355,7 @@ def e68(f):  # en el terminal del ferry, con viento y dos personas que esperan
 
 def e69(f):  # festival de noche: escenario mediano, luces y público grande
     q = cuadro3(f); im, d = exterior(f=f, noche=True)
-    im.info['escenario'] = True; escenario(d, 2, 2, 18, 10, 8); parlante(d, 2, 9, 18); parlante(d, 17, 2, 18); d = luces_escenario(im, 2, 2, f)
+    im.info['escenario'] = True; escenario(d, 2, 2, 18, 10, 8); parlante(d, 2, 9, 18, f=f); parlante(d, 17, 2, 18, f=f); d = luces_escenario(im, 2, 2, f)
     hm = mesa_sampler(d, 8, 5, 8)
     X, Y = poner(im, yo(q), 7, 4, dz=8); d = ImageDraw.Draw(im)
     manos_tocando(d, yo(q), *hm, f)
@@ -537,7 +537,7 @@ def club(f, laser=True):
     """Un club oscuro de electrónica: paredes casi negras, piso oscuro, tarima baja, parlantes grandes y haces de luz."""
     im, d = lienzo(NOCHE); im.info['escenario'] = True
     muros(d, izq=(26, 22, 38), der=(32, 28, 46)); piso(d, a=(30, 28, 40), b=(24, 22, 34), baldosa=5)
-    escenario(d, 2, 2, 14, 10, 5); parlante(d, 2, 10, 20, 4, 4); parlante(d, 14, 2, 20, 4, 4)
+    escenario(d, 2, 2, 14, 10, 5); parlante(d, 2, 10, 20, 4, 4, f=f); parlante(d, 14, 2, 20, 4, 4, f=f)
     d = luces_escenario(im, 2, 2, f, colores=((214, 70, 150), P['teal'], (120, 240, 120), (250, 200, 80)))
     if laser: d = laseres(im, (iso(2, 2)[0], iso(2, 2)[1] - 60), f)
     return im, d
@@ -607,7 +607,7 @@ def e76(f):  # tocando de día en la costanera (redibujada: entorno completo, pe
     d.rectangle([0, 46, N, 60], fill=P['mar'])                                                                               # el mar
     for k in range(9): x = (k * 19 + f * 2) % N; d.line([(x, 49 + (k * 5) % 10), (x + 5, 49 + (k * 5) % 10)], fill=P['mar_claro'])
     _pavimento(d, 60); _baranda(d, 60)
-    im.info['escenario'] = True; escenario(d, 2, 2, 12, 8, 4); parlante(d, 2, 8, 14); parlante(d, 12, 2, 14)
+    im.info['escenario'] = True; escenario(d, 2, 2, 12, 8, 4); parlante(d, 2, 8, 14, f=f); parlante(d, 12, 2, 14, f=f)
     poste(d, -9, 16, 40); poste(d, 36, 4, 40)                                                                                # dos faroles de la costanera
     banca(d, 32, 26, 8); arbusto(d, -8, 30); arbusto(d, 38, 32)
     for (x, y) in ((1, 1), (13, 1)):                                                                                         # dos postes con la guirnalda
@@ -660,7 +660,7 @@ def e78(f):  # festival de electrónica de noche (redibujado: entorno completo):
         A, B = iso(a, 2), iso(a + 1, 2)
         return [(A[0], A[1] - z), (B[0], B[1] - z), (B[0], B[1] - z - alt), (A[0], A[1] - z - alt)]
     barras_led(d, pts, f, n=14)
-    parlante(d, 1, 11, 24, 4, 4); parlante(d, 17, 1, 24, 4, 4)
+    parlante(d, 1, 11, 24, 4, 4, f=f); parlante(d, 17, 1, 24, 4, 4, f=f)
     for (x, y) in ((-10, 10), (32, -6)):                                                                                       # torres de luz a los lados
         X, Y = poste(d, x, y, 62, luz=False)
         d.rectangle([X - 4, Y - 66, X + 4, Y - 62], fill=P['gris_osc'], outline=LINEA)
@@ -862,9 +862,9 @@ def e87(f):  # el sampler nuevo recién sacado de la caja: sentado en la alfombr
 
 def e89(f):  # el restorán de la costanera de tarde: parejas comiendo al fondo, tú adelante en el rincón con el sampler sobre el atril
     q = cuadro3(f); im, d = local(f, ventana_en='izq')
-    pizarra(d, 'izq', 22, 26, 6, 12); botellas(d, 'der', 21, 32, 8); planta(d, LADO - 3, LADO - 4, 16)   # el menú en la pizarra, la repisa sobre la caja, la planta del rincón
+    pizarra(d, 'izq', 22, 26, 6, 12); botellas(d, 'der', 21, 32, 8); planta(d, LADO - 3, LADO - 4, 16, f=f)   # el menú en la pizarra, la repisa sobre la caja, la planta del rincón
     meson(d, LADO - 7, 1, 6, 3, 12)                                                      # la caja, al fondo a la derecha
-    for (lx, ly) in ((6, 5), (25, 7), (22, 23)): lampara_colgante(d, lx, ly)             # una lámpara sobre cada mesa
+    for (lx, ly) in ((6, 5), (25, 7), (22, 23)): lampara_colgante(d, lx, ly, f=f)        # una lámpara sobre cada mesa
     g = mesa_con_gente(im, q, 2, 2, ('publico', 'pelirroja'), f) + mesa_con_gente(im, q, 21, 4, ('mayor', 'publico2'), f) + \
         mesa_con_gente(im, q, 20, 20, ('rizada', None), f)
     d = ImageDraw.Draw(im)
@@ -895,7 +895,7 @@ def e90(f):  # la terraza de verano con turistas: la costanera, mesas afuera con
     hm = mesa_sampler(d, 4, 23, 3)
     X, Y = poner(im, sp, 5, 21, dz=3); d = ImageDraw.Draw(im)
     manos_tocando(d, sp, *hm, f)
-    parlante(d, 2, 27, 12, 3, 3)                                                         # el parlante portátil, chico, a tu izquierda y delante
+    parlante(d, 2, 27, 12, 3, 3, f=f)                                                         # el parlante portátil, chico, a tu izquierda y delante
     for k, (quien, gx, gy) in enumerate(g):
         if k % 2 == 0: ex, ey = cabeza(gx, gy); nota(d, ex + 3, ey - 2 + q['fl'], (P['teal'], P['coral'], P['amarillo'])[(k // 2) % 3])
     ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); return im
@@ -903,11 +903,11 @@ def e90(f):  # la terraza de verano con turistas: la costanera, mesas afuera con
 
 def e91(f):  # el café de Daniela: ella detrás de la barra, dos mesas de gente conversando y tú adelante con el sampler sobre una mesa chica
     q = cuadro3(f); im, d = local(f, ventana_en='izq', muro_izq=(170, 150, 120), muro_der=(190, 170, 140), piso_a=(120, 96, 70), piso_b=(106, 84, 60))
-    pizarra(d, 'der', 15, 28, 6, 12); afiche(d, 'izq', 22, 26, 5, 10, P['rosa']); planta(d, LADO - 3, LADO - 4, 14)   # el menú, un afiche de un ciclo y la planta del rincón
+    pizarra(d, 'der', 15, 28, 6, 12); afiche(d, 'izq', 22, 26, 5, 10, P['rosa']); planta(d, LADO - 3, LADO - 4, 14, f=f)   # el menú, un afiche de un ciclo y la planta del rincón
     X2, Y2 = poner(im, otro('daniela', q), LADO - 6, 0, dz=0); d = ImageDraw.Draw(im)   # Daniela, detrás de la barra
     meson(d, LADO - 9, 3, 8, 3, 12); equipo(d, LADO - 6, 4, 12, 'taza'); vapor(d, *iso(LADO - 5, 4), f=f)
     cafetera(d, LADO - 9, 3, 12, f)                                                      # la máquina de café en la punta de la barra
-    for (lx, ly) in ((6, 5), (22, 17)): lampara_colgante(d, lx, ly, 34, P['teal'])        # una lámpara sobre cada mesa
+    for (lx, ly) in ((6, 5), (22, 17)): lampara_colgante(d, lx, ly, 34, P['teal'], f=f)        # una lámpara sobre cada mesa
     g = mesa_con_gente(im, q, 2, 2, ('molly', 'morena'), f, platos=False) + mesa_con_gente(im, q, 20, 15, ('amiga', None), f, platos=False)
     d = ImageDraw.Draw(im)
     for k, (quien, gx, gy) in enumerate(g):
