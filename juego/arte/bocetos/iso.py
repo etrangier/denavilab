@@ -159,8 +159,14 @@ def ventana(d, muro='der', a=12, z=24, w=9, alt=18, noche=False, abierta=False, 
     # travesaños
     mx = (x0 + x1) // 2
     d.line([(mx, (pts[0][1] + pts[1][1]) // 2), (mx, (pts[3][1] + pts[2][1]) // 2)], fill=P['madera_osc'])
-    dy = (pts[1][1] - pts[0][1]) / max(1, (pts[1][0] - pts[0][0]))
     d.line([(x0, y0 + alt // 2), (pts[1][0], pts[1][1] + alt // 2)], fill=P['madera_osc'])
+    (x0, y0), dy = borde_superior(pts)                                   # desde la esquina izquierda, con la pendiente del muro
+    if not noche and not lluvia:                                         # de día pasa un pájaro: dos alas que aletean, un píxel más allá por cuadro
+        bx = 3 + f + (w * 2 - 10) * (a % 2); by = 3 + (f % 2)
+        ala = (0, -1, 0, -1)[f]
+        for sx, sy in ((bx, by + 1 + ala), (bx + 1, by), (bx + 2, by + 1 + ala)):
+            if 1 <= sx < w * 2 - 1:
+                d.point((x0 + sx, y0 + sy + int(sx * dy)), fill=P['madera_osc'])
     if noche:
         for k, (sx, sy) in enumerate(((2, 3), (w * 2 - 3, 5), (4, 11), (w * 2 - 5, 13))):
             if (k + f) % 4 != 1:
@@ -174,6 +180,13 @@ def ventana(d, muro='der', a=12, z=24, w=9, alt=18, noche=False, abierta=False, 
             if sx < w * 2 - 1:
                 d.line([(x0 + sx, y0 + sy + int(sx * dy)), (x0 + sx, y0 + sy + 3 + int(sx * dy))], fill=(150, 190, 220))
     return pts
+
+
+def borde_superior(pts):
+    """La esquina superior izquierda en pantalla de un paralelogramo de en_muro y la pendiente de su borde superior,
+    cualquiera sea el muro (en el izquierdo los puntos vienen al revés)."""
+    (x0, y0), (x1, y1) = sorted([pts[0], pts[1]])
+    return (x0, y0), (y1 - y0) / max(1, x1 - x0)
 
 
 def afiche(d, muro='izq', a=4, z=26, w=6, alt=14, color=None, ox=OX, oy=OY):
@@ -202,7 +215,7 @@ def repisa(d, muro='izq', a=12, z=36, w=8, ox=OX, oy=OY):
     d.point([(x1 - 3, y1 - 7), (x1 - 1, y1 - 7), (x1 - 2, y1 - 6), (x1 - 2, y1 - 8)], fill=P['pasto'])
 
 
-def planta(d, x, y, alto=14, ox=OX, oy=OY):
+def planta(d, x, y, alto=14, ox=OX, oy=OY, f=0):
     """Planta de piso en un macetero."""
     # macetero redondo de greda: base, cuerpo, borde y tierra
     X, Y = iso(x, y, ox, oy); X += 0; Y += 3                       # centro de la base en el piso
@@ -213,7 +226,8 @@ def planta(d, x, y, alto=14, ox=OX, oy=OY):
     d.ellipse([X - 2, Y - 7, X + 2, Y - 5], fill=(60, 44, 36))      # tierra
     Y -= 6
     d.line([(X, Y), (X, Y - alto)], fill=(44, 70, 52))
-    for k, (dx, dy) in enumerate(((-4, -6), (4, -8), (-3, -11), (3, -13), (0, -alto - 2))):
+    mece = (0, 1, 1, 0)[f % 4]                                      # las dos hojas de arriba se mecen un píxel
+    for k, (dx, dy) in enumerate(((-4, -6), (4, -8), (-3, -11), (3 + mece, -13), (mece, -alto - 2))):
         d.ellipse([X + dx - 2, Y + dy - 1, X + dx + 2, Y + dy + 1], fill=P['pasto'] if k % 2 else (82, 120, 90), outline=(44, 70, 52))
 
 
@@ -230,7 +244,7 @@ def cortinas(d, pts, color=None):
     d.line([(x0 - 4, y0 - 3), (x1 + 3, y1 - 3)], fill=P['madera_osc'])  # barra
 
 
-def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY):
+def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY, f=0):
     X, Y = iso(x, y, ox, oy); Y -= z
     d.line([(X, Y), (X, Y - 6)], fill=P['metal'])
     d.polygon([(X - 3, Y - 6), (X + 3, Y - 6), (X + 2, Y - 10), (X - 2, Y - 10)], fill=P['coral'] if encendida else P['crema_osc'], outline=LINEA)
@@ -239,7 +253,8 @@ def lampara(d, x, y, z, encendida=True, ox=OX, oy=OY):
         im = getattr(d, '_image', None)                                     # halo cálido (afinado de 2026-12-07)
         if im is not None and im.mode == 'RGBA':
             capa = Image.new('RGBA', im.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
-            dc.ellipse([X - 14, Y - 18, X + 14, Y + 2], fill=(255, 200, 120, 22)); dc.ellipse([X - 8, Y - 14, X + 8, Y - 2], fill=(255, 210, 140, 26))
+            r = (0, 1, 1, 0)[f % 4]                                             # el halo respira un píxel
+            dc.ellipse([X - 14 - r, Y - 18 - r, X + 14 + r, Y + 2 + r], fill=(255, 200, 120, 22)); dc.ellipse([X - 8, Y - 14, X + 8, Y - 2], fill=(255, 210, 140, 26))
             px, pc = im.load(), capa.load()                                 # el halo no sale de la pieza: nada sobre el fondo del lienzo
             for yy in range(max(0, Y - 18), min(im.height, Y + 3)):
                 for xx in range(max(0, X - 14), min(im.width, X + 15)):
@@ -269,13 +284,13 @@ def estante(d, x=4, w=6, alto=26, ox=OX, oy=OY):
     return r
 
 
-def velador(d, x, y, noche=False, ox=OX, oy=OY):
+def velador(d, x, y, noche=False, ox=OX, oy=OY, f=0):
     """Mesa de noche angosta (3 × 1) con cajón y lámpara encima (encendida de noche)."""
     r = prisma(d, x, y, 0, 3, 1, 7, MADERA, ox, oy)
     (bx, by), (cx, cy) = sorted([r['B'], r['C']])
     d.line([(bx + 1, by - 4), (cx - 1, cy - 4)], fill=LINEA)         # el cajón
     d.point(((bx + cx) // 2, (by + cy) // 2 - 3), fill=P['coral'])    # el tirador
-    lampara(d, x + 1, y, 7, encendida=noche, ox=ox, oy=oy)
+    lampara(d, x + 1, y, 7, encendida=noche, ox=ox, oy=oy, f=f)
     return r
 
 
@@ -308,9 +323,9 @@ def pieza(noche=False, f=0, ventana_en='der', lluvia=False, ox=OX, oy=OY):
     repisa(d, 'izq', 11, 34, 9, ox=ox, oy=oy)
     alfombra(d, 8, 14, 9, 8, ox=ox, oy=oy)                      # al centro de la pieza, antes de los muebles
     estante(d, 10, 4, ox=ox, oy=oy)                              # contra el muro del fondo, corrido a la derecha para no quedar detrás de la cabeza en el escritorio
-    velador(d, LADO - 3, 0, noche=noche, ox=ox, oy=oy)           # en el rincón derecho, junto a la cabecera de la cama
+    velador(d, LADO - 3, 0, noche=noche, ox=ox, oy=oy, f=f)           # en el rincón derecho, junto a la cabecera de la cama
     zapatillas(d, LADO - 8, 18, ox=ox, oy=oy)                    # a los pies de la cama
-    planta(d, 1, LADO - 5, ox=ox, oy=oy)
+    planta(d, 1, LADO - 5, ox=ox, oy=oy, f=f)
     im.info['noche'] = noche
     return im, d
 
@@ -360,7 +375,7 @@ def oficina(f=0):
     d.line([(X, Y), (X, Y - 3)], fill=LINEA); d.line([(X, Y), (X + 2, Y + 1)], fill=LINEA)
     pts = en_muro(d, 'izq', 22, 30, 5, 7, P['crema'], LINEA)
     d.line([pts[0], pts[1]], fill=P['rojo'], width=2)
-    planta(d, 1, LADO - 5)
+    planta(d, 1, LADO - 5, f=f)
     return im, d
 
 
@@ -381,7 +396,7 @@ def tienda(f=0):
                 c = (P['coral'], P['teal'], P['crema'], P['tela'], P['azul'], P['amarillo'])[(k * 7 + z) % 6]
                 d.line([(x, y - 2), (x, y - 10)], fill=c)
                 d.point((x, y - 10), fill=LINEA)
-    planta(d, 1, LADO - 5)
+    planta(d, 1, LADO - 5, f=f)
     return im, d
 
 
@@ -530,14 +545,14 @@ def cama(d, x, y, w=9, h=15, mat=TELA):
     prisma(d, x + 1, y + 1, 8, w - 2, 3, 2, CREMA)   # almohada
 
 
-def parlante(d, x, y, alt=16, w=4, h=4):
+def parlante(d, x, y, alt=16, w=4, h=4, f=0):
     r = prisma(d, x, y, 0, w, h, alt, NEGRO)
     # cono en la cara derecha (frente)
     cx = (r['Ct'][0] + r['Bt'][0]) // 2
     cy = (r['C'][1] + r['Ct'][1]) // 2 + 1
     d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(28, 28, 36), outline=P['gris'])
     d.point((cx, cy), fill=P['plata'])
-    d.point((cx, cy - 6), fill=P['verde'])
+    d.point((cx, cy - 6), fill=P['verde'] if f % 4 != 3 else (40, 90, 60))   # el led respira con el cuadro
 
 
 def amplificador(d, x, y):
