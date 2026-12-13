@@ -1,0 +1,273 @@
+{
+ "propios": [
+  "alejandra",
+  "alex",
+  "daniela",
+  "molly",
+  "morena",
+  "pelirroja",
+  "rizada",
+  "rubia",
+  "schair"
+ ],
+ "genericos": [
+  "amiga",
+  "barman",
+  "mayor",
+  "musico",
+  "publico",
+  "publico2",
+  "publico3"
+ ],
+ "escenas": {
+  "escena_01": [],
+  "escena_02": [],
+  "escena_03": [],
+  "escena_04": [],
+  "escena_05": [],
+  "escena_06": [],
+  "escena_07": [],
+  "escena_08": [],
+  "escena_09": [],
+  "escena_10": [],
+  "escena_11": [],
+  "escena_12": [],
+  "escena_13": [],
+  "escena_14": [],
+  "escena_15": [],
+  "escena_16": [
+   "musico"
+  ],
+  "escena_17": [],
+  "escena_18": [],
+  "escena_19": [],
+  "escena_20": [],
+  "escena_21": [],
+  "escena_22": [],
+  "escena_23": [],
+  "escena_24": [],
+  "escena_25": [
+   "publico",
+   "publico2",
+   "publico3"
+  ],
+  "escena_26": [
+   "barman"
+  ],
+  "escena_27": [],
+  "escena_28": [],
+  "escena_29": [],
+  "escena_30": [
+   "amiga"
+  ],
+  "escena_31": [],
+  "escena_32": [],
+  "escena_33": [],
+  "escena_34": [
+   "amiga"
+  ],
+  "escena_35": [
+   "amiga"
+  ],
+  "escena_36": [
+   "musico",
+   "amiga"
+  ],
+  "escena_37": [],
+  "escena_38": [
+   "amiga",
+   "musico",
+   "publico2"
+  ],
+  "escena_39": [],
+  "escena_40": [],
+  "escena_41": [],
+  "escena_42": [],
+  "escena_43": [],
+  "escena_44": [
+   "mayor"
+  ],
+  "escena_45": [],
+  "escena_46": [],
+  "escena_47": [],
+  "escena_48": [],
+  "escena_49": [
+   "mayor"
+  ],
+  "escena_50": [],
+  "escena_51": [],
+  "escena_52": [],
+  "escena_53": [],
+  "escena_54": [
+   "barman",
+   "publico",
+   "rizada",
+   "publico3"
+  ],
+  "escena_55": [
+   "rubia",
+   "mayor",
+   "musico"
+  ],
+  "escena_56": [
+   "pelirroja",
+   "publico",
+   "morena",
+   "musico",
+   "alejandra",
+   "molly",
+   "mayor"
+  ],
+  "escena_57": [
+   "mayor",
+   "publico",
+   "rubia",
+   "molly"
+  ],
+  "escena_58": [
+   "musico",
+   "alejandra",
+   "publico2",
+   "mayor",
+   "publico3"
+  ],
+  "escena_59": [
+   "musico"
+  ],
+  "escena_60": [
+   "molly",
+   "mayor",
+   "publico2"
+  ],
+  "escena_61": [
+   "pelirroja",
+   "musico",
+   "morena",
+   "publico",
+   "rubia"
+  ],
+  "escena_62": [
+   "molly",
+   "barman"
+  ],
+  "escena_63": [],
+  "escena_64": [
+   "alejandra"
+  ],
+  "escena_65": [
+   "rubia",
+   "morena",
+   "publico2"
+  ],
+  "escena_66": [
+   "musico",
+   "rizada"
+  ],
+  "escena_67": [
+   "publico",
+   "morena",
+   "pelirroja",
+   "mayor"
+  ],
+  "escena_68": [
+   "mayor",
+   "morena"
+  ],
+  "escena_69": [
+   "pelirroja",
+   "publico",
+   "alejandra",
+   "musico",
+   "mayor",
+   "rubia",
+   "publico3",
+   "morena"
+  ],
+  "escena_71": [],
+  "escena_72": [],
+  "escena_70": [
+   "amiga"
+  ],
+  "escena_73": [],
+  "escena_74": [],
+  "escena_75": [
+   "pelirroja",
+   "publico",
+   "morena",
+   "musico",
+   "rubia",
+   "publico3",
+   "alejandra",
+   "mayor"
+  ],
+  "escena_76": [
+   "alejandra",
+   "pelirroja",
+   "publico2",
+   "mayor",
+   "rubia",
+   "publico",
+   "publico3",
+   "morena"
+  ],
+  "escena_77": [
+   "musico",
+   "pelirroja",
+   "publico",
+   "morena",
+   "publico3",
+   "rubia",
+   "mayor",
+   "alejandra",
+   "publico2"
+  ],
+  "escena_79": [],
+  "escena_80": [],
+  "escena_81": [],
+  "escena_82": [],
+  "escena_83": [],
+  "escena_84": [],
+  "escena_85": [],
+  "escena_86": [
+   "publico2",
+   "rubia"
+  ],
+  "escena_87": [],
+  "escena_88": [],
+  "escena_89": [
+   "publico",
+   "pelirroja",
+   "mayor",
+   "publico2",
+   "rizada"
+  ],
+  "escena_90": [
+   "publico3",
+   "rubia",
+   "mayor",
+   "musico",
+   "alejandra"
+  ],
+  "escena_92": [],
+  "escena_91": [
+   "daniela",
+   "molly",
+   "morena",
+   "amiga"
+  ],
+  "escena_78": [
+   "musico",
+   "pelirroja",
+   "publico",
+   "alejandra",
+   "molly",
+   "rizada",
+   "publico2",
+   "mayor",
+   "rubia",
+   "publico3",
+   "morena",
+   "schair"
+  ]
+ }
+}

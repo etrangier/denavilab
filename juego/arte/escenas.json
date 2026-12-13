@@ -359,7 +359,11 @@
       "texto": "El trabajo de día, en un escritorio ajeno, con el sampler asomando en la mochila.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_32.gif",
       "musica": null,
-      "notas": "Boceto: Trabajando de día. Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj)."
+      "notas": "Boceto: Trabajando de día. Trabajando de día (escritorio ajeno), el EP-133 asomando en la mochila (reloj).",
+      "variantes": {
+        "rizada": "arte/bocetos/vinetas/reparto/escena_32--rizada.gif",
+        "rubia": "arte/bocetos/vinetas/reparto/escena_32--rubia.gif"
+      }
     },
     {
       "id": "escena_33",
@@ -449,7 +453,10 @@
       "texto": "Celebrando con amigos después de tocar.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_38.gif",
       "musica": null,
-      "notas": "Boceto: Celebrando con amigos después de tocar. Celebrando con amigos después de tocar (notas de colores)."
+      "notas": "Boceto: Celebrando con amigos después de tocar. Celebrando con amigos después de tocar (notas de colores).",
+      "variantes": {
+        "morena": "arte/bocetos/vinetas/reparto/escena_38--morena.gif"
+      }
     },
     {
       "id": "escena_39",
@@ -639,7 +646,10 @@
       "texto": "Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_55.gif",
       "musica": null,
-      "notas": ""
+      "notas": "",
+      "variantes": {
+        "molly": "arte/bocetos/vinetas/reparto/escena_55--molly.gif"
+      }
     },
     {
       "id": "escena_56",

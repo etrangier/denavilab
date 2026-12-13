@@ -793,8 +793,12 @@ def recolorear(sp, pelo, ropa, pantalon):
 _SPRITES = {}
 
 
+SUSTITUIR = {}  # reparto.py: la figura que una escena dibuja → el sprite de quien habla (editor local)
+
+
 def persona(quien='yo', cerrado=False):
     # Siempre una copia: los modificadores (manos, gorro, audífonos) dibujan encima y no deben tocar el sprite original.
+    quien = SUSTITUIR.get(quien, quien)
     if quien == 'yo':
         return (CERRADO if cerrado else ABIERTO).copy()
     if quien not in OTROS:

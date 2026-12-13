@@ -1,7 +1,7 @@
 :: Retratos [datos]
-Quién aparece dibujado en el cuadro de diálogo bajo la escena: una línea por persona, «Nombre | ruta del retrato».
+Quién aparece dibujado en el cuadro de diálogo bajo la escena: una línea por persona, «Nombre | ruta del retrato | sprite» (el sprite, solo si no es el del retrato).
 Los nombres son los de `persona.nombre` en las situaciones; una persona sin línea sale solo con su nombre y rol.
-Se genera desde arte/retratos.json (npm run twine:exportar); los retratos salen de arte/bocetos/retratos.py.
+Se genera desde arte/retratos.json y arte/reparto.json (npm run twine:exportar); los retratos salen de arte/bocetos/retratos.py.
 
 Molly | arte/retratos/molly-48.png
 Alejandra | arte/retratos/alejandra-48.png

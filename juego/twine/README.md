@@ -53,22 +53,25 @@ lo que se guarda es `{semilla, jugadas, perfil}` y el motor reconstruye la parti
 5. `npm run twine:build` y abres el HTML. `npm test` sigue pasando: hay tests de ida y vuelta
    (`test/twine.test.ts`) que exigen que exportar e importar, y juntar y partir, no cambien nada.
 
-## Editar los textos jugando, en local (2026-12-14, idea del dueño)
-
-Sin pasar por la app de Twine: con `npm run twine:servir` corriendo y el juego abierto en `http://localhost:8765`, el
-menú de la ronda muestra **Editar textos** (solo aparece si el servidor contesta en `/editar`; en Neocities no existe).
-Al activarlo, bajo el relato y bajo cada opción sale un cuadro con el texto tal como está en el pasaje: las `{llaves}`
-(`{samplear}`, `{frag:id}`) se dejan como están, y en las opciones la primera línea es lo que eliges y el resto, qué
-pasa. **Guardar textos** manda cada cuadro cambiado a `POST /editar`, que lo escribe en su pasaje de `src/*.twee` sin
-tocar los comentarios (`twee.ts`: `reemplazarPasaje`, `conTextoNuevo`); el navegador se lo guarda también
-(`localStorage`, clave `denavi.ediciones`) para mostrarlo al tiro sin recompilar. **Dejar de editar** vuelve al juego
-normal. Después el dueño avisa en la sesión y los textos pasan al JSON y al sitio con:
+## El editor del juego, en local (2026-12-13, pedido del dueño)
 
 ```bash
-node twine/twee_a_situaciones.ts --escribir && node twine/twee_a_fragmentos.ts --escribir && npm run twine:exportar && npm run twine:sitio
+cd juego
+npm run editor
 ```
 
-(no `twine:importar`: ese parte `denavi-life.twee` encima de `src/`, y pisaría lo editado si el juntado es más viejo).
+Compila el juego y abre el servidor: el editor queda en <http://localhost:8765/editor> (también en el menú de la ronda,
+«Editor del juego»). Solo atiende a este computador; en Neocities no existe.
+
+- **Textos:** todos los del juego (menú, instrucciones, mensajes, situaciones, catálogos, consola), con buscador. Cada
+  cambio va a su archivo fuente; si el mismo texto está en varios lugares, cambian todos (`textos.ts`).
+- **Personajes:** nombre (se cambia en todo el juego, por palabra entera), rostro y sprite de cada persona.
+- **Escenas:** por situación, el dibujo, quién habla y qué figura de la escena es. Se puede reemplazar a una figura o
+  poner a la persona con un clic (`arte/reparto.json`, `arte/bocetos/reparto.py`).
+- **Catálogo:** los rostros y sprites disponibles y quién usa cada uno.
+
+Cada cambio se comprueba (el juego tiene que seguir cargando) y «Deshacer» revierte el último de la sesión. «Aplicar al
+juego» redibuja y compila. Publicar sigue siendo aparte: se avisa en la sesión y pasa por commit, PR y `twine:sitio`.
 
 ## Cómo está ordenada la historia en Twine (2026-12-07)
 

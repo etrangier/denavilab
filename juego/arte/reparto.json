@@ -1,0 +1,10 @@
+{
+  "nota": "Reparto (editor local, npm run editor). personas: qué sprite usa cada persona en las escenas (si falta, el que tenga el nombre de su retrato). escenas: qué figura toma el sprite de quien habla («reemplaza») o dónde se lo agrega («x», «y», en píxeles del dibujo de 160×160). Después de cambiarlo: python3 arte/bocetos/reparto.py (lo hace el botón «Aplicar al juego»).",
+  "personas": {},
+  "escenas": {
+    "escena_32": {
+      "x": 109,
+      "y": 105
+    }
+  }
+}

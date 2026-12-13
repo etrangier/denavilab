@@ -42,7 +42,7 @@ describe('importador de una partida a mano', () => {
     expect(e.hitos.colaborador).toBe(0);
     expect('oyentes_1000' in e.hitos).toBe(true);
     expect('canciones_publicadas_5' in e.hitos).toBe(true);
-    expect(e.etapa).toBe(2); // Maquetas y Escena local cumplidas
+    expect(e.etapa).toBe(1); // Maquetas cumplida; Escena local pide sus cinco pasos y aquí van cuatro
   });
 
   it('un hito desconocido es un error', () => {
