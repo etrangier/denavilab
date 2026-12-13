@@ -1,22 +1,24 @@
 // La partida: crear, preparar cada ronda y jugarla. Cada función recibe un estado
 // y devuelve uno nuevo; el anterior no se toca.
+// Una ronda es una semana (DISENO_SEMANAS.md). No toda semana trae una situación: las de rutina se juegan
+// con «seguir» y solo corre el plan; al cierre de cada mes se miden las cosas que piden sostenerse.
 import { derivarValoresIniciales, habilidadesIniciales, oyentesTotales, type Perfil } from '../config/perfil.ts';
 import { NOMBRE_APTITUD, APTITUDES_CARRERA, type AptitudId, type CantidadId, type Efectos, type Reglas } from '../config/reglas.ts';
-import { edadEnRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
-import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
+import { edadEnRonda, mesAbsoluto, periodoDeRonda, primeraSemanaDelMes, tocaCierreDeMes, tocaRenovacion } from './calendario.ts';
+import { d100, d100En, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
   aplicarCambio, aplicarEfectos, apoyoDisponible, calcularUmbral, clasificarTirada, esExito,
   modificadorHabilidad, modificadorInversion, motivacionPorFracaso,
-  probabilidadRiesgo, rachaActiva, reglasDeDificultad, variableEnCero, criticasEnRojo,
+  probabilidadRiesgo, rachaActiva, repartirRiesgo, reglasDeDificultad, variableEnCero, criticasEnRojo,
 } from './reglas.ts';
 import {
-  cajaDerivada, deudaTotal, finanzasIniciales, flujoDelTrimestre, gastarEnMusica, gastoMensual,
-  ingresarDeMusica, inversionMaxima, liquidarTrimestre, metaCubrePorDefecto, pesosPorPuntoInversion,
-  sincronizarCaja, streamingTrimestre,
+  cajaDerivada, deudaTotal, finanzasIniciales, flujoDelMes, gastarEnMusica, gastoMensual,
+  ingresarDeMusica, inversionMaxima, liquidarSemana, metaCubrePorDefecto, pesosPorPuntoInversion,
+  sincronizarCaja, streamingMensual,
 } from './finanzas.ts';
 import {
-  aprendizajeInicial, costoClases, descanso, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
-  nivelDe, planInicial, practicar, riesgoDeInvierno, zPlan,
+  aprendizajeInicial, costoClases, descanso, efectosDeHabitos, efectosDelMes, efectosDelTiempo, frutosDeLaSemana,
+  nivelDe, olvidarHabilidades, planInicial, practicar, riesgoDeInvierno, zPlan,
 } from './horas.ts';
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
@@ -44,6 +46,8 @@ import type { Situacion } from '../datos/esquema.ts';
 import { alResolverSampledelia, lugarDe, opcionesDeReclamo, reclamosIgnorados, salirPorSonidos, sampledeliaDelAnio, sampledeliaInicial } from './sampledelia.ts';
 
 export const PAUSA = 'pausa';
+/** La jugada de una semana de rutina: sigues con tu plan (DISENO_SEMANAS.md §1). */
+export const SEGUIR = 'seguir_la_semana';
 const clp = (n: number) => '$' + Math.round(n).toLocaleString('es-CL');
 
 function cantidadesIniciales(p: Perfil): Record<CantidadId, number> {
@@ -65,7 +69,7 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
   // Con red de personas, "vínculos" sale de ellas.
   if (personas.length > 0) vars.vinculos = vinculosDerivados({ personas }, r);
   // Los hábitos que ya traes cuentan como sostenidos: dejarlos también cuesta.
-  const rondasHabitos = Object.fromEntries(plan.habitos.map((h) => [h, r.habitos.abandonoTrasRondas]));
+  const mesesHabitos = Object.fromEntries(plan.habitos.map((h) => [h, r.habitos.abandonoTrasMeses]));
   const e: Estado = {
     version: 1,
     semilla,
@@ -83,14 +87,17 @@ export function nuevaPartida(perfil: Perfil, semilla: string, m: Mundo): Estado 
     impulso: {},
     cuerda: { usos: {}, activas: [], recuperacionPendiente: [] },
     apoyo: { ultimaRonda: null },
-    meta: { rondasCubiertas: 0, lograda: false, rondaLograda: null },
+    meta: { mesesCubiertos: 0, graciaUsada: null, lograda: false, rondaLograda: null },
+    ultimaPausa: null,
     usadas: [],
     situacion: null,
+    semana: { situacion: false, motivo: null },
+    mesEnCurso: { semanas: 0, descanso: 0, deficit: 0 },
     fin: null,
     jugadas: [],
     finanzas,
     plan,
-    habitos: { rondas: rondasHabitos, rachaBuena: 0 },
+    habitos: { meses: mesesHabitos, rachaBuena: 0 },
     aprendizaje: aprendizajeInicial(habilidades),
     direccion: direccionInicial(perfil),
     gustos: gustosIniciales(),
@@ -116,7 +123,7 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   const edad = edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos);
   if ((s.edadMin !== undefined && edad < s.edadMin) || (s.edadMax !== undefined && edad > s.edadMax)) return false;
   if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
-  // Una oferta que dejaste pasar no vuelve en unos trimestres (DISENO_CONVOCATORIAS.md, parte D).
+  // Una oferta que dejaste pasar no vuelve en un tiempo (DISENO_CONVOCATORIAS.md, parte D).
   if ((e.carrera.ofertasEnPausa[s.id] ?? 0) > e.ronda) return false;
   // Una persona con quien rompiste no vuelve a aparecer hasta que reparen.
   if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
@@ -125,28 +132,122 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
     : c.hito !== undefined
     ? c.hito in e.hitos
     : c.fuente !== undefined
-    ? cumpleCondicionFuente(e, c.fuente, c.min)
-    : c.ronda
+    ? cumpleCondicionFuente(e, c.fuente, c.min, r)
+    : c.semana
     ? (c.min === undefined || e.ronda >= c.min) && (c.max === undefined || e.ronda <= c.max)
+    : c.mes
+    ? (c.min === undefined || mesesEnJuego(e, r) >= c.min) && (c.max === undefined || mesesEnJuego(e, r) <= c.max)
     : c.variable === undefined
       ? cumpleCondicionPersona(e, c)
       : (c.min === undefined || e.vars[c.variable] >= c.min) && (c.max === undefined || e.vars[c.variable] <= c.max));
 }
 
-/** Una fuente de ingreso activa; con `min`, que lleve al menos esos trimestres abierta (DISENO_RESTORANES.md §5). */
-function cumpleCondicionFuente(e: Estado, id: string, min?: number): boolean {
+/** Una fuente de ingreso activa; con `min`, que lleve al menos esos meses abierta (DISENO_RESTORANES.md §5). */
+function cumpleCondicionFuente(e: Estado, id: string, min?: number, r?: Reglas): boolean {
   const f = e.carrera.fuentes.find((x) => x.id === id);
-  return !!f && (min === undefined || e.ronda - f.desde >= min);
+  return !!f && (min === undefined || (r ? mesAbsoluto(e.ronda, r) - mesAbsoluto(f.desde, r) : 0) >= min);
 }
 
-/** Elige la situación de la ronda y arma sus opciones (con recuperación y apoyo si corresponde). */
+/** El mes de la partida en curso: 1 en el mes de la ronda 1 (DISENO_PUBLICO.md §4d, «el primer mes sin historia previa»). */
+export function mesesEnJuego(e: Pick<Estado, 'ronda'>, r: Reglas): number {
+  return mesAbsoluto(e.ronda, r) - mesAbsoluto(1, r) + 1;
+}
+
 /** El estilo de una situación: el de la primera opción que lo diga. */
 function estiloDe(s: Situacion): string | undefined {
   return s.opciones.find((o) => o.estilo)?.estilo;
 }
 
+/** Probabilidad de que una semana traiga una situación (DISENO_SEMANAS.md §8.2): base, más contactos, más etapa, con tope. */
+export function probabilidadDeSituacion(e: Pick<Estado, 'vars' | 'etapa'>, r: Reglas): number {
+  const s = r.semanas;
+  const contactos = Math.max(0, e.vars.contactos - s.sobreContactos) * s.porContacto;
+  const etapa = Math.max(0, e.etapa - s.desdeEtapa + 1) * s.porEtapa;
+  return Math.min(s.tope, Math.round(s.probSituacion + contactos + etapa));
+}
+
+/**
+ * Por qué esta semana trae situación aunque el dado diga que no (DISENO_SEMANAS.md §4): algo con fecha
+ * (una recuperación, una convocatoria en sus semanas clave, un hito del convenio por vencer, la renovación, la
+ * búsqueda de trabajo mensual) o alguien que te espera. Devuelve el motivo, o null.
+ */
+function motivoForzado(b: Estado, opciones: OpcionPreparada[], r: Reglas): string | null {
+  if (b.ronda === 1) return 'primera semana';
+  if (opciones.some((o) => o.origen === 'recuperacion' && o.id !== 'buscar_trabajo')) return 'recuperación';
+  if (opciones.some((o) => o.id === 'buscar_trabajo')) return 'buscar trabajo';
+  if (opciones.some((o) => o.origen === 'convenio')) return 'convenio';
+  if (opciones.some((o) => o.origen === 'sampledelia')) return 'reclamo';
+  const cv = r.convocatorias;
+  for (const c of b.carrera.convocatorias) {
+    if (c.postulacion !== null) continue;
+    if (b.ronda === c.anuncio || b.ronda === c.abre || b.ronda === c.cierra || b.ronda === c.cierra - cv.margenSemanas) return 'convocatoria';
+  }
+  if (b.personas.some((p) => (p.espera && p.espera.desde === b.ronda) || (p.pelea && p.pelea.ronda === b.ronda - 1))) return 'tu gente';
+  if (tocaRenovacion(b.ronda, r)) return 'renovación';
+  return null;
+}
+
+/** Prepara la semana: las cosas que llegan solas, y después la situación (si la semana la trae) con sus opciones. */
 export function prepararRonda(estado: Estado, m: Mundo): Estado {
   const b = structuredClone(estado);
+  const r = m.reglas;
+  // Las horas de una opción repartida en varias semanas (DISENO_SEMANAS.md §2) caen en la suya.
+  for (const h of b.finanzas.horasPorVenir.filter((x) => x.ronda === b.ronda)) {
+    b.finanzas.semana.horasOpcion += h.horas;
+    if (h.habilidad) b.finanzas.semana.habilidadOpcion = h.habilidad;
+  }
+  b.finanzas.horasPorVenir = b.finanzas.horasPorVenir.filter((x) => x.ronda > b.ronda);
+
+  // Lo que llega solo: convocatorias que se anuncian o abren, gente que te escribe, lo pendiente del convenio.
+  abrirConvocatorias(b, r);
+  teEscriben(b, r);
+  const extras: OpcionPreparada[] = [];
+  // Recuperación: la semana siguiente a quedar en la cuerda trae una opción de ≥55%.
+  for (const v of b.cuerda.recuperacionPendiente) {
+    const def = m.redes.recuperacion.find((x) => x.variable === v);
+    if (!def) continue;
+    extras.push({
+      id: `recuperar_${v}`, texto: def.texto, prob: Math.max(def.prob, r.cuerda.probRecuperacionMin),
+      costo: def.costo, exito: def.exito, fracaso: def.fracaso, origen: 'recuperacion',
+    });
+  }
+  const conv = opcionDeConvenio(b, r);
+  if (conv) extras.push(conv);
+  extras.push(...opcionesDeConvocatorias(b, r));
+  extras.push(...opcionesDeReclamo(b, r));
+  // Sin trabajo: la primera semana de cada mes puedes buscar uno.
+  const f = b.finanzas;
+  if (f.empleo !== 'empleado' && f.sueldo > 0 && primeraSemanaDelMes(b.ronda, r)) {
+    const em = r.empleo;
+    const prob = Math.round(em.buscarBase + (b.vars.trabajo - 5) * em.buscarPorNivelTrabajo + (b.vars.credibilidad - 5) * em.buscarPorNivelCredibilidad);
+    extras.push({
+      id: 'buscar_trabajo', texto: 'Buscas trabajo en serio: postulas, llamas, vas a entrevistas',
+      prob: Math.min(99, Math.max(1, prob)), costo: {}, exito: em.buscarExito, fracaso: {},
+      horas: em.buscarHoras, especial: 'buscar_trabajo', origen: 'recuperacion',
+    });
+  }
+
+  // ¿Pasa algo esta semana? Algo con fecha lo fuerza; si no, el dado (DISENO_SEMANAS.md §1 y §4).
+  const motivo = motivoForzado(b, extras, r);
+  const prob = probabilidadDeSituacion(b, r);
+  let pasa = motivo !== null;
+  if (!pasa) {
+    const t = d100En(b, 'semanas');
+    pasa = t <= prob;
+    b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `¿pasa algo esta semana? (${prob}%)`, elegido: pasa ? `sí (${t})` : `no (${t})` });
+  }
+  if (!pasa) {
+    b.situacion = null;
+    b.semana = { situacion: false, motivo: null };
+    return b;
+  }
+  b.semana = { situacion: true, motivo: motivo ?? 'el dado' };
+  b.cuerda.recuperacionPendiente = [];
+  return prepararSituacion(b, extras, m);
+}
+
+/** Elige la situación de la semana y arma sus opciones (con lo que llegó solo, el cuidado, el apoyo y el estudio). */
+function prepararSituacion(b: Estado, extras: OpcionPreparada[], m: Mundo): Estado {
   const r = m.reglas;
   const validas = m.catalogo.situaciones.filter((s) => cumpleCondiciones(s, b, r));
   let candidatas = validas.filter((s) => s.repetible || !b.usadas.includes(s.id));
@@ -169,7 +270,7 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
       const { compra: _c, usado: _u, ...resto } = o;
       return {
         ...resto, id: `${o.id}_sin_plata`, texto: `${o.texto} (no te alcanza: cuesta ${clp(precio)})`, exito: {}, fracaso: {},
-        consecuencia: `Preguntas el precio y lo repites en la cabeza camino a casa. No te alcanza; otro trimestre, quizás.`,
+        consecuencia: `Preguntas el precio y lo repites en la cabeza camino a casa. No te alcanza; otro mes, quizás.`,
       };
     }
     return { ...o, costoPesos: (o.costoPesos ?? 0) + precio };
@@ -179,39 +280,14 @@ export function prepararRonda(estado: Estado, m: Mundo): Estado {
   const conTexto = (t: string) => conTuEquipo(conFragmentos(t, frag), b);
   const conFrag = <T extends { texto: string; consecuencia?: string }>(o: T): T => ({ ...o, texto: conFragmentos(o.texto, frag), ...(o.consecuencia ? { consecuencia: conTexto(o.consecuencia) } : {}) });
   const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado(conFrag({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }), b, r));
-
-  // Recuperación: la ronda siguiente a quedar en la cuerda trae una opción de ≥55%.
-  for (const v of b.cuerda.recuperacionPendiente) {
-    const def = m.redes.recuperacion.find((x) => x.variable === v);
-    if (!def) continue;
-    opciones.push({
-      id: `recuperar_${v}`, texto: def.texto, prob: Math.max(def.prob, r.cuerda.probRecuperacionMin),
-      costo: def.costo, exito: def.exito, fracaso: def.fracaso, origen: 'recuperacion',
-    });
-  }
-  b.cuerda.recuperacionPendiente = [];
-
-  const conv = opcionDeConvenio(b, r);
-  if (conv) opciones.push(conv);
-  abrirConvocatorias(b, r);
-  opciones.push(...opcionesDeConvocatorias(b, r));
-  teEscriben(b, r);
+  // Primero lo que llegó solo (recuperación, convenio, convocatorias, reclamos, buscar trabajo), en ese orden.
+  const orden: Record<string, number> = { recuperacion: 0, convenio: 1, convocatoria: 2, sampledelia: 3 };
+  opciones.push(...extras.filter((o) => o.id !== 'buscar_trabajo').sort((a, c) => (orden[a.origen] ?? 9) - (orden[c.origen] ?? 9)));
   opciones.push(...opcionesDeCuidado(b, r));
   opciones.push(...opcionesDeAtasco(b, r, m.mazo));
-  opciones.push(...opcionesDeReclamo(b, r));
+  const buscar = extras.find((o) => o.id === 'buscar_trabajo');
+  if (buscar) opciones.push(buscar);
   prepararEstudio(b, m.aprender, r);
-
-  // Sin trabajo: cada ronda puedes buscar uno.
-  const f = b.finanzas;
-  if (f.empleo !== 'empleado' && f.sueldo > 0) {
-    const em = r.empleo;
-    const prob = Math.round(em.buscarBase + (b.vars.trabajo - 5) * em.buscarPorNivelTrabajo + (b.vars.credibilidad - 5) * em.buscarPorNivelCredibilidad);
-    opciones.push({
-      id: 'buscar_trabajo', texto: 'Buscas trabajo en serio: postulas, llamas, vas a entrevistas',
-      prob: Math.min(99, Math.max(1, prob)), costo: {}, exito: em.buscarExito, fracaso: {},
-      horas: em.buscarHoras, especial: 'buscar_trabajo', origen: 'recuperacion',
-    });
-  }
 
   // Con red de personas, el apoyo que es de alguien necesita a alguien cercano.
   const quien = conRed(b) ? personaDeApoyo(b, r) : undefined;
@@ -239,7 +315,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   const r = m.reglas;
   const mods: Modificador[] = [];
   if (rachaActiva(e.fracasosSeguidos, r)) {
-    mods.push({ causa: `${e.fracasosSeguidos} trimestres seguidos que salieron mal`, valor: reglasDeDificultad(r).penalizacionRacha });
+    mods.push({ causa: `${e.fracasosSeguidos} veces seguidas que salieron mal`, valor: reglasDeDificultad(r).penalizacionRacha });
   }
   if (o.habilidad) {
     const nivel = nivelDe(e, o.habilidad, r);
@@ -265,11 +341,20 @@ export function probabilidadMostrada(e: Estado, o: OpcionPreparada, inversion: n
 
 export class JugadaInvalida extends Error {}
 
-/** Juega la ronda: resuelve la elección, el evento de riesgo y el cierre. */
+/** ¿Esta semana es de rutina (sin situación)? Se juega con «seguir». */
+export function esRutina(e: Pick<Estado, 'situacion' | 'fin'>): boolean {
+  return !e.fin && e.situacion === null;
+}
+
+/**
+ * Juega la semana: en una de rutina, «seguir» (con cambios de plan, compras y maquetas si quieres) y el cierre;
+ * en una con situación, la elección, el evento de riesgo y el cierre.
+ */
 export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
   const r = m.reglas;
   if (estado.fin) throw new JugadaInvalida('La partida terminó.');
-  if (!estado.situacion) throw new JugadaInvalida('No hay situación preparada.');
+  if (jugada.opcion === SEGUIR && estado.situacion) throw new JugadaInvalida('Esta semana pasa algo: hay que decidir (o tomarse la pausa).');
+  if (jugada.opcion !== SEGUIR && !estado.situacion) throw new JugadaInvalida('Esta semana no pasa nada: se sigue con el plan («seguir»).');
   const b = structuredClone(estado);
   b.jugadas.push(structuredClone(jugada));
   if (jugada.plan) cambiarPlan(b, jugada.plan, m);
@@ -282,12 +367,23 @@ export function jugar(estado: Estado, jugada: Jugada, m: Mundo): Estado {
     if (err instanceof EquipoInvalido) throw new JugadaInvalida(err.message);
     throw err;
   }
+  if (jugada.opcion === SEGUIR) {
+    if (jugada.inversion !== 0) throw new JugadaInvalida('En una semana de rutina no se invierte.');
+    cerrarRonda(b, m);
+    return b.fin ? b : prepararRonda(b, m);
+  }
   revisarPostergaciones(b, jugada.opcion, r);
   revisarOfertas(b, jugada.opcion, (o) => probabilidadMostrada(b, o, 0, m), r);
 
   if (jugada.opcion === PAUSA) {
     if (jugada.inversion !== 0) throw new JugadaInvalida('En la pausa no se invierte.');
-    aplicarEfectos(b, r.pausa.efectos, 'Pausa: te tomas el trimestre con calma', r);
+    // La pausa estratégica da motivación una vez por mes (DISENO_SEMANAS.md §5); las demás solo descansan.
+    if (b.ultimaPausa === null || mesAbsoluto(b.ultimaPausa, r) !== mesAbsoluto(b.ronda, r)) {
+      aplicarEfectos(b, r.pausa.efectos, 'Pausa: te tomas la semana con calma', r);
+    } else {
+      anotar(b, 'aviso', 'pausa_repetida', 'Otra semana con calma. La primera pausa del mes es la que te levanta.');
+    }
+    b.ultimaPausa = b.ronda;
     distraccion(b, r);
   } else {
     const o = b.situacion!.opciones.find((x) => x.id === jugada.opcion);
@@ -355,8 +451,12 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   alElegirConPersona(b, o, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);
   if (o.horas) {
-    b.finanzas.trimestre.horasOpcion += o.horas;
-    if (o.habilidad) b.finanzas.trimestre.habilidadOpcion = o.habilidad;
+    // Las horas caen enteras en esta semana; con `semanas`, se reparten desde hoy (DISENO_SEMANAS.md §2).
+    const n = Math.max(1, o.semanas ?? 1);
+    const porSemana = o.horas / n;
+    b.finanzas.semana.horasOpcion += porSemana;
+    if (o.habilidad) b.finanzas.semana.habilidadOpcion = o.habilidad;
+    for (let k = 1; k < n; k++) b.finanzas.horasPorVenir.push({ ronda: b.ronda + k, horas: porSemana, ...(o.habilidad ? { habilidad: o.habilidad } : {}) });
   }
   // Postular sin la carta: inadmisible, sin dado.
   if (o.convocatoria?.paso === 'postular' && !alPostular(b, o, r)) return;
@@ -419,7 +519,7 @@ function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas)
   if (o.multiplicaOyentes) b.carrera.multiplicador = Math.max(b.carrera.multiplicador, o.multiplicaOyentes);
   if (o.especial === 'buscar_trabajo') {
     b.finanzas.empleo = 'empleado';
-    b.finanzas.cesantiaRondas = 0;
+    b.finanzas.cesantiaMeses = 0;
     b.plan.jornada = 'completa';
     anotar(b, 'trabajo', 'nuevo_trabajo', 'Encontraste trabajo: vuelve el sueldo.');
   }
@@ -455,7 +555,7 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
   const r = m.reglas;
   const rojas = criticasEnRojo(b.vars, r);
   const invierno = riesgoDeInvierno(b, r);
-  const prob = Math.min(r.riesgo.tope, probabilidadRiesgo(b.vars, r) + invierno);
+  const prob = repartirRiesgo(Math.min(r.riesgo.tope, probabilidadRiesgo(b.vars, r) + invierno), r);
   const t = (m.d100 ?? d100)(b.azar);
   b.azar = t.estado;
   const mods: Modificador[] = [];
@@ -501,42 +601,23 @@ function teCuidaTuGente(b: Estado, m: Mundo, causa: string): boolean {
 
 function cerrarRonda(b: Estado, m: Mundo): void {
   const r = m.reglas;
-  // 1. Tu gente: a quién cuidaste, a quién descuidaste, peleas evitadas, confianza.
-  cierreDeVinculos(b, r);
-  // 2. Las horas: lo que practicaste, produjiste, descansaste y cuidaste.
+  const cierraMes = tocaCierreDeMes(b.ronda, r);
+  const renueva = tocaRenovacion(b.ronda, r);
+  // ── Cada semana ──
+  // 1. Las horas: lo que practicaste, produjiste y descansaste esta semana.
   practicar(b, r);
   cerrarEstudio(b, m.aprender, r);
-  frutosDelTrimestre(b, r);
-  // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases; lo vivido deja semillas.
-  // La resistencia (Pressfield) se come una parte de esas horas algunos trimestres.
+  frutosDeLaSemana(b, r);
+  // Las canciones (DISENO_CREAR.md): las horas de producción las avanzan por fases.
+  // La resistencia (Pressfield) se come una parte de esas horas algunas semanas.
   // Las horas se reparten entre el equipo que usas (DISENO_SETUP.md §2b) y suben su dominio.
-  const terminadas = producirCanciones(b, usarEquipo(b, resistencia(b, b.plan.produccion * r.horas.semanasPorRonda, r), r), r);
-  juntarSemillas(b, b.crear.vivido, r);
-  // Sampledelia: lo que trajiste de la calle y de los discos entra a la vasija con su fuente.
-  salirPorSonidos(b, m);
-  reclamosIgnorados(b, r);
+  const terminadas = producirCanciones(b, usarEquipo(b, resistencia(b, b.plan.produccion, r), r), r);
   cajon(b, r);
-  if (tocaRenovacion(b.ronda, r)) envejecerVasija(b, r);
   evolucionar(b, terminadas, r, factorAfinidad(b, r));
   publicar(b, r);
-  olvidoDeOyentes(b, r);
-  olvidoDeReputacion(b, r);
-  // Si no diste abasto con tus horas, una fuente de ingreso se cae.
-  if (descanso(b, r) < 0 && b.carrera.fuentes.length > 0) perderFuente(b, 'No diste abasto');
   efectosDelTiempo(b, r);
-  efectosDeHabitos(b, r);
-  if (conRed(b)) diarioDelCierre(b, descanso(b, r), r);
   const ultima = b.jugadas[b.jugadas.length - 1]?.opcion;
-  cartaAlCuidar(b, r);
-  cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? 'una pausa');
-  averias(b, m.equipos, r);
-  cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...sampledeliaDelAnio(b, desde), ...equipoDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
-  if (tocaRenovacion(b.ronda, r)) reflexionDelAnio(b, b.ronda - 3, m.rubin);
-  // 2. Los pesos: clases, streaming y el libro de los tres meses.
-  gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
-  ingresarDeMusica(b, streamingTrimestre(b.cantidades.oyentes, r), 'Streaming', r);
-  cobrarFuentes(b, r);
-  cobrarDistribucion(b, r);
+  cerrarConvocatorias(b, r, b.situacion?.opciones.find((o) => o.id === ultima)?.texto ?? (ultima === SEGUIR ? 'seguir con tu semana' : 'una pausa'));
   resolverPendientes(b, m, (bb, o, ok, grande) => {
     if (ok) aplicarExito(bb, o, grande, r);
     else {
@@ -546,29 +627,56 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     trasOpcionConPersona(bb, o, ok ? (grande ? 'exito_grande' : 'exito') : grande ? 'fracaso_grande' : 'fracaso', r);
   });
   revisarConvenio(b, r);
-  for (const d of liquidarTrimestre(b, r)) {
+
+  // ── Al cierre de mes (DISENO_SEMANAS.md §5): lo que pide sostenerse se mide aquí ──
+  if (cierraMes) {
+    // 2. Tu gente: a quién cuidaste, a quién descuidaste, peleas evitadas, confianza.
+    cierreDeVinculos(b, r);
+    olvidarHabilidades(b, r);
+    // Lo vivido deja semillas; lo que trajiste de la calle y de los discos entra a la vasija con su fuente.
+    juntarSemillas(b, b.crear.vivido, r);
+    salirPorSonidos(b, m);
+    reclamosIgnorados(b, r);
+    if (renueva) envejecerVasija(b, r);
+    olvidoDeOyentes(b, r);
+    olvidoDeReputacion(b, r);
+    // Si no diste abasto con tus horas, una fuente de ingreso se cae.
+    if (descanso(b, r) < 0 && b.carrera.fuentes.length > 0) perderFuente(b, 'No diste abasto');
+    efectosDelMes(b, r);
+    efectosDeHabitos(b, r);
+    if (conRed(b)) diarioDelCierre(b, descanso(b, r), r);
+    cartaAlCuidar(b, r);
+    averias(b, m.equipos, r);
+    cerrarAnioVida(b, r, (desde) => [...crearDelAnio(b, desde, r), ...sampledeliaDelAnio(b, desde), ...equipoDelAnio(b, desde, r), ...oportunidadesDelAnio(b, desde)]);
+    if (renueva) reflexionDelAnio(b, b.ronda - 51, m.rubin);
+    // 3. Los pesos del mes: clases, streaming, tus fuentes.
+    gastarEnMusica(b, costoClases(b.plan, r), 'Clases con profesor', r);
+    ingresarDeMusica(b, streamingMensual(b.cantidades.oyentes, r), 'Streaming', r);
+    cobrarFuentes(b, r);
+    cobrarDistribucion(b, r);
+  }
+  for (const d of liquidarSemana(b, r)) {
     anotar(b, 'deuda', d.id, `Pagaste la última cuota: ${d.nombre}.`);
   }
   if (b.inicio.deuda > 0 && b.finanzas.deudas.length === 0) marcarHito(b, 'libre_de_deuda', r, false);
-  b.finanzas.flujo = flujoDelTrimestre(b.finanzas, r);
-  sincronizarCaja(b, 'Cierre del trimestre: tu colchón y tu flujo', r);
-  registrarTrimestre(b, r);
-  revisarUmbrales(b, r);
-  if (tocaRenovacion(b.ronda, r) && r.renovacion.aplicaA.includes(b.perfil.trabajo.tipoContrato) && b.finanzas.empleo === 'empleado') {
-    renovarContrato(b, m);
+  let cubre = false;
+  if (cierraMes) {
+    b.finanzas.flujo = flujoDelMes(b.finanzas, r);
+    sincronizarCaja(b, 'Cierre del mes: tu colchón y tu flujo', r);
+    registrarMes(b, r);
+    cubre = (m.metaCubre ?? metaCubrePorDefecto)(b);
+    revisarMeta(b, cubre, r);
+  } else {
+    sincronizarCaja(b, 'Tu colchón esta semana', r);
   }
-  const cubre = (m.metaCubre ?? metaCubrePorDefecto)(b);
-  b.meta.rondasCubiertas = cubre ? b.meta.rondasCubiertas + 1 : 0;
-  if (!b.meta.lograda && b.meta.rondasCubiertas >= r.meta.rondasSeguidas) {
-    b.meta.lograda = true;
-    b.meta.rondaLograda = b.ronda;
-    anotar(b, 'meta', 'vivir_de_la_musica', 'Tus ingresos musicales cubrieron tu costo de vida durante un año.');
-    if (oficioQueFalta(b, r.etapas.length - 1, r) === 0) b.etapa = r.etapas.length - 1;
+  revisarUmbrales(b, r);
+  if (renueva && r.renovacion.aplicaA.includes(b.perfil.trabajo.tipoContrato) && b.finanzas.empleo === 'empleado') {
+    renovarContrato(b, m);
   }
   avanzarEtapas(b, r);
   let cero = variableEnCero(b.vars, r);
   // "Sin red" es perder el trabajo sin un ingreso musical que lo cubra.
-  if (cero === 'trabajo' && cubre) cero = null;
+  if (cero === 'trabajo' && (cubre || (b.meta.mesesCubiertos > 0 && !cierraMes))) cero = null;
   if (cero) {
     const final = r.finales.game_over[cero] ?? 'Game Over';
     const texto = r.variables[cero].siLlegaACero ?? `${cero} llegó a 0.`;
@@ -578,25 +686,49 @@ function cerrarRonda(b: Estado, m: Mundo): void {
     return;
   }
   b.ronda += 1;
-  b.finanzas.trimestre = { pesosInicio: b.finanzas.pesos, ingresoMusical: 0, gastoMusical: 0, horasOpcion: 0 };
+  b.finanzas.semana = { horasOpcion: 0 };
+  if (cierraMes) b.finanzas.mes = { pesosInicio: b.finanzas.pesos, ingresoMusical: 0, gastoMusical: 0 };
 }
 
-/** Guarda el resumen del trimestre y revisa los hitos de ingreso. */
-function registrarTrimestre(b: Estado, r: Reglas): void {
+/**
+ * La meta «vivir de la música» (DISENO_SEMANAS.md §6): doce meses seguidos cubiertos, medidos al cierre de mes,
+ * con un mes de gracia por año: el primer mes flojo no corta la racha, el segundo en doce meses sí.
+ */
+function revisarMeta(b: Estado, cubre: boolean, r: Reglas): void {
+  const mt = r.meta;
+  if (cubre) b.meta.mesesCubiertos += 1;
+  else if (b.meta.mesesCubiertos > 0 && mt.mesesDeGracia > 0 && (b.meta.graciaUsada === null || b.ronda - b.meta.graciaUsada > 52)) {
+    b.meta.graciaUsada = b.ronda;
+    anotar(b, 'aviso', 'mes_de_gracia', 'Este mes la música no alcanzó a cubrir tus gastos. Un mes flojo al año no corta la cuenta.');
+  } else {
+    b.meta.mesesCubiertos = 0;
+  }
+  if (!b.meta.lograda && b.meta.mesesCubiertos >= mt.mesesSeguidos) {
+    b.meta.lograda = true;
+    b.meta.rondaLograda = b.ronda;
+    anotar(b, 'meta', 'vivir_de_la_musica', 'Tus ingresos musicales cubrieron tu costo de vida durante un año.');
+    if (oficioQueFalta(b, r.etapas.length - 1, r) === 0) b.etapa = r.etapas.length - 1;
+  }
+}
+
+/** Guarda el resumen del mes y revisa los hitos de ingreso (sobre los últimos 3 y 6 meses). */
+function registrarMes(b: Estado, r: Reglas): void {
   const f = b.finanzas;
   const g = gastoMensual(f);
-  const gastoTrimestre = g * r.calendario.mesesPorRonda;
-  const neto = f.trimestre.ingresoMusical - f.trimestre.gastoMusical;
+  const neto = f.mes.ingresoMusical - f.mes.gastoMusical;
   f.historial.push({
-    ronda: b.ronda, ingresoMusical: f.trimestre.ingresoMusical, gastoMusical: f.trimestre.gastoMusical,
-    neto, gastoMensual: g, gastoTrimestre, saldo: f.pesos, deuda: deudaTotal(f),
+    ronda: b.ronda, ingresoMusical: f.mes.ingresoMusical, gastoMusical: f.mes.gastoMusical,
+    neto, gastoMensual: g, gastoMes: g, saldo: f.pesos, deuda: deudaTotal(f),
   });
   const ing = r.ingresos;
-  if (gastoTrimestre > 0 && neto >= ing.corte25 * gastoTrimestre) marcarHito(b, 'ingreso_25', r);
-  const ultimas = f.historial.slice(-ing.rondas75);
-  if (ultimas.length === ing.rondas75 && ultimas.every((h) => h.gastoTrimestre > 0 && h.neto >= ing.corte75 * h.gastoTrimestre)) {
-    marcarHito(b, 'ingreso_75_dos_rondas', r);
-  }
+  const suma = (n: number, corte: number) => {
+    const ultimos = f.historial.slice(-n);
+    if (ultimos.length < n) return false;
+    const gasto = ultimos.reduce((s, h) => s + h.gastoMes, 0);
+    return gasto > 0 && ultimos.reduce((s, h) => s + h.neto, 0) >= corte * gasto;
+  };
+  if (suma(ing.meses25, ing.corte25)) marcarHito(b, 'ingreso_25', r);
+  if (suma(ing.meses75, ing.corte75)) marcarHito(b, 'ingreso_75_seis_meses', r);
 }
 
 function anotar(b: Estado, tipo: Evento['tipo'], id: string, texto: string): void {
@@ -692,9 +824,9 @@ function renovarContrato(b: Estado, m: Mundo): void {
   } else {
     aplicarEfectos(b, rn.fracaso, `No te renovaron el contrato (${anio})`, r);
     anotar(b, 'renovacion', 'no_renovado', `No te renovaron el contrato para ${anio}. Quedas buscando trabajo.`);
-    // Desde la ronda siguiente no hay sueldo: cesantía parcial por un tiempo y la opción de buscar trabajo.
+    // Desde la semana siguiente no hay sueldo: cesantía parcial por unos meses y la opción de buscar trabajo.
     b.finanzas.empleo = 'cesante';
-    b.finanzas.cesantiaRondas = r.empleo.cesantiaRondas;
+    b.finanzas.cesantiaMeses = r.empleo.cesantiaMeses;
   }
 }
 

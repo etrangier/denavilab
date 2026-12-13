@@ -19,7 +19,9 @@ export function epilogo(e: Estado, m: Mundo): string[] {
   lineas.push(fin ? `${fin.final.toUpperCase()}` : 'PARTIDA EN CURSO');
   if (fin) lineas.push(fin.texto);
   lineas.push('');
-  lineas.push(jugadas === 0 ? 'Cerraste antes de jugar el primer trimestre.' : `Jugaste ${jugadas} trimestre${jugadas === 1 ? '' : 's'}: de ${desde} a ${hasta}.`);
+  const anios = jugadas / 52;
+  const anos = anios < 1 ? '' : ` (${anios < 1.5 ? 'un año' : `${Math.round(anios * 10) / 10} años`.replace('.', ',')})`;
+  lineas.push(jugadas === 0 ? 'Cerraste antes de jugar la primera semana.' : `Jugaste ${jugadas} semana${jugadas === 1 ? '' : 's'}${anos}: de la ${desde} a la ${hasta}.`);
   const p = e.perfil.persona;
   const edadFin = edadEnRonda(p.edad, Math.max(1, jugadas), r, p.mesCumpleanos);
   lineas.push(edadFin === p.edad ? `Tenías ${p.edad} años.` : `Partiste a los ${p.edad} años; terminas con ${edadFin}.`);

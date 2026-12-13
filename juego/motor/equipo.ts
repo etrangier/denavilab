@@ -5,6 +5,7 @@ import type { Perfil } from '../config/perfil.ts';
 import type { Reglas } from '../config/reglas.ts';
 import type { Capacidad, Equipos, TipoEquipo } from '../datos/esquema.ts';
 import { d100En, dadoEn } from './azar.ts';
+import { mesAbsoluto, tocaCierreDeMes } from './calendario.ts';
 import { guardarSemilla, tocarArea } from './crear.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
 import { nivelDe } from './horas.ts';
@@ -50,7 +51,7 @@ export function equipoInicial(p: Perfil, equipos: Equipos | undefined): EstadoEq
   return { tengo, dominio: Object.fromEntries(tengo.map((e) => [e.id, 0])), compras: [], ventas: [], siguienteId: tengo.length + 1 };
 }
 
-/** Los equipos que usas este trimestre: los del plan, o todos si no elegiste. Nunca los averiados. */
+/** Los equipos que usas: los del plan, o todos si no elegiste. Nunca los averiados. */
 export function enUso(e: Pick<Estado, 'equipo' | 'plan'>): Equipo[] {
   const ids = e.plan.equipo;
   return e.equipo.tengo.filter((x) => !x.averiado && (!ids || ids.includes(x.id)));
@@ -105,7 +106,7 @@ export function conPrestado(o: OpcionPreparada, e: Pick<Estado, 'equipo' | 'plan
 
 /**
  * La preparación cuenta en vivo (DISENO_RESTORANES.md §3): en una opción que pide `en_vivo`, el dominio del equipo con
- * que tocas suma (no si es prestado), haber ensayado `directo` este trimestre suma, un equipo recién comprado resta,
+ * que tocas suma (no si es prestado), ensayar `directo` cada semana suma, un equipo recién comprado resta,
  * y tocar con el sonido del local (`sonido: "local"`) resta mientras nada tuyo amplifique. Las sumas tienen tope.
  */
 export function modificadoresDePreparacion(
@@ -119,7 +120,7 @@ export function modificadoresDePreparacion(
   const mejor = vivo.sort((a, b) => (e.equipo.dominio[b.id] ?? 0) - (e.equipo.dominio[a.id] ?? 0))[0];
   if (mejor && !o.prestado) {
     const d = e.equipo.dominio[mejor.id] ?? 0;
-    if (mejor.comprado !== undefined && e.ronda - mejor.comprado < (mejor.aprendizaje?.rondas ?? 1)) {
+    if (mejor.comprado !== undefined && e.ronda - mejor.comprado < (mejor.aprendizaje?.semanas ?? r.equipo.curvaSemanas)) {
       mods.push({ causa: `Todavía no conoces tu ${mejor.apodo}`, valor: c.castigoCurva });
     } else if (d >= c.dominioAlto) {
       bonos.push({ causa: `Conoces bien tu ${mejor.apodo} (${Math.floor(d)} de 10)`, valor: c.bonoDominioAlto });
@@ -127,7 +128,7 @@ export function modificadoresDePreparacion(
       bonos.push({ causa: `Conoces bien tu ${mejor.apodo} (${Math.floor(d)} de 10)`, valor: c.bonoDominio });
     }
   }
-  if ((e.plan.practica.directo ?? 0) >= c.horasEnsayo) bonos.push({ causa: 'Ensayaste este trimestre', valor: c.bonoEnsayo });
+  if ((e.plan.practica.directo ?? 0) >= c.horasEnsayo) bonos.push({ causa: 'Ensayas cada semana', valor: c.bonoEnsayo });
   let suma = 0;
   for (const b of bonos) {
     const cabe = Math.max(0, Math.min(b.valor, c.tope - suma));
@@ -184,18 +185,20 @@ export function usarEquipo(b: Estado, horas: number, r: Reglas): number {
       const d = b.equipo.dominio[x.id] ?? 0;
       b.equipo.dominio[x.id] = redondear(Math.min(10, d + porEquipo / (c.dominio.horasPorNivel * (x.aprendizaje?.horasPorNivel ?? 1) * (Math.floor(d) + 1))));
       x.ultimoUso = b.ronda;
-      // Curva de aprendizaje: el primer trimestre rinde menos; un equipo con curva propia (catálogo) la alarga y la hace más honda.
-      if (x.comprado !== undefined && b.ronda - x.comprado < (x.aprendizaje?.rondas ?? 1)) rinde -= porEquipo * (x.aprendizaje?.curva ?? c.curva);
+      // Curva de aprendizaje: las primeras semanas rinden menos; un equipo con curva propia (catálogo) la alarga y la hace más honda.
+      if (x.comprado !== undefined && b.ronda - x.comprado < (x.aprendizaje?.semanas ?? c.curvaSemanas)) rinde -= porEquipo * (x.aprendizaje?.curva ?? c.curva);
     }
   }
   for (const x of b.equipo.tengo) {
-    if (uso.includes(x) || x.ultimoUso === 0 || b.ronda - x.ultimoUso < c.dominio.olvidoTrasRondas) continue;
-    b.equipo.dominio[x.id] = redondear(Math.max(0, (b.equipo.dominio[x.id] ?? 0) - c.dominio.olvidoPorRonda));
+    if (uso.includes(x) || x.ultimoUso === 0 || b.ronda - x.ultimoUso < c.dominio.olvidoTrasSemanas) continue;
+    b.equipo.dominio[x.id] = redondear(Math.max(0, (b.equipo.dominio[x.id] ?? 0) - c.dominio.olvidoPorSemana));
   }
-  // Luna de miel: el equipo nuevo trae ideas (R38 Reglas provisionales: una restricción nueva).
-  for (const x of uso) {
-    if (x.comprado !== undefined && b.ronda - x.comprado < c.lunaDeMiel) {
-      guardarSemilla(b, `tu ${x.apodo} recién llegado`, b.plan.estiloProduccion ?? b.direccion.estilos[0]?.nombre ?? 'Sin estilo', r, 38);
+  // Luna de miel: el equipo nuevo trae ideas al cierre de los primeros meses (R38 Reglas provisionales: una restricción nueva).
+  if (tocaCierreDeMes(b.ronda, r)) {
+    for (const x of uso) {
+      if (x.comprado !== undefined && mesAbsoluto(b.ronda, r) - mesAbsoluto(x.comprado, r) < c.lunaDeMielMeses) {
+        guardarSemilla(b, `tu ${x.apodo} recién llegado`, b.plan.estiloProduccion ?? b.direccion.estilos[0]?.nombre ?? 'Sin estilo', r, 38);
+      }
     }
   }
   return redondear(rinde);
@@ -203,7 +206,7 @@ export function usarEquipo(b: Estado, horas: number, r: Reglas): number {
 
 export class EquipoInvalido extends Error {}
 
-/** Compras del trimestre: pesos de tu caja, y el equipo queda en uso si elegías equipos. */
+/** Compras de la semana: pesos de tu caja, y el equipo queda en uso si elegías equipos. */
 export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, r: Reglas, cobrar = true): void {
   for (const id of ids) {
     const def = equipos?.catalogo.find((x) => x.id === id);
@@ -219,8 +222,8 @@ export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, 
     b.equipo.dominio[eq.id] = 0;
     b.equipo.compras.push({ ronda: b.ronda, id: eq.id, nombre: def.nombre });
     if (b.plan.equipo) b.plan.equipo = [...b.plan.equipo, eq.id];
-    const rondas = def.aprendizaje?.rondas ?? 1;
-    const curva = rondas === 1 ? 'El primer trimestre rinde menos' : `Los primeros ${rondas} trimestres rinden menos`;
+    const semanas = def.aprendizaje?.semanas ?? r.equipo.curvaSemanas;
+    const curva = `Las primeras ${semanas} semanas rinde menos`;
     b.registro.eventos.push({ ronda: b.ronda, tipo: 'musica', id: 'compra', texto: `Compraste ${def.nombre}: ${def.descripcion} ${curva} mientras lo aprendes; después trae ideas.` });
   }
 }
@@ -232,7 +235,7 @@ export function precioVenta(eq: Equipo, equipos: Equipos | undefined): number {
   return eq.tipo === 'software' ? 0 : cat.precioUsado;
 }
 
-/** Ventas del trimestre: recibes el precio usado, pierdes sus capacidades y te queda una semilla. */
+/** Ventas de la semana: recibes el precio usado, pierdes sus capacidades y te queda una semilla. */
 export function vender(b: Estado, ids: string[], equipos: Equipos | undefined, r: Reglas): void {
   for (const id of ids) {
     const eq = b.equipo.tengo.find((x) => x.id === id);
@@ -248,7 +251,7 @@ export function vender(b: Estado, ids: string[], equipos: Equipos | undefined, r
   }
 }
 
-/** Averías (flujo 'equipo'): un equipo se echa a perder; se repara solo cuando te alcanza, el trimestre siguiente. */
+/** Averías (flujo 'equipo'), al cierre de mes: un equipo se echa a perder; se repara solo cuando te alcanza, el mes siguiente. */
 export function averias(b: Estado, equipos: Equipos | undefined, r: Reglas): void {
   const c = r.equipo.averia;
   // Primero, lo que estaba averiado: si te alcanza, lo reparas.
@@ -280,7 +283,7 @@ export function equipoDelAnio(b: Estado, desde: number, r: Reglas): string[] {
     frases.push(`Este año compraste ${compras.length} equipos (${compras.map((x) => x.nombre).join(', ')}) y terminaste ${canciones} ${canciones === 1 ? 'canción' : 'canciones'}. ¿Compras en vez de terminar?`);
     tocarArea(b, 59);
   }
-  const olvidados = b.equipo.tengo.filter((x) => x.ultimoUso > 0 && b.ronda - x.ultimoUso >= c.sinUsarRondas);
+  const olvidados = b.equipo.tengo.filter((x) => x.ultimoUso > 0 && b.ronda - x.ultimoUso >= c.sinUsarSemanas);
   if (olvidados.length) {
     frases.push(`${olvidados.map((x) => `Tu ${x.apodo}`).join(' y ')} ${olvidados.length === 1 ? 'lleva' : 'llevan'} un año sin uso: ¿lo vendes, lo prestas o lo guardas?`);
   }

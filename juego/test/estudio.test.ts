@@ -6,7 +6,7 @@ import { cerrarEstudio, fichaDe, grillaEnTexto, modificadoresDeEstudio, nivelAbi
 import { jugar, modificadoresDe, nuevaPartida, PAUSA } from '../motor/partida.ts';
 import type { Estado } from '../motor/tipos.ts';
 import { conEstudio } from '../sim/simular.ts';
-import { perfilEjemplo } from './ayuda.ts';
+import { mundo, perfilEjemplo } from './ayuda.ts';
 
 const m = mundoPorDefecto();
 const r = m.reglas;
@@ -51,11 +51,11 @@ describe('los desafíos (R8 En la práctica)', () => {
     expect(b.estudio.desafio).not.toBeNull();
   });
 
-  it('acertar suma un bono pequeño a la tirada del trimestre, visible como modificador', () => {
+  it('acertar suma un bono pequeño a la tirada de la semana, visible como modificador', () => {
     const b = conMetodo(nueva());
     prepararEstudio(b, a, r);
     responderEstudio(b, { respuesta: pregunta(b).correcta }, a, r);
-    expect(modificadoresDeEstudio(b)).toEqual([{ causa: 'Acertaste el desafío del trimestre', valor: r.estudio.bono }]);
+    expect(modificadoresDeEstudio(b)).toEqual([{ causa: 'Acertaste el desafío de la semana', valor: r.estudio.bono }]);
     expect(b.estudio.aciertos).toBe(1);
     expect(b.crear.cuaderno).toMatchObject({ 8: b.ronda, 25: b.ronda });
   });
@@ -104,7 +104,8 @@ describe('los desafíos (R8 En la práctica)', () => {
     expect(nivelAbierto(b, r)).toBe(2);
   });
 
-  it('el bono entra a la tirada de la opción y dura solo esa ronda', () => {
+  it('el bono entra a la tirada de la opción y dura solo esa semana', () => {
+    const m = mundo(); // toda semana con situación
     let e = nuevaPartida(perfilEjemplo(), 'bono', m);
     e = jugar(e, { opcion: PAUSA, inversion: 0, plan: { ...e.plan, practica: { teoria: 2 }, modos: { teoria: 'metodo' } } }, m);
     const q = pregunta(e);

@@ -15,9 +15,9 @@ describe('importador de una partida a mano', () => {
     expect(zSnapshot.safeParse({ ...snap, ficticio: false }).success).toBe(false);
   });
 
-  it('sigue en la ronda siguiente al snapshot, con su situación preparada', () => {
+  it('el trimestre 20 del snapshot cerró en la semana 260: sigue en la 261, con su situación preparada', () => {
     const e = importada();
-    expect(e.ronda).toBe(21);
+    expect(e.ronda).toBe(13 * 20 + 1);
     expect(e.situacion).not.toBeNull();
     expect(e.fin).toBeNull();
     expect(periodoDeRonda(e.ronda, r).texto).toContain('2031');
@@ -36,9 +36,9 @@ describe('importador de una partida a mano', () => {
     expect(e.finanzas.deudas[0]!.tasaSinVerificar).toBe(true);
   });
 
-  it('los hitos llevan su ronda y la etapa se calcula con ellos y los umbrales', () => {
+  it('los hitos llevan la primera semana de su trimestre y la etapa se calcula con ellos y los umbrales', () => {
     const e = importada();
-    expect(e.hitos.nota_en_medio).toBe(15);
+    expect(e.hitos.nota_en_medio).toBe(13 * 15 - 12);
     expect(e.hitos.colaborador).toBe(0);
     expect('oyentes_1000' in e.hitos).toBe(true);
     expect('canciones_publicadas_5' in e.hitos).toBe(true);
@@ -55,7 +55,7 @@ describe('importador de una partida a mano', () => {
     expect(e.personas.find((p) => p.id === 'beto')!.historia[0]!.texto).toBe('Una cena pendiente');
     expect(e.personas.find((p) => p.id === 'cata')!.estado).toBe('cerrado');
     expect(e.plan.cuidar).not.toContain('cata');
-    expect(e.personas.every((p) => p.ultimoContacto === 20)).toBe(true);
+    expect(e.personas.every((p) => p.ultimoContacto === 260)).toBe(true);
   });
 
   it('quien te espera: postergaciones, mensajes sin responder e invitación pendiente', () => {
@@ -69,7 +69,7 @@ describe('importador de una partida a mano', () => {
     const e = importada();
     expect(e.direccion.estilos.find((x) => x.nombre === 'Ambient con voz')!.tuyo).toBe(false);
     expect(e.direccion.rumbo).toBe('Ambient con voces');
-    expect(e.carrera.fuentes[0]).toMatchObject({ id: 'taller_inventado', desde: 20, restantes: 2 });
+    expect(e.carrera.fuentes[0]).toMatchObject({ id: 'taller_inventado', desde: 260, restantes: 6, meses: 6 }); // 2 trimestres = 6 meses
     expect(e.cuerda.usos.reputacion).toBe(1);
   });
 
@@ -77,15 +77,15 @@ describe('importador de una partida a mano', () => {
     expect(importada().carrera.ventanasPerdidas).toBe(2);
   });
 
-  it('la historia entra como eventos: tramos desconocidos, tiradas y renovaciones en su ronda', () => {
+  it('la historia entra como eventos: tramos desconocidos, tiradas y renovaciones en su semana', () => {
     const e = importada();
     const ev = e.registro.eventos;
     expect(ev.some((x) => x.tipo === 'historia' && x.texto.includes('1 a 5'))).toBe(true);
-    expect(ev.some((x) => x.ronda === 6 && x.texto.includes('dado 40 contra 55'))).toBe(true);
+    expect(ev.some((x) => x.ronda === 13 * 6 - 12 && x.texto.includes('dado 40 contra 55'))).toBe(true);
     const ren = ev.filter((x) => x.tipo === 'renovacion');
-    expect(ren.map((x) => x.ronda)).toEqual([4, 8]); // cierran en noviembre de 2027 y 2028
-    expect(e.importado).toMatchObject({ ronda: 20, sinVerificar: ['cantidades.cancionesPublicadas', 'vars.trabajo'] });
-    expect(e.registro.tiradas.every((t) => t.ronda === 21)).toBe(true); // solo la elección de la situación nueva
+    expect(ren.map((x) => x.ronda)).toEqual([52, 104]); // se tiran al cierre de noviembre de 2027 y 2028, como en el juego
+    expect(e.importado).toMatchObject({ ronda: 260, sinVerificar: ['cantidades.cancionesPublicadas', 'vars.trabajo'] });
+    expect(e.registro.tiradas.every((t) => t.ronda === 261)).toBe(true); // solo la elección de la situación nueva
   });
 
   it('snapshot + semilla + jugadas reproduce la misma partida', () => {

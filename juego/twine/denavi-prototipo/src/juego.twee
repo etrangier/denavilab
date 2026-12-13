@@ -140,7 +140,7 @@ textarea.edicion { display: block; width: 100%; min-width: 0; box-sizing: border
 .menu .item .icono { margin-right: .4em; }
 .cambios .icono, .var .nombre .icono { margin-right: .35em; }
 .mueve .icono { margin: 0 .05em 0 .1em; }
-html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e6b63; --borde: rgba(0, 0, 0, .25); }
+html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --texto: #1e1a16; --enlace: #0e6b63; --borde: rgba(0, 0, 0, .25); }
 .cabecera .puntaje b { color: var(--texto); font-weight: 400; }
 .cabecera .progreso { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: .3em; min-width: 0; }
 .cabecera .etapa { white-space: nowrap; }
@@ -305,7 +305,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   Object.assign(l10nStrings, {
     textIdentity: 'juego', textAbort: 'Cancelar', textAborting: 'Cancelando', textCancel: 'Cancelar', textClear: 'Borrar',
     textClose: 'Cerrar', textDelete: 'Borrar', textExport: 'Exportar', textImport: 'Importar', textLoad: 'Cargar',
-    textOk: 'Aceptar', textSave: 'Guardar', textTurn: 'Trimestre',
+    textOk: 'Aceptar', textSave: 'Guardar', textTurn: 'Semana',
     savesTitle: 'Partida', savesHeaderBrowser: 'En este navegador', savesHeaderDisk: 'En un archivo',
     savesLabelBrowserClear: 'Borrar todas las partidas del navegador', savesLabelBrowserExport: 'Exportar las partidas del navegador a un archivo',
     savesLabelBrowserImport: 'Importar partidas desde un archivo', savesLabelDiskSave: 'Guardar en un archivo', savesLabelDiskLoad: 'Cargar desde un archivo',
@@ -476,6 +476,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   setup.nueva = function (semilla, arquetipo) {
     semilla = (semilla || '').trim() || ('denavi-' + Math.random().toString(36).slice(2, 8));
     D.nueva(semilla, arquetipo || State.variables.arquetipo);
+    State.variables.resumen = null;
     State.variables.arquetipo = arquetipo || State.variables.arquetipo || 'protagonista';
     State.variables.partida = D.guardable();
     State.variables.cerrada = false;
@@ -504,7 +505,21 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     if (v.error) { UI.alert(v.error); return null; }
     State.variables.partida = D.guardable();
     State.variables.planPendiente = null;
+    State.variables.resumen = null;
     return v;
+  };
+  /* Semanas de rutina (DISENO_SEMANAS.md): «Seguir» hasta que pase algo, con lo pendiente de «Mi semana» y las maquetas. */
+  setup.seguir = function () {
+    var extras = {};
+    if (State.variables.planPendiente) extras.plan = State.variables.planPendiente;
+    var nuevas = D.maquetasNuevas(State.temporary.maquetas || []);
+    if (nuevas.length) extras.maquetas = nuevas;
+    var res = D.seguir(extras, !!State.variables.semanaASemana);
+    if (res.error) { UI.alert(res.error); return null; }
+    State.variables.partida = D.guardable();
+    State.variables.planPendiente = null;
+    State.variables.resumen = res;
+    return res;
   };
   setup.cerrar = function () {
     D.cerrar(); State.variables.cerrada = true; return D.vista();
@@ -558,7 +573,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   function pintarHud(out, v) {
     var hud = el('div', 'hud');
     var per = el('div', 'periodo');
-    per.appendChild(wiki('span', '', "Trimestre ''" + v.ronda + "'' · " + v.periodo + ' · ' + v.edad + ' años'));
+    per.appendChild(wiki('span', '', mayuscula(v.periodo) + ' · ' + v.edad + ' años'));
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
     var det = el('details'); var sum = el('summary');
     sum.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "'' · " + logrados + ' de ' + v.etapa.hitos.length + ' pasos'));
@@ -606,7 +621,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
         if (setup.estilo(x.nombre)) lista.appendChild(el('div', 'explica', setup.estilo(x.nombre)));
       });
       mus.appendChild(lista);
-      mus.appendChild(el('div', 'nota', 'El número dice cuánto es tuyo cada estilo, de 0 a 10. Produces ' + (dm.produces || 'en tu estilo principal') + ' · escuchas con atención ' + (dm.escuchas || 'lo que caiga') + '. Lo cambias en «Mi semana»; lo que eliges en cada trimestre también mueve tus estilos.'))
+      mus.appendChild(el('div', 'nota', 'El número dice cuánto es tuyo cada estilo, de 0 a 10. Produces ' + (dm.produces || 'en tu estilo principal') + ' · escuchas con atención ' + (dm.escuchas || 'lo que caiga') + '. Lo cambias en «Mi semana»; lo que eliges cada vez también mueve tus estilos.'))
       if (dm.anio.length) mus.appendChild(el('div', 'nota', dm.anio[dm.anio.length - 1]));
       hud.appendChild(mus);
     }
@@ -732,17 +747,18 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   /* Puntaje provisional para la pantalla: la suma de las ocho variables (0 a 80). El motor no define un puntaje;
      el detalle está en el menú «Estado». */
   function puntaje(v) { return v.vida.concat(v.carrera).reduce(function (s, x) { return s + x.valor; }, 0); }
-  var RONDAS = 40;
+  var RONDAS = 520; // diez años de semanas
+  function mayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   function cabecera(out, v) {
     var c = el('div', 'cabecera');
-    c.appendChild(conIcono(el('span', 'fecha', 'Trimestre ' + v.ronda + ' · ' + v.periodo), 'fecha'));
+    c.appendChild(conIcono(el('span', 'fecha', mayuscula(v.periodo)), 'fecha'));
     c.appendChild(conIcono(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"), 'puntaje'));
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
-    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' pasos · año ' + Math.ceil(v.ronda / 4) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
+    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' pasos · año ' + Math.ceil(v.ronda / 52) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
     c.appendChild(prog);
-    // Dos barras (pedido del dueño, 2026-12-06): el progreso (trimestres vividos de 40) y la vida (el promedio de lo que
+    // Dos barras (pedido del dueño, 2026-12-06): el progreso (semanas vividas de 520) y la vida (el promedio de lo que
     // termina la partida si llega a cero: caja, trabajo, salud y motivación; en rojo si alguna está por caer).
     var barras = el('span', 'barras');
     barras.appendChild(barra2('Progreso', Math.min(1, (v.ronda - 1) / RONDAS), '', 'fecha'));
@@ -820,7 +836,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     if (v.gente && v.gente.length) item('Tu gente' + (v.gente.some(function (p) { return p.espera || p.pelea; }) ? ' •' : ''), function () { dialogo('Tu gente', function (d) { pintarGente(d, v); }); }, 'vinculos');
     item('Mi semana' + (State.variables.planPendiente ? ' •' : ''), function () { Engine.play('Semana'); }, 'semana');
     item('Opciones en detalle', function () { dialogo('Las opciones en detalle', function (d) { pintarDetalleOpciones(d, v); }); }, 'detalle');
-    if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío del trimestre', function (d) { pintarDesafio(d, v); }); }, 'desafio');
+    if (v.desafio || v.tarea) item('Desafío' + (State.temporary.respuesta == null && v.desafio ? ' •' : ''), function () { dialogo('Desafío de la semana', function (d) { pintarDesafio(d, v); }); }, 'desafio');
     if (State.variables.denavilab) item('Maquetas', function () { dialogo('Maquetas de DenaviLab', function (d) { pintarMaquetas(d, v); }); }, 'maquetas');
     item('Partida', function () {
       dialogo('Partida', function (d) {
@@ -864,7 +880,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       var notas = [];
       if (ESTADO[p.estado]) notas.push(ESTADO[p.estado]);
       if (p.cuidas) notas.push('le dedicas horas esta semana');
-      if (p.estado === 'abierto' && p.sinVerse >= 4) notas.push('sin verse hace ' + p.sinVerse + ' trimestres');
+      if (p.estado === 'abierto' && p.sinVerse >= 13) notas.push('sin verse hace ' + Math.round(p.sinVerse / 4.35) + ' meses');
       if (p.pelea) notas.push('una pelea sin conversar');
       var veces = p.postergaciones ? p.postergaciones + (p.postergaciones === 1 ? ' vez' : ' veces') : '';
       if (p.espera) notas.push('te espera: ' + p.espera + (veces ? ' (la postergaste ' + veces + ')' : ''));
@@ -948,7 +964,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     }
   }
 
-  // El encabezado fijo (trimestre, puntaje, etapa y menú) va en todas las pantallas de la partida, no solo en la
+  // El encabezado fijo (semana, puntaje, etapa y menú) va en todas las pantallas de la partida, no solo en la
   // decisión (pedido del dueño, 2026-12-06).
   function encabezado(out, v) {
     var enc = el('header', 'encabezado');
@@ -956,9 +972,57 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     menu(enc, v);
     out.appendChild(enc);
   }
+  var CALMA = ['escena_39', 'escena_71', 'escena_72', 'escena_73', 'escena_77', 'escena_84', 'escena_79', 'escena_74', 'escena_86', 'escena_78', 'escena_81', 'escena_85', 'escena_83', 'escena_82'];
+  /* Semanas tranquilas (DISENO_SEMANAS.md §1): qué pasó mientras seguías el plan. */
+  var PARADAS = {
+    mes: 'Se cerró el mes.', nivel: 'Subiste de nivel.', etapa: 'Cambiaste de etapa.', situacion: 'Y entonces pasa algo.',
+    alerta: 'Algo se está acabando: mira tus números antes de seguir.'
+  };
+  function pintarResumen(out) {
+    var r = State.variables.resumen;
+    if (!r) return;
+    var caja = el('div', 'resultado resumen');
+    caja.appendChild(el('p', 'tirada', (r.semanas === 1 ? 'Pasó una semana (la del ' + r.desde + ').' : 'Pasaron ' + r.semanas + ' semanas (del ' + r.desde + ' al ' + r.hasta + ').') + (PARADAS[r.parada] ? ' ' + PARADAS[r.parada] : '')));
+    if (r.pesosAntes !== r.pesosDespues) caja.appendChild(el('p', 'nota', 'Tu plata: ' + r.pesosAntes + ' → ' + r.pesosDespues + '.'));
+    if (r.cambios.length) caja.appendChild(tablaCambios(r.cambios));
+    if (r.eventos.length) caja.appendChild(listaEventos(r.eventos));
+    out.appendChild(caja);
+  }
+  function lineaDelPlan(plan) {
+    var partes = [];
+    Object.keys(plan.practica).forEach(function (h) { if (plan.practica[h]) partes.push(plan.practica[h] + ' h de ' + nombre(h)); });
+    if (plan.produccion) partes.push(plan.produccion + ' h produciendo');
+    if (plan.difusion) partes.push(plan.difusion + ' h difundiendo');
+    if (plan.vinculos) partes.push(plan.vinculos + ' h con tu gente');
+    if (plan.escucha.horas) partes.push(plan.escucha.horas + ' h escuchando con atención');
+    return partes.length ? 'Tu plan: ' + partes.join(', ') + '.' : 'Tu plan no tiene horas para la música.';
+  }
+  function pintarRutina(out, v) {
+    encabezado(out, v);
+    var ronda = el('div', 'ronda bajo-encabezado'), izq = el('div', 'izquierda'), der = el('div', 'derecha');
+    ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
+    pintarEscena(izq, setup.escenaCon(CALMA[v.ronda % CALMA.length], null));
+    pintarResumen(der);
+    der.appendChild(el('div', 'situacion', 'Esta semana nada pide decidir: sigue tu plan.'));
+    der.appendChild(el('p', 'nota', lineaDelPlan(State.variables.planPendiente || v.plan)));
+    var fila = el('p', 'botones');
+    var b = el('button', 'sc seguir', 'Seguir');
+    b.addEventListener('click', function () { if (setup.seguir()) Engine.play('Ronda'); });
+    fila.appendChild(b);
+    var lab = el('label', 'nota'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!State.variables.semanaASemana;
+    cb.addEventListener('change', function () { State.variables.semanaASemana = cb.checked; });
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(' de a una semana'));
+    fila.appendChild(document.createTextNode(' ')); fila.appendChild(lab);
+    der.appendChild(fila);
+    document.addEventListener('keydown', function teclas(ev) {
+      if (!document.body.contains(b)) { document.removeEventListener('keydown', teclas); return; }
+      if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON' || Dialog.isOpen()) return;
+      if (ev.key === 'Enter') { ev.preventDefault(); b.click(); }
+    });
+  }
   function pintarRonda(out, v) {
     var s = v.situacion;
-    if (!s) { out.appendChild(el('p', '', 'No hay situación preparada.')); return; }
+    if (!s) { pintarRutina(out, v); return; }
     encabezado(out, v);
     // Dos columnas en pantallas anchas (pedido del dueño): la ilustración a la izquierda, el relato y las opciones a la
     // derecha. En pantallas angostas el CSS las apila.
@@ -966,6 +1030,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     ronda.appendChild(izq); ronda.appendChild(der); out.appendChild(ronda);
     var variante = setup.varianteDe(s.persona);
     pintarEscena(izq, setup.escenaCon(setup.escenaDeSituacion(s), variante));
+    pintarResumen(der);
     // El cuadro de diálogo bajo la escena: el retrato de quien habla (si lo tiene), su nombre y rol, y el relato.
     var relato = wiki('div', 'situacion', setup.textoSituacion(s));
     if (s.persona) {
@@ -1002,8 +1067,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     pausa.appendChild(el('span', 'n', '0'));
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
-    // Tomarse el trimestre con calma es salir o quedarse tranquilo (pedido del dueño, 2026-12-06 y 07): la orilla, el bote, el pueblo, las letras, los conciertos, el ukelele, la cocina; catorce escenas que rotan por ronda.
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = ['escena_39', 'escena_71', 'escena_72', 'escena_73', 'escena_77', 'escena_84', 'escena_79', 'escena_74', 'escena_86', 'escena_78', 'escena_81', 'escena_85', 'escena_83', 'escena_82'][v.ronda % 14]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    // Tomarse la semana con calma es salir o quedarse tranquilo (pedido del dueño, 2026-12-06 y 07): la orilla, el bote, el pueblo, las letras, los conciertos, el ukelele, la cocina; catorce escenas que rotan por ronda.
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = CALMA[v.ronda % CALMA.length]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (editando) {
@@ -1018,7 +1083,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       });
       fila.appendChild(b); fila.appendChild(aviso); der.appendChild(fila);
     }
-    if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
+    if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío de la semana sin responder (menú Desafío).'));
     document.addEventListener('keydown', function teclas(ev) {
       if (!document.body.contains(ul)) { document.removeEventListener('keydown', teclas); return; }
       if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || Dialog.isOpen()) return;
@@ -1062,7 +1127,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     mostrar();
     out.appendChild(caja);
   }
-  // Qué emotes van sobre la escena según cómo salió el trimestre (DISENO_ORIENTACION: no perder el hilo visual).
+  // Qué emotes van sobre la escena según cómo salió la semana (DISENO_ORIENTACION: no perder el hilo visual).
   function emotesDelResultado(v) {
     var lista = [];
     v.tiradas.forEach(function (t) {
@@ -1071,6 +1136,38 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     });
     if (!lista.length && State.variables.pausaJugada) lista.push('pausa');
     return lista.filter(Boolean).slice(0, 2);
+  }
+  function tablaCambios(cambios) {
+    // Una tabla, una fila por recurso (pedido del dueño, 2026-12-06): de dónde a dónde fue y por qué, en pocas palabras.
+    var filas = [], porVar = {};
+    cambios.forEach(function (x) {
+      var f = porVar[x.variable];
+      if (!f) { f = porVar[x.variable] = { variable: x.variable, antes: x.antes, despues: x.despues, causas: [] }; filas.push(f); }
+      f.despues = x.despues;
+      causaCorta(x.causa).forEach(function (c) { if (f.causas.indexOf(c) < 0) f.causas.push(c); });
+    });
+    var tabla = el('table', 'cambios');
+    filas.forEach(function (f) {
+      var d = f.despues - f.antes;
+      var tr = el('tr', d > 0 ? 'sube' : d < 0 ? 'baja' : '');
+      tr.appendChild(conIcono(el('td', 'nombre', D.nombresVariables[f.variable] || f.variable), f.variable));
+      var n = el('td', 'numeros'); n.appendChild(document.createTextNode(f.antes + ' → ' + f.despues));
+      n.appendChild(el('span', 'delta', d > 0 ? ' +' + d : d < 0 ? ' ' + d : ' igual'));
+      tr.appendChild(n);
+      tr.appendChild(el('td', 'causa', f.causas.join(' · ')));
+      tabla.appendChild(tr);
+    });
+    return tabla;
+  }
+  function listaEventos(eventos) {
+    var ul = el('ul', 'eventos');
+    eventos.forEach(function (e) {
+      var li = el('li');
+      li.appendChild(el('span', 'tipo', e.tipo));
+      li.appendChild(wiki('span', '', D.conTuEquipo(e.texto)));
+      ul.appendChild(li);
+    });
+    return ul;
   }
   function pintarResultado(out, v) {
     encabezado(out, v);
@@ -1108,41 +1205,13 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       }
       caja.appendChild(p);
     });
-    if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Este trimestre nada dependió de la suerte.'));
-    if (v.cambios.length) {
-      // Una tabla, una fila por recurso (pedido del dueño, 2026-12-06): de dónde a dónde fue y por qué, en pocas palabras.
-      var filas = [], porVar = {};
-      v.cambios.forEach(function (x) {
-        var f = porVar[x.variable];
-        if (!f) { f = porVar[x.variable] = { variable: x.variable, antes: x.antes, despues: x.despues, causas: [] }; filas.push(f); }
-        f.despues = x.despues;
-        causaCorta(x.causa).forEach(function (c) { if (f.causas.indexOf(c) < 0) f.causas.push(c); });
-      });
-      var tabla = el('table', 'cambios');
-      filas.forEach(function (f) {
-        var d = f.despues - f.antes;
-        var tr = el('tr', d > 0 ? 'sube' : d < 0 ? 'baja' : '');
-        tr.appendChild(conIcono(el('td', 'nombre', D.nombresVariables[f.variable] || f.variable), f.variable));
-        var n = el('td', 'numeros'); n.appendChild(document.createTextNode(f.antes + ' → ' + f.despues));
-        n.appendChild(el('span', 'delta', d > 0 ? ' +' + d : d < 0 ? ' ' + d : ' igual'));
-        tr.appendChild(n);
-        tr.appendChild(el('td', 'causa', f.causas.join(' · ')));
-        tabla.appendChild(tr);
-      });
-      caja.appendChild(tabla);
-    }
-    var ul = el('ul', 'eventos');
-    v.eventos.forEach(function (e) {
-      var li = el('li');
-      li.appendChild(el('span', 'tipo', e.tipo));
-      li.appendChild(wiki('span', '', D.conTuEquipo(e.texto)));
-      ul.appendChild(li);
-    });
-    caja.appendChild(ul);
+    if (!v.tiradas.length) caja.appendChild(el('p', 'nota', 'Esta semana nada dependió de la suerte.'));
+    if (v.cambios.length) caja.appendChild(tablaCambios(v.cambios));
+    caja.appendChild(listaEventos(v.eventos));
     out.appendChild(caja);
-    out.appendChild(wiki('p', '', v.fin ? '[[Ver cómo termina|Fin]]' : '[[Siguiente trimestre|Ronda]]'));
+    out.appendChild(wiki('p', '', v.fin ? '[[Ver cómo termina|Fin]]' : '[[Siguiente semana|Ronda]]'));
   }
-  // «Éxito grande, el doble: Dedicas el trimestre a… · +1 de impulso (2)» → ['Éxito grande, el doble', '+1 de impulso (2)'].
+  // «Éxito grande, el doble: Te dedicas a… · +1 de impulso (2)» → ['Éxito grande, el doble', '+1 de impulso (2)'].
   // La causa repite el texto de la opción; en la tabla basta con el motivo.
   function causaCorta(causa) {
     return String(causa).split(' · ').map(function (c) {
@@ -1160,7 +1229,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
     // Una opción del relato dejó la semana así (DISENO_SAMPLER_EN_VIVO.md §3a): se dice, y se cambia igual.
-    if (v.plan.propuesto) caja.appendChild(el('div', 'nota', 'Tu semana quedó así en el trimestre ' + v.plan.propuesto.ronda + ', cuando elegiste «' + v.plan.propuesto.texto + '». La cambias cuando quieras.'));
+    if (v.plan.propuesto) caja.appendChild(el('div', 'nota', 'Tu semana quedó así el ' + v.propuestoCuando + ', cuando elegiste «' + v.plan.propuesto.texto + '». La cambias cuando quieras.'));
     var proy = el('div', 'proyeccion');
     function refrescar() { proy.innerHTML = ''; D.proyectar(plan).forEach(function (l) { proy.appendChild(el('div', '', l)); }); }
     function numero(valor, cambiar) {
@@ -1222,7 +1291,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     esc.appendChild(document.createTextNode(' h a la semana, de '));
     esc.appendChild(estiloSelect(plan.escucha.estilo, 'lo que caiga', function (x) { if (x) plan.escucha.estilo = x; else delete plan.escucha.estilo; }));
     fila('Escuchar con atención', esc, 'cada 10 horas suben tu afinidad con ese estilo y enseñan algo de teoría');
-    fila('Publicar', numero(plan.publicar, function (x) { plan.publicar = x; }), 'canciones terminadas que subes este trimestre (tienes ' + v.cantidades.terminadas + ')');
+    fila('Publicar', numero(plan.publicar, function (x) { plan.publicar = x; }), 'canciones terminadas que subes cada semana, hasta 3 (tienes ' + v.cantidades.terminadas + ')');
     var jor = el('select');
     ['completa', 'media', 'renuncia'].forEach(function (j) { var o = el('option', '', nombre(j)); o.value = j; if (plan.jornada === j) o.selected = true; jor.appendChild(o); });
     jor.addEventListener('change', function () { plan.jornada = jor.value; refrescar(); });
@@ -1235,7 +1304,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     });
     fila('Hábitos que cuidas', habs, '');
     caja.appendChild(tabla);
-    /* Sampledelia (DISENO_SAMPLEDELIA.md): salir a buscar discos y grabar afuera este trimestre. */
+    /* Sampledelia (DISENO_SAMPLEDELIA.md): salir a buscar discos y grabar afuera, una vez al mes. */
     function lugares(tipo, campo, titulo, nota) {
       var ls = v.lugares.filter(function (l) { return l.tipo === tipo; }).map(setup.lugar);
       if (!ls.length) return;
@@ -1247,7 +1316,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
         lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + texto)); if (detalle) lab.appendChild(el('span', 'nota', ' · ' + detalle));
         sec.appendChild(lab);
       }
-      opcion('', 'No salgo este trimestre', '', false);
+      opcion('', 'No salgo', '', false);
       ls.forEach(function (l) {
         var partes = [l.horas + ' h'];
         if (l.pesosTexto) partes.push(l.pesosTexto);
@@ -1262,8 +1331,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     lugares('grabar', 'grabar', 'Grabar afuera', 'Una captura del mundo como semilla; afina tu oído a esos estilos.');
     caja.appendChild(proy);
     refrescar();
-    caja.appendChild(el('p', 'nota', 'Las horas de salir a buscar discos o grabar afuera se descuentan al cierre del trimestre, como las de una opción.'));
-    var guardar = el('button', 'sc', 'Guardar este plan para el trimestre');
+    caja.appendChild(el('p', 'nota', 'Se sale una vez al mes, al cerrarlo: las horas se descuentan esa semana, como las de una opción.'));
+    var guardar = el('button', 'sc', 'Guardar este plan');
     guardar.addEventListener('click', function () { State.variables.planPendiente = clone(plan); Engine.play('Ronda'); });
     caja.appendChild(guardar);
     caja.appendChild(document.createTextNode(' '));
@@ -1297,12 +1366,12 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     caja.appendChild(el('h3', '', 'Cómo se juega'));
     var ul = el('ul');
     [
-      'Cada trimestre pasa algo: lees la escena y eliges una opción, o la dejas pasar.',
+      'El juego avanza semana a semana. Cuando pasa algo, lees la escena y eliges una opción, o la dejas pasar; las semanas tranquilas se siguen con un botón.',
       'Cada opción dice su probabilidad y qué sube o baja. Donde veas el dadito interviene el azar: un dado de cien decide, y si sacas ese número o menos, sale bien.',
       'Cuidas ocho cosas. Cuatro son tu vida: la caja (tu plata), el trabajo, la salud y la motivación; si una llega a cero, se acaba. Cuatro son tu carrera: los vínculos (tu gente cercana), la reputación (cuánta gente sabe quién eres), la credibilidad (cuánto confían en que cumples) y los contactos (gente del ambiente que te conoce).',
       'Las palabras del oficio que no conozcas (sampler, maqueta, mezcla, sello…) están explicadas en el menú, en «Palabras del oficio».',
       'En «Mi semana» repartes tus horas libres entre practicar, crear y descansar; en «Estado» ves tus números.',
-      'Son diez años: cuarenta trimestres para llegar a vivir de la música.'
+      'Son diez años, semana a semana, para llegar a vivir de la música: doce meses seguidos en que la música pague tu vida.'
     ].forEach(function (t) { ul.appendChild(el('li', '', t)); });
     caja.appendChild(ul);
     return caja;
@@ -1345,7 +1414,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     var caja = el('div', 'fin');
     pintarEscena(out, setup.escena('pieza'));
     if (v.epilogo) (Array.isArray(v.epilogo) ? v.epilogo : [v.epilogo]).forEach(function (p) { caja.appendChild(wiki('p', '', typeof p === 'string' ? p : JSON.stringify(p))); });
-    caja.appendChild(el('p', 'nota', D.semilla() + ' · ' + v.jugadas + ' trimestres vividos. Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
+    caja.appendChild(el('p', 'nota', D.semilla() + ' · ' + v.jugadas + ' semanas vividas. Con el mismo nombre y las mismas decisiones, la historia se repite igual.'));
     caja.appendChild(wiki('p', '', '[[Empezar otra vida|Inicio]]'));
     out.appendChild(caja);
   }
@@ -1376,7 +1445,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
 <div class="ronda"><div class="izquierda"><div class="escena"><<if _esc.imagen>><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="La pieza"></span><<else>><div class="sin-imagen">La pieza</div><</if>></div></div><div class="derecha">
 !Denavi: Life
-Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada trimestre pasa algo, eliges, y un dado de cien decide con los números a la vista.
+Diez años, semana a semana, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada tanto pasa algo, eliges, y un dado de cien decide con los números a la vista.
 
 <<denavi "inicio">>
 </div></div>
@@ -1451,7 +1520,7 @@ Bandas sonoras: música para acompañar imágenes, de película o de videojuego.
 
 Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
 
-Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Trimestre a trimestre, no tanto.
+Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Semana a semana, se ve de qué están hechos.
 
 Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
 
@@ -1464,7 +1533,7 @@ Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un da
 
 :: Semana
 !!Tu semana
-Cuántas horas le das a cada cosa y cómo. Lo que cambies aquí rige desde este trimestre; abajo ves lo que el plan haría.
+Cuántas horas le das a cada cosa y cómo. Lo que cambies aquí rige desde esta semana; abajo ves lo que el plan haría.
 <<denavi "semana">>
 
 :: Fin

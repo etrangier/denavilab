@@ -21,7 +21,7 @@ describe('la caja de discos (§3A)', () => {
     salirPorSonidos(b, m0);
     const l = lugar('tienda_vinilos');
     expect(pesos - b.finanzas.pesos).toBe(l.pesos);
-    expect(b.finanzas.trimestre.horasOpcion).toBe(l.horas);
+    expect(b.finanzas.semana.horasOpcion).toBe(l.horas);
     expect(b.sampledelia.caja).toHaveLength(l.discos!);
     const discos = b.crear.vasija.filter((s) => s.fuente === 'disco');
     expect(discos).toHaveLength(l.discos!);
@@ -71,7 +71,7 @@ describe('capturas de campo (§3B)', () => {
     const antes = b.direccion.estilos.find((x) => x.nombre === 'Ambient')?.afinidad ?? 0;
     salirPorSonidos(b, m0);
     expect(b.finanzas.pesos).toBe(pesos);
-    expect(b.finanzas.trimestre.horasOpcion).toBe(lugar('costanera').horas);
+    expect(b.finanzas.semana.horasOpcion).toBe(lugar('costanera').horas);
     expect(b.crear.vasija.some((s) => s.fuente === 'captura')).toBe(true);
     expect(b.sampledelia.capturas).toBe(1);
     expect(b.direccion.estilos.find((x) => x.nombre === 'Ambient')!.afinidad).toBeGreaterThan(antes);
@@ -114,10 +114,11 @@ describe('el reclamo por un sample comercial (§3A, consecuencia diferida)', () 
     return b;
   };
 
-  it('solo las canciones con sample comercial pueden traer reclamo, y llega rondas después', () => {
+  it('solo las canciones con sample comercial pueden traer reclamo, y llega semanas después (26: medio año)', () => {
     const b = conReclamo();
     expect(b.sampledelia.reclamos).toHaveLength(1);
-    expect(b.sampledelia.reclamos[0]!.ronda).toBe(b.ronda + r.sampledelia.reclamo.rondas);
+    expect(r.sampledelia.reclamo.semanas).toBe(26);
+    expect(b.sampledelia.reclamos[0]!.ronda).toBe(b.ronda + r.sampledelia.reclamo.semanas);
     const limpio = nueva();
     reclamoAlPublicar(limpio, [{ nombre: 'Propia', estilo: 'Indie', energia: 7, ronda: 1 }], mundo((x) => { x.sampledelia.reclamo.base = 100; }).reglas);
     expect(limpio.sampledelia.reclamos).toHaveLength(0);
@@ -126,7 +127,9 @@ describe('el reclamo por un sample comercial (§3A, consecuencia diferida)', () 
   it('cuando vence aparecen tres opciones: bajar, negociar y reemplazar', () => {
     const b = conReclamo();
     expect(opcionesDeReclamo(b, r)).toHaveLength(0);
-    b.ronda += r.sampledelia.reclamo.rondas;
+    b.ronda += r.sampledelia.reclamo.semanas - 1;
+    expect(opcionesDeReclamo(b, r)).toHaveLength(0);
+    b.ronda += 1;
     const ops = opcionesDeReclamo(b, r);
     expect(ops.map((o) => o.sampledelia!.accion)).toEqual(['bajar', 'negociar', 'reemplazar']);
     expect(ops[1]!.costoPesos).toBe(r.sampledelia.reclamo.negociarPesos);
@@ -136,7 +139,7 @@ describe('el reclamo por un sample comercial (§3A, consecuencia diferida)', () 
 
   it('bajar la canción pierde oyentes; negociar con éxito la salva; fallar al reemplazar termina bajándola', () => {
     const base = conReclamo();
-    base.ronda += r.sampledelia.reclamo.rondas;
+    base.ronda += r.sampledelia.reclamo.semanas;
     base.cantidades.oyentes = 1000;
     const ops = opcionesDeReclamo(base, r);
 
@@ -156,11 +159,12 @@ describe('el reclamo por un sample comercial (§3A, consecuencia diferida)', () 
     expect(falla.crear.cuaderno[42]).toBeDefined();
   });
 
-  it('un reclamo ignorado dos trimestres se resuelve solo: la canción se baja y pierdes credibilidad', () => {
+  it('un reclamo ignorado otras 26 semanas desde que llegó se resuelve solo: la canción se baja y pierdes credibilidad', () => {
     const b = conReclamo();
     b.cantidades.oyentes = 500;
     const cred = b.vars.credibilidad;
-    b.ronda += r.sampledelia.reclamo.rondas + 1;
+    const llega = b.sampledelia.reclamos[0]!.ronda;
+    b.ronda = llega + r.sampledelia.reclamo.semanas - 1;
     reclamosIgnorados(b, r);
     expect(b.sampledelia.reclamos[0]!.resuelto).toBe(false);
     b.ronda += 1;

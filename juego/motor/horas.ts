@@ -71,29 +71,48 @@ export function horasHabitos(plan: Plan, r: Reglas): number {
   return plan.habitos.reduce((s, h) => s + (r.habitos.costoHoras[h] ?? 0), 0);
 }
 
-/** Horas por semana que usa el plan, tus fuentes de ingreso, lo que publicas y lo que pidió la opción del trimestre. */
+/**
+ * Horas de esta semana que usa el plan, tus fuentes de ingreso y lo que pidió la opción de la semana
+ * (enteras: DISENO_SEMANAS.md §2). Las horas de publicar se cuentan la semana en que publicas (carrera.ts).
+ */
 export function cargaSemanal(e: Pick<Estado, 'plan' | 'finanzas' | 'carrera'>, r: Reglas): number {
-  const sem = r.horas.semanasPorRonda;
   // Una fuente que todavía no parte (un taller desde marzo) no ocupa horas.
   const ronda = (e as { ronda?: number }).ronda ?? Infinity;
   const fuentes = e.carrera.fuentes.filter((f) => f.inicio === undefined || ronda >= f.inicio).reduce((s, f) => s + f.horasSemana, 0);
-  const publicar = (e.plan.publicar * r.carrera.publicar.horasPorCancion) / sem;
-  return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + fuentes + publicar + e.finanzas.trimestre.horasOpcion / sem;
+  return horasMusica(e.plan) + e.plan.vinculos + horasHabitos(e.plan, r) + fuentes + e.finanzas.semana.horasOpcion;
+}
+
+/** Lo que el plan solo (sin la opción de la semana) deja de descanso: para avisar y para proyectar. */
+export function descansoDelPlan(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil' | 'carrera' | 'personas'>, r: Reglas): number {
+  return descanso({ ...e, finanzas: { ...e.finanzas, semana: { horasOpcion: 0 } } }, r);
 }
 
 export function descanso(e: Pick<Estado, 'plan' | 'finanzas' | 'perfil' | 'carrera' | 'personas'>, r: Reglas): number {
   return tiempoLibre(e, r) - cargaSemanal(e, r) + descansoConTuGente(e, r);
 }
 
-/** Lo que el descanso y los vínculos le hacen a la salud y a los vínculos al cierre. */
+/**
+ * Al cierre de cada semana se anotan el descanso y las horas que faltaron; pesan al cerrar el mes, por
+ * promedio (DISENO_SEMANAS.md §10): una noche larga se absorbe, sostenerlo no.
+ */
 export function efectosDelTiempo(b: Estado, r: Reglas): void {
   const d = descanso(b, r);
-  if (d < 0) {
-    const golpes = Math.ceil(-d / r.horas.sobreLibrePorSalud);
-    aplicarCambio(b, 'salud', -golpes, `Te faltaron ${fmtH(-d)} h a la semana: las sacaste del sueño`, r);
-  } else if (d < r.horas.descansoMin) {
-    aplicarCambio(b, 'salud', -1, `Descansaste solo ${fmtH(d)} h a la semana`, r);
+  b.mesEnCurso.semanas += 1;
+  b.mesEnCurso.descanso += Math.max(0, d);
+  b.mesEnCurso.deficit += Math.max(0, -d);
+}
+
+/** Al cierre de mes: lo que faltó de sueño y el descanso promedio pegan en la salud; y las horas para tu gente sin red. */
+export function efectosDelMes(b: Estado, r: Reglas): void {
+  const m = b.mesEnCurso;
+  const falta = m.semanas > 0 ? m.deficit / m.semanas : 0;
+  const golpes = Math.floor(falta / r.horas.sobreLibrePorSalud);
+  if (golpes > 0) aplicarCambio(b, 'salud', -golpes, `Este mes te faltaron ${fmtH(falta)} h a la semana: las sacaste del sueño`, r);
+  const prom = m.semanas > 0 ? m.descanso / m.semanas : descanso(b, r);
+  if (prom < r.horas.descansoMin) {
+    aplicarCambio(b, 'salud', -1, `Este mes descansaste solo ${fmtH(prom)} h a la semana`, r);
   }
+  b.mesEnCurso = { semanas: 0, descanso: 0, deficit: 0 };
   // Con red de personas, las horas de vínculos se reparten entre quienes cuidas (motor/vinculos.ts).
   if (b.personas.length > 0) return;
   if (b.plan.vinculos < r.horas.vinculosMin) {
@@ -130,19 +149,18 @@ export function aprendizajeInicial(habilidades: Record<HabilidadId, number>): Ap
   return { ultimaPractica: {}, piso, restoProduccion: 0, restoDifusion: 0 };
 }
 
-/** Horas de práctica del trimestre por habilidad, contando lo que se aprende haciendo. */
-export function horasDelTrimestre(b: Estado, r: Reglas): Partial<Record<HabilidadId, number>> {
-  const sem = r.horas.semanasPorRonda;
+/** Horas de práctica de la semana por habilidad, contando lo que se aprende haciendo. */
+export function horasDeLaSemana(b: Estado, r: Reglas): Partial<Record<HabilidadId, number>> {
   const haciendo = r.aprendizaje.aprenderHaciendo;
   const h: Partial<Record<HabilidadId, number>> = {};
   const sumar = (id: HabilidadId, x: number) => { if (x > 0) h[id] = (h[id] ?? 0) + x; };
-  for (const id of HABILIDADES) sumar(id, (b.plan.practica[id] ?? 0) * sem);
-  sumar('produccion', b.plan.produccion * sem * haciendo);
-  sumar('mezcla', b.plan.produccion * sem * haciendo);
-  sumar('difusion', b.plan.difusion * sem);
+  for (const id of HABILIDADES) sumar(id, b.plan.practica[id] ?? 0);
+  sumar('produccion', b.plan.produccion * haciendo);
+  sumar('mezcla', b.plan.produccion * haciendo);
+  sumar('difusion', b.plan.difusion);
   // Escuchar con atención enseña teoría, a la mitad.
-  sumar('teoria', b.plan.escucha.horas * sem * haciendo);
-  const t = b.finanzas.trimestre;
+  sumar('teoria', b.plan.escucha.horas * haciendo);
+  const t = b.finanzas.semana;
   if (t.horasOpcion > 0 && t.habilidadOpcion) {
     for (const id of componentes(t.habilidadOpcion)) sumar(id, t.horasOpcion * haciendo);
   }
@@ -157,15 +175,15 @@ export function componentes(a: AptitudId): HabilidadId[] {
 }
 
 /**
- * DISENO_HORAS_QUE_PESAN.md R5: lo que un plan haría con tus habilidades este trimestre, con la misma
- * cuenta que usa el cierre (sin las horas de la situación, que todavía no conoces). Función pura.
+ * DISENO_HORAS_QUE_PESAN.md R5: lo que un plan haría con tus habilidades si lo sigues `semanas` semanas
+ * (13: tres meses), con la misma cuenta que usa el cierre (sin las horas de las situaciones). Función pura.
  */
-export function proyectarPlan(e: Estado, plan: Plan, r: Reglas): Record<HabilidadId, number> {
-  const prueba = { ...e, plan, finanzas: { ...e.finanzas, trimestre: { ...e.finanzas.trimestre, horasOpcion: 0 } } };
-  const horas = horasDelTrimestre(prueba, r);
+export function proyectarPlan(e: Estado, plan: Plan, r: Reglas, semanas = 13): Record<HabilidadId, number> {
+  const prueba = { ...e, plan, finanzas: { ...e.finanzas, semana: { horasOpcion: 0 } } };
+  const horas = horasDeLaSemana(prueba, r);
   const despues = { ...e.habilidades };
   for (const id of HABILIDADES) {
-    const hs = horas[id] ?? 0;
+    const hs = (horas[id] ?? 0) * semanas;
     if (hs > 0) despues[id] = avanzarNivel(e.habilidades[id], hs, factorDe(plan, id, r), r);
   }
   return despues;
@@ -177,40 +195,44 @@ function factorDe(plan: Plan, id: HabilidadId, r: Reglas): number {
   return r.aprendizaje.factor[(plan.practica[id] ?? 0) > 0 ? modo : modo === 'profesor' ? 'metodo' : modo];
 }
 
-/** Sube las habilidades con las horas del trimestre y aplica el olvido lento. */
+/** Al cierre de la semana: sube las habilidades con sus horas (un nivel entero nuevo se anuncia la semana que cruza). */
 export function practicar(b: Estado, r: Reglas): void {
-  const horas = horasDelTrimestre(b, r);
+  const horas = horasDeLaSemana(b, r);
   for (const id of HABILIDADES) {
     const antes = b.habilidades[id];
     const hs = horas[id] ?? 0;
-    if (hs > 0) {
-      b.habilidades[id] = avanzarNivel(antes, hs, factorDe(b.plan, id, r), r);
-      b.aprendizaje.ultimaPractica[id] = b.ronda;
-      b.aprendizaje.piso[id] = Math.max(b.aprendizaje.piso[id], Math.floor(b.habilidades[id]));
-      if (Math.floor(b.habilidades[id]) > Math.floor(antes)) {
-        b.registro.eventos.push({ ronda: b.ronda, tipo: 'habilidad', id, texto: `${id} sube a nivel ${Math.floor(b.habilidades[id])}` });
-      }
-    } else {
-      const ultima = b.aprendizaje.ultimaPractica[id] ?? 0;
-      if (antes > b.aprendizaje.piso[id] && b.ronda - ultima >= r.aprendizaje.olvidoTrasRondas) {
-        b.habilidades[id] = Math.max(b.aprendizaje.piso[id], Math.round((antes - r.aprendizaje.olvidoPorRonda) * 1e4) / 1e4);
-      }
+    if (hs <= 0) continue;
+    b.habilidades[id] = avanzarNivel(antes, hs, factorDe(b.plan, id, r), r);
+    b.aprendizaje.ultimaPractica[id] = b.ronda;
+    b.aprendizaje.piso[id] = Math.max(b.aprendizaje.piso[id], Math.floor(b.habilidades[id]));
+    if (Math.floor(b.habilidades[id]) > Math.floor(antes)) {
+      b.registro.eventos.push({ ronda: b.ronda, tipo: 'habilidad', id, texto: `${id} sube a nivel ${Math.floor(b.habilidades[id])}` });
     }
   }
 }
 
-/** Pesos de las clases del trimestre: una por habilidad con profesor que practiques. */
-export function costoClases(plan: Plan, r: Reglas): number {
-  const n = HABILIDADES.filter((h) => plan.modos[h] === 'profesor' && (plan.practica[h] ?? 0) > 0).length;
-  return n * r.aprendizaje.claseMensual * r.calendario.mesesPorRonda;
+/** Al cierre de mes: lo que llevas un año sin practicar se olvida de a poco, sin bajar del nivel entero alcanzado. */
+export function olvidarHabilidades(b: Estado, r: Reglas): void {
+  for (const id of HABILIDADES) {
+    const antes = b.habilidades[id];
+    const ultima = b.aprendizaje.ultimaPractica[id] ?? 0;
+    if (antes > b.aprendizaje.piso[id] && b.ronda - ultima >= r.aprendizaje.olvidoTrasSemanas) {
+      b.habilidades[id] = Math.max(b.aprendizaje.piso[id], Math.round((antes - r.aprendizaje.olvidoPorMes) * 1e4) / 1e4);
+    }
+  }
 }
 
-/** Difusión → oyentes (si tienes algo publicado). Las canciones las hace producirCanciones (crear.ts). */
-export function frutosDelTrimestre(b: Estado, r: Reglas): void {
-  const sem = r.horas.semanasPorRonda;
+/** Pesos de las clases del mes: una por habilidad con profesor que practiques. */
+export function costoClases(plan: Plan, r: Reglas): number {
+  const n = HABILIDADES.filter((h) => plan.modos[h] === 'profesor' && (plan.practica[h] ?? 0) > 0).length;
+  return n * r.aprendizaje.claseMensual;
+}
+
+/** Difusión → oyentes (si tienes algo publicado), cada semana. Las canciones las hace producirCanciones (crear.ts). */
+export function frutosDeLaSemana(b: Estado, r: Reglas): void {
   const a = b.aprendizaje;
   if (b.cantidades.cancionesPublicadas > 0) {
-    a.restoDifusion += b.plan.difusion * sem;
+    a.restoDifusion += b.plan.difusion;
     const oyentes = Math.floor(a.restoDifusion / r.horas.horasPorOyente);
     if (oyentes > 0) {
       a.restoDifusion -= oyentes * r.horas.horasPorOyente;
@@ -221,23 +243,23 @@ export function frutosDelTrimestre(b: Estado, r: Reglas): void {
 
 // ── Hábitos y salud ─────────────────────────────────────────────────────────
 
-/** Al cierre: los hábitos sostenidos suben la salud lento; abandonarlos la baja rápido. */
+/** Al cierre de mes: los hábitos sostenidos suben la salud lento; abandonarlos la baja rápido. */
 export function efectosDeHabitos(b: Estado, r: Reglas): void {
   const h = r.habitos;
   const activos = b.plan.habitos;
   let abandonado: HabitoId | null = null;
   for (const id of HABITOS) {
-    const llevaba = b.habitos.rondas[id] ?? 0;
-    if (activos.includes(id)) b.habitos.rondas[id] = llevaba + 1;
+    const llevaba = b.habitos.meses[id] ?? 0;
+    if (activos.includes(id)) b.habitos.meses[id] = llevaba + 1;
     else {
-      if (llevaba >= h.abandonoTrasRondas && !abandonado) abandonado = id;
-      b.habitos.rondas[id] = 0;
+      if (llevaba >= h.abandonoTrasMeses && !abandonado) abandonado = id;
+      b.habitos.meses[id] = 0;
     }
   }
   if (activos.length >= h.paraSubir) {
     b.habitos.rachaBuena += 1;
-    if (b.habitos.rachaBuena >= h.rondasParaSubir) {
-      aplicarCambio(b, 'salud', 1, `Sostuviste ${activos.length} hábitos durante ${b.habitos.rachaBuena} trimestres`, r);
+    if (b.habitos.rachaBuena >= h.mesesParaSubir) {
+      aplicarCambio(b, 'salud', 1, `Sostuviste ${activos.length} hábitos durante ${b.habitos.rachaBuena} meses`, r);
       b.habitos.rachaBuena = 0;
     }
   } else {
@@ -249,7 +271,7 @@ export function efectosDeHabitos(b: Estado, r: Reglas): void {
   if (abandonado) aplicarCambio(b, 'salud', -1, `Dejaste un hábito que llevabas: ${h.nombres[abandonado]}`, r);
 }
 
-/** En invierno, sin moverte, el riesgo de la ronda sube. */
+/** En invierno, sin moverte, el riesgo de la semana sube. */
 export function riesgoDeInvierno(e: Pick<Estado, 'ronda' | 'plan'>, r: Reglas): number {
   const enInvierno = periodoDeRonda(e.ronda, r).meses.some((m) => r.habitos.inviernoMeses.includes(m));
   return enInvierno && !e.plan.habitos.includes('movimiento') ? r.habitos.inviernoRiesgo : 0;

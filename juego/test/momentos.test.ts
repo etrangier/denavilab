@@ -79,19 +79,19 @@ describe('momentos: escuchar, crear y descansar', () => {
     const comprar = e.situacion!.opciones.find((o) => o.id === 'comprar')!;
     const sp404 = m2.equipos!.catalogo.find((x) => x.id === 'sp404')!;
     expect(comprar.costoPesos).toBe(sp404.precioNuevo);
-    expect(sp404.aprendizaje).toEqual({ curva: 0.25, rondas: 2, horasPorNivel: 1.5 });
+    expect(sp404.aprendizaje).toEqual({ curva: 0.25, semanas: 26, horasPorNivel: 1.5 });
     const antesRonda = e.ronda;
     e = jugar(e, { opcion: 'comprar', inversion: 0 }, vitrina);
     const nuevo = e.equipo.tengo.find((x) => x.catalogo === 'sp404')!;
     expect(nuevo).toBeDefined();
     expect(nuevo.aprendizaje).toEqual(sp404.aprendizaje);
     expect(e.equipo.dominio[nuevo.id]).toBeGreaterThanOrEqual(0);
-    // Se cobró una sola vez: como costo de la opción, no además como compra (el saldo neto también mueve el sueldo del trimestre).
+    // Se cobró una sola vez: como costo de la opción, no además como compra (el saldo neto también mueve el arriendo y los gastos de la primera semana del mes).
     const movs = e.registro.pesos.filter((x) => x.ronda === antesRonda).map((x) => x.concepto);
     expect(movs.some((c) => /^Costo: Te llevas el nuevo/.test(c))).toBe(true);
     expect(movs.some((c) => /^Compra:/.test(c))).toBe(false);
     expect(cumpleCondiciones(primer, e, m2.reglas)).toBe(true);
-    // El SX abre su propio primer trimestre (escena 88), no el del MKII.
+    // El SX abre su propia situación de las primeras semanas (escena 88), no la del MKII.
     const primerSx = m2.catalogo.situaciones.find((s) => s.id === 'primer_trimestre_con_el_sx')!;
     expect(primerSx.escena).toBe('escena_88');
     expect(cumpleCondiciones(primerSx, e, m2.reglas)).toBe(false);
@@ -107,8 +107,9 @@ describe('momentos: escuchar, crear y descansar', () => {
     e = prepararRonda(e, solo);
     const sx = m2.equipos!.catalogo.find((x) => x.id === 'sp404sx')!;
     expect(e.situacion!.opciones.find((o) => o.id === 'usado')!.costoPesos).toBe(sx.precioUsado);
-    // El SX se aprende en un trimestre y con menos castigo que el MKII (pedido del dueño: sopesar curva y plata).
-    expect(sx.aprendizaje!.rondas).toBeLessThan(2);
+    // El SX se aprende en 13 semanas y con menos castigo que el MKII, que pide 26 (pedido del dueño: sopesar curva y plata).
+    expect(sx.aprendizaje!.semanas).toBe(13);
+    expect(sx.aprendizaje!.semanas).toBeLessThan(26);
     expect(sx.aprendizaje!.curva).toBeLessThan(0.25);
     expect(sx.precioUsado).toBeLessThan(300_000);
   });
@@ -125,9 +126,11 @@ describe('momentos: escuchar, crear y descansar', () => {
     expect(sinPlata.texto).toMatch(/no te alcanza: cuesta \$950\.000/);
     expect(sinPlata.compra).toBeUndefined();
     expect(sinPlata.costoPesos ?? 0).toBe(0);
-    const pesos = e.finanzas.pesos;
+    const antesRonda = e.ronda;
     e = jugar(e, { opcion: 'comprar_sin_plata', inversion: 0 }, solo);
     expect(e.equipo.tengo.some((x) => x.catalogo === 'sp404')).toBe(false);
-    expect(e.finanzas.pesos).toBeGreaterThanOrEqual(pesos - 1); // nada se cobró por la opción (el sueldo del trimestre entra aparte)
+    // Nada se cobró por la opción ni como compra (el arriendo y los gastos de la primera semana del mes entran aparte).
+    const movs = e.registro.pesos.filter((x) => x.ronda === antesRonda).map((x) => x.concepto);
+    expect(movs.some((c) => /^Costo:|^Compra:/.test(c))).toBe(false);
   });
 });

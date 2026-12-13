@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { zPersonaPerfil, type Perfil } from '../config/perfil.ts';
 import { HABILIDADES, VARIABLES, zCantidadId, zHabilidadId, zVarId, type Reglas } from '../config/reglas.ts';
-import { inicioDeRonda, periodoDeRonda } from './calendario.ts';
+import { periodoDeRonda, rondaDesdeFecha } from './calendario.ts';
 import { cajaDerivada } from './finanzas.ts';
 import { zPlan } from './horas.ts';
 import { avanzarEtapas, jugar, nuevaPartida, prepararRonda, revisarUmbrales } from './partida.ts';
@@ -17,7 +17,8 @@ const zResultado = z.enum(['exito_grande', 'exito', 'fracaso', 'fracaso_grande',
 export const zSnapshot = z.object({
   version: z.literal(1).default(1),
   nombre: z.string(),
-  // Ronda de cierre del snapshot (la partida sigue en la siguiente).
+  // Trimestre de cierre del snapshot (la partida a mano iba por trimestres): la partida sigue la semana siguiente
+  // (trimestre n → semanas 13n−12 a 13n; DISENO_SEMANAS.md §8.10).
   ronda: z.number().int().min(1),
   origen: z.string(),
   ficticio: z.literal(true),
@@ -76,7 +77,9 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   // La base: tu perfil, con las personas de la partida (no las del perfil: son otra época).
   const base = nuevaPartida({ ...perfil, personas: snap.personas.map(({ nota: _n, postergaciones: _p, sinResponder: _s, invitacion: _i, ...p }) => p) }, semilla, m);
   const b = structuredClone(base);
-  const ronda = snap.ronda;
+  // El snapshot cuenta trimestres; el motor, semanas: el trimestre n cerró en la semana 13n.
+  const semana = (t: number) => (t <= 0 ? t : 13 * t - 12);
+  const ronda = 13 * snap.ronda;
   b.ronda = ronda + 1;
   b.registro = { tiradas: [], cambios: [], eventos: [], pesos: [] };
   b.usadas = [];
@@ -101,7 +104,9 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   if (snap.finanzas.otros !== undefined) f.otros = snap.finanzas.otros;
   f.flujo = 0;
   f.historial = [];
-  f.trimestre = { pesosInicio: f.pesos, ingresoMusical: 0, gastoMusical: 0, horasOpcion: 0 };
+  f.mes = { pesosInicio: f.pesos, ingresoMusical: 0, gastoMusical: 0 };
+  f.semana = { horasOpcion: 0 };
+  f.horasPorVenir = [];
   b.vars.caja = cajaDerivada(f, r);
 
   // Plan de la semana.
@@ -111,7 +116,7 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   b.hitos = {};
   for (const h of snap.hitos) {
     if (!r.hitos.some((x) => x.id === h.id)) throw new Error(`Hito desconocido en el snapshot: ${h.id}`);
-    b.hitos[h.id] = h.ronda ?? 0;
+    b.hitos[h.id] = semana(h.ronda ?? 0);
   }
   revisarUmbrales(b, r, false, true);
   b.etapa = 0;
@@ -125,10 +130,10 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   // Carrera.
   const c = b.carrera;
   c.oyentesMax = b.cantidades.oyentes;
-  c.ultimaPublicacion = snap.carrera.ultimaPublicacion ?? ronda;
+  c.ultimaPublicacion = snap.carrera.ultimaPublicacion !== undefined ? semana(snap.carrera.ultimaPublicacion) : ronda;
   c.penalizacionFondo = snap.carrera.penalizacionFondo;
   c.ventanasPerdidas = snap.carrera.ventanasPerdidas;
-  c.fuentes = snap.carrera.fuentes.map((x) => ({ ...x, desde: ronda, restantes: x.rondas ?? null }));
+  c.fuentes = snap.carrera.fuentes.map(({ rondas, ...x }) => ({ ...x, desde: ronda, restantes: rondas !== undefined ? rondas * 3 : null, ...(rondas !== undefined ? { meses: rondas * 3 } : {}) }));
 
   // Dirección musical: la foto del inicio (tu perfil) queda en el historial, y se agrega la de hoy.
   if (snap.estilos.length) {
@@ -155,13 +160,13 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
 
   // La historia conocida, como eventos.
   const ev: Evento[] = [];
-  for (const [a, z2] of snap.historial.desconocidas) ev.push({ ronda: a, tipo: 'historia', id: 'desconocido', texto: `Rondas ${a} a ${z2}: detalle desconocido.` });
+  for (const [a, z2] of snap.historial.desconocidas) ev.push({ ronda: semana(a), tipo: 'historia', id: 'desconocido', texto: `Trimestres ${a} a ${z2}: detalle desconocido.` });
   for (const t of snap.historial.tiradas) {
     const dado = t.dado !== undefined ? ` · dado ${t.dado}${t.umbral !== undefined ? ` contra ${t.umbral}` : ''}` : '';
     const res = t.resultado ? `: ${NOMBRE_RESULTADO[t.resultado]}` : '';
-    ev.push({ ronda: t.ronda, tipo: 'historia', id: 'tirada', texto: `${t.texto}${dado}${res}` });
+    ev.push({ ronda: semana(t.ronda), tipo: 'historia', id: 'tirada', texto: `${t.texto}${dado}${res}` });
   }
-  for (const x of snap.historial.eventos) ev.push({ ronda: x.ronda, tipo: 'historia', id: 'evento', texto: x.texto });
+  for (const x of snap.historial.eventos) ev.push({ ronda: semana(x.ronda), tipo: 'historia', id: 'evento', texto: x.texto });
   for (const rv of snap.historial.renovaciones) {
     const rr = rondaDeRenovacion(rv.anio, r);
     ev.push({ ronda: rr, tipo: 'renovacion', id: rv.renovado ? 'renovado' : 'no_renovado', texto: `${rv.renovado ? 'Te renovaron' : 'No te renovaron'} el contrato para ${rv.anio}${rv.dado !== undefined ? ` (dado ${rv.dado})` : ''}.` });
@@ -170,7 +175,7 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
     ev.push({ ronda: rh, tipo: 'hito', id, texto: r.hitos.find((h) => h.id === id)!.nombre });
   }
   ev.sort((a, z2) => a.ronda - z2.ronda);
-  ev.push({ ronda, tipo: 'historia', id: 'importado', texto: `Partida importada al cierre de ${periodoDeRonda(ronda, r).texto} (${snap.origen}). Desde aquí, todo queda registrado.` });
+  ev.push({ ronda, tipo: 'historia', id: 'importado', texto: `Partida importada al cierre de la ${periodoDeRonda(ronda, r).texto} (${snap.origen}). Desde aquí, todo queda registrado.` });
   b.registro.eventos = ev;
 
   b.inicio = { ...b.inicio, pesos: base.inicio.pesos, deuda: base.inicio.deuda };
@@ -178,14 +183,10 @@ export function importarPartida(perfil: Perfil, snap: Snapshot, semilla: string,
   return prepararRonda(b, m);
 }
 
-/** La ronda al cierre de la cual se tiró la renovación de diciembre de ese año. */
+/** La semana al cierre de la cual se tiró la renovación «para ese año»: la anterior a la primera semana de su diciembre, como en el juego. */
 function rondaDeRenovacion(anio: number, r: Reglas): number {
-  const c = r.calendario;
-  const meses = (anio - c.anioInicio) * 12 + (r.renovacion.mes - c.mesInicio);
-  const k = meses / c.mesesPorRonda; // la ronda k+1 empieza en ese mes
-  if (!Number.isInteger(k) || k < 0) return 0;
-  const ini = inicioDeRonda(k + 1, r);
-  return ini.anio === anio && ini.mes === r.renovacion.mes ? k : 0;
+  if (anio < periodoDeRonda(1, r).anio) return 0;
+  return Math.max(0, rondaDesdeFecha(anio, r.renovacion.mes, 1, r) - 1);
 }
 
 /** Reconstruye una partida importada desde su snapshot, la semilla y las jugadas. Debe dar el mismo estado. */

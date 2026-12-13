@@ -1,8 +1,11 @@
 // Finanzas (H4): el libro de pesos, la deuda y la caja derivada.
 // La caja ya no se mueve a mano: sale de cuántos meses de gasto cubren tus pesos,
-// más el flujo del último trimestre. Todo movimiento queda en el registro con su causa.
+// más el flujo del último mes. Todo movimiento queda en el registro con su causa.
+// Cada peso cae en su semana (DISENO_SEMANAS.md §3): el sueldo la última del mes, el arriendo,
+// los gastos fijos y las cuotas la primera; el flujo, el streaming y el historial se cierran por mes.
 import type { Perfil } from '../config/perfil.ts';
 import type { Reglas } from '../config/reglas.ts';
+import { primeraSemanaDelMes, tocaCierreDeMes } from './calendario.ts';
 import { aplicarCambio } from './reglas.ts';
 import type { Deuda, Estado, Finanzas } from './tipos.ts';
 
@@ -131,18 +134,18 @@ export function cajaEnPesos(b: Estado, puntos: number, causa: string, r: Reglas)
   sincronizarCaja(b, causa, r);
 }
 
-/** Gasto musical de la ronda (opciones, inversión, clases). */
+/** Gasto musical del mes (opciones, inversión, clases). */
 export function gastarEnMusica(b: Estado, monto: number, concepto: string, r: Reglas): void {
   if (monto <= 0) return;
-  b.finanzas.trimestre.gastoMusical += monto;
+  b.finanzas.mes.gastoMusical += monto;
   moverPesos(b, -monto, concepto);
   sincronizarCaja(b, concepto, r);
 }
 
-/** Ingreso musical de la ronda (entradas, cachés, fondos, streaming). */
+/** Ingreso musical del mes (entradas, cachés, fondos, streaming). */
 export function ingresarDeMusica(b: Estado, monto: number, concepto: string, r: Reglas): void {
   if (monto <= 0) return;
-  b.finanzas.trimestre.ingresoMusical += monto;
+  b.finanzas.mes.ingresoMusical += monto;
   moverPesos(b, monto, concepto);
   sincronizarCaja(b, concepto, r);
 }
@@ -174,13 +177,15 @@ export function finanzasIniciales(p: Perfil, r: Reglas): Finanzas {
     pesos: p.finanzas.ahorros,
     sueldo,
     empleo: sueldo > 0 ? 'empleado' : 'cesante',
-    cesantiaRondas: 0,
+    cesantiaMeses: 0,
     arriendo: p.finanzas.vivienda === 'arriendo' ? (p.finanzas.arriendo ?? 0) : 0,
     otros: p.finanzas.otrosGastosMensuales ?? 0,
     deudas: deudaDelPerfil(p, r),
     limiteSobregiro: Math.round(p.trabajo.ingresoMensual * r.finanzas.limiteSobregiroSueldos),
     flujo: 0,
-    trimestre: { pesosInicio: p.finanzas.ahorros, ingresoMusical: 0, gastoMusical: 0, horasOpcion: 0 },
+    mes: { pesosInicio: p.finanzas.ahorros, ingresoMusical: 0, gastoMusical: 0 },
+    semana: { horasOpcion: 0 },
+    horasPorVenir: [],
     historial: [],
   };
   // El flujo inicial sale de tu mes típico: ¿te sobra o te falta?
@@ -189,22 +194,25 @@ export function finanzasIniciales(p: Perfil, r: Reglas): Finanzas {
   return f;
 }
 
-// ── Liquidación del trimestre ───────────────────────────────────────────────
+// ── Liquidación de la semana ────────────────────────────────────────────────
 
 /**
- * Liquida los meses de la ronda: sueldo (o cesantía), arriendo, otros gastos,
- * cuotas con su interés e interés del sobregiro. Devuelve las deudas que se terminaron de pagar.
+ * Lo que cae en esta semana del mes: el sueldo (o la cesantía) la última semana, el arriendo, los
+ * gastos fijos y las cuotas con su interés la primera, y el interés del sobregiro al cierre de mes.
+ * Devuelve las deudas que se terminaron de pagar.
  */
-export function liquidarTrimestre(b: Estado, r: Reglas): Deuda[] {
+export function liquidarSemana(b: Estado, r: Reglas): Deuda[] {
   const f = b.finanzas;
-  const meses = r.calendario.mesesPorRonda;
   const pagadas: Deuda[] = [];
-  const suma: Record<string, number> = {};
-  const anotar = (c: string, m: number) => { suma[c] = (suma[c] ?? 0) + m; f.pesos += m; };
-  for (let mes = 0; mes < meses; mes++) {
-    const sueldo = sueldoEfectivo(b);
-    if (sueldo > 0) anotar(b.plan.jornada === 'media' ? 'Sueldo (media jornada)' : 'Sueldo', sueldo);
-    if (f.empleo === 'cesante' && f.cesantiaRondas > 0) anotar('Ingreso de cesantía', Math.round(f.sueldo * r.empleo.cesantiaFraccion));
+  const anotar = (c: string, m: number) => { if (m !== 0) { f.pesos += m; b.registro.pesos.push({ ronda: b.ronda, concepto: c, monto: m }); } };
+  // El sueldo llega al final del mes, así que la partida parte con el de noviembre ya en la cuenta
+  // (DISENO_SEMANAS.md §3): sin él, el primer arriendo deja en sobregiro a quien tiene trabajo.
+  if (b.ronda === 1) {
+    const anterior = sueldoEfectivo(b);
+    anotar('Sueldo del mes anterior', anterior);
+    f.mes.pesosInicio += anterior;
+  }
+  if (primeraSemanaDelMes(b.ronda, r)) {
     if (f.arriendo) anotar('Arriendo', -f.arriendo);
     if (f.otros) anotar('Gastos básicos', -f.otros);
     for (const d of f.deudas) {
@@ -215,31 +223,37 @@ export function liquidarTrimestre(b: Estado, r: Reglas): Deuda[] {
       anotar(`Cuota: ${d.nombre}`, -pago);
       if (d.saldo <= 0) pagadas.push(d);
     }
+    f.deudas = f.deudas.filter((d) => d.saldo > 0);
+  }
+  if (tocaCierreDeMes(b.ronda, r)) {
+    const sueldo = sueldoEfectivo(b);
+    if (sueldo > 0) anotar(b.plan.jornada === 'media' ? 'Sueldo (media jornada)' : 'Sueldo', sueldo);
+    if (f.empleo === 'cesante' && f.cesantiaMeses > 0) {
+      anotar('Ingreso de cesantía', Math.round(f.sueldo * r.empleo.cesantiaFraccion));
+      f.cesantiaMeses -= 1;
+    }
     if (f.pesos < 0) anotar('Interés del sobregiro', -Math.round(-f.pesos * r.finanzas.tasaSobregiro));
   }
-  for (const [concepto, monto] of Object.entries(suma)) if (monto !== 0) b.registro.pesos.push({ ronda: b.ronda, concepto, monto });
-  f.deudas = f.deudas.filter((d) => d.saldo > 0);
-  if (f.cesantiaRondas > 0 && f.empleo === 'cesante') f.cesantiaRondas -= 1;
   return pagadas;
 }
 
-/** Flujo del trimestre: +1 si te dejó excedente, −1 si te dejó en déficit. */
-export function flujoDelTrimestre(f: Finanzas, r: Reglas): number {
-  const d = f.pesos - f.trimestre.pesosInicio;
+/** Flujo del mes: +1 si te dejó excedente, −1 si te dejó en déficit. */
+export function flujoDelMes(f: Finanzas, r: Reglas): number {
+  const d = f.pesos - f.mes.pesosInicio;
   return d > 0 ? r.finanzas.flujo : d < 0 ? -r.finanzas.flujo : 0;
 }
 
 // ── Ingresos musicales y meta ───────────────────────────────────────────────
 
-/** Streaming del trimestre en pesos (cifras sin_verificar). */
-export function streamingTrimestre(oyentes: number, r: Reglas): number {
+/** Streaming del mes en pesos (cifras sin_verificar). */
+export function streamingMensual(oyentes: number, r: Reglas): number {
   const i = r.ingresos;
-  return Math.round(oyentes * i.reproduccionesPorOyenteMes * i.usdPorReproduccion * i.clpPorUsd * r.calendario.mesesPorRonda);
+  return Math.round(oyentes * i.reproduccionesPorOyenteMes * i.usdPorReproduccion * i.clpPorUsd);
 }
 
-/** La meta: el ingreso musical neto del trimestre cubre el gasto de esos meses. */
+/** La meta: el ingreso musical neto del mes que acaba de cerrarse cubre el gasto de ese mes. */
 export function metaCubrePorDefecto(e: Estado): boolean {
   const h = e.finanzas.historial.at(-1);
   if (!h || h.ronda !== e.ronda) return false;
-  return h.neto >= h.gastoTrimestre;
+  return h.neto >= h.gastoMes;
 }

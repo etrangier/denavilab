@@ -945,7 +945,7 @@ Tres de la mañana, rezongando frente a un proyecto que no abres. Llevas un año
 /* opciones: [[agotamiento/parar]] [[agotamiento/medico]] [[agotamiento/ayuda]] [[agotamiento/seguir]] · [[Situaciones]] */
 
 :: agotamiento/parar [opcion escalera etapa-media-jornada etapa-vivir tipo-salud]
-Te tomas un trimestre sin toques nuevos
+Te tomas tres meses sin toques nuevos
 /* 80% de éxito, sin oficio */
 (sin consecuencia escrita todavía)
 
@@ -1627,7 +1627,7 @@ El formulario de la sociedad de gestión abierto. Llegó la primera liquidación
 :: derechos_autor/todo [opcion etapas etapa-media-jornada etapa-vivir tipo-convocatorias]
 Inscribes todo el catálogo y ordenas las partes
 /* 80% de éxito, 8 h, oficio: difusion */
-Un fin de semana de planillas. Desde ahora, cada trimestre entra algo sin que hagas nada.
+Un fin de semana de planillas. Desde ahora, cada mes entra algo sin que hagas nada.
 
 /* [[derechos_autor]] */
 
@@ -2224,7 +2224,7 @@ Solo digital, con un video de un tema
 /* [[lanzamiento_en_vivo]] */
 
 :: lanzamiento_en_vivo/postergar [opcion etapas etapa-circuito etapa-media-jornada tipo-en-vivo]
-Postergas el lanzamiento un trimestre más
+Postergas el lanzamiento tres meses más
 /* 85% de éxito, sin oficio */
 {frag:postergas}
 
@@ -3089,14 +3089,14 @@ En la vitrina de la tienda apareció el sampler de mesa de último modelo: panta
 :: vitrina_del_sampler/comprar [opcion momentos toda-etapa tipo-plata]
 Te llevas el nuevo: lo último, con la curva más larga y la caja casi vacía
 /* 90% de éxito, 2 h, sin oficio */
-Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Pantalla, regrabar lo que suena, dieciséis botones: los primeros dos trimestres rinden menos, y la plata del colchón se fue en esto.
+Te lo llevas en la caja, por la calle, como quien lleva algo que todavía no sabe usar. Pantalla, regrabar lo que suena, dieciséis botones: los primeros seis meses rinden menos, y la plata del colchón se fue en esto.
 
 /* [[vitrina_del_sampler]] */
 
 :: vitrina_del_sampler/usado [opcion momentos toda-etapa tipo-plata]
-Te llevas el usado: más simple, se aprende en un trimestre y te deja plata
+Te llevas el usado: más simple, se aprende en tres meses y te deja plata
 /* 90% de éxito, 2 h, sin oficio */
-Plateado, con rayas de uso y la tarjeta del dueño anterior adentro. Doce botones y tres dígitos bastan para empezar; en un trimestre lo tienes en las manos, y te quedó plata para lo demás.
+Plateado, con rayas de uso y la tarjeta del dueño anterior adentro. Doce botones y tres dígitos bastan para empezar; en tres meses lo tienes en las manos, y te quedó plata para lo demás.
 
 /* [[vitrina_del_sampler]] */
 
@@ -3128,9 +3128,9 @@ Dos noches de manual. Al tercer día entiendes la lógica y el equipo deja de pe
 /* [[primer_trimestre_con_el_sampler]] */
 
 :: primer_trimestre_con_el_sampler/solo [opcion momentos toda-etapa tipo-en-vivo]
-Guardas todo lo demás y produces un trimestre solo con él
+Guardas todo lo demás y produces tres meses solo con él
 /* 55% de éxito, 12 h, oficio: produccion */
-Un trimestre de un solo equipo. Lo que sale suena distinto a todo lo tuyo.
+Tres meses de un solo equipo. Lo que sale suena distinto a todo lo tuyo.
 
 /* [[primer_trimestre_con_el_sampler]] */
 
@@ -3162,7 +3162,7 @@ Baterías de otra época, una voz cortada, un bajo que no sabes de dónde salió
 /* [[primer_trimestre_con_el_sx]] */
 
 :: primer_trimestre_con_el_sx/solo [opcion momentos toda-etapa tipo-en-vivo]
-Guardas todo lo demás y produces un trimestre solo con él
+Guardas todo lo demás y produces tres meses solo con él
 /* 60% de éxito, 12 h, oficio: produccion */
 Doce botones y nada más. Lo que sale es más crudo que todo lo tuyo, y te gusta.
 
@@ -3230,7 +3230,7 @@ Lo produces igual, sin fecha, como siempre
 /* [[amigo_letra]] */
 
 :: amigo_letra/plan [opcion provisional toda-etapa tipo-relaciones]
-Le propones un plan: una canción cada trimestre
+Le propones un plan: una canción cada tres meses
 /* 30% de éxito, oficio: sonido */
 (sin consecuencia escrita todavía)
 
@@ -3570,7 +3570,7 @@ Lo que subes queda ahí; una maqueta floja también habla de ti.
 /* [[subir_tema]] */
 
 :: subir_tema/terminar_uno [opcion provisional etapa-maquetas etapa-escena-local tipo-crear]
-Dedicas el trimestre a terminar y mezclar bien un solo tema
+Te dedicas a terminar y mezclar bien un solo tema
 /* 55% de éxito, salud -1, oficio: mezcla */
 (sin consecuencia escrita todavía)
 
@@ -3835,7 +3835,7 @@ Dices que no a plata de verdad. La pieza con la ventana abierta y el sampler sob
 /* [[temporada_de_verano]] */
 
 :: el_local_cambia_de_dueno [situacion restoranes toda-etapa tipo-en-vivo]
-/* nota: El local cambia de dueño: el final posible del arco tras tres trimestres. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»). */
+/* nota: El local cambia de dueño: el final posible del arco tras nueve meses. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»). */
 /* El dueño nuevo del restorán, quiere «algo más alegre» · escena: escena_89 */
 El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.
 
@@ -3886,12 +3886,12 @@ Anotas los ocho locales en la libreta y esa misma noche le escribes a Daniela: q
 :: el_camino_del_sampler/camino_sx [opcion restoranes etapa-maquetas tipo-en-vivo]
 Lo mismo, pero primero cambias de máquina: un SX usado, con los efectos a la mano
 /* 90% de éxito, 2 h, sin oficio */
-El SX plateado llega en una caja de zapatos, con la tarjeta del dueño anterior. Un trimestre para tenerlo en las manos; después, los efectos están a un botón. La semana queda ordenada: seis horas de ritmos, dos de ensayar.
+El SX plateado llega en una caja de zapatos, con la tarjeta del dueño anterior. Tres meses para tenerlo en las manos; después, los efectos están a un botón. La semana queda ordenada: seis horas de ritmos, dos de ensayar.
 
 /* [[el_camino_del_sampler]] */
 
 :: el_camino_del_sampler/probar [opcion restoranes etapa-maquetas tipo-en-vivo]
-Lo pruebas un trimestre sin decidir nada: ensayas dos horas a la semana y ves
+Lo pruebas tres meses sin decidir nada: ensayas dos horas a la semana y ves
 /* 90% de éxito, 1 h, sin oficio */
 Dos horas a la semana tocando para la pared. No es una decisión todavía, pero las manos van aprendiendo.
 

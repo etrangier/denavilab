@@ -118,3 +118,32 @@ Motivación en 0, salud en 0, caja en 0 (Game Over) se revisan **cada semana**: 
 9. **Calibración y cierre.** Sim pareado por año con el criterio de §7; tabla en este archivo (§10) y en `CLAUDE.md`; publicación a `site/life/` solo con el «Sí, intégralo» del dueño.
 
 Estimación: tres a cuatro días de trabajo; es el cambio más transversal desde H4, porque toca cada módulo que cuenta rondas. Lo que no entra aquí: situaciones nuevas (pregunta 11), eventos del mundo con fecha (H5) ni el puente con las horas reales de práctica (DISENO_FINANZAS_Y_HORAS §11.7), que con semanas reales por fin tendría sentido y queda anotado como siguiente paso natural.
+
+## 10. Implementado y calibrado (2026-12-13)
+
+Aprobada con las recomendaciones de §8 («apruebo»). Lo que cambió al implementar, porque el simulador o el juego lo pidieron:
+
+- **Sueldo de noviembre.** El sueldo entra la última semana del mes y el arriendo sale la primera: sin el de noviembre en la cuenta, el protagonista partía en sobregiro y perdía por caja sin hacer nada (10 de 40 partidas en dos años solo descansando). Se anota como «Sueldo del mes anterior» en la primera semana.
+- **Frecuencia (pregunta 2).** 30 % base con tope 60 daba ~33 decisiones al año, no ~16, y `diez_horas` terminaba en Game Over 87 % de las veces. Quedó en **20 %** base, +2 por contacto sobre 3, +3 por etapa, tope **35** (~25 decisiones al año).
+- **Imprevistos (pregunta 6).** Por situación eran −1,1 de salud al año contra −0,13. La probabilidad de siempre (10 a 25 %) se reparte: `riesgo.repartirEn` = 4, p_sem = 1 − (1 − p)^(1/4).
+- **Sueño (§5).** Descontar salud cada semana que faltaban horas costaba −4 al año. Ahora las horas que faltan se acumulan y pesan al cerrar el mes, por promedio: una noche larga se absorbe.
+- **Seguir** vive en `motor/rutina.ts`. Las partidas guardadas antes no se abren (versión 2 del guardado).
+
+### Simulador
+
+100 partidas por política, 10 años, perfil de ejemplo. «Antes» son 200 partidas del motor trimestral.
+
+| Política | Game Over antes | ahora | Circuito o más antes | ahora |
+|---|---|---|---|---|
+| `cuidadosa` | 12,5 % | 14 % | 49,5 % | 87 % |
+| `diez_horas` | 13 % | 13 % | 56 % | 92 % |
+| `todo_sonido` | 10,5 % | 9 % | 53 % | 96 % |
+| `todo_escena` | 10 % | 4 % | 18 % | 86 % |
+| `valor_esperado` | 18,5 % | 21 % | 51,5 % | 86 % |
+| `ambiciosa` | 64,5 % | 99 % | 66,5 % | 69 % |
+| `azar` | 46,5 % | 64 % | 21 % | 59 % |
+
+- **Game Over** de `cuidadosa` y `diez_horas`: dentro del criterio de ±3 puntos.
+- **Circuito o más: fuera del criterio de ±5.** Hay seis veces más situaciones que antes y la carrera avanza mucho más rápido. Queda para decidir: subir el oficio o los hitos que pide Circuito, o dejarlo así.
+- **`ambiciosa` y `azar`** pierden mucho más: quien elige siempre lo más caro o al azar, sin pausa, se quema.
+- **Meta:** nadie la alcanza, igual que antes.

@@ -8,6 +8,7 @@ import { comprar, modificadoresDePreparacion } from '../motor/equipo.ts';
 import { cumpleCondiciones, jugar, modificadoresDe, prepararRonda } from '../motor/partida.ts';
 import { POLITICAS } from '../sim/simular.ts';
 import type { OpcionPreparada } from '../motor/tipos.ts';
+import { mesesEntre, rondaConFecha, rondaDelMes } from '../motor/calendario.ts';
 import { estadoCon, mundo } from './ayuda.ts';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
@@ -38,10 +39,10 @@ describe('la preparación cuenta en vivo (§3)', () => {
     expect(modificadoresDePreparacion(conDominio(6), enVivo, m.reglas).map((x) => x.valor)).toEqual([c.bonoDominioAlto]);
   });
 
-  it('practicaste directo 2 h o más a la semana este trimestre: +5', () => {
+  it('practicas directo 2 h o más a la semana: +5', () => {
     const e = conDominio(0);
     e.plan = { ...e.plan, practica: { ...e.plan.practica, directo: 2 } };
-    expect(modificadoresDePreparacion(e, enVivo, m.reglas)).toEqual([{ causa: 'Ensayaste este trimestre', valor: c.bonoEnsayo }]);
+    expect(modificadoresDePreparacion(e, enVivo, m.reglas)).toEqual([{ causa: 'Ensayas cada semana', valor: c.bonoEnsayo }]);
     e.plan = { ...e.plan, practica: { ...e.plan.practica, directo: 1 } };
     expect(modificadoresDePreparacion(e, enVivo, m.reglas)).toEqual([]);
   });
@@ -54,7 +55,7 @@ describe('la preparación cuenta en vivo (§3)', () => {
     e.plan = { ...e.plan, equipo: [nuevo.id] };
     e.equipo.dominio[nuevo.id] = 7;
     expect(modificadoresDePreparacion(e, enVivo, m.reglas)).toEqual([{ causa: expect.stringMatching(/^Todavía no conoces tu /), valor: c.castigoCurva }]);
-    e.ronda += nuevo.aprendizaje!.rondas;
+    e.ronda += nuevo.aprendizaje!.semanas;
     expect(modificadoresDePreparacion(e, enVivo, m.reglas).map((x) => x.valor)).toEqual([c.bonoDominioAlto]);
   });
 
@@ -71,7 +72,7 @@ describe('la preparación cuenta en vivo (§3)', () => {
   it('con equipo prestado no hay bonificación de dominio (el ensayo sí cuenta)', () => {
     const e = conDominio(8);
     e.plan = { ...e.plan, practica: { ...e.plan.practica, directo: 2 } };
-    expect(modificadoresDePreparacion(e, { ...enVivo, prestado: true }, m.reglas)).toEqual([{ causa: 'Ensayaste este trimestre', valor: c.bonoEnsayo }]);
+    expect(modificadoresDePreparacion(e, { ...enVivo, prestado: true }, m.reglas)).toEqual([{ causa: 'Ensayas cada semana', valor: c.bonoEnsayo }]);
   });
 
   it('solo pesa en opciones que piden en_vivo, y entra en los modificadores visibles de la partida', () => {
@@ -103,14 +104,18 @@ describe('condiciones por hito y por fuente (§5)', () => {
     expect(cumpleCondiciones(sit('cafe_de_la_tarde'), e, m.reglas)).toBe(true);
   });
 
-  it('y una fuente activa, con un mínimo de trimestres: el restorán cambia de dueño a los 3', () => {
+  it('y una fuente activa, con un mínimo de meses abierta: el restorán cambia de dueño a los 9', () => {
     const e = estadoCon(m, { caja: 6 });
     e.etapa = 1;
     expect(cumpleCondiciones(sit('la_mochila_y_la_micro'), e, m.reglas)).toBe(false);
-    e.carrera.fuentes.push({ id: 'restoran', nombre: 'Restorán', pesosMes: 80000, horasSemana: 3, rondas: 4, desde: e.ronda, restantes: 4 });
+    e.carrera.fuentes.push({ id: 'restoran', nombre: 'Restorán', pesosMes: 80000, horasSemana: 3, meses: 12, desde: e.ronda, restantes: 12 });
     expect(cumpleCondiciones(sit('la_mochila_y_la_micro'), e, m.reglas)).toBe(true);
     expect(cumpleCondiciones(sit('el_local_cambia_de_dueno'), e, m.reglas)).toBe(false);
-    e.ronda += 3;
+    e.ronda = rondaConFecha(2027, 8, 30, m.reglas); // todavía agosto: ocho meses después de abrirla
+    expect(mesesEntre(1, e.ronda, m.reglas)).toBe(8);
+    expect(cumpleCondiciones(sit('el_local_cambia_de_dueno'), e, m.reglas)).toBe(false);
+    e.ronda = rondaConFecha(2027, 9, 6, m.reglas); // septiembre: nueve meses
+    expect(mesesEntre(1, e.ronda, m.reglas)).toBe(9);
     expect(cumpleCondiciones(sit('el_local_cambia_de_dueno'), e, m.reglas)).toBe(true);
   });
 
@@ -119,7 +124,8 @@ describe('condiciones por hito y por fuente (§5)', () => {
     const solo = { ...m2, catalogo: { ...m2.catalogo, situaciones: m2.catalogo.situaciones.filter((s) => s.id === 'el_local_cambia_de_dueno') } };
     let e = estadoCon(solo, { caja: 6 });
     e.etapa = 1;
-    e.carrera.fuentes.push({ id: 'restoran', nombre: 'Restorán', pesosMes: 80000, horasSemana: 3, rondas: 4, desde: e.ronda - 3, restantes: 4 });
+    e.ronda = rondaConFecha(2027, 9, 6, solo.reglas); // nueve meses después de abrir el restorán en la semana 1
+    e.carrera.fuentes.push({ id: 'restoran', nombre: 'Restorán', pesosMes: 80000, horasSemana: 3, meses: 12, desde: 1, restantes: 12 });
     e = prepararRonda(e, solo);
     expect(e.situacion!.id).toBe('el_local_cambia_de_dueno');
     e = jugar(e, { opcion: 'te_vas', inversion: 0 }, solo);
@@ -128,12 +134,21 @@ describe('condiciones por hito y por fuente (§5)', () => {
   });
 });
 
-describe('el trimestre 1 sin historia previa (DISENO_PUBLICO.md §4d)', () => {
+describe('los primeros meses sin historia previa (DISENO_PUBLICO.md §4d)', () => {
   const sit = (id: string) => m.catalogo.situaciones.find((s) => s.id === id)!;
 
-  it('una condición de ronda con min (y max) se evalúa contra la ronda', () => {
+  it('una condición de mes con min (y max) se evalúa contra el mes de la partida (1 = diciembre de 2026)', () => {
     const e = estadoCon(m, { caja: 6 });
-    const s = { ...sit('vecino_ruido'), condiciones: [{ ronda: true as const, min: 3, max: 5 }] };
+    const s = { ...sit('vecino_ruido'), condiciones: [{ mes: true as const, min: 3, max: 5 }] };
+    e.ronda = rondaDelMes(1, 1, m.reglas); expect(cumpleCondiciones(s, e, m.reglas)).toBe(false); // enero: mes 2
+    e.ronda = rondaDelMes(1, 2, m.reglas); expect(cumpleCondiciones(s, e, m.reglas)).toBe(true); // febrero: mes 3
+    e.ronda = rondaDelMes(1, 4, m.reglas); expect(cumpleCondiciones(s, e, m.reglas)).toBe(true); // abril: mes 5
+    e.ronda = rondaDelMes(1, 5, m.reglas); expect(cumpleCondiciones(s, e, m.reglas)).toBe(false); // mayo: mes 6
+  });
+
+  it('una condición de semana con min (y max) se evalúa contra la ronda', () => {
+    const e = estadoCon(m, { caja: 6 });
+    const s = { ...sit('vecino_ruido'), condiciones: [{ semana: true as const, min: 3, max: 5 }] };
     e.ronda = 2; expect(cumpleCondiciones(s, e, m.reglas)).toBe(false);
     e.ronda = 3; expect(cumpleCondiciones(s, e, m.reglas)).toBe(true);
     e.ronda = 6; expect(cumpleCondiciones(s, e, m.reglas)).toBe(false);
@@ -187,12 +202,12 @@ describe('el catálogo de los restoranes (§4, §6)', () => {
     expect(m.reglas.direccion.estilosSugeridos).toContain('Deep house');
   });
 
-  it('las fuentes: café 40.000 (2 h), restorán 80.000 (3 h, 4 rondas), verano 200.000 (8 h, 1 ronda) o 100.000 (4 h); el verano pide el parlante', () => {
-    const fuentes = restoranes.flatMap((s) => s.opciones).flatMap((o) => (o.fuente ? [o.fuente as { id: string; pesosMes: number; horasSemana: number; rondas?: number }] : []));
+  it('las fuentes: café 40.000 (2 h), restorán 80.000 (3 h, 12 meses), verano 200.000 (8 h, 3 meses) o 100.000 (4 h); el verano pide el parlante', () => {
+    const fuentes = restoranes.flatMap((s) => s.opciones).flatMap((o) => (o.fuente ? [o.fuente as { id: string; pesosMes: number; horasSemana: number; meses?: number }] : []));
     expect(fuentes.find((f) => f.id === 'cafe')).toMatchObject({ pesosMes: 40000, horasSemana: 2 });
     expect(fuentes.filter((f) => f.id === 'restoran').map((f) => f.pesosMes).sort()).toEqual([120000, 80000, 80000]);
-    expect(fuentes.filter((f) => f.id === 'restoran').every((f) => f.horasSemana === 3 && f.rondas === 4)).toBe(true);
-    expect(fuentes.filter((f) => f.id === 'verano').map((f) => [f.pesosMes, f.horasSemana, f.rondas])).toEqual([[200000, 8, 1], [100000, 4, 1]]);
+    expect(fuentes.filter((f) => f.id === 'restoran').every((f) => f.horasSemana === 3 && f.meses === 12)).toBe(true);
+    expect(fuentes.filter((f) => f.id === 'verano').map((f) => [f.pesosMes, f.horasSemana, f.meses])).toEqual([[200000, 8, 3], [100000, 4, 3]]);
     expect(restoranes.find((s) => s.id === 'temporada_de_verano')!.condiciones).toEqual([{ equipo: 'parlante_portatil' }, { fuente: 'restoran' }]);
     const parlante = m.equipos!.catalogo.find((x) => x.id === 'parlante_portatil')!;
     expect(parlante).toMatchObject({ capacidades: ['amplificar'], precioNuevo: 250000, precioUsado: 150000 });

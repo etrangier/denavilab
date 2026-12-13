@@ -74,6 +74,11 @@ export function probabilidadRiesgo(vars: Record<VarId, number>, r: Reglas): numb
   return Math.min(r.riesgo.tope, r.riesgo.base + r.riesgo.porCriticaRoja * criticasEnRojo(vars, r).length);
 }
 
+/** La probabilidad por semana con situación que, repetida `repartirEn` veces, da la probabilidad `p` (en %). */
+export function repartirRiesgo(p: number, r: Reglas): number {
+  return Math.round(100 * (1 - (1 - p / 100) ** (1 / r.riesgo.repartirEn)));
+}
+
 // ── Recurso de apoyo ────────────────────────────────────────────────────────
 
 export function apoyoDisponible(e: Pick<Estado, 'vars' | 'cuerda' | 'fracasosSeguidos' | 'apoyo' | 'ronda'>, r: Reglas): boolean {
@@ -82,7 +87,7 @@ export function apoyoDisponible(e: Pick<Estado, 'vars' | 'cuerda' | 'fracasosSeg
     e.cuerda.activas.length > 0 ||
     e.fracasosSeguidos >= r.apoyo.fracasosSeguidos;
   if (!motivo) return false;
-  const cada = reglasDeDificultad(r).apoyoCadaRondas;
+  const cada = reglasDeDificultad(r).apoyoCadaSemanas;
   return e.apoyo.ultimaRonda === null || e.ronda - e.apoyo.ultimaRonda >= cada;
 }
 

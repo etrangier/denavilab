@@ -35,19 +35,20 @@ export const zOpcion = z.object({
   costoPesos: z.number().int().min(0).optional(),
   // Pesos (ingreso musical) si sale bien.
   ingreso: z.number().int().min(0).optional(),
-  // Horas que toma en el trimestre.
+  // Horas que toma, enteras en la semana en que la eliges; con `semanas`, repartidas en esas semanas (DISENO_SEMANAS.md §2).
   horas: z.number().int().min(0).optional(),
+  semanas: z.number().int().min(1).optional(),
   // Estilo de la opción (texto libre): tu afinidad con él la modifica.
   estilo: z.string().optional(),
   // Encargos, clases, producir a otros: premia la identidad versátil.
   versatil: z.boolean().optional(),
-  // Si sale bien, abre una fuente de ingreso que se repite (pesos al mes, horas a la semana, rondas; sin rondas = hasta que la sueltes).
+  // Si sale bien, abre una fuente de ingreso que se repite (pesos al mes, horas a la semana, meses; sin meses = hasta que la sueltes).
   fuente: z.object({
     id: z.string(), nombre: z.string(), pesosMes: z.number().int().min(0),
-    horasSemana: z.number().min(0), rondas: z.number().int().min(1).optional(),
+    horasSemana: z.number().min(0), meses: z.number().int().min(1).optional(),
   }).optional(),
-  // El dado se tira estas rondas después, con la probabilidad del momento en que eliges.
-  diferido: z.object({ rondas: z.number().int().min(1) }).optional(),
+  // El dado se tira estas semanas después, con la probabilidad del momento en que eliges.
+  diferido: z.object({ semanas: z.number().int().min(1) }).optional(),
   formula: z.enum(['fondo', 'playlist']).optional(),
   // Capacidad de equipo que pide (DISENO_SETUP.md §3): sin ella, la opción sale como "pides prestado".
   pide: zCapacidad.optional(),
@@ -94,14 +95,16 @@ const zCondicion = z.object({
   equipo: z.string().optional(),
   // Un hito ya logrado (DISENO_RESTORANES.md §5): la situación aparece solo después de él.
   hito: z.string().optional(),
-  // Una fuente de ingreso activa (por id); con `min`, los trimestres que lleva abierta.
+  // Una fuente de ingreso activa (por id); con `min`, los meses que lleva abierta.
   fuente: z.string().optional(),
-  // La ronda (DISENO_PUBLICO.md §4d, «el trimestre 1 sin historia previa»): con `min`, desde qué trimestre puede aparecer.
-  ronda: z.literal(true).optional(),
+  // La semana de la partida (1 = la primera), o el mes (1 = el primero; DISENO_PUBLICO.md §4d, «el primer mes sin
+  // historia previa»): con `min`/`max`, desde y hasta cuándo puede aparecer.
+  semana: z.literal(true).optional(),
+  mes: z.literal(true).optional(),
   min: z.number().optional(),
   max: z.number().optional(),
-}).refine((c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente, c.ronda].filter((x) => x !== undefined).length === 1,
-  'Una condición es sobre una variable, una persona, un equipo, un hito, una fuente o la ronda.');
+}).refine((c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente, c.semana, c.mes].filter((x) => x !== undefined).length === 1,
+  'Una condición es sobre una variable, una persona, un equipo, un hito, una fuente, la semana o el mes.');
 
 export const zSituacion = z.object({
   id: z.string().min(1),
@@ -259,8 +262,8 @@ export const zEquipoCatalogo = z.object({
   id: z.string(), nombre: z.string(), tipo: zTipoEquipo, capacidades: z.array(zCapacidad).min(1),
   // Precios de juego hasta tener fuente (DISENO_SETUP.md §4).
   precioNuevo: z.number().int().min(0), precioUsado: z.number().int().min(0), descripcion: z.string(),
-  // Curva de aprendizaje propia (DISENO_SETUP.md §8): sin ella rige la regla general (curva del primer trimestre).
-  aprendizaje: z.object({ curva: z.number().min(0).max(1), rondas: z.number().int().min(1), horasPorNivel: z.number().min(0.5) }).optional(),
+  // Curva de aprendizaje propia (DISENO_SETUP.md §8): sin ella rige la regla general (`equipo.curvaSemanas`).
+  aprendizaje: z.object({ curva: z.number().min(0).max(1), semanas: z.number().int().min(1), horasPorNivel: z.number().min(0.5) }).optional(),
   // Cómo se toca (DISENO_SAMPLER_EN_VIVO.md §3c): desde qué dominio le sacas los efectos en vivo (sin esto, la regla general).
   toque: z.object({ efectosDesde: z.number().min(0) }).optional(),
 });
@@ -284,7 +287,7 @@ export function cargarBiblioteca(ruta: string | URL): Obra[] {
 // ── Sampledelia (DISENO_SAMPLEDELIA.md §3): dónde buscar discos y dónde grabar afuera ──
 export const zLugar = z.object({
   id: z.string().min(1), tipo: z.enum(['buscar', 'grabar']), nombre: z.string().min(1), texto: z.string().min(1),
-  // Horas del trimestre (viaje incluido) y pesos; discos que traes si es de buscar.
+  // Horas de la salida (viaje incluido) y pesos; discos que traes si es de buscar.
   horas: z.number().int().min(0), pesos: z.number().int().min(0).default(0), discos: z.number().int().min(1).optional(),
   // Discos comerciales traen el riesgo diferido del reclamo; una joya tiene energía extra (probabilidad en %).
   comercial: z.boolean().default(false), joya: z.number().int().min(0).max(100).default(0),

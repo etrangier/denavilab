@@ -20,7 +20,7 @@ export type Mundo = {
   lugares?: Lugar[];
   /** Fragmentos de texto citados con {frag:id} (DISENO_FRAGMENTOS.md). */
   fragmentos?: Fragmento[];
-  /** Si los ingresos musicales cubren el costo de vida esta ronda. Por defecto lo calcula finanzas. */
+  /** Si los ingresos musicales cubren el costo de vida este mes (al cierre de mes). Por defecto lo calcula finanzas. */
   metaCubre?: (e: Estado) => boolean;
   /** Solo para pruebas: reemplaza el d100 para fijar los resultados. */
   d100?: (e: EstadoAzar) => { valor: number; estado: EstadoAzar };
@@ -105,14 +105,15 @@ export type OpcionPreparada = {
   suelta?: string[];
   /** Pesos que entran si sale bien (ingreso musical). */
   ingreso?: number;
-  /** Horas que toma en el trimestre. */
+  /** Horas que toma, enteras de la semana en que la eliges; con `semanas`, repartidas en esas semanas (DISENO_SEMANAS.md §2). */
   horas?: number;
+  semanas?: number;
   /** Opciones con efectos propios: buscar trabajo, ganar el Fondo (abre un convenio), cumplir un hito del convenio. */
   especial?: 'buscar_trabajo' | 'fondo' | 'convenio_hito';
   /** Si sale bien, abre una fuente de ingreso que se repite. */
   fuente?: DefFuente;
-  /** El dado no se tira ahora: se resuelve estas rondas después, con la probabilidad de hoy. */
-  diferido?: { rondas: number };
+  /** El dado no se tira ahora: se resuelve estas semanas después, con la probabilidad de hoy. */
+  diferido?: { semanas: number };
   /** Probabilidad con la fórmula de la partida a mano. */
   formula?: 'fondo' | 'playlist' | 'instituto';
   /** Si sale bien, multiplica los oyentes de tu próxima publicación. */
@@ -165,7 +166,7 @@ export type Plan = {
   estiloProduccion?: string;
   /** Escuchar con atención: horas por semana y estilo. */
   escucha: { horas: number; estilo?: string };
-  /** Canciones terminadas que publicas este trimestre. */
+  /** Canciones terminadas que publicas (hasta tantas por semana). */
   publicar: number;
   /** Fuentes de ingreso que sueltas (ids); se aplica una vez. */
   soltar: string[];
@@ -173,17 +174,17 @@ export type Plan = {
   cuidar: string[];
   /** R47 y R59 Desconectar: para quién haces tus canciones (sin decidir, neutro). */
   para?: 'ti' | 'algoritmo';
-  /** Ids de los equipos que usas este trimestre (DISENO_SETUP.md §2b). Sin definir, usas todo. */
+  /** Ids de los equipos que usas (DISENO_SETUP.md §2b). Sin definir, usas todo. */
   equipo?: string[];
   /** La última opción del relato que dejó la semana así (DISENO_SAMPLER_EN_VIVO.md §3a); «Mi semana» lo muestra. */
   propuesto?: { ronda: number; texto: string };
-  /** Sampledelia (DISENO_SAMPLEDELIA.md): a dónde sales a buscar discos y dónde grabas afuera este trimestre (ids de lugares). */
+  /** Sampledelia (DISENO_SAMPLEDELIA.md): a dónde sales a buscar discos y dónde grabas afuera cada mes (ids de lugares). */
   buscar?: string;
   grabar?: string;
 };
 
-export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; rondas?: number; mesInicio?: number };
-/** `inicio`: ronda desde la que paga y ocupa horas (un taller que parte en marzo). */
+export type DefFuente = { id: string; nombre: string; pesosMes: number; horasSemana: number; meses?: number; mesInicio?: number };
+/** `inicio`: semana desde la que paga y ocupa horas (un taller que parte en marzo); `restantes`: meses que le quedan. */
 export type Fuente = DefFuente & { desde: number; restantes: number | null; inicio?: number };
 
 /** Una convocatoria en curso: anuncio, ventana y requisitos (DISENO_CONVOCATORIAS.md). */
@@ -191,11 +192,11 @@ export type ConvocatoriaEnCurso = {
   id: string;
   anio: number;
   anuncio: number;
-  /** Primera y última ronda de la ventana. */
+  /** Primera y última semana de la ventana. */
   abre: number;
   cierra: number;
   carta: { persona?: string; nombre: string; aliado: boolean; ronda: number } | null;
-  /** Ronda en que postulaste (válida o inadmisible). */
+  /** Semana en que postulaste (válida o inadmisible). */
   postulacion: number | null;
   inadmisible: boolean;
   complementaria: boolean;
@@ -205,7 +206,7 @@ export type ConvocatoriaEnCurso = {
 export type Dejada = { ronda: number; texto: string; prob: number; valor: number; elegiste: string };
 
 export type Pendiente = {
-  /** Ronda en que se resuelve. */
+  /** Semana en que se resuelve. */
   ronda: number;
   desde: number;
   opcion: OpcionPreparada;
@@ -241,7 +242,7 @@ export type Carrera = {
   dejadas: Dejada[];
   /** Ventanas que se cerraron sin una postulación válida. */
   ventanasPerdidas: number;
-  /** Situaciones (ofertas de personas) que no vuelven hasta esa ronda. */
+  /** Situaciones (ofertas de personas) que no vuelven hasta esa semana. */
   ofertasEnPausa: Record<string, number>;
 };
 
@@ -253,11 +254,11 @@ export type Persona = {
   vinculo: number;
   confianza: number;
   estado: EstadoVinculo;
-  /** Última ronda con contacto (0 = antes de empezar). */
+  /** Última semana con contacto (0 = antes de empezar). */
   ultimoContacto: number;
-  /** Rondas seguidas con el vínculo alto, hacia el próximo punto de confianza. */
-  rondasAltas: number;
-  /** Una pelea sin conversar: ronda y trimestres que llevas evitándola. */
+  /** Meses seguidos con el vínculo alto, hacia el próximo punto de confianza. */
+  mesesAltos: number;
+  /** Una pelea sin conversar: semana y meses que llevas evitándola. */
   pelea: { ronda: number; evitada: number } | null;
   /** Última vez que te ayudó (recurso de apoyo). */
   ultimaAyuda: number | null;
@@ -282,17 +283,19 @@ export type EntradaDiario = { ronda: number; tipo: 'procesar' | 'ayuda' | 'habit
 
 export type Crecimiento = {
   diario: EntradaDiario[];
-  /** Rondas seguidas con 3 hábitos o más, y con descanso alto. */
+  /** Meses seguidos con 3 hábitos o más, y con descanso alto. */
   rachaHabitos: number;
   rachaCalma: number;
-  /** Ronda en que procesaste una ruptura o reparación (cuenta doble para tu música). */
+  /** Semana en que procesaste una ruptura o reparación (cuenta doble para tu música). */
   procesado: number | null;
-  /** Trimestres seguidos sin ninguna persona cercana. */
+  /** Meses seguidos sin ninguna persona cercana. */
   sinCercanas: number;
+  /** Semana del último mensaje que alguien te mandó (una persona por mes como máximo). */
+  ultimoMensaje: number | null;
 };
 
 export type Importado = {
-  /** Ronda de cierre del snapshot: la partida sigue en la siguiente. */
+  /** Semana de cierre del snapshot (convertida desde el trimestre): la partida sigue en la siguiente. */
   ronda: number;
   origen: string;
   notas: { texto: string; origen: string }[];
@@ -300,19 +303,19 @@ export type Importado = {
 };
 
 export type Jugada = {
-  /** Id de la opción elegida, o 'pausa'. */
+  /** Id de la opción elegida, 'pausa', o 'seguir' en una semana de rutina. */
   opcion: string;
   /** Puntos de inversión personal (0 = nada). */
   inversion: number;
-  /** Plan semanal nuevo desde esta ronda (si no viene, sigue el anterior). */
+  /** Plan semanal nuevo desde esta semana (si no viene, sigue el anterior). */
   plan?: Plan;
   /** Maquetas nuevas de DenaviLab que la consola encontró en tu carpeta (DISENO_GUSTOS.md). */
   maquetas?: Maqueta[];
-  /** Tu respuesta al desafío del trimestre (índice de la opción), si había uno (DISENO_CREAR.md, parte C). */
+  /** Tu respuesta al desafío de la semana (índice de la opción), si había uno (DISENO_CREAR.md, parte C). */
   respuesta?: number;
-  /** Si dices que hiciste la tarea real del trimestre. */
+  /** Si dices que hiciste la tarea real de la semana. */
   tarea?: boolean;
-  /** Comprar (ids del catálogo) y vender (ids de tu equipo) este trimestre (DISENO_SETUP.md §4). */
+  /** Comprar (ids del catálogo) y vender (ids de tu equipo) esta semana (DISENO_SETUP.md §4). */
   comprar?: string[];
   vender?: string[];
 };
@@ -345,7 +348,7 @@ export type Cancion = {
 };
 /** Cómo enfrentas una canción atascada (R16 las dos dudas; R21 el mazo). */
 export type ViaAtasco = 'cancion' | 'ti' | 'carta';
-/** La resistencia (Pressfield): racha de trimestres en que cumpliste tus horas de producción. */
+/** La resistencia (Pressfield): racha de semanas en que cumpliste tus horas de producción. */
 export type Resistencia = { seguidas: number; profesional: boolean; ultima: { plan: number; cumplidas: number } | null };
 export type CancionTerminada = { nombre: string; estilo: string; energia: number; ronda: number; riesgo?: boolean };
 export type Crear = {
@@ -360,18 +363,20 @@ export type Crear = {
   resistencia: Resistencia;
   /** Cartas del mazo que ya usaste (su técnica queda en tu Cuaderno). */
   cartas: string[];
-  /** Estilo de lo que viviste este trimestre (una opción con estilo que salió bien): será semilla al cierre. */
+  /** Estilo de lo que viviste esta semana (una opción con estilo que salió bien): será semilla al cierre. */
   vivido: string | null;
+  /** Horas de escucha que todavía no suman una semilla (se cuentan al cierre de mes). */
+  restoEscucha: number;
 };
 
 /** Aprender música de verdad (parte C): repetición espaciada por pregunta, la tarea y las fichas vistas. */
 export type Estudio = {
-  /** Pregunta → caja de Leitner (0 a 4) y ronda en que vuelve. */
+  /** Pregunta → caja de Leitner (0 a 4) y semana en que vuelve. */
   cajas: Record<string, { caja: number; proxima: number }>;
-  /** El desafío de esta ronda (id de pregunta) y la tarea real propuesta. */
+  /** El desafío de esta semana (id de pregunta) y la tarea real propuesta. */
   desafio: string | null;
   tarea: string | null;
-  /** Bono a la tirada de esta ronda por acertar. */
+  /** Bono a la tirada de esta semana por acertar. */
   bono: number;
   aciertos: number;
   intentos: number;
@@ -386,13 +391,13 @@ export type Estudio = {
 export type Equipo = {
   id: string; nombre: string; apodo: string; tipo: TipoEquipo; capacidades: Capacidad[];
   ficha?: string; catalogo?: string;
-  /** Ronda en que lo compraste (los del perfil no la tienen). */
+  /** Semana en que lo compraste (los del perfil no la tienen). */
   comprado?: number;
-  /** Curva de aprendizaje propia (del catálogo): fracción de horas que rinde menos, cuántos trimestres, y cuánto más cuesta cada nivel de dominio. */
-  aprendizaje?: { curva: number; rondas: number; horasPorNivel: number };
+  /** Curva de aprendizaje propia (del catálogo): fracción de horas que rinde menos, cuántas semanas, y cuánto más cuesta cada nivel de dominio. */
+  aprendizaje?: { curva: number; semanas: number; horasPorNivel: number };
   /** Desde qué dominio le sacas los efectos en vivo (del catálogo; sin esto, la regla general). */
   toque?: { efectosDesde: number };
-  /** Ronda en que lo usaste por última vez. */
+  /** Semana en que lo usaste por última vez. */
   ultimoUso: number;
   averiado: boolean;
 };
@@ -425,24 +430,29 @@ export type Finanzas = {
   /** Sueldo líquido mensual con jornada completa. */
   sueldo: number;
   empleo: 'empleado' | 'cesante' | 'renunciado';
-  cesantiaRondas: number;
+  cesantiaMeses: number;
   arriendo: number;
   otros: number;
   deudas: Deuda[];
   limiteSobregiro: number;
-  /** −1, 0 o +1 según el último trimestre. */
+  /** −1, 0 o +1 según el último mes cerrado. */
   flujo: number;
-  /** Lo acumulado en la ronda en curso. */
-  trimestre: { pesosInicio: number; ingresoMusical: number; gastoMusical: number; horasOpcion: number; habilidadOpcion?: AptitudId };
-  historial: { ronda: number; ingresoMusical: number; gastoMusical: number; neto: number; gastoMensual: number; gastoTrimestre: number; saldo: number; deuda: number }[];
+  /** Lo acumulado en el mes en curso (se cierra al cierre de mes). */
+  mes: { pesosInicio: number; ingresoMusical: number; gastoMusical: number };
+  /** Lo acumulado en la semana en curso: las horas que pidió la opción (y lo que enseñan). */
+  semana: { horasOpcion: number; habilidadOpcion?: AptitudId };
+  /** Horas de opciones repartidas en varias semanas (`semanas` de la opción), por semana en que caen. */
+  horasPorVenir: { ronda: number; horas: number; habilidad?: AptitudId }[];
+  /** Un asiento por mes cerrado. */
+  historial: { ronda: number; ingresoMusical: number; gastoMusical: number; neto: number; gastoMensual: number; gastoMes: number; saldo: number; deuda: number }[];
 };
 
 export type Estilo = {
   nombre: string;
   afinidad: number;
-  /** Ronda en que entró a tu música (0 = ya lo traías). */
+  /** Semana en que entró a tu música (0 = ya lo traías). */
   desde: number;
-  /** Última ronda en que lo tocaste (producir, escuchar, una opción). */
+  /** Última semana en que lo tocaste (producir, escuchar, una opción). */
   ultima: number;
   /** false = lo estás explorando todavía. */
   tuyo: boolean;
@@ -462,7 +472,7 @@ export type Direccion = {
 };
 
 export type Aprendizaje = {
-  /** Última ronda en que practicaste cada habilidad. */
+  /** Última semana en que practicaste cada habilidad. */
   ultimaPractica: Partial<Record<HabilidadId, number>>;
   /** El nivel entero más alto alcanzado: el olvido no baja de ahí. */
   piso: Record<HabilidadId, number>;
@@ -485,7 +495,7 @@ export type Evento = {
 
 /** Un disco de tu caja (DISENO_SAMPLEDELIA.md §3A). */
 export type Disco = { id: number; semilla: number; nombre: string; estilo: string; energia: number; ronda: number; comercial: boolean; prestado: boolean; usado: boolean };
-/** Un reclamo por un sample comercial: llega estas rondas después de publicar. */
+/** Un reclamo por un sample comercial: llega unas semanas después de publicar. */
 export type Reclamo = { id: number; cancion: string; ronda: number; resuelto: boolean };
 export type Sampledelia = { caja: Disco[]; capturas: number; salidas: number; reclamos: Reclamo[]; siguienteId: number };
 
@@ -499,7 +509,7 @@ export type Estado = {
   cantidades: Record<CantidadId, number>;
   /** Etapa de la carrera (0 = Maquetas). */
   etapa: number;
-  /** Hito → ronda en que se logró (0 = ya lo traías al empezar). */
+  /** Hito → semana en que se logró (0 = ya lo traías al empezar). */
   hitos: Record<string, number>;
   /** Cómo partiste, para el epílogo. */
   inicio: { vars: Record<VarId, number>; habilidades: Record<HabilidadId, number>; cantidades: Record<CantidadId, number>; pesos: number; deuda: number };
@@ -511,15 +521,23 @@ export type Estado = {
   impulso: Partial<Record<VarId, number>>;
   cuerda: { usos: Partial<Record<VarId, number>>; activas: VarId[]; recuperacionPendiente: VarId[] };
   apoyo: { ultimaRonda: number | null };
-  meta: { rondasCubiertas: number; lograda: boolean; rondaLograda: number | null };
+  /** La meta (DISENO_SEMANAS.md §6): meses seguidos cubiertos, el mes de gracia usado (semana) y cuándo se logró. */
+  meta: { mesesCubiertos: number; graciaUsada: number | null; lograda: boolean; rondaLograda: number | null };
+  /** Última semana en que te tomaste la pausa (motivación +1 una vez por mes). */
+  ultimaPausa: number | null;
   usadas: string[];
+  /** La situación de la semana, o null en una semana de rutina (DISENO_SEMANAS.md §1): entonces se juega «seguir». */
   situacion: SituacionPreparada | null;
+  /** Por qué esta semana trae situación (una fecha que la fuerza, o el dado), o null en una de rutina. */
+  semana: { situacion: boolean; motivo: string | null };
+  /** Lo que se acumula del mes para medirlo al cierre: semanas contadas y descanso semanal sumado. */
+  mesEnCurso: { semanas: number; descanso: number; deficit: number };
   fin: Fin | null;
   jugadas: Jugada[];
   finanzas: Finanzas;
   plan: Plan;
-  /** Rondas seguidas que llevas con cada hábito, y con 3 o más a la vez. */
-  habitos: { rondas: Partial<Record<HabitoId, number>>; rachaBuena: number };
+  /** Meses seguidos que llevas con cada hábito, y con 3 o más a la vez. */
+  habitos: { meses: Partial<Record<HabitoId, number>>; rachaBuena: number };
   aprendizaje: Aprendizaje;
   /** Tu dirección musical: estilos con su afinidad (0–10) y el rumbo que declaras. Evoluciona (ver DISENO_DIRECCION_MUSICAL.md). */
   direccion: Direccion;

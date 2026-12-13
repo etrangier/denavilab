@@ -3,7 +3,7 @@
 import { esCritica, VARIABLES, type VarId } from '../config/reglas.ts';
 import type { Perfil } from '../config/perfil.ts';
 import { semillaDesdeTexto, siguiente } from '../motor/azar.ts';
-import { jugar, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
+import { jugar, nuevaPartida, PAUSA, probabilidadMostrada, SEGUIR } from '../motor/partida.ts';
 import { alerta } from '../motor/reglas.ts';
 import { inversionMaxima, pesosPorPuntoCaja } from '../motor/finanzas.ts';
 import { descanso } from '../motor/horas.ts';
@@ -43,14 +43,14 @@ function valorEnPesos(e: Estado, o: OpcionPreparada, p: number, m: Mundo): numbe
   if (o.fuente) {
     const yaLaTienes = e.carrera.fuentes.some((f) => f.id === o.fuente!.id);
     const alcanza = descanso(e, r) - o.fuente.horasSemana >= r.horas.descansoMin;
-    if (!yaLaTienes && alcanza) pesos += p * o.fuente.pesosMes * r.calendario.mesesPorRonda * Math.min(o.fuente.rondas ?? 4, 4);
+    if (!yaLaTienes && alcanza) pesos += p * o.fuente.pesosMes * Math.min(o.fuente.meses ?? 12, 12);
   }
   return (pesos / punto) * 2;
 }
 
-/** Todas las políticas publican lo que terminan (hasta 3 por trimestre). */
+/** Todas las políticas publican lo que terminan (hasta 3 por semana). */
 export function conPublicar(e: Estado, m: Mundo, j: Jugada): Jugada {
-  const publicar = Math.min(m.reglas.carrera.publicar.maximoPorRonda, e.cantidades.cancionesTerminadas);
+  const publicar = Math.min(m.reglas.carrera.publicar.maximoPorSemana, e.cantidades.cancionesTerminadas);
   const plan = j.plan ?? e.plan;
   if (plan.publicar === publicar) return j;
   return { ...j, plan: { ...plan, publicar } };
@@ -126,15 +126,16 @@ export const POLITICAS: Politica[] = [
       return POLITICAS[2]!.elegir(sinPasos.length ? { ...e, situacion: { ...e.situacion!, opciones: sinPasos } } : e, m);
     },
   },
-  // Políticas por plan de horas (DISENO §6): eligen como "cuidadosa" y cambian la semana.
+  // Políticas por plan de horas (DISENO §6): eligen como "cuidadosa" y cambian la semana (la ronda 1 siempre trae situación;
+  // los cambios del «año 2» caen en la primera semana con situación desde la 53).
   conPlan('diez_horas', '10 horas de música a la semana sin tocar el trabajo, con método y 3 hábitos', (e) =>
     e.ronda === 1 ? diezHoras(e) : undefined),
   conPlan('media_jornada', 'Como diez_horas; desde el año 2, media jornada y 20 horas de música', (e) =>
-    e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 10, difusion: 4, practica: { teclado: 3, teoria: 1, mezcla: 2 }, jornada: 'media' } : undefined),
+    e.ronda === 1 ? diezHoras(e) : e.ronda >= 53 && e.plan.jornada === 'completa' ? { ...diezHoras(e), produccion: 10, difusion: 4, practica: { teclado: 3, teoria: 1, mezcla: 2 }, jornada: 'media' } : undefined),
   conPlan('renunciar', 'Como diez_horas; desde el año 2, renuncia y 35 horas de música', (e) =>
-    e.ronda === 1 ? diezHoras(e) : e.ronda === 5 ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
-  conPlan('sampledelica', 'Como diez_horas; cada trimestre graba afuera y, uno de cada dos, sale a la feria por discos', (e) =>
-    ({ ...diezHoras(e), grabar: 'costanera', buscar: e.ronda % 2 === 0 ? 'feria' : undefined })),
+    e.ronda === 1 ? diezHoras(e) : e.ronda >= 53 && e.plan.jornada === 'completa' ? { ...diezHoras(e), produccion: 18, difusion: 7, practica: { teclado: 5, teoria: 2, mezcla: 3 }, jornada: 'renuncia' } : undefined),
+  conPlan('sampledelica', 'Como diez_horas; cada mes graba afuera y, uno de cada dos trimestres, sale a la feria por discos', (e) =>
+    ({ ...diezHoras(e), grabar: 'costanera', buscar: Math.floor((e.ronda - 1) / 13) % 2 === 1 ? 'feria' : undefined })),
   conPlan('todo_sonido', 'Como diez_horas, pero 8 h a producir y nada de difusión ni directo', (e) =>
     ({ ...diezHoras(e), produccion: 8, difusion: 0, practica: { mezcla: 2 }, modos: { mezcla: 'metodo' } })),
   conPlan('todo_escena', 'Como diez_horas, pero 4 h de directo y 4 de difusión, sin producir', (e) =>
@@ -145,10 +146,11 @@ export const POLITICAS: Politica[] = [
   // sume una capacidad nueva, si tiene tres veces su precio. Mide el costo de la fiebre del equipo.
   {
     nombre: 'compra_equipo',
-    descripcion: 'Como cuidadosa; cada 4 rondas compra el equipo más barato que le sume una capacidad, si tiene 3 veces su precio',
+    descripcion: 'Como cuidadosa; una vez al año compra el equipo más barato que le sume una capacidad, si tiene 3 veces su precio',
     elegir: (e, m) => {
       const j = POLITICAS.find((x) => x.nombre === 'cuidadosa')!.elegir(e, m);
-      if (e.ronda % 4 !== 2 || !m.equipos) return j;
+      const ultima = e.equipo.compras.at(-1)?.ronda ?? -39;
+      if (e.ronda - ultima < 52 || !m.equipos) return j;
       const tiene = new Set(e.equipo.tengo.flatMap((x) => x.capacidades));
       const nuevos = m.equipos.catalogo
         .filter((c) => c.capacidades.some((x) => !tiene.has(x)) && e.finanzas.pesos >= 3 * c.precioNuevo)
@@ -171,11 +173,11 @@ export const POLITICAS: Politica[] = [
       return plan ? { ...base, plan } : base;
     },
   },
-  // Fase 2 (DISENO_PUBLICO.md §13f): como cuida_su_gente, pero cada trimestre cuida primero a la gente que conoció
+  // Fase 2 (DISENO_PUBLICO.md §13f): como cuida_su_gente, pero cada semana cuida primero a la gente que conoció
   // jugando (origen 'la partida'), la de vínculo más alto primero, para que los arcos de persona lleguen a su cierre.
   {
     nombre: 'cuida_nuevos',
-    descripcion: 'Como cuida_su_gente; cada trimestre cuida primero a la gente que conoció jugando',
+    descripcion: 'Como cuida_su_gente; cada semana cuida primero a la gente que conoció jugando',
     elegir: (e, m) => {
       const j = POLITICAS.find((x) => x.nombre === 'cuida_su_gente')!.elegir(e, m);
       const v = m.reglas.vinculos;
@@ -246,11 +248,11 @@ function pasoDeConvocatoria(e: Estado, m: Mundo): OpcionPreparada | undefined {
   const conv = (o: OpcionPreparada) => e.carrera.convocatorias.find((c) => c.id === o.convocatoria!.id);
   const listas = pasos.filter((o) => o.convocatoria!.paso === 'postular' && conv(o)?.carta);
   const mejorDe = (xs: OpcionPreparada[]) => xs.reduce((a, b) => (valorEsperado(e, b, 0, m) > valorEsperado(e, a, 0, m) ? b : a), xs[0]!);
-  // Primero lo que cierra este trimestre; después la carta; después postular con margen.
-  const cierran = listas.filter((o) => conv(o)!.cierra === e.ronda);
+  // Primero lo que cierra esta semana o ya no tiene margen; después la carta; después postular con margen.
+  const cierran = listas.filter((o) => conv(o)!.cierra - e.ronda <= m.reglas.convocatorias.margenSemanas);
   if (cierran.length) return mejorDe(cierran);
   // La carta: si cuidas a alguien que puede mandarla, se espera mientras quede tiempo.
-  const carta = pasos.find((o) => o.convocatoria!.paso === 'carta' && !(quienLaManda(e, m.reglas) && e.ronda < conv(o)!.cierra));
+  const carta = pasos.find((o) => o.convocatoria!.paso === 'carta' && !(quienLaManda(e, m.reglas) && e.ronda < conv(o)!.cierra - m.reglas.convocatorias.margenSemanas));
   if (carta) return carta;
   return listas.length ? mejorDe(listas) : undefined;
 }
@@ -301,7 +303,7 @@ export type Resumen = {
   /** Proporción de partidas que terminan con cada identidad, y con otro estilo principal. */
   identidad: Record<string, number>;
   cambioPrincipal: number;
-  /** Etapa al cerrar el año 3 (o al Game Over si fue antes). */
+  /** Etapa al cerrar el año 3 (semana 156; o al Game Over si fue antes). */
   etapaAnio3: number[];
   oyentesFinal: number;
   publicadasFinal: number;
@@ -345,8 +347,10 @@ export function simular(opts: {
     let e = nuevaPartida(perfil, `${opts.prefijo ?? 'sim'}/${politica.nombre}/${i}`, m);
     let anio3: number | null = null;
     while (!e.fin && e.ronda <= maxRondas) {
-      e = jugar(e, conEstudio(e, m, conPublicar(e, m, politica.elegir(e, m))), m);
-      if (anio3 === null && (e.fin || e.ronda > 12)) anio3 = e.etapa;
+      // Una semana de rutina (DISENO_SEMANAS.md) se sigue; la política decide solo cuando pasa algo.
+      const j = e.situacion === null ? { opcion: SEGUIR, inversion: 0 } : politica.elegir(e, m);
+      e = jugar(e, conEstudio(e, m, conPublicar(e, m, j)), m);
+      if (anio3 === null && (e.fin || e.ronda > 156)) anio3 = e.etapa;
     }
     etapa3[anio3 ?? e.etapa] = (etapa3[anio3 ?? e.etapa] ?? 0) + 1;
     oyentes += e.cantidades.oyentes;
@@ -362,10 +366,10 @@ export function simular(opts: {
     perdidas += e.carrera.ventanasPerdidas;
     inadm += e.registro.eventos.filter((x) => x.id === 'inadmisible').length;
     dejadas += e.carrera.dejadas.length;
-    const ultimoAnio = e.finanzas.historial.slice(-4);
+    const ultimoAnio = e.finanzas.historial.slice(-12);
     if (ultimoAnio.length > 0) {
       const ing = ultimoAnio.reduce((s, h) => s + h.ingresoMusical, 0);
-      const gasto = ultimoAnio.reduce((s, h) => s + h.gastoTrimestre, 0);
+      const gasto = ultimoAnio.reduce((s, h) => s + h.gastoMes, 0);
       cobertura += gasto > 0 ? ing / gasto : 0;
     }
     etapas[e.etapa] = (etapas[e.etapa] ?? 0) + 1;
@@ -393,9 +397,9 @@ export function simular(opts: {
     }
   }
   rondasGO.sort((a, b) => a - b);
-  const anios = Math.ceil(maxRondas / 4);
+  const anios = Math.ceil(maxRondas / 52);
   const supervivenciaPorAnio = Array.from({ length: anios }, (_, k) =>
-    1 - rondasGO.filter((r) => r <= (k + 1) * 4).length / partidas);
+    1 - rondasGO.filter((r) => r <= (k + 1) * 52).length / partidas);
   return {
     politica: politica.nombre,
     partidas,

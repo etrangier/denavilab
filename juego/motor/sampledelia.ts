@@ -27,8 +27,8 @@ function tienesAQuien(b: Estado, l: Lugar, r: Reglas): boolean {
 }
 
 /**
- * Al cierre del trimestre: sales a buscar discos y grabas afuera según tu plan. Cada disco y cada captura
- * es una semilla con fuente; los discos quedan en tu caja. Las horas cuentan como las de una opción.
+ * Al cierre de mes: sales a buscar discos y grabas afuera según tu plan. Cada disco y cada captura
+ * es una semilla con fuente; los discos quedan en tu caja. Las horas cuentan como las de una opción, en la semana del cierre.
  */
 export function salirPorSonidos(b: Estado, m: Mundo): void {
   const r = m.reglas;
@@ -42,7 +42,7 @@ export function salirPorSonidos(b: Estado, m: Mundo): void {
       anotar('sin_a_quien', `Querías pedir ${buscar.nombre}, pero no tienes a nadie cercano a quien pedirle.`);
     } else {
       gastarEnMusica(b, buscar.pesos, `Discos: ${buscar.nombre}`, r);
-      b.finanzas.trimestre.horasOpcion += buscar.horas;
+      b.finanzas.semana.horasOpcion += buscar.horas;
       const nombres: string[] = [];
       for (let i = 0; i < (buscar.discos ?? 1); i++) {
         const estilo = buscar.estilos[elegirEn(b, 'sampledelia', buscar.estilos.map(() => 1))]!;
@@ -66,7 +66,7 @@ export function salirPorSonidos(b: Estado, m: Mundo): void {
       anotar('sin_a_quien', `Querías grabar ${grabar.nombre}, pero no tienes a nadie cercano a quien pedírselo.`);
       return;
     }
-    b.finanzas.trimestre.horasOpcion += grabar.horas;
+    b.finanzas.semana.horasOpcion += grabar.horas;
     const estilo = grabar.estilos[elegirEn(b, 'sampledelia', grabar.estilos.map(() => 1))]!;
     const s = guardarSemilla(b, `una captura de ${grabar.nombre}`, estilo, r, 10);
     s.fuente = grabar.prestado ? 'prestado' : 'captura';
@@ -84,7 +84,7 @@ export function usarDisco(b: Estado, semillaId: number): void {
 
 // ── El reclamo diferido (DISENO_SAMPLEDELIA.md §3A) ─────────────────────────
 
-/** Al publicar: una canción con un sample comercial puede traer un reclamo unos trimestres después. */
+/** Al publicar: una canción con un sample comercial puede traer un reclamo unos meses después. */
 export function reclamoAlPublicar(b: Estado, publicadas: readonly CancionTerminada[], r: Reglas): void {
   const c = r.sampledelia.reclamo;
   for (const can of publicadas) {
@@ -95,7 +95,7 @@ export function reclamoAlPublicar(b: Estado, publicadas: readonly CancionTermina
     const prob = acotar(c.base + c.porEtapa * b.etapa, 0, 100);
     const t = d100En(b, 'sampledelia');
     b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `reclamo por el sample de «${can.nombre}» (${prob}%)`, elegido: String(t) });
-    if (t <= prob) b.sampledelia.reclamos.push({ id: b.sampledelia.siguienteId++, cancion: can.nombre, ronda: b.ronda + c.rondas, resuelto: false });
+    if (t <= prob) b.sampledelia.reclamos.push({ id: b.sampledelia.siguienteId++, cancion: can.nombre, ronda: b.ronda + c.semanas, resuelto: false });
   }
 }
 
@@ -153,10 +153,10 @@ export function alResolverSampledelia(b: Estado, o: OpcionPreparada, ok: boolean
   });
 }
 
-/** Un reclamo que dejaste pasar dos trimestres se resuelve solo, y mal: la canción se baja y pierdes credibilidad. */
+/** Un reclamo que dejaste pasar medio año se resuelve solo, y mal: la canción se baja y pierdes credibilidad. */
 export function reclamosIgnorados(b: Estado, r: Reglas): void {
   for (const rc of b.sampledelia.reclamos) {
-    if (rc.resuelto || b.ronda - rc.ronda < 2) continue;
+    if (rc.resuelto || b.ronda - rc.ronda < r.sampledelia.reclamo.semanas) continue;
     rc.resuelto = true;
     bajarCancion(b, rc.cancion, r, `Ignoraste el reclamo por «${rc.cancion}»`);
     aplicarCambio(b, 'credibilidad', -1, `Ignoraste el reclamo por «${rc.cancion}»`, r);

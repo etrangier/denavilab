@@ -4,7 +4,7 @@ import type { Reglas } from '../config/reglas.ts';
 import { energiaPorPublicar, sacarPublicadas } from './crear.ts';
 import { reclamoAlPublicar } from './sampledelia.ts';
 import { d100 } from './azar.ts';
-import { inicioDeRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
+import { mesAbsoluto, periodoDeRonda, rondaDelMes, tocaRenovacion } from './calendario.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
 import { nivelDe } from './horas.ts';
 import { aplicarCambio, calcularUmbral, clasificarTirada, esExito } from './reglas.ts';
@@ -67,7 +67,7 @@ export function oyentesPorCancion(e: Pick<Estado, 'habilidades' | 'perfil' | 'eq
 
 /** Publica las canciones que dice el plan (sin dado): pasan de terminadas a publicadas y traen oyentes. */
 export function publicar(b: Estado, r: Reglas): number {
-  const n = Math.min(b.plan.publicar, b.cantidades.cancionesTerminadas, r.carrera.publicar.maximoPorRonda);
+  const n = Math.min(b.plan.publicar, b.cantidades.cancionesTerminadas, r.carrera.publicar.maximoPorSemana);
   if (n <= 0) return 0;
   const c = b.carrera;
   // La energía de cada canción (DISENO_CREAR.md, R67 La energía) mueve sus oyentes.
@@ -83,6 +83,8 @@ export function publicar(b: Estado, r: Reglas): number {
   b.cantidades.cancionesTerminadas -= n;
   b.cantidades.cancionesPublicadas += n;
   b.cantidades.oyentes += nuevos;
+  // Subir una canción cuesta sus horas la misma semana (DISENO_SEMANAS.md §2).
+  b.finanzas.semana.horasOpcion += n * r.carrera.publicar.horasPorCancion;
   c.ultimaPublicacion = b.ronda;
   const extra = c.multiplicador > 1 ? ` (×${c.multiplicador} por la playlist o el sello)` : '';
   c.multiplicador = 1;
@@ -90,12 +92,12 @@ export function publicar(b: Estado, r: Reglas): number {
   return n;
 }
 
-/** Sin publicar, la gente se olvida: −10% por ronda tras 2 rondas, con piso del 30% del máximo. */
+/** Al cierre de mes: sin publicar, la gente se olvida: −3,5% por mes tras 6 meses, con piso del 30% del máximo. */
 export function olvidoDeOyentes(b: Estado, r: Reglas): void {
   const o = r.carrera.oyentes;
   const c = b.carrera;
   c.oyentesMax = Math.max(c.oyentesMax, b.cantidades.oyentes);
-  if (b.ronda - c.ultimaPublicacion < o.rondasSinPublicar) return;
+  if (mesAbsoluto(b.ronda, r) - mesAbsoluto(Math.max(1, c.ultimaPublicacion), r) < o.mesesSinPublicar) return;
   const piso = Math.floor(c.oyentesMax * o.piso);
   const nuevo = Math.max(piso, Math.floor(b.cantidades.oyentes * (1 - o.caida)));
   if (nuevo < b.cantidades.oyentes) b.cantidades.oyentes = nuevo;
@@ -113,19 +115,12 @@ export function cobrarDistribucion(b: Estado, r: Reglas): void {
 export function abrirFuente(b: Estado, def: DefFuente, r: Reglas): void {
   const c = b.carrera;
   const ya = c.fuentes.find((f) => f.id === def.id);
-  const restantes = def.rondas ?? null;
+  const restantes = def.meses ?? null;
   const inicio = def.mesInicio ? rondaDelMes(b.ronda + 1, def.mesInicio, r) : undefined;
   if (ya) { ya.restantes = restantes; if (inicio) ya.inicio = inicio; return; }
   c.fuentes.push({ ...def, desde: b.ronda, restantes, ...(inicio ? { inicio } : {}) });
   const desde = inicio ? `, desde ${periodoDeRonda(inicio, r).texto}` : '';
   anotar(b, 'fuente', `Nueva fuente de ingreso: ${def.nombre} (${def.horasSemana} h a la semana${desde}).`);
-}
-
-/** La primera ronda, desde `desde`, que empieza en ese mes. */
-function rondaDelMes(desde: number, mes: number, r: Reglas): number {
-  let n = desde;
-  while (inicioDeRonda(n, r).mes !== mes && n < desde + 12) n++;
-  return n;
 }
 
 const activa = (f: Fuente, ronda: number) => f.inicio === undefined || ronda >= f.inicio;
@@ -136,12 +131,12 @@ export function perderFuente(b: Estado, motivo: string): void {
   if (f) anotar(b, 'fuente_perdida', `${motivo}: perdiste ${f.nombre}.`);
 }
 
-/** Al cierre: cada fuente paga sus meses y descuenta una ronda. */
+/** Al cierre de mes: cada fuente paga su mes y descuenta uno. */
 export function cobrarFuentes(b: Estado, r: Reglas): void {
   const c = b.carrera;
   for (const f of c.fuentes) {
     if (!activa(f, b.ronda)) continue;
-    ingresarDeMusica(b, f.pesosMes * r.calendario.mesesPorRonda, f.nombre, r);
+    ingresarDeMusica(b, f.pesosMes, f.nombre, r);
     if (f.restantes !== null) f.restantes -= 1;
   }
   for (const f of c.fuentes.filter((x) => x.restantes === 0)) anotar(b, 'fuente_fin', `Terminó: ${f.nombre}.`);
@@ -161,7 +156,7 @@ export function soltarFuentes(b: Estado, ids: string[]): void {
 
 /** Guarda la opción para resolverla después, con la probabilidad de hoy. */
 export function diferir(b: Estado, o: OpcionPreparada, umbralBase: number, mods: Modificador[], r: Reglas): void {
-  const rondas = o.diferido!.rondas;
+  const rondas = o.diferido!.semanas;
   const { diferido: _, ...resto } = o;
   b.carrera.pendientes.push({ ronda: b.ronda + rondas, desde: b.ronda, opcion: resto, umbralBase, modificadores: mods, umbral: calcularUmbral(umbralBase, mods, r) });
   if (o.formula === 'fondo') b.carrera.postulaciones.push(b.ronda);
@@ -192,13 +187,13 @@ export function resolverPendientes(b: Estado, m: Mundo, alResolver: (b: Estado, 
 export function firmarConvenio(b: Estado, r: Reglas): void {
   const f = r.carrera.fondo;
   b.carrera.convenio = {
-    monto: f.monto, hitos: f.hitos, cumplidos: 0, plazo: b.ronda + f.rondasPorHito, prorroga: false,
+    monto: f.monto, hitos: f.hitos, cumplidos: 0, plazo: b.ronda + f.semanasPorHito, prorroga: false,
     honorarioPorHito: Math.round((f.monto * f.fraccionHonorarios) / f.hitos),
   };
-  anotar(b, 'convenio', `Firmaste el convenio del Fondo: ${f.hitos} hitos, el primero vence en ${periodoDeRonda(b.ronda + f.rondasPorHito, r).texto}.`);
+  anotar(b, 'convenio', `Firmaste el convenio del Fondo: ${f.hitos} hitos, el primero vence la ${periodoDeRonda(b.ronda + f.semanasPorHito, r).texto}.`);
 }
 
-/** La opción de cumplir el hito del convenio, que aparece cada ronda mientras haya convenio. */
+/** La opción de cumplir el hito del convenio, que aparece en cada semana con situación mientras haya convenio. */
 export function opcionDeConvenio(b: Estado, r: Reglas): OpcionPreparada | null {
   const cv = b.carrera.convenio;
   if (!cv) return null;
@@ -219,7 +214,7 @@ export function cumplirHitoConvenio(b: Estado, r: Reglas): void {
     aplicarCambio(b, 'credibilidad', 1, 'Cerraste el convenio del Fondo cumpliendo todo', r);
     anotar(b, 'convenio_cerrado', 'Cerraste el convenio del Fondo cumpliendo todos los hitos.');
   } else {
-    cv.plazo = b.ronda + r.carrera.fondo.rondasPorHito;
+    cv.plazo = b.ronda + r.carrera.fondo.semanasPorHito;
     cv.prorroga = false;
     anotar(b, 'convenio_hito', `Cumpliste el hito ${cv.cumplidos} del convenio.`);
   }
@@ -232,7 +227,7 @@ export function revisarConvenio(b: Estado, r: Reglas): void {
   const f = r.carrera.fondo;
   if (!cv.prorroga) {
     cv.prorroga = true;
-    cv.plazo = b.ronda + f.rondasPorHito;
+    cv.plazo = b.ronda + f.semanasPorHito;
     anotar(b, 'prorroga', `Venció el hito ${cv.cumplidos + 1} del convenio: pediste la prórroga (la única). Nuevo plazo: ${periodoDeRonda(cv.plazo, r).texto}.`);
     return;
   }
@@ -253,14 +248,14 @@ export function riesgoParaFuentes(b: Estado, m: Mundo): void {
 }
 
 
-/** La escena te olvida si dejas de publicar (DISENO_AJUSTES_REGLAS.md, parte D). */
+/** Al cierre de mes: la escena te olvida si dejas de publicar (DISENO_AJUSTES_REGLAS.md, parte D), en meses. */
 export function olvidoDeReputacion(b: Estado, r: Reglas): void {
   const o = r.olvidoReputacion;
-  const sin = b.ronda - b.carrera.ultimaPublicacion;
+  const sin = mesAbsoluto(b.ronda, r) - mesAbsoluto(Math.max(1, b.carrera.ultimaPublicacion), r);
   if (b.vars.reputacion <= o.piso) return;
-  if (sin === o.rondasSinPublicar - 1) {
-    anotar(b, 'olvido_cerca', `Llevas ${sin} trimestres sin publicar: si no publicas el próximo, la escena empieza a olvidarte.`, 'aviso');
+  if (sin === o.mesesSinPublicar - 1) {
+    anotar(b, 'olvido_cerca', `Llevas ${sin} meses sin publicar: si no publicas el próximo, la escena empieza a olvidarte.`, 'aviso');
   }
-  if (sin < o.rondasSinPublicar || (sin - o.rondasSinPublicar) % o.cadaRondas !== 0) return;
-  aplicarCambio(b, 'reputacion', Math.max(o.baja, o.piso - b.vars.reputacion), `Llevas ${sin} trimestres sin publicar: la escena te olvida`, r);
+  if (sin < o.mesesSinPublicar || (sin - o.mesesSinPublicar) % o.cadaMeses !== 0) return;
+  aplicarCambio(b, 'reputacion', Math.max(o.baja, o.piso - b.vars.reputacion), `Llevas ${sin} meses sin publicar: la escena te olvida`, r);
 }

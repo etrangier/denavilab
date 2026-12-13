@@ -102,7 +102,7 @@ export function responderEstudio(b: Estado, j: Pick<Jugada, 'respuesta' | 'tarea
 
 /** El bono del desafío acertado, como modificador visible de la tirada. */
 export function modificadoresDeEstudio(e: Estado): Modificador[] {
-  return e.estudio.bono > 0 ? [{ causa: 'Acertaste el desafío del trimestre', valor: e.estudio.bono }] : [];
+  return e.estudio.bono > 0 ? [{ causa: 'Acertaste el desafío de la semana', valor: e.estudio.bono }] : [];
 }
 
 /** La ficha de un estilo (por nombre o alias). */

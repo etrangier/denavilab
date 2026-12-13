@@ -99,7 +99,7 @@ describe('una opción propone tu semana (§3a)', () => {
     expect('camino_del_sampler' in d.hitos).toBe(true);
   });
 
-  it('«probar un trimestre» solo pone las dos horas de ensayo y no abre la llave', () => {
+  it('«probarlo un tiempo» solo pone las dos horas de ensayo y no abre la llave', () => {
     const { e, s } = solo('el_camino_del_sampler');
     const d = jugar(e, { opcion: 'probar', inversion: 0 }, s);
     expect(d.plan.practica.directo).toBe(2);
@@ -149,11 +149,14 @@ describe('vender desde el relato (§4.5)', () => {
       comprar(x, ['sp404sx'], s0.equipos, s0.reglas);
       marcarHito(x, 'camino_del_sampler', s0.reglas);
     });
-    const pesos = e.finanzas.pesos;
     const d = jugar(e, { opcion: 'vender_sx', inversion: 0 }, s);
     expect(d.equipo.tengo.some((x) => x.catalogo === 'sp404sx')).toBe(false);
     expect(d.equipo.tengo.some((x) => x.ficha === 'ep133')).toBe(true);
-    expect(d.finanzas.pesos).toBeGreaterThan(pesos);
+    // Cobra el precio usado del catálogo (en la caja entran aparte el arriendo y los gastos de la primera semana del mes).
+    const sx = s0.equipos!.catalogo.find((x) => x.id === 'sp404sx')!;
+    const venta = d.registro.pesos.find((x) => x.ronda === e.ronda && /^Venta:/.test(x.concepto))!;
+    expect(venta).toBeDefined();
+    expect(venta.monto).toBe(sx.precioUsado);
     expect(d.equipo.ventas).toHaveLength(1);
   });
 });

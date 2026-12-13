@@ -20,8 +20,8 @@ describe('catálogo con escalera', () => {
   it('el Fondo y el concurso del instituto son convocatorias, no situaciones del sorteo', () => {
     expect(m.catalogo.situaciones.some((x) => x.id === 'fondo_musica' || x.id === 'taller_instituto')).toBe(false);
     const f = m.reglas.convocatorias.lista.find((x) => x.id === 'fondo')!;
-    expect(f.ventana).toEqual([5, 6]);
-    expect(f.resultadoEn).toBe(2);
+    expect(f.ventana).toEqual({ abre: '05-01', cierra: '06-30' });
+    expect(f.resultadoEn).toBe(26); // semanas
     expect(f.formula).toBe('fondo');
     expect(f.convenio).toBe(true);
   });

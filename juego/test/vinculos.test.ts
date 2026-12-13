@@ -47,11 +47,11 @@ describe('personas con vínculo y confianza', () => {
 });
 
 describe('cuidar y descuidar', () => {
-  it('con 2 horas a la semana o más por persona cuidada, +0,5', () => {
+  it('con 2 horas a la semana o más por persona cuidada, +0,17 al cierre del mes', () => {
     const b = nueva();
     b.plan = { ...b.plan, vinculos: 6 };
     cierreDeVinculos(b, r);
-    expect(p(b, 'hermana').vinculo).toBe(7.5);
+    expect(p(b, 'hermana').vinculo).toBe(7 + r.vinculos.subePorCuidado);
     expect(p(b, 'ignacio').vinculo).toBe(3);
   });
 
@@ -62,33 +62,36 @@ describe('cuidar y descuidar', () => {
     expect(p(b, 'hermana').vinculo).toBe(7);
   });
 
-  it('sin contacto en 4 rondas, −0,25 por ronda, sin bajar de la mitad de la confianza', () => {
+  it('sin contacto en 52 semanas, −0,085 por mes, sin bajar de la mitad de la confianza', () => {
     const b = nueva();
     b.plan = { ...b.plan, cuidar: [] };
-    b.ronda = 4;
+    b.ronda = r.vinculos.olvidoTrasSemanas; // el último contacto fue en la semana 0
     cierreDeVinculos(b, r);
-    expect(p(b, 'hermana').vinculo).toBe(6.75);
-    p(b, 'amigo_concepcion').vinculo = 4.1; // confianza 8 → piso 4
+    expect(p(b, 'hermana').vinculo).toBe(Math.round((7 - r.vinculos.olvido) * 100) / 100);
+    p(b, 'amigo_concepcion').vinculo = 4.05; // confianza 8 → piso 4
     cierreDeVinculos(b, r);
     expect(p(b, 'amigo_concepcion').vinculo).toBe(4);
   });
 
-  it('tras 8 rondas en silencio, la relación queda en pausa (no es ruptura) y no baja más', () => {
+  it('tras 104 semanas en silencio, la relación queda en pausa (no es ruptura) y no baja más', () => {
     const b = nueva();
     b.plan = { ...b.plan, cuidar: [] };
-    b.ronda = 8;
+    b.ronda = r.vinculos.pausaTrasSemanas;
     cierreDeVinculos(b, r);
     expect(p(b, 'ignacio').estado).toBe('pausa');
     const v = p(b, 'ignacio').vinculo;
-    b.ronda = 12;
+    b.ronda = r.vinculos.pausaTrasSemanas + 8;
     cierreDeVinculos(b, r);
     expect(p(b, 'ignacio').vinculo).toBe(v);
   });
 
-  it('la confianza sube +1 por cada año con el vínculo en 6 o más', () => {
+  it('la confianza sube +1 por cada 12 meses con el vínculo en 6 o más', () => {
     const b = nueva();
     b.plan = { ...b.plan, cuidar: ['matias'] };
-    for (let i = 1; i <= 4; i++) { b.ronda = i; cierreDeVinculos(b, r); }
+    for (let i = 1; i < r.vinculos.confianza.mesesPorPunto; i++) { b.ronda = 4 * i; cierreDeVinculos(b, r); }
+    expect(p(b, 'matias').confianza).toBe(6);
+    b.ronda = 4 * r.vinculos.confianza.mesesPorPunto;
+    cierreDeVinculos(b, r);
     expect(p(b, 'matias').confianza).toBe(7);
   });
 });
@@ -157,7 +160,7 @@ describe('rupturas y reparaciones', () => {
     return b;
   }
 
-  it('evitar la conversación difícil 2 rondas es una ruptura: cerrada, confianza −2, motivación −1', () => {
+  it('evitar la conversación difícil 2 meses es una ruptura: cerrada, confianza −2, motivación −1', () => {
     const b = conPelea();
     const mot = b.vars.motivacion;
     cierreDeVinculos(b, r);
@@ -213,12 +216,12 @@ describe('rupturas y reparaciones', () => {
 });
 
 describe('opciones de cuidado y apoyo', () => {
-  it('visita: a quien no ves hace 4 trimestres; cuesta pesos y horas, y sube el vínculo', () => {
+  it('visita: a quien no ves hace 52 semanas; cuesta pesos y horas, y sube el vínculo', () => {
     const m = con([30, SIN_RIESGO]);
     const e = nueva();
-    e.ronda = 5;
+    e.ronda = r.vinculos.visita.sinVerTrasSemanas + 1;
     e.plan = { ...e.plan, cuidar: ['hermana'] };
-    p(e, 'hermana').ultimoContacto = 5;
+    p(e, 'hermana').ultimoContacto = e.ronda;
     const o = opcionDeCuidado(e, r)!;
     expect(o.cuidado).toBe('visita');
     const d = jugar({ ...e, situacion: { id: 'p', persona: { nombre: 'P', rol: 't' }, texto: 'p', opciones: [o] } }, { opcion: o.id, inversion: 0 }, m);
@@ -275,14 +278,16 @@ describe('diario de crecimiento personal', () => {
     expect(fracasoGrandeCon(e, r).motivacion).toBe(0);
   });
 
-  it('un año con 3 hábitos o más, y un año descansando 20 horas o más, son entradas', () => {
+  it('12 meses con 3 hábitos o más, y 12 meses descansando 20 horas o más, son entradas', () => {
     const b = nueva();
     b.plan = { ...b.plan, habitos: ['sueno', 'movimiento', 'alimentacion'] };
-    for (let i = 0; i < 4; i++) diarioDelCierre(b, 25, r);
+    for (let i = 0; i < r.vinculos.diario.habitosMeses - 1; i++) diarioDelCierre(b, 25, r);
+    expect(b.crecimiento.diario).toHaveLength(0);
+    diarioDelCierre(b, 25, r);
     expect(b.crecimiento.diario.map((x) => x.tipo).sort()).toEqual(['calma', 'habitos']);
   });
 
-  it('el trimestre en que procesas una ruptura o reparación, tus canciones cuentan doble para tu música', () => {
+  it('la semana en que procesas una ruptura o reparación, tus canciones cuentan doble para tu música', () => {
     const b = nueva();
     b.crecimiento.procesado = b.ronda;
     expect(factorAfinidad(b, r)).toBe(2);
@@ -290,9 +295,9 @@ describe('diario de crecimiento personal', () => {
     expect(b.direccion.estilos[0]!.afinidad).toBe(9);
   });
 
-  it('cada diciembre, una línea de "Tu año en la vida"', () => {
+  it('cada diciembre (semana 52, la que renueva), una línea de "Tu año en la vida"', () => {
     const b = nueva();
-    b.ronda = 4;
+    b.ronda = 52;
     cerrarAnioVida(b, r);
     expect(b.registro.eventos.find((x) => x.id === 'anio_vida')!.texto).toMatch(/Tu gente más cercana: Carla y Brian/);
   });
@@ -354,15 +359,19 @@ describe('descanso compartido, red y soledad (DISENO_DESCANSO_COMPARTIDO.md)', (
     expect(modificadoresDeRed(e, { id: 'recuperar_caja', origen: 'recuperacion' }, r)).toEqual([]);
   });
 
-  it('C: sin nadie cerca, aviso a los 3 trimestres y motivación −1 cada 4', () => {
+  it('C: sin nadie cerca, aviso a los 11 meses y motivación −1 cada 12', () => {
     const b = nueva();
     b.plan = { ...b.plan, cuidar: [] };
     p(b, 'hermana').vinculo = 6;
     const mot = b.vars.motivacion;
-    for (let i = 1; i <= 3; i++) { b.ronda = i; cierreDeVinculos(b, r); }
+    const meses = r.vinculos.soledad.meses;
+    for (let i = 1; i < meses - 1; i++) { b.ronda = 4 * i; cierreDeVinculos(b, r); }
+    expect(b.registro.eventos.some((x) => x.id === 'aviso_soledad')).toBe(false);
+    b.ronda = 4 * (meses - 1);
+    cierreDeVinculos(b, r);
     expect(b.registro.eventos.some((x) => x.id === 'aviso_soledad')).toBe(true);
     expect(b.vars.motivacion).toBe(mot);
-    b.ronda = 4;
+    b.ronda = 4 * meses;
     cierreDeVinculos(b, r);
     expect(b.vars.motivacion).toBe(mot - 1);
   });

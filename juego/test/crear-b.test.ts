@@ -13,7 +13,7 @@ const r = m0.reglas;
 const mazo = cargarMazo(new URL('../datos/crear/mazo.json', import.meta.url));
 const conReglas = (f: (x: Mundo['reglas']) => void) => mundo((x) => f(x as Mundo['reglas'])).reglas;
 const nueva = (semilla = 'crear-b'): Estado => structuredClone(nuevaPartida(perfilEjemplo(), semilla, m0));
-const atascar = (b: Estado) => { const c = empezarCancion(b, r); c.atascada = r.crear.atascoRondas; return c; };
+const atascar = (b: Estado) => { const c = empezarCancion(b, r); c.atascada = r.crear.atascoVeces; return c; };
 
 describe('la resistencia (Pressfield)', () => {
   it('cuando gana, te comes una parte de las horas de producción y queda anotado', () => {
@@ -24,10 +24,13 @@ describe('la resistencia (Pressfield)', () => {
     expect(b.registro.eventos.at(-1)!.id).toBe('resistencia');
   });
 
-  it('cumplir varios trimestres seguidos te vuelve profesional, y la resistencia baja', () => {
+  it('cumplir 8 semanas seguidas te vuelve profesional, y la resistencia baja', () => {
     const nunca = conReglas((x) => { x.crear.resistencia.base = -1000; });
     const b = nueva();
-    for (let i = 0; i < r.crear.resistencia.rondasProfesional; i++) expect(resistencia(b, 20, nunca)).toBe(20);
+    for (let i = 0; i < r.crear.resistencia.semanasProfesional; i++) {
+      expect(b.crear.resistencia.profesional).toBe(false);
+      expect(resistencia(b, 20, nunca)).toBe(20);
+    }
     expect(b.crear.resistencia.profesional).toBe(true);
     expect(b.registro.eventos.some((x) => x.id === 'profesional')).toBe(true);
   });
