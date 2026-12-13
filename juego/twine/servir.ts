@@ -58,7 +58,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) creat
         req.on('data', (c) => { cuerpo += c; });
         req.on('end', () => {
           try { responder(200, accion(JSON.parse(cuerpo || '{}'))); if (ruta !== '/api/mejoras') console.log(`editor: ${ruta.slice(5)}`); }
-          catch (e) { responder(400, { error: String((e as Error).message) }); }
+          catch (e) { console.log(`editor: ${ruta.slice(5)} no se hizo: ${(e as Error).message}`); responder(400, { error: String((e as Error).message) }); }
         });
         return;
       }

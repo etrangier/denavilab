@@ -41,10 +41,11 @@ textarea { width: 100%; resize: vertical; }
   <h1>Editor del juego</h1>
   <span role="tablist" id="pestanas"></span>
   <span style="flex:1"></span>
+  <button id="guardar-todo" disabled>Todo guardado</button>
   <button id="deshacer">Deshacer</button>
   <button id="aplicar" class="principal">Aplicar al juego</button>
   <a href="/" target="denavi-juego">Abrir el juego</a>
-  <p id="aviso">Todo queda en este computador. «Aplicar al juego» lo compila para probarlo; para publicarlo, avisa en la sesión.</p>
+  <p id="aviso">Los textos se guardan solos al salir de cada cuadro. «Aplicar al juego» lo compila para probarlo; para publicarlo, avisa en la sesión.</p>
 </header>
 <main id="vista"></main>
 <script>
@@ -79,6 +80,7 @@ const sin = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 async function cargar() {
   [E.textos, E.reparto, E.mejoras] = await Promise.all([api('textos'), api('reparto'), api('mejoras')]);
   E.sello = Date.now();
+  pendientes();
   pintar();
 }
 
@@ -93,7 +95,9 @@ function vistaTextos() {
   const cuenta = el('span', { class: 'meta' });
   function filtrar() {
     const q = sin(E.buscar);
-    const hay = E.textos.filter((t) => (!E.grupo || t.grupo === E.grupo) && (!q || sin(t.texto).includes(q)));
+    // Lo que está sin guardar va siempre primero, aunque no calce con la búsqueda.
+    const sucios = E.textos.filter((t) => t.texto in B);
+    const hay = [...sucios, ...E.textos.filter((t) => !(t.texto in B) && (!E.grupo || t.grupo === E.grupo) && (!q || sin(t.texto).includes(q)))];
     cuenta.textContent = hay.length + ' textos';
     lista.replaceChildren(...hay.slice(0, E.limite).map(tarjetaTexto));
     if (hay.length > E.limite) lista.append(el('button', { onclick: () => { E.limite += 100; filtrar(); } }, 'Ver más'));
@@ -104,12 +108,68 @@ function vistaTextos() {
   return [el('div', { class: 'filtros' }, buscar, grupo, cuenta), lista];
 }
 
+/* Lo escrito y todavía sin guardar: texto original → texto nuevo. Vive también en el navegador, para que no se pierda
+   al redibujar la lista, al cambiar de pestaña ni al recargar. Se guarda solo al salir de cada cuadro. */
+const B = (() => { try { return JSON.parse(localStorage.getItem('denavi.editor.borradores') || '{}'); } catch (e) { return {}; } })();
+const errores = {};
+function anotarBorrador(original, valor) {
+  if (valor === original) delete B[original]; else B[original] = valor;
+  delete errores[original];
+  localStorage.setItem('denavi.editor.borradores', JSON.stringify(B));
+  pendientes();
+}
+function pendientes() {
+  const n = Object.keys(B).length;
+  $('guardar-todo').textContent = n ? 'Guardar ' + n + (n === 1 ? ' texto' : ' textos') : 'Todo guardado';
+  $('guardar-todo').disabled = !n;
+}
+/** Guarda un texto pendiente. Devuelve true si quedó en su archivo. */
+async function guardarTexto(original) {
+  const t = E.textos.find((x) => x.texto === original);
+  if (!t) { errores[original] = 'Ese texto ya no está en el juego (¿cambió por otro lado?).'; return false; }
+  try {
+    const j = await api('texto', { antes: original, despues: B[original] });
+    t.texto = B[original]; t.guardado = 'Guardado' + (j.veces > 1 ? ' en ' + j.veces + ' lugares' : '');
+    anotarBorrador(original, original);
+    return true;
+  } catch (e) { errores[original] = e.message; return false; }
+}
+async function guardarTodo() {
+  let bien = 0;
+  const lista = Object.keys(B);
+  for (const original of lista) if (await guardarTexto(original)) bien++;
+  const mal = lista.length - bien;
+  if (lista.length) aviso((bien ? bien + (bien === 1 ? ' texto guardado. ' : ' textos guardados. ') : '') + (mal ? mal + ' no se pudieron guardar: están marcados en rojo, arriba de la lista.' : ''), mal > 0);
+  if (E.pestana === 'Textos') pintar();
+  return mal === 0;
+}
+
 function tarjetaTexto(t) {
   const area = el('textarea', { rows: Math.min(8, Math.max(1, Math.ceil(t.texto.length / 90))) });
-  area.value = t.texto;
-  const guardar = el('button', { disabled: true, onclick: () => hacer('texto', { antes: t.texto, despues: area.value }, (j) => 'Guardado' + (j.veces > 1 ? ' en ' + j.veces + ' lugares.' : '.')) }, 'Guardar');
-  area.addEventListener('input', () => { guardar.disabled = area.value === t.texto; });
-  return el('div', { class: 'caja' }, area, el('div', { class: 'meta' }, guardar, el('span', {}, t.grupo), el('span', {}, t.veces > 1 ? 'aparece ' + t.veces + ' veces: cambian todas' : ''), el('span', {}, t.archivos.join(', '))));
+  area.value = B[t.texto] ?? t.texto;
+  const estado = el('span', {});
+  const guardar = el('button', { onclick: salvar }, 'Guardar');
+  function marcar() {
+    const sucio = t.texto in B;
+    guardar.disabled = !sucio;
+    estado.textContent = errores[t.texto] ? 'No se guardó: ' + errores[t.texto] : sucio ? 'sin guardar' : (t.guardado || '');
+    estado.style.color = errores[t.texto] ? 'var(--mal)' : sucio ? '' : 'var(--acento)';
+    area.style.borderColor = errores[t.texto] ? 'var(--mal)' : sucio ? 'var(--acento)' : '';
+  }
+  // Se guarda sin redibujar la lista: los demás cuadros quedan como están.
+  async function salvar() {
+    if (!(t.texto in B) || guardar.dataset.ocupado) return;
+    guardar.dataset.ocupado = '1'; estado.textContent = 'Guardando…';
+    const original = t.texto;
+    await guardarTexto(original);
+    delete guardar.dataset.ocupado;
+    if (B[t.texto] === undefined && area.value !== t.texto) anotarBorrador(t.texto, area.value);   // siguió escribiendo mientras se guardaba
+    marcar();
+  }
+  area.addEventListener('input', () => { t.guardado = ''; anotarBorrador(t.texto, area.value); marcar(); });
+  area.addEventListener('change', salvar);   // al salir del cuadro
+  marcar();
+  return el('div', { class: 'caja' }, area, el('div', { class: 'meta' }, guardar, estado, el('span', {}, t.grupo), el('span', {}, t.veces > 1 ? 'aparece ' + t.veces + ' veces: cambian todas' : ''), el('span', {}, t.archivos.join(', '))));
 }
 
 /** Los botones de Aseprite de un dibujo: abrirlo, y volver al original si ya fue mejorado a mano. */
@@ -222,8 +282,14 @@ setInterval(async () => {
 }, 2000);
 
 $('deshacer').addEventListener('click', () => hacer('deshacer', {}, (j) => 'Deshecho: ' + j.deshecho + '.'));
-$('aplicar').addEventListener('click', () => hacer('aplicar', {}, (j) => 'Aplicado. Recarga el juego para verlo.\n' + j.registro, 'Aplicando: rostros, escenas, textos y compilado…'));
-window.addEventListener('beforeunload', (e) => { if (document.querySelector('.caja button:not([disabled])') && [...document.querySelectorAll('textarea')].some((a) => a.value !== a.defaultValue && a.defaultValue)) e.preventDefault(); });
+$('guardar-todo').addEventListener('click', guardarTodo);
+// «Aplicar» guarda primero lo que esté escrito: nada queda afuera por no haber apretado «Guardar».
+$('aplicar').addEventListener('click', async () => {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (!(await guardarTodo())) return;
+  hacer('aplicar', {}, (j) => 'Aplicado. Recarga el juego para verlo.\n' + j.registro, 'Aplicando: rostros, escenas, textos y compilado…');
+});
+window.addEventListener('beforeunload', (e) => { if (Object.keys(B).length) e.preventDefault(); });
 cargar().catch((e) => aviso(e.message, true));
 </script>
 </body>
