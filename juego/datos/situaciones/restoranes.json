@@ -9,7 +9,7 @@
     "rol": "profesora de música, organiza el micrófono abierto del centro cultural",
     "id": "molly"
    },
-   "texto": "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin pista, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
+   "texto": "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
    "nota": "Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez.",
    "repetible": true,
    "peso": 1.5,
@@ -18,7 +18,7 @@
    "opciones": [
     {
      "id": "set_corto",
-     "texto": "Un set de diez minutos con {samplear}, lo que tienes más armado",
+     "texto": "Diez minutos con {samplear}, lo que tienes más armado",
      "prob": 50,
      "habilidad": "directo",
      "pide": "en_vivo",
@@ -143,7 +143,7 @@
     },
     {
      "id": "set_largo",
-     "texto": "Aceptas y preparas un set largo solo para eso",
+     "texto": "Aceptas y preparas dos horas de música solo para eso",
      "prob": 60,
      "habilidad": "produccion",
      "pide": "en_vivo",
@@ -191,7 +191,7 @@
      "cantidades": {
       "oyentes": 3
      },
-     "consecuencia": "Daniela lo piensa un segundo y dice que sí: dos sábados al mes, cuarenta mil. Tu primera fecha fija, a diez cuadras de tu casa."
+     "consecuencia": "Daniela lo piensa un segundo y dice que sí: dos sábados al mes, cuarenta mil. Tu primer toque fijo, a diez cuadras de tu casa."
     },
     {
      "id": "no",
@@ -349,7 +349,7 @@
     "rol": "un jueves de lluvia, camino al restorán",
     "institucion": true
    },
-   "texto": "Jueves, lluvia de lado y viento. El set entero cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.",
+   "texto": "Jueves, lluvia de lado y viento. Todo lo que tocas cabe en la mochila: {samplear}, el cable y las pilas. La micro te deja en la puerta del restorán por el precio de un pasaje. Nadie carga nada por ti; tampoco hace falta.",
    "nota": "La mochila y la micro: el viaje de vuelta como situación repetible. Muestra el costo real del circuito (horas, cansancio, nada de plata) y sostiene la fuente.",
    "condiciones": [
     {
@@ -423,7 +423,7 @@
     "rol": "zumba desde el primer set",
     "institucion": true
    },
-   "texto": "El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada set es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.",
+   "texto": "El parlante del restorán zumba cuando no suena nada y chasquea cuando suena. Cada noche es una apuesta con un equipo que no es tuyo. Un parlante portátil a batería con su atril cabe en la misma mochila y suena igual en cualquier local.",
    "nota": "Invertir en el circuito: comprar un parlante portátil (nuevo o usado) o pedírselo a Pablo. Quita el castigo por sonido del local; la decisión de plata del arco.",
    "condiciones": [
     {
@@ -443,7 +443,7 @@
       "motivacion": 1
      },
      "fracaso": {},
-     "consecuencia": "Lo pruebas en la pieza a volumen de café. Desde ahora el sonido de tus sets lo pones tú, en cualquier local."
+     "consecuencia": "Lo pruebas en la pieza a volumen de café. Desde ahora el sonido de tus noches lo pones tú, en cualquier local."
     },
     {
      "id": "usado",
@@ -456,7 +456,7 @@
       "motivacion": 1
      },
      "fracaso": {},
-     "consecuencia": "Tiene una abolladura y suena perfecto. Desde ahora el sonido de tus sets lo pones tú."
+     "consecuencia": "Tiene una abolladura y suena perfecto. Desde ahora el sonido de tus noches lo pones tú."
     },
     {
      "id": "prestado",
@@ -680,7 +680,7 @@
      "cantidades": {
       "oyentes": 4
      },
-     "consecuencia": "Samplear cumbia resulta más difícil y más entretenido de lo que creías. La gente baila entre las mesas. No era tu plan."
+     "consecuencia": "Recortar cumbia resulta más difícil y más entretenido de lo que creías. La gente baila entre las mesas. No era tu plan."
     },
     {
      "id": "mes_de_prueba",

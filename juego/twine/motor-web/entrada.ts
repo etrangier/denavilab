@@ -3,7 +3,7 @@
 // JSON empaquetados por esbuild (ver twine/construir.ts). Los textos de las situaciones los pone Twine:
 // aquí solo viajan los ids y los números.
 import { z } from 'zod';
-import { HABILIDADES, HABITOS, MODOS_APRENDIZAJE, VARIABLES, zReglas, type HabilidadId, type VarId } from '../../config/reglas.ts';
+import { NOMBRE_APTITUD, HABILIDADES, HABITOS, MODOS_APRENDIZAJE, VARIABLES, zReglas, type HabilidadId, type VarId } from '../../config/reglas.ts';
 import { zPerfil, type Perfil } from '../../config/perfil.ts';
 import {
   zCatalogo, zEquipoCatalogo, zFicha, zFichaEquipo, zFragmento, zLugar, zMazo, zPregunta, zRedes, zRubin, zTarea, type Catalogo,
@@ -248,6 +248,8 @@ export const Denavi = {
   maqueta: (texto: string, archivo: string, fecha = '') => maquetaDe(texto, archivo, fecha),
   /** Las maquetas que la partida todavía no contó. */
   maquetasNuevas: (ms: Maqueta[]) => maquetasNuevas(exigir(), ms),
+  /** Cómo se nombra un oficio donde lo lee el jugador («tocar en vivo» por «directo»). */
+  nombreAptitud: (id: string) => (NOMBRE_APTITUD as Record<string, string>)[id] ?? id,
   conTuEquipo: (texto: string) => conTuEquipo(texto, exigir()),
   /** Fragmentos ({frag:id}: primero lo que dé `buscar`, en Twine el pasaje frag_<id>; si no, el catálogo) y después tu equipo. */
   conTexto: (texto: string, buscar?: (id: string) => string | undefined) => {

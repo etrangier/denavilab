@@ -26,8 +26,9 @@ export const CAPACIDADES_POR_TIPO: Record<TipoEquipo, Capacidad[]> = {
 };
 
 export const NOMBRE_CAPACIDAD: Record<Capacidad, string> = {
-  samplear: 'samplear', secuenciar: 'secuenciar', sintetizar: 'sintetizar', teclas: 'tocar teclas', cuerdas: 'tocar cuerdas',
-  grabar: 'grabar', mezclar: 'mezclar', monitorear: 'monitorear', en_vivo: 'tocar en vivo', amplificar: 'amplificar',
+  // Frases llanas: se leen como «algo para armar ritmos» cuando no tienes el equipo (REVISION_LENGUAJE.md).
+  samplear: 'recortar sonidos', secuenciar: 'armar ritmos', sintetizar: 'hacer sonidos', teclas: 'tocar teclas', cuerdas: 'tocar cuerdas',
+  grabar: 'grabar', mezclar: 'mezclar', monitorear: 'escuchar bien lo que haces', en_vivo: 'tocar en vivo', amplificar: 'que te escuchen en el local',
 };
 
 /** Las capacidades de producción que cuentan para el sonido: producir es samplear, secuenciar o sintetizar. */
@@ -120,9 +121,9 @@ export function modificadoresDePreparacion(
     if (mejor.comprado !== undefined && e.ronda - mejor.comprado < (mejor.aprendizaje?.rondas ?? 1)) {
       mods.push({ causa: `Todavía no conoces tu ${mejor.apodo}`, valor: c.castigoCurva });
     } else if (d >= c.dominioAlto) {
-      bonos.push({ causa: `Dominas tu ${mejor.apodo} (${Math.floor(d)})`, valor: c.bonoDominioAlto });
+      bonos.push({ causa: `Conoces bien tu ${mejor.apodo} (${Math.floor(d)} de 10)`, valor: c.bonoDominioAlto });
     } else if (d >= c.dominioMin) {
-      bonos.push({ causa: `Dominas tu ${mejor.apodo} (${Math.floor(d)})`, valor: c.bonoDominio });
+      bonos.push({ causa: `Conoces bien tu ${mejor.apodo} (${Math.floor(d)} de 10)`, valor: c.bonoDominio });
     }
   }
   if ((e.plan.practica.directo ?? 0) >= c.horasEnsayo) bonos.push({ causa: 'Ensayaste este trimestre', valor: c.bonoEnsayo });

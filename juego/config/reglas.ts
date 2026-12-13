@@ -22,6 +22,11 @@ export const TIPOS_CONTRATO_RENOVABLE = ['indefinido', 'plazo_fijo_anual', 'hono
 // Lo que se puede pedir en una opción: una habilidad o una derivada (sonido, voz).
 export const APTITUDES = [...HABILIDADES, 'sonido', 'voz'] as const;
 export type AptitudId = (typeof APTITUDES)[number];
+/** Cómo se nombra cada oficio donde lo lee el jugador (REVISION_LENGUAJE.md: verbos, sin jerga). */
+export const NOMBRE_APTITUD: Record<AptitudId, string> = {
+  produccion: 'producir', teclado: 'tocar teclado', teoria: 'entender la música', mezcla: 'mezclar', canto: 'cantar', letras: 'escribir letras',
+  difusion: 'difundir tu música', directo: 'tocar en vivo', cuerdas: 'tocar cuerdas', sonido: 'tu sonido', voz: 'tu voz',
+};
 export const zAptitudId = z.enum(APTITUDES);
 
 export const HABITOS = ['sueno', 'movimiento', 'alimentacion', 'alcohol', 'pantallas'] as const;

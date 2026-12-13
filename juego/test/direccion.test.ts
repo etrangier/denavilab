@@ -98,7 +98,7 @@ describe('identidad', () => {
 describe('situaciones con estilo', () => {
   it('la afinidad modifica la probabilidad: (afinidad − 5) × 1', () => {
     const e = nueva();
-    expect(modificadoresDeEstilo(e, { estilo: 'Synth pop' }, r)).toEqual([{ causa: 'Tu afinidad con Synth pop (7)', valor: 2 }]);
+    expect(modificadoresDeEstilo(e, { estilo: 'Synth pop' }, r)).toEqual([{ causa: 'Synth pop: cuánto es tuyo (7 de 10)', valor: 2 }]);
     expect(modificadoresDeEstilo(e, { estilo: 'Trap' }, r)[0]!.valor).toBe(-5);
   });
 
@@ -111,7 +111,7 @@ describe('situaciones con estilo', () => {
 
   it('siendo versátil, las opciones versátiles ganan +3', () => {
     const e = nueva(); // 8, 7, 6, 5: versátil
-    expect(modificadoresDeEstilo(e, { versatil: true }, r)).toEqual([{ causa: 'Versátil: tienes oficio en varios estilos', valor: 3 }]);
+    expect(modificadoresDeEstilo(e, { versatil: true }, r)).toEqual([{ causa: 'Haces de todo: sabes de varios estilos', valor: 3 }]);
   });
 });
 

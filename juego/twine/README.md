@@ -120,3 +120,7 @@ ingreso; la consola (`npm start`) sigue siendo la referencia completa.
   `stylesheet`.
 - Los enlaces `[[...]]` entre pasajes van dentro de comentarios: Twine los dibuja, el jugador no los ve.
 - Nada de datos reales del dueño en los textos: la ficción se inspira, no copia (misma regla que el motor).
+
+## Palabras del oficio y Estilos de música
+
+Dos pasajes de datos que se editan en Twine, una línea por entrada con la forma `palabra: qué es` (las líneas `/* … */` se ignoran). `Palabras del oficio` es el glosario del menú; `Estilos de música` pone una frase bajo cada estilo en «Estado › Tu música» (el nombre debe coincidir con el del estilo en el juego). Ninguno entra al JSON: viven solo en `juego.twee`.

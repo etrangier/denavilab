@@ -100,7 +100,7 @@
         },
         {
           "id": "plan",
-          "texto": "Le propones un plan: un single cada trimestre",
+          "texto": "Le propones un plan: una canción cada trimestre",
           "prob": 30,
           "habilidad": "sonido",
           "exito": {
@@ -225,7 +225,7 @@
       "opciones": [
         {
           "id": "pista",
-          "texto": "Aceptas y tocas sobre pistas con {secuenciar}",
+          "texto": "Aceptas y tocas sobre lo grabado con {secuenciar}",
           "prob": 55,
           "habilidad": "directo",
           "costo": {
@@ -640,7 +640,7 @@
       "opciones": [
         {
           "id": "tocar_pista",
-          "texto": "Te inscribes y tocas un tema tuyo sobre pistas de {secuenciar}",
+          "texto": "Te inscribes y tocas un tema tuyo sobre lo grabado en {secuenciar}",
           "prob": 60,
           "habilidad": "directo",
           "costo": {
@@ -664,7 +664,7 @@
         },
         {
           "id": "tocar_acordes",
-          "texto": "Tocas una versión simple, tres acordes en el teclado, sin pista",
+          "texto": "Tocas una versión simple, tres acordes en el teclado, sin nada grabado",
           "prob": 45,
           "habilidad": "teclado",
           "exito": {
@@ -822,7 +822,7 @@
         },
         {
           "id": "distribuidora",
-          "texto": "Pagas una distribuidora para tenerlo en Spotify y las demás plataformas",
+          "texto": "Pagas a una empresa para tenerlo en Spotify y las demás plataformas",
           "prob": 60,
           "habilidad": "difusion",
           "costo": {
@@ -865,7 +865,7 @@
       "opciones": [
         {
           "id": "dj_set",
-          "texto": "Armas un set con tus temas y otros, con {secuenciar} y {teclas}",
+          "texto": "Pones música, tus temas y otros, con {secuenciar} y {teclas}",
           "prob": 65,
           "habilidad": "produccion",
           "costo": {
