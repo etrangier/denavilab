@@ -151,6 +151,8 @@ button.sc, .boton { background: transparent; color: var(--enlace); border: 1px s
 button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); }
 .nota { color: var(--suave); font-size: .85em; }
 .botones button { margin: .4em .6em .4em 0; }
+textarea.edicion { display: block; width: 100%; min-width: 0; box-sizing: border-box; margin: .4em 0; padding: .4em; font: inherit; font-size: .9em; color: inherit; background: rgba(127, 127, 127, .08); border: 1px dashed var(--enlace); border-radius: 2px; text-align: left; hyphens: manual; }
+.botones.edicion .nota { margin-left: .4em; }
 /* Sin la barra lateral de SugarCube: se destruye en el script y además se oculta por CSS por si un formato viejo la pinta. */
 #ui-bar, #ui-bar-toggle, #ui-bar-tray, #ui-bar-history { display: none !important; }
 #story { margin-left: auto !important; }
@@ -281,7 +283,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .prologo + .botones button:hover { background: var(--enlace); color: var(--fondo); }
 .situacion.tecleando::after { content: '▌'; color: var(--ambar); animation: parpadeo .7s steps(1) infinite; }
 @keyframes parpadeo { 50% { opacity: 0; } }
-.opcion { display: grid; grid-template-columns: 1.6em 1fr 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
+.opcion { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 4em; gap: .6em; align-items: baseline; padding: .8em 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
 .opcion:hover { color: var(--enlace); }
 .opcion .n { color: var(--suave); font-variant-numeric: tabular-nums; }
 .opcion .prob { text-align: right; font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -36936,7 +36938,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     });
     return { comentarios: comentarios, texto: lineas.join('\n').trim() };
   }
-  function pasaje(nombre) { return Story.has(nombre) ? partir(Story.get(nombre).text) : null; }
+  /* Editor de textos en local (pedido del dueño, 2026-12-14): el menú «Editar textos» muestra bajo el relato y bajo
+     cada opción el texto tal como está en el pasaje (con sus {samplear} y sin los comentarios), y «Guardar textos» lo
+     manda a POST /editar de `npm run twine:servir`, que lo escribe en src/*.twee. Lo guardado queda también en este
+     navegador (localStorage) para verse al tiro sin recompilar; después, en el repo, twine:importar lo lleva al JSON. */
+  function ediciones() { try { return JSON.parse(localStorage.getItem('denavi.ediciones') || '{}'); } catch (e) { return {}; } }
+  setup.enEdicion = function () { return !!setup.editor && localStorage.getItem('denavi.edicion') === '1'; };
+  function pasaje(nombre) {
+    if (!Story.has(nombre)) return null;
+    var p = partir(Story.get(nombre).text), e = ediciones()[nombre];
+    return typeof e === 'string' ? { comentarios: p.comentarios, texto: e } : p;
+  }
+  // Solo donde puede estar el editor: la historia reproducida desde Twine (BASE) o twine/build servido por twine:servir
+  // (ruta / o denavi-life.html); en site/life/ (local o en Neocities) ni se pregunta.
+  if (BASE || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (location.pathname === '/' || /denavi-life\.html$/.test(location.pathname)))) {
+    var ORIGEN = BASE || location.origin;
+    try { fetch(ORIGEN + '/editar', { method: 'OPTIONS' }).then(function (r) { if (r.status === 204) setup.editor = ORIGEN; }).catch(function () {}); } catch (e) { /* sin fetch */ }
+  }
+  setup.guardarTextos = function (caja, alTerminar) {
+    var areas = [].slice.call(caja.querySelectorAll('textarea[data-pasaje]')), pendientes = 0, errores = [];
+    areas.forEach(function (a) {
+      if (a.value === a.dataset.original) return;
+      pendientes++;
+      fetch(setup.editor + '/editar', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ pasaje: a.dataset.pasaje, texto: a.value }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); }); })
+        .then(function () { var e = ediciones(); e[a.dataset.pasaje] = a.value; localStorage.setItem('denavi.ediciones', JSON.stringify(e)); a.dataset.original = a.value; })
+        .catch(function (err) { errores.push(a.dataset.pasaje + ': ' + err.message); })
+        .then(function () { if (--pendientes === 0) alTerminar(areas.length, errores); });
+    });
+    if (!pendientes) alTerminar(0, []);
+  };
+  function areaEdicion(nombre, texto, filas) {
+    var a = el('textarea', 'edicion'); a.rows = filas || 4; a.value = texto; a.dataset.pasaje = nombre; a.dataset.original = texto;
+    ['click', 'keydown', 'keypress', 'mousedown'].forEach(function (ev) { a.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+    return a;
+  }
 
   setup.textoSituacion = function (s) {
     var p = pasaje(s.id);
@@ -37407,6 +37443,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         d.appendChild(fila);
       });
     }, 'partida');
+    if (setup.editor) item(setup.enEdicion() ? 'Dejar de editar' : 'Editar textos', function () { localStorage.setItem('denavi.edicion', setup.enEdicion() ? '0' : '1'); Engine.show(); }, 'detalle');
     item('Palabras del oficio', function () { dialogo('Palabras del oficio', function (d) { d.appendChild(glosario()); }); }, 'glosario');
     item('Cómo se juega', function () { dialogo('Cómo se juega', function (d) { d.appendChild(instrucciones()); d.querySelector('h3').remove(); }); }, 'reglas');
     item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
@@ -37553,13 +37590,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       dialogo.appendChild(habla);
       der.appendChild(dialogo);
     } else der.appendChild(relato);
-    var ul = el('ul', 'opciones esperando');
-    teclear(relato, function () { ul.classList.remove('esperando'); });
+    var editando = setup.enEdicion(), pRelato = editando && pasaje(s.id);
+    if (pRelato) der.appendChild(areaEdicion(s.id, pRelato.texto, 6));
+    var ul = el('ul', 'opciones' + (editando ? '' : ' esperando'));
+    if (!editando) teclear(relato, function () { ul.classList.remove('esperando'); });
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));
       var centro = wiki('div', '', setup.textoOpcion(s, o).texto);
       var mv = mueve(o); if (mv) centro.appendChild(mv);
+      var pOpcion = editando && pasaje(s.id + '/' + o.id);
+      if (pOpcion) centro.appendChild(areaEdicion(s.id + '/' + o.id, pOpcion.texto, 3));
       li.appendChild(centro);
       li.appendChild(conDado(el('span', 'prob' + (o.prob == null ? ' sin' : o.prob < 35 ? ' muy-baja' : o.prob < 55 ? ' baja' : ''), o.prob == null ? 'seguro' : o.prob + '%'), o.prob != null));
       $(li).ariaClick(function () {
@@ -37577,10 +37618,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     $(pausa).ariaClick(function () { State.variables.escenaJugada = ['escena_39', 'escena_71', 'escena_72', 'escena_73', 'escena_77', 'escena_84', 'escena_79', 'escena_74', 'escena_86', 'escena_78', 'escena_81', 'escena_85', 'escena_83', 'escena_82'][v.ronda % 14]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
+    if (editando) {
+      var fila = el('p', 'botones edicion'), aviso = el('span', 'nota', 'Primera línea de cada opción: lo que eliges; el resto, qué pasa. Las {llaves} se dejan como están.');
+      var b = el('button', 'sc', 'Guardar textos');
+      b.addEventListener('click', function () {
+        b.disabled = true; aviso.textContent = 'Guardando…';
+        setup.guardarTextos(der, function (n, errores) {
+          b.disabled = false;
+          aviso.textContent = errores.length ? 'No se pudo guardar: ' + errores.join(' · ') : (n ? 'Guardado en src/*.twee. Avisa en la sesión para que pase al juego publicado.' : 'Nada que guardar.');
+        });
+      });
+      fila.appendChild(b); fila.appendChild(aviso); der.appendChild(fila);
+    }
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío del trimestre sin responder (menú Desafío).'));
     document.addEventListener('keydown', function teclas(ev) {
       if (!document.body.contains(ul)) { document.removeEventListener('keydown', teclas); return; }
-      if (ev.target.tagName === 'INPUT' || Dialog.isOpen()) return;
+      if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || Dialog.isOpen()) return;
       var n = parseInt(ev.key, 10);
       if (ev.key === '0') $(pausa).trigger('click');
       else if (n >= 1 && n <= s.opciones.length) $(ul.children[n - 1]).trigger('click');
