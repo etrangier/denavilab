@@ -24,7 +24,7 @@
           "exito": {
             "contactos": 1
           },
-          "consecuencia": "Veinte discos, la mitad rayados. En dos hay algo que vas a samplear por años.",
+          "consecuencia": "Veinte discos, la mitad rayados. En dos hay algo que vas a recortar y usar por años.",
           "fracaso": {}
         },
         {
@@ -383,7 +383,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Una hora mezclando antes de notar el cable suelto. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con monitores de verdad. «Yo pongo los monitores, tú el café.»",
+      "texto": "Una hora mezclando antes de notar el cable suelto. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con parlantes de estudio de verdad. «Yo pongo los parlantes, tú el café.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -395,7 +395,7 @@
       "opciones": [
         {
           "id": "ir",
-          "texto": "Vas con las pistas y aprendes mirando",
+          "texto": "Vas con cada parte del tema por separado y aprendes mirando",
           "prob": 70,
           "habilidad": "mezcla",
           "horas": 8,
@@ -406,7 +406,7 @@
           "exitoGrande": {
             "contactos": 1
           },
-          "consecuencia": "El tema suena distinto en sus monitores: aprendes dónde estaban tus graves de más.",
+          "consecuencia": "El tema suena distinto en sus parlantes: aprendes dónde estaban tus graves de más.",
           "fracaso": {}
         },
         {
@@ -470,7 +470,7 @@
       "opciones": [
         {
           "id": "set",
-          "texto": "Preparas un set de una hora",
+          "texto": "Preparas una hora de música",
           "prob": 55,
           "habilidad": "directo",
           "horas": 14,
@@ -517,7 +517,7 @@
         },
         {
           "id": "dj",
-          "texto": "Vas de DJ con tus temas y los de otros",
+          "texto": "Pones música: tus temas y los de otros",
           "prob": 75,
           "habilidad": "difusion",
           "horas": 6,
@@ -666,7 +666,7 @@
         },
         {
           "id": "sesion",
-          "texto": "Le propones una última sesión abierta en la tienda, con tus temas y sus discos",
+          "texto": "Le propones una última tarde de escucha abierta en la tienda, con tus temas y sus discos",
           "prob": 55,
           "habilidad": "directo",
           "horas": 12,
@@ -795,7 +795,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Sábado cerca del cierre, Julio baja la aguja y los dos escuchan con los ojos cerrados. Te propone una sesión de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»",
+      "texto": "Sábado cerca del cierre, Julio baja la aguja y los dos escuchan con los ojos cerrados. Te propone una tarde de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -838,7 +838,7 @@
         },
         {
           "id": "grabar",
-          "texto": "Grabas la sesión y la subes como un programa",
+          "texto": "Grabas la tarde y la subes como un programa",
           "prob": 60,
           "habilidad": "produccion",
           "horas": 8,
@@ -871,7 +871,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "El estudio de David a medio desarmar: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus monitores a precio de amigo.",
+      "texto": "El estudio de David a medio desarmar: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus parlantes de estudio a precio de amigo.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -882,7 +882,7 @@
       "opciones": [
         {
           "id": "grabar",
-          "texto": "Te tomas la semana y grabas tu EP con él",
+          "texto": "Te tomas la semana y grabas tu disco corto con él",
           "prob": 60,
           "habilidad": "produccion",
           "horas": 24,
@@ -903,7 +903,7 @@
         },
         {
           "id": "monitores",
-          "texto": "Le compras los monitores",
+          "texto": "Le compras los parlantes de estudio",
           "prob": 80,
           "habilidad": "mezcla",
           "costoPesos": 250000,
@@ -947,7 +947,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Grabando voz con la almohada contra la pared cuando escribe Carolyn: quiere grabar un EP de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»",
+      "texto": "Grabando voz con la almohada contra la pared cuando escribe Carolyn: quiere grabar un disco corto de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -958,7 +958,7 @@
       "opciones": [
         {
           "id": "ep",
-          "texto": "Graban el EP a medias y lo publican",
+          "texto": "Graban el disco corto a medias y lo publican",
           "prob": 55,
           "habilidad": "produccion",
           "horas": 24,
@@ -1133,7 +1133,7 @@
         },
         {
           "id": "ultima",
-          "texto": "Arman una última fecha juntos",
+          "texto": "Arman un último toque juntos",
           "prob": 65,
           "habilidad": "directo",
           "horas": 10,
@@ -1329,7 +1329,7 @@
         "rol": "agencia de management de Santiago",
         "institucion": true
       },
-      "texto": "Entra el correo de Agencia Latitud Sur, management en Santiago: quieren representarte. Fechas, prensa y contratos a cambio del veinte por ciento.",
+      "texto": "Entra el correo de Agencia Latitud Sur, una oficina de Santiago que representa artistas: quieren representarte. Toques, prensa y contratos a cambio del veinte por ciento.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1355,7 +1355,7 @@
         },
         {
           "id": "prueba",
-          "texto": "Pides un año de prueba, solo fechas",
+          "texto": "Pides un año de prueba, solo toques",
           "prob": 65,
           "habilidad": "difusion",
           "horas": 4,
@@ -1466,7 +1466,7 @@
         "rol": "centro cultural de Punta Arenas",
         "institucion": true
       },
-      "texto": "En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por sesión.",
+      "texto": "En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por clase.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1799,7 +1799,7 @@
         "rol": "trae a una banda conocida del país a la región",
         "institucion": true
       },
-      "texto": "Un escenario grande, la banda principal al costado y el público aún en la barra. Una banda del país viene a la región y buscan telonero local. Tu nombre podría estar.",
+      "texto": "Un escenario grande, la banda principal al costado y el público aún en la barra. Una banda del país viene a la región y buscan a alguien de acá que abra el concierto. Tu nombre podría estar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -1811,7 +1811,7 @@
       "opciones": [
         {
           "id": "postular",
-          "texto": "Postulas con tu mejor set grabado",
+          "texto": "Postulas con tu mejor grabación de un toque",
           "prob": 45,
           "habilidad": "directo",
           "horas": 10,
@@ -1845,7 +1845,7 @@
           "exito": {
             "contactos": 1
           },
-          "consecuencia": "Cargas cajas, miras la prueba de sonido, aprendes cómo se arma una fecha grande.",
+          "consecuencia": "Cargas cajas, miras la prueba de sonido, aprendes cómo se arma un concierto grande.",
           "fracaso": {}
         },
         {
@@ -1911,11 +1911,11 @@
           "cantidades": {
             "oyentes": 10
           },
-          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista se vacía y lo sabes."
+          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista de baile se vacía y lo sabes."
         },
         {
           "id": "recomendar",
-          "texto": "Recomiendas a otro DJ y te quedas con el contacto",
+          "texto": "Recomiendas a otro que ponga música y te quedas con el contacto",
           "prob": 85,
           "habilidad": null,
           "exito": {
@@ -2250,7 +2250,7 @@
       "opciones": [
         {
           "id": "prensar",
-          "texto": "Prensas cien copias y las vendes en tus fechas",
+          "texto": "Prensas cien copias y las vendes en tus toques",
           "prob": 55,
           "habilidad": "difusion",
           "horas": 10,
@@ -2327,7 +2327,7 @@
       "opciones": [
         {
           "id": "postular",
-          "texto": "Postulas con tu mejor set grabado en vivo",
+          "texto": "Postulas con tu mejor grabación en vivo",
           "prob": 40,
           "habilidad": "directo",
           "horas": 16,
@@ -2407,7 +2407,7 @@
         "rol": "busca remixes para su próximo single",
         "institucion": true
       },
-      "texto": "Trasnochando con las pistas de otro en la pantalla: el equipo de un artista de Santiago te pidió un remix de su próximo single. Pagan poco; la escucha es mucha.",
+      "texto": "Trasnochando con las partes de un tema ajeno en la pantalla: el equipo de un artista de Santiago te pidió una versión tuya de su próxima canción. Pagan poco; la escucha es mucha.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2453,7 +2453,7 @@
         },
         {
           "id": "colaborar",
-          "texto": "Propones un tema juntos en vez de un remix",
+          "texto": "Propones un tema juntos en vez de una versión",
           "prob": 40,
           "habilidad": "difusion",
           "horas": 4,
@@ -2486,7 +2486,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Un audífono cada uno en la cocina de Jaime. Cuando termina el tema te lo dice en serio: «Yo te manejo las fechas y los correos. Me pagas cuando entre plata.»",
+      "texto": "Un audífono cada uno en la cocina de Jaime. Cuando termina el tema te lo dice en serio: «Yo te manejo los toques y los correos. Me pagas cuando entre plata.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2513,7 +2513,7 @@
         },
         {
           "id": "prueba",
-          "texto": "Tres meses de prueba, solo las fechas",
+          "texto": "Tres meses de prueba, solo los toques",
           "prob": 65,
           "habilidad": null,
           "horas": 2,
@@ -2649,7 +2649,7 @@
         "rol": "pide una fecha de lanzamiento",
         "institucion": true
       },
-      "texto": "El disco está terminado y falta lanzarlo. Una fecha en vivo en la costanera cuesta plata y semanas; subirlo un jueves sin más, nada.",
+      "texto": "El disco está terminado y falta lanzarlo. Un toque en vivo en la costanera cuesta plata y semanas; subirlo un jueves sin más, nada.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2737,7 +2737,7 @@
         "rol": "sube la tarifa y baja lo que paga",
         "institucion": true
       },
-      "texto": "Tu distribuidora digital cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.",
+      "texto": "La empresa que pone tus temas en Spotify y las demás cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2806,13 +2806,13 @@
         "rol": "propone un intercambio de fechas",
         "institucion": true
       },
-      "texto": "En el ferry, con el viento en contra, lees la propuesta de un colectivo de otra región: tres fechas allá por tres fechas acá. Cada uno pone cama y comida.",
+      "texto": "En el ferry, con el viento en contra, lees la propuesta de un colectivo de otra región: tres toques allá por tres toques acá. Cada uno pone cama y comida.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
         {
           "id": "ir",
-          "texto": "Vas las tres fechas",
+          "texto": "Vas a los tres toques",
           "prob": 55,
           "habilidad": "directo",
           "horas": 24,
@@ -2852,7 +2852,7 @@
         },
         {
           "id": "una",
-          "texto": "Vas a una sola fecha, la más grande",
+          "texto": "Vas a un solo toque, el más grande",
           "prob": 65,
           "habilidad": "directo",
           "horas": 10,
@@ -2890,7 +2890,7 @@
         "rol": "después de un mes de fechas",
         "institucion": true
       },
-      "texto": "Tres de la mañana, rezongando porque la muñeca derecha duele al tocar. Fue un mes de fechas y mezclas. No es grave todavía; ya te pasó antes.",
+      "texto": "Tres de la mañana, rezongando porque la muñeca derecha duele al tocar. Fue un mes de toques y mezclas. No es grave todavía; ya te pasó antes.",
       "etapaMin": 2,
       "etapaMax": 3,
       "repetible": true,
@@ -2934,7 +2934,7 @@
         },
         {
           "id": "seguir",
-          "texto": "Sigues; hay fechas comprometidas",
+          "texto": "Sigues; hay toques comprometidos",
           "prob": 50,
           "habilidad": null,
           "fracaso": {
@@ -2952,7 +2952,7 @@
         "rol": "ofrece un contrato por tres discos",
         "institucion": true
       },
-      "texto": "Un afiche con tu nombre, chueco en un poste. Ese mismo día llega el correo de un sello mediano de Santiago: tres discos, ellos ponen la plata y la prensa y se quedan con una parte de todo.",
+      "texto": "Un afiche con tu nombre, chueco en un poste. Ese mismo día llega el correo de un sello mediano de Santiago (ponen la plata para sacar discos): tres discos, ellos ponen la plata y la prensa y se quedan con una parte de todo.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [

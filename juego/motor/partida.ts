@@ -1,7 +1,7 @@
 // La partida: crear, preparar cada ronda y jugarla. Cada función recibe un estado
 // y devuelve uno nuevo; el anterior no se toca.
 import { derivarValoresIniciales, habilidadesIniciales, oyentesTotales, type Perfil } from '../config/perfil.ts';
-import { APTITUDES_CARRERA, type AptitudId, type CantidadId, type Efectos, type Reglas } from '../config/reglas.ts';
+import { NOMBRE_APTITUD, APTITUDES_CARRERA, type AptitudId, type CantidadId, type Efectos, type Reglas } from '../config/reglas.ts';
 import { edadEnRonda, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { d100, elegirPonderado, semillaDesdeTexto } from './azar.ts';
 import {
@@ -237,12 +237,12 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   const r = m.reglas;
   const mods: Modificador[] = [];
   if (rachaActiva(e.fracasosSeguidos, r)) {
-    mods.push({ causa: `Racha de ${e.fracasosSeguidos} fracasos seguidos`, valor: reglasDeDificultad(r).penalizacionRacha });
+    mods.push({ causa: `${e.fracasosSeguidos} trimestres seguidos que salieron mal`, valor: reglasDeDificultad(r).penalizacionRacha });
   }
   if (o.habilidad) {
     const nivel = nivelDe(e, o.habilidad, r);
     const v = modificadorHabilidad(nivel, r);
-    if (v !== 0) mods.push({ causa: `Tu nivel de ${o.habilidad} (${Math.floor(nivel)})`, valor: v });
+    if (v !== 0) mods.push({ causa: `Lo que sabes de ${NOMBRE_APTITUD[o.habilidad]} (${Math.floor(nivel)} de 10)`, valor: v });
   }
   mods.push(...modificadoresDeFormula(e, o, r));
   mods.push(...modificadoresDeConvocatoria(e, o, r));
@@ -439,7 +439,7 @@ function eventoDeRiesgo(b: Estado, m: Mundo): void {
   const t = (m.d100 ?? d100)(b.azar);
   b.azar = t.estado;
   const mods: Modificador[] = [];
-  if (rojas.length > 0) mods.push({ causa: `Variables críticas en rojo: ${rojas.join(', ')}`, valor: probabilidadRiesgo(b.vars, r) - r.riesgo.base });
+  if (rojas.length > 0) mods.push({ causa: `Al límite (en rojo): ${rojas.join(', ')}`, valor: probabilidadRiesgo(b.vars, r) - r.riesgo.base });
   if (invierno > 0) mods.push({ causa: 'Invierno sin moverte', valor: invierno });
   const hay = t.valor <= prob;
   b.registro.tiradas.push({

@@ -25,11 +25,11 @@
       "id": "escena_02",
       "numero": 2,
       "grupo": "Tocar y practicar",
-      "titulo": "Golpeando pads del D1 con la lengua afuera",
-      "texto": "Golpeas los pads con la lengua afuera: hoy sí está saliendo.",
+      "titulo": "Golpeando los botones del D1 con la lengua afuera",
+      "texto": "Golpeas los botones con la lengua afuera: hoy sí está saliendo.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_02.gif",
       "musica": null,
-      "notas": "Boceto: Golpeando pads del D1 con la lengua afuera. Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena."
+      "notas": "Boceto: Golpeando los botones del D1 con la lengua afuera. Golpeando los botones del D1 con la lengua afuera (notas). Racha de práctica buena."
     },
     {
       "id": "escena_03",
@@ -116,7 +116,7 @@
       "numero": 11,
       "grupo": "Aprender de verdad",
       "titulo": "Frente al MPK con dos signos de pregunta",
-      "texto": "Frente al controlador, sin entender qué acaba de pasar.",
+      "texto": "Frente al teclado chico, sin entender qué acaba de pasar.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_11.gif",
       "musica": null,
       "notas": "Boceto: Frente al MPK con dos signos de pregunta. Frente al MPK con dos signos de pregunta (??). Desafío fallado."
@@ -392,7 +392,7 @@
       "numero": 35,
       "grupo": "Relaciones",
       "titulo": "Alguien se aburre mientras él no suelta el MPK",
-      "texto": "Alguien se aburre mientras tú no sueltas el controlador.",
+      "texto": "Alguien se aburre mientras tú no sueltas el teclado chico.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_35.gif",
       "musica": null,
       "notas": "Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).",
@@ -538,11 +538,11 @@
       "id": "escena_47",
       "numero": 47,
       "grupo": "Sampledelia",
-      "titulo": "Chopeando en el EP-133 con el vinilo al lado y audífonos",
+      "titulo": "Cortando sonidos en el EP-133 con el vinilo al lado y audífonos",
       "texto": "Cortas el vinilo en pedazos dentro del sampler, con el disco al lado.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_47.gif",
       "musica": null,
-      "notas": "Boceto: Chopeando en el EP-133 con el vinilo al lado y audífonos. Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos)."
+      "notas": "Boceto: Cortando sonidos en el EP-133 con el vinilo al lado y audífonos. Cortando sonidos en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos)."
     },
     {
       "id": "escena_48",
@@ -577,11 +577,11 @@
       "id": "escena_50",
       "numero": 50,
       "grupo": "Sampledelia",
-      "titulo": "Correo \"te escribieron por el sample\" en el notebook",
-      "texto": "Un correo en el notebook: te escribieron por el sample.",
+      "titulo": "Correo \"te escribieron por el pedazo de disco\" en el notebook",
+      "texto": "Un correo en el notebook: te escribieron por el pedazo de disco.",
       "imagen": "arte/bocetos/vinetas/tanda2/escena_50.gif",
       "musica": null,
-      "notas": "Boceto: Correo \"te escribieron por el sample\" en el notebook. Correo \"te escribieron por el sample\" en el notebook (gota, nube)."
+      "notas": "Boceto: Correo \"te escribieron por el pedazo de disco\" en el notebook. Correo \"te escribieron por el pedazo de disco\" en el notebook (gota, nube)."
     },
     {
       "id": "escena_51",
@@ -657,8 +657,8 @@
       "id": "escena_58",
       "numero": 58,
       "grupo": "Tocar en vivo: público y lugares",
-      "titulo": "Telonero en un escenario grande",
-      "texto": "Telonero: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.",
+      "titulo": "Abriendo para una banda grande",
+      "texto": "Abres el concierto: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_58.gif",
       "musica": null,
       "notas": ""
@@ -728,7 +728,7 @@
       "numero": 65,
       "grupo": "Tocar en vivo: público y lugares",
       "titulo": "Taller del sampler para un grupo chico",
-      "texto": "Enseñando el sampler y el controlador a tres personas alrededor de la mesa.",
+      "texto": "Enseñando el sampler y el teclado chico a tres personas alrededor de la mesa.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_65.gif",
       "musica": null,
       "notas": ""
@@ -917,7 +917,7 @@
       "id": "escena_82",
       "numero": 82,
       "grupo": "Tocar en vivo: público y lugares",
-      "titulo": "Armando el set en el suelo de la pieza",
+      "titulo": "Armando lo que vas a tocar en el suelo de la pieza",
       "texto": "De noche, sentado en la alfombra: el EP-133, el notebook y el D1 en el suelo, los cables, la mochila abierta y la lámpara prendida.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_82.gif",
       "musica": null,
@@ -978,7 +978,7 @@
       "numero": 88,
       "grupo": "Tocar en vivo: público y lugares",
       "titulo": "El SX de segunda mano en la alfombra",
-      "texto": "Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.",
+      "texto": "Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los sonidos del dueño anterior.",
       "imagen": "arte/bocetos/vinetas/tanda3/escena_88.gif",
       "musica": null,
       "notas": ""

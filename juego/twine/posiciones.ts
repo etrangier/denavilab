@@ -12,7 +12,7 @@ const ORIGEN = 25;
 const ANCHO_CATALOGO = 6 * PASO;   // situación + 4 opciones + una columna de aire
 const POR_FILA = 6;                // escenas y lugares por fila
 export const CATALOGOS = ['provisional', 'escalera', 'etapas', 'momentos', 'restoranes', 'plantilla'];
-const PANTALLAS = ['Portada', 'Inicio', 'Prólogo', 'Ronda', 'Resultado', 'Semana', 'Fin', 'Créditos', 'Situaciones', 'Por tipo', 'Por etapa', 'Plantillas', 'Fragmentos', 'Escenas', 'Lugares', 'Retratos'];
+const PANTALLAS = ['Portada', 'Inicio', 'Prólogo', 'Ronda', 'Resultado', 'Semana', 'Fin', 'Créditos', 'Situaciones', 'Por tipo', 'Por etapa', 'Plantillas', 'Fragmentos', 'Palabras del oficio', 'Escenas', 'Lugares', 'Retratos'];
 
 const pos = (col: number, fila: number) => `${ORIGEN + col * PASO},${ORIGEN + fila * PASO}`;
 
@@ -21,6 +21,8 @@ export function posiciones(pasajes: Pasaje[]): Map<string, string> {
   const m = new Map<string, string>();
   const nombres = new Set(pasajes.map((p) => p.nombre));
   PANTALLAS.filter((n) => nombres.has(n)).forEach((n, i) => m.set(n, pos(i, 0)));
+  // El glosario de estilos cuelga bajo «Palabras del oficio».
+  if (nombres.has('Estilos de música') && m.has('Palabras del oficio')) m.set('Estilos de música', pos(PANTALLAS.indexOf('Palabras del oficio'), 1));
   const esPlantilla = (p: Pasaje) => p.etiquetas.includes('plantilla');
   // Situaciones por catálogo, con sus opciones a la derecha.
   CATALOGOS.forEach((cat, c) => {

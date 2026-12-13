@@ -43,7 +43,7 @@ export function identidad(d: Direccion, r: Reglas): Identidad {
   return 'busqueda';
 }
 
-export const NOMBRE_IDENTIDAD: Record<Identidad, string> = { clara: 'dirección clara', versatil: 'versátil', busqueda: 'en búsqueda' };
+export const NOMBRE_IDENTIDAD: Record<Identidad, string> = { clara: 'sabes lo que haces', versatil: 'haces de todo', busqueda: 'todavía buscas' };
 
 /** Sube la afinidad de un estilo (si no lo tenías, entra en exploración). Marca cuándo pasa a ser tuyo. */
 export function tocarEstilo(b: Estado, nombre: string, sube: number, r: Reglas): void {
@@ -70,13 +70,13 @@ export function modificadoresDeEstilo(e: Pick<Estado, 'direccion'>, o: { estilo?
   if (o.estilo) {
     const af = buscarEstilo(e.direccion, o.estilo)?.afinidad ?? 0;
     const v = Math.round((Math.floor(af) - c.nivelMedio) * c.porNivel);
-    if (v !== 0) mods.push({ causa: `Tu afinidad con ${o.estilo} (${Math.floor(af)})`, valor: v });
+    if (v !== 0) mods.push({ causa: `${o.estilo}: cuánto es tuyo (${Math.floor(af)} de 10)`, valor: v });
     const p = principal(e.direccion);
     if (id === 'clara' && p && clave(p.nombre) === clave(o.estilo)) {
-      mods.push({ causa: `Dirección clara: la escena sabe que haces ${p.nombre}`, valor: c.bonoIdentidad });
+      mods.push({ causa: `Se sabe lo que haces: ${p.nombre}`, valor: c.bonoIdentidad });
     }
   }
-  if (o.versatil && id === 'versatil') mods.push({ causa: 'Versátil: tienes oficio en varios estilos', valor: c.bonoIdentidad });
+  if (o.versatil && id === 'versatil') mods.push({ causa: 'Haces de todo: sabes de varios estilos', valor: c.bonoIdentidad });
   return mods;
 }
 

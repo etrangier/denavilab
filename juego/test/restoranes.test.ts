@@ -30,7 +30,7 @@ function conDominio(d: number) {
 describe('la preparación cuenta en vivo (§3)', () => {
   it('dominio 3 o más del equipo con en_vivo: +5, y nombra el equipo', () => {
     const mods = modificadoresDePreparacion(conDominio(4), enVivo, m.reglas);
-    expect(mods).toEqual([{ causa: expect.stringMatching(/^Dominas tu .+ \(4\)$/), valor: c.bonoDominio }]);
+    expect(mods).toEqual([{ causa: expect.stringMatching(/^Conoces bien tu .+ \(4 de 10\)$/), valor: c.bonoDominio }]);
     expect(modificadoresDePreparacion(conDominio(2.9), enVivo, m.reglas)).toEqual([]);
   });
 
@@ -78,7 +78,7 @@ describe('la preparación cuenta en vivo (§3)', () => {
     const e = conDominio(8);
     expect(modificadoresDePreparacion(e, { ...enVivo, pide: 'secuenciar' }, m.reglas)).toEqual([]);
     expect(modificadoresDePreparacion(e, { ...enVivo, pide: undefined }, m.reglas)).toEqual([]);
-    expect(modificadoresDe(e, enVivo, 0, m).some((x) => /^Dominas tu /.test(x.causa))).toBe(true);
+    expect(modificadoresDe(e, enVivo, 0, m).some((x) => /^Conoces bien tu /.test(x.causa))).toBe(true);
   });
 
   it('el sonido del local resta −10 mientras nada tuyo amplifique; con el parlante portátil, no', () => {

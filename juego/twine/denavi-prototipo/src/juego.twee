@@ -258,6 +258,10 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
 .inicio .instrucciones { margin-bottom: 1.6em; }
 .fin h2 { color: var(--ambar); }
 
+.vars .explica, .musica .explica { font-size: 0.78em; opacity: 0.75; margin: -0.15em 0 0.45em 0; line-height: 1.3; }
+.glosario dt { font-weight: bold; margin-top: 0.5em; }
+.glosario dd { margin: 0 0 0.2em 0; }
+
 :: Puente [script]
 /* El puente entre SugarCube y el motor. El motor (twine/build/denavi.js, armado por twine/construir.ts) va pegado
    delante de este script y deja window.Denavi. Aquí no hay reglas: solo lectura de pasajes, dibujo y audio.
@@ -521,21 +525,33 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     per.appendChild(wiki('span', '', "Trimestre ''" + v.ronda + "'' · " + v.periodo + ' · ' + v.edad + ' años'));
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
     var det = el('details'); var sum = el('summary');
-    sum.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "'' · " + logrados + ' de ' + v.etapa.hitos.length + ' hitos'));
+    sum.appendChild(wiki('span', '', "Etapa: ''" + v.etapa.nombre + "'' · " + logrados + ' de ' + v.etapa.hitos.length + ' pasos'));
     det.appendChild(sum);
     var ul = el('ul', 'hitos');
     v.etapa.hitos.forEach(function (h) { ul.appendChild(el('li', '', (h.logrado ? '✓ ' : '') + h.nombre)); });
     det.appendChild(ul);
     per.appendChild(det);
-    if (v.etapa.oficio && v.etapa.oficio.falta > 0) per.appendChild(el('span', '', 'Para llegar a ' + v.etapa.oficio.siguiente + ' te falta oficio: ' + v.etapa.oficio.mejor.aptitud + ' ' + v.etapa.oficio.mejor.nivel + ' de ' + v.etapa.oficio.pide));
+    if (v.etapa.oficio && v.etapa.oficio.falta > 0) per.appendChild(el('span', '', 'Para llegar a ' + v.etapa.oficio.siguiente + ' te falta práctica en ' + D.nombreAptitud(v.etapa.oficio.mejor.aptitud) + ': vas en ' + v.etapa.oficio.mejor.nivel + ' de ' + v.etapa.oficio.pide));
     hud.appendChild(per);
     var vars = el('div', 'vars');
+    // Qué es cada cosa, en una frase, donde se mira (REVISION_LENGUAJE.md, capa 1).
+    var EXPLICA = {
+      caja: 'La plata que tienes para vivir y para la música. En cero, se acaba.',
+      trabajo: 'Qué tan firme está tu pega. En cero, se acaba.',
+      salud: 'Cuerpo y cabeza. En cero, se acaba.',
+      motivacion: 'Las ganas de seguir. En cero, se acaba.',
+      vinculos: 'Tu gente cercana: cuánto los cuidas y cuánto te cuidan.',
+      reputacion: 'Cuánta gente del ambiente sabe quién eres. Sube con los pasos de la carrera.',
+      credibilidad: 'Cuánto confían en que cumples. Baja cuando algo sale muy mal.',
+      contactos: 'Gente del ambiente que te conoce y te puede llamar.',
+    };
     v.vida.concat(v.carrera).forEach(function (x) {
       var fila = el('div', 'var');
       fila.appendChild(conIcono(el('span', 'nombre', x.nombre), x.id));
       fila.appendChild(barra(x));
       fila.appendChild(el('span', 'valor', String(x.valor) + (x.impulso ? '+' : '')));
       vars.appendChild(fila);
+      if (EXPLICA[x.id]) vars.appendChild(el('div', 'explica', EXPLICA[x.id]));
     });
     hud.appendChild(vars);
     // Tu dirección musical (pedido del dueño, 2026-12-07: que se vea hacia dónde va tu música a medida que el juego avanza).
@@ -546,14 +562,15 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
       var lista = el('div', 'vars');
       dm.estilos.forEach(function (x) {
         var fila = el('div', 'var' + (x.tuyo ? '' : ' explorando'));
-        fila.title = x.tuyo ? 'Un estilo tuyo' : 'Lo estás probando: con afinidad 5 pasa a ser tuyo';
+        fila.title = x.tuyo ? 'Un estilo tuyo' : 'Lo estás probando: cuando te guste y lo hagas seguido (5 de 10) pasa a ser tuyo';
         fila.appendChild(el('span', 'nombre', x.nombre + (x.tuyo ? '' : ' (probando)') + (x.dormido ? ', dormido' : '')));
         var b = el('span', 'barra'); var f = el('i'); f.style.width = Math.round(10 * x.afinidad) + '%'; b.appendChild(f); fila.appendChild(b);
         fila.appendChild(el('span', 'valor', String(x.afinidad)));
         lista.appendChild(fila);
+        if (setup.estilo(x.nombre)) lista.appendChild(el('div', 'explica', setup.estilo(x.nombre)));
       });
       mus.appendChild(lista);
-      mus.appendChild(el('div', 'nota', 'Produces ' + (dm.produces || 'en tu estilo principal') + ' · escuchas con atención ' + (dm.escuchas || 'lo que caiga') + '. Lo cambias en «Mi semana»; lo que eliges en cada trimestre también mueve tus estilos.'));
+      mus.appendChild(el('div', 'nota', 'El número dice cuánto es tuyo cada estilo, de 0 a 10. Produces ' + (dm.produces || 'en tu estilo principal') + ' · escuchas con atención ' + (dm.escuchas || 'lo que caiga') + '. Lo cambias en «Mi semana»; lo que eliges en cada trimestre también mueve tus estilos.'))
       if (dm.anio.length) mus.appendChild(el('div', 'nota', dm.anio[dm.anio.length - 1]));
       hud.appendChild(mus);
     }
@@ -563,7 +580,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     c.appendChild(wiki('span', '', "''" + v.cantidades.oyentes + "'' oyentes · ''" + v.cantidades.publicadas + "'' canciones publicadas · ''" + v.cantidades.terminadas + "'' terminadas"));
     if (v.riesgo > 0) c.appendChild(conDado(el('span', '', 'Riesgo de que algo se rompa: ' + v.riesgo + '%')));
     var sinUsar = v.sampledelia.caja.filter(function (d) { return !d.usado; });
-    if (v.sampledelia.caja.length || v.sampledelia.capturas) c.appendChild(wiki('span', '', "Caja: ''" + sinUsar.length + "'' " + (sinUsar.length === 1 ? 'disco' : 'discos') + ' sin usar · ' + v.sampledelia.capturas + ' capturas'));
+    if (v.sampledelia.caja.length || v.sampledelia.capturas) c.appendChild(wiki('span', '', "Discos para recortar: ''" + sinUsar.length + "'' sin usar · " + v.sampledelia.capturas + (v.sampledelia.capturas === 1 ? ' grabación de afuera' : ' grabaciones de afuera')));
     var reclamos = v.sampledelia.reclamos.filter(function (x) { return x.llego; });
     if (reclamos.length) c.appendChild(el('span', 'falta', 'Reclamo pendiente por «' + reclamos.map(function (x) { return x.cancion; }).join('», «') + '»'));
     if (v.gustos.maquetas) c.appendChild(el('span', '', 'DenaviLab: ' + v.gustos.maquetas + (v.gustos.maquetas === 1 ? ' maqueta' : ' maquetas') + ' (' + v.gustos.generos.slice(0, 3).map(function (g) { return g[0] + ' ' + g[1]; }).join(', ') + ')'));
@@ -664,7 +681,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     if (o.exito) f.appendChild(el('span', '', 'si sale: ' + o.exito));
     if (o.fracaso) f.appendChild(el('span', '', 'si no: ' + o.fracaso));
     if (o.diferido) f.appendChild(el('span', '', 'se sabe en ' + o.diferido));
-    if (o.habilidad) f.appendChild(el('span', '', 'oficio: ' + o.habilidad));
+    if (o.habilidad) f.appendChild(el('span', '', 'oficio: ' + D.nombreAptitud(o.habilidad)));
     return f;
   }
   function jugadaActual(v, opcion, inversion) {
@@ -687,7 +704,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     c.appendChild(conIcono(wiki('span', 'puntaje', "Puntaje ''" + puntaje(v) + "''"), 'puntaje'));
     var prog = el('span', 'progreso');
     var logrados = v.etapa.hitos.filter(function (h) { return h.logrado; }).length;
-    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' hitos · año ' + Math.ceil(v.ronda / 4) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
+    var linea = el('span', 'etapa'); linea.appendChild(document.createTextNode(v.etapa.nombre + ' · ' + logrados + '/' + v.etapa.hitos.length + ' pasos · año ' + Math.ceil(v.ronda / 4) + (v.ronda <= RONDAS ? ' de 10' : ''))); prog.appendChild(conIcono(linea, 'progreso'));
     c.appendChild(prog);
     // Dos barras (pedido del dueño, 2026-12-06): el progreso (trimestres vividos de 40) y la vida (el promedio de lo que
     // termina la partida si llega a cero: caja, trabajo, salud y motivación; en rojo si alguna está por caer).
@@ -778,6 +795,7 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
         d.appendChild(fila);
       });
     }, 'partida');
+    item('Palabras del oficio', function () { dialogo('Palabras del oficio', function (d) { d.appendChild(glosario()); }); }, 'glosario');
     item('Cómo se juega', function () { dialogo('Cómo se juega', function (d) { d.appendChild(instrucciones()); d.querySelector('h3').remove(); }); }, 'reglas');
     item('Créditos', function () { Engine.play('Créditos'); }, 'creditos');
     out.appendChild(m);
@@ -1200,6 +1218,25 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
   /* Pantalla de inicio: quién eres (arquetipo), la semilla y si usas DenaviLab. */
   // Instrucciones generales, muy breves (pedido del dueño, 2026-12-06): se leen en el inicio y quedan fijas en el menú
   // («Cómo se juega»). Sin jerga: lo que hace falta para la primera decisión.
+  /* Glosario (REVISION_LENGUAJE.md, capa 3): el pasaje «Palabras del oficio» trae una palabra por línea, «palabra: qué es»;
+     se edita en Twine. setup.estilo da la línea de un estilo musical para «Tu música». */
+  function lineasDe(nombre) {
+    var p = Story.has(nombre) ? Story.get(nombre).text : '';
+    return p.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && !/^\/\*/.test(l) && l.indexOf(':') > 0; })
+      .map(function (l) { var i = l.indexOf(':'); return { palabra: l.slice(0, i).trim(), texto: l.slice(i + 1).trim() }; });
+  }
+  function glosario() {
+    var caja = el('div', 'glosario');
+    caja.appendChild(el('p', 'nota', 'Las palabras del oficio que usa el juego, en una línea cada una. Los estilos están en «Estado», bajo «Tu música».'));
+    var dl = el('dl');
+    lineasDe('Palabras del oficio').forEach(function (x) { dl.appendChild(el('dt', '', x.palabra)); dl.appendChild(el('dd', '', x.texto)); });
+    caja.appendChild(dl);
+    return caja;
+  }
+  setup.estilo = function (nombre) {
+    var l = lineasDe('Estilos de música').filter(function (x) { return x.palabra.toLowerCase() === String(nombre).toLowerCase(); });
+    return l.length ? l[0].texto : '';
+  };
   function instrucciones() {
     var caja = el('div', 'instrucciones');
     caja.appendChild(el('h3', '', 'Cómo se juega'));
@@ -1207,7 +1244,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     [
       'Cada trimestre pasa algo: lees la escena y eliges una opción, o la dejas pasar.',
       'Cada opción dice su probabilidad y qué sube o baja. Donde veas el dadito interviene el azar: un dado de cien decide, y si sacas ese número o menos, sale bien.',
-      'Cuidas ocho cosas: caja, trabajo, salud, motivación, vínculos, reputación, credibilidad y contactos. Si la caja, la salud, la motivación o el trabajo llegan a cero, se acaba.',
+      'Cuidas ocho cosas. Cuatro son tu vida: la caja (tu plata), el trabajo, la salud y la motivación; si una llega a cero, se acaba. Cuatro son tu carrera: los vínculos (tu gente cercana), la reputación (cuánta gente sabe quién eres), la credibilidad (cuánto confían en que cumples) y los contactos (gente del ambiente que te conoce).',
+      'Las palabras del oficio que no conozcas (sampler, maqueta, mezcla, sello…) están explicadas en el menú, en «Palabras del oficio».',
       'En «Mi semana» repartes tus horas libres entre practicar, crear y descansar; en «Estado» ves tus números.',
       'Son diez años: cuarenta trimestres para llegar a vivir de la música.'
     ].forEach(function (t) { ul.appendChild(el('li', '', t)); });
@@ -1289,6 +1327,58 @@ Diez años, trimestre a trimestre, para intentar vivir de lo tuyo (aquí, la mú
 </div></div>
 
 <span class="nota">Para leer y editar los textos en Twine: /* [[Situaciones]] · [[Escenas]] · [[Lugares]] */ los pasajes ''Situaciones'', ''Escenas'' y ''Lugares'' (abiertos solo en el editor). Guardar, cargar y reiniciar: menú «Partida» durante la partida. [[Créditos y licencias|Créditos]]</span>
+
+:: Palabras del oficio [datos]
+/* Una palabra por línea, «palabra: qué es». El juego las muestra en el menú «Palabras del oficio». Se edita aquí. */
+sampler: una cajita con botones que guarda sonidos (un pedazo de disco, una tetera, tu voz) y los toca como un instrumento. El del juego es el EP-133 K.O. II.
+maqueta: una versión casera de una canción, sin terminar. Sirve para mostrarla y para saber si vale la pena seguir.
+mezcla / mezclar: emparejar los volúmenes y el lugar de cada sonido para que el tema suene entero y no como partes sueltas.
+recortar sonidos (samplear): sacar un pedazo de un disco, una cinta o una grabación tuya y usarlo en un tema nuevo. Si el pedazo es de un disco comercial, su dueño puede reclamar.
+armar ritmos (secuenciar): decirle a la máquina qué sonido suena en cada tiempo, para que lo repita sola.
+tocar sobre lo grabado: tocar o cantar en vivo encima de una base que ya dejaste hecha.
+disco corto: cuatro a seis canciones (en el oficio le dicen EP). Un disco largo tiene diez o más.
+sello: gente que edita discos de otros: pone la plata, la prensa y la distribución, y se queda con una parte.
+distribuidora: la empresa que pone tus temas en Spotify y las demás plataformas, por una cuota.
+lista de reproducción: una lista de temas que alguien arma y mucha gente escucha (playlist). Entrar a una buena trae oyentes.
+toque: una presentación en vivo, con fecha y lugar. En el oficio le dicen «fecha».
+abrir un concierto: tocar antes de la banda principal, cuando el público todavía está llegando.
+tocar fijo: tener un toque asegurado cada mes en el mismo lugar.
+poner música: elegir y encadenar temas de otros para una fiesta (lo que hace un DJ).
+parlantes de estudio: parlantes que no embellecen nada, para escuchar la mezcla tal como es (monitores).
+el fondo: música que suena mientras la gente conversa o come, sin que nadie la mire.
+grabación de afuera: un sonido que grabaste en la calle, en el bote o en la cocina, para usarlo en un tema.
+fondo de la música: un concurso del Estado que paga proyectos musicales. Se postula con un proyecto escrito y, a veces, con una carta de alguien que te apoya.
+regalías: la plata que te llega cada vez que tu tema se escucha, se vende o se usa.
+lo-fi: música tranquila con ruido de disco viejo y sonido sin pulir, a propósito.
+ambient: música sin ritmo marcado, de texturas largas, para quedarse.
+house: música para bailar de ritmo parejo y constante; «deep house» es la versión más suave y profunda.
+techno: música para bailar, más dura y repetitiva que el house.
+synth pop: canciones pop hechas con sintetizadores y cajas de ritmos, como en los años ochenta.
+trip hop: ritmos lentos y pesados con voces y sonidos de cine o de jazz.
+hip hop: ritmo y voz hablada sobre pedazos de otros discos.
+french touch: música de baile francesa con filtros y pedazos de discos de los setenta.
+
+:: Estilos de música [datos]
+/* Una línea por estilo, «estilo: qué es», para «Tu música». Los nombres deben coincidir con los del juego. Se edita aquí. */
+Electrónica: hecha con máquinas y computador, en todas sus formas.
+Synth pop: canciones pop con sintetizadores y cajas de ritmos, como en los ochenta.
+Indie: canciones hechas fuera de los grandes sellos, con guitarras o con lo que haya.
+Ambient: sin ritmo marcado, texturas largas, para quedarse.
+House: para bailar, ritmo parejo y constante.
+Deep house: house más suave y profundo, para moverse despacio.
+Techno: para bailar, más dura y repetitiva que el house.
+French touch: baile francés con filtros y pedazos de discos de los setenta.
+Hip hop: ritmo y voz hablada sobre pedazos de otros discos.
+Trap: hip hop más lento y pesado, con graves largos.
+Pop: canciones para que las cante todo el mundo.
+Rock: guitarra, bajo y batería tocados en vivo.
+Folk: canciones acústicas, de guitarra y voz.
+Cumbia: la música de fiesta de acá, con güiro y bajo que camina.
+Música chilena de raíz: la de las guitarras y los cantos del campo y del norte.
+Jazz: armonías ricas, improvisación, instrumentos en conversación.
+Instrumental: sin voz: la música sola cuenta.
+Lo-fi: tranquila, con ruido de disco viejo y sonido sin pulir, a propósito.
+Bandas sonoras: música para acompañar imágenes, de película o de videojuego.
 
 :: Créditos
 !!Créditos y licencias

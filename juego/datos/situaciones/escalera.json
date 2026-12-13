@@ -32,7 +32,7 @@
         },
         {
           "id": "sesion",
-          "texto": "Le pagas una sesión de escucha en su estudio",
+          "texto": "Le pagas una tarde en su estudio para que escuche tus temas",
           "prob": 75,
           "costoPesos": 40000,
           "horas": 6,
@@ -229,7 +229,7 @@
       "opciones": [
         {
           "id": "set_ep",
-          "texto": "Tocas un set con {secuenciar}",
+          "texto": "Tocas media hora de lo tuyo con {secuenciar}",
           "prob": 60,
           "habilidad": "directo",
           "costoPesos": 30000,
@@ -389,14 +389,14 @@
         "institucion": true,
         "rol": "ciclo mensual de música electrónica en Punta Arenas"
       },
-      "texto": "El club lleno, el último tema, los aplausos. Al bajar te esperan los del colectivo Pulso Austral: buscan residentes para su ciclo mensual de electrónica. Una fecha al mes, pago fijo.",
+      "texto": "El club lleno, el último tema, los aplausos. Al bajar te esperan los del colectivo Pulso Austral: buscan a alguien que toque fijo en su ciclo mensual de electrónica. Un toque al mes, pago fijo.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
       "opciones": [
         {
           "id": "residente",
-          "texto": "Postulas como residente",
+          "texto": "Postulas para tocar fijo cada mes",
           "prob": 50,
           "habilidad": "directo",
           "estilo": "Electrónica",
@@ -422,7 +422,7 @@
         },
         {
           "id": "una_fecha",
-          "texto": "Les ofreces una fecha, para ver cómo funciona",
+          "texto": "Les ofreces un solo toque, para ver cómo funciona",
           "prob": 60,
           "habilidad": "directo",
           "costoPesos": 30000,
@@ -444,7 +444,7 @@
         },
         {
           "id": "ambient",
-          "texto": "Les propones abrir cada fecha con un set ambient tuyo",
+          "texto": "Les propones abrir cada noche con media hora tuya de ambient, suave",
           "prob": 35,
           "habilidad": "directo",
           "estilo": "Ambient",
@@ -514,7 +514,7 @@
         },
         {
           "id": "after",
-          "texto": "Ofreces un DJ set en el after",
+          "texto": "Ofreces poner música en la fiesta de después",
           "prob": 55,
           "habilidad": "directo",
           "horas": 8,
@@ -559,7 +559,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "En el ferry, con el grabador al viento, vibra el teléfono: Schair consiguió una fecha en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil.",
+      "texto": "En el ferry, con el grabador al viento, vibra el teléfono: Schair consiguió un toque en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil.",
       "etapaMin": 2,
       "repetible": true,
       "opciones": [
@@ -592,7 +592,7 @@
         },
         {
           "id": "pistas",
-          "texto": "Toca él con tus pistas, y tú lo ves por video",
+          "texto": "Toca él sobre lo que grabaste, y tú lo ves por video",
           "prob": 65,
           "habilidad": "sonido",
           "horas": 6,
@@ -642,7 +642,7 @@
         "institucion": true,
         "rol": "micro sello independiente de Santiago"
       },
-      "texto": "Noche en la pieza, el correo abierto. Faro Negro, un micro sello de Santiago, escuchó tus temas en una playlist y quiere editar un EP de cinco canciones. Responden en un par de meses.",
+      "texto": "Noche en la pieza, el correo abierto. Faro Negro, un sello chico de Santiago (gente que edita discos de otros), escuchó tus temas en una lista de reproducción y quiere sacar un disco corto de cinco canciones. Responden en un par de meses.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -653,7 +653,7 @@
       "opciones": [
         {
           "id": "firmar",
-          "texto": "Les mandas el EP tal como está",
+          "texto": "Les mandas las cinco canciones tal como están",
           "prob": 45,
           "habilidad": "sonido",
           "diferido": {
@@ -695,7 +695,7 @@
         },
         {
           "id": "autoeditar",
-          "texto": "Les agradeces y lo autoeditas con mejor mezcla",
+          "texto": "Les agradeces y lo sacas por tu cuenta, mejor mezclado",
           "prob": 60,
           "costoPesos": 200000,
           "horas": 20,
@@ -728,7 +728,7 @@
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
-      "texto": "El dedo en «actualizar» sin razón. Jonathan abrió el envío de temas para renovar «Sur Sintético», su playlist de electrónica del sur. Tú todavía no mandas nada.",
+      "texto": "El dedo en «actualizar» sin razón. Jonathan abrió el envío de temas para renovar «Sur Sintético», su lista de reproducción de electrónica del sur. Tú todavía no mandas nada.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.6,
@@ -880,14 +880,14 @@
         "nombre": "Thomas",
         "rol": "productor de giras en el sur de Chile"
       },
-      "texto": "Cargando el setup en bolsas bajo la lluvia cuando llama Thomas: arma una gira corta de cinco fechas entre Puerto Montt y Coyhaique. Pagan por fecha; los traslados son largos.",
+      "texto": "Cargando el setup en bolsas bajo la lluvia cuando llama Thomas: arma una gira corta de cinco toques entre Puerto Montt y Coyhaique. Pagan por toque; los traslados son largos.",
       "etapaMin": 3,
       "edadMax": 62,
       "repetible": true,
       "opciones": [
         {
           "id": "completa",
-          "texto": "Haces las cinco fechas",
+          "texto": "Haces los cinco toques",
           "prob": 50,
           "habilidad": "directo",
           "costoPesos": 350000,
@@ -914,7 +914,7 @@
         },
         {
           "id": "dos",
-          "texto": "Solo dos fechas, el fin de semana",
+          "texto": "Solo dos toques, el fin de semana",
           "prob": 65,
           "habilidad": "directo",
           "costoPesos": 150000,
@@ -1001,7 +1001,7 @@
         },
         {
           "id": "regalias",
-          "texto": "Pides menos al mes, pero con porcentaje de regalías",
+          "texto": "Pides menos al mes, pero con un porcentaje de lo que recaude",
           "prob": 35,
           "habilidad": "produccion",
           "versatil": true,
@@ -1037,7 +1037,7 @@
         "institucion": true,
         "rol": "agencia de sincronización para publicidad"
       },
-      "texto": "Un correo que no esperabas: una agencia de sincronización quiere uno de tus temas para un comercial de turismo. Piden exclusividad por un año.",
+      "texto": "Un correo que no esperabas: una agencia que vende música para comerciales quiere uno de tus temas para uno de turismo. Piden exclusividad por un año.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1114,7 +1114,7 @@
       "opciones": [
         {
           "id": "parar",
-          "texto": "Te tomas un trimestre sin fechas nuevas",
+          "texto": "Te tomas un trimestre sin toques nuevos",
           "prob": 80,
           "habilidad": null,
           "exito": {

@@ -137,12 +137,12 @@ De noche, con los audífonos puestos, le sacas sonidos al sampler hasta que la p
 /* [[Escenas]] */
 
 :: escena_02 [escena tipo-practicar]
-título: Golpeando pads del D1 con la lengua afuera
+título: Golpeando los botones del D1 con la lengua afuera
 imagen: arte/bocetos/vinetas/tanda2/escena_02.gif
 musica: 
-notas: Boceto: Golpeando pads del D1 con la lengua afuera. Golpeando pads del D1 con la lengua afuera (notas). Racha de práctica buena.
+notas: Boceto: Golpeando los botones del D1 con la lengua afuera. Golpeando los botones del D1 con la lengua afuera (notas). Racha de práctica buena.
 
-Golpeas los pads con la lengua afuera: hoy sí está saliendo.
+Golpeas los botones con la lengua afuera: hoy sí está saliendo.
 
 /* [[Escenas]] */
 
@@ -232,7 +232,7 @@ imagen: arte/bocetos/vinetas/tanda2/escena_11.gif
 musica: 
 notas: Boceto: Frente al MPK con dos signos de pregunta. Frente al MPK con dos signos de pregunta (??). Desafío fallado.
 
-Frente al controlador, sin entender qué acaba de pasar.
+Frente al teclado chico, sin entender qué acaba de pasar.
 
 /* [[Escenas]] */
 
@@ -477,7 +477,7 @@ musica:
 variantes: pelirroja=arte/bocetos/vinetas/tanda2/escena_35--pelirroja.gif; morena=arte/bocetos/vinetas/tanda2/escena_35--morena.gif; rizada=arte/bocetos/vinetas/tanda2/escena_35--rizada.gif; rubia=arte/bocetos/vinetas/tanda2/escena_35--rubia.gif; molly=arte/bocetos/vinetas/tanda2/escena_35--molly.gif; alejandra=arte/bocetos/vinetas/tanda2/escena_35--alejandra.gif; schair=arte/bocetos/vinetas/tanda2/escena_35--schair.gif
 notas: Boceto: Alguien se aburre mientras él no suelta el MPK. Alguien se aburre mientras él no suelta el MPK (nube sobre el otro).
 
-Alguien se aburre mientras tú no sueltas el controlador.
+Alguien se aburre mientras tú no sueltas el teclado chico.
 
 /* [[Escenas]] */
 
@@ -594,10 +594,10 @@ En la costanera con audífonos, grabando el viento.
 /* [[Escenas]] */
 
 :: escena_47 [escena tipo-sampledelia]
-título: Chopeando en el EP-133 con el vinilo al lado y audífonos
+título: Cortando sonidos en el EP-133 con el vinilo al lado y audífonos
 imagen: arte/bocetos/vinetas/tanda2/escena_47.gif
 musica: 
-notas: Boceto: Chopeando en el EP-133 con el vinilo al lado y audífonos. Chopeando en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos).
+notas: Boceto: Cortando sonidos en el EP-133 con el vinilo al lado y audífonos. Cortando sonidos en el EP-133 con el vinilo al lado y audífonos (notas cortadas en trozos).
 
 Cortas el vinilo en pedazos dentro del sampler, con el disco al lado.
 
@@ -625,12 +625,12 @@ Alguien mayor te pasa una caja de cassettes.
 /* [[Escenas]] */
 
 :: escena_50 [escena tipo-sampledelia]
-título: Correo "te escribieron por el sample" en el notebook
+título: Correo "te escribieron por el pedazo de disco" en el notebook
 imagen: arte/bocetos/vinetas/tanda2/escena_50.gif
 musica: 
-notas: Boceto: Correo "te escribieron por el sample" en el notebook. Correo "te escribieron por el sample" en el notebook (gota, nube).
+notas: Boceto: Correo "te escribieron por el pedazo de disco" en el notebook. Correo "te escribieron por el pedazo de disco" en el notebook (gota, nube).
 
-Un correo en el notebook: te escribieron por el sample.
+Un correo en el notebook: te escribieron por el pedazo de disco.
 
 /* [[Escenas]] */
 
@@ -705,12 +705,12 @@ En una banca de la plaza con el sampler a pilas: una señora y una niña se deti
 /* [[Escenas]] */
 
 :: escena_58 [escena tipo-en-vivo]
-título: Telonero en un escenario grande
+título: Abriendo para una banda grande
 imagen: arte/bocetos/vinetas/tanda3/escena_58.gif
 musica: 
 notas: 
 
-Telonero: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.
+Abres el concierto: escenario grande con luces, la banda principal espera al costado y el público sigue en la barra.
 
 /* [[Escenas]] */
 
@@ -780,7 +780,7 @@ imagen: arte/bocetos/vinetas/tanda3/escena_65.gif
 musica: 
 notas: 
 
-Enseñando el sampler y el controlador a tres personas alrededor de la mesa.
+Enseñando el sampler y el teclado chico a tres personas alrededor de la mesa.
 
 /* [[Escenas]] */
 
@@ -947,7 +947,7 @@ En tu escritorio de la oficina, tarareando bajito una idea al celular para no pe
 /* [[Escenas]] */
 
 :: escena_82 [escena tipo-en-vivo]
-título: Armando el set en el suelo de la pieza
+título: Armando lo que vas a tocar en el suelo de la pieza
 imagen: arte/bocetos/vinetas/tanda3/escena_82.gif
 musica: 
 notas: 
@@ -1012,7 +1012,7 @@ imagen: arte/bocetos/vinetas/tanda3/escena_88.gif
 musica: 
 notas: 
 
-Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.
+Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los sonidos del dueño anterior.
 
 /* [[Escenas]] */
 

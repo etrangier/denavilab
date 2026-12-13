@@ -37,7 +37,7 @@ describe('capacidades en vez de marcas', () => {
     expect(nivelDe(e, 'sonido', r)).toBeCloseTo(5 + 0.75 + 0.2);
   });
 
-  it('los textos nombran tu equipo: {secuenciar} → "tu Sampler de bolsillo"; sin equipo, "algo para secuenciar"', () => {
+  it('los textos nombran tu equipo: {secuenciar} → "tu Sampler de bolsillo"; sin equipo, "algo para armar ritmos"', () => {
     const e = nueva();
     expect(conTuEquipo('Tocas sobre pistas de {secuenciar}', e)).toBe('Tocas sobre pistas de tu Sampler de bolsillo');
     expect(conTuEquipo('Grabas con {grabar} y sales con {cuerdas}', e)).toBe('Grabas con tu Software de producción y sales con algo para tocar cuerdas');
@@ -99,7 +99,7 @@ describe('lo que pide equipo (§3)', () => {
     e.plan = { ...e.plan, equipo: [ids(e)[1]!] }; // solo el sinte
     const o = conPrestado(op('secuenciar'), e, r);
     expect(o).toMatchObject({ prob: 60 + r.equipo.prestado.prob, horas: r.equipo.prestado.horas, prestado: true });
-    expect(o.texto).toMatch(/^Pides prestado algo para secuenciar y tocas sobre pistas de algo para secuenciar$/);
+    expect(o.texto).toMatch(/^Pides prestado algo para armar ritmos y tocas sobre pistas de algo para armar ritmos$/);
   });
 
   it('en una partida, las situaciones con EP-133 fijo pasaron a pedir una capacidad', () => {
