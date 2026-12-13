@@ -104,6 +104,8 @@ const zHito = z.object({
   // 'evento': lo marca una opción del catálogo. 'umbral': se cumple solo al llegar a una cantidad.
   // 'ingreso': lo calculará finanzas (H4).
   tipo: z.enum(['evento', 'umbral', 'ingreso']),
+  // Llave narrativa (DISENO_SAMPLER_EN_VIVO.md §5): abre situaciones, no suma reputación ni cuenta para ninguna etapa.
+  llave: z.boolean().optional(),
   cantidad: zCantidadId.optional(),
   min: z.number().optional(),
 });
@@ -150,6 +152,7 @@ const defHitos: Hito[] = [
   { id: 'oyentes_10', nombre: '10 oyentes mensuales', tipo: 'umbral', cantidad: 'oyentes', min: 10 },
   { id: 'critica_externa', nombre: 'Una opinión de alguien que no es tu amigo', tipo: 'evento' },
   { id: 'colaborador', nombre: 'Un colaborador comprometido', tipo: 'evento' },
+  { id: 'camino_del_sampler', nombre: 'El camino del sampler', tipo: 'evento', llave: true },
   { id: 'primer_concierto_pagado', nombre: 'Primer concierto con pago', tipo: 'evento' },
   { id: 'oyentes_100', nombre: '100 oyentes mensuales', tipo: 'umbral', cantidad: 'oyentes', min: 100 },
   { id: 'canciones_publicadas_5', nombre: '5 canciones publicadas', tipo: 'umbral', cantidad: 'cancionesPublicadas', min: 5 },
@@ -705,6 +708,13 @@ export const zReglas = z.object({
       tope: z.number().int().default(15),
       // Tocar con el sonido del local (opciones con `sonido: "local"`) sin equipo que amplifique.
       sinAmplificar: z.number().int().default(-10),
+    }).prefault({}),
+    // Cómo tocas el set (DISENO_SAMPLER_EN_VIVO.md §3b): una opción en vivo con `toque` «efectos» o «combinar».
+    toque: z.object({
+      // Efectos encima: piden conocer el sampler (dominio) o castigan; con oficio de mezcla suman.
+      efectos: z.object({ dominioMin: z.number().default(2), castigo: z.number().int().default(-10), oficio: z.number().default(2), bono: z.number().int().default(5) }).prefault({}),
+      // Combinar dos ritmos a la vez: piden más dominio; con oficio de directo suman; mueven la dirección `direccionVeces` veces.
+      combinar: z.object({ dominioMin: z.number().default(4), castigo: z.number().int().default(-15), oficio: z.number().default(3), bono: z.number().int().default(5), direccionVeces: z.number().int().min(1).default(2) }).prefault({}),
     }).prefault({}),
   }).prefault({}),
   // ── Aprender música de verdad (DISENO_CREAR.md, parte C) ──────────────────

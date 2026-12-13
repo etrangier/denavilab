@@ -7,6 +7,7 @@ import type { Capacidad, Equipos, TipoEquipo } from '../datos/esquema.ts';
 import { d100En, dadoEn } from './azar.ts';
 import { guardarSemilla, tocarArea } from './crear.ts';
 import { gastarEnMusica, ingresarDeMusica } from './finanzas.ts';
+import { nivelDe } from './horas.ts';
 import type { Equipo, Estado, EstadoEquipo, Modificador, OpcionPreparada } from './tipos.ts';
 
 /** Capacidades que trae cada tipo cuando el perfil no las dice. */
@@ -136,6 +137,36 @@ export function modificadoresDePreparacion(
   return mods;
 }
 
+/**
+ * Cómo tocas el set (DISENO_SAMPLER_EN_VIVO.md §3b): en una opción en vivo con `toque`, los efectos encima piden conocer
+ * el sampler (desde `toque.efectosDesde` del equipo, o la regla general) y suman con oficio de mezcla; combinar dos ritmos
+ * a la vez pide más dominio y suma con oficio de directo. Tal cual no mueve nada.
+ */
+export function modificadoresDeToque(
+  e: Pick<Estado, 'equipo' | 'plan' | 'ronda' | 'habilidades' | 'perfil'>, o: Pick<OpcionPreparada, 'pide' | 'prestado' | 'toque'>, r: Reglas,
+): Modificador[] {
+  if (o.pide !== 'en_vivo' || !o.toque || o.toque === 'tal_cual') return [];
+  const vivo = enUso(e).filter((x) => x.capacidades.includes('en_vivo'));
+  const mejor = vivo.sort((a, b) => (e.equipo.dominio[b.id] ?? 0) - (e.equipo.dominio[a.id] ?? 0))[0];
+  const d = mejor && !o.prestado ? (e.equipo.dominio[mejor.id] ?? 0) : 0;
+  const apodo = mejor?.apodo ?? 'equipo';
+  if (o.toque === 'efectos') {
+    const c = r.enVivo.toque.efectos;
+    const desde = mejor?.toque?.efectosDesde ?? c.dominioMin;
+    if (d < desde) return [{ causa: `Todavía no le sacas los efectos a tu ${apodo}`, valor: c.castigo }];
+    return nivelDe(e, 'mezcla', r) >= c.oficio ? [{ causa: 'Sabes de mezcla: los efectos suman', valor: c.bono }] : [];
+  }
+  const c = r.enVivo.toque.combinar;
+  if (d < c.dominioMin) return [{ causa: 'Combinar pide más manos de las que tienes', valor: c.castigo }];
+  return nivelDe(e, 'directo', r) >= c.oficio ? [{ causa: 'Sabes tocar en vivo: combinar suma', valor: c.bono }] : [];
+}
+
+/** Vende desde una opción del relato (§4, «dos máquinas»): el equipo por id del catálogo o de la ficha. Si no lo tienes, nada. */
+export function venderPorCatalogo(b: Estado, id: string, equipos: Equipos | undefined, r: Reglas): void {
+  const eq = b.equipo.tengo.find((x) => x.catalogo === id || x.ficha === id);
+  if (eq) vender(b, [eq.id], equipos, r);
+}
+
 const redondear = (x: number) => Math.round(x * 1000) / 1000;
 
 /**
@@ -180,7 +211,7 @@ export function comprar(b: Estado, ids: string[], equipos: Equipos | undefined, 
     if (cobrar && b.finanzas.pesos < def.precioNuevo) throw new EquipoInvalido(`No te alcanza para ${def.nombre} ($${def.precioNuevo.toLocaleString('es-CL')}).`);
     const eq: Equipo = {
       id: `e${b.equipo.siguienteId++}`, nombre: def.nombre, apodo: apodoDe(def.nombre), tipo: def.tipo, capacidades: [...def.capacidades],
-      catalogo: def.id, comprado: b.ronda, ultimoUso: 0, averiado: false, ...(def.aprendizaje ? { aprendizaje: def.aprendizaje } : {}),
+      catalogo: def.id, comprado: b.ronda, ultimoUso: 0, averiado: false, ...(def.aprendizaje ? { aprendizaje: def.aprendizaje } : {}), ...(def.toque ? { toque: def.toque } : {}),
     };
     // Desde una situación (opción con `compra`) el precio ya se cobró como costo de la opción (DISENO_SETUP.md §8).
     if (cobrar) gastarEnMusica(b, def.precioNuevo, `Compra: ${def.nombre}`, r);

@@ -1106,6 +1106,8 @@ html.cielo-claro .encabezado { --suave: #3a3630; --texto: #1e1a16; --enlace: #0e
     encabezado(out, v);
     var plan = State.variables.planPendiente ? clone(State.variables.planPendiente) : clone(v.plan);
     var caja = el('div', 'plan');
+    // Una opción del relato dejó la semana así (DISENO_SAMPLER_EN_VIVO.md §3a): se dice, y se cambia igual.
+    if (v.plan.propuesto) caja.appendChild(el('div', 'nota', 'Tu semana quedó así en el trimestre ' + v.plan.propuesto.ronda + ', cuando elegiste «' + v.plan.propuesto.texto + '». La cambias cuando quieras.'));
     var proy = el('div', 'proyeccion');
     function refrescar() { proy.innerHTML = ''; D.proyectar(plan).forEach(function (l) { proy.appendChild(el('div', '', l)); }); }
     function numero(valor, cambiar) {

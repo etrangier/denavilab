@@ -113,6 +113,7 @@ Las escenas del juego (arte/ESCENAS.md como datos). En cada pasaje puedes cambia
 * [[escena_89]] ✓
 * [[escena_90]] ✓
 * [[escena_91]] ✓
+* [[escena_92]] ✓
 
 [[Inicio]]
 
@@ -1043,6 +1044,16 @@ musica:
 notas: 
 
 El café chico del centro: Daniela detrás de la barra con una taza humeando, dos mesas de gente conversando y tú en el rincón con el sampler sobre una mesa chica.
+
+/* [[Escenas]] */
+
+:: escena_92 [escena tipo-en-vivo]
+título: Las dos máquinas en la alfombra
+imagen: arte/bocetos/vinetas/tanda3/escena_92.gif
+musica: 
+notas: 
+
+De noche, sentado en la alfombra con los audífonos: el K.O. II a la izquierda, el SX plateado a la derecha y un cable corto entre los dos.
 
 /* [[Escenas]] */
 

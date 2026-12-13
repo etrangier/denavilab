@@ -58,9 +58,9 @@ describe('el catálogo de fragmentos (datos/fragmentos.json)', () => {
     }
     expect(total).toBeGreaterThan(0); // el catálogo ya usa fragmentos (consecuencias vacías rellenadas, §3)
   });
-  it('las siete situaciones de los restoranes llevan nota de autor (§4)', () => {
+  it('las doce situaciones de los restoranes llevan nota de autor (§4)', () => {
     const rs = JSON.parse(readFileSync(`${RAIZ}datos/situaciones/restoranes.json`, 'utf8')).situaciones as { id: string; nota?: string }[];
-    expect(rs).toHaveLength(7);
+    expect(rs).toHaveLength(12);
     for (const s of rs) expect(s.nota, s.id).toBeTruthy();
   });
 });

@@ -2,10 +2,10 @@
 Trozos de texto que se escriben una vez y se leen en varias situaciones (DISENO_FRAGMENTOS.md). Se citan con `{frag:nombre}` en cualquier situación, opción, consecuencia o escena; el juego los pega al mostrar, igual que `{secuenciar}` con tu equipo. Corregir un fragmento corrige todos los textos que lo citan.
 Para uno nuevo: crea un pasaje `frag_nombre` con la etiqueta `fragmento`, escribe la nota en la primera línea como `/* nota: … */` y el texto debajo; al importar entra solo al catálogo.
 
-* [[frag_declinas]] (17 textos): productor_opinion/no, ciclo_electronica/no, micro_sello/no, beats_productora/no, sincronizacion/no, francisca_arreglo/no, carolina_estreno/no, valentina_podcast/no, hugo_sesion/no, matias_jingle/no, carolina_serie/no, telonear_banda_nacional/no, matrimonio_dj/no, fonda_fiestas_patrias/no, remix_para_otro/no, intercambio_fechas/no, living_de_pamela/no
+* [[frag_declinas]] (18 textos): productor_opinion/no, ciclo_electronica/no, micro_sello/no, beats_productora/no, sincronizacion/no, francisca_arreglo/no, carolina_estreno/no, valentina_podcast/no, hugo_sesion/no, matias_jingle/no, carolina_serie/no, telonear_banda_nacional/no, matrimonio_dj/no, fonda_fiestas_patrias/no, remix_para_otro/no, intercambio_fechas/no, living_de_pamela/no, el_que_pregunta/cansado
 * [[frag_postergas]] (2 textos): fecha_concepcion/postergar, lanzamiento_en_vivo/postergar
 * [[frag_duermes]] (3 textos): tutorial_nocturno/dormir, noche_de_discos/dormir, ukelele_de_noche/dormir
-* [[frag_sigues_igual]] (2 textos): agotamiento/seguir, vecino_ruido/seguir
+* [[frag_sigues_igual]] (4 textos): agotamiento/seguir, vecino_ruido/seguir, beats_para_el_cafe/lo_que_hay, dos_maquinas/sx_en_casa
 * [[frag_vas_de_publico]] (1 texto): jam_garage/mirar
 * [[frag_vuelves_en_micro]] (0 textos)
 * [[frag_cierre_cafe]] (0 textos)

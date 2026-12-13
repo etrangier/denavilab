@@ -1012,6 +1012,16 @@
       "imagen": "arte/bocetos/vinetas/tanda3/escena_91.gif",
       "musica": null,
       "notas": ""
+    },
+    {
+      "id": "escena_92",
+      "numero": 92,
+      "grupo": "Tocar en vivo: público y lugares",
+      "titulo": "Las dos máquinas en la alfombra",
+      "texto": "De noche, sentado en la alfombra con los audífonos: el K.O. II a la izquierda, el SX plateado a la derecha y un cable corto entre los dos.",
+      "imagen": "arte/bocetos/vinetas/tanda3/escena_92.gif",
+      "musica": null,
+      "notas": ""
     }
   ]
 }

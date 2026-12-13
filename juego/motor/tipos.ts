@@ -95,6 +95,12 @@ export type OpcionPreparada = {
   costoPesos?: number;
   /** Se toca con el sonido del local (DISENO_RESTORANES.md §3): resta sin `amplificar`. */
   sonido?: 'local';
+  /** Cómo tocas el set (DISENO_SAMPLER_EN_VIVO.md §3b). */
+  toque?: 'tal_cual' | 'efectos' | 'combinar';
+  /** Propone tu semana al elegirla (§3a). */
+  semana?: { produccion?: number; practica?: Partial<Record<HabilidadId, number>>; escucha?: { horas?: number; estilo?: string } };
+  /** Vende un equipo tuyo al elegirla (id del catálogo o de la ficha). */
+  vende?: string;
   /** Fuentes de ingreso que sueltas al elegirla. */
   suelta?: string[];
   /** Pesos que entran si sale bien (ingreso musical). */
@@ -169,6 +175,8 @@ export type Plan = {
   para?: 'ti' | 'algoritmo';
   /** Ids de los equipos que usas este trimestre (DISENO_SETUP.md §2b). Sin definir, usas todo. */
   equipo?: string[];
+  /** La última opción del relato que dejó la semana así (DISENO_SAMPLER_EN_VIVO.md §3a); «Mi semana» lo muestra. */
+  propuesto?: { ronda: number; texto: string };
   /** Sampledelia (DISENO_SAMPLEDELIA.md): a dónde sales a buscar discos y dónde grabas afuera este trimestre (ids de lugares). */
   buscar?: string;
   grabar?: string;
@@ -382,6 +390,8 @@ export type Equipo = {
   comprado?: number;
   /** Curva de aprendizaje propia (del catálogo): fracción de horas que rinde menos, cuántos trimestres, y cuánto más cuesta cada nivel de dominio. */
   aprendizaje?: { curva: number; rondas: number; horasPorNivel: number };
+  /** Desde qué dominio le sacas los efectos en vivo (del catálogo; sin esto, la regla general). */
+  toque?: { efectosDesde: number };
   /** Ronda en que lo usaste por última vez. */
   ultimoUso: number;
   averiado: boolean;

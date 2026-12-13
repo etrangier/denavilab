@@ -111,6 +111,11 @@ Los comentarios /* */ traen los números del motor: son referencia, no se editan
 * [[invertir_en_el_circuito]]
 * [[temporada_de_verano]]
 * [[el_local_cambia_de_dueno]]
+* [[el_camino_del_sampler]]
+* [[beats_para_el_cafe]]
+* [[la_noche_en_el_cafe]]
+* [[el_que_pregunta]]
+* [[dos_maquinas]]
 
 Otras entradas: [[Por tipo]] (por la escena que acompaña) · [[Por etapa]] · [[Plantillas]] (para escribir una situación nueva) · [[Fragmentos]] (textos que se repiten).
 
@@ -184,6 +189,10 @@ Las situaciones según la escena que las acompaña (etiqueta `tipo-…`): para r
 * [[invertir_en_el_circuito]]
 * [[temporada_de_verano]]
 * [[el_local_cambia_de_dueno]]
+* [[el_camino_del_sampler]]
+* [[la_noche_en_el_cafe]]
+* [[el_que_pregunta]]
+* [[dos_maquinas]]
 
 ''tipo-plata''
 * [[rodrigo_estudio_cierra]]
@@ -236,6 +245,7 @@ Las situaciones según la escena que las acompaña (etiqueta `tipo-…`): para r
 * [[cassettes_de_julian]]
 * [[escuchar_en_la_tienda]]
 * [[playlist_pagada]]
+* [[beats_para_el_cafe]]
 
 [[Situaciones]]
 
@@ -267,6 +277,7 @@ Las situaciones según la etapa de la carrera en que pueden salir (etiqueta `eta
 * [[micro_abierto_con_el_sampler]]
 * [[cafe_de_la_tarde]]
 * [[restoran_de_la_costanera]]
+* [[el_camino_del_sampler]]
 
 ''Escena local'' (etapa-escena-local)
 * [[productor_opinion]]
@@ -444,6 +455,10 @@ Las situaciones según la etapa de la carrera en que pueden salir (etiqueta `eta
 * [[la_mochila_y_la_micro]]
 * [[invertir_en_el_circuito]]
 * [[el_local_cambia_de_dueno]]
+* [[beats_para_el_cafe]]
+* [[la_noche_en_el_cafe]]
+* [[el_que_pregunta]]
+* [[dos_maquinas]]
 
 [[Situaciones]]
 
@@ -3659,7 +3674,7 @@ Dos horas de lo-fi entre tazas. Nadie aplaude y nadie se va; Daniela te paga en 
 /* [[cafe_de_la_tarde]] */
 
 :: cafe_de_la_tarde/set_largo [opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
-Aceptas y preparas dos horas de música solo para eso
+Aceptas y preparas dos horas de música solo para eso, con efectos encima
 /* 60% de éxito, 8 h, oficio: produccion */
 Armas dos horas de ambient que no se repiten. Las preparas en la semana y las tocas con la ventana empañada. Te vas contento.
 
@@ -3694,7 +3709,7 @@ Los jueves y viernes se vuelven parte de la semana. Tocas mirando el mar por la 
 /* [[restoran_de_la_costanera]] */
 
 :: restoran_de_la_costanera/deep_house [opcion restoranes etapa-maquetas etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
-Deep house suave hacia el cierre, cuando quedan las mesas de amigos
+Deep house suave hacia el cierre, combinando dos ritmos cuando quedan las mesas de amigos
 /* 45% de éxito, 3 h, oficio: directo */
 Las últimas mesas se quedan más de lo que pensaban. El dueño te presenta a gente que vuelve todas las semanas.
 
@@ -3853,6 +3868,181 @@ Negocias un mes de prueba con lo tuyo, y después hablan
 Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti.
 
 /* [[el_local_cambia_de_dueno]] */
+
+:: el_camino_del_sampler [situacion restoranes etapa-maquetas tipo-en-vivo]
+/* nota: La decisión de entrada al camino del sampler (DISENO_SAMPLER_EN_VIVO.md §4.1): elegirlo ordena la semana solo (seis horas de componer, dos de ensayar), mete a Daniela en la red y abre la llave camino_del_sampler. Existe para que el circuito sea una decisión y no un azar. */
+/* Daniela, dueña de un café chico del centro; el primero de tu lista · escena: escena_82 */
+Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero y la dueña, Daniela, te dijo sin que preguntaras: «si tocas algo tranquilo, avísame». Podrías dedicarle el año a esto.
+
+/* opciones: [[el_camino_del_sampler/camino]] [[el_camino_del_sampler/camino_sx]] [[el_camino_del_sampler/probar]] [[el_camino_del_sampler/la_pieza]] · [[Situaciones]] */
+
+:: el_camino_del_sampler/camino [opcion restoranes etapa-maquetas tipo-en-vivo]
+Decides que este es tu camino: componer en la semana, tocar los fines de semana
+/* 90% de éxito, 2 h, sin oficio */
+Anotas los ocho locales en la libreta y le escribes a Daniela esa misma noche. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente.
+
+/* [[el_camino_del_sampler]] */
+
+:: el_camino_del_sampler/camino_sx [opcion restoranes etapa-maquetas tipo-en-vivo]
+Lo mismo, pero primero cambias de máquina: un SX usado, con los efectos a la mano
+/* 90% de éxito, 2 h, sin oficio */
+El SX plateado llega en una caja de zapatos, con la tarjeta del dueño anterior. Un trimestre para tenerlo en las manos; después, los efectos están a un botón. La semana queda ordenada: seis horas de ritmos, dos de ensayar.
+
+/* [[el_camino_del_sampler]] */
+
+:: el_camino_del_sampler/probar [opcion restoranes etapa-maquetas tipo-en-vivo]
+Lo pruebas un trimestre sin decidir nada: ensayas dos horas a la semana y ves
+/* 90% de éxito, 1 h, sin oficio */
+Dos horas a la semana tocando para la pared. No es una decisión todavía, pero las manos van aprendiendo.
+
+/* [[el_camino_del_sampler]] */
+
+:: el_camino_del_sampler/la_pieza [opcion restoranes etapa-maquetas tipo-en-vivo]
+Lo tuyo es la pieza, no los cafés
+/* 90% de éxito, sin oficio */
+Cierras la lista y vuelves al ritmo que dejaste a medias. Los cafés seguirán ahí.
+
+/* [[el_camino_del_sampler]] */
+
+:: beats_para_el_cafe [situacion restoranes toda-etapa tipo-sampledelia]
+/* nota: Componer para el circuito (DISENO_SAMPLER_EN_VIVO.md §4.2): la semana de producir, hecha relato. Cuatro formas de llenar lo que falta; «con lo que hay» castiga la credibilidad si sale mal. */
+/* El sábado que viene, cuarenta minutos comprometidos, veinte de música · escena: escena_47 */
+Tienes un sábado comprometido y cuarenta minutos de música en {samplear}. Faltan veinte. En la pantalla, los ritmos de la semana; en la cocina, la tetera que ya grabaste una vez.
+
+/* opciones: [[beats_para_el_cafe/nuevos]] [[beats_para_el_cafe/rehacer]] [[beats_para_el_cafe/grabar_afuera]] [[beats_para_el_cafe/lo_que_hay]] · [[Situaciones]] */
+
+:: beats_para_el_cafe/nuevos [opcion restoranes toda-etapa tipo-sampledelia]
+Cuatro ritmos nuevos, lo-fi, uno por semana
+/* 60% de éxito, 8 h, oficio: produccion */
+Uno por semana, como una tarea. El cuarto sale mejor que el primero y lo notas al ponerlos seguidos.
+
+/* [[beats_para_el_cafe]] */
+
+:: beats_para_el_cafe/rehacer [opcion restoranes toda-etapa tipo-sampledelia]
+Rehaces los que tienes para que fluyan seguidos, sin baches
+/* 65% de éxito, 5 h, oficio: mezcla */
+Cambias el orden, emparejas los volúmenes, cortas lo que sobra. Son los mismos ritmos y ahora parecen un solo tema largo.
+
+/* [[beats_para_el_cafe]] */
+
+:: beats_para_el_cafe/grabar_afuera [opcion restoranes toda-etapa tipo-sampledelia]
+Grabas la calle y la cocina y armas lo que falta con eso
+/* 55% de éxito, 6 h, oficio: produccion */
+La micro frenando, la tetera, el viento en la ventana. Debajo de un ritmo lento suenan a algo que nadie más tiene.
+
+/* [[beats_para_el_cafe]] */
+
+:: beats_para_el_cafe/lo_que_hay [opcion restoranes toda-etapa tipo-sampledelia]
+Sales con lo que hay y ves qué pasa
+/* 45% de éxito, oficio: directo */
+{frag:sigues_igual} Veinte minutos de repetir lo mismo. Si nadie se dio cuenta, fue suerte.
+
+/* [[beats_para_el_cafe]] */
+
+:: la_noche_en_el_cafe [situacion restoranes toda-etapa tipo-en-vivo]
+/* nota: La situación del cómo (DISENO_SAMPLER_EN_VIVO.md §4.3): el mismo set, tocado de cuatro formas (tal cual, efectos encima, combinando dos ritmos, ambient hasta el cierre). Es donde la regla del toque se juega. */
+/* Daniela, dueña del café; te sirve un cortado antes de empezar · escena: escena_91 */
+El café lleno, la cafetera tapando los graves. Tienes los ritmos de la semana en {samplear} y dos horas por delante. Daniela deja el cortado sobre la mesa chica y vuelve a la barra.
+
+/* opciones: [[la_noche_en_el_cafe/tal_cual]] [[la_noche_en_el_cafe/efectos]] [[la_noche_en_el_cafe/combinar]] [[la_noche_en_el_cafe/ambient]] · [[Situaciones]] */
+
+:: la_noche_en_el_cafe/tal_cual [opcion restoranes toda-etapa tipo-en-vivo]
+Los tocas tal cual, uno tras otro
+/* 60% de éxito, 4 h, salud -1, oficio: directo */
+Dos horas de ritmos seguidos, sin sorpresas. La gente conversa encima y una pareja te deja propina en la taza.
+
+/* [[la_noche_en_el_cafe]] */
+
+:: la_noche_en_el_cafe/efectos [opcion restoranes toda-etapa tipo-en-vivo]
+Les metes efectos encima: filtro, eco, cortar y soltar
+/* 50% de éxito, 4 h, salud -1, oficio: mezcla */
+Un filtro que se cierra y se abre, un eco que se queda un segundo más. Nadie lo nombra, pero las cabezas se mueven y tú te divertiste.
+
+/* [[la_noche_en_el_cafe]] */
+
+:: la_noche_en_el_cafe/combinar [opcion restoranes toda-etapa tipo-en-vivo]
+Combinas dos a la vez: el bajo de uno con la batería del otro
+/* 45% de éxito, 4 h, salud -1, oficio: directo */
+Las dos máquinas de ritmos en la cabeza al mismo tiempo. Cuando encajan, alguien de la mesa del fondo deja de hablar y mira.
+
+/* [[la_noche_en_el_cafe]] */
+
+:: la_noche_en_el_cafe/ambient [opcion restoranes toda-etapa tipo-en-vivo]
+Bajas el volumen y tocas ambient hasta el cierre
+/* 70% de éxito, 4 h, oficio: directo */
+Dos horas de fondo, sin pulso. Daniela te paga igual; nadie notó cuándo empezaste ni cuándo terminaste, y eso también era el trato.
+
+/* [[la_noche_en_el_cafe]] */
+
+:: el_que_pregunta [situacion restoranes toda-etapa tipo-en-vivo]
+/* nota: Alguien del público que pregunta (DISENO_SAMPLER_EN_VIVO.md §4.4): Tomás, persona nueva con arco corto. Mostrar ahí mismo lo mete en la red; tocar los dos abre el hito colaborador. */
+/* Tomás, de la mesa del fondo; también tiene un sampler · escena: escena_62 */
+Al terminar, uno de la mesa del fondo se acerca mientras guardas los cables: también tiene un sampler, dice, pero no le saca eso. Se llama Tomás y quiere saber cómo lo haces.
+
+/* opciones: [[el_que_pregunta/mostrar]] [[el_que_pregunta/tocar_juntos]] [[el_que_pregunta/usuario]] [[el_que_pregunta/cansado]] · [[Situaciones]] */
+
+:: el_que_pregunta/mostrar [opcion restoranes toda-etapa tipo-en-vivo]
+Le muestras ahí mismo, con la máquina sobre la mesa
+/* 75% de éxito, 1 h, oficio: teoria */
+Diez minutos con la máquina entre los dos. Se va con tres ideas y tu número; tú, con la sensación de que explicarlo te lo aclaró.
+
+/* [[el_que_pregunta]] */
+
+:: el_que_pregunta/tocar_juntos [opcion restoranes toda-etapa tipo-en-vivo]
+Le dices que venga el sábado y toquen los dos
+/* 50% de éxito, 5 h, oficio: directo */
+Dos samplers sobre la mesa chica, un cable entre los dos. La primera media hora es un desastre; la segunda, no.
+
+/* [[el_que_pregunta]] */
+
+:: el_que_pregunta/usuario [opcion restoranes toda-etapa tipo-en-vivo]
+Le das tu usuario y nada más
+/* 90% de éxito, sin oficio */
+Te sigue esa misma noche. Lo demás, si pasa, pasa.
+
+/* [[el_que_pregunta]] */
+
+:: el_que_pregunta/cansado [opcion restoranes toda-etapa tipo-en-vivo]
+Te vas, estás cansado
+/* 90% de éxito, sin oficio */
+{frag:declinas} Le dices que otro día y lo dices en serio. La micro de las once te lleva con la mochila en las rodillas.
+
+/* [[el_que_pregunta]] */
+
+:: dos_maquinas [situacion restoranes toda-etapa tipo-en-vivo]
+/* nota: Dos máquinas (DISENO_SAMPLER_EN_VIVO.md §4.5): solo si tienes el K.O. II y el SX. Encadenarlas, vender una desde el relato (campo vende), alternar por noche, o dejar el SX para componer. */
+/* Las dos máquinas, el K.O. II y el SX, una al lado de la otra en la alfombra · escena: escena_92 */
+Las dos máquinas en la alfombra: el K.O. II con tus ritmos, el SX plateado con sus efectos. Caben las dos en la mochila, pero no las dos en las manos.
+
+/* opciones: [[dos_maquinas/en_cadena]] [[dos_maquinas/vender_sx]] [[dos_maquinas/alternar]] [[dos_maquinas/sx_en_casa]] · [[Situaciones]] */
+
+:: dos_maquinas/en_cadena [opcion restoranes toda-etapa tipo-en-vivo]
+El K.O. II compone y el SX pone los efectos: los conectas en cadena
+/* 60% de éxito, 4 h, oficio: mezcla */
+Un cable corto entre las dos. Lo que sale del K.O. II entra al SX y vuelve distinto: desde ahora el set son dos máquinas y cuatro manos que son dos.
+
+/* [[dos_maquinas]] */
+
+:: dos_maquinas/vender_sx [opcion restoranes toda-etapa tipo-en-vivo]
+Te quedas con el K.O. II y vendes el SX
+/* 90% de éxito, 1 h, sin oficio */
+Lo vendes por lo que pagaste, menos un poco. Vuelve a la mochila la máquina de siempre, y vuelve la plata.
+
+/* [[dos_maquinas]] */
+
+:: dos_maquinas/alternar [opcion restoranes toda-etapa tipo-en-vivo]
+Llevas las dos y alternas por noche
+/* 50% de éxito, 6 h, oficio: directo */
+Una noche una, otra noche la otra. Las dos te cuestan el doble de pilas y la mitad de la cabeza.
+
+/* [[dos_maquinas]] */
+
+:: dos_maquinas/sx_en_casa [opcion restoranes toda-etapa tipo-en-vivo]
+El SX se queda en casa, para componer
+/* 90% de éxito, sin oficio */
+{frag:sigues_igual} El SX sobre el escritorio, el K.O. II en la mochila. Cada uno en lo suyo.
+
+/* [[dos_maquinas]] */
 
 :: Plantillas [hub]
 Para escribir una situación nueva desde Twine: copia la plantilla que más se parezca (y sus cuatro opciones), cámbiale el nombre por el id nuevo (minúsculas y guiones bajos; las opciones se llaman `id/opcion`), rellena los textos y deja los comentarios /* */ con los números que propones. Nada de esto entra al juego solo: al importar, Claude la pasa al JSON con sus reglas y su test.

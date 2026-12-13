@@ -129,16 +129,18 @@ describe('condiciones por hito y por fuente (§5)', () => {
 });
 
 describe('el catálogo de los restoranes (§4, §6)', () => {
-  it('siete situaciones, en el motor y en Twine, cada una con escena dibujada', () => {
+  it('doce situaciones (siete del circuito y cinco del camino del sampler), en el motor y en Twine, cada una con escena dibujada', () => {
     expect(restoranes.map((s) => s.id)).toEqual(['micro_abierto_con_el_sampler', 'cafe_de_la_tarde', 'restoran_de_la_costanera', 'la_mochila_y_la_micro',
-      'invertir_en_el_circuito', 'temporada_de_verano', 'el_local_cambia_de_dueno']);
-    expect(m.catalogo.situaciones.filter((s) => restoranes.some((x) => x.id === s.id))).toHaveLength(7);
+      'invertir_en_el_circuito', 'temporada_de_verano', 'el_local_cambia_de_dueno',
+      'el_camino_del_sampler', 'beats_para_el_cafe', 'la_noche_en_el_cafe', 'el_que_pregunta', 'dos_maquinas']);
+    expect(m.catalogo.situaciones.filter((s) => restoranes.some((x) => x.id === s.id))).toHaveLength(12);
     expect(readFileSync(`${RAIZ}twine/motor-web/entrada.ts`, 'utf8')).toContain('restoranes.json');
     const ids = new Set(escenas.map((e) => e.id));
     for (const s of restoranes) expect(ids.has(s.escena), s.id).toBe(true);
     // Las tres escenas nuevas (restorán, terraza de verano, café de Daniela) y las reutilizadas (micro abierto, la micro).
-    expect(new Set(restoranes.map((s) => s.escena))).toEqual(new Set(['escena_55', 'escena_91', 'escena_89', 'escena_18', 'escena_90']));
-    for (const n of ['escena_89', 'escena_90', 'escena_91']) expect(existsSync(`${RAIZ}arte/bocetos/vinetas/tanda3/${n}.gif`), n).toBe(true);
+    // Más las del camino del sampler (DISENO_SAMPLER_EN_VIVO.md §6): la alfombra (82), componer (47), alguien que se acerca (62) y la nueva 92.
+    expect(new Set(restoranes.map((s) => s.escena))).toEqual(new Set(['escena_55', 'escena_91', 'escena_89', 'escena_18', 'escena_90', 'escena_82', 'escena_47', 'escena_62', 'escena_92']));
+    for (const n of ['escena_89', 'escena_90', 'escena_91', 'escena_92']) expect(existsSync(`${RAIZ}arte/bocetos/vinetas/tanda3/${n}.gif`), n).toBe(true);
   });
 
   it('las personas con nombre llevan id y entran a la red (Daniela, Molly); el resto son lugares', () => {
