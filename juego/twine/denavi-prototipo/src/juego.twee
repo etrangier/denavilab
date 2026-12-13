@@ -25,6 +25,10 @@ Denavi: Life
    las notas y los menús; Pixelify Sans (OFL, elegida por el dueño el 2026-12-06) para lo que se lee como juego:
    título, cabeceras, el relato y las opciones. Un aire vintage, levemente pixelado. */
 @font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url('fuentes/pixelify-sans.ttf') format('truetype'); }
+@font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 400; src: url('fuentes/pt-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'PT Sans'; font-style: normal; font-weight: 700; src: url('fuentes/pt-sans-700.woff2') format('woff2'); }
+@font-face { font-family: 'PT Sans'; font-style: italic; font-weight: 400; src: url('fuentes/pt-sans-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'PT Sans'; font-style: italic; font-weight: 700; src: url('fuentes/pt-sans-700-italic.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: normal; font-weight: 400; src: url('fuentes/lato-400.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: normal; font-weight: 700; src: url('fuentes/lato-700.woff2') format('woff2'); }
 @font-face { font-family: Lato; font-style: italic; font-weight: 400; src: url('fuentes/lato-400-italic.woff2') format('woff2'); }
@@ -39,7 +43,7 @@ body { position: relative; min-height: 100vh; margin: 0; }
 body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--alto-cielo); background: linear-gradient(to bottom, var(--cielo) 0, var(--cielo) 78%, var(--fondo) 100%); pointer-events: none; z-index: 0; transition: background .7s ease, height .3s ease; }
 #story { position: relative; z-index: 1; }
 html.claro { --texto:#1e1a16; --suave:#4e4840; --enlace:#0e6b63; --borde:rgba(0, 0, 0, .22); --panel:rgba(0, 0, 0, .08); }
-:root { --pixel: 'Pixelify Sans', Lato, system-ui, sans-serif; }
+:root { --pixel: 'Pixelify Sans', Lato, system-ui, sans-serif; --relato: 'PT Sans', Lato, system-ui, sans-serif; }
 /* Diagramación como Nanopesos (reports/Referencia Nanopesos.md, pedida por el dueño 2026-12-06): columna única
    de unos 400 px centrada, una ilustración grande arriba y la prosa debajo. */
 #story { margin: 0 auto; padding: 1.6em 1em 4em; max-width: 32em; box-sizing: border-box; }
@@ -72,11 +76,13 @@ button.sc:hover, .boton:hover { background: var(--enlace); color: var(--fondo); 
 #story { margin-left: auto !important; }
 
 /* Portada: pantalla de entrada (decisión del dueño, dic. 2026): la ilustración unos segundos con el título encima,
-   y pasa sola a Inicio; un clic la salta. El título en Pixelify, inclinado apenas, como letra a mano pixelada. */
+   y pasa sola a Inicio; un clic la salta. */
 .portada { position: relative; max-width: 400px; margin: 0 auto; cursor: pointer; }
 .portada img { display: block; width: 100%; image-rendering: pixelated; }
-.portada .titulo { position: absolute; left: 5%; top: 4%; margin: 0; font-family: var(--pixel); font-weight: 500; font-size: 1.5em; line-height: 1; color: #eee4c4; transform: skewX(-5deg); text-shadow: 1px 1px 0 #141c2b, 0 0 8px rgba(20,28,43,.5); opacity: .92; }
-.portada .creditos { position: absolute; left: 5%; right: 4%; bottom: 4%; margin: 0; font-family: var(--pixel); font-size: .6em; line-height: 1.35; color: #d6ccb0; text-shadow: 1px 1px 0 #141c2b; opacity: .9; }
+/* Título y créditos como un rótulo pixel (referencia del dueño, 2026-12-13): mayúsculas gruesas, derechas, con una
+   sombra dura del mismo tono, corrida abajo y a la derecha. */
+.portada .titulo { position: absolute; left: 5%; top: 4%; margin: 0; font-family: var(--pixel); font-weight: 700; font-size: 1.7em; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #eee4c4; text-shadow: 3px 3px 0 #8a6a4a, 4px 4px 0 #141c2b; }
+.portada .creditos { position: absolute; left: 5%; right: 4%; bottom: 4%; margin: 0; font-family: var(--pixel); font-size: .58em; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; color: #eee4c4; text-shadow: 1px 1px 0 #8a6a4a, 2px 2px 0 #141c2b; }
 .portada .aviso { text-align: center; margin-top: .8em; }
 @keyframes portada-entra { from { opacity: 0; } to { opacity: 1; } }
 .portada { animation: portada-entra 1.2s ease-out; }
@@ -183,17 +189,17 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
 .dialogo .retrato { flex: 0 0 auto; width: 96px; height: 96px; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
 .dialogo .habla { flex: 1 1 auto; min-width: 0; }
 .dialogo .persona { margin-bottom: .3em; }
-/* La letra pixel de los relatos, más fina (pedido del dueño, 2026-12-06): Pixelify Sans no baja de 400, así que se
-   dibuja un poco más chica y con un trazo del color del fondo que le come medio píxel al borde. */
-.situacion { font-family: var(--pixel); font-weight: 400; font-size: 1.2em; line-height: 1.55; margin: .2em 0 1.4em; -webkit-text-stroke: .35px var(--fondo); }
-.opcion > div { font-family: var(--pixel); font-weight: 400; font-size: 1.08em; -webkit-text-stroke: .3px var(--fondo); }
-.opcion .mueve { -webkit-text-stroke: 0; }
+/* El relato, quien habla y las opciones van en PT Sans (OFL, elegida por el dueño el 2026-12-13: «no me gustó la
+   fuente en pixel, definitivamente»). La letra pixel queda para el título y los rótulos. */
+.situacion { font-family: var(--relato); font-weight: 400; font-size: 1.18em; line-height: 1.5; margin: .2em 0 1.4em; }
+.opcion > div { font-family: var(--relato); font-weight: 400; font-size: 1.08em; }
+.dialogo .persona { font-family: var(--relato); font-size: 1.05em; }
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
 .situacion.tecleando { cursor: pointer; }
-.prologo { white-space: pre-line; font-size: 1.15em; }
-.prologo + .botones button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .45em 1.4em; font: inherit; font-family: var(--pixel); font-size: 1.1em; cursor: pointer; }
+.prologo { white-space: pre-line; font-family: var(--relato); font-size: 1.18em; }
+.prologo + .botones button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .45em 1.4em; font: inherit; font-family: var(--relato); font-size: 1.1em; cursor: pointer; }
 .prologo + .botones button:hover { background: var(--enlace); color: var(--fondo); }
 .situacion.tecleando::after { content: '▌'; color: var(--ambar); animation: parpadeo .7s steps(1) infinite; }
 @keyframes parpadeo { 50% { opacity: 0; } }
@@ -279,7 +285,9 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
     var hoja = document.createElement('style');
     hoja.textContent = ['400', '700', '400-italic'].map(function (v) {
       return "@font-face { font-family: Lato; font-style: " + (v.indexOf('italic') > 0 ? 'italic' : 'normal') + "; font-weight: " + v.slice(0, 3) + "; src: url('" + BASE + "/fuentes/lato-" + v + ".woff2') format('woff2'); }";
-    }).join('\n') + "\n@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url('" + BASE + "/fuentes/pixelify-sans.ttf') format('truetype'); }";
+    }).concat(['400', '700', '400-italic', '700-italic'].map(function (v) {
+      return "@font-face { font-family: 'PT Sans'; font-style: " + (v.indexOf('italic') > 0 ? 'italic' : 'normal') + "; font-weight: " + v.slice(0, 3) + "; src: url('" + BASE + "/fuentes/pt-sans-" + v + ".woff2') format('woff2'); }";
+    })).join('\n') + "\n@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url('" + BASE + "/fuentes/pixelify-sans.ttf') format('truetype'); }";
     document.head.appendChild(hoja);
     importScripts(BASE + '/denavi.js').then(function () {
       D = window.Denavi;
@@ -1467,7 +1475,7 @@ Bandas sonoras: música para acompañar imágenes, de película o de videojuego.
 ''Denavi: Life'' es un prototipo en desarrollo (diciembre 2026). Escrito y programado por Rolando Chaparro Gehren; música original de Rolando Chaparro Gehren. Diseño, textos, arte («Noche austral») y motor: el mismo autor. La ficción se inspira en vidas reales, no las copia; las personas y lugares del juego son inventados.
 
 * Motor de historia: [[SugarCube 2.37.3|https://www.motoslave.net/sugarcube/2/]] © Thomas Michael Edwards, licencia BSD-2-Clause.
-* Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`); [[Pixelify Sans|https://github.com/eifetx/Pixelify-Sans]] © 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1 (`twine/fuentes/OFL-pixelify-sans.txt`).
+* Tipografía: [[Lato|https://www.latofonts.com/]] © tyPoland Łukasz Dziedzic, SIL Open Font License 1.1 (el texto completo va junto a la fuente, en `twine/fuentes/OFL.txt`); [[PT Sans|https://www.paratype.com/fonts/pt/pt-sans]] © 2010 ParaType Ltd., SIL Open Font License 1.1 (`twine/fuentes/OFL-pt-sans.txt`); [[Pixelify Sans|https://github.com/eifetx/Pixelify-Sans]] © 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1 (`twine/fuentes/OFL-pixelify-sans.txt`).
 * Compilado con esbuild (MIT); validación de datos con zod (MIT).
 
 [[Volver|Inicio]]
