@@ -28,6 +28,14 @@ describe('el editor local (npm run editor)', () => {
     expect(new Set(t.map((x) => x.grupo)).size).toBeGreaterThanOrEqual(6);
   });
 
+  it('pone primero la intro, sin el código que la rodea', () => {
+    const intro = textos(raiz).filter((x) => x.grupo === 'Intro, portada y prólogo');
+    expect(textos(raiz)[0]!.grupo).toBe('Intro, portada y prólogo');
+    expect(intro.some((x) => x.texto.startsWith('Diez años, semana a semana'))).toBe(true);
+    expect(intro.some((x) => x.texto.startsWith('Así pasa el tiempo aquí'))).toBe(true);
+    expect(intro.filter((x) => /<|tres meses/.test(x.texto))).toEqual([]);
+  });
+
   it('no ofrece claves, clases ni comparaciones del código', () => {
     const t = textosDeCodigo("const x = el('div', 'ronda bajo', 'Tu semana'); if (a === 'Modo raro') o['Clave rara'] = 'Se guardó.';", 'a.js').map((y) => y.texto);
     expect(t).toEqual(['Tu semana', 'Se guardó.']);

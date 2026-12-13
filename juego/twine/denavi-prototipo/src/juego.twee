@@ -1480,7 +1480,7 @@ Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le saca
 
 Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Semana a semana, se ve de qué están hechos.
 
-Así pasa el tiempo aquí: cada tres meses pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
+Así pasa el tiempo aquí: semana a semana. Cuando pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
 
 :: Ronda
 <<denavi "ronda">>

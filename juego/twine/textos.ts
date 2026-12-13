@@ -10,7 +10,7 @@ import { parseAst } from 'rolldown/parseAst';
 import { esComentario } from './twee.ts';
 
 export type Clase = 'simple' | 'plantilla' | 'pasaje' | 'json';
-export interface Lugar { archivo: string; inicio: number; fin: number; clase: Clase; comilla?: string }
+export interface Lugar { archivo: string; inicio: number; fin: number; clase: Clase; comilla?: string; grupo?: string }
 export interface Texto { texto: string; grupo: string; lugares: Lugar[] }
 
 const PRINCIPAL = 'twine/denavi-prototipo/src/juego.twee';
@@ -118,13 +118,21 @@ export function textosDeTwee(contenido: string, archivo: string): { texto: strin
     posicion += bloque.length;
     if (!bloque.startsWith(':: ') || /\[[^\]]*stylesheet[^\]]*\]|^:: (StoryData|StoryTitle)/.test(cabecera)) continue;
     if (/\[[^\]]*script[^\]]*\]/.test(cabecera)) { salida.push(...textosDeCodigo(cuerpo, `${archivo}.js`, inicioCuerpo).map((x) => ({ texto: x.texto, lugar: { ...x.lugar, archivo } }))); continue; }
+    const grupo = /^:: (Portada|Inicio|Prólogo)\b/.test(cabecera) ? GRUPO_INTRO : undefined;
     let p = inicioCuerpo;
     for (const linea of cuerpo.split('\n')) {
-      const t = linea.trim();
-      // Una línea de puro marcado (macros y etiquetas) no tiene nada que leer.
-      if (t && !esComentario(linea) && palabras.test(t.replace(/<<(?:[^>]|>(?!>))*>>|<[^>]*>/g, ' '))) {
-        const ini = p + linea.indexOf(t);
-        salida.push({ texto: t, lugar: { archivo, inicio: ini, fin: ini + t.length, clase: 'pasaje' } });
+      if (linea.trim() && !esComentario(linea)) {
+        // Cada tramo visible por separado: el marcado (macros y etiquetas) no se ofrece; el énfasis queda en la frase.
+        let desde = 0;
+        const tramos: [number, number][] = [];
+        for (const m of linea.matchAll(/<<(?:[^>]|>(?!>))*>>|<(?!\/?(?:em|strong|b|i)\b)[^>]*>/g)) { tramos.push([desde, m.index]); desde = m.index + m[0].length; }
+        tramos.push([desde, linea.length]);
+        for (const [a, b] of tramos) {
+          const t = linea.slice(a, b).replace(/^\s*(?:!{1,3}|\*(?=\s))?\s*/, '').trimEnd();
+          if (!palabras.test(t)) continue;
+          const ini = p + a + linea.slice(a, b).indexOf(t);
+          salida.push({ texto: t, lugar: { archivo, inicio: ini, fin: ini + t.length, clase: 'pasaje', ...(grupo ? { grupo } : {}) } });
+        }
       }
       p += linea.length + 1;
     }
@@ -156,6 +164,7 @@ function archivos(raiz: string, ruta: string, ext: string): string[] {
   });
 }
 
+const GRUPO_INTRO = 'Intro, portada y prólogo';
 const GRUPOS: [RegExp, string][] = [
   [/juego\.twee$/, 'Pantallas, menú e instrucciones'], [/^motor\/|entrada\.ts$/, 'Mensajes del juego'], [/^consola/, 'Consola'],
   [/^config\/reglas/, 'Nombres de variables, pasos y etapas'], [/^config\/perfiles/, 'Personajes de inicio'],
@@ -173,9 +182,10 @@ export function indexar(raiz: string): Texto[] {
   for (const { texto, lugar } of sueltos) {
     const t = porTexto.get(texto);
     if (t) t.lugares.push(lugar);
-    else porTexto.set(texto, { texto, grupo: GRUPOS.find(([re]) => re.test(lugar.archivo))?.[1] ?? relative(raiz, lugar.archivo), lugares: [lugar] });
+    else porTexto.set(texto, { texto, grupo: lugar.grupo ?? GRUPOS.find(([re]) => re.test(lugar.archivo))?.[1] ?? relative(raiz, lugar.archivo), lugares: [lugar] });
   }
-  return [...porTexto.values()];
+  // La intro primero: es lo que se busca al abrir el editor.
+  return [...porTexto.values()].sort((a, b) => Number(b.grupo === GRUPO_INTRO) - Number(a.grupo === GRUPO_INTRO));
 }
 
 /** Lo que un texto nuevo tiene que conservar: huecos ${…}, llaves {…}, enlaces [[…]] y macros <<…>>. */
