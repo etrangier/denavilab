@@ -1,10 +1,12 @@
 // Fase 2, tanda 1 (DISENO_PUBLICO.md §13): situaciones por etapa con condiciones, y personas con arco.
 import { describe, expect, it } from 'vitest';
+import { rondaConFecha } from '../motor/calendario.ts';
 import { mundoPorDefecto } from '../motor/cargar.ts';
 import { cumpleCondiciones, nuevaPartida } from '../motor/partida.ts';
 import { estadoCon, mundo, perfilEjemplo } from './ayuda.ts';
 
 const m = mundoPorDefecto();
+const r = m.reglas;
 const s = (id: string) => m.catalogo.situaciones.find((x) => x.id === id)!;
 const TANDA_1 = [
   'hugo_caja', 'comentario_lejano', 'vecino_ruido', 'nota_medio', 'francisca_arreglo', 'rodrigo_mezcla',
@@ -59,8 +61,9 @@ describe('tanda 1 de la fase 2', () => {
     const fonda = s('fonda_fiestas_patrias');
     expect(fonda.meses).toEqual([9]);
     const e = { ...estadoCon(mundo()), etapa: 1 };
-    expect(cumpleCondiciones(fonda, { ...e, ronda: 1 }, m.reglas)).toBe(false); // dic–feb
-    expect(cumpleCondiciones(fonda, { ...e, ronda: 4 }, m.reglas)).toBe(true); // sep–nov
+    expect(cumpleCondiciones(fonda, { ...e, ronda: 1 }, m.reglas)).toBe(false); // diciembre
+    expect(cumpleCondiciones(fonda, { ...e, ronda: rondaConFecha(2027, 9, 13, r) }, m.reglas)).toBe(true); // una semana de septiembre
+    expect(cumpleCondiciones(fonda, { ...e, ronda: rondaConFecha(2027, 10, 11, r) }, m.reglas)).toBe(false); // octubre
   });
 
   // Tanda 4 (§13c): Circuito con al menos 12 exclusivas; lo grande pide reputación; Nicolás vuelve como manager.

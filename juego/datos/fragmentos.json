@@ -12,6 +12,6 @@
     { "id": "gran_exito_en_vivo", "texto": "Al terminar alguien se acerca a preguntarte cómo se llama el proyecto. Lo anotas en el teléfono mientras te lo dicta, mal escrito, y te da lo mismo.", "nota": "Lo que pasa cuando un set en vivo sale muy bien: alguien quiere saber tu nombre." },
     { "id": "fracaso_en_vivo", "texto": "El local sigue comiendo. Nadie aplaude ni abuchea; simplemente nadie estaba escuchando. Guardas todo más rápido de lo que lo sacaste.", "nota": "Lo que pasa cuando un set de fondo no funciona: indiferencia, no abucheo." },
     { "id": "el_ferry", "texto": "Cruzas el estrecho con el equipo en dos bolsos, el viento de costado y la cuenta del pasaje en la cabeza.", "nota": "Ir a tocar al otro lado del estrecho (bar de Jonathan, fechas afuera): el viaje cuesta plata y horas." },
-    { "id": "fin_de_trimestre", "texto": "El trimestre se cierra como se cierran todos: con menos hecho de lo que pensabas y una o dos cosas que sí quedaron.", "nota": "Cierre genérico de un trimestre sin apuesta grande. Para consecuencias que no necesitan más." }
+    { "id": "fin_de_trimestre", "texto": "La semana se cierra como se cierran todas: con menos hecho de lo que pensabas y una o dos cosas que sí quedaron.", "nota": "Cierre genérico de una semana sin apuesta grande. Para consecuencias que no necesitan más." }
   ]
 }

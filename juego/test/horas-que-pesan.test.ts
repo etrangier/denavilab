@@ -70,11 +70,11 @@ describe('R4: fallar preparado no es fallar improvisando', () => {
 });
 
 describe('R5: el plan muestra lo que va a mover', () => {
-  it('la proyección coincide con las habilidades tras cerrar la ronda con ese plan', () => {
+  it('la proyección a una semana coincide con las habilidades tras cerrar la semana con ese plan', () => {
     const m = con([SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, SIN_RIESGO]);
     const e = conOpciones(m, [opcion({ id: 'a', prob: 50 })]);
     const plan = { ...e.plan, produccion: 6, difusion: 3, practica: { teclado: 2 as number }, modos: { teclado: 'metodo' as const } };
-    const proyeccion = proyectarPlan(e, plan, m.reglas);
+    const proyeccion = proyectarPlan(e, plan, m.reglas, 1);
     expect(proyeccion.produccion).toBeGreaterThan(e.habilidades.produccion);
     const d = jugar(e, { opcion: 'a', inversion: 0, plan }, m);
     for (const h of ['produccion', 'mezcla', 'difusion', 'teclado'] as const) expect(d.habilidades[h]).toBeCloseTo(proyeccion[h], 3);

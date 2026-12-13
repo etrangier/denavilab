@@ -424,7 +424,7 @@
             "nombre": "Residencia en Pulso Austral",
             "pesosMes": 80000,
             "horasSemana": 4,
-            "rondas": 4
+            "meses": 12
           },
           "cantidades": {
             "oyentes": 20
@@ -467,7 +467,7 @@
             "nombre": "Apertura ambient en Pulso Austral",
             "pesosMes": 60000,
             "horasSemana": 3,
-            "rondas": 4
+            "meses": 12
           }
         },
         {
@@ -667,7 +667,7 @@
           "prob": 45,
           "habilidad": "sonido",
           "diferido": {
-            "rondas": 1
+            "semanas": 13
           },
           "multiplicaOyentes": 4,
           "exito": {
@@ -687,7 +687,7 @@
           "prob": 25,
           "habilidad": "difusion",
           "diferido": {
-            "rondas": 1
+            "semanas": 13
           },
           "ingreso": 300000,
           "multiplicaOyentes": 4,
@@ -1124,7 +1124,7 @@
       "opciones": [
         {
           "id": "parar",
-          "texto": "Te tomas un trimestre sin toques nuevos",
+          "texto": "Te tomas tres meses sin toques nuevos",
           "prob": 80,
           "habilidad": null,
           "exito": {
@@ -1195,7 +1195,7 @@
             "nombre": "Mentoría en Sonido Joven",
             "pesosMes": 120000,
             "horasSemana": 3,
-            "rondas": 4
+            "meses": 12
           }
         },
         {

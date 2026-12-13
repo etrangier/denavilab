@@ -100,7 +100,7 @@
         },
         {
           "id": "plan",
-          "texto": "Le propones un plan: una canción cada trimestre",
+          "texto": "Le propones un plan: una canción cada tres meses",
           "prob": 30,
           "habilidad": "sonido",
           "exito": {
@@ -810,7 +810,7 @@
         },
         {
           "id": "terminar_uno",
-          "texto": "Dedicas el trimestre a terminar y mezclar bien un solo tema",
+          "texto": "Te dedicas a terminar y mezclar bien un solo tema",
           "prob": 55,
           "habilidad": "mezcla",
           "costo": {

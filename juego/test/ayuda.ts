@@ -2,24 +2,49 @@ import { cargarPerfil, type Perfil } from '../config/perfil.ts';
 import { reglasPorDefecto, type Reglas, type VarId } from '../config/reglas.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
 import { pesosParaCaja, sincronizarCaja } from '../motor/finanzas.ts';
-import { nuevaPartida } from '../motor/partida.ts';
-import type { Estado, Mundo, OpcionPreparada } from '../motor/tipos.ts';
+import { jugar, nuevaPartida, PAUSA, SEGUIR } from '../motor/partida.ts';
+import type { Estado, Jugada, Mundo, OpcionPreparada } from '../motor/tipos.ts';
 
 export function perfilEjemplo(): Perfil {
   return cargarPerfil(RUTA_PERFIL_EJEMPLO);
 }
 
+/**
+ * El mundo de las pruebas: igual al del juego, salvo que toda semana trae una situación (DISENO_SEMANAS.md),
+ * para que las pruebas de cada mecánica jueguen opciones sin topar con semanas de rutina. Las pruebas de las
+ * semanas de rutina bajan `semanas.probSituacion` ellas mismas.
+ */
 export function mundo(cambios: (r: Reglas) => void = () => {}): Mundo {
   const m = mundoPorDefecto();
   const r = structuredClone(m.reglas);
+  siempreHaySituacion(r);
   cambios(r);
   return { ...m, reglas: r };
 }
 
 export function reglas(cambios: (r: Reglas) => void = () => {}): Reglas {
   const r = reglasPorDefecto();
+  siempreHaySituacion(r);
   cambios(r);
   return r;
+}
+
+export function siempreHaySituacion(r: Reglas): void {
+  r.semanas.probSituacion = 100;
+  r.semanas.tope = 100;
+  // Las pruebas de riesgo hablan de la probabilidad sin repartir; la repartición tiene su propia prueba.
+  r.riesgo.repartirEn = 1;
+}
+
+/** Juega la semana: «seguir» si es de rutina, la jugada dada si trae situación. */
+export function jugarOSeguir(e: Estado, j: Jugada, m: Mundo): Estado {
+  return jugar(e, e.situacion === null ? { opcion: SEGUIR, inversion: 0, ...(j.plan ? { plan: j.plan } : {}) } : j, m);
+}
+
+/** Juega semanas de rutina (o con la jugada dada) hasta que la ronda sea `ronda`. */
+export function avanzarHasta(e: Estado, ronda: number, m: Mundo, j: Jugada = { opcion: PAUSA, inversion: 0 }): Estado {
+  while (!e.fin && e.ronda < ronda) e = jugarOSeguir(e, j, m);
+  return e;
 }
 
 /**
@@ -32,7 +57,7 @@ export function estadoCon(m: Mundo, vars: Partial<Record<VarId, number>> = {}, e
   if (vars.caja !== undefined) {
     d.finanzas = { ...d.finanzas, flujo: 0 };
     d.finanzas.pesos = pesosParaCaja(vars.caja, d.finanzas, m.reglas);
-    d.finanzas.trimestre = { ...d.finanzas.trimestre, pesosInicio: d.finanzas.pesos };
+    d.finanzas.mes = { ...d.finanzas.mes, pesosInicio: d.finanzas.pesos };
   }
   return d;
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { JugadaInvalida, jugar, nuevaPartida, PAUSA, probabilidadMostrada, reconstruir } from '../motor/partida.ts';
 import { gastoMensual } from '../motor/finanzas.ts';
 import type { Estado, Jugada, Mundo, OpcionPreparada } from '../motor/tipos.ts';
-import { congelar, dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
+import { avanzarHasta, congelar, dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
 
 const SIN_RIESGO = 100; // un dado de riesgo que nunca dispara el evento
 
@@ -86,9 +86,9 @@ describe('resolver una opción', () => {
     expect(d.registro.tiradas.filter((x) => x.tipo === 'opcion' && x.ronda === 1)).toHaveLength(0);
   });
 
-  it('inversión personal: cuesta 5% del sueldo por punto y suma 10', () => {
+  it('inversión personal: cuesta 5% del sueldo por punto, es gasto musical del mes y suma 10', () => {
     const m = con([55, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a', prob: 50 })], { caja: 5 });
+    const e = conOpciones(m, [opcion({ id: 'a', prob: 50 })], { caja: 5 }, { ronda: 4 }); // la semana 4 cierra el mes
     expect(probabilidadMostrada(e, e.situacion!.opciones[0]!, 1, m)).toBe(60);
     const d = jugar(e, elegir('a', 1), m);
     expect(d.registro.pesos.find((x) => x.concepto.startsWith('Inversión'))?.monto).toBe(-e.finanzas.sueldo * 0.05);
@@ -132,11 +132,11 @@ describe('evento de riesgo', () => {
 });
 
 describe('red de seguridad y Game Over', () => {
-  it('tras quedar en la cuerda, la ronda siguiente trae una recuperación de 55% o más', () => {
+  it('tras quedar en la cuerda, la semana siguiente trae una recuperación de 55% o más', () => {
     // Caja 1 (en sobregiro) y un golpe que pasa el límite: la cuerda la deja en 1 y
-    // el exceso se vuelve un crédito de emergencia.
+    // el exceso se vuelve un crédito de emergencia. En la semana 2 no caen el arriendo ni el sueldo.
     const m = con([60, SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a', fracaso: { caja: -3 } })], { caja: 1 });
+    const e = conOpciones(m, [opcion({ id: 'a', fracaso: { caja: -3 } })], { caja: 1 }, { ronda: 2 });
     const d = jugar(e, elegir('a'), m);
     expect(d.cuerda.usos.caja).toBe(1);
     expect(d.finanzas.deudas.some((x) => x.nombre === 'Crédito de emergencia')).toBe(true);
@@ -146,7 +146,7 @@ describe('red de seguridad y Game Over', () => {
     expect(rec!.prob).toBeGreaterThanOrEqual(55);
   });
 
-  it('el recurso de apoyo aparece cuando corresponde y no se repite antes de 2 rondas', () => {
+  it('el recurso de apoyo aparece cuando corresponde y no se repite antes de 26 semanas', () => {
     const m = con([40, SIN_RIESGO, 40, SIN_RIESGO]);
     const e = conOpciones(m, [opcion({ id: 'a', exito: {} })], { motivacion: 2, salud: 2 });
     const d = jugar(e, elegir('a'), m);
@@ -170,24 +170,34 @@ describe('red de seguridad y Game Over', () => {
 });
 
 describe('meta: vivir de la música', () => {
-  it('se logra tras 4 rondas seguidas cubriendo el costo de vida, y la partida sigue', () => {
-    // La ronda 4 (sep–nov 2027) cierra con la renovación de diciembre: un dado más (50 = renovado).
-    const m: Mundo = { ...mundo(), metaCubre: () => true, d100: dadosFijos([SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, 50, SIN_RIESGO]) };
+  it('se logra tras 12 meses seguidos cubriendo el costo de vida, medidos al cierre de mes, y la partida sigue', () => {
+    // La semana 52 cierra noviembre de 2027 (el mes 12) y trae la renovación: un dado más (50 = renovado).
+    const m: Mundo = { ...mundo(), metaCubre: () => true, d100: dadosFijos([...Array(52).fill(SIN_RIESGO), 50, SIN_RIESGO, SIN_RIESGO]) };
     let e = nuevaPartida(perfilEjemplo(), 'meta', m);
-    for (let i = 0; i < 4; i++) e = jugar(e, elegir(PAUSA), m);
+    e = avanzarHasta(e, 49, m); // 11 meses cubiertos (hasta octubre)
+    expect(e.meta.mesesCubiertos).toBe(11);
+    expect(e.meta.lograda).toBe(false);
+    e = avanzarHasta(e, 52, m);
+    expect(e.meta.lograda).toBe(false); // la semana 52 todavía no se jugó
+    e = jugar(e, elegir(PAUSA), m);
     expect(e.fin).toBeNull();
     expect(e.meta.lograda).toBe(true);
-    expect(e.meta.rondaLograda).toBe(4);
+    expect(e.meta.rondaLograda).toBe(52);
     e = jugar(e, elegir(PAUSA), m);
-    expect(e.ronda).toBe(6);
+    expect(e.ronda).toBe(54);
   });
 
-  it('una ronda sin cubrir reinicia la cuenta', () => {
+  it('un mes sin cubrir gasta el mes de gracia del año; el segundo reinicia la cuenta', () => {
     let n = 0;
-    const m: Mundo = { ...mundo(), metaCubre: () => (n++ % 3) !== 2, d100: dadosFijos(Array(3).fill(SIN_RIESGO)) };
+    const m: Mundo = { ...mundo(), metaCubre: () => (n++ % 3) !== 2, d100: dadosFijos(Array(30).fill(SIN_RIESGO)) };
     let e = nuevaPartida(perfilEjemplo(), 'meta2', m);
-    for (let i = 0; i < 3; i++) e = jugar(e, elegir(PAUSA), m);
-    expect(e.meta.rondasCubiertas).toBe(0);
+    e = avanzarHasta(e, 13, m); // diciembre y enero cubiertos, febrero no (cierra en la semana 12)
+    expect(e.meta.mesesCubiertos).toBe(2);
+    expect(e.meta.graciaUsada).toBe(12);
+    expect(e.registro.eventos.some((x) => x.id === 'mes_de_gracia' && x.ronda === 12)).toBe(true);
+    e = avanzarHasta(e, 27, m); // marzo y abril cubiertos, mayo no (cierra en la semana 26): ya no hay gracia
+    expect(e.meta.mesesCubiertos).toBe(0);
+    expect(e.meta.graciaUsada).toBe(12);
     expect(e.meta.lograda).toBe(false);
   });
 });

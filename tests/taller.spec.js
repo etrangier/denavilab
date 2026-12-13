@@ -852,7 +852,7 @@ test('life: el prototipo carga con su portada, muestra la pieza y empieza una vi
   await expect(page.locator('.prologo')).toBeVisible();  // el prólogo (DISENO_ORIENTACION §2)
   await page.getByRole('button', { name: 'Empezar', exact: true }).click();
   await expect(page.locator('.escena img')).toBeVisible();
-  await expect(page.getByText(/Trimestre 1/)).toBeVisible();
+  await expect(page.getByText(/Semana del 7 de diciembre de 2026/)).toBeVisible();
   expect(faltantes, faltantes.join('\n')).toEqual([]);
   expect(errores, errores.join('\n')).toEqual([]);
 });

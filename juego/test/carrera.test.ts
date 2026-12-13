@@ -6,7 +6,7 @@ import {
 import { descanso } from '../motor/horas.ts';
 import { jugar, nuevaPartida, PAUSA } from '../motor/partida.ts';
 import type { Estado, Mundo, OpcionPreparada } from '../motor/tipos.ts';
-import { dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
+import { avanzarHasta, dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
 
 const SIN_RIESGO = 100;
 const m0 = mundo();
@@ -48,22 +48,28 @@ describe('publicar', () => {
     expect(b.carrera.multiplicador).toBe(1);
   });
 
-  it('publicar cuesta 2 horas por canción en la semana del trimestre', () => {
+  it('publicar cuesta 2 horas por canción, enteras en la semana en que publicas', () => {
     const b = nueva();
-    const d = descanso(b, r);
+    b.cantidades.cancionesTerminadas = 1;
     b.plan = { ...b.plan, publicar: 1 };
-    expect(descanso(b, r)).toBeCloseTo(d - 2 / 13);
+    const d = descanso(b, r);
+    publicar(b, r);
+    expect(b.finanzas.semana.horasOpcion).toBe(2);
+    expect(descanso(b, r)).toBeCloseTo(d - 2);
   });
 });
 
 describe('oyentes que bajan', () => {
-  it('tras 2 rondas sin publicar, −10% por ronda, con piso del 30% del máximo', () => {
+  it('tras 6 meses sin publicar, −3,5% por mes, con piso del 30% del máximo', () => {
     const b = nueva();
     b.cantidades.oyentes = 100;
     b.carrera.oyentesMax = 100;
-    b.ronda = 2;
+    b.ronda = 26; // cierre de mayo de 2027: 5 meses desde el inicio, todavía no
     olvidoDeOyentes(b, r);
-    expect(b.cantidades.oyentes).toBe(90);
+    expect(b.cantidades.oyentes).toBe(100);
+    b.ronda = 30; // cierre de junio: 6 meses
+    olvidoDeOyentes(b, r);
+    expect(b.cantidades.oyentes).toBe(96);
     b.cantidades.oyentes = 31;
     olvidoDeOyentes(b, r);
     expect(b.cantidades.oyentes).toBe(30);
@@ -72,23 +78,26 @@ describe('oyentes que bajan', () => {
   it('si publicaste hace poco, no bajan', () => {
     const b = nueva();
     b.cantidades.oyentes = 100;
-    b.carrera.ultimaPublicacion = 1;
-    b.ronda = 2;
+    b.carrera.ultimaPublicacion = 13; // marzo de 2027
+    b.ronda = 30; // junio: 3 meses
     olvidoDeOyentes(b, r);
     expect(b.cantidades.oyentes).toBe(100);
   });
 });
 
 describe('fuentes de ingreso', () => {
-  it('una opción que sale bien abre una fuente; paga cada mes y usa horas de la semana', () => {
-    const m = con([40, SIN_RIESGO, SIN_RIESGO]);
+  it('una opción que sale bien abre una fuente; paga al cierre de cada mes y usa horas de la semana', () => {
+    // Dados: la opción, el riesgo de la semana 1 y el riesgo de las pausas de las semanas 2 a 4.
+    const m = con([40, SIN_RIESGO, SIN_RIESGO, SIN_RIESGO, SIN_RIESGO]);
     const fuente = { id: 'alumnos', nombre: 'Alumnos particulares', pesosMes: 100_000, horasSemana: 3 };
     const e = conOpciones(m, [opcion({ id: 'a', fuente })]);
-    const d = jugar(e, { opcion: 'a', inversion: 0 }, m);
+    let d = jugar(e, { opcion: 'a', inversion: 0 }, m);
     expect(d.carrera.fuentes.map((f) => f.id)).toEqual(['alumnos']);
-    expect(d.registro.pesos.find((x) => x.concepto === 'Alumnos particulares')!.monto).toBe(300_000);
-    expect(d.finanzas.historial.at(-1)!.ingresoMusical).toBeGreaterThanOrEqual(300_000);
+    expect(d.registro.pesos.find((x) => x.concepto === 'Alumnos particulares')).toBeUndefined(); // todavía no cierra el mes
     expect(descanso(d, r)).toBeCloseTo(descanso({ ...d, carrera: { ...d.carrera, fuentes: [] } }, r) - 3);
+    d = avanzarHasta(d, 5, m); // la semana 4 cierra diciembre
+    expect(d.registro.pesos.filter((x) => x.concepto === 'Alumnos particulares').map((x) => x.monto)).toEqual([100_000]);
+    expect(d.finanzas.historial.at(-1)!.ingresoMusical).toBeGreaterThanOrEqual(100_000);
   });
 
   it('una fuente con duración termina', () => {
@@ -98,11 +107,15 @@ describe('fuentes de ingreso', () => {
     expect(b.carrera.fuentes).toHaveLength(0);
   });
 
-  it('si no das abasto con tus horas, pierdes una fuente', () => {
-    const m = con([SIN_RIESGO]);
-    const e = conOpciones(m, [opcion({ id: 'a' })]);
-    e.carrera.fuentes = [{ id: 'x', nombre: 'Residencia', pesosMes: 1, horasSemana: 200, desde: 1, restantes: null }];
-    const d = jugar(e, pausa, m);
+  it('si no das abasto con tus horas, al cierre del mes pierdes una fuente', () => {
+    const m = con([SIN_RIESGO, SIN_RIESGO]);
+    const e = conOpciones(m, [opcion({ id: 'a' })], { ronda: 3 });
+    // Un poco más de lo que te queda libre: descanso negativo, sin tumbar la salud.
+    const horas = Math.ceil(descanso(e, r)) + 1;
+    e.carrera.fuentes = [{ id: 'x', nombre: 'Residencia', pesosMes: 1, horasSemana: horas, desde: 1, restantes: null }];
+    let d = jugar(e, pausa, m); // semana 3: no cierra el mes
+    expect(d.carrera.fuentes).toHaveLength(1);
+    d = jugar(d, pausa, m); // semana 4: cierre de diciembre
     expect(d.carrera.fuentes).toHaveLength(0);
     expect(d.registro.eventos.some((x) => x.id === 'fuente_perdida')).toBe(true);
   });
@@ -127,7 +140,7 @@ describe('fuentes de ingreso', () => {
 describe('resultados diferidos', () => {
   it('el dado se tira después, con la probabilidad del momento en que elegiste', () => {
     const m = con([SIN_RIESGO, SIN_RIESGO, 30, SIN_RIESGO]);
-    const o = opcion({ id: 'sello', prob: 50, diferido: { rondas: 1 }, exito: { contactos: 1 }, hitos: { alElegir: [], exito: ['lanzamiento_con_sello'] } });
+    const o = opcion({ id: 'sello', prob: 50, diferido: { semanas: 1 }, exito: { contactos: 1 }, hitos: { alElegir: [], exito: ['lanzamiento_con_sello'] } });
     let e = conOpciones(m, [o]);
     e = jugar(e, { opcion: 'sello', inversion: 0 }, m);
     expect(e.registro.tiradas.some((t) => t.tipo === 'opcion' && t.ronda === 1)).toBe(false);
@@ -153,7 +166,7 @@ describe('Fondo de la Música', () => {
   it('ganarlo firma un convenio; cumplir un hito paga honorarios', () => {
     // Con el perfil de ejemplo la probabilidad es baja (14%): un 5 es éxito grande.
     const m = con([SIN_RIESGO, SIN_RIESGO, 5, 30, SIN_RIESGO]);
-    const o = opcion({ id: 'postular', prob: 30, diferido: { rondas: 1 }, especial: 'fondo', formula: 'fondo', hitos: { alElegir: ['postular_fondo'], exito: ['fondo_ganado'] } });
+    const o = opcion({ id: 'postular', prob: 30, diferido: { semanas: 1 }, especial: 'fondo', formula: 'fondo', hitos: { alElegir: ['postular_fondo'], exito: ['fondo_ganado'] } });
     let e = conOpciones(m, [o]);
     e = jugar(e, { opcion: 'postular', inversion: 0 }, m);
     e = jugar(e, pausa, m);

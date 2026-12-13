@@ -17,12 +17,14 @@ const nueva = (semilla = 'crear', m: Mundo = m0): Estado => structuredClone(nuev
 const H = r.crear.fases;
 
 describe('la vasija de semillas (R5, R9, R10, R14)', () => {
-  it('cada trimestre llega una semilla por vivir, una cada 10 h de escucha, una por moverte y una por lo vivido', () => {
+  it('cada mes llega una semilla por vivir, una cada 10 h de escucha (las semanas del mes), una por moverte y una por lo vivido', () => {
     const b = nueva();
-    b.plan = { ...b.plan, escucha: { horas: 2, estilo: 'Ambient' }, habitos: ['movimiento'] };
+    b.plan = { ...b.plan, escucha: { horas: 3, estilo: 'Ambient' }, habitos: ['movimiento'] };
+    b.mesEnCurso.semanas = 4;
     juntarSemillas(b, 'Synth pop', r);
     const origenes = b.crear.vasija.map((s) => s.origen);
-    expect(origenes.filter((x) => x === 'algo que escuchaste')).toHaveLength(Math.floor((2 * r.horas.semanasPorRonda) / 10));
+    expect(origenes.filter((x) => x === 'algo que escuchaste')).toHaveLength(Math.floor((3 * 4) / r.crear.horasEscuchaPorSemilla));
+    expect(b.crear.restoEscucha).toBe((3 * 4) % r.crear.horasEscuchaPorSemilla); // lo que sobra espera al mes siguiente
     expect(origenes).toContain('algo que te pasó');
     expect(origenes).toContain('una caminata');
     expect(b.crear.vasija.find((s) => s.origen === 'lo que viviste')!.estilo).toBe('Synth pop');
@@ -36,10 +38,10 @@ describe('la vasija de semillas (R5, R9, R10, R14)', () => {
     expect(b.crear.vasija).toHaveLength(r.crear.vasijaMax);
   });
 
-  it('cada diciembre, una idea guardada más de un año pierde energía (R36)', () => {
+  it('cada diciembre, una idea guardada 52 semanas o más pierde energía (R36)', () => {
     const b = nueva();
     b.crear.vasija = [{ id: 1, origen: 'x', estilo: 'x', energia: 6, ronda: 1 }, { id: 2, origen: 'y', estilo: 'y', energia: 6, ronda: 4 }];
-    b.ronda = 5;
+    b.ronda = 53;
     envejecerVasija(b, r);
     expect(b.crear.vasija.map((s) => s.energia)).toEqual([6 - r.crear.energiaOlvido, 6]);
   });
@@ -67,7 +69,7 @@ describe('la canción en cuatro fases (R28, R29, R31, R35)', () => {
     expect(b.registro.eventos.filter((x) => x.tipo === 'cancion').map((x) => x.id)).toEqual(['empezada', 'terminada']);
   });
 
-  it('las horas que no alcanzan quedan en la fase, y siguen el trimestre siguiente', () => {
+  it('las horas que no alcanzan quedan en la fase, y siguen la semana siguiente', () => {
     const b = nueva();
     producirCanciones(b, 20, siempre);
     expect(b.crear.canciones[0]).toMatchObject({ fase: 'construccion', horas: 20 - H.experimentacion });
@@ -110,18 +112,18 @@ describe('la canción en cuatro fases (R28, R29, R31, R35)', () => {
     expect(b.crear.vasija.at(-1)!.origen).toContain(c.nombre);
   });
 
-  it('una canción atascada que nadie mira termina en el cajón', () => {
+  it('una canción atascada que nadie mira en 39 semanas termina en el cajón', () => {
     const b = nueva();
     const c = empezarCancion(b, r);
     c.atascada = 2;
     c.ultima = b.ronda;
-    b.ronda += r.crear.cajonRondas;
+    b.ronda += r.crear.cajonSemanas;
     cajon(b, r);
     expect(b.crear.canciones).toHaveLength(0);
     expect(b.registro.eventos.at(-1)!.texto).toContain('cajón');
   });
 
-  it('R32 Impulso: si la trabajaste el trimestre anterior, las horas rinden 10% más', () => {
+  it('R32 Impulso: si la trabajaste la semana anterior, las horas rinden 10% más', () => {
     const b = nueva();
     producirCanciones(b, H.experimentacion + 5, siempre); // construcción con 5 h
     b.ronda++;

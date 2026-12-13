@@ -239,7 +239,7 @@
       "nombre": "Jueves y viernes en el restorán de la costanera",
       "pesosMes": 80000,
       "horasSemana": 3,
-      "rondas": 4
+      "meses": 12
      },
      "exito": {
       "contactos": 1
@@ -271,7 +271,7 @@
       "nombre": "Jueves y viernes en el restorán de la costanera",
       "pesosMes": 80000,
       "horasSemana": 3,
-      "rondas": 4
+      "meses": 12
      },
      "exito": {
       "contactos": 2
@@ -304,7 +304,7 @@
       "nombre": "Jueves y viernes en el restorán de la costanera (negociado)",
       "pesosMes": 120000,
       "horasSemana": 3,
-      "rondas": 4
+      "meses": 12
      },
      "exito": {
       "credibilidad": 1
@@ -536,7 +536,7 @@
       "nombre": "Temporada de verano en tres locales",
       "pesosMes": 200000,
       "horasSemana": 8,
-      "rondas": 1
+      "meses": 3
      },
      "exito": {
       "contactos": 2
@@ -568,7 +568,7 @@
       "nombre": "Temporada de verano en la terraza",
       "pesosMes": 100000,
       "horasSemana": 4,
-      "rondas": 1
+      "meses": 3
      },
      "exito": {
       "contactos": 1,
@@ -621,11 +621,11 @@
     "institucion": true
    },
    "texto": "El restorán cambió de dueño. El nuevo te escucha un jueves entero y al cierre te dice que lo tuyo es «muy tranquilo», que quiere algo más alegre, que la gente venga a quedarse.",
-   "nota": "El local cambia de dueño: el final posible del arco tras tres trimestres. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»).",
+   "nota": "El local cambia de dueño: el final posible del arco tras nueve meses. Obliga a elegir entre renegociar, quedarse peor o soltar la fuente («te vas»).",
    "condiciones": [
     {
      "fuente": "restoran",
-     "min": 3
+     "min": 9
     }
    ],
    "peso": 2,
@@ -771,11 +771,11 @@
        "camino_del_sampler"
       ]
      },
-     "consecuencia": "El SX plateado llega en una caja de zapatos, con la tarjeta del dueño anterior. Un trimestre para tenerlo en las manos; después, los efectos están a un botón. La semana queda ordenada: seis horas de ritmos, dos de ensayar."
+     "consecuencia": "El SX plateado llega en una caja de zapatos, con la tarjeta del dueño anterior. Tres meses para tenerlo en las manos; después, los efectos están a un botón. La semana queda ordenada: seis horas de ritmos, dos de ensayar."
     },
     {
      "id": "probar",
-     "texto": "Lo pruebas un trimestre sin decidir nada: ensayas dos horas a la semana y ves",
+     "texto": "Lo pruebas tres meses sin decidir nada: ensayas dos horas a la semana y ves",
      "prob": 90,
      "habilidad": null,
      "semana": {
@@ -811,7 +811,7 @@
    "texto": "Tienes un sábado comprometido y cuarenta minutos de música en {samplear}. Faltan veinte. En la pantalla, los ritmos de la semana; en la cocina, la tetera que ya grabaste una vez.",
    "nota": "Componer para el circuito (DISENO_SAMPLER_EN_VIVO.md §4.2): la semana de producir, hecha relato. Cuatro formas de llenar lo que falta; «con lo que hay» castiga la credibilidad si sale mal.",
    "repetible": true,
-   "peso": 1.0,
+   "peso": 1,
    "escena": "escena_47",
    "condiciones": [
     {
@@ -990,7 +990,7 @@
    },
    "texto": "Al terminar, uno de la mesa del fondo se acerca mientras guardas los cables: también tiene un sampler, dice, pero no le saca eso. Se llama Tomás y quiere saber cómo lo haces.",
    "nota": "Alguien del público que pregunta (DISENO_SAMPLER_EN_VIVO.md §4.4): Tomás, persona nueva con arco corto. Mostrar ahí mismo lo mete en la red; tocar los dos abre el hito colaborador.",
-   "peso": 1.0,
+   "peso": 1,
    "escena": "escena_62",
    "condiciones": [
     {

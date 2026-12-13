@@ -21,12 +21,12 @@ import { capacidades, conTuEquipo, enUso, NOMBRE_CAPACIDAD, precioVenta } from '
 import { TIPOS_EQUIPO, type TipoEquipo } from '../datos/esquema.ts';
 import type { Maqueta } from '../motor/tipos.ts';
 import { mundoPorDefecto, RUTA_PERFIL_EJEMPLO } from '../motor/cargar.ts';
-import { cerrarPartida, JugadaInvalida, jugar, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
-import { periodoDeRonda } from '../motor/calendario.ts';
+import { cerrarPartida, JugadaInvalida, jugar, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA, probabilidadMostrada, SEGUIR } from '../motor/partida.ts';
+import { mesAbsoluto, periodoDeRonda } from '../motor/calendario.ts';
 import { epilogo } from '../motor/epilogo.ts';
 import { defDe, quienLaManda } from '../motor/convocatorias.ts';
 import { cargarSnapshot, importarPartida } from '../motor/importar.ts';
-import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../motor/reglas.ts';
+import { alerta, modificadorHabilidad, probabilidadRiesgo, repartirRiesgo } from '../motor/reglas.ts';
 import { inversionMaxima } from '../motor/finanzas.ts';
 import type { Estado, Mundo, Plan } from '../motor/tipos.ts';
 
@@ -179,18 +179,18 @@ function mostrarFinanzas(e: Estado, m: Mundo): void {
   const f = e.finanzas;
   const libro = e.registro.pesos.filter((x) => x.ronda === e.ronda - 1);
   if (libro.length) {
-    console.log('Libro del trimestre anterior:');
+    console.log('Libro de la semana anterior:');
     for (const a of libro) console.log(`  ${a.concepto.padEnd(48)} ${clp(a.monto).padStart(12)}`);
   }
   const g = gastoMensual(f);
   const empleo = f.empleo === 'empleado' ? (e.plan.jornada === 'media' ? 'media jornada' : 'con contrato')
-    : f.empleo === 'cesante' ? (f.cesantiaRondas > 0 ? `sin contrato (cesantía ${f.cesantiaRondas} ronda(s) más)` : 'sin contrato') : 'renunciaste';
+    : f.empleo === 'cesante' ? (f.cesantiaMeses > 0 ? `sin contrato (cesantía ${f.cesantiaMeses} mes(es) más)` : 'sin contrato') : 'renunciaste';
   console.log(`Pesos    saldo ${clp(f.pesos)} · colchón ${g > 0 ? dec(f.pesos / g) : '∞'} meses · gasto mensual ${clp(g)} · sueldo ${clp(sueldoEfectivo(e))} (${empleo})`);
   for (const d of f.deudas) {
     console.log(`         ${d.nombre}: ${clp(d.saldo)}, cuota ${clp(d.cuota)}, tasa ${dec(d.tasaMensual * 100)}% mensual${d.tasaSinVerificar ? ' (valor de juego, sin verificar)' : ''}`);
   }
   const h = f.historial.at(-1);
-  if (h) console.log(`         Música el trimestre anterior: ingresos ${clp(h.ingresoMusical)}, gastos ${clp(h.gastoMusical)}, neto ${clp(h.neto)} (para vivir de ella: ${clp(h.gastoTrimestre)})`);
+  if (h) console.log(`         Música el último mes cerrado: ingresos ${clp(h.ingresoMusical)}, gastos ${clp(h.gastoMusical)}, neto ${clp(h.neto)} (para vivir de ella: ${clp(h.gastoMes)})`);
 }
 
 function mostrarPlan(e: Estado, m: Mundo): void {
@@ -232,7 +232,7 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   if (abiertas.length) {
     const max = m.reglas.vinculos.maxCuidar;
     console.log(`  Con ${m.reglas.vinculos.horasPorPersona} h a la semana o más por persona, el vínculo sube. Puedes cuidar hasta ${max}: ${abiertas.map((x) => `${x.id} (${x.nombre})`).join(', ')}`);
-    p.cuidar = lista(await preguntar('  ¿A quiénes cuidas este trimestre?', p.cuidar.join(', '))).filter((x) => abiertas.some((a) => a.id === x)).slice(0, max);
+    p.cuidar = lista(await preguntar('  ¿A quiénes cuidas en tu semana?', p.cuidar.join(', '))).filter((x) => abiertas.some((a) => a.id === x)).slice(0, max);
   }
   p.habitos = lista(await preguntar(`Hábitos que sostienes (${HABITOS.join(', ')})`, p.habitos.join(', ')))
     .filter((h): h is HabitoId => (HABITOS as readonly string[]).includes(h));
@@ -245,18 +245,18 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   const grabar = lugares.filter((l) => l.tipo === 'grabar');
   if (buscar.length) {
     console.log(`  Buscar discos: ${buscar.map((l) => `${l.id} (${l.horas} h${l.pesos ? `, $${l.pesos.toLocaleString('es-CL')}` : ''})`).join(', ')}`);
-    const b = (await preguntar('  ¿Sales a buscar sonidos este trimestre? (id o Enter = no)', p.buscar ?? '')).trim();
+    const b = (await preguntar('  ¿Sales a buscar sonidos cada mes? (id o Enter = no)', p.buscar ?? '')).trim();
     if (b && buscar.some((l) => l.id === b)) p.buscar = b; else delete p.buscar;
   }
   if (grabar.length) {
     console.log(`  Grabar afuera: ${grabar.map((l) => `${l.id} (${l.horas} h)`).join(', ')}`);
-    const g = (await preguntar('  ¿Grabas afuera este trimestre? (id o Enter = no)', p.grabar ?? '')).trim();
+    const g = (await preguntar('  ¿Grabas afuera cada mes? (id o Enter = no)', p.grabar ?? '')).trim();
     if (g && grabar.some((l) => l.id === g)) p.grabar = g; else delete p.grabar;
   }
   if (e.equipo.tengo.length > 1) {
     // Tener no es usar (DISENO_SETUP.md §2b): con uno solo lo dominas rápido; con todos, más capacidades.
     console.log(`  Tu equipo: ${e.equipo.tengo.map((x) => `${x.id} = ${x.apodo}${x.averiado ? ' (averiado)' : ''}`).join(', ')}`);
-    const ids = lista(await preguntar('  ¿Qué equipos usas este trimestre? (ids separados por coma; Enter = todos)', p.equipo?.join(', ') ?? ''))
+    const ids = lista(await preguntar('  ¿Qué equipos usas? (ids separados por coma; Enter = todos)', p.equipo?.join(', ') ?? ''))
       .filter((x) => e.equipo.tengo.some((t) => t.id === x));
     if (ids.length) p.equipo = ids; else delete p.equipo;
   }
@@ -268,8 +268,8 @@ async function editarPlan(e: Estado, m: Mundo): Promise<Plan> {
   p.escucha.horas = await numero('Horas para escuchar con atención (discos, referentes, análisis)', p.escucha.horas, 0, 40);
   if (p.escucha.horas > 0) p.escucha.estilo = await preguntar('  ¿Qué estilo escuchas?', p.escucha.estilo ?? ppal);
   if (e.finanzas.empleo === 'empleado') p.jornada = await opcionDe('Jornada (renuncia no se deshace)', JORNADAS, p.jornada);
-  const listas = Math.min(r.carrera.publicar.maximoPorRonda, e.cantidades.cancionesTerminadas);
-  if (listas > 0) p.publicar = await numero(`Canciones que publicas este trimestre (tienes ${e.cantidades.cancionesTerminadas} terminadas)`, Math.min(p.publicar, listas), 0, listas);
+  const listas = Math.min(r.carrera.publicar.maximoPorSemana, e.cantidades.cancionesTerminadas);
+  if (listas > 0) p.publicar = await numero(`Canciones que publicas esta semana (tienes ${e.cantidades.cancionesTerminadas} terminadas)`, Math.min(p.publicar, listas), 0, listas);
   if (e.carrera.fuentes.length > 0) {
     const ids = e.carrera.fuentes.map((f) => f.id);
     p.soltar = lista(await preguntar(`Fuentes que sueltas (${ids.join(', ')}; Enter para ninguna)`, '')).filter((x) => ids.includes(x));
@@ -285,11 +285,11 @@ function mostrarProyeccion(e: Estado, p: Plan, m: Mundo): void {
   const r = m.reglas;
   const despues = proyectarPlan(e, p, r);
   const partes = HABILIDADES.filter((h) => despues[h] !== e.habilidades[h]).map((h) => `${h} ${dec(e.habilidades[h])} → ${dec(despues[h])}`);
-  if (!partes.length) { console.log('Este plan no mueve ninguna habilidad este trimestre.'); return; }
+  if (!partes.length) { console.log('Este plan no mueve ninguna habilidad en tres meses.'); return; }
   const d2 = { ...e, plan: p, habilidades: despues };
   const umbrales = APTITUDES_CARRERA.map((a) => [a, modificadorHabilidad(nivelDe(e, a, r), r), modificadorHabilidad(nivelDe(d2, a, r), r)] as const)
     .filter(([, antes, desp]) => antes !== desp).map(([a, antes, desp]) => `${a} ${antes >= 0 ? '+' : ''}${antes} → ${desp >= 0 ? '+' : ''}${desp}`);
-  console.log(`Este trimestre: ${partes.join(' · ')}.` + (umbrales.length ? ` En tus tiradas: ${umbrales.join(' · ')}.` : ''));
+  console.log(`En tres meses: ${partes.join(' · ')}.` + (umbrales.length ? ` En tus tiradas: ${umbrales.join(' · ')}.` : ''));
 }
 
 /** Lo que la escalera agrega: publicar, fuentes de ingreso, lo pendiente y el convenio del Fondo. */
@@ -297,26 +297,26 @@ function mostrarCarrera(e: Estado, m: Mundo): void {
   const r = m.reglas;
   const c = e.carrera;
   const lineas: string[] = [];
-  if (e.plan.publicar > 0) lineas.push(`Este trimestre publicas ${e.plan.publicar} canción(es) (${r.carrera.publicar.horasPorCancion} h cada una).`);
+  if (e.plan.publicar > 0) lineas.push(`Esta semana publicas ${e.plan.publicar} canción(es) (${r.carrera.publicar.horasPorCancion} h cada una).`);
   if (c.multiplicador > 1) lineas.push(`Tu próxima publicación llega a ×${c.multiplicador} oyentes (playlist o sello).`);
-  if (e.cantidades.cancionesPublicadas > 0 && e.plan.publicar === 0 && e.ronda - c.ultimaPublicacion >= r.carrera.oyentes.rondasSinPublicar) {
-    lineas.push(`Si no publicas este trimestre, tus oyentes bajan ${Math.round(r.carrera.oyentes.caida * 100)}% (con piso de ${Math.floor(c.oyentesMax * r.carrera.oyentes.piso)}). Publica desde tu semana (h).`);
+  if (e.cantidades.cancionesPublicadas > 0 && e.plan.publicar === 0 && mesAbsoluto(e.ronda, r) - mesAbsoluto(Math.max(1, c.ultimaPublicacion), r) >= r.carrera.oyentes.mesesSinPublicar) {
+    lineas.push(`Si no publicas este mes, tus oyentes bajan ${Math.round(r.carrera.oyentes.caida * 100)}% (con piso de ${Math.floor(c.oyentesMax * r.carrera.oyentes.piso)}). Publica desde tu semana (h).`);
   }
   for (const f of c.fuentes) {
     const parte = f.inicio !== undefined && e.ronda < f.inicio ? ` · parte en ${periodoDeRonda(f.inicio, r).texto}` : '';
-    lineas.push(`Fuente: ${f.nombre} · ${clp(f.pesosMes)} al mes · ${f.horasSemana} h a la semana · ${f.restantes === null ? 'sin fecha de término' : `${f.restantes} trimestre(s) más`}${parte} (valor de juego, sin verificar)`);
+    lineas.push(`Fuente: ${f.nombre} · ${clp(f.pesosMes)} al mes · ${f.horasSemana} h a la semana · ${f.restantes === null ? 'sin fecha de término' : `${f.restantes} mes(es) más`}${parte} (valor de juego, sin verificar)`);
   }
-  for (const p of c.pendientes) lineas.push(`Pendiente: "${p.opcion.texto}" se resuelve en ${periodoDeRonda(p.ronda, r).texto} (${p.umbral}%).`);
+  for (const p of c.pendientes) lineas.push(`Pendiente: "${p.opcion.texto}" se resuelve la ${periodoDeRonda(p.ronda, r).texto} (${p.umbral}%).`);
   if (c.convenio) {
     const cv = c.convenio;
-    lineas.push(`Convenio del Fondo: hito ${cv.cumplidos + 1} de ${cv.hitos}, vence en ${periodoDeRonda(cv.plazo, r).texto}${cv.prorroga ? ' (ya usaste la prórroga)' : ''}.`);
+    lineas.push(`Convenio del Fondo: hito ${cv.cumplidos + 1} de ${cv.hitos}, vence la ${periodoDeRonda(cv.plazo, r).texto}${cv.prorroga ? ' (ya usaste la prórroga)' : ''}.`);
   }
   // Convocatorias (DISENO_CONVOCATORIAS.md): cuándo cierra, la carta y lo que falta.
   for (const cv of c.convocatorias) {
     const d = defDe(cv.id, r);
     if (!d) continue;
     const nombre = d.nombre.charAt(0).toUpperCase() + d.nombre.slice(1);
-    const cuando = e.ronda < cv.abre ? `abre en ${periodoDeRonda(cv.abre, r).texto}` : e.ronda < cv.cierra ? `cierra en ${periodoDeRonda(cv.cierra, r).texto}` : 'cierra este trimestre';
+    const cuando = e.ronda < cv.abre ? `abre la ${periodoDeRonda(cv.abre, r).texto}` : e.ronda < cv.cierra ? `cierra la ${periodoDeRonda(cv.cierra, r).texto}` : 'cierra esta semana';
     const carta = cv.carta ? `carta ✓ (${cv.carta.nombre}${cv.carta.aliado ? ', aliado' : ''})` : (() => { const q = quienLaManda(e, r); return q ? `falta la carta (puede llegarte sola si sigues cuidando a ${q.nombre})` : 'falta la carta'; })();
     const falta = cv.postulacion !== null ? (cv.inadmisible ? 'inadmisible' : 'postulaste') : 'falta postular';
     lineas.push(`Convocatoria: ${nombre}${cv.complementaria ? ' (ventana complementaria)' : ''} · ${cuando} · ${carta} · ${falta}`);
@@ -335,7 +335,7 @@ function mostrarGente(e: Estado, m: Mundo): void {
   for (const p of [...e.personas].sort((a, b) => b.vinculo - a.vinculo)) {
     const sin = e.ronda - p.ultimoContacto;
     const cuidas = e.plan.cuidar.includes(p.id) ? ' · la cuidas' : '';
-    const visto = p.estado === 'abierto' && sin >= r.vinculos.olvidoTrasRondas ? ` · sin verse hace ${sin} trimestres` : '';
+    const visto = p.estado === 'abierto' && sin >= r.vinculos.olvidoTrasSemanas ? ` · sin verse hace ${sin} semanas` : '';
     const pelea = p.pelea ? ' · PELEA SIN CONVERSAR' : '';
     const sv = p.sinVerificar.length ? ' (confianza sin verificar)' : '';
     const n = p.postergaciones;
@@ -347,7 +347,7 @@ function mostrarGente(e: Estado, m: Mundo): void {
   const prob = probRedTeCuida(e, r);
   console.log(`Cercanas ${cerca.length ? cerca.map((x) => x.nombre).join(', ') : 'nadie'}` +
     (prob > 0 ? ` · si te enfermas, ${prob}% de que alguien te cuide` : cerca.length ? ` · con ${r.vinculos.red.minCercanas} o más cercanas, alguien te puede cuidar si te enfermas` : '') +
-    (e.crecimiento.sinCercanas > 0 ? ` · ${e.crecimiento.sinCercanas} trimestre(s) sin nadie cerca` : ''));
+    (e.crecimiento.sinCercanas > 0 ? ` · ${e.crecimiento.sinCercanas} mes(es) sin nadie cerca` : ''));
   const d = e.crecimiento.diario;
   if (d.length) {
     const res = resiliencia(e, r);
@@ -360,7 +360,7 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
   const r = m.reglas;
   const c = e.crear;
   for (const x of c.canciones) {
-    const atasco = x.atascada >= r.crear.atascoRondas ? ' · en un loop' : '';
+    const atasco = x.atascada >= r.crear.atascoVeces ? ' · en un loop' : '';
     console.log(`Canción  «${x.nombre}» (${x.estilo}) · ${NOMBRE_FASE[x.fase]} ${dec(x.horas)}/${r.crear.fases[x.fase]} h · energía ${x.energia}${atasco}`);
   }
   const mejores = [...c.vasija].sort((a, b) => b.energia - a.energia).slice(0, 3);
@@ -379,7 +379,7 @@ function mostrarCanciones(e: Estado, m: Mundo): void {
     console.log(`Equipo   usas ${enUso(e).map((x) => `${x.apodo} (${dec(e.equipo.dominio[x.id] ?? 0)})`).join(', ') || 'nada'} de ${e.equipo.tengo.length}` +
       (e.equipo.tengo.some((x) => x.averiado) ? ` · averiado: ${e.equipo.tengo.filter((x) => x.averiado).map((x) => x.apodo).join(', ')}` : '') + ' (e = tu equipo)');
     console.log(`Horas    cumpliste ${dec(rs.ultima.cumplidas)} de ${dec(rs.ultima.plan)} h de producción` +
-      (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas === 1 ? '1 trimestre cumpliendo' : `${rs.seguidas} trimestres seguidos cumpliendo`}`) +
+      (rs.profesional ? ' · profesional: te sientas aunque no tengas ganas' : ` · ${rs.seguidas === 1 ? '1 semana cumpliendo' : `${rs.seguidas} semanas seguidas cumpliendo`}`) +
       (e.plan.para ? ` · haces canciones para ${e.plan.para === 'ti' ? 'ti' : 'el algoritmo'}` : '') +
       (c.cartas.length ? ` · cartas del mazo usadas: ${c.cartas.length}/${m.mazo?.length ?? 0}` : ''));
   }
@@ -431,7 +431,7 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   mostrarCarrera(e, m);
   const ultimos = e.registro.cambios.filter((c) => c.ronda === e.ronda - 1);
   if (ultimos.length) {
-    console.log('Lo que pasó el trimestre anterior:');
+    console.log('Lo que pasó la semana anterior:');
     for (const c of ultimos) console.log(`  ${c.variable}: ${c.antes} → ${c.despues}  (${c.causa})`);
   }
   for (const grupo of ['vida', 'carrera'] as const) {
@@ -442,7 +442,7 @@ function mostrarEstado(e: Estado, m: Mundo): void {
   const notas: string[] = [];
   if (e.fracasosSeguidos >= m.reglas.racha.fracasosParaActivar) notas.push(`racha de ${e.fracasosSeguidos} fracasos`);
   if (e.cuerda.activas.length) notas.push(`en la cuerda: ${e.cuerda.activas.join(', ')}`);
-  notas.push(`riesgo este trimestre: ${Math.min(m.reglas.riesgo.tope, probabilidadRiesgo(e.vars, m.reglas) + riesgoDeInvierno(e, m.reglas))}%`);
+  notas.push(`riesgo si pasa algo: ${repartirRiesgo(Math.min(m.reglas.riesgo.tope, probabilidadRiesgo(e.vars, m.reglas) + riesgoDeInvierno(e, m.reglas)), m.reglas)}%`);
   console.log('         ' + notas.join(' · '));
   mostrarFinanzas(e, m);
   mostrarPlan(e, m);
@@ -471,12 +471,12 @@ async function menuEquipo(e: Estado, m: Mundo, compras: { comprar: string[]; ven
     for (const c of eq.catalogo) console.log(`  ${c.id}: ${c.nombre} · ${c.capacidades.map((x) => NOMBRE_CAPACIDAD[x]).join(', ')} · nuevo ${clp(c.precioNuevo)}, usado ${clp(c.precioUsado)}. ${c.descripcion}`);
   }
   if (compras.comprar.length || compras.vender.length) console.log(`\nPara esta jugada: compras ${compras.comprar.join(', ') || '—'}; vendes ${compras.vender.join(', ') || '—'}.`);
-  const comprar = lista(await preguntar('¿Qué compras este trimestre? (ids del catálogo; Enter para nada)', compras.comprar.join(', '))).filter((x) => eq?.catalogo.some((c) => c.id === x));
+  const comprar = lista(await preguntar('¿Qué compras esta semana? (ids del catálogo; Enter para nada)', compras.comprar.join(', '))).filter((x) => eq?.catalogo.some((c) => c.id === x));
   const vender = lista(await preguntar('¿Qué vendes? (ids de tu equipo; Enter para nada)', compras.vender.join(', '))).filter((x) => e.equipo.tengo.some((t) => t.id === x));
   return { comprar, vender };
 }
 
-/** El desafío del trimestre (si practicas con método) y la tarea real (DISENO_CREAR.md, parte C). */
+/** El desafío de la semana (si practicas con método) y la tarea real (DISENO_CREAR.md, parte C). */
 async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: number; tarea?: boolean }> {
   const a = m.aprender;
   const out: { respuesta?: number; tarea?: boolean } = {};
@@ -494,7 +494,7 @@ async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: numb
   }
   const t = a.tareas.find((x) => x.id === e.estudio.tarea);
   if (t) {
-    console.log(`\n✎ Tarea real de este trimestre (${t.habilidad}): ${conTuEquipo(t.texto, e)}`);
+    console.log(`\n✎ Tarea real de esta semana (${t.habilidad}): ${conTuEquipo(t.texto, e)}`);
     const r = (await preguntar('  ¿La hiciste? El juego no lo verifica: es tu bitácora (si/no)', 'no')).toLowerCase();
     if (r === 'si' || r === 'sí') out.tarea = true;
   }
@@ -502,7 +502,11 @@ async function preguntarEstudio(e: Estado, m: Mundo): Promise<{ respuesta?: numb
 }
 
 function mostrarSituacion(e: Estado, m: Mundo): void {
-  const s = e.situacion!;
+  const s = e.situacion;
+  if (!s) {
+    console.log(`\nSemana de rutina (${periodoDeRonda(e.ronda, m.reglas).texto}): no pasa nada especial. Sigues con tu plan.`);
+    return;
+  }
   console.log(`\n${s.persona.nombre}, ${s.persona.rol}:`);
   console.log(`  ${s.texto}\n`);
   s.opciones.forEach((o, i) => {
@@ -512,12 +516,12 @@ function mostrarSituacion(e: Estado, m: Mundo): void {
     const fmt = (ef: Record<string, number | undefined>) => Object.entries(ef).map(([k, v]) => `${k} ${v! > 0 ? '+' : ''}${v}`).join(', ') || 'nada';
     console.log(`  ${i + 1}. ${o.texto}${etiqueta}`);
     const pesos = costoEnPesos(e, o, m.reglas);
-    const extra = [pesos ? clp(pesos) : '', o.horas ? `${o.horas} h en el trimestre` : '', o.ingreso ? `ingreso si sale bien ${clp(o.ingreso)}` : ''].filter(Boolean).join(' · ');
+    const extra = [pesos ? clp(pesos) : '', o.horas ? `${o.horas} h${o.semanas && o.semanas > 1 ? ` en ${o.semanas} semanas` : ' esta semana'}` : '', o.ingreso ? `ingreso si sale bien ${clp(o.ingreso)}` : ''].filter(Boolean).join(' · ');
     console.log(`     ${p}%${mods ? ` (base ${o.prob}; ${mods})` : ''} · costo: ${fmt(o.costo)} · éxito: ${fmt(o.exito)} · fracaso: ${fmt(o.fracaso)}`);
     if (extra) console.log(`     ${extra}`);
     const escalera = [
-      o.fuente ? `abre una fuente: ${o.fuente.nombre}, ${clp(o.fuente.pesosMes)} al mes, ${o.fuente.horasSemana} h a la semana${o.fuente.rondas ? `, ${o.fuente.rondas} trimestres` : ''}` : '',
-      o.diferido ? `el resultado llega en ${periodoDeRonda(e.ronda + o.diferido.rondas, m.reglas).texto}` : '',
+      o.fuente ? `abre una fuente: ${o.fuente.nombre}, ${clp(o.fuente.pesosMes)} al mes, ${o.fuente.horasSemana} h a la semana${o.fuente.meses ? `, ${o.fuente.meses} meses` : ''}` : '',
+      o.diferido ? `el resultado llega la ${periodoDeRonda(e.ronda + o.diferido.semanas, m.reglas).texto}` : '',
       o.multiplicaOyentes ? `tu próxima publicación ×${o.multiplicaOyentes} oyentes` : '',
     ].filter(Boolean).join(' · ');
     if (escalera) console.log(`     ${escalera}`);
@@ -614,7 +618,10 @@ async function principal(): Promise<void> {
     const vista = structuredClone(e);
     responderEstudio(vista, estudio, m.aprender, m.reglas);
     mostrarSituacion(vista, m);
-    const r = (await preguntar(`\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, e = tu equipo, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
+    const rutina = e.situacion === null;
+    const r = (await preguntar(rutina
+      ? `\nEnter o g = seguir con tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, h = cambiar tu semana, b = biblioteca, e = tu equipo, r = registro, c = cerrar la partida, s = salir y guardar`
+      : `\nTu decisión (número, p, h = cambiar tu semana${planNuevo ? ' [plan nuevo listo]' : ''}, b = biblioteca, e = tu equipo, r = registro, c = cerrar la partida, s = salir y guardar)`)).toLowerCase();
     if (r === 'h') { planNuevo = await editarPlan({ ...e, plan: planNuevo ?? e.plan }, m); continue; }
     if (r === 's') { guardar(); console.log('Partida guardada en partidas/.'); break; }
     if (r === 'c') {
@@ -629,7 +636,7 @@ async function principal(): Promise<void> {
       continue;
     }
     const [eleccion, invTxt] = r.split('+');
-    const opcion = eleccion === 'p' ? PAUSA : e.situacion!.opciones[Number(eleccion) - 1]?.id;
+    const opcion = rutina ? (eleccion === '' || eleccion === 'g' ? SEGUIR : undefined) : eleccion === 'p' ? PAUSA : e.situacion!.opciones[Number(eleccion) - 1]?.id;
     if (!opcion) { console.log('  No entendí esa opción.'); continue; }
     try {
       releerMaquetas();

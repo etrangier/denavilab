@@ -30,17 +30,18 @@ import catalogoEquiposJson from '../../datos/equipos/catalogo.json' with { type:
 import lugaresJson from '../../datos/sampledelia/lugares.json' with { type: 'json' };
 import fragmentosJson from '../../datos/fragmentos.json' with { type: 'json' };
 import {
-  cerrarPartida, jugar, JugadaInvalida, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA,
-  probabilidadMostrada, reconstruir,
+  cerrarPartida, jugar, JugadaInvalida, mejorOficio, modificadoresDe, nuevaPartida, oficioQueFalta, PAUSA, probabilidadDeSituacion,
+  probabilidadMostrada, reconstruir, SEGUIR,
 } from '../../motor/partida.ts';
+import { seguirRutina, type ExtrasDeRutina, type Resumen } from '../../motor/rutina.ts';
 import { descanso, nivelDe, proyectarPlan, tiempoLibre } from '../../motor/horas.ts';
-import { edadEnRonda, periodoDeRonda } from '../../motor/calendario.ts';
+import { edadEnRonda, mesAbsoluto, periodoDeRonda, tocaCierreDeMes } from '../../motor/calendario.ts';
 import { epilogo } from '../../motor/epilogo.ts';
 import { costoEnPesos, inversionMaxima, pesosPorPuntoInversion } from '../../motor/finanzas.ts';
 import { grillaEnTexto } from '../../motor/estudio.ts';
 import { conTuEquipo } from '../../motor/equipo.ts';
 import { buscadorDe, conFragmentos } from '../../motor/texto.ts';
-import { alerta, modificadorHabilidad, probabilidadRiesgo } from '../../motor/reglas.ts';
+import { alerta, modificadorHabilidad, probabilidadRiesgo, repartirRiesgo } from '../../motor/reglas.ts';
 import { maquetaDe } from '../../datos/denavilab.ts';
 import { maquetasNuevas } from '../../motor/gustos.ts';
 import { cercanas, probRedTeCuida } from '../../motor/vinculos.ts';
@@ -118,6 +119,11 @@ export function vista() {
   return {
     ronda: e.ronda,
     periodo: periodoDeRonda(e.ronda, r).texto,
+    fecha: periodoDeRonda(e.ronda, r).fecha,
+    // Semanas (DISENO_SEMANAS.md): si esta semana pasa algo y por qué; si cierra el mes; qué pasó en la ronda jugada.
+    semana: { rutina: !e.fin && e.situacion === null, motivo: e.semana.motivo, cierraMes: tocaCierreDeMes(e.ronda, r), probSituacion: probabilidadDeSituacion(e, r) },
+    seguir: SEGUIR,
+    mesesCubiertos: e.meta.mesesCubiertos,
     edad: edadEnRonda(e.perfil.persona.edad, e.ronda, r, e.perfil.persona.mesCumpleanos),
     etapa: {
       indice: e.etapa, nombre: et.nombre, descripcion: et.descripcion, requeridos: et.requeridos,
@@ -127,7 +133,7 @@ export function vista() {
     vida: vars('vida'), carrera: vars('carrera'),
     cantidades: { oyentes: e.cantidades.oyentes, publicadas: e.cantidades.cancionesPublicadas, terminadas: e.cantidades.cancionesTerminadas, pesos: e.finanzas.pesos, pesosTexto: clp(e.finanzas.pesos) },
     horasLibres: dec(tiempoLibre(e, r)), descanso: dec(descanso(e, r)),
-    riesgo: Math.min(r.riesgo.tope, probabilidadRiesgo(e.vars, r)),
+    riesgo: repartirRiesgo(probabilidadRiesgo(e.vars, r), r),
     racha: e.fracasosSeguidos, cuerda: e.cuerda.activas,
     eventos: e.registro.eventos.filter((x) => x.ronda === rondaVista && x.tipo !== 'final').map((x) => ({ tipo: x.tipo, id: x.id, texto: x.texto })),
     cambios: e.registro.cambios.filter((c) => c.ronda === rondaVista).map((c) => ({ variable: c.variable, antes: c.antes, despues: c.despues, causa: c.causa })),
@@ -147,16 +153,18 @@ export function vista() {
         pesos: costoEnPesos(e, o, r), pesosTexto: costoEnPesos(e, o, r) ? clp(costoEnPesos(e, o, r)) : '',
         horas: o.horas ?? 0, ingreso: o.ingreso ?? 0, ingresoTexto: o.ingreso ? clp(o.ingreso) : '',
         habilidad: o.habilidad ?? null, consecuencia: o.consecuencia ?? '',
-        diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.rondas, r).texto : '',
+        diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.semanas, r).texto : '',
+        semanas: o.semanas ?? 1,
         inversionMax: inversionMaxima(e, o, r),
       })),
-      pausa: { id: PAUSA, texto: `Te tomas el trimestre con calma (${fmtEfectos(r.pausa.efectos)})` },
+      pausa: { id: PAUSA, texto: e.ultimaPausa !== null && mesAbsoluto(e.ultimaPausa, r) === mesAbsoluto(e.ronda, r) ? 'Te tomas la semana con calma (la pausa de este mes ya te levantó)' : `Te tomas la semana con calma (${fmtEfectos(r.pausa.efectos)})` },
       pesosPorPunto: clp(pesosPorPuntoInversion(e, r)), porPunto: r.inversion.porPunto,
     } : null,
     desafio: desafio ? { id: desafio.id, tema: desafio.tema, nivel: desafio.nivel, pregunta: desafio.pregunta, grilla: grillaEnTexto(desafio.grilla), opciones: desafio.opciones, correcta: desafio.correcta, explica: desafio.explica, enlace: desafio.enlace ?? '', bono: r.estudio.bono } : null,
     tarea: tarea ? { id: tarea.id, habilidad: tarea.habilidad, texto: conTuEquipo(tarea.texto, e) } : null,
     pendientes: e.carrera.pendientes.map((p) => ({ texto: p.opcion.texto, cuando: periodoDeRonda(p.ronda, r).texto, umbral: p.umbral })),
     plan: e.plan,
+    propuestoCuando: e.plan.propuesto ? periodoDeRonda(e.plan.propuesto.ronda, r).fecha : '',
     // Sampledelia (DISENO_SAMPLEDELIA.md): a dónde puedes salir y qué tienes en la caja.
     lugares: (mundo.lugares ?? []).map((l) => ({ id: l.id, tipo: l.tipo, nombre: l.nombre, texto: l.texto, horas: l.horas, pesos: l.pesos, pesosTexto: l.pesos ? clp(l.pesos) : '', discos: l.discos ?? 0, comercial: l.comercial, prestado: l.prestado, joya: l.joya, estilos: l.estilos })),
     tienesAQuien: cercanas(e, r).length > 0,
@@ -170,7 +178,7 @@ export function vista() {
     // Tu dirección musical (DISENO_DIRECCION_MUSICAL.md): lo que el motor ya lleva, visible en el juego (pedido del dueño, 2026-12-07).
     direccion: {
       estilos: [...e.direccion.estilos].sort((a, b) => b.afinidad - a.afinidad).map((x) => ({
-        nombre: x.nombre, afinidad: Math.round(x.afinidad * 10) / 10, tuyo: x.tuyo, dormido: e.ronda - x.ultima >= r.direccion.olvidoTrasRondas,
+        nombre: x.nombre, afinidad: Math.round(x.afinidad * 10) / 10, tuyo: x.tuyo, dormido: e.ronda - x.ultima >= r.direccion.olvidoTrasSemanas,
       })),
       principal: principal(e.direccion)?.nombre ?? '',
       identidad: NOMBRE_IDENTIDAD[identidad(e.direccion, r)],
@@ -200,7 +208,7 @@ export function vista() {
 
 export type Vista = ReturnType<typeof vista>;
 
-/** Lo que el plan haría este trimestre (DISENO_HORAS_QUE_PESAN.md R5), en frases. */
+/** Lo que el plan haría en tres meses (DISENO_HORAS_QUE_PESAN.md R5), en frases. */
 export function proyectar(plan: Plan): string[] {
   const e = exigir();
   const r = mundo.reglas;
@@ -211,9 +219,28 @@ export function proyectar(plan: Plan): string[] {
     .filter(([, a, b]) => a !== b).map(([a, antes, desp]) => `${a} ${antes >= 0 ? '+' : ''}${antes} → ${desp >= 0 ? '+' : ''}${desp}`);
   const prueba = { ...e, plan };
   const lineas = [`Con este plan te quedan ${dec(descanso(prueba, r))} h de descanso a la semana (tienes ${dec(tiempoLibre(e, r))} h libres).`];
-  lineas.push(partes.length ? `Este trimestre: ${partes.join(' · ')}.` : 'Este plan no mueve ninguna habilidad este trimestre.');
+  lineas.push(partes.length ? `En tres meses: ${partes.join(' · ')}.` : 'Este plan no mueve ninguna habilidad en tres meses.');
   if (umbrales.length) lineas.push(`Te irá mejor cuando dependa de ti: ${umbrales.join(' · ')}.`);
   return lineas;
+}
+
+const VERSION_GUARDADO = 2;
+
+/** Lo que pasó en las semanas que se siguieron, para mostrarlo junto. */
+function resumirRutina(antes: Estado, despues: Estado, resumen: Resumen) {
+  const r = mundo.reglas;
+  const dentro = (ronda: number) => ronda >= resumen.desde && ronda <= resumen.hasta;
+  return {
+    semanas: resumen.semanas,
+    parada: resumen.parada,
+    desde: periodoDeRonda(resumen.desde, r).fecha,
+    hasta: periodoDeRonda(resumen.hasta, r).fecha,
+    pesosAntes: clp(antes.finanzas.pesos),
+    pesosDespues: clp(despues.finanzas.pesos),
+    cambios: despues.registro.cambios.filter((c) => dentro(c.ronda)).map((c) => ({ variable: c.variable, antes: c.antes, despues: c.despues, causa: c.causa })),
+    // Lo que se repite semana a semana (la resistencia, por ejemplo) se dice una sola vez.
+    eventos: [...new Map(despues.registro.eventos.filter((x) => dentro(x.ronda) && x.tipo !== 'final').map((x) => [x.texto, { tipo: x.tipo, texto: x.texto }])).values()].slice(-8),
+  };
 }
 
 export const Denavi = {
@@ -228,11 +255,25 @@ export const Denavi = {
     perfil = a ? a.perfil : perfilNuevo;
     semilla = s || 'denavi'; estado = nuevaPartida(perfil, semilla, mundo); return vista();
   },
-  cargar(g: { semilla: string; jugadas: Jugada[]; perfil?: unknown }) {
+  cargar(g: { version?: number; semilla: string; jugadas: Jugada[]; perfil?: unknown }) {
+    /* Las partidas guardadas cuando una ronda era un trimestre no se rehacen (DISENO_SEMANAS.md §8.10). */
+    if (g.version !== VERSION_GUARDADO) throw new Error('Partida de otra versión del juego');
     perfil = g.perfil ? zPerfil.parse(g.perfil) : perfilNuevo;
     semilla = g.semilla; estado = reconstruir(perfil, g.semilla, g.jugadas, mundo); return vista();
   },
-  guardable() { const e = exigir(); return { semilla, jugadas: e.jugadas, perfil }; },
+  guardable() { const e = exigir(); return { version: VERSION_GUARDADO, semilla, jugadas: e.jugadas, perfil }; },
+  /** «Seguir» (DISENO_SEMANAS.md): juega semanas de rutina hasta que pase algo y las resume. */
+  seguir(extras: ExtrasDeRutina = {}, unaSemana = false) {
+    try {
+      const antes = exigir();
+      const { estado: despues, resumen } = seguirRutina(antes, mundo, extras, unaSemana);
+      estado = despues;
+      return resumirRutina(antes, despues, resumen);
+    } catch (err) {
+      if (err instanceof JugadaInvalida) return { error: err.message } as const;
+      throw err;
+    }
+  },
   semilla: () => semilla,
   jugadasHechas: () => estado?.jugadas.length ?? -1,
   vista,

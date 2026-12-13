@@ -92,8 +92,8 @@
     "tope": 3
   },
   "olvidoReputacion": {
-    "rondasSinPublicar": 8,
-    "cadaRondas": 4,
+    "mesesSinPublicar": 24,
+    "cadaMeses": 12,
     "baja": -1,
     "piso": 3
   },
@@ -109,6 +109,7 @@
     "porCriticaRoja": 5,
     "tope": 25,
     "magnitud": -1,
+    "repartirEn": 4,
     "blancos": [
       {
         "variable": "caja",
@@ -146,8 +147,18 @@
       "motivacion": 1
     }
   },
+  "semanas": {
+    "probSituacion": 20,
+    "porContacto": 2,
+    "sobreContactos": 3,
+    "porEtapa": 3,
+    "desdeEtapa": 1,
+    "tope": 35,
+    "buscarTrabajoSemanas": 4
+  },
   "meta": {
-    "rondasSeguidas": 4
+    "mesesSeguidos": 12,
+    "mesesDeGracia": 1
   },
   "derivacion": {
     "trabajoPorContrato": {
@@ -164,9 +175,7 @@
     "contactosMaxPorColaboradores": 3
   },
   "calendario": {
-    "anioInicio": 2026,
-    "mesInicio": 12,
-    "mesesPorRonda": 3
+    "fechaInicio": "2026-12-07"
   },
   "renovacion": {
     "mes": 12,
@@ -275,8 +284,8 @@
       "tipo": "ingreso"
     },
     {
-      "id": "ingreso_75_dos_rondas",
-      "nombre": "Ingreso musical del 75% de tu gasto, dos rondas seguidas",
+      "id": "ingreso_75_seis_meses",
+      "nombre": "Ingreso musical del 75% de tu gasto durante seis meses",
       "tipo": "ingreso"
     },
     {
@@ -329,7 +338,7 @@
       "nombre": "Media jornada",
       "descripcion": "Reducir el trabajo, giras cortas, clases, encargos.",
       "hitos": [
-        "ingreso_75_dos_rondas"
+        "ingreso_75_seis_meses"
       ],
       "requeridos": 1,
       "oficio": 6
@@ -459,7 +468,7 @@
     ]
   },
   "empleo": {
-    "cesantiaRondas": 2,
+    "cesantiaMeses": 6,
     "cesantiaFraccion": 0.5,
     "buscarBase": 45,
     "buscarPorNivelTrabajo": 3,
@@ -477,7 +486,6 @@
   },
   "horas": {
     "semana": 168,
-    "semanasPorRonda": 13,
     "descansoMin": 14,
     "sobreLibrePorSalud": 5,
     "vinculosMin": 4,
@@ -496,8 +504,8 @@
     },
     "claseMensual": 60000,
     "aprenderHaciendo": 0.5,
-    "olvidoTrasRondas": 4,
-    "olvidoPorRonda": 0.1
+    "olvidoTrasSemanas": 52,
+    "olvidoPorMes": 0.034
   },
   "habitos": {
     "costoHoras": {
@@ -515,9 +523,9 @@
       "pantallas": "Sin pantallas de noche"
     },
     "paraSubir": 3,
-    "rondasParaSubir": 2,
+    "mesesParaSubir": 2,
     "maxParaBajar": 1,
-    "abandonoTrasRondas": 2,
+    "abandonoTrasMeses": 2,
     "inviernoMeses": [
       6,
       7,
@@ -545,8 +553,9 @@
     "usdPorReproduccion": 0.004,
     "clpPorUsd": 950,
     "corte25": 0.25,
+    "meses25": 3,
     "corte75": 0.75,
-    "rondas75": 2,
+    "meses75": 6,
     "sinVerificar": [
       "reproduccionesPorOyenteMes",
       "usdPorReproduccion",
@@ -556,15 +565,15 @@
   "carrera": {
     "publicar": {
       "horasPorCancion": 2,
-      "maximoPorRonda": 3,
+      "maximoPorSemana": 3,
       "distribucionAnual": 25000,
       "oyentesBase": 3,
       "porSonido": 0.1,
       "porDifusion": 0.1
     },
     "oyentes": {
-      "rondasSinPublicar": 2,
-      "caida": 0.1,
+      "mesesSinPublicar": 6,
+      "caida": 0.035,
       "piso": 0.3
     },
     "audienciaPorDecada": 2,
@@ -581,7 +590,7 @@
       "monto": 6000000,
       "fraccionHonorarios": 0.15,
       "hitos": 2,
-      "rondasPorHito": 2,
+      "semanasPorHito": 26,
       "probHito": 60,
       "horasHito": 30,
       "sinVerificar": [
@@ -601,8 +610,8 @@
     "escuchaHoras": 10,
     "porEscucha": 0.25,
     "porOpcion": 0.25,
-    "olvidoTrasRondas": 4,
-    "olvidoPorRonda": 0.25,
+    "olvidoTrasSemanas": 52,
+    "olvidoPorMes": 0.085,
     "piso": 1,
     "pasaATuyo": 5,
     "afinidadNuevo": 2,
@@ -658,13 +667,13 @@
     },
     "maxCuidar": 3,
     "horasPorPersona": 2,
-    "subePorCuidado": 0.5,
-    "olvidoTrasRondas": 4,
-    "olvido": 0.25,
+    "subePorCuidado": 0.17,
+    "olvidoTrasSemanas": 52,
+    "olvido": 0.085,
     "pisoPorConfianza": 0.5,
-    "pausaTrasRondas": 8,
+    "pausaTrasSemanas": 104,
     "confianza": {
-      "rondasPorPunto": 4,
+      "mesesPorPunto": 12,
       "minVinculo": 6
     },
     "porOpcionExito": 0.5,
@@ -675,7 +684,7 @@
       "vinculo": -2,
       "confianza": -1,
       "confianzaAguanta": 5,
-      "evitarRondas": 2,
+      "evitarMeses": 2,
       "vinculoMin": 5,
       "enfriar": -1
     },
@@ -692,14 +701,14 @@
       "base": 25,
       "porConfianza": 4,
       "vinculoAlReparar": 3,
-      "cadaRondas": 4
+      "cadaSemanas": 52
     },
     "retomar": {
       "base": 50,
       "porConfianza": 3
     },
     "visita": {
-      "sinVerTrasRondas": 4,
+      "sinVerTrasSemanas": 52,
       "prob": 70,
       "vinculo": 1,
       "costoPesos": 60000,
@@ -707,7 +716,7 @@
     },
     "cena": {
       "vinculoMin": 7,
-      "ayudaUltimasRondas": 4,
+      "ayudaUltimasSemanas": 52,
       "prob": 80,
       "vinculo": 1,
       "motivacion": 1,
@@ -721,9 +730,9 @@
     "promedioDe": 3,
     "diario": {
       "entradasPorResiliencia": 3,
-      "habitosRondas": 4,
+      "habitosMeses": 12,
       "calmaHoras": 20,
-      "calmaRondas": 4,
+      "calmaMeses": 12,
       "factorAfinidad": 2
     },
     "descansoCompartido": {
@@ -740,12 +749,12 @@
       "recuperacionTope": 9
     },
     "soledad": {
-      "rondas": 4,
+      "meses": 12,
       "motivacion": -1
     },
     "iniciativa": {
       "vinculoMin": 5,
-      "sinVerRondas": 2,
+      "sinVerSemanas": 26,
       "base": 15,
       "porPunto": 5,
       "tope": 40,
@@ -806,15 +815,15 @@
       "porEnergia": 4
     },
     "fracasoPierde": 0.5,
-    "atascoRondas": 2,
-    "cajonRondas": 3,
+    "atascoVeces": 2,
+    "cajonSemanas": 39,
     "insistir": 60,
     "impulso": 0.1,
     "activasMax": 3,
     "porOficio": 0.3,
     "porEnergiaOyentes": 0.06,
     "rasgo": {
-      "rondas": 8,
+      "semanas": 104,
       "min": 3,
       "razon": 2
     },
@@ -822,7 +831,7 @@
       "base": 25,
       "porActiva": 10,
       "pierde": 0.25,
-      "rondasProfesional": 4,
+      "semanasProfesional": 8,
       "profesional": -15
     },
     "dudas": {
@@ -841,21 +850,22 @@
   "equipo": {
     "dominio": {
       "horasPorNivel": 20,
-      "olvidoPorRonda": 0.1,
-      "olvidoTrasRondas": 2
+      "olvidoPorSemana": 0.008,
+      "olvidoTrasSemanas": 26
     },
-    "lunaDeMiel": 2,
+    "lunaDeMielMeses": 2,
     "curva": 0.1,
+    "curvaSemanas": 13,
     "prestado": {
       "prob": -10,
       "horas": 5
     },
     "patronCompras": 2,
     "averia": {
-      "prob": 2,
+      "prob": 1,
       "reparar": 0.2
     },
-    "sinUsarRondas": 4
+    "sinUsarSemanas": 52
   },
   "enVivo": {
     "preparacion": {
@@ -888,11 +898,11 @@
   "estudio": {
     "bono": 2,
     "intervalos": [
-      1,
       2,
       4,
       8,
-      16
+      16,
+      32
     ],
     "aciertosPorNivel": 12,
     "pesos": {
@@ -911,7 +921,7 @@
     "reclamo": {
       "base": 5,
       "porEtapa": 8,
-      "rondas": 2,
+      "semanas": 26,
       "bajarOyentes": 0.1,
       "negociarPesos": 60000,
       "negociarProb": 50,
@@ -936,25 +946,28 @@
       "alCuidar": true
     },
     "complementaria": 30,
+    "complementariaSemanas": 4,
+    "anuncioSemanas": 8,
     "instituto": {
       "porReputacion": 3,
       "sobreReputacion": 6,
       "cartaAliado": 5
     },
     "margen": 5,
-    "ofertaNoVuelve": 4,
+    "margenSemanas": 4,
+    "ofertaNoVuelve": 52,
     "lista": [
       {
         "id": "fondo",
         "nombre": "el Fondo de la Música",
-        "ventana": [
-          5,
-          6
-        ],
+        "ventana": {
+          "abre": "05-01",
+          "cierra": "06-30"
+        },
         "etapaMin": 1,
         "credibilidadMin": 3,
         "requiereEmpleo": false,
-        "resultadoEn": 2,
+        "resultadoEn": 26,
         "formula": "fondo",
         "postular": {
           "texto": "Postulas al Fondo: formulas el proyecto y el anexo, de noche, durante tres semanas",
@@ -990,13 +1003,13 @@
       {
         "id": "instituto",
         "nombre": "el concurso de talleres del instituto",
-        "ventana": [
-          8,
-          9
-        ],
+        "ventana": {
+          "abre": "08-01",
+          "cierra": "09-30"
+        },
         "etapaMin": 2,
         "requiereEmpleo": true,
-        "resultadoEn": 1,
+        "resultadoEn": 13,
         "formula": "instituto",
         "postular": {
           "texto": "Postulas al concurso de talleres con el programa del taller (el anexo)",
@@ -1013,7 +1026,7 @@
           "nombre": "Taller en el instituto",
           "pesosMes": 250000,
           "horasSemana": 4,
-          "rondas": 2,
+          "meses": 6,
           "mesInicio": 3
         },
         "hitos": {
@@ -1033,17 +1046,17 @@
     "suave": {
       "penalizacionRacha": -3,
       "usosCuerda": 2,
-      "apoyoCadaRondas": 2
+      "apoyoCadaSemanas": 26
     },
     "realista": {
       "penalizacionRacha": -5,
       "usosCuerda": 1,
-      "apoyoCadaRondas": 3
+      "apoyoCadaSemanas": 39
     },
     "extrema": {
       "penalizacionRacha": -7,
       "usosCuerda": 0,
-      "apoyoCadaRondas": 4
+      "apoyoCadaSemanas": 52
     }
   }
 }

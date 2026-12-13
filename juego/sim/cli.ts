@@ -1,4 +1,5 @@
-// npm run sim -- [--partidas 500] [--rondas 40] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json] [--detalle ruta.json]
+// npm run sim -- [--partidas 200] [--rondas 520] [--dificultad suave|realista|extrema] [--perfil ruta.json] [--json] [--detalle ruta.json]
+// Una ronda es una semana (DISENO_SEMANAS.md): 520 rondas son diez años.
 // --detalle guarda cada partida (Game Over y etapa) para comparar dos versiones con `npm run comparar -- antes.json despues.json`.
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -9,8 +10,8 @@ import { POLITICAS, simular } from './simular.ts';
 
 const { values } = parseArgs({
   options: {
-    partidas: { type: 'string', default: '500' },
-    rondas: { type: 'string', default: '40' },
+    partidas: { type: 'string', default: '200' },
+    rondas: { type: 'string', default: '520' },
     dificultad: { type: 'string', default: 'suave' },
     perfil: { type: 'string' },
     json: { type: 'boolean', default: false },
@@ -36,7 +37,7 @@ if (values.json) {
   console.log(JSON.stringify(resumenes.map(({ detalle: _, ...x }) => x), null, 2));
 } else {
   const pct = (x: number) => `${(x * 100).toFixed(1)}%`.padStart(6);
-  console.log(`Simulación · ${partidas} partidas por política · hasta ${maxRondas} rondas (${maxRondas / 4} años) · dificultad ${dificultad}`);
+  console.log(`Simulación · ${partidas} partidas por política · hasta ${maxRondas} semanas (${Math.round(maxRondas / 52 * 10) / 10} años) · dificultad ${dificultad}`);
   console.log('Sin referencia real todavía: catálogo provisional con escalera y precios de juego sin_verificar. Estos números calibran el motor, no la vida real.\n');
   console.log('Política        Game Over  Mediana GO  Éxito tiradas  Riesgo/ronda  Usos cuerda  Causa principal');
   for (const r of resumenes) {

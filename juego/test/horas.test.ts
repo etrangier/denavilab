@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { rondaConFecha } from '../motor/calendario.ts';
 import {
-  avanzarNivel, costoClases, descanso, efectosDeHabitos, efectosDelTiempo, frutosDelTrimestre,
-  horasParaSubir, nivelDe, practicar, riesgoDeInvierno, tiempoLibre,
+  avanzarNivel, costoClases, descanso, efectosDeHabitos, efectosDelMes, efectosDelTiempo, frutosDeLaSemana,
+  horasParaSubir, nivelDe, olvidarHabilidades, practicar, riesgoDeInvierno, tiempoLibre,
 } from '../motor/horas.ts';
 import { JugadaInvalida, jugar, nuevaPartida, PAUSA, probabilidadMostrada } from '../motor/partida.ts';
 import type { Estado, Plan } from '../motor/tipos.ts';
@@ -17,40 +18,48 @@ describe('la semana tiene 168 horas', () => {
     expect(tiempoLibre(e, r)).toBe(168 - 7 * 7 - 44 - 25);
   });
 
-  it('con poco descanso la salud baja 1', () => {
+  it('con poco descanso promedio en el mes, la salud baja 1 al cierre de mes', () => {
     const b = nueva();
     b.plan = { ...b.plan, cuidar: [] }; // sin descanso compartido (test/vinculos.test.ts)
     b.plan = { ...b.plan, produccion: tiempoLibre(b, r) - 10 - b.plan.vinculos - 6 };
     expect(descanso(b, r)).toBeCloseTo(10);
     const s = b.vars.salud;
-    efectosDelTiempo(b, r);
-    expect(b.vars.salud).toBe(s - 1);
+    for (let i = 0; i < 4; i++) efectosDelTiempo(b, r); // las semanas del mes
+    expect(b.vars.salud).toBe(s); // 10 h de descanso no sacan nada del sueño
+    expect(b.mesEnCurso).toEqual({ semanas: 4, descanso: 40, deficit: 0 });
+    efectosDelMes(b, r);
+    expect(b.vars.salud).toBe(s - 1); // promedio 10 < 14
+    expect(b.mesEnCurso).toEqual({ semanas: 0, descanso: 0, deficit: 0 });
   });
 
-  it('si el plan pasa tu tiempo libre, las horas salen del sueño: salud −1 cada 5 horas', () => {
+  it('si el plan pasa tu tiempo libre, las horas salen del sueño: al cerrar el mes, salud −1 cada 5 horas de promedio', () => {
     const b = nueva();
     b.plan = { ...b.plan, produccion: b.plan.produccion + descanso(b, r) + 11 };
     const s = b.vars.salud;
-    efectosDelTiempo(b, r);
+    for (let i = 0; i < 4; i++) efectosDelTiempo(b, r);
+    expect(b.vars.salud).toBe(s);
+    expect(b.mesEnCurso.deficit).toBeCloseTo(44);
+    efectosDelMes(b, r);
+    // −2 por las 11 h de promedio y −1 por el descanso bajo el mínimo.
     expect(b.vars.salud).toBe(s - 3);
   });
 
-  it('las horas de una opción cuentan en la semana del trimestre', () => {
+  it('las horas de una opción caen enteras en su semana', () => {
     const b = nueva();
     const d = descanso(b, r);
-    b.finanzas.trimestre.horasOpcion = 26;
-    expect(descanso(b, r)).toBeCloseTo(d - 2);
+    b.finanzas.semana.horasOpcion = 26;
+    expect(descanso(b, r)).toBeCloseTo(d - 26);
   });
 
-  it('sin red de personas: menos de 4 horas para tu gente, vínculos −1; 10 o más, +1 hasta 7', () => {
+  it('sin red de personas, al cierre de mes: menos de 4 horas para tu gente, vínculos −1; 10 o más, +1 hasta 7', () => {
     const b = nueva();
     b.personas = [];
     b.plan = { ...b.plan, vinculos: 2 };
     const v = b.vars.vinculos;
-    efectosDelTiempo(b, r);
+    efectosDelMes(b, r);
     expect(b.vars.vinculos).toBe(v - 1);
     b.plan = { ...b.plan, vinculos: 12 };
-    efectosDelTiempo(b, r);
+    efectosDelMes(b, r);
     expect(b.vars.vinculos).toBe(v);
   });
 });
@@ -72,12 +81,12 @@ describe('habilidades por horas', () => {
     expect(avanzarNivel(2, 30, 1, r)).toBe(2.5);
   });
 
-  it('practicar en el plan sube la habilidad al cierre', () => {
+  it('practicar en el plan sube la habilidad al cierre de la semana', () => {
     const b = nueva();
     b.plan = { ...b.plan, practica: { teclado: 2 }, modos: { teclado: 'metodo' } };
     practicar(b, r);
-    // 26 horas con método desde 2: 26 / 60 de nivel.
-    expect(b.habilidades.teclado).toBeCloseTo(2 + 26 / 60, 3);
+    // 2 horas con método desde 2: 2 / 60 de nivel.
+    expect(b.habilidades.teclado).toBeCloseTo(2 + 2 / 60, 3);
   });
 
   it('producir enseña producción y mezcla, a la mitad', () => {
@@ -85,39 +94,46 @@ describe('habilidades por horas', () => {
     const antes = b.habilidades.mezcla;
     b.plan = { ...b.plan, produccion: 2 };
     practicar(b, r);
-    expect(b.habilidades.mezcla).toBeCloseTo(antes + 13 / horasParaSubir(antes, 2, r), 4);
+    expect(b.habilidades.mezcla).toBeCloseTo(antes + 1 / horasParaSubir(antes, 2, r), 4);
   });
 
-  it('olvido lento: tras 4 rondas sin práctica baja 0,1, sin bajar del entero alcanzado', () => {
+  it('olvido lento: tras 52 semanas sin práctica baja 0,034 al cierre de cada mes, sin bajar del entero alcanzado', () => {
     const b = nueva();
     b.habilidades.teoria = 3.5;
     b.aprendizaje.piso.teoria = 3;
     b.aprendizaje.ultimaPractica.teoria = 1;
-    b.ronda = 5;
-    practicar(b, r);
-    expect(b.habilidades.teoria).toBeCloseTo(3.4);
-    b.habilidades.teoria = 3.05;
-    practicar(b, r);
+    b.ronda = 52;
+    olvidarHabilidades(b, r);
+    expect(b.habilidades.teoria).toBe(3.5); // todavía no pasó un año
+    b.ronda = 53;
+    olvidarHabilidades(b, r);
+    expect(b.habilidades.teoria).toBeCloseTo(3.5 - r.aprendizaje.olvidoPorMes, 4);
+    practicar(b, r); // practicar nunca baja
+    expect(b.habilidades.teoria).toBeCloseTo(3.5 - r.aprendizaje.olvidoPorMes, 4);
+    b.habilidades.teoria = 3.02;
+    olvidarHabilidades(b, r);
     expect(b.habilidades.teoria).toBe(3);
   });
 
   it('el profesor cuesta una clase al mes por habilidad que practicas', () => {
     const plan: Plan = { ...nueva().plan, practica: { teclado: 2, canto: 0 }, modos: { teclado: 'profesor', canto: 'profesor' } };
-    expect(costoClases(plan, r)).toBe(3 * r.aprendizaje.claseMensual);
+    expect(costoClases(plan, r)).toBe(r.aprendizaje.claseMensual);
   });
 
-  it('la difusión trae oyentes si tienes algo publicado (las canciones van por fases: test/crear.test.ts)', () => {
+  it('la difusión trae oyentes si tienes algo publicado, acumulando las horas semana a semana (las canciones van por fases: test/crear.test.ts)', () => {
     const b = nueva();
     b.plan = { ...b.plan, produccion: 4, difusion: 2 };
     const antes = b.cantidades.oyentes;
-    frutosDelTrimestre(b, r);
+    for (let i = 0; i < 4; i++) frutosDeLaSemana(b, r);
+    expect(b.cantidades.oyentes - antes).toBe(0); // 8 horas: todavía no llega a 10
+    frutosDeLaSemana(b, r);
     expect(b.cantidades.cancionesTerminadas).toBe(0);
-    expect(b.cantidades.oyentes - antes).toBe(Math.floor((2 * r.horas.semanasPorRonda) / r.horas.horasPorOyente));
+    expect(b.cantidades.oyentes - antes).toBe(Math.floor((5 * 2) / r.horas.horasPorOyente));
   });
 });
 
 describe('hábitos y salud', () => {
-  it('3 hábitos durante 2 rondas seguidas: salud +1', () => {
+  it('3 hábitos durante 2 meses seguidos: salud +1 al cierre de mes', () => {
     const b = nueva();
     b.plan = { ...b.plan, habitos: ['sueno', 'movimiento', 'alimentacion'] };
     const s = b.vars.salud;
@@ -127,9 +143,9 @@ describe('hábitos y salud', () => {
     expect(b.vars.salud).toBe(s + 1);
   });
 
-  it('con uno o ninguno, salud −1 cada ronda', () => {
+  it('con uno o ninguno, salud −1 cada mes', () => {
     const b = nueva();
-    b.habitos.rondas = {};
+    b.habitos.meses = {};
     b.plan = { ...b.plan, habitos: ['sueno'] };
     const s = b.vars.salud;
     efectosDeHabitos(b, r);
@@ -145,11 +161,13 @@ describe('hábitos y salud', () => {
     expect(b.registro.cambios.at(-1)!.causa).toMatch(/Comer bien/);
   });
 
-  it('en invierno, sin moverte, el riesgo sube 5', () => {
+  it('en invierno, sin moverte, el riesgo de la semana sube 5', () => {
     const e = nueva();
-    expect(riesgoDeInvierno({ ...e, ronda: 3 }, r)).toBe(5); // jun–ago 2027
-    expect(riesgoDeInvierno({ ...e, ronda: 3, plan: { ...e.plan, habitos: ['movimiento'] } }, r)).toBe(0);
-    expect(riesgoDeInvierno({ ...e, ronda: 2 }, r)).toBe(0);
+    const julio = rondaConFecha(2027, 7, 5, r); // una semana de julio de 2027
+    const abril = rondaConFecha(2027, 4, 5, r);
+    expect(riesgoDeInvierno({ ...e, ronda: julio }, r)).toBe(5);
+    expect(riesgoDeInvierno({ ...e, ronda: julio, plan: { ...e.plan, habitos: ['movimiento'] } }, r)).toBe(0);
+    expect(riesgoDeInvierno({ ...e, ronda: abril }, r)).toBe(0);
   });
 });
 

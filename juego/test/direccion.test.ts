@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buscarEstilo, evolucionar, identidad, modificadoresDeEstilo, principal } from '../motor/direccion.ts';
 import { epilogo } from '../motor/epilogo.ts';
-import { horasDelTrimestre } from '../motor/horas.ts';
+import { horasDeLaSemana } from '../motor/horas.ts';
 import { cerrarPartida, jugar, nuevaPartida, prepararRonda } from '../motor/partida.ts';
 import type { Estado, Estilo } from '../motor/tipos.ts';
 import { dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
@@ -30,13 +30,13 @@ describe('qué mueve la afinidad', () => {
     expect(b.registro.eventos.some((x) => x.id === 'nuevo_estilo')).toBe(true);
   });
 
-  it('escuchar con atención: cada 10 horas, +0,25 a ese estilo, y enseña teoría a la mitad', () => {
+  it('escuchar con atención: cada 10 horas acumuladas semana a semana, +0,25 a ese estilo, y enseña teoría a la mitad', () => {
     const b = nueva();
-    b.plan = { ...b.plan, escucha: { horas: 2, estilo: 'Ambient' } };
-    evolucionar(b, 0, r);
-    expect(af(b, 'Ambient')).toBe(5.5); // 26 horas → 2 pasos
-    expect(b.direccion.restoEscucha).toBe(6);
-    expect(horasDelTrimestre(b, r).teoria).toBe(13);
+    b.plan = { ...b.plan, escucha: { horas: 3, estilo: 'Ambient' } };
+    for (let i = 0; i < 4; i++) evolucionar(b, 0, r);
+    expect(af(b, 'Ambient')).toBe(5.25); // 12 horas → 1 paso
+    expect(b.direccion.restoEscucha).toBe(2);
+    expect(horasDeLaSemana(b, r).teoria).toBe(1.5);
   });
 
   it('elegir una opción con estilo le suma 0,25', () => {
@@ -48,14 +48,20 @@ describe('qué mueve la afinidad', () => {
     expect(af(d, 'Cumbia')).toBe(r.direccion.afinidadNuevo + 0.25);
   });
 
-  it('un estilo que no tocas en 4 rondas baja 0,25 por ronda, sin bajar de 1', () => {
+  it('un estilo que no tocas en 52 semanas baja 0,085 al cierre de cada mes, sin bajar de 1', () => {
     const b = nueva();
     b.plan = { ...b.plan, produccion: 0 };
-    b.ronda = 4;
+    b.ronda = 47; // cierra octubre de 2027, pero Indie lleva solo 47 semanas sin tocarse
     evolucionar(b, 0, r);
-    expect(af(b, 'Indie')).toBe(5.75);
-    buscarEstilo(b.direccion, 'Indie')!.afinidad = 1.1;
-    b.ronda = 5;
+    expect(af(b, 'Indie')).toBe(6);
+    b.ronda = 53; // 52 semanas o más, pero no cierra mes
+    evolucionar(b, 0, r);
+    expect(af(b, 'Indie')).toBe(6);
+    b.ronda = 56; // cierra diciembre
+    evolucionar(b, 0, r);
+    expect(af(b, 'Indie')).toBe(6 - r.direccion.olvidoPorMes);
+    buscarEstilo(b.direccion, 'Indie')!.afinidad = 1.05;
+    b.ronda = 61;
     evolucionar(b, 0, r);
     expect(af(b, 'Indie')).toBe(1);
   });
@@ -140,7 +146,7 @@ describe('la edad', () => {
 describe('el relato', () => {
   it('cada diciembre, una línea sobre tu año musical, y una foto en el historial', () => {
     const b = nueva();
-    b.ronda = 4; // sep–nov: al cierre empieza diciembre
+    b.ronda = 52; // cierra noviembre de 2027: la semana siguiente empieza diciembre
     b.direccion.anio = { 'Electrónica': 2 };
     evolucionar(b, 1, r);
     const linea = b.registro.eventos.find((x) => x.id === 'anio')!;

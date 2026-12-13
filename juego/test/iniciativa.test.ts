@@ -23,9 +23,15 @@ const conOpciones = (e: Estado, opciones: OpcionPreparada[]): Estado => ({ ...e,
 const otra = opcion({ id: 'otra', texto: 'Mezclar el tema', prob: 50 });
 
 describe('parte A: te escriben primero', () => {
-  it('solo quien está abierta, con vínculo 5 o más y sin verte 2 trimestres; 15% + 5% por punto sobre 5', () => {
+  const sinVerte = (e: Estado, id: string): void => {
+    e.ronda = 40;
+    for (const x of e.personas) x.ultimoContacto = 40;
+    p(e, id).ultimoContacto = 40 - r.vinculos.iniciativa.sinVerSemanas;
+  };
+
+  it('solo quien está abierta, con vínculo 5 o más y sin verte 26 semanas; 15% + 5% por punto sobre 5', () => {
     const e = nueva();
-    p(e, 'hermana').ultimoContacto = 8; // Carla, vínculo 7: la única candidata
+    sinVerte(e, 'hermana'); // Carla, vínculo 7: la única candidata
     teEscriben(e, r);
     const t = e.registro.tiradas.at(-1)!;
     expect(t.tipo === 'iniciativa' && t.umbral).toBe(15 + 5 * 2);
@@ -42,10 +48,27 @@ describe('parte A: te escriben primero', () => {
 
   it('el tope es 40%', () => {
     const e = nueva();
-    Object.assign(p(e, 'hermana'), { ultimoContacto: 2, vinculo: 10 });
+    sinVerte(e, 'hermana');
+    p(e, 'hermana').vinculo = 10;
     teEscriben(e, r);
     const t = e.registro.tiradas.at(-1)!;
     expect(t.tipo === 'iniciativa' && t.umbral).toBe(40);
+  });
+
+  it('como máximo una persona te escribe por mes: tras la tirada, el resto del mes no hay otra', () => {
+    const e = nueva();
+    sinVerte(e, 'hermana');
+    p(e, 'matias').ultimoContacto = 40 - r.vinculos.iniciativa.sinVerSemanas;
+    teEscriben(e, r);
+    expect(e.crecimiento.ultimoMensaje).toBe(40);
+    for (const x of e.personas) x.espera = null;
+    const antes = e.registro.tiradas.length;
+    e.ronda = 41; // la semana 41 sigue en septiembre de 2027, como la 40
+    teEscriben(e, r);
+    expect(e.registro.tiradas.length).toBe(antes);
+    e.ronda = 44; // octubre: otro mes, otra tirada
+    teEscriben(e, r);
+    expect(e.registro.tiradas.length).toBe(antes + 1);
   });
 
   it('si te escribe, aparece la opción de responder: 2 horas y +10 porque te buscó primero', () => {
@@ -170,7 +193,7 @@ describe('parte C: reparar sin justificarte', () => {
     Object.assign(p(e, 'ignacio'), { estado: 'cerrado', vinculo: 1 });
     const razones = opcionesDeCuidado(e, r).find((o) => o.postura === 'razones')!;
     const d = jugar(conOpciones(e, [razones]), { opcion: razones.id, inversion: 0 }, con([95, SIN_RIESGO]));
-    expect(p(d, 'ignacio').reparacionDesde).toBe(10 + 2 * r.vinculos.reparacion.cadaRondas);
+    expect(p(d, 'ignacio').reparacionDesde).toBe(10 + 2 * r.vinculos.reparacion.cadaSemanas);
   });
 });
 

@@ -103,7 +103,7 @@ raíz `juego/twine`).
 ## La pantalla de ronda (UX minimalista, decisión del dueño 2026-12-06)
 
 Diagramación como la referencia de Nanopesos (`reports/Referencia Nanopesos.md`): columna única de unos 400 px
-centrada, la ilustración grande arriba y el texto debajo. Solo la escena, una cabecera (trimestre y fecha, puntaje, etapa con hitos logrados y año de diez), el relato (quién
+centrada, la ilustración grande arriba y el texto debajo. Solo la escena, una cabecera (fecha de la semana, puntaje, etapa con hitos logrados y año de diez), el relato (quién
 habla, qué pasa) y las opciones con su probabilidad. Todo lo demás vive en el menú: **Estado** (las ocho variables,
 plata, horas, oyentes, caja de discos, pendientes), **Mi semana** (el plan), **Opciones en detalle** (costos, horas,
 modificadores e inversión), **Desafío** (cuando hay), **Maquetas** (solo con DenaviLab marcado), **Partida** (guardar,
@@ -113,7 +113,7 @@ cargar y reiniciar; sin barra lateral) y **Créditos**. El puntaje es provisiona
 Las primeras escenas se juegan de corrido: inicio → prólogo (un solo texto en segunda persona, pasaje `Prólogo`,
 DISENO_ORIENTACION §2) → ronda (ilustración sin título debajo, cabecera, quién habla, relato escrito desde la escena,
 opciones con su probabilidad y lo que mueven en palabras: «si sale bien: sube credibilidad») → «Qué pasó» (primero el
-dado, después qué significó) → siguiente trimestre, con los paneles Estado y Mi semana, sin errores
+dado, después qué significó) → siguiente semana (las tranquilas se pasan con «Seguir»), con los paneles Estado y Mi semana, sin errores
 de consola, y SugarCube retoma la partida al recargar. Las escenas 01–53 de `arte/escenas.json` llevan título y texto
 para el jugador (sin jerga de producción: nada de «sprites» ni nombres de emotes); el boceto original quedó en `notas`.
 El título de la escena ya no se muestra bajo la ilustración (queda en el `alt` y en el catálogo). Los relatos de la
@@ -127,7 +127,7 @@ Elegir opción (teclas 1–4, 0 pausa), invertir puntos, cambiar su semana (hora
 producir, difundir, vínculos, escucha, publicar, jornada, hábitos, y la sampledelia: a dónde salir a buscar discos y
 dónde grabar afuera) con la proyección del plan, agregar sus maquetas de DenaviLab (botón «Agregar maquetas», elige
 los `.denavi` descargados del taller; solo se leen género, banda, tempo y modo, y las nuevas cuentan con la próxima
-decisión), responder el desafío del trimestre, marcar la tarea real, ver tiradas, cambios y eventos, la caja de
+decisión), responder el desafío de la semana, marcar la tarea real, ver tiradas, cambios y eventos, la caja de
 discos y los reclamos en el HUD, y el epílogo. Todavía no desde Twine: comprar y vender equipo y soltar fuentes de
 ingreso; la consola (`npm start`) sigue siendo la referencia completa.
 

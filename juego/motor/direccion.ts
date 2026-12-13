@@ -2,7 +2,7 @@
 // (producir, escuchar, las opciones que tomas), no un menú. Ver DISENO_DIRECCION_MUSICAL.md.
 import type { Perfil } from '../config/perfil.ts';
 import type { Reglas } from '../config/reglas.ts';
-import { tocaRenovacion } from './calendario.ts';
+import { tocaCierreDeMes, tocaRenovacion } from './calendario.ts';
 import type { Direccion, Estado, Estilo, Identidad, Modificador } from './tipos.ts';
 
 const clave = (s: string) => s.trim().toLowerCase();
@@ -81,8 +81,8 @@ export function modificadoresDeEstilo(e: Pick<Estado, 'direccion'>, o: { estilo?
 }
 
 /**
- * Al cierre de la ronda: las canciones terminadas suben el estilo en que produjiste,
- * la escucha sube el suyo, lo que no tocas se olvida lento. Cada diciembre, una línea del año.
+ * Al cierre de la semana: las canciones terminadas suben el estilo en que produjiste,
+ * la escucha sube el suyo; al cierre de mes, lo que no tocas se olvida lento. Cada diciembre, una línea del año.
  */
 export function evolucionar(b: Estado, cancionesTerminadas: number, r: Reglas, factorAfinidad = 1): void {
   const c = r.direccion;
@@ -100,14 +100,16 @@ export function evolucionar(b: Estado, cancionesTerminadas: number, r: Reglas, f
   }
   const esc = b.plan.escucha;
   if (esc.estilo && esc.horas > 0) {
-    d.restoEscucha += esc.horas * r.horas.semanasPorRonda;
+    d.restoEscucha += esc.horas;
     const pasos = Math.floor(d.restoEscucha / c.escuchaHoras);
     d.restoEscucha -= pasos * c.escuchaHoras;
     tocarEstilo(b, esc.estilo, pasos * c.porEscucha, r);
   }
-  for (const e of d.estilos) {
-    if (b.ronda - e.ultima >= c.olvidoTrasRondas && e.afinidad > c.piso) {
-      e.afinidad = redondear(Math.max(c.piso, e.afinidad - c.olvidoPorRonda));
+  if (tocaCierreDeMes(b.ronda, r)) {
+    for (const e of d.estilos) {
+      if (b.ronda - e.ultima >= c.olvidoTrasSemanas && e.afinidad > c.piso) {
+        e.afinidad = redondear(Math.max(c.piso, e.afinidad - c.olvidoPorMes));
+      }
     }
   }
   const despues = principal(d)?.nombre;
@@ -122,7 +124,7 @@ function cerrarAnio(b: Estado, r: Reglas): void {
   const d = b.direccion;
   const total = Object.values(d.anio).reduce((s, x) => s + x, 0);
   const masHecho = Object.entries(d.anio).sort((x, y) => y[1] - x[1])[0]?.[0];
-  const nuevos = b.registro.eventos.filter((x) => x.tipo === 'musica' && x.id === 'estilo_tuyo' && x.ronda > b.ronda - 4).length;
+  const nuevos = b.registro.eventos.filter((x) => x.tipo === 'musica' && x.id === 'estilo_tuyo' && x.ronda > b.ronda - 52).length;
   const partes = [total === 0
     ? 'Este año no terminaste canciones.'
     : `Este año terminaste ${total} ${total === 1 ? 'canción' : 'canciones'}, sobre todo de ${masHecho}.`];

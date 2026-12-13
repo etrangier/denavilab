@@ -2,7 +2,7 @@
 // la carta de respaldo; postular con margen; lo que dejas pasar.
 import type { Reglas } from '../config/reglas.ts';
 import { d100En } from './azar.ts';
-import { inicioDeRonda, periodoDeRonda } from './calendario.ts';
+import { mesAbsoluto, periodoDeRonda, rondaConFecha } from './calendario.ts';
 import { modificadoresDeFormula } from './carrera.ts';
 import { calcularUmbral } from './reglas.ts';
 import { anotarDiario, buscarPersona, cuidadas } from './vinculos.ts';
@@ -24,14 +24,18 @@ export function convocatoriaDe(e: Pick<Estado, 'carrera'>, id: string): Convocat
   return e.carrera.convocatorias.find((c) => c.id === id);
 }
 
-const enVentana = (ronda: number, d: DefConvocatoria, r: Reglas) => periodoDeRonda(ronda, r).meses.some((m) => d.ventana.includes(m));
+/** Las semanas en que abre y cierra la ventana de un año (DISENO_SEMANAS.md §4): la que contiene cada fecha. */
+function ventanaDelAnio(anio: number, d: DefConvocatoria, r: Reglas): { abre: number; cierra: number } {
+  const [ma, da] = d.ventana.abre.split('-').map(Number) as [number, number];
+  const [mc, dc] = d.ventana.cierra.split('-').map(Number) as [number, number];
+  return { abre: rondaConFecha(anio, ma, da, r), cierra: rondaConFecha(anio, mc, dc, r) };
+}
 
-/** Mes y año en que cierra la ventana (el último mes de la ventana dentro de la ronda de cierre). */
+/** «30 de junio de 2027»: la fecha en que cierra la ventana. */
 function textoCierre(c: ConvocatoriaEnCurso, d: DefConvocatoria, r: Reglas): string {
-  const p = periodoDeRonda(c.cierra, r);
-  const mes = [...p.meses].reverse().find((m) => d.ventana.includes(m)) ?? p.meses[p.meses.length - 1]!;
-  const anio = mes < p.mes ? p.anio + 1 : p.anio;
-  return `${MESES[mes - 1]} de ${anio}`;
+  const [mc, dc] = d.ventana.cierra.split('-').map(Number) as [number, number];
+  const anio = c.complementaria ? periodoDeRonda(c.cierra, r).anio : c.anio;
+  return c.complementaria ? periodoDeRonda(c.cierra, r).fecha : `${dc} de ${MESES[mc - 1]} de ${anio}`;
 }
 
 function habilitada(b: Estado, d: DefConvocatoria): boolean {
@@ -42,26 +46,29 @@ function habilitada(b: Estado, d: DefConvocatoria): boolean {
   return true;
 }
 
-/** Parte A: al empezar la ronda, se anuncian las convocatorias que abren el trimestre siguiente (o que abren ya). */
+/**
+ * Parte A: al empezar la semana, se anuncian las convocatorias que abren en `anuncioSemanas` (o que ya están abiertas,
+ * si recién te habilitaste para ellas). Una por convocatoria y año.
+ */
 export function abrirConvocatorias(b: Estado, r: Reglas): void {
+  const anio = periodoDeRonda(b.ronda, r).anio;
   for (const d of r.convocatorias.lista) {
-    if (convocatoriaDe(b, d.id) || !habilitada(b, d)) continue;
-    const ahora = enVentana(b.ronda, d, r);
-    let abre: number;
-    if (!ahora && enVentana(b.ronda + 1, d, r)) abre = b.ronda + 1;
-    else if (ahora && !enVentana(b.ronda - 1, d, r)) abre = b.ronda;
-    else continue;
-    let cierra = abre;
-    while (enVentana(cierra + 1, d, r) && cierra < abre + 4) cierra++;
+    if (!habilitada(b, d)) continue;
+    // La ventana de este año, o la del próximo si la de este ya cerró.
+    let v = ventanaDelAnio(anio, d, r);
+    let a = anio;
+    if (b.ronda > v.cierra) { a = anio + 1; v = ventanaDelAnio(a, d, r); }
+    if (b.ronda < v.abre - r.convocatorias.anuncioSemanas) continue;
+    if (b.carrera.convocatorias.some((c) => c.id === d.id && c.anio === a)) continue;
     const c: ConvocatoriaEnCurso = {
-      id: d.id, anio: periodoDeRonda(abre, r).anio, anuncio: b.ronda, abre, cierra,
+      id: d.id, anio: a, anuncio: b.ronda, abre: v.abre, cierra: v.cierra,
       carta: null, postulacion: null, inadmisible: false, complementaria: false,
     };
     b.carrera.convocatorias.push(c);
-    const inicio = inicioDeRonda(abre, r);
-    const texto = abre === b.ronda
-      ? `Abrió ${d.nombre}: cierra en ${textoCierre(c, d, r)} y pide una carta de respaldo.`
-      : `En ${MESES[inicio.mes - 1]} abre ${d.nombre}: cierra en ${textoCierre(c, d, r)} y pide una carta de respaldo. Puedes pedirla desde ya.`;
+    const mesQueAbre = Number(d.ventana.abre.slice(0, 2));
+    const texto = v.abre <= b.ronda
+      ? `Está abierta la postulación ${`a ${d.nombre}`.replace(/^a el /, 'al ')}: cierra el ${textoCierre(c, d, r)} y pide una carta de respaldo.`
+      : `En ${MESES[mesQueAbre - 1]} abre ${d.nombre}: cierra el ${textoCierre(c, d, r)} y pide una carta de respaldo. Puedes pedirla desde ya.`;
     anotar(b, 'aviso', 'convocatoria', texto);
   }
 }
@@ -84,7 +91,7 @@ export function quienLaManda(e: Pick<Estado, 'personas' | 'plan'>, r: Reglas): P
 }
 
 /**
- * La carta al cuidar: al cierre de cada ronda, desde el anuncio hasta el cierre, si te falta la carta
+ * La carta al cuidar: al cierre de cada mes (DISENO_SEMANAS.md §8.7), desde el anuncio hasta el cierre, si te falta la carta
  * y cuidas a alguien que puede dártela, se tira el mismo dado de pedirla. Si sale, llega sola.
  */
 export function cartaAlCuidar(b: Estado, r: Reglas): void {
@@ -137,7 +144,7 @@ function opcionPostular(c: ConvocatoriaEnCurso, d: DefConvocatoria, forma: 'post
     id: `conv_${c.id}_${forma}`, texto: v.texto + sinCarta, prob: v.prob,
     costo: 'costo' in v ? v.costo : {}, exito: v.exito, fracaso: {}, horas: v.horas,
     ...('costoPesos' in v ? { costoPesos: v.costoPesos } : {}),
-    formula: d.formula, diferido: { rondas: d.resultadoEn },
+    formula: d.formula, diferido: { semanas: d.resultadoEn },
     ...(d.convenio ? { especial: 'fondo' as const } : {}),
     ...(d.fuente ? { fuente: d.fuente } : {}),
     hitos: { alElegir: [...d.hitos.alElegir], exito: [...d.hitos.exito] },
@@ -163,7 +170,7 @@ export function modificadoresDeConvocatoria(e: Pick<Estado, 'carrera' | 'persona
   const d = defDe(o.convocatoria.id, r);
   if (!c || !d || !c.carta) return mods;
   if (d.formula === 'instituto' && c.carta.aliado) add(`Carta de aliado: ${c.carta.nombre}`, cv.instituto.cartaAliado);
-  if (!c.complementaria && e.ronda < c.cierra) add('Postulas con margen', cv.margen);
+  if (!c.complementaria && e.ronda <= c.cierra - cv.margenSemanas) add('Postulas con margen', cv.margen);
   return mods;
 }
 
@@ -191,7 +198,7 @@ export function alPostular(b: Estado, o: OpcionPreparada, r: Reglas): boolean {
     return false;
   }
   // Parte C: avisar a tiempo, después de haber perdido una ventana.
-  if (!c.complementaria && b.ronda < c.cierra && b.carrera.ventanasPerdidas > 0) {
+  if (!c.complementaria && b.ronda <= c.cierra - r.convocatorias.margenSemanas && b.carrera.ventanasPerdidas > 0) {
     anotarDiario(b, 'a_tiempo', `Esta vez postulaste a ${d.nombre} con margen, después de haber dejado pasar ${b.carrera.ventanasPerdidas === 1 ? 'una ventana' : `${b.carrera.ventanasPerdidas} ventanas`}.`);
   }
   return true;
@@ -200,13 +207,14 @@ export function alPostular(b: Estado, o: OpcionPreparada, r: Reglas): boolean {
 /** Valor en pesos de lo que se juega en una convocatoria. */
 function valorDe(d: DefConvocatoria, r: Reglas): number {
   if (d.convenio) return Math.round(r.carrera.fondo.monto * r.carrera.fondo.fraccionHonorarios);
-  if (d.fuente) return d.fuente.pesosMes * r.calendario.mesesPorRonda * (d.fuente.rondas ?? 4);
+  if (d.fuente) return d.fuente.pesosMes * (d.fuente.meses ?? 12);
   return 0;
 }
 
 /**
- * Al cierre de la ronda: las postulaciones válidas salen de la lista (el resultado ya está pendiente);
- * si la ventana se cerró sin una válida, puede abrirse una complementaria, y si no, queda en lo que dejaste pasar.
+ * Al cierre de la semana: las postulaciones válidas salen de la lista (el resultado ya está pendiente);
+ * si la ventana se cerró sin una válida, puede abrirse una complementaria de unas semanas, y si no, queda en lo que dejaste pasar.
+ * Las convocatorias de años anteriores ya resueltas se guardan solo para no anunciarlas dos veces.
  */
 export function cerrarConvocatorias(b: Estado, r: Reglas, elegiste: string): void {
   const cv = r.convocatorias;
@@ -214,17 +222,18 @@ export function cerrarConvocatorias(b: Estado, r: Reglas, elegiste: string): voi
   for (const c of b.carrera.convocatorias) {
     const d = defDe(c.id, r);
     if (!d) continue;
-    if (c.postulacion !== null && !c.inadmisible) continue;
+    if (c.postulacion !== null && !c.inadmisible) { if (mesAbsoluto(b.ronda, r) - mesAbsoluto(c.cierra, r) < 12) siguen.push(c); continue; }
     if (b.ronda < c.cierra) { siguen.push(c); continue; }
     if (!c.complementaria) {
       const t = d100En(b, 'convocatorias');
       b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `ventana complementaria (${cv.complementaria}%)`, elegido: String(t) });
       if (t <= cv.complementaria) {
         c.complementaria = true;
-        c.abre = c.cierra = b.ronda + 1;
+        c.abre = b.ronda + 1;
+        c.cierra = b.ronda + cv.complementariaSemanas;
         c.postulacion = null;
         c.inadmisible = false;
-        anotar(b, 'aviso', 'complementaria', `Se abre una ventana complementaria de ${d.nombre}, solo el próximo trimestre.${c.carta ? ' Tu carta sigue valiendo.' : ''}`);
+        anotar(b, 'aviso', 'complementaria', `Se abre una ventana complementaria de ${d.nombre}, solo por ${cv.complementariaSemanas} semanas.${c.carta ? ' Tu carta sigue valiendo.' : ''}`);
         siguen.push(c);
         continue;
       }
@@ -263,13 +272,13 @@ export function oportunidadesDelAnio(b: Estado, desde: number): string[] {
   return frases;
 }
 
-/** Parte D: si eliges otra cosa, la oferta de una persona no espera: no vuelve en unos trimestres. */
+/** Parte D: si eliges otra cosa, la oferta de una persona no espera: no vuelve en un año. */
 export function revisarOfertas(b: Estado, elegida: string, prob: (o: OpcionPreparada) => number, r: Reglas): void {
   const s = b.situacion;
   if (!s || s.persona.institucion) return;
   const ofertas = s.opciones.filter((o) => o.origen === 'situacion' && (o.ingreso || o.fuente || o.formula));
   if (ofertas.length === 0 || s.opciones.some((o) => o.id === elegida && o.origen === 'situacion')) return;
-  const valor = (o: OpcionPreparada) => (o.ingreso ?? 0) + (o.fuente ? o.fuente.pesosMes * r.calendario.mesesPorRonda * Math.min(o.fuente.rondas ?? 4, 4) : 0);
+  const valor = (o: OpcionPreparada) => (o.ingreso ?? 0) + (o.fuente ? o.fuente.pesosMes * Math.min(o.fuente.meses ?? 12, 12) : 0);
   const mejor = ofertas.reduce((a, o) => (prob(o) * valor(o) > prob(a) * valor(a) ? o : a), ofertas[0]!);
   const elegiste = s.opciones.find((o) => o.id === elegida)?.texto ?? 'una pausa';
   b.carrera.dejadas.push({ ronda: b.ronda, texto: `${s.persona.nombre}: ${mejor.texto.charAt(0).toLowerCase()}${mejor.texto.slice(1)}`, prob: prob(mejor), valor: valor(mejor), elegiste });

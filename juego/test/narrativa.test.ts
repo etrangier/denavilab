@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inicioDeRonda, periodoDeRonda, tocaRenovacion } from '../motor/calendario.ts';
+import { inicioDeRonda, periodoDeRonda, tocaCierreDeMes, tocaRenovacion } from '../motor/calendario.ts';
 import { cerrarPartida, jugar, nuevaPartida, PAUSA } from '../motor/partida.ts';
 import type { Estado, Mundo, OpcionPreparada } from '../motor/tipos.ts';
 import { dadosFijos, estadoCon, mundo, opcion, perfilEjemplo } from './ayuda.ts';
@@ -15,29 +15,36 @@ function conOpciones(m: Mundo, opciones: OpcionPreparada[], vars = {}, extra: Pa
 }
 
 describe('calendario', () => {
-  it('la ronda 1 es dic 2026 – feb 2027', () => {
-    expect(inicioDeRonda(1, r)).toEqual({ anio: 2026, mes: 12 });
-    expect(periodoDeRonda(1, r).texto).toBe('dic 2026 – feb 2027');
-    expect(periodoDeRonda(2, r).texto).toBe('mar–may 2027');
+  it('la ronda 1 es la semana del lunes 7 de diciembre de 2026; cada ronda, el lunes siguiente', () => {
+    expect(inicioDeRonda(1, r)).toEqual({ anio: 2026, mes: 12, dia: 7 });
+    expect(periodoDeRonda(1, r).texto).toBe('semana del 7 de diciembre de 2026');
+    expect(periodoDeRonda(2, r).texto).toBe('semana del 14 de diciembre de 2026');
+    expect(periodoDeRonda(13, r).texto).toBe('semana del 1 de marzo de 2027');
   });
 
-  it('la ronda 16 es sep–nov 2030, como en la partida a mano', () => {
-    expect(periodoDeRonda(16, r).texto).toBe('sep–nov 2030');
+  it('las semanas 1 a 4 son diciembre y la 4 cierra el mes; la 53 es la primera de diciembre de 2027', () => {
+    for (const n of [1, 2, 3]) expect(tocaCierreDeMes(n, r), `semana ${n}`).toBe(false);
+    expect(tocaCierreDeMes(4, r)).toBe(true);
+    expect(inicioDeRonda(5, r)).toEqual({ anio: 2027, mes: 1, dia: 4 });
+    expect(inicioDeRonda(53, r)).toEqual({ anio: 2027, mes: 12, dia: 6 });
+    // El trimestre 16 de la partida a mano (sep–nov 2030) empieza en la semana 13 × 15 + 1.
+    expect(inicioDeRonda(196, r)).toMatchObject({ anio: 2030, mes: 9 });
   });
 
-  it('la renovación se tira al cierre de las rondas que terminan en noviembre', () => {
+  it('la renovación se tira al cierre de la última semana antes de diciembre', () => {
     expect(tocaRenovacion(1, r)).toBe(false);
-    expect(tocaRenovacion(4, r)).toBe(true);
-    expect(tocaRenovacion(8, r)).toBe(true);
-    expect(tocaRenovacion(16, r)).toBe(true);
-    expect(tocaRenovacion(5, r)).toBe(false);
+    expect(tocaRenovacion(4, r)).toBe(false);
+    expect(tocaRenovacion(51, r)).toBe(false);
+    expect(tocaRenovacion(52, r)).toBe(true);
+    expect(tocaRenovacion(53, r)).toBe(false);
+    expect(tocaRenovacion(104, r)).toBe(true);
   });
 });
 
 describe('renovación anual del contrato', () => {
   it('base 90%, modificada por trabajo y salud; si sale bien, trabajo +1', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, 50]) };
-    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 6, salud: 5 }, { ronda: 4 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 6, salud: 5 }, { ronda: 52 });
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     const t = d.registro.tiradas.find((x) => x.tipo === 'renovacion')!;
     expect(t.tipo === 'renovacion' && t.umbral).toBe(90); // 90 + 2, limitado a 90
@@ -45,19 +52,19 @@ describe('renovación anual del contrato', () => {
     expect(d.registro.eventos.some((x) => x.id === 'renovado')).toBe(true);
   });
 
-  it('si no te renuevan: trabajo −5, el sueldo se corta y hay cesantía por 2 rondas, sin Game Over inmediato', () => {
+  it('si no te renuevan: trabajo −5, el sueldo se corta y hay cesantía por 6 meses, sin Game Over inmediato', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, 95]) };
-    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 4 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 52 });
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     expect(d.vars.trabajo).toBe(2);
     expect(d.finanzas.empleo).toBe('cesante');
-    expect(d.finanzas.cesantiaRondas).toBe(m.reglas.empleo.cesantiaRondas);
+    expect(d.finanzas.cesantiaMeses).toBe(m.reglas.empleo.cesantiaMeses);
     expect(d.fin).toBeNull();
   });
 
   it('no aplica a contratos indefinidos', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO]) };
-    const e = conOpciones(m, [opcion({ id: 'a' })], {}, { ronda: 4 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], {}, { ronda: 52 });
     e.perfil = { ...e.perfil, trabajo: { ...e.perfil.trabajo, tipoContrato: 'indefinido' } };
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     expect(d.registro.tiradas.some((x) => x.tipo === 'renovacion')).toBe(false);
@@ -128,7 +135,7 @@ describe('etapas', () => {
     const unica = { ...base.catalogo.situaciones[0]!, id: 'fondo_julio', meses: [7], repetible: true };
     const otra = { ...base.catalogo.situaciones[1]!, repetible: true };
     const m: Mundo = { ...base, catalogo: { ...base.catalogo, situaciones: [unica, otra] } };
-    const e = nuevaPartida(perfilEjemplo(), 'ventana', m); // ronda 1: dic–feb
+    const e = nuevaPartida(perfilEjemplo(), 'ventana', m); // ronda 1: diciembre
     expect(e.situacion!.id).not.toBe('fondo_julio');
   });
 });
@@ -188,35 +195,36 @@ describe('finales', () => {
 });
 
 describe('epílogo', () => {
-  it('cuenta los trimestres jugados y lista los hitos, sin inventar', async () => {
+  it('cuenta las semanas jugadas y lista los hitos, sin inventar', async () => {
     const { epilogo } = await import('../motor/epilogo.ts');
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, SIN_RIESGO]) };
     let e = nuevaPartida(perfilEjemplo(), 'epilogo', m);
     e = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     e = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     const texto = epilogo(cerrarPartida(e, m), m).join('\n');
-    expect(texto).toContain('Jugaste 2 trimestres: de dic 2026 – feb 2027 a mar–may 2027.');
+    expect(texto).toContain('Jugaste 2 semanas: de la semana del 7 de diciembre de 2026 a la semana del 14 de diciembre de 2026.');
     expect(texto).toContain('Primer tema publicado — ya lo traías');
     expect(texto).toContain('Para pensar:');
   });
 });
 
 describe('después de no renovar', () => {
-  it('la ronda siguiente ofrece buscar trabajo', () => {
+  it('la semana siguiente, primera de diciembre, ofrece buscar trabajo', () => {
     const m = { ...mundo(), d100: dadosFijos([SIN_RIESGO, 95]) };
-    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 4 });
+    const e = conOpciones(m, [opcion({ id: 'a' })], { trabajo: 7 }, { ronda: 52 });
     const d = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
     expect(d.situacion!.opciones.some((o) => o.id === 'buscar_trabajo')).toBe(true);
   });
 });
 
 describe('edad y dirección musical', () => {
-  it('la edad avanza con el calendario: un año cada 4 rondas', async () => {
+  it('la edad avanza con el calendario: un año cada 12 meses, en el mes del cumpleaños', async () => {
     const { edadEnRonda } = await import('../motor/calendario.ts');
     expect(edadEnRonda(38, 1, r)).toBe(38);
-    expect(edadEnRonda(38, 4, r)).toBe(38);
-    expect(edadEnRonda(38, 5, r)).toBe(39); // dic 2027
-    expect(edadEnRonda(38, 2, r, 3)).toBe(39); // cumple en marzo
+    expect(edadEnRonda(38, 52, r)).toBe(38);
+    expect(edadEnRonda(38, 53, r)).toBe(39); // dic 2027
+    expect(edadEnRonda(38, 12, r, 3)).toBe(38);
+    expect(edadEnRonda(38, 13, r, 3)).toBe(39); // cumple en marzo: semana del 1 de marzo de 2027
   });
 
   it('la dirección musical parte de tus estilos (el primero pesa más) y de lo que exploras', () => {

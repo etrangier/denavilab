@@ -11,6 +11,7 @@ import { prepararEstudio } from '../motor/estudio.ts';
 import { nivelDe } from '../motor/horas.ts';
 import { jugar, JugadaInvalida, nuevaPartida, PAUSA } from '../motor/partida.ts';
 import type { Estado, Mundo, OpcionPreparada } from '../motor/tipos.ts';
+import { tocaCierreDeMes } from '../motor/calendario.ts';
 import { mundo, perfilEjemplo } from './ayuda.ts';
 
 const m = mundoPorDefecto();
@@ -70,9 +71,9 @@ describe('tener no es usar (§2b)', () => {
     e.equipo.dominio[b] = 3;
     e.equipo.tengo[1]!.ultimoUso = 1;
     e.plan = { ...e.plan, equipo: [a] };
-    e.ronda = 1 + r.equipo.dominio.olvidoTrasRondas;
+    e.ronda = 1 + r.equipo.dominio.olvidoTrasSemanas;
     usarEquipo(e, 10, r);
-    expect(e.equipo.dominio[b]).toBeCloseTo(3 - r.equipo.dominio.olvidoPorRonda);
+    expect(e.equipo.dominio[b]).toBeCloseTo(3 - r.equipo.dominio.olvidoPorSemana);
   });
 
   it('un equipo averiado no cuenta como en uso', () => {
@@ -112,7 +113,7 @@ describe('lo que pide equipo (§3)', () => {
     const e = nueva();
     e.plan = { ...e.plan, equipo: [ids(e)[1]!] }; // solo el sinte: nada que samplee ni mezcle
     const can = empezarCancion(e, r);
-    can.atascada = r.crear.atascoRondas;
+    can.atascada = r.crear.atascoVeces;
     const prohibidas = new Set(m.mazo!.filter((c) => c.pide && !['sintetizar', 'en_vivo'].includes(c.pide)).map((c) => c.id));
     for (let i = 0; i < 40; i++) {
       const ee = structuredClone(e);
@@ -136,7 +137,7 @@ describe('lo que pide equipo (§3)', () => {
 });
 
 describe('comprar y vender (§4)', () => {
-  it('comprar cuesta pesos, suma capacidades, y el primer trimestre rinde menos (curva)', () => {
+  it('comprar cuesta pesos, suma capacidades, y las primeras semanas rinde menos (curva)', () => {
     const e = nueva();
     const antes = e.finanzas.pesos;
     const mic = m.equipos!.catalogo.find((x) => x.id === 'microfono')!;
@@ -147,15 +148,21 @@ describe('comprar y vender (§4)', () => {
     expect(rinde).toBeCloseTo(50 - (50 / 5) * r.equipo.curva);
   });
 
-  it('luna de miel: el equipo nuevo trae una semilla por trimestre, dos trimestres', () => {
-    const e = nueva();
+  it('luna de miel: el equipo nuevo trae una semilla al cierre de cada uno de los primeros dos meses, y después no', () => {
+    const e = nueva(); // semana 1: diciembre; los meses cierran en las semanas 4, 8 y 12
     comprar(e, ['ukelele'], m.equipos, r);
     const antes = e.crear.vasija.length;
-    usarEquipo(e, 10, r);
-    e.ronda += r.equipo.lunaDeMiel;
-    usarEquipo(e, 10, r);
+    expect(r.equipo.lunaDeMielMeses).toBe(2);
+    usarEquipo(e, 10, r); // una semana cualquiera no trae semilla
+    expect(tocaCierreDeMes(e.ronda, r)).toBe(false);
+    expect(e.crear.vasija.length).toBe(antes);
+    e.ronda = 4; usarEquipo(e, 10, r); // cierre del primer mes
     expect(e.crear.vasija.length).toBe(antes + 1);
     expect(e.crear.vasija.at(-1)!.origen).toContain('recién llegado');
+    e.ronda = 8; usarEquipo(e, 10, r); // cierre del segundo mes
+    expect(e.crear.vasija.length).toBe(antes + 2);
+    e.ronda = 12; usarEquipo(e, 10, r); // el tercero ya no
+    expect(e.crear.vasija.length).toBe(antes + 2);
   });
 
   it('sin plata no compras; un equipo que no existe tampoco', () => {
@@ -187,8 +194,8 @@ describe('comprar y vender (§4)', () => {
   it('lo que lleva un año sin uso aparece en diciembre', () => {
     const e = nueva();
     e.equipo.tengo[1]!.ultimoUso = 1;
-    e.ronda = 1 + r.equipo.sinUsarRondas;
-    expect(equipoDelAnio(e, 2, r)[0]).toMatch(/lleva un año sin uso/);
+    e.ronda = 1 + r.equipo.sinUsarSemanas;
+    expect(equipoDelAnio(e, e.ronda - 51, r)[0]).toMatch(/lleva un año sin uso/);
   });
 });
 
@@ -227,11 +234,12 @@ describe('cuerdas y determinismo', () => {
   });
 
   it('una partida con compras y ventas sigue siendo determinista', () => {
+    const mm = mundo(); // toda semana trae situación: así la pausa (con compra o venta) vale cada semana
     const jugarN = () => {
-      let e = nuevaPartida(perfilEjemplo(), 'det-equipo', m);
-      e = jugar(e, { opcion: PAUSA, inversion: 0, comprar: ['ukelele'] }, m);
-      for (let i = 0; i < 5; i++) e = jugar(e, { opcion: PAUSA, inversion: 0 }, m);
-      e = jugar(e, { opcion: PAUSA, inversion: 0, vender: [e.equipo.tengo[1]!.id] }, m);
+      let e = nuevaPartida(perfilEjemplo(), 'det-equipo', mm);
+      e = jugar(e, { opcion: PAUSA, inversion: 0, comprar: ['ukelele'] }, mm);
+      for (let i = 0; i < 5; i++) e = jugar(e, { opcion: PAUSA, inversion: 0 }, mm);
+      e = jugar(e, { opcion: PAUSA, inversion: 0, vender: [e.equipo.tengo[1]!.id] }, mm);
       return e;
     };
     expect(jugarN().equipo).toEqual(jugarN().equipo);

@@ -6,7 +6,7 @@ import type { Perfil } from '../config/perfil.ts';
 import type { Efectos, Reglas } from '../config/reglas.ts';
 import type { Apoyo } from '../datos/esquema.ts';
 import { d100En, elegirEn } from './azar.ts';
-import { periodoDeRonda, tocaRenovacion } from './calendario.ts';
+import { mesAbsoluto, periodoDeRonda, tocaRenovacion } from './calendario.ts';
 import { moverPesos } from './finanzas.ts';
 import { aplicarCambio } from './reglas.ts';
 import type { Crecimiento, EntradaDiario, Estado, Modificador, OpcionPreparada, Persona, SituacionPreparada, TipoCuidado } from './tipos.ts';
@@ -17,7 +17,7 @@ export function personasIniciales(p: Perfil): Persona[] {
   return p.personas.map((x) => ({
     id: x.id, nombre: x.nombre, rol: x.rol, desde: x.desde,
     vinculo: x.vinculo, confianza: x.confianza ?? x.vinculo, estado: x.estado,
-    ultimoContacto: 0, rondasAltas: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
+    ultimoContacto: 0, mesesAltos: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
     espera: null, postergaciones: 0, postergacionesTotal: 0, sinResponder: 0,
     ...(x.origen ? { origen: x.origen } : {}),
     sinVerificar: x.confianza === undefined ? ['confianza'] : [],
@@ -26,7 +26,7 @@ export function personasIniciales(p: Perfil): Persona[] {
 }
 
 export function crecimientoInicial(): Crecimiento {
-  return { diario: [], rachaHabitos: 0, rachaCalma: 0, procesado: null, sinCercanas: 0 };
+  return { diario: [], rachaHabitos: 0, rachaCalma: 0, procesado: null, sinCercanas: 0, ultimoMensaje: null };
 }
 
 export const conRed = (e: Pick<Estado, 'personas'>): boolean => e.personas.length > 0;
@@ -55,7 +55,7 @@ export function anotarDiario(b: Estado, tipo: EntradaDiario['tipo'], texto: stri
 
 // ── Descanso compartido, red que sostiene y soledad (DISENO_DESCANSO_COMPARTIDO.md) ─
 
-/** Las personas que cuidas este trimestre (abiertas, en el plan, hasta el máximo). */
+/** Las personas que cuidas en tu semana (abiertas, en el plan, hasta el máximo). */
 export function cuidadas(e: Pick<Estado, 'personas' | 'plan'>, r: Reglas): Persona[] {
   return e.plan.cuidar.map((id) => buscarPersona(e, id)).filter((p): p is Persona => !!p && p.estado === 'abierto').slice(0, r.vinculos.maxCuidar);
 }
@@ -91,16 +91,16 @@ export function modificadoresDeRed(e: Pick<Estado, 'personas'>, o: Pick<OpcionPr
   return valor ? [{ causa: `Tu gente cercana (${n})`, valor }] : [];
 }
 
-/** C: la soledad pesa. Va al final del cierre de vínculos. */
+/** C: la soledad pesa (se cuenta por mes). Va al final del cierre de vínculos. */
 function soledad(b: Estado, r: Reglas): void {
   const so = r.vinculos.soledad;
   const c = b.crecimiento;
   c.sinCercanas = cercanas(b, r).length === 0 ? c.sinCercanas + 1 : 0;
   if (c.sinCercanas === 0) return;
-  if (c.sinCercanas % so.rondas === so.rondas - 1) {
+  if (c.sinCercanas % so.meses === so.meses - 1) {
     anotar(b, 'vinculo', 'aviso_soledad', 'Hace casi un año que no tienes a nadie cerca. Si sigue así, la soledad te va a pesar.');
   }
-  if (c.sinCercanas % so.rondas === 0) aplicarCambio(b, 'motivacion', so.motivacion, `${c.sinCercanas} trimestres sin nadie cerca`, r);
+  if (c.sinCercanas % so.meses === 0) aplicarCambio(b, 'motivacion', so.motivacion, `${c.sinCercanas} meses sin nadie cerca`, r);
 }
 
 // ── El vínculo y la variable derivada ───────────────────────────────────────
@@ -239,7 +239,7 @@ function ruptura(b: Estado, p: Persona, r: Reglas): void {
 const porConfianza = (xs: Persona[]) => [...xs].sort((a, b) => b.confianza - a.confianza || b.vinculo - a.vinculo)[0];
 
 /**
- * Las opciones de tu gente del trimestre, en orden de urgencia: una persona por trimestre.
+ * Las opciones de tu gente de la semana, en orden de urgencia: una persona por semana.
  * La conversación difícil y la reparación vienen en dos posturas (parte C).
  */
 export function opcionesDeCuidado(b: Estado, r: Reglas): OpcionPreparada[] {
@@ -265,31 +265,33 @@ export function opcionesDeCuidado(b: Estado, r: Reglas): OpcionPreparada[] {
   }
   const cerrada = porConfianza(ps.filter((p) => p.estado === 'cerrado' && (p.reparacionDesde != null
     ? b.ronda >= p.reparacionDesde
-    : p.ultimaReparacion === null || b.ronda - p.ultimaReparacion >= v.reparacion.cadaRondas)));
+    : p.ultimaReparacion === null || b.ronda - p.ultimaReparacion >= v.reparacion.cadaSemanas)));
   if (cerrada) return dosPosturas('reparacion', cerrada, v.reparacion.base, `Buscas a ${cerrada.nombre} para intentar reparar lo que se rompió`);
   const enPausa = porConfianza(ps.filter((p) => p.estado === 'pausa'));
   if (enPausa) return [crear('retomar', enPausa, v.retomar.base, `Le escribes a ${enPausa.nombre} después de mucho tiempo`)];
-  const lejos = porConfianza(ps.filter((p) => p.estado === 'abierto' && b.ronda - p.ultimoContacto >= v.visita.sinVerTrasRondas));
+  const lejos = porConfianza(ps.filter((p) => p.estado === 'abierto' && b.ronda - p.ultimoContacto >= v.visita.sinVerTrasSemanas));
   if (lejos) return [crear('visita', lejos, v.visita.prob, `Vas a ver a ${lejos.nombre} un fin de semana (cuesta ${clp(v.visita.costoPesos)})`, {}, { horas: v.visita.horas })];
-  const agradecer = porConfianza(ps.filter((p) => p.estado === 'abierto' && p.vinculo >= v.cena.vinculoMin && p.ultimaAyuda !== null && b.ronda - p.ultimaAyuda <= v.cena.ayudaUltimasRondas));
+  const agradecer = porConfianza(ps.filter((p) => p.estado === 'abierto' && p.vinculo >= v.cena.vinculoMin && p.ultimaAyuda !== null && b.ronda - p.ultimaAyuda <= v.cena.ayudaUltimasSemanas));
   if (agradecer) return [crear('cena', agradecer, v.cena.prob, `Invitas a ${agradecer.nombre} a una cena para agradecerle (cuesta ${clp(v.cena.costoPesos)})`, { motivacion: v.cena.motivacion })];
   return [];
 }
 
-/** La primera opción de tu gente del trimestre (o ninguna). */
+/** La primera opción de tu gente de la semana (o ninguna). */
 export function opcionDeCuidado(b: Estado, r: Reglas): OpcionPreparada | null {
   return opcionesDeCuidado(b, r)[0] ?? null;
 }
 
 // ── Personas con iniciativa (DISENO_PERSONAS_INICIATIVA.md) ─────────────────
 
-/** Parte A: una persona como máximo te escribe este trimestre. Usa el azar de la partida. */
+/** Parte A: una persona como máximo te escribe por mes (DISENO_SEMANAS.md §5). Usa el azar de la partida. */
 export function teEscriben(b: Estado, r: Reglas): void {
   if (!conRed(b)) return;
   const ini = r.vinculos.iniciativa;
   if (b.personas.some((p) => p.espera?.tipo === 'mensaje')) return;
+  const um = b.crecimiento.ultimoMensaje;
+  if (um !== null && mesAbsoluto(um, r) === mesAbsoluto(b.ronda, r)) return;
   const cands = b.personas.filter((p) => p.estado === 'abierto' && p.vinculo >= ini.vinculoMin && !p.espera && !p.pelea &&
-    b.ronda - p.ultimoContacto >= ini.sinVerRondas && p.sinResponder < ini.mensajesMax);
+    b.ronda - p.ultimoContacto >= ini.sinVerSemanas && p.sinResponder < ini.mensajesMax);
   if (cands.length === 0) return;
   const prob = (p: Persona) => Math.min(ini.tope, ini.base + ini.porPunto * (Math.floor(p.vinculo) - ini.vinculoMin));
   const p = cands[elegirEn(b, 'iniciativa', cands.map(prob))]!;
@@ -300,12 +302,13 @@ export function teEscriben(b: Estado, r: Reglas): void {
     ronda: b.ronda, tipo: 'iniciativa', etiqueta: `¿${p.nombre} te escribe?`, umbralBase: pr, modificadores: [], umbral: pr,
     dado: t.valor, resultado: ok ? 'exito' : 'fracaso',
   });
+  b.crecimiento.ultimoMensaje = b.ronda;
   if (!ok) return;
   p.espera = { tipo: 'mensaje', texto: `${p.nombre} te escribió`, desde: b.ronda };
   historia(b, p, p.sinResponder > 0 ? 'Te volvió a escribir' : 'Te escribió primero');
 }
 
-/** Las personas que te esperaban en este trimestre (una por persona, aunque tenga dos opciones). */
+/** Las personas que te esperaban esta semana (una por persona, aunque tenga dos opciones). */
 function teEsperaban(b: Estado): Persona[] {
   const ids = new Set((b.situacion?.opciones ?? [])
     .filter((o) => o.origen === 'cuidado' && (o.cuidado === 'responder' || o.cuidado === 'invitacion' || o.cuidado === 'conversacion'))
@@ -369,7 +372,7 @@ export function genteNueva(b: Estado, s: SituacionPreparada, r: Reglas): void {
   b.personas.push({
     id, nombre: s.persona.nombre, rol: s.persona.rol, desde: periodoDeRonda(b.ronda, r).anio,
     vinculo: g.vinculo, confianza: g.confianza, estado: 'abierto',
-    ultimoContacto: b.ronda, rondasAltas: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
+    ultimoContacto: b.ronda, mesesAltos: 0, pelea: null, ultimaAyuda: null, ultimaReparacion: null,
     espera: null, postergaciones: 0, postergacionesTotal: 0, sinResponder: 0,
     origen: 'la partida', sinVerificar: [], historia: [{ ronda: b.ronda, texto: 'Entró a tu red' }],
   });
@@ -401,7 +404,7 @@ export function resolverCuidado(b: Estado, o: OpcionPreparada, ok: boolean, r: R
     case 'reparacion':
       p.ultimaReparacion = b.ronda;
       // Explicando tus razones, si sale mal el próximo intento espera el doble (parte C).
-      p.reparacionDesde = !ok && o.postura === 'razones' ? b.ronda + 2 * v.reparacion.cadaRondas : null;
+      p.reparacionDesde = !ok && o.postura === 'razones' ? b.ronda + 2 * v.reparacion.cadaSemanas : null;
       if (ok) {
         p.estado = 'abierto';
         p.vinculo = Math.max(p.vinculo, v.reparacion.vinculoAlReparar);
@@ -475,9 +478,9 @@ export function usarApoyo(b: Estado, o: OpcionPreparada, r: Reglas): void {
   anotarDiario(b, 'ayuda', p ? `Le pediste ayuda a ${p.nombre}.` : 'Pediste ayuda.');
 }
 
-// ── Cierre del trimestre ────────────────────────────────────────────────────
+// ── Cierre del mes ──────────────────────────────────────────────────────────
 
-/** Cuidar y descuidar, silencio, peleas evitadas y confianza. Va al inicio del cierre. */
+/** Cuidar y descuidar, silencio, peleas evitadas y confianza. Va al inicio del cierre de mes (DISENO_SEMANAS.md §5). */
 export function cierreDeVinculos(b: Estado, r: Reglas): void {
   if (!conRed(b)) return;
   const v = r.vinculos;
@@ -490,37 +493,37 @@ export function cierreDeVinculos(b: Estado, r: Reglas): void {
     }
   }
   for (const p of b.personas) {
-    // Una pelea que no conversas: a las 2 rondas evitándola, ruptura.
+    // Una pelea que no conversas: a los 2 meses evitándola, ruptura.
     if (p.pelea && p.pelea.ronda < b.ronda && p.estado !== 'cerrado') {
       p.pelea.evitada += 1;
-      if (p.pelea.evitada >= v.pelea.evitarRondas) { ruptura(b, p, r); continue; }
+      if (p.pelea.evitada >= v.pelea.evitarMeses) { ruptura(b, p, r); continue; }
     }
     if (p.estado !== 'abierto') continue;
     const sin = b.ronda - p.ultimoContacto;
-    if (sin >= v.pausaTrasRondas) {
+    if (sin >= v.pausaTrasSemanas) {
       p.estado = 'pausa';
       historia(b, p, 'Silencio: la relación queda en pausa');
       anotar(b, 'vinculo', 'pausa', `Hace mucho que no hablas con ${p.nombre}: la relación queda en pausa. No es una ruptura.`);
       sincronizarVinculos(b, `Silencio con ${p.nombre}`, r);
       continue;
     }
-    if (sin >= v.olvidoTrasRondas) {
+    if (sin >= v.olvidoTrasSemanas) {
       const piso = p.confianza * v.pisoPorConfianza;
       if (p.vinculo > piso) moverVinculo(b, p, -Math.min(v.olvido, p.vinculo - piso), `Hace tiempo que no ves a ${p.nombre}`, r);
     }
     // La confianza se construye con los años.
     if (p.vinculo >= v.confianza.minVinculo) {
-      p.rondasAltas += 1;
-      if (p.rondasAltas >= v.confianza.rondasPorPunto && p.confianza < v.escala.max) {
+      p.mesesAltos += 1;
+      if (p.mesesAltos >= v.confianza.mesesPorPunto && p.confianza < v.escala.max) {
         p.confianza = Math.min(v.escala.max, p.confianza + 1);
-        p.rondasAltas = 0;
+        p.mesesAltos = 0;
         historia(b, p, `La confianza sube a ${fmt(p.confianza)}`);
       }
     } else {
-      p.rondasAltas = 0;
+      p.mesesAltos = 0;
     }
   }
-  sincronizarVinculos(b, 'Tu gente este trimestre', r);
+  sincronizarVinculos(b, 'Tu gente este mes', r);
   soledad(b, r);
 }
 
@@ -529,9 +532,9 @@ export function diarioDelCierre(b: Estado, descansoSemanal: number, r: Reglas): 
   const d = r.vinculos.diario;
   const c = b.crecimiento;
   c.rachaHabitos = b.plan.habitos.length >= r.habitos.paraSubir ? c.rachaHabitos + 1 : 0;
-  if (c.rachaHabitos === d.habitosRondas) anotarDiario(b, 'habitos', `Llevas un año sosteniendo ${b.plan.habitos.length} hábitos. Tu cuerpo lo agradece.`);
+  if (c.rachaHabitos === d.habitosMeses) anotarDiario(b, 'habitos', `Llevas un año sosteniendo ${b.plan.habitos.length} hábitos. Tu cuerpo lo agradece.`);
   c.rachaCalma = descansoSemanal >= d.calmaHoras ? c.rachaCalma + 1 : 0;
-  if (c.rachaCalma === d.calmaRondas) anotarDiario(b, 'calma', 'Un año con tiempo para descansar. Bajaste el ritmo.');
+  if (c.rachaCalma === d.calmaMeses) anotarDiario(b, 'calma', 'Un año con tiempo para descansar. Bajaste el ritmo.');
 }
 
 /** Cuánto te protege lo que has crecido: puntos de motivación que el fracaso grande ya no te quita. */
@@ -547,7 +550,7 @@ export function fracasoGrandeCon(e: Pick<Estado, 'crecimiento'>, r: Reglas): Efe
   return { ...base, motivacion: Math.min(0, m + resiliencia(e, r)) };
 }
 
-/** El factor de afinidad del trimestre: doble si procesaste una ruptura o una reparación. */
+/** El factor de afinidad de la semana: doble si procesaste una ruptura o una reparación. */
 export function factorAfinidad(e: Pick<Estado, 'crecimiento' | 'ronda'>, r: Reglas): number {
   return e.crecimiento.procesado === e.ronda ? r.vinculos.diario.factorAfinidad : 1;
 }
@@ -555,7 +558,7 @@ export function factorAfinidad(e: Pick<Estado, 'crecimiento' | 'ronda'>, r: Regl
 /** Cada diciembre, "Tu año en la vida". */
 export function cerrarAnioVida(b: Estado, r: Reglas, extra: (desde: number) => string[] = () => []): void {
   if (!tocaRenovacion(b.ronda, r)) return;
-  const desde = b.ronda - 3;
+  const desde = b.ronda - 51;
   if (!conRed(b)) {
     const solo = extra(desde);
     if (solo.length) anotar(b, 'vida', 'anio_vida', `Tu año en la vida (${periodoDeRonda(b.ronda, r).anio}): ${solo.join(' ')}`);

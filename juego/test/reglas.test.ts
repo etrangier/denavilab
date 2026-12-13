@@ -160,9 +160,9 @@ describe('recurso de apoyo', () => {
     expect(apoyoDisponible({ ...base, vars, fracasosSeguidos: 3 }, r)).toBe(true);
   });
 
-  it('en suave, como máximo uno cada 2 rondas', () => {
+  it('en suave, como máximo uno cada 26 semanas', () => {
     const vars = { ...estadoCon(mundo()).vars, caja: 2, salud: 2 };
-    expect(apoyoDisponible({ ...base, vars, apoyo: { ultimaRonda: 4 } }, r)).toBe(false);
-    expect(apoyoDisponible({ ...base, vars, apoyo: { ultimaRonda: 3 } }, r)).toBe(true);
+    expect(apoyoDisponible({ ...base, vars, ronda: 30, apoyo: { ultimaRonda: 5 } }, r)).toBe(false);
+    expect(apoyoDisponible({ ...base, vars, ronda: 30, apoyo: { ultimaRonda: 4 } }, r)).toBe(true);
   });
 });

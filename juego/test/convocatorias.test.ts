@@ -8,6 +8,7 @@ import {
   oportunidadesDelAnio, opcionesDeConvocatorias, quienDaLaCarta, quienLaManda, revisarOfertas,
 } from '../motor/convocatorias.ts';
 import { d100, semillaDesdeTexto } from '../motor/azar.ts';
+import { rondaConFecha } from '../motor/calendario.ts';
 import { jugar, nuevaPartida, PAUSA, prepararRonda, probabilidadMostrada } from '../motor/partida.ts';
 import { buscarPersona } from '../motor/vinculos.ts';
 import type { Estado, Mundo, OpcionPreparada } from '../motor/tipos.ts';
@@ -20,8 +21,12 @@ const r = m0.reglas;
 const con = (dados: number[], cambios?: Parameters<typeof mundo>[0]): Mundo => ({ ...mundo(cambios), d100: dadosFijos(dados) });
 const pausa = { opcion: PAUSA, inversion: 0 };
 
-/** Ronda 5 = dic 2027 – feb 2028 (anuncio del Fondo); 6 = mar–may (ventana); 7 = jun–ago (cierre del Fondo). */
-function nueva(ronda = 5): Estado {
+/**
+ * Semanas del Fondo 2027 (ventana 01-05 a 30-06, anuncio 8 semanas antes): se anuncia en la 13 (1 de marzo),
+ * abre en la 21 (la del 1 de mayo) y cierra en la 30 (la del 30 de junio). El instituto (01-08 a 30-09): abre 34, cierra 43.
+ */
+const ANUNCIO = 13, ABRE = 21, CIERRA = 30;
+function nueva(ronda = ANUNCIO): Estado {
   const e = structuredClone(nuevaPartida(perfilEjemplo(), 'convocatorias', m0));
   e.ronda = ronda;
   e.etapa = 1;
@@ -34,45 +39,52 @@ const conOpciones = (e: Estado, opciones: OpcionPreparada[]): Estado => ({ ...e,
 const pasos = (e: Estado) => opcionesDeConvocatorias(e, r);
 
 describe('parte A: convocatorias con calendario y requisitos', () => {
-  it('el trimestre antes de la ventana se anuncia, y solo se puede pedir la carta', () => {
-    const e = nueva(5);
+  it('ocho semanas antes de la ventana se anuncia, y solo se puede pedir la carta', () => {
+    const e = nueva(ANUNCIO);
     abrirConvocatorias(e, r);
     const c = convocatoriaDe(e, 'fondo')!;
-    expect(c).toMatchObject({ anuncio: 5, abre: 6, cierra: 7 });
-    expect(e.registro.eventos.at(-1)!.texto).toMatch(/En marzo abre el Fondo de la Música: cierra en junio de 2028/);
+    expect(c).toMatchObject({ anuncio: ANUNCIO, abre: ABRE, cierra: CIERRA });
+    expect(rondaConFecha(2027, 5, 1, r)).toBe(ABRE);
+    expect(rondaConFecha(2027, 6, 30, r)).toBe(CIERRA);
+    // La semana que contiene el 1 de mayo empieza el 26 de abril: el aviso nombra el mes de ese lunes.
+    expect(e.registro.eventos.at(-1)!.texto).toMatch(/En mayo abre el Fondo de la Música: cierra el 30 de junio de 2027/);
+    const antes = nueva(ANUNCIO - 1);
+    abrirConvocatorias(antes, r);
+    expect(convocatoriaDe(antes, 'fondo')).toBeUndefined();
     expect(pasos(e).map((o) => o.convocatoria!.paso)).toEqual(['carta']);
   });
 
-  it('si la partida llega con la ventana ya abierta, se abre ese mismo trimestre', () => {
-    const e = nueva(6);
+  it('si la partida llega con la ventana ya abierta, se abre esa misma semana', () => {
+    const e = nueva(ABRE + 4);
     abrirConvocatorias(e, r);
-    expect(convocatoriaDe(e, 'fondo')).toMatchObject({ anuncio: 6, abre: 6, cierra: 7 });
+    expect(convocatoriaDe(e, 'fondo')).toMatchObject({ anuncio: ABRE + 4, abre: ABRE, cierra: CIERRA });
+    expect(e.registro.eventos.at(-1)!.texto).toMatch(/Está abierta la postulación al Fondo de la Música: cierra el 30 de junio de 2027/);
   });
 
   it('no se abre sin las condiciones: etapa, credibilidad, convenio vigente o (el instituto) sin empleo', () => {
-    const baja = nueva(5); baja.etapa = 0; abrirConvocatorias(baja, r);
-    const sinCred = nueva(5); sinCred.vars.credibilidad = 2; abrirConvocatorias(sinCred, r);
-    const conConvenio = nueva(5);
-    conConvenio.carrera.convenio = { monto: 1, hitos: 2, cumplidos: 0, plazo: 9, prorroga: false, honorarioPorHito: 1 };
+    const baja = nueva(); baja.etapa = 0; abrirConvocatorias(baja, r);
+    const sinCred = nueva(); sinCred.vars.credibilidad = 2; abrirConvocatorias(sinCred, r);
+    const conConvenio = nueva();
+    conConvenio.carrera.convenio = { monto: 1, hitos: 2, cumplidos: 0, plazo: 40, prorroga: false, honorarioPorHito: 1 };
     abrirConvocatorias(conConvenio, r);
     for (const e of [baja, sinCred, conConvenio]) expect(convocatoriaDe(e, 'fondo')).toBeUndefined();
-    const inst = nueva(6); inst.etapa = 2; inst.finanzas.empleo = 'cesante';
+    const inst = nueva(35); inst.etapa = 2; inst.finanzas.empleo = 'cesante';
     abrirConvocatorias(inst, r);
     expect(convocatoriaDe(inst, 'instituto')).toBeUndefined();
   });
 
   it('en la ventana: sin carta, la carta y postular (avisando que será inadmisible); con carta, postular solo o con ayuda', () => {
-    const e = nueva(6);
+    const e = nueva(ABRE + 4);
     abrirConvocatorias(e, r);
     const sin = pasos(e);
     expect(sin.map((o) => o.id)).toEqual(['conv_fondo_carta', 'conv_fondo_postular']);
     expect(sin[1]!.texto).toContain('sin la carta: será inadmisible');
-    convocatoriaDe(e, 'fondo')!.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: 5 };
+    convocatoriaDe(e, 'fondo')!.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: ANUNCIO };
     expect(pasos(e).map((o) => o.id)).toEqual(['conv_fondo_postular', 'conv_fondo_ayuda']);
   });
 
   it('la carta: la pide a quien tiene más vínculo (3 o más), con 50% + 5% por punto de vínculo + su confianza', () => {
-    const e = nueva(5);
+    const e = nueva();
     abrirConvocatorias(e, r);
     const carta = pasos(e)[0]!;
     expect(carta.persona).toBe('hermana'); // Carla, vínculo 7
@@ -83,7 +95,7 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
   });
 
   it('sin nadie con vínculo 3 o más, la carta se pide a una institución (40%)', () => {
-    const e = nueva(5);
+    const e = nueva();
     for (const p of e.personas) p.vinculo = 2;
     expect(quienDaLaCarta(e, r)).toBeUndefined();
     abrirConvocatorias(e, r);
@@ -92,16 +104,16 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
   });
 
   it('si la carta sale bien, queda guardada (de un aliado si el vínculo es 7 o más) y cuenta como verla', () => {
-    const e = nueva(5);
+    const e = nueva();
     abrirConvocatorias(e, r);
     const d = jugar(conOpciones(e, pasos(e)), { opcion: 'conv_fondo_carta', inversion: 0 }, con([5, SIN_RIESGO]));
-    expect(convocatoriaDe(d, 'fondo')!.carta).toMatchObject({ persona: 'hermana', aliado: true, ronda: 5 });
-    expect(buscarPersona(d, 'hermana')!.ultimoContacto).toBe(5);
+    expect(convocatoriaDe(d, 'fondo')!.carta).toMatchObject({ persona: 'hermana', aliado: true, ronda: ANUNCIO });
+    expect(buscarPersona(d, 'hermana')!.ultimoContacto).toBe(ANUNCIO);
     expect(d.registro.eventos.some((x) => x.id === 'carta')).toBe(true);
   });
 
   it('si pedir la carta sale muy mal, no alcanzó a mandártela: no es pelea ni baja el vínculo', () => {
-    const e = nueva(5);
+    const e = nueva();
     e.plan.cuidar = []; // que no llegue sola al cierre
     abrirConvocatorias(e, r);
     const antes = buscarPersona(e, 'hermana')!.vinculo;
@@ -112,17 +124,17 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
     expect(p.vinculo).toBeGreaterThanOrEqual(antes); // el cuidado del plan puede subirlo; la carta no lo baja
   });
 
-  it('si cuidas en tu semana a alguien con vínculo 3 o más, la carta llega sola al cierre, con el mismo dado de pedirla', () => {
+  it('si cuidas en tu semana a alguien con vínculo 3 o más, la carta llega sola al cierre del mes, con el mismo dado de pedirla', () => {
     // Busca una semilla en que el dado salga bajo el umbral (Carla: 50 + 35 + 9, tope 90) y otra en que no.
     // La tirada sale del flujo 'convocatorias' de la partida (azar por subsistema).
-    const conSemilla = (txt: string) => { const e = nueva(5); e.plan.cuidar = ['hermana']; e.semilla = txt; e.flujos = {}; abrirConvocatorias(e, r); return e; };
+    const conSemilla = (txt: string) => { const e = nueva(); e.plan.cuidar = ['hermana']; e.semilla = txt; e.flujos = {}; abrirConvocatorias(e, r); return e; };
     let si: Estado | undefined, no: Estado | undefined;
     for (let i = 0; i < 50 && (!si || !no); i++) {
       const e = conSemilla(`carta/${i}`);
       if (d100(semillaDesdeTexto(`carta/${i}/flujo/convocatorias`)).valor <= 90) si ??= e; else no ??= e;
     }
     cartaAlCuidar(si!, r);
-    expect(convocatoriaDe(si!, 'fondo')!.carta).toMatchObject({ persona: 'hermana', aliado: true, ronda: 5 });
+    expect(convocatoriaDe(si!, 'fondo')!.carta).toMatchObject({ persona: 'hermana', aliado: true, ronda: ANUNCIO });
     expect(si!.registro.eventos.at(-1)!.id).toBe('carta_cuidado');
     expect(si!.registro.tiradas.at(-1)!.etiqueta).toBe('carta al cuidar a Carla (90%)');
     cartaAlCuidar(no!, r);
@@ -131,18 +143,18 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
   });
 
   it('la carta no llega sola si no cuidas a nadie con vínculo 3 o más, o si la regla está apagada', () => {
-    const e = nueva(5); e.plan.cuidar = ['ignacio']; abrirConvocatorias(e, r);
+    const e = nueva(); e.plan.cuidar = ['ignacio']; abrirConvocatorias(e, r);
     buscarPersona(e, 'ignacio')!.vinculo = 2.5;
     expect(quienLaManda(e, r)).toBeUndefined();
     const tiradas = e.registro.tiradas.length;
     cartaAlCuidar(e, r);
     expect(e.registro.tiradas.length).toBe(tiradas);
-    const apagada = nueva(5); apagada.plan.cuidar = ['hermana'];
+    const apagada = nueva(); apagada.plan.cuidar = ['hermana'];
     expect(quienLaManda(apagada, mundo((x) => { x.convocatorias.carta.alCuidar = false; }).reglas)).toBeUndefined();
   });
 
   it('postular sin la carta es inadmisible: se gastan las horas, no hay dado ni resultado pendiente', () => {
-    const e = nueva(6);
+    const e = nueva(ABRE + 4);
     abrirConvocatorias(e, r);
     const antes = e.registro.tiradas.filter((t) => t.tipo === 'opcion').length;
     const d = jugar(conOpciones(e, pasos(e)), { opcion: 'conv_fondo_postular', inversion: 0 }, con([SIN_RIESGO]));
@@ -154,21 +166,23 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
     expect(pasos(d).filter((o) => o.convocatoria!.id === 'fondo')).toHaveLength(0);
   });
 
-  it('postular con la carta deja el resultado pendiente, con la fórmula del Fondo', () => {
-    const e = nueva(6);
+  it('postular con la carta deja el resultado pendiente 26 semanas después, con la fórmula del Fondo', () => {
+    const e = nueva(ABRE + 4);
     abrirConvocatorias(e, r);
-    convocatoriaDe(e, 'fondo')!.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: 5 };
+    convocatoriaDe(e, 'fondo')!.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: ANUNCIO };
     const d = jugar(conOpciones(e, pasos(e)), { opcion: 'conv_fondo_postular', inversion: 0 }, con([SIN_RIESGO]));
     expect(d.carrera.pendientes).toHaveLength(1);
-    expect(d.carrera.pendientes[0]).toMatchObject({ ronda: 8, desde: 6 });
-    expect(d.carrera.postulaciones).toEqual([6]);
-    expect(convocatoriaDe(d, 'fondo')).toBeUndefined(); // ya no tiene pasos pendientes
+    expect(d.carrera.pendientes[0]).toMatchObject({ ronda: ABRE + 4 + 26, desde: ABRE + 4 });
+    expect(d.carrera.postulaciones).toEqual([ABRE + 4]);
+    // Queda en la lista (para no anunciarse dos veces este año), pero ya no tiene pasos.
+    expect(convocatoriaDe(d, 'fondo')).toMatchObject({ postulacion: ABRE + 4, inadmisible: false });
+    expect(pasos(d).filter((o) => o.convocatoria!.id === 'fondo')).toHaveLength(0);
   });
 
   it('si la ventana se cierra sin postulación válida: se anota, cuenta como ventana perdida y queda en lo que dejaste pasar', () => {
     const m = mundo((x) => { x.convocatorias.complementaria = 0; });
-    const e = nueva(7);
-    e.carrera.convocatorias = [{ id: 'fondo', anio: 2028, anuncio: 5, abre: 6, cierra: 7, carta: null, postulacion: null, inadmisible: false, complementaria: false }];
+    const e = nueva(CIERRA);
+    e.carrera.convocatorias = [{ id: 'fondo', anio: 2027, anuncio: ANUNCIO, abre: ABRE, cierra: CIERRA, carta: null, postulacion: null, inadmisible: false, complementaria: false }];
     cerrarConvocatorias(e, m.reglas, 'Mezclar el tema');
     expect(e.carrera.convocatorias).toHaveLength(0);
     expect(e.carrera.ventanasPerdidas).toBe(1);
@@ -176,15 +190,16 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
     expect(e.registro.eventos.some((x) => x.id === 'ventana_cerrada')).toBe(true);
   });
 
-  it('ventana complementaria: con 30%, se abre un trimestre más y la carta sigue valiendo', () => {
+  it('ventana complementaria: con 30%, se abre 4 semanas más y la carta sigue valiendo', () => {
     const m = mundo((x) => { x.convocatorias.complementaria = 100; });
-    const e = nueva(7);
-    e.carrera.convocatorias = [{ id: 'fondo', anio: 2028, anuncio: 5, abre: 6, cierra: 7, carta: { nombre: 'Carla', aliado: true, ronda: 5 }, postulacion: null, inadmisible: false, complementaria: false }];
+    const e = nueva(CIERRA);
+    e.carrera.convocatorias = [{ id: 'fondo', anio: 2027, anuncio: ANUNCIO, abre: ABRE, cierra: CIERRA, carta: { nombre: 'Carla', aliado: true, ronda: ANUNCIO }, postulacion: null, inadmisible: false, complementaria: false }];
     cerrarConvocatorias(e, m.reglas, 'x');
-    expect(convocatoriaDe(e, 'fondo')).toMatchObject({ abre: 8, cierra: 8, complementaria: true, carta: { nombre: 'Carla' } });
+    expect(convocatoriaDe(e, 'fondo')).toMatchObject({ abre: CIERRA + 1, cierra: CIERRA + 4, complementaria: true, carta: { nombre: 'Carla' } });
     expect(e.carrera.ventanasPerdidas).toBe(0);
+    expect(e.registro.eventos.at(-1)!.texto).toContain('solo por 4 semanas');
     // La complementaria se pierde una sola vez: no hay una segunda.
-    e.ronda = 8;
+    e.ronda = CIERRA + 4;
     cerrarConvocatorias(e, m.reglas, 'x');
     expect(e.carrera.convocatorias).toHaveLength(0);
     expect(e.carrera.ventanasPerdidas).toBe(1);
@@ -193,14 +208,15 @@ describe('parte A: convocatorias con calendario y requisitos', () => {
 
 describe('parte B: la fórmula del instituto', () => {
   it('50% + 3% por punto de reputación sobre 6 + 5% si la carta es de un aliado', () => {
-    const e = nueva(7); // jun–ago: ventana del instituto
+    const e = nueva(35); // agosto de 2027: ventana del instituto (abre 34, cierra 43)
     e.etapa = 2;
     e.vars.reputacion = 10;
     abrirConvocatorias(e, r);
     const c = convocatoriaDe(e, 'instituto')!;
-    expect(c).toMatchObject({ abre: 7, cierra: 8 });
-    c.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: 7 };
-    e.ronda = 8; // sin margen, para medir solo la fórmula
+    expect(c).toMatchObject({ abre: rondaConFecha(2027, 8, 1, r), cierra: rondaConFecha(2027, 9, 30, r) });
+    expect(c).toMatchObject({ abre: 34, cierra: 43 });
+    c.carta = { persona: 'hermana', nombre: 'Carla', aliado: true, ronda: 35 };
+    e.ronda = 43; // la última semana, sin margen, para medir solo la fórmula
     const postular = pasos(e).find((o) => o.convocatoria!.id === 'instituto')!;
     expect(postular.prob).toBe(50);
     expect(probabilidadMostrada(e, postular, 0, m0)).toBe(50 + 12 + 5);
@@ -209,38 +225,47 @@ describe('parte B: la fórmula del instituto', () => {
   });
 
   it('el taller ganado parte en marzo: antes no paga ni ocupa horas', () => {
-    const e = nueva(8); // sep–nov
+    const e = nueva(44); // octubre de 2027
     const d = r.convocatorias.lista.find((x) => x.id === 'instituto')!;
     abrirFuente(e, d.fuente!, r);
     const f = e.carrera.fuentes[0]!;
-    expect(f.inicio).toBe(10); // mar–may del año siguiente
+    expect(f.inicio).toBe(66); // la primera semana que empieza en marzo de 2028
+    expect(f.restantes).toBe(6); // meses
     const pesos = e.finanzas.pesos;
-    e.ronda = 9;
+    e.ronda = 52; // cierre de noviembre
     const carga = cargaSemanal(e, r);
     cobrarFuentes(e, r);
     expect(e.finanzas.pesos).toBe(pesos);
-    expect(f.restantes).toBe(2);
-    e.ronda = 10;
+    expect(f.restantes).toBe(6);
+    e.ronda = 66;
     expect(cargaSemanal(e, r)).toBe(carga + 4);
+    cobrarFuentes(e, r);
+    expect(e.finanzas.pesos).toBe(pesos + 250_000);
+    expect(f.restantes).toBe(5);
   });
 });
 
 describe('parte C: avisar a tiempo y empezar por lo incómodo', () => {
-  it('postular antes del último trimestre de la ventana suma +5; en el último o en la complementaria, no', () => {
-    const e = nueva(6);
+  it('postular antes de las últimas 4 semanas de la ventana suma +5; en esas semanas o en la complementaria, no', () => {
+    const e = nueva(ABRE + 4);
     abrirConvocatorias(e, r);
-    convocatoriaDe(e, 'fondo')!.carta = { nombre: 'Carla', aliado: true, ronda: 5 };
+    convocatoriaDe(e, 'fondo')!.carta = { nombre: 'Carla', aliado: true, ronda: ANUNCIO };
     const o = pasos(e).find((x) => x.id === 'conv_fondo_postular')!;
     expect(modificadoresDeConvocatoria(e, o, r)).toEqual([{ causa: 'Postulas con margen', valor: 5 }]);
-    e.ronda = 7;
+    e.ronda = CIERRA - 4;
+    expect(modificadoresDeConvocatoria(e, o, r)).toEqual([{ causa: 'Postulas con margen', valor: 5 }]);
+    e.ronda = CIERRA - 3;
+    expect(modificadoresDeConvocatoria(e, o, r)).toEqual([]);
+    e.ronda = ABRE + 4;
+    convocatoriaDe(e, 'fondo')!.complementaria = true;
     expect(modificadoresDeConvocatoria(e, o, r)).toEqual([]);
   });
 
   it('postular con margen después de haber perdido una ventana deja una entrada en el diario', () => {
-    const e = nueva(6);
+    const e = nueva(ABRE + 4);
     e.carrera.ventanasPerdidas = 2;
     abrirConvocatorias(e, r);
-    convocatoriaDe(e, 'fondo')!.carta = { nombre: 'Carla', aliado: true, ronda: 5 };
+    convocatoriaDe(e, 'fondo')!.carta = { nombre: 'Carla', aliado: true, ronda: ANUNCIO };
     const d = jugar(conOpciones(e, pasos(e)), { opcion: 'conv_fondo_postular', inversion: 0 }, con([SIN_RIESGO]));
     expect(d.crecimiento.diario.at(-1)).toMatchObject({ tipo: 'a_tiempo' });
     expect(d.crecimiento.diario.at(-1)!.texto).toContain('2 ventanas');
@@ -248,36 +273,36 @@ describe('parte C: avisar a tiempo y empezar por lo incómodo', () => {
 
   it('en tu año: la carta antes del texto, y la ventana a medio camino', () => {
     const m = mundo((x) => { x.convocatorias.complementaria = 0; });
-    const e = nueva(5);
+    const e = nueva();
     abrirConvocatorias(e, r);
     const carta = pasos(e)[0]!;
     cartaObtenida(e, carta, r);
-    e.ronda = 7;
+    e.ronda = CIERRA;
     cerrarConvocatorias(e, m.reglas, 'una pausa');
-    const frases = oportunidadesDelAnio(e, 4);
+    const frases = oportunidadesDelAnio(e, ANUNCIO - 1);
     expect(frases.some((x) => x.startsWith('Empezaste por lo incómodo: Carla') && x.endsWith('antes de escribir una línea.'))).toBe(true);
     expect(frases.some((x) => x.includes('Tenías la carta de Carla') && x.includes('dejaste cerrar la ventana'))).toBe(true);
   });
 });
 
 describe('parte D: lo que dejas pasar se ve', () => {
-  const oferta = opcion({ id: 'residencia', texto: 'Postulas como residente', prob: 55, fuente: { id: 'res', nombre: 'Residencia', pesosMes: 80_000, horasSemana: 2, rondas: 4 } });
+  const oferta = opcion({ id: 'residencia', texto: 'Postulas como residente', prob: 55, fuente: { id: 'res', nombre: 'Residencia', pesosMes: 80_000, horasSemana: 2, meses: 12 } });
   const sit = (e: Estado, institucion = false): Estado => ({
     ...e, situacion: { id: 'ciclo', persona: { nombre: 'Rocío', rol: 'programa un ciclo', institucion }, texto: 't', opciones: [oferta, opcion({ id: 'otra', texto: 'Mezclar el tema', origen: 'cuidado' })] },
   });
 
-  it('si eliges otra cosa, la oferta de una persona queda anotada con su probabilidad y valor, y no vuelve en 4 trimestres', () => {
-    const e = sit(nueva(5));
+  it('si eliges otra cosa, la oferta de una persona queda anotada con su probabilidad y valor, y no vuelve en 52 semanas', () => {
+    const e = sit(nueva());
     revisarOfertas(e, 'otra', () => 55, r);
-    expect(e.carrera.dejadas[0]).toMatchObject({ prob: 55, valor: 80_000 * 3 * 4, elegiste: 'Mezclar el tema' });
+    expect(e.carrera.dejadas[0]).toMatchObject({ prob: 55, valor: 80_000 * 12, elegiste: 'Mezclar el tema' });
     expect(e.carrera.dejadas[0]!.texto).toBe('Rocío: postulas como residente');
-    expect(e.carrera.ofertasEnPausa.ciclo).toBe(9);
+    expect(e.carrera.ofertasEnPausa.ciclo).toBe(ANUNCIO + 52);
   });
 
   it('si eliges la oferta, o es una institución, no cuenta', () => {
-    const a = sit(nueva(5));
+    const a = sit(nueva());
     revisarOfertas(a, 'residencia', () => 55, r);
-    const b = sit(nueva(5), true);
+    const b = sit(nueva(), true);
     revisarOfertas(b, 'otra', () => 55, r);
     expect(a.carrera.dejadas).toHaveLength(0);
     expect(b.carrera.dejadas).toHaveLength(0);
@@ -289,19 +314,19 @@ describe('parte D: lo que dejas pasar se ve', () => {
     const otra = { ...base.catalogo.situaciones[1]!, id: 'la_otra', repetible: true, meses: [], condiciones: [], etapaMin: 0 };
     const m: Mundo = { ...base, catalogo: { ...base.catalogo, situaciones: [s, otra] } };
     for (let i = 0; i < 5; i++) {
-      const e = nueva(5);
-      e.carrera.ofertasEnPausa = { solo_esta: 9 };
+      const e = nueva();
+      e.carrera.ofertasEnPausa = { solo_esta: ANUNCIO + 52 };
       expect(prepararRonda(e, m).situacion!.id).toBe('la_otra');
     }
   });
 
   it('"Tu año en la vida" suma lo que dejaste pasar y su valor esperado', () => {
-    const e = nueva(8);
+    const e = nueva(44);
     e.carrera.dejadas = [
-      { ronda: 6, texto: 'El Fondo de la Música', prob: 40, valor: 900_000, elegiste: 'Mezclar el tema' },
-      { ronda: 7, texto: 'Rocío: postulas como residente', prob: 50, valor: 960_000, elegiste: 'una pausa' },
+      { ronda: CIERRA, texto: 'El Fondo de la Música', prob: 40, valor: 900_000, elegiste: 'Mezclar el tema' },
+      { ronda: 40, texto: 'Rocío: postulas como residente', prob: 50, valor: 960_000, elegiste: 'una pausa' },
     ];
-    const [frase] = oportunidadesDelAnio(e, 5);
+    const [frase] = oportunidadesDelAnio(e, ANUNCIO);
     expect(frase).toContain('Dejaste pasar 2 oportunidades, con un valor esperado de ~$840.000');
     expect(frase).toContain('Elegiste: «Mezclar el tema», «una pausa».');
   });

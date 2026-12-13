@@ -12,11 +12,11 @@ describe('configuración', () => {
     expect(json).toEqual(reglasPorDefecto());
   });
 
-  it('la dificultad por defecto es suave: racha −3, dos usos de la cuerda, apoyo cada 2 rondas', () => {
+  it('la dificultad por defecto es suave: racha −3, dos usos de la cuerda, apoyo cada 26 semanas', () => {
     const r = reglasPorDefecto();
     expect(r.dificultad).toBe('suave');
-    expect(r.dificultades.suave).toEqual({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 });
-    expect(r.dificultades.realista).toEqual({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaRondas: 3 });
+    expect(r.dificultades.suave).toEqual({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaSemanas: 26 });
+    expect(r.dificultades.realista).toEqual({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaSemanas: 39 });
   });
 
   it('el catálogo, las redes y el perfil de ejemplo son válidos', () => {

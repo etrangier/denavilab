@@ -1,5 +1,6 @@
 // DISENO_AJUSTES_REGLAS.md: gran éxito, gran fracaso, impulso y olvido de la escena.
 import { describe, expect, it } from 'vitest';
+import { mesesEntre } from '../motor/calendario.ts';
 import { olvidoDeReputacion } from '../motor/carrera.ts';
 import { esDeCarrera, jugar, PAUSA } from '../motor/partida.ts';
 import { aplicarCambio } from '../motor/reglas.ts';
@@ -89,31 +90,36 @@ describe('parte C: impulso sobre el tope', () => {
 });
 
 describe('parte D: la escena te olvida si dejas de publicar', () => {
-  const sinPublicar = (rondas: number, reputacion: number): Estado => {
+  /** Publicaste por última vez en la semana 1; la ronda es la primera semana del mes que cae `meses` meses después. */
+  const sinPublicar = (meses: number, reputacion: number): Estado => {
     const b = estadoCon(m0, { reputacion });
-    b.ronda = 20;
-    b.carrera = { ...b.carrera, ultimaPublicacion: 20 - rondas };
+    let ronda = 1;
+    while (mesesEntre(1, ronda, r) < meses) ronda++;
+    expect(mesesEntre(1, ronda, r)).toBe(meses);
+    b.ronda = ronda;
+    b.carrera = { ...b.carrera, ultimaPublicacion: 1 };
     return b;
   };
-  it('a los 8 trimestres sin publicar baja −1, y otra vez cada 4', () => {
-    for (const [rondas, baja] of [[7, 0], [8, 1], [9, 0], [12, 1], [16, 1]] as const) {
-      const b = sinPublicar(rondas, 8);
+  it('a los 24 meses sin publicar baja −1, y otra vez cada 12', () => {
+    expect(r.olvidoReputacion).toMatchObject({ mesesSinPublicar: 24, cadaMeses: 12 });
+    for (const [meses, baja] of [[23, 0], [24, 1], [25, 0], [36, 1], [48, 1]] as const) {
+      const b = sinPublicar(meses, 8);
       olvidoDeReputacion(b, r);
-      expect(8 - b.vars.reputacion, `${rondas} rondas`).toBe(baja);
+      expect(8 - b.vars.reputacion, `${meses} meses`).toBe(baja);
     }
   });
 
-  it('avisa un trimestre antes', () => {
-    const b = sinPublicar(7, 8);
+  it('avisa un mes antes', () => {
+    const b = sinPublicar(23, 8);
     olvidoDeReputacion(b, r);
     expect(b.registro.eventos.some((x) => x.tipo === 'aviso' && x.id === 'olvido_cerca')).toBe(true);
   });
 
   it('nunca baja de 3 por olvido', () => {
-    const b = sinPublicar(8, 3);
+    const b = sinPublicar(24, 3);
     olvidoDeReputacion(b, r);
     expect(b.vars.reputacion).toBe(3);
-    const c = sinPublicar(8, 3.5);
+    const c = sinPublicar(24, 3.5);
     olvidoDeReputacion(c, r);
     expect(c.vars.reputacion).toBe(3);
   });

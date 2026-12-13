@@ -77,7 +77,8 @@ const zDefVariable = z.object({
 const zDificultad = z.object({
   penalizacionRacha: z.number().int().max(0),
   usosCuerda: z.number().int().min(0),
-  apoyoCadaRondas: z.number().int().min(1),
+  // Semanas entre un recurso de apoyo y el siguiente (DISENO_SEMANAS.md §3: antes, 2 a 4 trimestres).
+  apoyoCadaSemanas: z.number().int().min(1),
 });
 
 const defVariables = {
@@ -163,7 +164,7 @@ const defHitos: Hito[] = [
   { id: 'fecha_fuera_region', nombre: 'Una fecha fuera de la región', tipo: 'evento' },
   { id: 'lanzamiento_con_sello', nombre: 'Un lanzamiento con sello', tipo: 'evento' },
   { id: 'ingreso_25', nombre: 'Ingreso musical del 25% de tu gasto', tipo: 'ingreso' },
-  { id: 'ingreso_75_dos_rondas', nombre: 'Ingreso musical del 75% de tu gasto, dos rondas seguidas', tipo: 'ingreso' },
+  { id: 'ingreso_75_seis_meses', nombre: 'Ingreso musical del 75% de tu gasto durante seis meses', tipo: 'ingreso' },
   { id: 'libre_de_deuda', nombre: 'Libre de la deuda', tipo: 'evento' },
 ];
 
@@ -171,7 +172,7 @@ const defEtapas = [
   { nombre: 'Maquetas', descripcion: 'Terminar temas, mostrarlos, micrófonos abiertos, aprender.', hitos: ['primer_tema_publicado', 'primera_vez_en_vivo', 'oyentes_10', 'critica_externa', 'colaborador'], requeridos: 3, oficio: 0 },
   { nombre: 'Escena local', descripcion: 'Bares de la región, radio comunitaria, ciclos, primeros colaboradores.', hitos: ['primer_concierto_pagado', 'oyentes_100', 'canciones_publicadas_5', 'nota_en_medio', 'postular_fondo'], requeridos: 4, oficio: 4 },
   { nombre: 'Circuito emergente', descripcion: 'Otras ciudades, fondos, playlists, micro sellos, primeros ingresos.', hitos: ['fondo_ganado', 'oyentes_1000', 'fecha_fuera_region', 'lanzamiento_con_sello', 'ingreso_25'], requeridos: 3, oficio: 5 },
-  { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_dos_rondas'], requeridos: 1, oficio: 6 },
+  { nombre: 'Media jornada', descripcion: 'Reducir el trabajo, giras cortas, clases, encargos.', hitos: ['ingreso_75_seis_meses'], requeridos: 1, oficio: 6 },
   { nombre: 'Vivir de la música', descripcion: 'Tus ingresos musicales cubren tu costo de vida. Mantenerlo también cuesta.', hitos: [], requeridos: 1, oficio: 7 },
 ];
 
@@ -218,9 +219,10 @@ export const zReglas = z.object({
     tope: z.number().int().min(0).default(3),
   }).prefault({}),
   // La escena te olvida si dejas de publicar (parte D).
+  // Se revisa al cierre de cada mes (DISENO_SEMANAS.md §5): tras `mesesSinPublicar`, −1 cada `cadaMeses`.
   olvidoReputacion: z.object({
-    rondasSinPublicar: z.number().int().default(8),
-    cadaRondas: z.number().int().default(4),
+    mesesSinPublicar: z.number().int().default(24),
+    cadaMeses: z.number().int().default(12),
     baja: z.number().int().max(0).default(-1),
     piso: z.number().int().default(3),
   }).prefault({}),
@@ -239,6 +241,8 @@ export const zReglas = z.object({
     porCriticaRoja: z.number().int().default(5),
     tope: z.number().int().default(25),
     magnitud: z.number().int().default(-1),
+    // La probabilidad de arriba vale para un trimestre; se reparte en estas semanas con situación (DISENO_SEMANAS.md §8.6).
+    repartirEn: z.number().positive().default(4),
     // Como en la partida jugada a mano: segundo dado 1–50 golpea la caja, 51–100 la salud.
     blancos: z.array(z.object({ variable: zVarId, peso: z.number().positive(), causa: z.string() })).default([
       { variable: 'caja', peso: 50, causa: 'Un gasto imprevisto (arreglo, médico, cuenta atrasada)' },
@@ -270,23 +274,34 @@ export const zReglas = z.object({
     porNivel: z.number().default(4),
   }).prefault({}),
   pausa: z.object({
-    // Como en la partida jugada a mano: pausa estratégica, motivación +1.
+    // Como en la partida jugada a mano: pausa estratégica, motivación +1 (una vez por mes, DISENO_SEMANAS.md §5).
     efectos: zEfectos.default({ motivacion: 1 }),
   }).prefault({}),
+  // El tiempo pasa de semana en semana (DISENO_SEMANAS.md §1): no toda semana trae una situación.
+  semanas: z.object({
+    // Probabilidad base de que una semana traiga una situación; sube con los contactos y la etapa, con tope.
+    probSituacion: z.number().int().default(20),
+    porContacto: z.number().default(2),
+    sobreContactos: z.number().default(3),
+    porEtapa: z.number().default(3),
+    desdeEtapa: z.number().int().default(1),
+    tope: z.number().int().default(35),
+    // Sin trabajo, la búsqueda aparece la primera semana de cada mes (fuerza semana con situación).
+    buscarTrabajoSemanas: z.number().int().default(4),
+  }).prefault({}),
   meta: z.object({
-    // "Vivir de la música": los ingresos musicales netos cubren el costo de vida
-    // durante estas rondas seguidas. La cobertura la calcula finanzas (H4).
-    rondasSeguidas: z.number().int().default(4),
+    // "Vivir de la música": el ingreso musical neto del mes cubre el gasto del mes durante estos meses seguidos,
+    // medidos al cierre de mes, con `mesesDeGracia` meses flojos permitidos por año (DISENO_SEMANAS.md §6 y §8).
+    mesesSeguidos: z.number().int().default(12),
+    mesesDeGracia: z.number().int().default(1),
   }).prefault({}),
   derivacion: zDerivacion,
   calendario: z.object({
-    // Mes (1–12) y año en que empieza la ronda 1. Cada ronda dura `mesesPorRonda`.
-    anioInicio: z.number().int().default(2026),
-    mesInicio: z.number().int().min(1).max(12).default(12),
-    mesesPorRonda: z.number().int().default(3),
+    // Lunes (AAAA-MM-DD) con que empieza la ronda 1. Cada ronda es una semana (DISENO_SEMANAS.md §4).
+    fechaInicio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).default('2026-12-07'),
   }).prefault({}),
   renovacion: z.object({
-    // Al cierre de la ronda que termina antes de este mes se tira la renovación del contrato.
+    // Al cierre de la última semana antes de este mes se tira la renovación del contrato.
     mes: z.number().int().min(1).max(12).default(12),
     // Como en la partida a mano: base ~90%, modificada por trabajo y salud.
     base: z.number().int().default(90),
@@ -336,7 +351,7 @@ export const zReglas = z.object({
     ]),
     cajaSobreTramos: zNivel0a10.default(9),
     cajaEnSobregiro: zNivel0a10.default(1),
-    // Excedente del trimestre: +1; déficit: −1. Nunca baja de 1 por el flujo.
+    // Excedente del mes: +1; déficit: −1 (al cierre de mes). Nunca baja de 1 por el flujo.
     flujo: z.number().int().default(1),
     // Límite del sobregiro, en sueldos mensuales del perfil. Pasarlo = no pagaste: caja 0.
     limiteSobregiroSueldos: z.number().default(1),
@@ -350,10 +365,10 @@ export const zReglas = z.object({
     sinVerificar: z.array(z.string()).default(['tasaDeudaPorDefecto', 'tasaSobregiro', 'limiteSobregiroSueldos']),
   }).prefault({}),
   empleo: z.object({
-    // Si no te renuevan: un ingreso parcial por estas rondas (porcentaje sin_verificar).
-    cesantiaRondas: z.number().int().default(2),
+    // Si no te renuevan: un ingreso parcial por estos meses (porcentaje sin_verificar).
+    cesantiaMeses: z.number().int().default(6),
     cesantiaFraccion: z.number().default(0.5),
-    // Buscar trabajo: aparece cada ronda mientras no tengas.
+    // Buscar trabajo: aparece la primera semana de cada mes mientras no tengas.
     buscarBase: z.number().int().default(45),
     buscarPorNivelTrabajo: z.number().default(3),
     buscarPorNivelCredibilidad: z.number().default(2),
@@ -365,8 +380,7 @@ export const zReglas = z.object({
   }).prefault({}),
   horas: z.object({
     semana: z.number().default(168),
-    semanasPorRonda: z.number().default(13),
-    // Bajo este descanso semanal, salud −1; si no alcanza ni para eso, sale del sueño.
+    // Bajo este descanso semanal promedio en el mes, salud −1 al cierre de mes; las horas que faltan salen del sueño esa semana.
     descansoMin: z.number().default(14),
     // Cada estas horas semanales sacadas del sueño, salud −1.
     sobreLibrePorSalud: z.number().default(5),
@@ -392,21 +406,22 @@ export const zReglas = z.object({
     claseMensual: z.number().int().default(60000),
     // Producir enseña producción y mezcla a esta fracción; las horas de una opción, a su habilidad.
     aprenderHaciendo: z.number().default(0.5),
-    olvidoTrasRondas: z.number().int().default(4),
-    olvidoPorRonda: z.number().default(0.1),
+    // Sin practicar una habilidad estas semanas, baja `olvidoPorMes` al cierre de cada mes (antes: 0,1 por trimestre).
+    olvidoTrasSemanas: z.number().int().default(52),
+    olvidoPorMes: z.number().default(0.034),
   }).prefault({}),
   habitos: z.object({
     costoHoras: z.record(zHabitoId, z.number()).default({ sueno: 3, movimiento: 3, alimentacion: 3, alcohol: 0, pantallas: 2 } as never),
     nombres: z.record(zHabitoId, z.string()).default({
       sueno: 'Dormir bien', movimiento: 'Moverte', alimentacion: 'Comer bien', alcohol: 'Poco alcohol', pantallas: 'Sin pantallas de noche',
     } as never),
-    // Con al menos `paraSubir` hábitos durante `rondasParaSubir` rondas seguidas, salud +1.
+    // Se cuentan por mes (DISENO_SEMANAS.md §5): con al menos `paraSubir` hábitos durante `mesesParaSubir` meses seguidos, salud +1.
     paraSubir: z.number().int().default(3),
-    rondasParaSubir: z.number().int().default(2),
-    // Con `maxParaBajar` o menos, salud −1 cada ronda.
+    mesesParaSubir: z.number().int().default(2),
+    // Con `maxParaBajar` o menos, salud −1 cada mes.
     maxParaBajar: z.number().int().default(1),
-    // Abandonar un hábito que llevabas estas rondas: salud −1 de inmediato.
-    abandonoTrasRondas: z.number().int().default(2),
+    // Abandonar un hábito que llevabas estos meses: salud −1 de inmediato.
+    abandonoTrasMeses: z.number().int().default(2),
     inviernoMeses: z.array(z.number().int().min(1).max(12)).default([6, 7, 8]),
     inviernoRiesgo: z.number().int().default(5),
   }).prefault({}),
@@ -425,16 +440,18 @@ export const zReglas = z.object({
     reproduccionesPorOyenteMes: z.number().default(3),
     usdPorReproduccion: z.number().default(0.004),
     clpPorUsd: z.number().default(950),
+    // Hitos de ingreso (DISENO_SEMANAS.md §3): el 25% sobre los últimos 3 meses del historial; el 75% sobre los últimos 6.
     corte25: z.number().default(0.25),
+    meses25: z.number().int().default(3),
     corte75: z.number().default(0.75),
-    rondas75: z.number().int().default(2),
+    meses75: z.number().int().default(6),
     sinVerificar: z.array(z.string()).default(['reproduccionesPorOyenteMes', 'usdPorReproduccion', 'clpPorUsd']),
   }).prefault({}),
   // ── Escalera (DISENO_ESCALERA.md): publicar, oyentes, fuentes, diferidos ────
   carrera: z.object({
     publicar: z.object({
       horasPorCancion: z.number().default(2),
-      maximoPorRonda: z.number().int().default(3),
+      maximoPorSemana: z.number().int().default(3),
       // Distribución digital, cobrada cada diciembre si tienes algo publicado (valor de juego, sin_verificar).
       distribucionAnual: z.number().int().default(25000),
       // Oyentes nuevos por canción: base × (1 + sonido × porSonido + difusión × porDifusion) × multiplicador.
@@ -442,9 +459,10 @@ export const zReglas = z.object({
       porSonido: z.number().default(0.1),
       porDifusion: z.number().default(0.1),
     }).prefault({}),
+    // Sin publicar `mesesSinPublicar`, los oyentes bajan `caida` al cierre de cada mes (antes 10% por trimestre), con piso.
     oyentes: z.object({
-      rondasSinPublicar: z.number().int().default(2),
-      caida: z.number().default(0.1),
+      mesesSinPublicar: z.number().int().default(6),
+      caida: z.number().default(0.035),
       piso: z.number().default(0.3),
     }).prefault({}),
     // Puntos de 0 a 10 para las fórmulas de la partida a mano: audiencia = 2 × log10(oyentes); catálogo = publicadas / 3.
@@ -465,7 +483,7 @@ export const zReglas = z.object({
       monto: z.number().int().default(6_000_000),
       fraccionHonorarios: z.number().default(0.15),
       hitos: z.number().int().default(2),
-      rondasPorHito: z.number().int().default(2),
+      semanasPorHito: z.number().int().default(26),
       probHito: z.number().int().default(60),
       horasHito: z.number().int().default(30),
       sinVerificar: z.array(z.string()).default(['monto', 'fraccionHonorarios']),
@@ -484,8 +502,9 @@ export const zReglas = z.object({
     escuchaHoras: z.number().default(10),
     porEscucha: z.number().default(0.25),
     porOpcion: z.number().default(0.25),
-    olvidoTrasRondas: z.number().int().default(4),
-    olvidoPorRonda: z.number().default(0.25),
+    // Un estilo que no tocas estas semanas pierde `olvidoPorMes` al cierre de cada mes (antes 0,25 por trimestre).
+    olvidoTrasSemanas: z.number().int().default(52),
+    olvidoPorMes: z.number().default(0.085),
     piso: z.number().default(1),
     // Un estilo en exploración pasa a ser tuyo al llegar aquí.
     pasaATuyo: z.number().default(5),
@@ -527,15 +546,17 @@ export const zReglas = z.object({
     // Cuidar: hasta `maxCuidar` personas; con `horasPorPersona` h a la semana o más cada una, +`subePorCuidado`.
     maxCuidar: z.number().int().default(3),
     horasPorPersona: z.number().default(2),
-    subePorCuidado: z.number().default(0.5),
-    // Descuidar: tras estas rondas sin contacto, −olvido por ronda, sin bajar de confianza × pisoPorConfianza.
-    olvidoTrasRondas: z.number().int().default(4),
-    olvido: z.number().default(0.25),
+    subePorCuidado: z.number().default(0.17),
+    // Lo que depende de sostener algo se mira al cierre de cada mes (DISENO_SEMANAS.md §5).
+    // Cuidar sube el vínculo `subePorCuidado` por mes (antes 0,5 por trimestre).
+    // Descuidar: tras estas semanas sin contacto, −olvido por mes, sin bajar de confianza × pisoPorConfianza.
+    olvidoTrasSemanas: z.number().int().default(52),
+    olvido: z.number().default(0.085),
     pisoPorConfianza: z.number().default(0.5),
-    // Silencio: tras estas rondas sin contacto, el estado pasa a "en pausa" (no es ruptura).
-    pausaTrasRondas: z.number().int().default(8),
-    // Confianza: +1 por cada `rondasPorPunto` rondas con el vínculo en `minVinculo` o más.
-    confianza: z.object({ rondasPorPunto: z.number().int().default(4), minVinculo: z.number().default(6) }).prefault({}),
+    // Silencio: tras estas semanas sin contacto, el estado pasa a "en pausa" (no es ruptura).
+    pausaTrasSemanas: z.number().int().default(104),
+    // Confianza: +1 por cada `mesesPorPunto` meses con el vínculo en `minVinculo` o más.
+    confianza: z.object({ mesesPorPunto: z.number().int().default(12), minVinculo: z.number().default(6) }).prefault({}),
     // Una opción con esa persona: ± al vínculo según salga. Un fracaso grande es una pelea.
     porOpcionExito: z.number().default(0.5),
     porOpcionFracaso: z.number().default(-0.5),
@@ -547,8 +568,8 @@ export const zReglas = z.object({
       confianza: z.number().default(-1),
       // Con esta confianza o más, la confianza aguanta la pelea.
       confianzaAguanta: z.number().default(5),
-      // Evitar la conversación difícil estas rondas seguidas es una ruptura.
-      evitarRondas: z.number().int().default(2),
+      // Evitar la conversación difícil estos meses seguidos es una ruptura.
+      evitarMeses: z.number().int().default(2),
       // Con menos vínculo que esto, un gran fracaso no es una pelea: la relación se enfría (vínculo −1).
       vinculoMin: z.number().default(5),
       enfriar: z.number().default(-1),
@@ -558,16 +579,16 @@ export const zReglas = z.object({
     conversacion: z.object({ base: z.number().int().default(40), porConfianza: z.number().default(4), vinculo: z.number().default(1) }).prefault({}),
     reparacion: z.object({
       base: z.number().int().default(25), porConfianza: z.number().default(4),
-      vinculoAlReparar: z.number().default(3), cadaRondas: z.number().int().default(4),
+      vinculoAlReparar: z.number().default(3), cadaSemanas: z.number().int().default(52),
     }).prefault({}),
     retomar: z.object({ base: z.number().int().default(50), porConfianza: z.number().default(3) }).prefault({}),
     visita: z.object({
-      sinVerTrasRondas: z.number().int().default(4), prob: z.number().int().default(70), vinculo: z.number().default(1),
+      sinVerTrasSemanas: z.number().int().default(52), prob: z.number().int().default(70), vinculo: z.number().default(1),
       // Ferry o pasajes y el fin de semana (valor de juego, sin_verificar).
       costoPesos: z.number().int().default(60000), horas: z.number().int().default(12),
     }).prefault({}),
     cena: z.object({
-      vinculoMin: z.number().default(7), ayudaUltimasRondas: z.number().int().default(4),
+      vinculoMin: z.number().default(7), ayudaUltimasSemanas: z.number().int().default(52),
       prob: z.number().int().default(80), vinculo: z.number().default(1), motivacion: z.number().int().default(1),
       costoPesos: z.number().int().default(30000),
     }).prefault({}),
@@ -578,10 +599,10 @@ export const zReglas = z.object({
     diario: z.object({
       // Cada estas entradas, el fracaso grande cuesta 1 de motivación menos (hasta 0).
       entradasPorResiliencia: z.number().int().default(3),
-      habitosRondas: z.number().int().default(4),
+      habitosMeses: z.number().int().default(12),
       calmaHoras: z.number().default(20),
-      calmaRondas: z.number().int().default(4),
-      // El trimestre en que procesas una ruptura o reparación, tus canciones cuentan este factor para la afinidad.
+      calmaMeses: z.number().int().default(12),
+      // La semana en que procesas una ruptura o reparación, tus canciones cuentan este factor para la afinidad.
       factorAfinidad: z.number().default(2),
     }).prefault({}),
     // DISENO_DESCANSO_COMPARTIDO.md. A: las horas con quienes cuidas (vínculo ≥ vinculoMin, sin pelea) descansan esta fracción.
@@ -592,13 +613,13 @@ export const zReglas = z.object({
       base: z.number().int().default(30), porCercana: z.number().int().default(10), tope: z.number().int().default(60),
       recuperacionPorCercana: z.number().int().default(3), recuperacionTope: z.number().int().default(9),
     }).prefault({}),
-    // C: sin ninguna cercana, cada `rondas` trimestres, motivación −1 (con aviso un trimestre antes).
-    soledad: z.object({ rondas: z.number().int().default(4), motivacion: z.number().int().default(-1) }).prefault({}),
+    // C: sin ninguna cercana, cada `meses` meses, motivación −1 (con aviso un mes antes).
+    soledad: z.object({ meses: z.number().int().default(12), motivacion: z.number().int().default(-1) }).prefault({}),
     // Personas con iniciativa (DISENO_PERSONAS_INICIATIVA.md).
-    // A: una persona como máximo te escribe por trimestre.
+    // A: una persona como máximo te escribe por mes (DISENO_SEMANAS.md §5).
     iniciativa: z.object({
       vinculoMin: z.number().default(5),
-      sinVerRondas: z.number().int().default(2),
+      sinVerSemanas: z.number().int().default(26),
       base: z.number().default(15),
       porPunto: z.number().default(5),
       tope: z.number().default(40),
@@ -627,7 +648,7 @@ export const zReglas = z.object({
   // ── Crear: la canción con fases (DISENO_CREAR.md, parte A; Rubin, El acto de crear, R28–R37) ──
   crear: z.object({
     vasijaMax: z.number().int().default(12),
-    // Semillas por trimestre: una por vivir (R14), una cada tantas horas de escucha (R9), una por moverte (R10).
+    // Semillas al cierre de cada mes: una por vivir (R14), una cada tantas horas de escucha (R9), una por moverte (R10).
     semillaBase: z.number().int().default(1),
     horasEscuchaPorSemilla: z.number().default(10),
     // Energía de una semilla: 1d6 + afinidad con su estilo × esto (tope 10).
@@ -644,28 +665,29 @@ export const zReglas = z.object({
     // Pasar de la experimentación: base + (energía − 5) × porEnergia. Si falla, se pierde esta parte de las horas de la fase.
     experimentar: z.object({ base: z.number().int().default(75), porEnergia: z.number().default(4) }).prefault({}),
     fracasoPierde: z.number().default(0.5),
-    // Dos fracasos seguidos: la canción queda en un loop. Si nadie la mira, al cajón tras estas rondas.
-    atascoRondas: z.number().int().default(2),
-    cajonRondas: z.number().int().default(3),
+    // Dos fracasos seguidos: la canción queda en un loop. Si nadie la mira, al cajón tras estas semanas.
+    atascoVeces: z.number().int().default(2),
+    cajonSemanas: z.number().int().default(39),
     insistir: z.number().int().default(60),
-    // R32 Impulso: horas que rinden más si trabajaste la canción el trimestre anterior.
+    // R32 Impulso: horas que rinden más si trabajaste la canción la semana anterior.
     impulso: z.number().default(0.1),
     activasMax: z.number().int().default(3),
     // Energía final: + (sonido − 5) × porOficio + 1d5 − 3.
     porOficio: z.number().default(0.3),
     // Oyentes de una canción publicada: × (1 + (energía − 5) × porEnergiaOyentes).
     porEnergiaOyentes: z.number().default(0.06),
-    // R37: experimentador si en las últimas `rondas` empezaste `razon` veces lo que terminaste.
-    rasgo: z.object({ rondas: z.number().int().default(8), min: z.number().int().default(3), razon: z.number().default(2) }).prefault({}),
+    // R37: experimentador si en las últimas `semanas` empezaste `razon` veces lo que terminaste.
+    rasgo: z.object({ semanas: z.number().int().default(104), min: z.number().int().default(3), razon: z.number().default(2) }).prefault({}),
     // ── Parte B: lo que traba y lo que destraba ──
-    // La resistencia (Pressfield): prob. de perder parte de las horas de producción del trimestre.
+    // La resistencia (Pressfield): prob. de perder parte de las horas de producción de la semana.
     resistencia: z.object({
       base: z.number().default(25),
       // Más canciones abiertas, más resistencia.
       porActiva: z.number().default(10),
       pierde: z.number().default(0.25),
-      // Tras estos trimestres seguidos cumpliendo, te vuelves profesional: la resistencia baja.
-      rondasProfesional: z.number().int().default(4),
+      // Tras estas semanas seguidas cumpliendo, te vuelves profesional: la resistencia baja
+      // (DISENO_SEMANAS.md §10: 52 seguidas al 25% era inalcanzable; 8 se logra ~1 de cada 10 intentos).
+      semanasProfesional: z.number().int().default(8),
       profesional: z.number().default(-15),
     }).prefault({}),
     // R16 Las dos dudas: dudar de la canción ayuda; dudar de ti, no.
@@ -681,18 +703,19 @@ export const zReglas = z.object({
   // ── Tu setup: tener y usar, comprar y vender (DISENO_SETUP.md) ─────────────
   equipo: z.object({
     // Dominio por equipo (0–10): las horas de producción se reparten entre lo que usas.
-    dominio: z.object({ horasPorNivel: z.number().default(20), olvidoPorRonda: z.number().default(0.1), olvidoTrasRondas: z.number().int().default(2) }).prefault({}),
-    // Luna de miel: trimestres con una semilla extra tras comprar. Curva: el primer trimestre rinde menos.
-    lunaDeMiel: z.number().int().default(2),
+    dominio: z.object({ horasPorNivel: z.number().default(20), olvidoPorSemana: z.number().default(0.008), olvidoTrasSemanas: z.number().int().default(26) }).prefault({}),
+    // Luna de miel: meses con una semilla extra tras comprar (al cierre de mes). Curva: las primeras `curvaSemanas` rinden menos.
+    lunaDeMielMeses: z.number().int().default(2),
     curva: z.number().default(0.1),
+    curvaSemanas: z.number().int().default(13),
     // Sin la capacidad que pide una opción, la pides prestada: probabilidad y horas extra.
     prestado: z.object({ prob: z.number().int().default(-10), horas: z.number().int().default(5) }).prefault({}),
     // Compras por año desde las que el juego lo anota como patrón.
     patronCompras: z.number().int().default(2),
-    // Averías: probabilidad por trimestre (si tienes equipo); reparar cuesta esta parte del precio usado.
-    averia: z.object({ prob: z.number().int().default(2), reparar: z.number().default(0.2) }).prefault({}),
-    // Equipo sin usar durante estos trimestres: el juego te pregunta por él en diciembre.
-    sinUsarRondas: z.number().int().default(4),
+    // Averías: probabilidad por mes (si tienes equipo); reparar cuesta esta parte del precio usado.
+    averia: z.object({ prob: z.number().int().default(1), reparar: z.number().default(0.2) }).prefault({}),
+    // Equipo sin usar durante estas semanas: el juego te pregunta por él en diciembre.
+    sinUsarSemanas: z.number().int().default(52),
   }).prefault({}),
   // ── Tocar en vivo: la preparación cuenta (DISENO_RESTORANES.md §3) ────────
   enVivo: z.object({
@@ -700,7 +723,7 @@ export const zReglas = z.object({
       // Dominio del equipo con `en_vivo` que usas: desde dominioMin suma bonoDominio; desde dominioAlto, bonoDominioAlto.
       dominioMin: z.number().default(3), bonoDominio: z.number().int().default(5),
       dominioAlto: z.number().default(6), bonoDominioAlto: z.number().int().default(10),
-      // Horas de práctica de `directo` a la semana este trimestre desde las que cuenta el ensayo.
+      // Horas de práctica de `directo` a la semana desde las que cuenta el ensayo.
       horasEnsayo: z.number().default(2), bonoEnsayo: z.number().int().default(5),
       // El equipo lleva menos de su curva contigo: todavía no lo conoces.
       castigoCurva: z.number().int().default(-10),
@@ -719,10 +742,10 @@ export const zReglas = z.object({
   }).prefault({}),
   // ── Aprender música de verdad (DISENO_CREAR.md, parte C) ──────────────────
   estudio: z.object({
-    // Acertar el desafío suma esto a la tirada del trimestre (un bono pequeño).
+    // Acertar el desafío suma esto a la tirada de la semana (un bono pequeño).
     bono: z.number().int().default(2),
-    // Repetición espaciada (cajas de Leitner): rondas hasta que vuelve una pregunta según su caja.
-    intervalos: z.array(z.number().int()).length(5).default([1, 2, 4, 8, 16]),
+    // Repetición espaciada (cajas de Leitner): semanas hasta que vuelve una pregunta según su caja.
+    intervalos: z.array(z.number().int()).length(5).default([2, 4, 8, 16, 32]),
     // Cada tantos aciertos se abre el nivel siguiente (1 a 3).
     aciertosPorNivel: z.number().int().default(12),
     // Pesos al elegir: vencidas, nuevas, del mismo tema que la anterior (intercalado) y del tema que practicas.
@@ -739,9 +762,10 @@ export const zReglas = z.object({
     afinidadCaptura: z.number().default(0.3),
     // Una canción que mezcla mundos (disco + captura, o sample + instrumento) pasa mejor la experimentación.
     mezclaProb: z.number().int().default(5),
-    // El reclamo por un sample comercial: probabilidad al publicar = base + porEtapa × etapa; se resuelve `rondas` después.
+    // El reclamo por un sample comercial: probabilidad al publicar = base + porEtapa × etapa; llega `semanas` después
+    // y, si lo ignoras otras tantas, se resuelve solo y mal.
     reclamo: z.object({
-      base: z.number().int().default(5), porEtapa: z.number().int().default(8), rondas: z.number().int().default(2),
+      base: z.number().int().default(5), porEtapa: z.number().int().default(8), semanas: z.number().int().default(26),
       // Bajar la canción pierde esta parte de los oyentes; negociar cuesta pesos; reemplazar el sample cuesta horas.
       bajarOyentes: z.number().default(0.1), negociarPesos: z.number().int().default(60000), negociarProb: z.number().int().default(50),
       reemplazarHoras: z.number().int().default(12), reemplazarProb: z.number().int().default(70),
@@ -768,30 +792,34 @@ export const zReglas = z.object({
       // Con vínculo 7 o más, es la carta de un aliado.
       aliadoMin: z.number().default(7),
       sinRed: z.number().int().default(40),
-      // Si cuidas en tu semana a alguien de tu red con vínculo 3 o más, la carta llega sola (con su dado), sin ocupar el trimestre.
+      // Si cuidas en tu semana a alguien de tu red con vínculo 3 o más, la carta llega sola (con su dado, al cierre de cada mes), sin ocupar la semana.
       alCuidar: z.boolean().default(true),
     }).prefault({}),
-    // A: si la ventana se cierra sin una postulación válida, puede abrirse una complementaria de un trimestre.
+    // A: si la ventana se cierra sin una postulación válida, puede abrirse una complementaria de `complementariaSemanas`.
     complementaria: z.number().int().default(30),
+    complementariaSemanas: z.number().int().default(4),
+    // El anuncio llega estas semanas antes de que abra la ventana (DISENO_SEMANAS.md §4).
+    anuncioSemanas: z.number().int().default(8),
     // B: fórmula del instituto (tu partida, adenda v3 §6.7): 50% + 3% por punto de reputación sobre 6 + 5% por carta de aliado.
     instituto: z.object({
       porReputacion: z.number().default(3),
       sobreReputacion: z.number().default(6),
       cartaAliado: z.number().int().default(5),
     }).prefault({}),
-    // C: postular antes del último trimestre de la ventana.
+    // C: postular con margen = antes de las últimas `margenSemanas` de la ventana.
     margen: z.number().int().default(5),
-    // D: una oferta de una persona que dejas pasar no vuelve en estos trimestres.
-    ofertaNoVuelve: z.number().int().default(4),
+    margenSemanas: z.number().int().default(4),
+    // D: una oferta de una persona que dejas pasar no vuelve en estas semanas.
+    ofertaNoVuelve: z.number().int().default(52),
     lista: z.array(z.object({
       id: z.string(),
       nombre: z.string(),
-      // Meses (1–12) en que se puede postular; el anuncio es el trimestre anterior.
-      ventana: z.array(z.number().int().min(1).max(12)),
+      // Fechas (MM-DD) en que abre y cierra la ventana de postulación, cada año.
+      ventana: z.object({ abre: z.string().regex(/^\d{2}-\d{2}$/), cierra: z.string().regex(/^\d{2}-\d{2}$/) }),
       etapaMin: z.number().int().default(0),
       credibilidadMin: z.number().optional(),
       requiereEmpleo: z.boolean().default(false),
-      // Trimestres hasta el resultado.
+      // Semanas hasta el resultado.
       resultadoEn: z.number().int().min(1),
       formula: z.enum(['fondo', 'instituto']),
       postular: z.object({ texto: z.string(), prob: z.number().int(), horas: z.number().int(), costo: zEfectos.default({}), exito: zEfectos.default({}) }),
@@ -801,29 +829,29 @@ export const zReglas = z.object({
       convenio: z.boolean().default(false),
       fuente: z.object({
         id: z.string(), nombre: z.string(), pesosMes: z.number().int(), horasSemana: z.number(),
-        rondas: z.number().int().optional(), mesInicio: z.number().int().min(1).max(12).optional(),
+        meses: z.number().int().optional(), mesInicio: z.number().int().min(1).max(12).optional(),
       }).optional(),
       hitos: z.object({ alElegir: z.array(z.string()).default([]), exito: z.array(z.string()).default([]) }).prefault({}),
     })).prefault([
       {
-        id: 'fondo', nombre: 'el Fondo de la Música', ventana: [5, 6], etapaMin: 1, credibilidadMin: 3, resultadoEn: 2, formula: 'fondo',
+        id: 'fondo', nombre: 'el Fondo de la Música', ventana: { abre: '05-01', cierra: '06-30' }, etapaMin: 1, credibilidadMin: 3, resultadoEn: 26, formula: 'fondo',
         postular: { texto: 'Postulas al Fondo: formulas el proyecto y el anexo, de noche, durante tres semanas', prob: 30, horas: 30, costo: { salud: -1 }, exito: { credibilidad: 1 } },
         ayuda: { texto: 'Postulas al Fondo con Daniela, que formula contigo el proyecto y el anexo ($150.000)', prob: 35, horas: 12, costoPesos: 150_000, exito: { credibilidad: 1, contactos: 1 } },
         convenio: true,
         hitos: { alElegir: ['postular_fondo'], exito: ['fondo_ganado'] },
       },
       {
-        id: 'instituto', nombre: 'el concurso de talleres del instituto', ventana: [8, 9], etapaMin: 2, requiereEmpleo: true, resultadoEn: 1, formula: 'instituto',
+        id: 'instituto', nombre: 'el concurso de talleres del instituto', ventana: { abre: '08-01', cierra: '09-30' }, etapaMin: 2, requiereEmpleo: true, resultadoEn: 13, formula: 'instituto',
         postular: { texto: 'Postulas al concurso de talleres con el programa del taller (el anexo)', prob: 50, horas: 10, exito: { credibilidad: 1 } },
-        fuente: { id: 'taller_instituto', nombre: 'Taller en el instituto', pesosMes: 250_000, horasSemana: 4, rondas: 2, mesInicio: 3 },
+        fuente: { id: 'taller_instituto', nombre: 'Taller en el instituto', pesosMes: 250_000, horasSemana: 4, meses: 6, mesInicio: 3 },
       },
     ]),
     sinVerificar: z.array(z.string()).default(['lista.fondo.ventana', 'lista.instituto.ventana', 'lista.instituto.fuente.pesosMes', 'lista.fondo.ayuda.costoPesos']),
   }).prefault({}),
   dificultades: z.object({
-    suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaRondas: 2 }),
-    realista: zDificultad.default({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaRondas: 3 }),
-    extrema: zDificultad.default({ penalizacionRacha: -7, usosCuerda: 0, apoyoCadaRondas: 4 }),
+    suave: zDificultad.default({ penalizacionRacha: -3, usosCuerda: 2, apoyoCadaSemanas: 26 }),
+    realista: zDificultad.default({ penalizacionRacha: -5, usosCuerda: 1, apoyoCadaSemanas: 39 }),
+    extrema: zDificultad.default({ penalizacionRacha: -7, usosCuerda: 0, apoyoCadaSemanas: 52 }),
   }).prefault({}),
 });
 

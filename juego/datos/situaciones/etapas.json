@@ -775,7 +775,7 @@
             "nombre": "Música del pódcast",
             "pesosMes": 30000,
             "horasSemana": 1,
-            "rondas": 4
+            "meses": 12
           },
           "exito": {}
         },
@@ -1213,7 +1213,7 @@
             "nombre": "Música de la serie",
             "pesosMes": 300000,
             "horasSemana": 8,
-            "rondas": 3
+            "meses": 9
           },
           "consecuencia": "Nueve meses de entregas con fecha. Aprendes a terminar aunque no te guste."
         },
@@ -1417,7 +1417,7 @@
             "pesosMes": 40000,
             "horasSemana": 0
           },
-          "consecuencia": "Un fin de semana de planillas. Desde ahora, cada trimestre entra algo sin que hagas nada.",
+          "consecuencia": "Un fin de semana de planillas. Desde ahora, cada mes entra algo sin que hagas nada.",
           "fracaso": {}
         },
         {
@@ -2723,7 +2723,7 @@
         },
         {
           "id": "postergar",
-          "texto": "Postergas el lanzamiento un trimestre más",
+          "texto": "Postergas el lanzamiento tres meses más",
           "prob": 85,
           "habilidad": null,
           "fracaso": {
