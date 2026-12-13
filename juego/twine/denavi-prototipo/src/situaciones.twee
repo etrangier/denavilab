@@ -3627,7 +3627,7 @@ Dices que no: prefieres no mezclar el trabajo con la música
 :: micro_abierto_con_el_sampler [situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo]
 /* nota: Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez. */
 /* Molly, profesora de música, organiza el micrófono abierto del centro cultural · escena: escena_55 */
-El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
+El micrófono abierto del centro cultural, el de cada mes. Te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
 
 /* opciones: [[micro_abierto_con_el_sampler/set_corto]] [[micro_abierto_con_el_sampler/de_fondo]] [[micro_abierto_con_el_sampler/antes_del_programa]] [[micro_abierto_con_el_sampler/no]] · [[Situaciones]] */
 
@@ -3871,15 +3871,15 @@ Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti.
 
 :: el_camino_del_sampler [situacion restoranes etapa-maquetas tipo-en-vivo]
 /* nota: La decisión de entrada al camino del sampler (DISENO_SAMPLER_EN_VIVO.md §4.1): elegirlo ordena la semana solo (seis horas de componer, dos de ensayar), mete a Daniela en la red y abre la llave camino_del_sampler. Existe para que el circuito sea una decisión y no un azar. */
-/* Daniela, dueña de un café chico del centro; el primero de tu lista · escena: escena_82 */
-Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero y la dueña, Daniela, te dijo sin que preguntaras: «si tocas algo tranquilo, avísame». Podrías dedicarle el año a esto.
+/* Daniela, dueña de un café chico del centro; el primero de tu lista, todavía no sabe quién eres · escena: escena_82 */
+Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero: la dueña, Daniela, limpiaba mesas y había música bajita. No le dijiste nada todavía. Podrías dedicarle el año a esto.
 
 /* opciones: [[el_camino_del_sampler/camino]] [[el_camino_del_sampler/camino_sx]] [[el_camino_del_sampler/probar]] [[el_camino_del_sampler/la_pieza]] · [[Situaciones]] */
 
 :: el_camino_del_sampler/camino [opcion restoranes etapa-maquetas tipo-en-vivo]
 Decides que este es tu camino: componer en la semana, tocar los fines de semana
 /* 90% de éxito, 2 h, sin oficio */
-Anotas los ocho locales en la libreta y le escribes a Daniela esa misma noche. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente.
+Anotas los ocho locales en la libreta y esa misma noche le escribes a Daniela: quién eres, qué tocas, un enlace. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente.
 
 /* [[el_camino_del_sampler]] */
 

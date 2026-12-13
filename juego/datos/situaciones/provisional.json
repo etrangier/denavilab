@@ -206,7 +206,12 @@
           "fracaso": {}
         }
       ],
-      "escena": "escena_50"
+      "escena": "escena_50",
+      "condiciones": [
+        {
+          "hito": "primer_tema_publicado"
+        }
+      ]
     },
     {
       "id": "telonero",

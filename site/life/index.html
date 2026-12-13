@@ -21028,11 +21028,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hito: external_exports.string().optional(),
     // Una fuente de ingreso activa (por id); con `min`, los trimestres que lleva abierta.
     fuente: external_exports.string().optional(),
+    // La ronda (DISENO_PUBLICO.md §4d, «el trimestre 1 sin historia previa»): con `min`, desde qué trimestre puede aparecer.
+    ronda: external_exports.literal(true).optional(),
     min: external_exports.number().optional(),
     max: external_exports.number().optional()
   }).refine(
-    (c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente].filter((x) => x !== void 0).length === 1,
-    "Una condición es sobre una variable, una persona, un equipo, un hito o una fuente."
+    (c) => [c.variable, c.persona, c.equipo, c.hito, c.fuente, c.ronda].filter((x) => x !== void 0).length === 1,
+    "Una condición es sobre una variable, una persona, un equipo, un hito, una fuente o la ronda."
   );
   var zSituacion = external_exports.object({
     id: external_exports.string().min(1),
@@ -22694,7 +22696,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             fracaso: {}
           }
         ],
-        escena: "escena_50"
+        escena: "escena_50",
+        condiciones: [
+          {
+            hito: "primer_tema_publicado"
+          }
+        ]
       },
       {
         id: "telonero",
@@ -23500,7 +23507,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             consecuencia: "{frag:declinas}"
           }
         ],
-        escena: "escena_20"
+        escena: "escena_20",
+        condiciones: [
+          {
+            hito: "primer_tema_publicado"
+          }
+        ]
       },
       {
         id: "voz_coro",
@@ -23638,7 +23650,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             }
           }
         ],
-        escena: "escena_22"
+        escena: "escena_22",
+        condiciones: [
+          {
+            hito: "primer_tema_publicado"
+          }
+        ]
       },
       {
         id: "bar_viernes",
@@ -24791,7 +24808,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             fracaso: {}
           }
         ],
-        escena: "escena_50"
+        escena: "escena_50",
+        condiciones: [
+          {
+            hito: "primer_tema_publicado"
+          }
+        ]
       },
       {
         id: "vecino_ruido",
@@ -28116,7 +28138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           rol: "profesora de música, organiza el micrófono abierto del centro cultural",
           id: "molly"
         },
-        texto: "El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
+        texto: "El micrófono abierto del centro cultural, el de cada mes. Te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.",
         nota: "Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez.",
         repetible: true,
         peso: 1.5,
@@ -28817,10 +28839,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         id: "el_camino_del_sampler",
         persona: {
           nombre: "Daniela",
-          rol: "dueña de un café chico del centro; el primero de tu lista",
+          rol: "dueña de un café chico del centro; el primero de tu lista, todavía no sabe quién eres",
           id: "daniela"
         },
-        texto: "Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero y la dueña, Daniela, te dijo sin que preguntaras: «si tocas algo tranquilo, avísame». Podrías dedicarle el año a esto.",
+        texto: "Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero: la dueña, Daniela, limpiaba mesas y había música bajita. No le dijiste nada todavía. Podrías dedicarle el año a esto.",
         nota: "La decisión de entrada al camino del sampler (DISENO_SAMPLER_EN_VIVO.md §4.1): elegirlo ordena la semana solo (seis horas de componer, dos de ensayar), mete a Daniela en la red y abre la llave camino_del_sampler. Existe para que el circuito sea una decisión y no un azar.",
         peso: 1.4,
         etapaMax: 0,
@@ -28853,7 +28875,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
                 "camino_del_sampler"
               ]
             },
-            consecuencia: "Anotas los ocho locales en la libreta y le escribes a Daniela esa misma noche. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente."
+            consecuencia: "Anotas los ocho locales en la libreta y esa misma noche le escribes a Daniela: quién eres, qué tocas, un enlace. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente."
           },
           {
             id: "camino_sx",
@@ -35887,7 +35909,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (s.meses.length > 0 && !periodoDeRonda(e.ronda, r).meses.some((x) => s.meses.includes(x))) return false;
     if ((e.carrera.ofertasEnPausa[s.id] ?? 0) > e.ronda) return false;
     if (personaDeSituacion(e, s)?.estado === "cerrado") return false;
-    return s.condiciones.every((c) => c.equipo !== void 0 ? e.equipo.tengo.some((x) => x.catalogo === c.equipo || x.ficha === c.equipo) : c.hito !== void 0 ? c.hito in e.hitos : c.fuente !== void 0 ? cumpleCondicionFuente(e, c.fuente, c.min) : c.variable === void 0 ? cumpleCondicionPersona(e, c) : (c.min === void 0 || e.vars[c.variable] >= c.min) && (c.max === void 0 || e.vars[c.variable] <= c.max));
+    return s.condiciones.every((c) => c.equipo !== void 0 ? e.equipo.tengo.some((x) => x.catalogo === c.equipo || x.ficha === c.equipo) : c.hito !== void 0 ? c.hito in e.hitos : c.fuente !== void 0 ? cumpleCondicionFuente(e, c.fuente, c.min) : c.ronda ? (c.min === void 0 || e.ronda >= c.min) && (c.max === void 0 || e.ronda <= c.max) : c.variable === void 0 ? cumpleCondicionPersona(e, c) : (c.min === void 0 || e.vars[c.variable] >= c.min) && (c.max === void 0 || e.vars[c.variable] <= c.max));
   }
   function cumpleCondicionFuente(e, id, min) {
     const f = e.carrera.fuentes.find((x) => x.id === id);
@@ -41098,7 +41120,7 @@ Un cartel del aniversario recién pegado en el pasillo. Eli lo organiza y te par
 
 /* [[aniversario_instituto]] */</tw-passagedata><tw-passagedata pid="598" name="micro_abierto_con_el_sampler" tags="situacion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo" position="850,11200" size="100,100">/* nota: Entrada al circuito: el micro abierto solo con el sampler, sin cables ni carga. Existe para que la preparación (dominio, ensayo, curva) se note en vivo por primera vez. */
 /* Molly, profesora de música, organiza el micrófono abierto del centro cultural · escena: escena_55 */
-El micrófono abierto del centro cultural, otra vez. Esta vez te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
+El micrófono abierto del centro cultural, el de cada mes. Te anotas solo con {samplear}: sin nada grabado, sin teclado, a pilas. Molly anota tu nombre y te pregunta cuánto rato necesitas.
 
 /* opciones: [[micro_abierto_con_el_sampler/set_corto]] [[micro_abierto_con_el_sampler/de_fondo]] [[micro_abierto_con_el_sampler/antes_del_programa]] [[micro_abierto_con_el_sampler/no]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="599" name="micro_abierto_con_el_sampler/set_corto" tags="opcion restoranes etapa-maquetas etapa-escena-local tipo-en-vivo" position="1000,11200" size="100,100">Diez minutos con {samplear}, lo que tienes más armado
 /* 50% de éxito, 4 h, salud -1, oficio: directo */
@@ -41237,12 +41259,12 @@ Recortar cumbia resulta más difícil y más entretenido de lo que creías. La g
 Un mes. Cuatro jueves y cuatro viernes para que la gente te defienda por ti.
 
 /* [[el_local_cambia_de_dueno]] */</tw-passagedata><tw-passagedata pid="633" name="el_camino_del_sampler" tags="situacion restoranes etapa-maquetas tipo-en-vivo" position="100,11950" size="100,100">/* nota: La decisión de entrada al camino del sampler (DISENO_SAMPLER_EN_VIVO.md §4.1): elegirlo ordena la semana solo (seis horas de componer, dos de ensayar), mete a Daniela en la red y abre la llave camino_del_sampler. Existe para que el circuito sea una decisión y no un azar. */
-/* Daniela, dueña de un café chico del centro; el primero de tu lista · escena: escena_82 */
-Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero y la dueña, Daniela, te dijo sin que preguntaras: «si tocas algo tranquilo, avísame». Podrías dedicarle el año a esto.
+/* Daniela, dueña de un café chico del centro; el primero de tu lista, todavía no sabe quién eres · escena: escena_82 */
+Una noche en la alfombra, con {samplear} y una lista de cafés en el celular. Son ocho locales; cuatro quedan a diez cuadras. Esta tarde pasaste por el primero: la dueña, Daniela, limpiaba mesas y había música bajita. No le dijiste nada todavía. Podrías dedicarle el año a esto.
 
 /* opciones: [[el_camino_del_sampler/camino]] [[el_camino_del_sampler/camino_sx]] [[el_camino_del_sampler/probar]] [[el_camino_del_sampler/la_pieza]] · [[Situaciones]] */</tw-passagedata><tw-passagedata pid="634" name="el_camino_del_sampler/camino" tags="opcion restoranes etapa-maquetas tipo-en-vivo" position="250,11950" size="100,100">Decides que este es tu camino: componer en la semana, tocar los fines de semana
 /* 90% de éxito, 2 h, sin oficio */
-Anotas los ocho locales en la libreta y le escribes a Daniela esa misma noche. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente.
+Anotas los ocho locales en la libreta y esa misma noche le escribes a Daniela: quién eres, qué tocas, un enlace. Tu semana queda ordenada sola: seis horas de ritmos, dos de ensayar con {samplear} como si hubiera gente.
 
 /* [[el_camino_del_sampler]] */</tw-passagedata><tw-passagedata pid="635" name="el_camino_del_sampler/camino_sx" tags="opcion restoranes etapa-maquetas tipo-en-vivo" position="400,11950" size="100,100">Lo mismo, pero primero cambias de máquina: un SX usado, con los efectos a la mano
 /* 90% de éxito, 2 h, sin oficio */

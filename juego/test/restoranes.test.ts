@@ -128,6 +128,29 @@ describe('condiciones por hito y por fuente (§5)', () => {
   });
 });
 
+describe('el trimestre 1 sin historia previa (DISENO_PUBLICO.md §4d)', () => {
+  const sit = (id: string) => m.catalogo.situaciones.find((s) => s.id === id)!;
+
+  it('una condición de ronda con min (y max) se evalúa contra la ronda', () => {
+    const e = estadoCon(m, { caja: 6 });
+    const s = { ...sit('vecino_ruido'), condiciones: [{ ronda: true as const, min: 3, max: 5 }] };
+    e.ronda = 2; expect(cumpleCondiciones(s, e, m.reglas)).toBe(false);
+    e.ronda = 3; expect(cumpleCondiciones(s, e, m.reglas)).toBe(true);
+    e.ronda = 6; expect(cumpleCondiciones(s, e, m.reglas)).toBe(false);
+  });
+
+  it('lo que presupone música tuya afuera pide el primer tema publicado; las entradas al circuito no dicen «otra vez» ni te invitan', () => {
+    const e = estadoCon(m, { caja: 6, motivacion: 6 });
+    delete e.hitos.primer_tema_publicado; // el perfil de ejemplo trae publicaciones; el arquetipo del prototipo parte sin nada
+    for (const id of ['productor_opinion', 'video_emprendimiento', 'comentario_lejano', 'playlist_pagada']) expect(cumpleCondiciones(sit(id), e, m.reglas), id).toBe(false);
+    e.hitos.primer_tema_publicado = 1;
+    for (const id of ['productor_opinion', 'video_emprendimiento', 'comentario_lejano', 'playlist_pagada']) expect(cumpleCondiciones(sit(id), e, m.reglas), id).toBe(true);
+    expect(sit('micro_abierto_con_el_sampler').texto).not.toMatch(/otra vez/);
+    expect(sit('el_camino_del_sampler').texto).not.toMatch(/avísame/);
+    expect(sit('el_camino_del_sampler').texto).toMatch(/No le dijiste nada todavía/);
+  });
+});
+
 describe('el catálogo de los restoranes (§4, §6)', () => {
   it('doce situaciones (siete del circuito y cinco del camino del sampler), en el motor y en Twine, cada una con escena dibujada', () => {
     expect(restoranes.map((s) => s.id)).toEqual(['micro_abierto_con_el_sampler', 'cafe_de_la_tarde', 'restoran_de_la_costanera', 'la_mochila_y_la_micro',

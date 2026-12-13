@@ -85,6 +85,15 @@ opción, "Salió bien: sacaste 8 y necesitabas 80 o menos", "Nada se rompió", "
 juegas", "Una palabra para tu mundo". Los ids del motor (produccion, pinta, sueno) se muestran con su nombre
 legible.
 
+### 4d. El trimestre 1 sin historia previa (decisión del dueño, 2026-12-14)
+
+El dueño: «en ocasiones el juego parte con situaciones ya hechas, por ejemplo que el autor ya ha sido invitado a tocar a un café, o ir a un estudio, cuando debería partir con el autor sin nada, o sea solo sus instrumentos y algunas ideas». Regla: **lo que puede salir en el trimestre 1 no presupone nada que el juego no haya hecho pasar**: ni música tuya afuera, ni gente que te conozca como músico, ni un lugar donde «ya» tocaste. Cómo se cumple:
+
+- Las situaciones que dependen de que haya algo tuyo publicado piden el hito `primer_tema_publicado` (que ya existía): la opinión del estudio (`productor_opinion`), el encargo del video (`video_emprendimiento`), el comentario de un desconocido (`comentario_lejano`) y el correo de promoción pagada (`playlist_pagada`).
+- Las dos entradas al circuito de los restoranes se reescribieron sin pasado: el micro abierto es «el de cada mes» (no «otra vez») y en el camino del sampler Daniela todavía no sabe quién eres; le escribes tú esa noche si decides el camino.
+- Condición nueva `{ "ronda": true, "min": n }` (también `max`) en `zCondicion`, para una situación que deba esperar trimestres sin depender de un hito. Hoy ninguna la usa; queda para los textos nuevos que digan «hace meses que…».
+- Al escribir una situación de etapa 0 sin condiciones, releerla como si fuera el primer trimestre: si da por hecho un pasado, condición o reescritura.
+
 ## 5. Contenido: cuánto hay y cuánto falta
 
 Estado actual (medido 2026-12-06):
