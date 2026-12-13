@@ -1259,11 +1259,11 @@ def viento(d, X, Y, f=0, n=3):
 DURACIONES = [400, 400, 250, 400]
 
 
-def con_mejora(nombre, frames):
+def con_mejora(nombre, frames, tipo=None):
     """Los cuadros del dueño para ese nombre (arte/mejorados/), si existen y calzan en tamaño y cantidad; si no, los dados."""
     try:
         from aseprite import mejorado, _ajustar
-        m = mejorado(nombre)
+        m = mejorado(nombre, tipo)
         if m is None: return frames
         out = _ajustar(m[0], frames[0].size, len(frames), nombre)
         print(f'  {nombre}: versión mejorada del dueño')

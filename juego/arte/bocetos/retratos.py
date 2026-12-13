@@ -115,7 +115,7 @@ def main():
     for i, (nombre, (archivo, caja)) in enumerate(RETRATOS.items()):
         im = Image.open(FUENTE / archivo).crop(caja)
         r = adaptar(im)
-        r = con_mejora(nombre, [r])[0]                                  # arte/mejorados/<nombre>.aseprite manda
+        r = con_mejora(nombre, [r], 'retratos')[0]                                  # arte/mejorados/<nombre>.aseprite manda
         g = r.resize((LADO * 4, LADO * 4), Image.NEAREST)
         g.save(SALIDA / f'{nombre}.png')   # a 4x (192 px): el navegador lo muestra a 96 px sin tener que agrandarlo, y queda nítido en pantallas Retina
         r.save(SALIDA / f'{nombre}-48.png')  # el original de 48 px, por si hace falta

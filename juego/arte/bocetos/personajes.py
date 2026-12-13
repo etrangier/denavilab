@@ -428,7 +428,7 @@ def hacer(nombre, c, masculino=False):
         pulir_pelo(px, c['pelo'], c['piel'])
         extras(s, c['extras'], c['ropa'], c['piel'])
         salida.append(s)
-    salida = con_mejora(nombre, salida)                                     # arte/mejorados/<nombre>.aseprite manda (dos cuadros)
+    salida = con_mejora(nombre, salida, 'sprites')                                     # arte/mejorados/<nombre>.aseprite manda (dos cuadros)
     for s, sufijo in zip(salida, ('001', '002')):
         s.save(AQUI / 'sprite' / f'{nombre}-{sufijo}.png')
     return salida

@@ -3,7 +3,7 @@
  * Cada cambio escribe la fuente, comprueba que el juego siga cargando (si no, lo revierte) y se puede deshacer.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cambiar, indexar } from './textos.ts';
@@ -170,4 +170,63 @@ export function aplicar(raiz = JUEGO): string {
   for (const x of ['situaciones_a_twee', 'fragmentos_a_twee', 'escenas_a_twee', 'lugares_a_twee', 'juntar_twee']) node([`twine/${x}.ts`]);
   pasos.push(node(['twine/construir.ts']));
   return pasos.join('\n');
+}
+
+// ── Aseprite (arte/ASEPRITE.md): abrir un dibujo, traer lo guardado y volver al original ──
+
+const TIPOS_DE_DIBUJO = ['escenas', 'portada', 'sprites', 'retratos', 'emotes'];
+const ase = (raiz: string, args: string[]) => execFileSync('python3', ['aseprite.py', ...args], { cwd: join(raiz, 'arte', 'bocetos'), stdio: 'pipe' }).toString().trim();
+const validar = (tipo: string, nombre: string) => { if (!TIPOS_DE_DIBUJO.includes(tipo) || !/^[\w-]+$/.test(nombre)) throw new Error('Ese dibujo no existe'); };
+
+/** Lo que cambia cuando el dueño guarda en Aseprite: nombre, tamaño y fecha de cada archivo de arte/mejorados. */
+export function firmaDeMejoras(raiz: string): string {
+  const base = join(raiz, 'arte', 'mejorados');
+  if (!existsSync(base)) return '';
+  const ver = (carpeta: string): string[] => readdirSync(carpeta).sort().flatMap((n) => {
+    const ruta = join(carpeta, n), s = statSync(ruta);
+    return s.isDirectory() ? ver(ruta) : /\.(aseprite|ase|gif|png)$/.test(n) ? [`${ruta}:${s.size}:${s.mtimeMs}`] : [];
+  });
+  return ver(base).join('|');
+}
+
+/** Después de traer mejoras: si cambió un sprite, todas las escenas se vuelven a dibujar con él. */
+function redibujarTodo(raiz: string, conSprites: boolean): void {
+  const py = (script: string, args: string[] = []) => execFileSync('python3', [script, ...args], { cwd: join(raiz, 'arte', 'bocetos'), stdio: 'pipe' });
+  if (conSprites) { py('tanda2_iso.py', ['--json']); py('tanda3_iso.py', ['--json']); }
+  redibujar(raiz);
+}
+
+let firmaVista: string | null = null;
+let estadoVisto: { firma: string; estado: { mejorados: { tipo: string; nombre: string }[]; dibujos: { tipo: string; nombre: string }[] } } | null = null;
+/** Trae al juego lo guardado en Aseprite si algo cambió desde la última vez. Lo llama el editor cada pocos segundos. */
+export function traerMejoras(raiz = JUEGO): { importado: boolean; registro: string; mejorados: { tipo: string; nombre: string }[]; dibujos: { tipo: string; nombre: string }[] } {
+  const firma = firmaDeMejoras(raiz);
+  let importado = false, registro = '';
+  if (firmaVista !== null && firma !== firmaVista) {
+    try { registro = ase(raiz, ['--importar']); }
+    catch (e) { registro = String((e as { stdout?: Buffer }).stdout ?? (e as Error).message).trim(); }
+    redibujarTodo(raiz, /sprites\//.test(registro));
+    importado = true;
+  }
+  firmaVista = firma;
+  // El inventario abre todos los dibujos: se vuelve a pedir solo si algo cambió.
+  if (!estadoVisto || estadoVisto.firma !== firma) estadoVisto = { firma, estado: JSON.parse(ase(raiz, ['--estado'])) };
+  return { importado, registro, ...estadoVisto.estado };
+}
+
+/** Deja el archivo en arte/mejorados/<tipo>/ y lo abre en Aseprite. */
+export function abrirEnAseprite(raiz: string, tipo: string, nombre: string, abrir = true): string {
+  validar(tipo, nombre);
+  const ruta = ase(raiz, ['--abrir', tipo, nombre]).split('\n').pop()!;
+  firmaVista = firmaDeMejoras(raiz);   // el archivo recién creado es igual al del juego: no hay nada que traer
+  if (abrir) execFileSync('open', ['-a', 'Aseprite', ruta], { stdio: 'pipe' });
+  return ruta;
+}
+
+/** Quita la mejora y vuelve al dibujo que había antes de abrirlo. */
+export function volverAlOriginal(raiz: string, tipo: string, nombre: string): void {
+  validar(tipo, nombre);
+  ase(raiz, ['--restaurar', tipo, nombre]);
+  firmaVista = firmaDeMejoras(raiz);
+  redibujarTodo(raiz, tipo === 'sprites');
 }

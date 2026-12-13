@@ -2,6 +2,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { abrirEnAseprite, firmaDeMejoras, volverAlOriginal } from '../twine/editor.ts';
 import { ajustarEscena, cambiarEscena, cambiarPersona, cambiarTexto, deshacer, JUEGO, renombrar, reparto, textos } from '../twine/editor.ts';
 import { esPropio } from '../twine/servir.ts';
 import { marcas, textosDeCodigo } from '../twine/textos.ts';
@@ -85,6 +87,27 @@ describe('el editor local (npm run editor)', () => {
     const literal = /var m = \/(.+?)\/i\.exec\(l\.ruta\)/.exec(codigo)![1]!;
     const { retratos } = JSON.parse(readFileSync(join(JUEGO, 'arte/retratos.json'), 'utf8')) as { retratos: { id: string; imagen: string }[] };
     for (const r of retratos) expect(new RegExp(literal, 'i').exec(r.imagen)?.[1], r.imagen).toBe(r.id);
+  });
+
+  it('abre un dibujo para Aseprite en arte/mejorados y vuelve al original sin dejar rastro', () => {
+    const emote = readFileSync(join(JUEGO, 'arte/bocetos/vinetas/emotes/pausa.png'));
+    const firma = firmaDeMejoras(JUEGO);
+    const ruta = abrirEnAseprite(JUEGO, 'emotes', 'pausa', false);
+    try {
+      expect(ruta.endsWith('arte/mejorados/emotes/pausa.aseprite')).toBe(true);
+      expect(firmaDeMejoras(JUEGO)).not.toBe(firma);
+      const estado = JSON.parse(execFileSync('python3', ['aseprite.py', '--estado'], { cwd: join(JUEGO, 'arte/bocetos') }).toString()) as { mejorados: unknown[] };
+      expect(estado.mejorados).toContainEqual({ tipo: 'emotes', nombre: 'pausa' });
+    } finally {
+      volverAlOriginal(JUEGO, 'emotes', 'pausa');
+    }
+    expect(firmaDeMejoras(JUEGO)).toBe(firma);
+    expect(readFileSync(join(JUEGO, 'arte/bocetos/vinetas/emotes/pausa.png')).equals(emote)).toBe(true);
+  }, 120_000);
+
+  it('no abre nada que no sea un dibujo del juego', () => {
+    expect(() => abrirEnAseprite(JUEGO, 'emotes', '../../x', false)).toThrow();
+    expect(() => abrirEnAseprite(JUEGO, 'otros', 'pausa', false)).toThrow();
   });
 
   it('solo atiende pedidos de su propia página, en este computador', () => {

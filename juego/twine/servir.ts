@@ -29,6 +29,8 @@ const ACCIONES: Record<string, (c: any) => unknown> = {
   renombrar: (c) => ({ veces: editor.renombrar(editor.JUEGO, String(c.antes), String(c.despues)) }),
   situacion: (c) => editor.cambiarEscena(editor.JUEGO, String(c.id), String(c.escena)),
   escena: (c) => editor.ajustarEscena(editor.JUEGO, String(c.id), c.ajuste),
+  abrir: (c) => ({ archivo: editor.abrirEnAseprite(editor.JUEGO, String(c.tipo), String(c.nombre)) }),
+  original: (c) => editor.volverAlOriginal(editor.JUEGO, String(c.tipo), String(c.nombre)),
   deshacer: () => ({ deshecho: editor.deshacer(editor.JUEGO) }),
   aplicar: () => ({ registro: editor.aplicar() }),
 };
@@ -48,13 +50,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) creat
       try {
         if (req.method === 'GET' && ruta === '/api/textos') return responder(200, editor.textos());
         if (req.method === 'GET' && ruta === '/api/reparto') return responder(200, editor.reparto());
+        if (req.method === 'GET' && ruta === '/api/mejoras') return responder(200, editor.traerMejoras());
       } catch (e) { return responder(500, { error: String((e as Error).message) }); }
       const accion = ACCIONES[ruta.slice(5)];
       if (req.method === 'POST' && accion && req.headers['content-type'] === 'application/json') {
         let cuerpo = '';
         req.on('data', (c) => { cuerpo += c; });
         req.on('end', () => {
-          try { responder(200, accion(JSON.parse(cuerpo || '{}'))); console.log(`editor: ${ruta.slice(5)}`); }
+          try { responder(200, accion(JSON.parse(cuerpo || '{}'))); if (ruta !== '/api/mejoras') console.log(`editor: ${ruta.slice(5)}`); }
           catch (e) { responder(400, { error: String((e as Error).message) }); }
         });
         return;

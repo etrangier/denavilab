@@ -33,7 +33,7 @@ textarea { width: 100%; resize: vertical; }
 .escena.apuntar img { cursor: crosshair; outline: 3px dashed var(--acento); }
 .dialogo { display: flex; gap: .7rem; align-items: flex-start; } .dialogo img { width: 96px; height: 96px; image-rendering: pixelated; }
 .catalogo { display: flex; flex-wrap: wrap; gap: .8rem; }
-.catalogo figure { margin: 0; text-align: center; font-size: .8rem; max-width: 130px; } .catalogo img { image-rendering: pixelated; height: 96px; }
+.catalogo figure { margin: 0; text-align: center; font-size: .8rem; max-width: 150px; } .catalogo .fila { justify-content: center; } .catalogo img { image-rendering: pixelated; height: 96px; }
 </style>
 </head>
 <body>
@@ -72,12 +72,12 @@ async function hacer(ruta, cuerpo, listo, espera) {
   document.body.style.cursor = '';
 }
 
-const E = { pestana: 'Textos', textos: [], reparto: null, buscar: '', grupo: '', limite: 60, persona: '', escena: '', situacion: '', apuntar: false, sello: Date.now() };
+const E = { mejoras: { mejorados: [], dibujos: [] }, pestana: 'Textos', textos: [], reparto: null, buscar: '', grupo: '', limite: 60, persona: '', escena: '', situacion: '', apuntar: false, sello: Date.now() };
 const img = (ruta, alt) => el('img', { src: '/' + ruta + '?v=' + E.sello, alt: alt || '' });
 const sin = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 async function cargar() {
-  [E.textos, E.reparto] = await Promise.all([api('textos'), api('reparto')]);
+  [E.textos, E.reparto, E.mejoras] = await Promise.all([api('textos'), api('reparto'), api('mejoras')]);
   E.sello = Date.now();
   pintar();
 }
@@ -111,6 +111,16 @@ function tarjetaTexto(t) {
   area.addEventListener('input', () => { guardar.disabled = area.value === t.texto; });
   return el('div', { class: 'caja' }, area, el('div', { class: 'meta' }, guardar, el('span', {}, t.grupo), el('span', {}, t.veces > 1 ? 'aparece ' + t.veces + ' veces: cambian todas' : ''), el('span', {}, t.archivos.join(', '))));
 }
+
+/** Los botones de Aseprite de un dibujo: abrirlo, y volver al original si ya fue mejorado a mano. */
+function aseprite(tipo, nombre) {
+  const mejorado = E.mejoras.mejorados.some((m) => m.tipo === tipo && m.nombre === nombre);
+  return el('span', { class: 'fila' },
+    el('button', { onclick: () => hacer('abrir', { tipo, nombre }, 'Abierto en Aseprite. Edita y guarda (⌘S): el cambio llega solo.', 'Abriendo Aseprite…') }, mejorado ? 'Seguir en Aseprite' : 'Abrir en Aseprite'),
+    mejorado ? el('span', { class: 'meta' }, 'mejorado a mano') : null,
+    mejorado ? el('button', { onclick: () => hacer('original', { tipo, nombre }, 'Volvió el dibujo original.', 'Volviendo al original…') }, 'Volver al original') : null);
+}
+const nombreDe = (ruta) => ruta.split('/').pop().replace(/(-48)?\.(gif|png)$/, '');
 
 function galeria(items, elegido, alElegir, vacio) {
   return [el('button', { class: 'elegir', 'aria-selected': String(!elegido), title: vacio, onclick: () => alElegir('') }, '—'),
@@ -176,7 +186,8 @@ function detalle(s) {
   return el('div', {},
     el('div', { class: 'caja' }, dibujo || el('p', {}, 'Sin dibujo.'),
       el('div', { class: 'fila' }, el('b', {}, 'Dibujo'), el('select', { onchange: (e) => hacer('situacion', { id: s.id, escena: e.target.value }, 'Dibujo cambiado.', 'Redibujando las escenas…') }, R.escenas.filter((e) => e.id !== 'pieza').map((e) => el('option', { value: e.id, selected: e.id === s.escena }, e.id.replace('escena_', '') + ' · ' + e.titulo)))),
-      figura),
+      figura,
+      esc ? el('div', { class: 'fila' }, el('b', {}, 'Aseprite'), aseprite('escenas', nombreDe(esc.variantes[sprite] || esc.imagen))) : null),
     el('div', { class: 'caja dialogo' }, cara ? img(cara.imagen, cara.id) : null, el('div', {}, el('b', {}, s.nombre + ', ' + s.rol), el('p', {}, s.texto),
       el('div', { class: 'fila' },
         el('button', { onclick: () => { E.pestana = 'Textos'; E.grupo = ''; E.buscar = s.texto; pintar(); } }, 'Editar este texto'),
@@ -186,12 +197,29 @@ function detalle(s) {
 function vistaCatalogo() {
   const R = E.reparto;
   const usa = (campo, id) => R.personas.filter((p) => p[campo] === id).map((p) => p.nombre).join(', ');
-  const figuras = (lista, campo) => el('div', { class: 'catalogo' }, lista.map((x) => el('figure', {}, img(x.imagen, x.id), el('figcaption', {}, x.id, el('br'), el('span', { class: 'meta' }, usa(campo, x.id) || 'sin persona')))));
-  return [el('h2', {}, 'Rostros'), figuras(R.caras, 'cara'),
+  const figuras = (lista, campo, tipo) => el('div', { class: 'catalogo' }, lista.map((x) => el('figure', {}, img(x.imagen, x.id), el('figcaption', {}, x.id, el('br'), el('span', { class: 'meta' }, usa(campo, x.id) || 'sin persona'), x.propio === false ? null : aseprite(tipo, x.id)))));
+  const otros = E.mejoras.dibujos.filter((d) => d.tipo === 'portada' || d.tipo === 'emotes' || (d.tipo === 'sprites' && d.nombre === 'base'));
+  const rutaDe = (d) => d.tipo === 'portada' ? 'arte/bocetos/vinetas/portada.gif' : d.tipo === 'emotes' ? 'arte/bocetos/vinetas/emotes/' + d.nombre + '.png' : 'arte/bocetos/sprite/base-001.png';
+  return [el('h2', {}, 'Rostros'), figuras(R.caras, 'cara', 'retratos'),
     el('p', { class: 'meta' }, 'Para agregar uno: un PNG de 48×48 en juego/arte/retratos y una entrada en arte/retratos.json.'),
-    el('h2', {}, 'Sprites'), figuras(R.sprites, 'spriteEfectivo'),
-    el('p', { class: 'meta' }, 'Para agregar uno: dos PNG de 32×32 en juego/arte/bocetos/sprite (nombre-001.png con ojos abiertos y nombre-002.png cerrados).')];
+    el('h2', {}, 'Sprites'), figuras(R.sprites, 'spriteEfectivo', 'sprites'),
+    el('p', { class: 'meta' }, 'Los de la segunda fila son el protagonista con otros colores: se dibujan por código. Para agregar uno propio: dos PNG de 32×32 en juego/arte/bocetos/sprite (nombre-001.png con ojos abiertos y nombre-002.png cerrados).'),
+    el('h2', {}, 'Protagonista, portada y emotes'),
+    el('div', { class: 'catalogo' }, otros.map((d) => el('figure', {}, img(rutaDe(d), d.nombre), el('figcaption', {}, d.nombre === 'base' ? 'protagonista' : d.nombre, aseprite(d.tipo, d.nombre))))),
+    el('p', { class: 'meta' }, 'Las escenas se abren desde la pestaña Escenas. Lo editado queda en juego/arte/mejorados.')];
 }
+
+// Lo guardado en Aseprite llega solo: se pregunta cada 2 segundos mientras la página está a la vista.
+setInterval(async () => {
+  if (document.hidden || document.body.style.cursor === 'progress') return;
+  try {
+    const m = await api('mejoras');
+    if (!m.importado) return;
+    E.mejoras = m; E.reparto = await api('reparto'); E.sello = Date.now();
+    aviso('Llegó un cambio desde Aseprite.' + (/no se importó/.test(m.registro) ? '\n' + m.registro : ''), /no se importó/.test(m.registro));
+    if (E.pestana !== 'Textos') pintar();
+  } catch (e) { /* el servidor está ocupado redibujando */ }
+}, 2000);
 
 $('deshacer').addEventListener('click', () => hacer('deshacer', {}, (j) => 'Deshecho: ' + j.deshecho + '.'));
 $('aplicar').addEventListener('click', () => hacer('aplicar', {}, (j) => 'Aplicado. Recarga el juego para verlo.\n' + j.registro, 'Aplicando: rostros, escenas, textos y compilado…'));
