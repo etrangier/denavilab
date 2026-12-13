@@ -230,6 +230,9 @@
     "curva": 0.15,
     "rondas": 1,
     "horasPorNivel": 1.2
+   },
+   "toque": {
+    "efectosDesde": 1
    }
   },
   {

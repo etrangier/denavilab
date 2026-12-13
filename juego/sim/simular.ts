@@ -208,11 +208,25 @@ export const POLITICAS: Politica[] = [
       const plan = { ...(j.plan ?? e.plan) };
       if ((plan.practica.directo ?? 0) < 2) plan.practica = { ...plan.practica, directo: 2 };
       const ids = new Set(['micro_abierto_con_el_sampler', 'cafe_de_la_tarde', 'restoran_de_la_costanera', 'la_mochila_y_la_micro',
-        'invertir_en_el_circuito', 'temporada_de_verano', 'el_local_cambia_de_dueno']);
+        'invertir_en_el_circuito', 'temporada_de_verano', 'el_local_cambia_de_dueno',
+        'el_camino_del_sampler', 'beats_para_el_cafe', 'la_noche_en_el_cafe', 'el_que_pregunta', 'dos_maquinas']);
       if (!ids.has(e.situacion!.id)) return { ...j, plan };
       const ops = e.situacion!.opciones.filter((o) => o.origen === 'situacion');
-      const preferida = ops.find((o) => o.id === 'usado') ?? ops.find((o) => o.fuente) ?? ops.find((o) => o.pide === 'en_vivo') ?? ops.find((o) => o.id === 'en_micro');
+      const preferida = ops.find((o) => o.id === 'usado') ?? ops.find((o) => o.id === 'camino') ?? ops.find((o) => o.id === 'nuevos') ?? ops.find((o) => o.id === 'mostrar')
+        ?? ops.find((o) => o.id === 'en_cadena') ?? ops.find((o) => o.fuente) ?? ops.find((o) => o.pide === 'en_vivo') ?? ops.find((o) => o.id === 'en_micro');
       return preferida ? { opcion: preferida.id, inversion: 0, plan } : { ...j, plan };
+    },
+  },
+  // El camino del sampler con el SX (DISENO_SAMPLER_EN_VIVO.md §7): como restoranes, pero compra el SX al decidir el camino
+  // y en el café combina dos ritmos (lo que castiga mientras el dominio sea bajo).
+  {
+    nombre: 'sampler_sx',
+    descripcion: 'Como restoranes; elige el camino con el SX usado y en el café combina dos ritmos',
+    elegir: (e, m) => {
+      const j = POLITICAS.find((x) => x.nombre === 'restoranes')!.elegir(e, m);
+      const ops = e.situacion!.opciones.filter((o) => o.origen === 'situacion');
+      const sx = ops.find((o) => o.id === 'camino_sx') ?? ops.find((o) => o.id === 'combinar');
+      return sx ? { ...j, opcion: sx.id } : j;
     },
   },
   {

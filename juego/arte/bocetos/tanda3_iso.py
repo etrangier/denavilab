@@ -928,6 +928,16 @@ def e88(f):  # el SX de segunda mano: sentado en la alfombra, el equipo plateado
     ex, ey = cabeza(X, Y); exclamacion(d, ex + 4, ey - 4 - q['fl']); return im
 
 
+def e92(f):  # las dos máquinas en la alfombra: el K.O. II y el SX unidos por un cable, los audífonos puestos
+    q = cuadro3(f); im, d = pieza(noche=True, f=f); cama(d, LADO - 10, 1); escritorio(d, 1, 8, 10, 6, 11); lampara(d, 9, 9, 11)
+    sp = pose_sentado(audifonos(yo(q)))
+    X, Y = poner(im, sp, 12, 18, dz=0); d = ImageDraw.Draw(im)
+    equipo(d, 8, 21, 0, 'ep133'); equipo(d, 13, 21, 0, 'sp404sx')                                        # el K.O. II a la izquierda, el SX a la derecha
+    cables(d, [iso(10.5, 22), iso(12, 23), iso(13.5, 22)])                                                 # el cable corto entre las dos
+    manos_tocando(d, yo(q), iso(9.5, 22.5)[0], iso(9.5, 22.5)[1] - 1, f)
+    ex, ey = cabeza(X, Y); nota(d, ex + 2, ey + q['fl']); nota(d, ex + 9, ey + 6 - q['fl'], P['celeste'] if 'celeste' in P else P['coral']); return im
+
+
 ESCENAS = {
     'escena_54': (e54, 'Micro abierto solo con el sampler, público indiferente', 'Micro abierto solo con el sampler: la gente mira el celular en la barra. Público indiferente.'),
     'escena_55': (e55, 'Micro abierto con público pequeño pero atento', 'Micro abierto con tres personas pegadas al escenario, una aplaude. Público chico pero interesado.'),
@@ -965,6 +975,7 @@ ESCENAS = {
     'escena_88': (e88, 'El SX de segunda mano en la alfombra', 'Sentado en la alfombra con el SP-404SX plateado al frente, el manual en el celular y la libreta: viene con los samples del dueño anterior.'),
     'escena_89': (e89, 'De fondo en el restorán de la costanera', 'El restorán de tarde: parejas comiendo en mesas con vela, la caja al fondo y tú en el rincón con el sampler sobre el atril, tocando bajito.'),
     'escena_90': (e90, 'La terraza de verano con turistas', 'La costanera en verano: mesas afuera con sombrilla, turistas conversando y tú con gorra, el sampler sobre el atril y tu parlante a batería al lado.'),
+    'escena_92': (e92, 'Las dos máquinas en la alfombra', 'De noche, sentado en la alfombra con los audífonos: el K.O. II a la izquierda, el SX plateado a la derecha y un cable corto entre los dos.'),
     'escena_91': (e91, 'El café de Daniela', 'El café chico del centro: Daniela detrás de la barra con una taza humeando, dos mesas de gente conversando y tú en el rincón con el sampler sobre una mesa chica.'),
     'escena_78': (e78, 'Festival de electrónica de noche, entre el público', 'Festival al aire libre de noche: una pantalla LED grande detrás del DJ, láseres, humo bajo y mucha gente bailando; tú con gorra, de espaldas, entre ellos.'),
 }

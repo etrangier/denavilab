@@ -3,7 +3,7 @@
 // aparte, en datos_reales.sqlite (H2).
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
+import { HABILIDADES, zAptitudId, zCantidadId, zVarId } from '../config/reglas.ts';
 
 const zEfectos = z.partialRecord(zVarId, z.number().int());
 
@@ -59,6 +59,16 @@ export const zOpcion = z.object({
   suelta: z.array(z.string()).optional(),
   // 'local': se toca con el sonido del lugar, que zumba (DISENO_RESTORANES.md §3): resta mientras no tengas `amplificar`.
   sonido: z.enum(['local']).optional(),
+  // Cómo tocas el set (DISENO_SAMPLER_EN_VIVO.md §3b), solo con `pide: "en_vivo"`: tal cual, efectos encima o combinar dos ritmos.
+  toque: z.enum(['tal_cual', 'efectos', 'combinar']).optional(),
+  // Propone tu semana al elegirla (§3a): deja el plan así; lo cambias en «Mi semana» cuando quieras.
+  semana: z.object({
+    produccion: z.number().min(0).optional(),
+    practica: z.partialRecord(z.enum(HABILIDADES), z.number().min(0)).optional(),
+    escucha: z.object({ horas: z.number().min(0).optional(), estilo: z.string().optional() }).optional(),
+  }).optional(),
+  // Vende un equipo tuyo al elegirla (§4, «dos máquinas»): por id del catálogo o de la ficha; cobra el precio usado.
+  vende: z.string().optional(),
   multiplicaOyentes: z.number().min(1).optional(),
   // 'fondo': si sale bien, firmas un convenio con hitos.
   especial: z.enum(['fondo']).optional(),
@@ -249,6 +259,8 @@ export const zEquipoCatalogo = z.object({
   precioNuevo: z.number().int().min(0), precioUsado: z.number().int().min(0), descripcion: z.string(),
   // Curva de aprendizaje propia (DISENO_SETUP.md §8): sin ella rige la regla general (curva del primer trimestre).
   aprendizaje: z.object({ curva: z.number().min(0).max(1), rondas: z.number().int().min(1), horasPorNivel: z.number().min(0.5) }).optional(),
+  // Cómo se toca (DISENO_SAMPLER_EN_VIVO.md §3c): desde qué dominio le sacas los efectos en vivo (sin esto, la regla general).
+  toque: z.object({ efectosDesde: z.number().min(0) }).optional(),
 });
 export type EquipoCatalogo = z.infer<typeof zEquipoCatalogo>;
 export type Equipos = { fichas: FichaEquipo[]; catalogo: EquipoCatalogo[] };

@@ -34,6 +34,7 @@ export const zPlan = z.object({
   // Sampledelia: ids de lugares de datos/sampledelia/lugares.json (el motor valida que existan).
   buscar: z.string().trim().min(1).optional(),
   grabar: z.string().trim().min(1).optional(),
+  propuesto: z.object({ ronda: z.number().int().min(1), texto: z.string() }).optional(),
 });
 
 /** El plan con que partes: tus horas de música van a producir, como hoy. */

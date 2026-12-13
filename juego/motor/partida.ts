@@ -21,7 +21,7 @@ import {
 import { direccionInicial, evolucionar, modificadoresDeEstilo, tocarEstilo } from './direccion.ts';
 import { contarMaquetas, gustosIniciales, pesoConGustos } from './gustos.ts';
 import { buscadorDe, conFragmentos } from './texto.ts';
-import { averias, comprar, conPrestado, conTuEquipo, EquipoInvalido, equipoDelAnio, equipoInicial, modificadoresDePreparacion, usarEquipo, vender } from './equipo.ts';
+import { averias, comprar, conPrestado, conTuEquipo, EquipoInvalido, equipoDelAnio, equipoInicial, modificadoresDePreparacion, modificadoresDeToque, usarEquipo, vender, venderPorCatalogo } from './equipo.ts';
 import { cerrarEstudio, estudioInicial, modificadoresDeEstudio, prepararEstudio, responderEstudio } from './estudio.ts';
 import { alResolverCrear, cajon, distraccion, resistencia, crearDelAnio, crearInicial, envejecerVasija, juntarSemillas, opcionesDeAtasco, producirCanciones, reflexionDelAnio } from './crear.ts';
 import {
@@ -121,7 +121,7 @@ export function cumpleCondiciones(s: Situacion, e: Estado, r: Reglas): boolean {
   // Una persona con quien rompiste no vuelve a aparecer hasta que reparen.
   if (personaDeSituacion(e, s)?.estado === 'cerrado') return false;
   return s.condiciones.every((c) => c.equipo !== undefined
-    ? e.equipo.tengo.some((x) => x.catalogo === c.equipo)
+    ? e.equipo.tengo.some((x) => x.catalogo === c.equipo || x.ficha === c.equipo)
     : c.hito !== undefined
     ? c.hito in e.hitos
     : c.fuente !== undefined
@@ -251,6 +251,7 @@ export function modificadoresDe(e: Estado, o: OpcionPreparada, inversion: number
   mods.push(...modificadoresDeRed(e, o, r));
   mods.push(...modificadoresDeEstudio(e));
   mods.push(...modificadoresDePreparacion(e, o, r));
+  mods.push(...modificadoresDeToque(e, o, r));
   if (inversion > 0) mods.push({ causa: `Inversión personal (${inversion})`, valor: modificadorInversion(inversion, r) });
   return mods;
 }
@@ -326,6 +327,19 @@ function cambiarPlan(b: Estado, nuevo: Plan, m: Mundo): void {
   }
 }
 
+/** Una opción que propone tu semana (DISENO_SAMPLER_EN_VIVO.md §3a): deja el plan así; se cambia en «Mi semana». */
+function proponerSemana(b: Estado, o: OpcionPreparada): void {
+  const s = o.semana!;
+  b.plan = {
+    ...b.plan,
+    ...(s.produccion !== undefined ? { produccion: s.produccion } : {}),
+    practica: { ...b.plan.practica, ...(s.practica ?? {}) },
+    escucha: { ...b.plan.escucha, ...(s.escucha ?? {}) },
+    propuesto: { ronda: b.ronda, texto: o.texto },
+  };
+  anotar(b, 'musica', 'semana_propuesta', `Tu semana queda así: ${o.texto}. La cambias cuando quieras.`);
+}
+
 function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mundo): void {
   const r = m.reglas;
   const mods = modificadoresDe(b, o, inversion, m); // se calculan antes de pagar costos
@@ -333,6 +347,8 @@ function resolverOpcion(b: Estado, o: OpcionPreparada, inversion: number, m: Mun
   gastarEnMusica(b, o.costoPesos ?? 0, `Costo: ${o.texto}`, r);
   if (o.compra) comprar(b, [o.compra], m.equipos, r, false); // el precio ya va en costoPesos (prepararRonda)
   if (o.suelta?.length) soltarFuentes(b, o.suelta);
+  if (o.vende) venderPorCatalogo(b, o.vende, m.equipos, r);
+  if (o.semana) proponerSemana(b, o);
   pagarCuidado(b, o, r);
   alElegirConPersona(b, o, r);
   aplicarEfectos(b, o.costo, `Costo: ${o.texto}`, r, o.persona);
@@ -394,6 +410,8 @@ function aplicarExito(b: Estado, o: OpcionPreparada, grande: boolean, r: Reglas)
     b.cantidades[k as CantidadId] = Math.max(0, b.cantidades[k as CantidadId] + (v ?? 0));
   }
   for (const h of o.hitos?.exito ?? []) marcarHito(b, h, r);
+  // Combinar dos ritmos que sale bien mueve la dirección más que una opción común (DISENO_SAMPLER_EN_VIVO.md §3b).
+  if (o.toque === 'combinar' && o.estilo) for (let k = 1; k < r.enVivo.toque.combinar.direccionVeces; k++) tocarEstilo(b, o.estilo, r.direccion.porOpcion, r);
   ingresarDeMusica(b, o.ingreso ?? 0, `Ingreso: ${o.texto}`, r);
   if (o.fuente) abrirFuente(b, o.fuente, r);
   if (o.multiplicaOyentes) b.carrera.multiplicador = Math.max(b.carrera.multiplicador, o.multiplicaOyentes);
@@ -591,7 +609,7 @@ export function marcarHito(b: Estado, id: string, r: Reglas, sumaReputacion = tr
   b.hitos[id] = inicial ? 0 : b.ronda;
   if (inicial) b.registro.eventos.push({ ronda: 0, tipo: 'hito', id, texto: def.nombre });
   else anotar(b, 'hito', id, def.nombre);
-  if (sumaReputacion && r.reputacionPorHito !== 0) {
+  if (sumaReputacion && !def.llave && r.reputacionPorHito !== 0) {
     aplicarCambio(b, 'reputacion', r.reputacionPorHito, `Hito: ${def.nombre}`, r);
   }
 }

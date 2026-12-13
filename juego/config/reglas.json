@@ -213,6 +213,12 @@
       "tipo": "evento"
     },
     {
+      "id": "camino_del_sampler",
+      "nombre": "El camino del sampler",
+      "tipo": "evento",
+      "llave": true
+    },
+    {
       "id": "primer_concierto_pagado",
       "nombre": "Primer concierto con pago",
       "tipo": "evento"
@@ -862,6 +868,21 @@
       "castigoCurva": -10,
       "tope": 15,
       "sinAmplificar": -10
+    },
+    "toque": {
+      "efectos": {
+        "dominioMin": 2,
+        "castigo": -10,
+        "oficio": 2,
+        "bono": 5
+      },
+      "combinar": {
+        "dominioMin": 4,
+        "castigo": -15,
+        "oficio": 3,
+        "bono": 5,
+        "direccionVeces": 2
+      }
     }
   },
   "estudio": {
