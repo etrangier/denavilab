@@ -10,7 +10,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Madrugada, la cabeza entre las manos frente a la mezcla. Suena un mensaje de David, el del estudio: «La escuché. ¿Quieres mi opinión honesta?»",
+      "texto": "Madrugada. Llevas tanto rato con la cabeza entre las manos frente a la mezcla que los codos te dejaron marca en la mesa. Escribe David, el del estudio. «La escuché. ¿Quieres mi opinión honesta?»",
       "etapaMax": 1,
       "opciones": [
         {
@@ -28,7 +28,7 @@
               "critica_externa"
             ]
           },
-          "consecuencia": "Una crítica dura también enseña, si la escuchas."
+          "consecuencia": "Una crítica dura también enseña, si eres capaz de oírla entera, con el estómago apretado y sin contestar."
         },
         {
           "id": "sesion",
@@ -67,7 +67,7 @@
         },
         {
           "id": "no",
-          "texto": "Le agradeces, pero todavía no te sientes listo",
+          "texto": "Le agradeces y le dices que todavía no estás listo",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -89,7 +89,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Carolyn, soprano del coro, pasó por tu pieza a escuchar el tema. Lo oyó entero y te lo dice sin rodeos: le gustaría cantar algo así alguna vez.",
+      "texto": "Carolyn, soprano del coro, pasó por tu pieza a escuchar el tema. Lo oyó entero, sentada en el borde de la cama, con el abrigo puesto. Te lo dice sin rodeos: alguna vez le gustaría cantar algo así.",
       "etapaMax": 2,
       "opciones": [
         {
@@ -127,7 +127,7 @@
               "colaborador"
             ]
           },
-          "consecuencia": "Las colaboraciones sin compromiso se enfrían; con calendario, también pesan."
+          "consecuencia": "Las colaboraciones sin compromiso se enfrían solas. Con calendario también pesan, como pesa cualquier cosa que se le promete a otro."
         },
         {
           "id": "cantar_tu",
@@ -142,7 +142,7 @@
         },
         {
           "id": "instrumental",
-          "texto": "Le agradeces: tu música es instrumental",
+          "texto": "Le agradeces, pero tu música es instrumental",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -165,7 +165,7 @@
         "rol": "amigo con un emprendimiento de cerveza artesanal en Porvenir",
         "id": "matias"
       },
-      "texto": "Noche en la pieza, los ojos cerrados sobre la mezcla, cuando escribe Brian: graba un video para la cervecería y necesita música. «¿Cuánto me cobrarías?»",
+      "texto": "Noche en la pieza. Tienes los ojos cerrados sobre la mezcla cuando escribe Brian: está grabando un video para la cervecería y le falta la música. «¿Cuánto me cobrarías?» Nunca le has puesto precio a nada tuyo.",
       "opciones": [
         {
           "id": "cobrar",
@@ -232,7 +232,7 @@
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
-      "texto": "El bar de Jonathan un viernes: por primera vez bailan con un tema tuyo. Te ofrece repetir la otra semana por sesenta mil y una cena; el ferry va por tu cuenta.",
+      "texto": "Viernes en el bar de Jonathan, de público. Pone una maqueta tuya entre dos discos y por primera vez alguien baila con un tema tuyo; no sabes qué hacer con las manos. Al final te ofrece tocar tú la otra semana: sesenta mil y una cena. El ferry va por tu cuenta.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -331,7 +331,7 @@
         "rol": "apoderada de un liceo de Porvenir",
         "id": "javiera_apoderada"
       },
-      "texto": "Javiera, apoderada de un liceo de Porvenir, te escribe: su hijo y un amigo quieren aprender a producir música en el computador. Pregunta si harías clases.",
+      "texto": "Te escribe Javiera, apoderada de un liceo de Porvenir. Su hijo y un amigo quieren aprender a producir música en el computador y ella no sabe a quién más preguntarle. Quiere saber si harías clases.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -355,7 +355,7 @@
         },
         {
           "id": "uno",
-          "texto": "Solo uno, para probar",
+          "texto": "Aceptas solo a uno, para probar",
           "prob": 75,
           "habilidad": "produccion",
           "versatil": true,
@@ -370,7 +370,7 @@
         },
         {
           "id": "taller",
-          "texto": "Un taller de cuatro sábados, cobrado de una vez",
+          "texto": "Armas un taller de cuatro sábados, cobrado de una vez",
           "prob": 60,
           "habilidad": "teoria",
           "horas": 12,
@@ -399,7 +399,7 @@
         "institucion": true,
         "rol": "ciclo mensual de música electrónica en Punta Arenas"
       },
-      "texto": "El club lleno, el último tema, los aplausos. Al bajar te esperan los del colectivo Pulso Austral: buscan a alguien que toque fijo en su ciclo mensual de electrónica. Un toque al mes, pago fijo.",
+      "texto": "El club lleno, el último tema, los aplausos. Bajas con la camisa pegada a la espalda y ahí te esperan los del colectivo Pulso Austral: buscan a alguien que toque fijo en su ciclo mensual de electrónica. Un toque al mes, pago fijo.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.7,
@@ -489,7 +489,7 @@
         "institucion": true,
         "rol": "organiza un festival de verano en la costanera"
       },
-      "texto": "La costanera de noche, luces de colores y el público bailando: el festival de verano, visto desde abajo. Acaban de abrir la convocatoria para artistas locales.",
+      "texto": "La costanera de noche, luces de colores, la gente bailando con el estrecho negro detrás. Miras el festival de verano desde abajo, con las manos en los bolsillos. Acaban de abrir la convocatoria para artistas locales.",
       "etapaMin": 1,
       "repetible": true,
       "meses": [
@@ -548,11 +548,11 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Los festivales ruidosos no siempre sirven para conocer gente."
+          "consecuencia": "En un festival ruidoso se grita al oído de gente que mañana no se acuerda. No siempre sirve para conocer a alguien."
         },
         {
           "id": "producir",
-          "texto": "Aprovechas el verano para producir",
+          "texto": "Te quedas en la pieza y aprovechas el verano para producir",
           "prob": 85,
           "horas": 20,
           "habilidad": "produccion",
@@ -569,7 +569,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "En el ferry, con el grabador al viento, vibra el teléfono: Schair consiguió un toque en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil.",
+      "texto": "En el ferry, con el grabador al viento y los dedos entumidos, te vibra el teléfono. Schair consiguió un toque en Concepción y quiere que por fin toquen juntos. Los pasajes salen unos doscientos cincuenta mil. Sacas la cuenta mirando el agua.",
       "etapaMin": 2,
       "repetible": true,
       "opciones": [
@@ -652,7 +652,7 @@
         "institucion": true,
         "rol": "micro sello independiente de Santiago"
       },
-      "texto": "Noche en la pieza, el correo abierto. Faro Negro, un sello chico de Santiago (gente que edita discos de otros), escuchó tus temas en una lista de reproducción y quiere sacar un disco corto de cinco canciones. Responden en un par de meses.",
+      "texto": "Noche en la pieza, el correo abierto y el té ya frío. Faro Negro, un sello chico de Santiago (gente que edita discos de otros), escuchó tus temas en una lista de reproducción y quiere sacar un disco corto de cinco canciones. Lees el mensaje tres veces. Responden en un par de meses.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -738,7 +738,7 @@
         "rol": "curador de la playlist \"Sur Sintético\"",
         "id": "ignacio"
       },
-      "texto": "El dedo en «actualizar» sin razón. Jonathan abrió el envío de temas para renovar «Sur Sintético», su lista de reproducción de electrónica del sur. Tú todavía no mandas nada.",
+      "texto": "El dedo en «actualizar», sin razón, como quien abre el refrigerador por tercera vez. Jonathan abrió el envío de temas para renovar «Sur Sintético», su lista de reproducción de electrónica del sur. Tú todavía no mandas nada.",
       "etapaMin": 1,
       "repetible": true,
       "peso": 0.6,
@@ -817,7 +817,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Al abrir los ojos sobre la mezcla final, un mensaje de Carla, documentalista de Tierra del Fuego: termina una película sobre la estancia y busca música original. Tiene cuatrocientos mil.",
+      "texto": "Abres los ojos sobre la mezcla final, con el cuello torcido, y hay un mensaje de Carla, documentalista de Tierra del Fuego. Termina una película sobre la estancia y busca música original. Tiene cuatrocientos mil.",
       "etapaMin": 2,
       "opciones": [
         {
@@ -857,7 +857,7 @@
         },
         {
           "id": "con_amigo",
-          "texto": "Lo haces con tu amigo de Concepción y se reparten",
+          "texto": "Lo haces con tu amigo de Concepción y se reparten la plata",
           "prob": 65,
           "habilidad": "sonido",
           "horas": 25,
@@ -872,7 +872,7 @@
         },
         {
           "id": "no",
-          "texto": "No llegas con los plazos",
+          "texto": "Le dices que no llegas con los plazos",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -890,7 +890,7 @@
         "nombre": "Thomas",
         "rol": "productor de giras en el sur de Chile"
       },
-      "texto": "Cargando el setup en bolsas bajo la lluvia cuando llama Thomas: arma una gira corta de cinco toques entre Puerto Montt y Coyhaique. Pagan por toque; los traslados son largos.",
+      "texto": "Estás cargando el equipo en bolsas bajo la lluvia cuando llama Thomas. Arma una gira corta, cinco toques entre Puerto Montt y Coyhaique. Pagan por toque. Los traslados son largos, dice, y tu espalda lo entiende antes que tú.",
       "etapaMin": 3,
       "edadMax": 62,
       "repetible": true,
@@ -977,7 +977,7 @@
         "institucion": true,
         "rol": "productora de Santiago que trabaja con artistas urbanos y pop"
       },
-      "texto": "Madrugada en la mesa de la cocina, el correo de Estudio Cumbre abierto: una productora de Santiago quiere que produzcas bases para sus artistas, por encargo mensual.",
+      "texto": "Madrugada en la mesa de la cocina, el hervidor apagado, el correo de Estudio Cumbre abierto. Una productora de Santiago quiere que produzcas bases para sus artistas, por encargo mensual. Música de otros, hecha con tus manos.",
       "etapaMin": 3,
       "repetible": true,
       "opciones": [
@@ -1047,12 +1047,12 @@
         "institucion": true,
         "rol": "agencia de sincronización para publicidad"
       },
-      "texto": "Un correo que no esperabas: una agencia que vende música para comerciales quiere uno de tus temas para uno de turismo. Piden exclusividad por un año.",
+      "texto": "Un correo que no esperabas. Una agencia que vende música para comerciales quiere uno de tus temas para uno de turismo. Piden exclusividad por un año: durante ese tiempo el tema sería más de ellos que tuyo.",
       "etapaMin": 3,
       "opciones": [
         {
           "id": "aceptar",
-          "texto": "Aceptas su oferta",
+          "texto": "Aceptas la oferta tal como viene",
           "prob": 60,
           "habilidad": "sonido",
           "horas": 6,
@@ -1117,7 +1117,7 @@
         "institucion": true,
         "rol": "lleva meses avisando"
       },
-      "texto": "Tres de la mañana, rezongando frente a un proyecto que no abres. Llevas un año sin parar y el cuerpo lleva meses avisando.",
+      "texto": "Tres de la mañana. Rezongas frente a un proyecto que no abres, con los ojos secos y un zumbido en el oído izquierdo. Llevas un año sin parar y el cuerpo lleva meses avisando.",
       "etapaMin": 3,
       "repetible": true,
       "peso": 0.5,
@@ -1176,7 +1176,7 @@
         "institucion": true,
         "rol": "programa regional para músicos jóvenes"
       },
-      "texto": "Una clase por videollamada, al revés: chicos de quince que recién parten. El programa Sonido Joven busca quien los acompañe. No eres experto, pero sabes más que ellos.",
+      "texto": "Una clase por videollamada, pero al revés: chicos de quince que recién parten y te miran desde sus piezas. El programa Sonido Joven busca quien los acompañe. No eres experto, y te da pudor decirlo, pero sabes más que ellos.",
       "edadMin": 50,
       "opciones": [
         {
@@ -1221,7 +1221,7 @@
             "motivacion": 1
           },
           "fracaso": {},
-          "consecuencia": "Escuchar música nueva también te cambia a ti."
+          "consecuencia": "Escuchar música nueva también te cambia a ti, aunque lleves años creyendo que ya tenías el oído hecho."
         },
         {
           "id": "no",

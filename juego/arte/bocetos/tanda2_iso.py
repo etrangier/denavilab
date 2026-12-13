@@ -222,14 +222,39 @@ def e17(f):
 
 
 # ---------- Crear ----------
-def e18(f):
-    q = cuadro(f); q['f'] = f; im, d = lienzo(NOCHE)
-    # la micro: piso angosto, fila de asientos y ventanas con lluvia
+def pasamanos(d, x, y, alto=38, color=(168, 172, 184)):
+    """Tubo vertical de la micro, del piso al techo, con su sombra a la izquierda."""
+    X, Y = iso(x, y)
+    d.line([(X - 1, Y), (X - 1, Y - alto)], fill=LINEA); d.line([(X, Y), (X, Y - alto)], fill=color)
+    d.point((X, Y - alto // 2), fill=P['crema'])
+
+
+def asientos_de_micro(d, y, desde=3, cuantos=3, paso=8, mat=TELA):
+    """Fila de asientos con respaldo, mirando hacia adelante (afinado 2026-12-13: la micro se veía como una sala)."""
+    for k in range(cuantos):
+        prisma(d, desde + k * paso, y, 0, 5, 5, 8, mat); prisma(d, desde + k * paso, y, 8, 1, 5, 9, mat)
+
+
+def interior_de_micro(d, f, noche=False, lluvia=False):
     muros(d, izq=(70, 72, 80), der=(84, 86, 96))
     piso(d, a=(60, 60, 68), b=(52, 52, 60))
-    for a in range(2, LADO - 4, 7): ventana(d, 'der', a, 22, 5, 16, noche=True, lluvia=True, f=f)
-    for k in range(3): prisma(d, 3 + k * 8, 10, 0, 5, 5, 8, TELA); prisma(d, 3 + k * 8, 10, 8, 1, 5, 9, TELA)
+    for a in range(2, LADO - 4, 7): ventana(d, 'der', a, 22, 5, 16, noche=noche, lluvia=lluvia, f=f)
+    # franja de avisos sobre las ventanas y línea amarilla del pasillo
+    pts = en_muro(d, 'der', 1, 42, LADO - 3, 3, (60, 62, 72))
+    for k in range(2): d.point((pts[0][0] + 14 + k * 22, pts[0][1] + 8 + k * 11), fill=P['amarillo'] if (f + k) % 4 else P['crema'])
+    for k in range(2, LADO - 2, 3):
+        X, Y = iso(k, 17); d.point((X, Y), fill=(150, 130, 60))
+
+
+def e18(f):
+    q = cuadro(f); q['f'] = f; im, d = lienzo(NOCHE)
+    # la micro de noche: dos filas de asientos, pasamanos, ventanas con lluvia
+    interior_de_micro(d, f, noche=True, lluvia=True)
+    asientos_de_micro(d, 2)
+    pasamanos(d, 9, 9); pasamanos(d, 17, 9)
+    asientos_de_micro(d, 10)
     X, Y = poner(im, yo(q, audifonos), 14, 22, dz=0); d = ImageDraw.Draw(im)
+    pasamanos(d, 25, 23)
     ex, ey = cabeza(X, Y); rayo(d, ex + 2, ey + q['fl']); return im
 
 
@@ -393,11 +418,13 @@ def e32(f):
 
 def e33(f):
     q = cuadro(f); q['f'] = f; im, d = lienzo(FONDO)
-    muros(d, izq=(70, 72, 80), der=(84, 86, 96)); piso(d, a=(60, 60, 68), b=(52, 52, 60))
-    for a in range(2, LADO - 4, 7): ventana(d, 'der', a, 22, 5, 16, f=f)
+    # subiendo a la micro: el validador junto a la puerta, asientos al fondo y pasamanos
+    interior_de_micro(d, f)
+    asientos_de_micro(d, 2, desde=11, cuantos=2)
     prisma(d, 6, 4, 0, 5, 5, 14, GRIS)  # el validador
     d.point(iso(8, 6)[0:1] + (iso(8, 6)[1] - 15,), fill=P['verde'] if f % 2 else P['rojo'])
     X, Y = poner(im, yo(q, mochila), 10, 14, dz=0); d = ImageDraw.Draw(im)
+    pasamanos(d, 22, 20)
     ex, ey = cabeza(X, Y); moneda(d, ex + 2, ey + q['fl']); nube(d, ex + 10, ey - 8 - q['fl'], P['crema_osc'])
     d.point((ex + 14, ey - 6 - q['fl']), fill=P['coral'])  # el almuerzo en la nube
     return im

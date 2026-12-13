@@ -1405,13 +1405,13 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
 })();
 
 :: Portada
-<<run SimpleAudio.stop()>><div class="portada" onclick="SugarCube.Engine.play('Inicio')"><img @src="setup.ruta('arte/bocetos/vinetas/portada.gif')" alt="Portada: alguien de espaldas en una orilla de piedras, mirando el lago al atardecer"><h1 class="titulo">Denavi: Life</h1><p class="creditos">Escrito y programado por Rolando Chaparro Gehren<br>Música original de Rolando Chaparro Gehren<br>Versión prototipo en desarrollo · diciembre 2026</p></div><p class="nota aviso">Cargando… (toca la imagen para entrar)</p><<timed 5s>><<goto "Inicio">><</timed>>
+<<run SimpleAudio.stop()>><div class="portada" onclick="SugarCube.Engine.play('Inicio')"><img @src="setup.ruta('arte/bocetos/vinetas/portada.gif')" alt="Portada: alguien de espaldas en una orilla de piedras, mirando el lago al atardecer"><h1 class="titulo">Denavi: Life</h1><p class="creditos">Historia/Programación: Rolando Chaparro Gehren<br>Música: Rolando Chaparro Gehren<br>Prototipo 1.0</p></div><p class="nota aviso">Loading...</p><<timed 5s>><<goto "Inicio">><</timed>>
 
 :: Inicio
 <<run SimpleAudio.stop()>><<set _esc to setup.escena('pieza')>>
 <div class="ronda"><div class="izquierda"><div class="escena"><<if _esc.imagen>><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="La pieza"></span><<else>><div class="sin-imagen">La pieza</div><</if>></div></div><div class="derecha">
 !Denavi: Life
-Diez años, semana a semana, para intentar vivir de lo tuyo (aquí, la música) sin que se te caiga la vida. Cada tanto pasa algo, eliges, y un dado de cien decide con los números a la vista.
+Un juego para quienes aman la música y consideran la posibilidad de dedicarse a ello, con sus bemoles, tristezas y alegrías. Sigues una historia, tomas decisiones, aprendes y creces en lo musical, pero también en lo personal y con tus relaciones sociales.
 
 <<denavi "inicio">>
 </div></div>
@@ -1482,11 +1482,11 @@ Bandas sonoras: música para acompañar imágenes, de película o de videojuego.
 
 :: Prólogo
 /* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
-<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></span></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De lunes a viernes haces clases, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta.
+<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></span></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo, donde el viento empuja las ventanas como alguien que quiere entrar. De lunes a viernes haces clases de Historia, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta, por una vergüenza que no sabrías explicar.
 
-Pero de noche, cuando la casa se queda quieta, te pones los audífonos y le sacas sonidos al sampler. Tienes un teclado chico, un programa gratis y una carpeta con maquetas que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
+Pero de noche, cuando la casa se queda quieta y el refrigerador es lo único que suena, te pones los audífonos y le sacas sonidos al sampler, esa cajita que guarda sonidos y los toca con botones. Tienes un teclado chico, un programa gratis y una carpeta con maquetas, versiones caseras y sin terminar, que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
 
-Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Semana a semana, se ve de qué están hechos.
+Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Semana a semana se ve de qué están hechos: de sueño que falta, de plata contada, de un cuerpo que ya no tiene veinte.
 
 Así pasa el tiempo aquí: semana a semana. Cuando pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
 
