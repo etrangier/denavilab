@@ -10,7 +10,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Tienda de discos usados, sábado en la tarde. Julio te muestra una caja que llegó de una casa vaciada: «Llévatela por quince lucas. Ni yo sé qué hay adentro.»",
+      "texto": "Sábado, cuatro de la tarde. La tienda de discos usados huele a cartón húmedo. Julio empuja con el pie una caja que llegó de una casa vaciada: «Llévatela por quince lucas. Ni yo sé qué hay adentro.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -24,7 +24,7 @@
           "exito": {
             "contactos": 1
           },
-          "consecuencia": "Veinte discos, la mitad rayados. En dos hay algo que vas a recortar y usar por años.",
+          "consecuencia": "Veinte discos, la mitad rayados. Los limpias uno por uno con las manos heladas. En dos hay algo que vas a recortar y usar por años.",
           "fracaso": {}
         },
         {
@@ -37,19 +37,19 @@
             "contactos": 1,
             "vinculos": 1
           },
-          "consecuencia": "Te quedas hasta que cierra, escuchando con él. Te llevas cinco y una conversación larga.",
+          "consecuencia": "Te quedas hasta que cierra, escuchando con él, de pie y con la parka puesta. Te llevas cinco discos y una conversación larga.",
           "fracaso": {}
         },
         {
           "id": "mitad",
-          "texto": "Le ofreces la mitad",
+          "texto": "Le ofreces la mitad: ocho lucas",
           "prob": 45,
           "habilidad": null,
           "costoPesos": 8000,
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "Si acepta, te la llevas por ocho. Si no, igual te la llevas: la diferencia se la debes, y él lo recuerda.",
+          "consecuencia": "Si acepta, te la llevas por ocho. Si no, te la llevas igual: la diferencia se la quedas debiendo, y Julio es de los que anotan esas cosas sin lápiz.",
           "exito": {}
         },
         {
@@ -72,7 +72,7 @@
         "rol": "escuchó tu maqueta en internet",
         "institucion": true
       },
-      "texto": "Tu maqueta tiene un comentario nuevo, de alguien de otro país: le gustó el bajo y dice que el final se corta. La primera opinión de un desconocido.",
+      "texto": "Tu maqueta tiene un comentario nuevo, de alguien de otro país: le gustó el bajo y dice que el final se corta. Es la primera opinión de un desconocido, y la lees con el estómago apretado.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [
@@ -109,7 +109,7 @@
               "critica_externa"
             ]
           },
-          "consecuencia": "Le mandas la versión nueva. Te responde con un solo signo de exclamación.",
+          "consecuencia": "Le mandas la versión nueva antes de acostarte. A la mañana siguiente hay respuesta: un solo signo de exclamación.",
           "fracaso": {}
         },
         {
@@ -150,7 +150,7 @@
         "rol": "tu vecino de al lado",
         "institucion": true
       },
-      "texto": "Once de la noche, feliz con el bajo. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa».",
+      "texto": "Once de la noche y tú feliz con el bajo. Al otro día don Luis te para en la escalera, sin enojo pero sin vuelta: «Compadre, el bajo se siente en toda la casa». Se te calienta la cara, a los cuarenta años.",
       "etapaMin": 0,
       "etapaMax": 1,
       "repetible": true,
@@ -164,7 +164,7 @@
           "exito": {
             "vinculos": 1
           },
-          "consecuencia": "Cumples. Mezclar con audífonos engaña en los graves; lo aprendes a la mala.",
+          "consecuencia": "Cumples. Pero mezclar con audífonos engaña en los graves, y lo aprendes a la mala, con las orejas adoloridas a las dos de la mañana.",
           "fracaso": {}
         },
         {
@@ -175,7 +175,7 @@
           "exito": {
             "salud": 1
           },
-          "consecuencia": "Las primeras semanas cuestan. Después descubres que a las siete de la mañana se te ocurren cosas.",
+          "consecuencia": "Las primeras semanas cuestan: el cuerpo no entiende. Después descubres que a las siete de la mañana, con el agua recién hervida, se te ocurren cosas.",
           "fracaso": {}
         },
         {
@@ -188,7 +188,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "La pieza suena más seca y tus mezclas, más claras. El vecino te saluda otra vez.",
+          "consecuencia": "La pieza suena más seca y tus mezclas, más claras. Huele a espuma nueva una semana entera. Don Luis te vuelve a saludar en la escalera.",
           "fracaso": {}
         },
         {
@@ -213,7 +213,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Entra un correo de Alejandra, periodista de un medio digital de la región: arma una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada.»",
+      "texto": "Entra un correo de Alejandra, periodista de un medio digital de la región: arma una nota sobre música nueva en el sur y quiere entrevistarte. «Veinte minutos por videollamada.» Lo lees de pie, pensando en qué se ve de tu pieza en cámara.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -305,7 +305,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "La libreta con «Do Re Mi» a mano y el lápiz en la boca. Carolyn quiere un arreglo para el concierto de fin de año: una canción popular con base electrónica. «Seis semanas, cero presupuesto, teatro lleno.»",
+      "texto": "La libreta con «Do Re Mi» a mano y el lápiz en la boca, mordido. Carolyn quiere un arreglo para el concierto de fin de año: una canción popular con base electrónica. «Seis semanas, cero presupuesto, teatro lleno.» Lo dice parejo, como quien lee el pronóstico del tiempo.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -335,7 +335,7 @@
           "cantidades": {
             "oyentes": 30
           },
-          "consecuencia": "Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande."
+          "consecuencia": "Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande, y te tiemblan las rodillas detrás de la mesa."
         },
         {
           "id": "base",
@@ -365,7 +365,7 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "El coro junta la plata entre todos. Carolyn no te lo dice, pero le costó pedirla."
+          "consecuencia": "El coro junta la plata entre todos, en un sobre. Carolyn no te lo dice, pero le costó pedirla, y tú lo sabes cuando lo guardas."
         },
         {
           "id": "no",
@@ -388,7 +388,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "Una hora mezclando antes de notar el cable suelto. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con parlantes de estudio de verdad. «Yo pongo los parlantes, tú el café.»",
+      "texto": "Llevas una hora mezclando cuando notas el cable suelto: una hora entera escuchando la mitad del tema. Justo escribe David: te ofrece una tarde en su estudio para mezclar un tema con parlantes de estudio de verdad. «Yo pongo los parlantes, tú el café.»",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -411,7 +411,7 @@
           "exitoGrande": {
             "contactos": 1
           },
-          "consecuencia": "El tema suena distinto en sus parlantes: aprendes dónde estaban tus graves de más.",
+          "consecuencia": "En sus parlantes el tema suena distinto, como tu propia voz en una grabación. Aprendes dónde estaban tus graves de más.",
           "fracaso": {}
         },
         {
@@ -446,7 +446,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Queda bien. Pero no sabes qué hizo, y la próxima vez vas a tener que pagar de nuevo.",
+          "consecuencia": "Queda bien. Pero no sabes qué hizo, no podrías repetirlo con tus manos, y la próxima vez vas a tener que pagar de nuevo.",
           "fracaso": {}
         },
         {
@@ -469,7 +469,7 @@
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Feria en la plaza, el grabador escondido en la chaqueta. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza y quiere música en vivo. «Una hora. Mitad plata, mitad cerveza.»",
+      "texto": "Feria en la plaza, olor a sopaipilla, el grabador escondido en la chaqueta. Brian te encuentra entre los puestos: organiza la fiesta de la cerveza y quiere música en vivo. «Una hora. Mitad plata, mitad cerveza.» Lo dice ya con la mano estirada.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -498,7 +498,7 @@
           "cantidades": {
             "oyentes": 25
           },
-          "consecuencia": "Viento, frío y gente bailando con parka. Una hora que se te pasa en diez minutos."
+          "consecuencia": "Viento, frío y gente bailando con parka. Los dedos se te entumen sobre los botones y la hora se te pasa en diez minutos."
         },
         {
           "id": "corto",
@@ -553,7 +553,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "Celebrando después de un toque, Carla te aparta: el documental se estrena en un festival en Valdivia y quiere la banda sonora en vivo. «Te pagan el pasaje; el resto lo vemos.»",
+      "texto": "Están celebrando después de un toque, tú todavía con la polera húmeda, cuando Carla te aparta: el documental se estrena en un festival en Valdivia y quiere la banda sonora en vivo. «Te pagan el pasaje; el resto lo vemos.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -587,7 +587,7 @@
           "cantidades": {
             "oyentes": 60
           },
-          "consecuencia": "La sala a oscuras, la pantalla arriba y tú abajo. Cuando prenden la luz, hay gente que se queda."
+          "consecuencia": "La sala a oscuras, la pantalla arriba y tú abajo, con las manos sudadas sobre la máquina. Cuando prenden la luz, hay gente que se queda sentada."
         },
         {
           "id": "grabado",
@@ -646,7 +646,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Pagando un disco donde Julio cuando te lo dice: cierra, el arriendo ya no da. «Lo que no se venda esta semana va a una bodega. Elige lo que quieras.»",
+      "texto": "Estás pagando un disco donde Julio cuando te lo dice, sin levantar la vista del vuelto: cierra, el arriendo ya no da. «Lo que no se venda esta semana va a una bodega. Elige lo que quieras.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -666,7 +666,7 @@
             "vinculos": 1,
             "credibilidad": 1
           },
-          "consecuencia": "Te vas con tres cajas y la sensación de haber pagado por algo más que discos.",
+          "consecuencia": "Te vas con tres cajas que pesan en los brazos y la sensación de haber pagado por algo más que discos.",
           "fracaso": {}
         },
         {
@@ -689,7 +689,7 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "La tienda llena por primera vez en años. Julio vende más esa noche que en el mes."
+          "consecuencia": "La tienda llena por primera vez en años, los vidrios empañados. Julio vende más esa noche que en todo el mes."
         },
         {
           "id": "ayudar",
@@ -723,7 +723,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "La radio vieja y el grabador al frente cuando escribe Alejandra: arma un pódcast de música hecha acá y te quiere de primer invitado. «No paga, pero se escucha.»",
+      "texto": "La radio vieja encendida bajito y el grabador al frente cuando escribe Alejandra: arma un pódcast de música hecha acá, en el fin del mundo, y te quiere de primer invitado. «No paga, pero se escucha.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -800,7 +800,7 @@
         "rol": "dueño de una tienda de discos usados en Punta Arenas",
         "id": "hugo"
       },
-      "texto": "Sábado cerca del cierre, Julio baja la aguja y los dos escuchan con los ojos cerrados. Te propone una tarde de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»",
+      "texto": "Sábado, cerca del cierre. Julio baja la aguja y los dos escuchan con los ojos cerrados, parados entre las cajas, sin saber qué hacer con las manos. Te propone una tarde de escucha en la tienda, sus discos y tus temas entre medio. «Caben quince parados.»",
       "etapaMin": 1,
       "condiciones": [
         {
@@ -827,7 +827,7 @@
           "cantidades": {
             "oyentes": 10
           },
-          "consecuencia": "Quince personas que escuchan de verdad. Alguien pregunta de quién era el tercer tema.",
+          "consecuencia": "Quince personas que escuchan de verdad, con la parka en el brazo. Al final alguien pregunta de quién era el tercer tema.",
           "fracaso": {}
         },
         {
@@ -876,7 +876,7 @@
         "rol": "productor con estudio en Punta Arenas",
         "id": "rodrigo"
       },
-      "texto": "El estudio de David a medio desarmar: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus parlantes de estudio a precio de amigo.",
+      "texto": "El estudio de David a medio desarmar, los cables enrollados en el piso: se va a Santiago. Antes de cerrar te ofrece una última semana grabando lo que quieras, o sus parlantes de estudio a precio de amigo.",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -904,7 +904,7 @@
           "cantidades": {
             "cancionesTerminadas": 2
           },
-          "consecuencia": "Cinco días sin mirar el teléfono. Terminan dos temas que llevaban un año a medias."
+          "consecuencia": "Cinco días sin mirar el teléfono, comiendo pan con queso junto a la mesa de mezcla. Terminan dos temas que llevaban un año a medias."
         },
         {
           "id": "monitores",
@@ -916,7 +916,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Por primera vez escuchas tus mezclas como las escuchaba él.",
+          "consecuencia": "Los instalas en tu pieza esa misma noche. Por primera vez escuchas tus mezclas como las escuchaba él.",
           "fracaso": {}
         },
         {
@@ -928,7 +928,7 @@
           "exito": {
             "vinculos": 1
           },
-          "consecuencia": "Te regala la silla del estudio. \"Para que te sientes a terminar las cosas.\"",
+          "consecuencia": "Te regala la silla del estudio, que cruje al girar. «Para que te sientes a terminar las cosas.»",
           "fracaso": {}
         },
         {
@@ -952,7 +952,7 @@
         "rol": "soprano de un coro de la ciudad",
         "id": "francisca"
       },
-      "texto": "Grabando voz con la almohada contra la pared cuando escribe Carolyn: quiere grabar un disco corto de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»",
+      "texto": "Estás grabando voz con la almohada apretada contra la pared, la garganta seca, cuando escribe Carolyn: quiere grabar un disco corto de verdad, su voz y tu electrónica. «Lo hacemos bien y lo firmamos los dos.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -981,7 +981,7 @@
             "cancionesPublicadas": 3,
             "oyentes": 60
           },
-          "consecuencia": "Cuatro temas con dos nombres en la portada. Lo escuchas en la radio del taxi y no dices nada."
+          "consecuencia": "Cuatro temas con dos nombres en la portada. Un día lo escuchas en la radio de un taxi, bajando hacia el estrecho, y no dices nada."
         },
         {
           "id": "single",
@@ -1034,7 +1034,7 @@
         "rol": "amigo con una cervecería en Porvenir",
         "id": "matias"
       },
-      "texto": "Contando compases con los dedos para ver qué cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle. «Tienen plata y poco tiempo.»",
+      "texto": "Cuentas compases con los dedos, como un niño que suma, para ver qué cabe en treinta segundos. Brian te mandó a una marca de la región: quieren un jingle. «Tienen plata y poco tiempo.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1055,7 +1055,7 @@
             "credibilidad": 1,
             "contactos": 1
           },
-          "consecuencia": "Treinta segundos que vas a escuchar en todas las radios del año. Nadie sabe que son tuyos.",
+          "consecuencia": "Treinta segundos que vas a escuchar todo el año en todas las radios, en la micro, en la fila del banco. Nadie sabe que son tuyos.",
           "fracaso": {}
         },
         {
@@ -1083,7 +1083,7 @@
             "vinculos": -1,
             "contactos": -1
           },
-          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos."
+          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos, y eso también lo cargas tú."
         },
         {
           "id": "no",
@@ -1107,7 +1107,7 @@
         "rol": "programador de un bar con música en vivo",
         "id": "ignacio"
       },
-      "texto": "Un martes flojo, tocando para nadie. Al terminar Jonathan te lo cuenta: deja el bar y se va al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»",
+      "texto": "Un martes flojo, tocando para nadie, para las sillas y la vitrina de las bebidas. Al terminar Jonathan te lo cuenta: deja el bar y se va al norte. «Alguien tiene que seguir armando los viernes. Pensé en ti.»",
       "etapaMin": 2,
       "condiciones": [
         {
@@ -1134,7 +1134,7 @@
             "pesosMes": 80000,
             "horasSemana": 4
           },
-          "consecuencia": "Ahora eres tú quien le dice que sí o que no a los que empiezan."
+          "consecuencia": "Ahora eres tú quien les dice que sí o que no a los que empiezan, y cada no se te queda un rato en el estómago."
         },
         {
           "id": "ultima",
@@ -1184,7 +1184,7 @@
         "rol": "documentalista de Tierra del Fuego",
         "id": "carolina"
       },
-      "texto": "La cabeza entre las manos cuando llega el mensaje de Carla: firmó una serie de seis capítulos y quiere que hagas toda la música. «Nueve meses. Pagan por mes. Y es mucho.»",
+      "texto": "Tienes la cabeza entre las manos cuando llega el mensaje de Carla: firmó una serie de seis capítulos y quiere que hagas toda la música. «Nueve meses. Pagan por mes. Y es mucho.» No aclara si habla de la plata o del trabajo.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1215,7 +1215,7 @@
             "horasSemana": 8,
             "meses": 9
           },
-          "consecuencia": "Nueve meses de entregas con fecha. Aprendes a terminar aunque no te guste."
+          "consecuencia": "Nueve meses de entregas con fecha y noches de cinco horas. Aprendes a terminar aunque no te guste."
         },
         {
           "id": "tema",
@@ -1262,7 +1262,7 @@
         "rol": "periodista de un medio digital de la región",
         "id": "valentina"
       },
-      "texto": "Un mensaje sin responder sobre la mesa y tú tocando igual: es la crítica de Alejandra a tu último trabajo. Dice que suenas igual que hace tres años, y se comparte.",
+      "texto": "Un mensaje sin responder sobre la mesa y tú tocando igual, con los hombros duros: es la crítica de Alejandra a tu último trabajo. Dice que suenas igual que hace tres años, y la gente la comparte.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1283,7 +1283,7 @@
           "exitoGrande": {
             "reputacion": 1
           },
-          "consecuencia": "Lo que más duele es que tenía razón en dos cosas. Las arreglas.",
+          "consecuencia": "Lo que más duele es que tenía razón en dos cosas. Las arreglas sin contárselo a nadie.",
           "fracaso": {}
         },
         {
@@ -1334,7 +1334,7 @@
         "rol": "agencia de management de Santiago",
         "institucion": true
       },
-      "texto": "Entra el correo de Agencia Latitud Sur, una oficina de Santiago que representa artistas: quieren representarte. Toques, prensa y contratos a cambio del veinte por ciento.",
+      "texto": "Entra el correo de Agencia Latitud Sur, una oficina de Santiago que representa artistas: quieren representarte. Toques, prensa y contratos a cambio del veinte por ciento. De la capital casi nunca llega algo que no sea una cuenta.",
       "etapaMin": 3,
       "condiciones": [
         {
@@ -1356,7 +1356,7 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Alguien más contesta los correos. Cuesta soltar, y se nota en lo que entra."
+          "consecuencia": "Alguien más contesta los correos. Cuesta soltar, la mano se te va sola al teléfono, y se nota en lo que entra."
         },
         {
           "id": "prueba",
@@ -1399,7 +1399,7 @@
         "rol": "una sociedad de gestión te manda la primera liquidación",
         "institucion": true
       },
-      "texto": "El formulario de la sociedad de gestión abierto. Llegó la primera liquidación de derechos: poca, pero llega. Falta inscribir la mitad de tus temas.",
+      "texto": "El formulario de la sociedad de gestión abierto en la pantalla, el té enfriándose al lado. Llegó la primera liquidación de derechos: poca, pero llega. Falta inscribir la mitad de tus temas.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1417,7 +1417,7 @@
             "pesosMes": 40000,
             "horasSemana": 0
           },
-          "consecuencia": "Un fin de semana de planillas. Desde ahora, cada mes entra algo sin que hagas nada.",
+          "consecuencia": "Un fin de semana de planillas, con la espalda hecha un nudo. Desde ahora, cada mes entra algo sin que hagas nada.",
           "fracaso": {}
         },
         {
@@ -1471,7 +1471,7 @@
         "rol": "centro cultural de Punta Arenas",
         "institucion": true
       },
-      "texto": "En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por clase.",
+      "texto": "En el centro cultural te piden un taller de producción: tres meses, doce personas que quieren hacer sus primeros temas. Pagan por clase. Otra sala y otra pizarra, pero esta vez la materia es tuya.",
       "etapaMin": 3,
       "opciones": [
         {
@@ -1489,7 +1489,7 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Doce personas te muestran sus primeros temas. Te acuerdas del tuyo."
+          "consecuencia": "Doce personas te muestran sus primeros temas, con la voz baja y mirando el suelo. Te acuerdas del tuyo."
         },
         {
           "id": "corto",
@@ -1520,7 +1520,7 @@
             "pesosMes": 150000,
             "horasSemana": 4
           },
-          "consecuencia": "Si aceptan, tienes una entrada fija y un grupo que crece contigo.",
+          "consecuencia": "Si aceptan, tienes una entrada fija a fin de mes y un grupo que crece contigo.",
           "fracaso": {}
         },
         {
@@ -1543,13 +1543,13 @@
         "rol": "un tema con cuarenta versiones",
         "institucion": true
       },
-      "texto": "El cursor sobre «borrar todo». Es tu tema más viejo: cuarenta versiones, ocho meses «casi listo». Hoy toca decidir qué pasa con él.",
+      "texto": "El cursor está sobre «borrar todo». Es tu tema más viejo: cuarenta versiones, ocho meses de «casi listo». Te sudan las manos como antes de una prueba. Hoy decides qué pasa con él.",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
         {
           "id": "publicar",
-          "texto": "Lo publicas como está",
+          "texto": "Lo publicas tal como está",
           "prob": 70,
           "habilidad": "difusion",
           "horas": 2,
@@ -1565,7 +1565,7 @@
             "cancionesPublicadas": 1,
             "oyentes": 5
           },
-          "consecuencia": "Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías.",
+          "consecuencia": "Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías. Apagas la pantalla y el estómago tarda un rato en soltarse.",
           "fracaso": {}
         },
         {
@@ -1580,7 +1580,7 @@
           "cantidades": {
             "cancionesTerminadas": 1
           },
-          "consecuencia": "Tres cosas. Las haces. Está terminado porque dijiste que estaba terminado.",
+          "consecuencia": "Tres cosas en un papel pegado a la pantalla. Las haces y las tachas. Está terminado porque dijiste que estaba terminado.",
           "fracaso": {}
         },
         {
@@ -1592,7 +1592,7 @@
           "exito": {
             "vinculos": 1
           },
-          "consecuencia": "Te responde con una sola frase. Era eso.",
+          "consecuencia": "Te responde con una sola frase, sin saludo. Era eso, y una parte de ti lo sabía hace meses.",
           "fracaso": {}
         },
         {
@@ -1615,7 +1615,7 @@
         "rol": "tocan los sábados en una casa de Porvenir",
         "institucion": true
       },
-      "texto": "Un garaje helado en Porvenir: batería, dos guitarras y un teclado enchufado a lo que había. Te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»",
+      "texto": "Un garaje helado en Porvenir, con olor a parafina: una batería, dos guitarras y un teclado enchufado a lo que había. Te invitaron a tocar. «Trae lo que tengas, aquí nadie sabe mucho.»",
       "etapaMin": 0,
       "etapaMax": 1,
       "opciones": [
@@ -1634,7 +1634,7 @@
               "primera_vez_en_vivo"
             ]
           },
-          "consecuencia": "Tocan mal y fuerte durante tres horas. Te duelen las manos y te ríes.",
+          "consecuencia": "Tocan mal y fuerte durante tres horas. Te duelen las manos, tienes los dedos tiesos de frío y te ríes sin saber bien de qué.",
           "fracaso": {}
         },
         {
@@ -1659,12 +1659,12 @@
             "credibilidad": 1,
             "contactos": 1
           },
-          "consecuencia": "Dos micrófonos mal puestos y una grabación que a ellos les parece un disco.",
+          "consecuencia": "Dos micrófonos mal puestos, uno colgado de un clavo. La grabación suena a garaje y a ellos les parece un disco.",
           "fracaso": {}
         },
         {
           "id": "no",
-          "texto": "Prefieres quedarte produciendo",
+          "texto": "Prefieres quedarte en tu pieza, produciendo",
           "prob": 90,
           "habilidad": null,
           "fracaso": {
@@ -1682,7 +1682,7 @@
         "rol": "un tutorial lleva a otro",
         "institucion": true
       },
-      "texto": "Tres de la mañana, el ukelele en la falda y el séptimo tutorial corriendo. Sabes más de compresores que hace dos horas y no has tocado una nota.",
+      "texto": "Tres de la mañana. El ukelele en la falda, el té frío y el séptimo tutorial corriendo en la pantalla. Sabes más de compresores que hace dos horas y no has tocado una nota. Te arden los ojos.",
       "etapaMin": 0,
       "etapaMax": 0,
       "repetible": true,
@@ -1697,7 +1697,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Aprendes más en la media hora de probarlo que en las dos de mirar.",
+          "consecuencia": "En la media hora de probarlo aprendes más que en las dos de mirar. Las manos entienden lo que la pantalla solo explicaba.",
           "fracaso": {}
         },
         {
@@ -1720,7 +1720,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Al terminar la copia entiendes por qué funciona. No se la muestras a nadie.",
+          "consecuencia": "Al terminar la copia entiendes por qué funciona, como se entiende un reloj después de desarmarlo. No se la muestras a nadie.",
           "fracaso": {}
         },
         {
@@ -1743,7 +1743,7 @@
         "rol": "pide un nombre de artista y una foto antes de subir",
         "institucion": true
       },
-      "texto": "El formulario de la plataforma abierto: para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí.",
+      "texto": "El formulario de la plataforma sigue abierto. Para subir tu primer tema piden un nombre de artista y una imagen. Llevas tres días con el cursor ahí, y cada noche cierras el computador con vergüenza.",
       "etapaMin": 0,
       "etapaMax": 0,
       "opciones": [
@@ -1756,7 +1756,7 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Es tu nombre el que aparece. Da más miedo y más orgullo.",
+          "consecuencia": "Es tu nombre el que aparece, el mismo del libro de clases. Da más miedo y más orgullo.",
           "fracaso": {}
         },
         {
@@ -1768,7 +1768,7 @@
           "cantidades": {
             "oyentes": 3
           },
-          "consecuencia": "Un nombre que nadie va a saber pronunciar. Te gusta igual.",
+          "consecuencia": "Un nombre que nadie va a saber pronunciar, sobre una portada hecha con tus manos torpes. Te gusta igual.",
           "exito": {},
           "fracaso": {}
         },
@@ -1786,7 +1786,7 @@
         },
         {
           "id": "postergar",
-          "texto": "Cierras el formulario; otro día",
+          "texto": "Cierras el formulario; otro día será",
           "prob": 90,
           "habilidad": null,
           "fracaso": {
@@ -1804,7 +1804,7 @@
         "rol": "trae a una banda conocida del país a la región",
         "institucion": true
       },
-      "texto": "Un escenario grande, la banda principal al costado y el público aún en la barra. Una banda del país viene a la región y buscan a alguien de acá que abra el concierto. Tu nombre podría estar.",
+      "texto": "Un escenario grande, la banda principal a un costado y el público todavía en la barra. Una banda conocida del país viene a la región y buscan a alguien de acá que abra el concierto. Tu nombre podría estar. Lo piensas y se te aprieta el estómago.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -1839,7 +1839,7 @@
           "cantidades": {
             "oyentes": 40
           },
-          "consecuencia": "Treinta minutos frente a gente que vino a ver a otros. Algunos se quedan escuchando."
+          "consecuencia": "Treinta minutos frente a gente que vino a ver a otros. Te tiemblan las piernas hasta el segundo tema. Algunos se quedan escuchando."
         },
         {
           "id": "adentro",
@@ -1850,7 +1850,7 @@
           "exito": {
             "contactos": 1
           },
-          "consecuencia": "Cargas cajas, miras la prueba de sonido, aprendes cómo se arma un concierto grande.",
+          "consecuencia": "Cargas cajas hasta que te duele la espalda, miras la prueba de sonido desde un rincón y aprendes cómo se arma un concierto grande.",
           "fracaso": {}
         },
         {
@@ -1884,7 +1884,7 @@
         "rol": "buscan quien ponga música en la fiesta",
         "institucion": true
       },
-      "texto": "Celebrando después de un toque, te presentan a una pareja que se casa en dos meses: quieren música para la fiesta, cinco horas, lo que pida la gente. No es tu música; es plata.",
+      "texto": "Celebrando después de un toque, con un vaso de plástico en la mano, te presentan a una pareja que se casa en dos meses. Quieren música para la fiesta: cinco horas, lo que pida la gente. No es tu música. Es plata.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1896,7 +1896,7 @@
           "horas": 10,
           "ingreso": 150000,
           "versatil": true,
-          "consecuencia": "A las dos de la mañana pide la cumbia la abuela. La pones. Es un oficio también.",
+          "consecuencia": "A las dos de la mañana la abuela pide la cumbia. La pones y ella baila con los zapatos en la mano. Es un oficio también.",
           "exito": {},
           "fracaso": {}
         },
@@ -1916,7 +1916,7 @@
           "cantidades": {
             "oyentes": 10
           },
-          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista de baile se vacía y lo sabes."
+          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista de baile se vacía de a poco y tú lo sabes antes que nadie."
         },
         {
           "id": "recomendar",
@@ -1949,7 +1949,7 @@
         "rol": "una sala de ensayo compartida entre varios proyectos",
         "institucion": true
       },
-      "texto": "Una sala de ensayo en Punta Arenas que el colectivo Sala Común paga entre varios proyectos, con horario y reglas. Te ofrecen un cupo.",
+      "texto": "Una sala de ensayo en Punta Arenas, con alfombra en las paredes y una estufa que no da abasto. El colectivo Sala Común la paga entre varios proyectos, con horario y reglas. Te ofrecen un cupo.",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -1964,7 +1964,7 @@
             "contactos": 1,
             "credibilidad": 1
           },
-          "consecuencia": "Un lugar donde sonar fuerte. Y gente al lado que escucha lo que haces.",
+          "consecuencia": "Un lugar donde sonar fuerte sin pensar en los vecinos. Y gente al lado que escucha lo que haces, que es lo que más asusta.",
           "fracaso": {}
         },
         {
@@ -1998,7 +1998,7 @@
         },
         {
           "id": "no",
-          "texto": "Prefieres tu pieza",
+          "texto": "Prefieres seguir en tu pieza",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -2014,7 +2014,7 @@
         "rol": "usó tu tema de fondo en un video que se comparte",
         "institucion": true
       },
-      "texto": "El celular no para de vibrar mientras tocas. Un video de un desconocido con un tema tuyo de fondo se está compartiendo: más vistas que todo lo que subiste junto.",
+      "texto": "El celular no para de vibrar sobre la mesa mientras tocas. Un desconocido puso un tema tuyo de fondo en un video y se está compartiendo: tiene más vistas que todo lo que subiste junto.",
       "etapaMin": 1,
       "etapaMax": 2,
       "condiciones": [
@@ -2039,7 +2039,7 @@
           "cantidades": {
             "oyentes": 80
           },
-          "consecuencia": "Una semana de publicar todos los días. Agotador, y se nota en los números."
+          "consecuencia": "Una semana de publicar todos los días, con sueño y sin ganas. Es agotador, y se nota en los números."
         },
         {
           "id": "publicar",
@@ -2094,7 +2094,7 @@
         "rol": "busca música en vivo para septiembre",
         "institucion": true
       },
-      "texto": "Septiembre bajo el toldo de la fonda: olor a parrilla y una sola persona bailando. Quieren música en vivo para el dieciocho. Nadie espera tus temas; esperan bailar.",
+      "texto": "Septiembre bajo el toldo de la fonda: olor a parrilla, aserrín en el suelo y una sola persona bailando. Quieren música en vivo para el dieciocho. Nadie espera tus temas. Esperan bailar.",
       "etapaMin": 1,
       "etapaMax": 2,
       "meses": [
@@ -2122,7 +2122,7 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "Cueca no es. Pero a la tercera canción hay gente moviéndose."
+          "consecuencia": "Cueca no es. Pero a la tercera canción hay gente moviéndose, con el vaso en alto para no botarlo."
         },
         {
           "id": "repertorio",
@@ -2140,7 +2140,7 @@
               "primer_concierto_pagado"
             ]
           },
-          "consecuencia": "Cumbias, cuecas y un par de clásicos. Te pagan y te piden para el próximo año.",
+          "consecuencia": "Cumbias, cuecas y un par de clásicos que te sabes desde niño sin haberlos elegido. Te pagan y te piden para el próximo año.",
           "fracaso": {}
         },
         {
@@ -2174,7 +2174,7 @@
         "rol": "músico de toda la vida de la ciudad",
         "id": "armando"
       },
-      "texto": "La casa de Julián, llena de cassettes y recortes. Te pasa una caja de cintas y te invita a escuchar tu disco completo con él, de corrido, «y te digo la verdad».",
+      "texto": "La casa de Julián, llena de cassettes y recortes amarillos, huele a estufa a leña. Te pasa una caja de cintas y te invita a escuchar tu disco completo con él, de corrido, «y te digo la verdad».",
       "etapaMin": 1,
       "etapaMax": 2,
       "opciones": [
@@ -2188,7 +2188,7 @@
             "credibilidad": 1,
             "vinculos": 1
           },
-          "consecuencia": "Te dice dos cosas duras y una que no olvidas: \"Esto es tuyo. Lo demás se aprende.\"",
+          "consecuencia": "Te dice dos cosas duras, que recibes mirándote las manos, y una que no olvidas: «Esto es tuyo. Lo demás se aprende.»",
           "fracaso": {}
         },
         {
@@ -2226,7 +2226,7 @@
           "cantidades": {
             "oyentes": 15
           },
-          "consecuencia": "Su guitarra sobre tu base. Te pregunta si puede grabarlo para él.",
+          "consecuencia": "Su guitarra entra sobre tu base con cuidado, medio compás tarde. Al final te pregunta si puede grabarlo para él.",
           "fracaso": {}
         },
         {
@@ -2249,7 +2249,7 @@
         "rol": "ofrece tiradas cortas de vinilo",
         "institucion": true
       },
-      "texto": "La aguja sobre un disco ajeno y el correo de la mañana en la cabeza: una planta ofrece cien vinilos de siete pulgadas con dos temas tuyos. Plata que no vuelve entera, y un objeto que existe.",
+      "texto": "La aguja sobre un disco ajeno y el correo de la mañana dándote vueltas en la cabeza: una planta de prensado ofrece cien vinilos de siete pulgadas con dos temas tuyos. Es plata que no vuelve entera, y un objeto que existe y pesa en la mano.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2271,7 +2271,7 @@
           "cantidades": {
             "oyentes": 30
           },
-          "consecuencia": "La caja llega un martes. Abres una y la pones. Nadie te lo puede quitar."
+          "consecuencia": "La caja llega un martes, húmeda de lluvia. Abres una copia y la pones. Eso nadie te lo puede quitar."
         },
         {
           "id": "casete",
@@ -2300,7 +2300,7 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo."
+          "consecuencia": "Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo, y te toca escucharlo."
         },
         {
           "id": "no",
@@ -2320,7 +2320,7 @@
         "rol": "abre postulaciones para artistas emergentes",
         "institucion": true
       },
-      "texto": "El formulario abierto y el reloj encima. Un festival grande del país abrió cupos para emergentes de regiones: piden material en vivo, una ficha y una razón.",
+      "texto": "El formulario abierto y el reloj encima, con el café ya frío. Un festival grande del país abrió cupos para emergentes de regiones: piden material en vivo, una ficha y una razón. La razón es lo difícil.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2356,7 +2356,7 @@
           "cantidades": {
             "oyentes": 150
           },
-          "consecuencia": "Un escenario chico de un festival grande, a las cuatro de la tarde. Hay cien personas y dos te buscan después."
+          "consecuencia": "Un escenario chico de un festival grande, a las cuatro de la tarde, con el sol en la cara. Hay cien personas y dos te buscan después."
         },
         {
           "id": "duo",
@@ -2396,7 +2396,7 @@
         },
         {
           "id": "no",
-          "texto": "Este año no",
+          "texto": "Este año no postulas",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -2409,10 +2409,10 @@
       "id": "remix_para_otro",
       "persona": {
         "nombre": "El equipo de un artista de Santiago",
-        "rol": "busca remixes para su próximo single",
+        "rol": "busca versiones para su próxima canción",
         "institucion": true
       },
-      "texto": "Trasnochando con las partes de un tema ajeno en la pantalla: el equipo de un artista de Santiago te pidió una versión tuya de su próxima canción. Pagan poco; la escucha es mucha.",
+      "texto": "Trasnochando con las partes de un tema ajeno abiertas en la pantalla, como un motor desarmado sobre un diario. El equipo de un artista de Santiago te pidió una versión tuya de su próxima canción. Pagan poco; la escucha es mucha.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2453,7 +2453,7 @@
           "cantidades": {
             "oyentes": 150
           },
-          "consecuencia": "Tu nombre después del suyo en todas las plataformas. Entra gente que no sabía que existías.",
+          "consecuencia": "Tu nombre después del suyo en todas las plataformas, entre paréntesis. Entra gente que no sabía que existías, ni dónde queda tu ciudad.",
           "fracaso": {}
         },
         {
@@ -2491,7 +2491,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Un audífono cada uno en la cocina de Jaime. Cuando termina el tema te lo dice en serio: «Yo te manejo los toques y los correos. Me pagas cuando entre plata.»",
+      "texto": "Un audífono cada uno en la cocina de Jaime, con la tetera todavía caliente. Cuando termina el tema no se ríe. Te lo dice en serio: «Yo te manejo los toques y los correos. Me pagas cuando entre plata.»",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2514,7 +2514,7 @@
             "vinculos": -1,
             "credibilidad": -1
           },
-          "consecuencia": "Un amigo que te cobra o un socio que te quiere: depende del mes."
+          "consecuencia": "Un amigo que te cobra o un socio que te quiere: depende del mes, y de quién de los dos se acuerda primero de la plata."
         },
         {
           "id": "prueba",
@@ -2562,7 +2562,7 @@
         "rol": "te pide una entrevista por correo",
         "institucion": true
       },
-      "texto": "Entra un correo distinto: un medio nacional manda ocho preguntas para una nota sobre música de regiones. «Para el viernes.» La primera vez que preguntan desde fuera del sur.",
+      "texto": "Entra un correo distinto a los de siempre. Un medio nacional manda ocho preguntas para una nota sobre música de regiones. «Para el viernes.» Es la primera vez que preguntan desde fuera del sur, y lo lees de pie.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2654,7 +2654,7 @@
         "rol": "pide una fecha de lanzamiento",
         "institucion": true
       },
-      "texto": "El disco está terminado y falta lanzarlo. Un toque en vivo en la costanera cuesta plata y semanas; subirlo un jueves sin más, nada.",
+      "texto": "El disco está terminado y falta lanzarlo. Un toque en vivo en la costanera cuesta plata y semanas de sueño. Subirlo un jueves cualquiera, sin más, no cuesta nada. Te toca elegir cómo sale.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2686,7 +2686,7 @@
             "oyentes": 80,
             "cancionesPublicadas": 2
           },
-          "consecuencia": "Sala llena a medias, sonido justo, y la gente cantando una que no sabías que conocían."
+          "consecuencia": "La explanada de la costanera llena a medias, sonido justo, y la gente cantando una que no sabías que conocían. Se te cierra la garganta en el segundo verso."
         },
         {
           "id": "chico",
@@ -2742,7 +2742,7 @@
         "rol": "sube la tarifa y baja lo que paga",
         "institucion": true
       },
-      "texto": "La empresa que pone tus temas en Spotify y las demás cambia las condiciones: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.",
+      "texto": "La empresa que pone tus temas en Spotify y las demás cambia las condiciones con un correo de tres líneas: cobra más por año y paga menos por reproducción. Cambiarse es mover todo el catálogo, tema por tema.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2761,7 +2761,7 @@
             "pesosMes": 25000,
             "horasSemana": 0
           },
-          "consecuencia": "Una semana de planillas y códigos. Desde ahí cada mes entra un poco más.",
+          "consecuencia": "Una semana de planillas y códigos, con la espalda doblada sobre la mesa. Desde ahí cada mes entra un poco más.",
           "fracaso": {}
         },
         {
@@ -2784,7 +2784,7 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Plata ahora, menos por tres años. Lo sabías al firmar.",
+          "consecuencia": "Plata ahora, menos por tres años. Lo sabías al firmar, y firmaste con buena letra.",
           "exito": {}
         },
         {
@@ -2808,10 +2808,10 @@
       "id": "intercambio_fechas",
       "persona": {
         "nombre": "Un colectivo de otra región",
-        "rol": "propone un intercambio de fechas",
+        "rol": "propone un intercambio de toques",
         "institucion": true
       },
-      "texto": "En el ferry, con el viento en contra, lees la propuesta de un colectivo de otra región: tres toques allá por tres toques acá. Cada uno pone cama y comida.",
+      "texto": "En el ferry, con el viento en contra y el café bailando en el vaso, lees la propuesta de un colectivo de otra región: tres toques allá por tres toques acá. Cada uno pone cama y comida.",
       "etapaMin": 2,
       "etapaMax": 3,
       "opciones": [
@@ -2841,7 +2841,7 @@
           "cantidades": {
             "oyentes": 60
           },
-          "consecuencia": "Tres ciudades en cinco días, durmiendo en sillones. Vuelves cansado y con tres lugares donde volver."
+          "consecuencia": "Tres ciudades en cinco días, durmiendo en sillones que huelen a otra gente. Vuelves cansado, con la ropa sucia y con tres lugares donde volver."
         },
         {
           "id": "recibir",
@@ -2892,10 +2892,10 @@
       "id": "manos_cansadas",
       "persona": {
         "nombre": "Tus manos",
-        "rol": "después de un mes de fechas",
+        "rol": "después de un mes de toques",
         "institucion": true
       },
-      "texto": "Tres de la mañana, rezongando porque la muñeca derecha duele al tocar. Fue un mes de toques y mezclas. No es grave todavía; ya te pasó antes.",
+      "texto": "Tres de la mañana y estás rezongando solo, porque la muñeca derecha duele al tocar. Fue un mes de toques y mezclas. No es grave todavía. Ya te pasó antes, y el cuerpo se acuerda.",
       "etapaMin": 2,
       "etapaMax": 3,
       "repetible": true,
@@ -2909,7 +2909,7 @@
           "exito": {
             "salud": 1
           },
-          "consecuencia": "Dos semanas sin tocar. Escuchas más. Vuelves con menos dolor y más ideas.",
+          "consecuencia": "Dos semanas sin tocar, con las manos quietas sobre las rodillas. Escuchas más. Vuelves con menos dolor y más ideas.",
           "fracaso": {}
         },
         {
@@ -2934,7 +2934,7 @@
             "salud": 1,
             "credibilidad": 1
           },
-          "consecuencia": "Bajas el teclado cinco centímetros. Aprendes a soltar el hombro.",
+          "consecuencia": "Bajas el teclado cinco centímetros. Aprendes a soltar el hombro, que llevabas años cargando cerca de la oreja.",
           "fracaso": {}
         },
         {
@@ -2957,7 +2957,7 @@
         "rol": "ofrece un contrato por tres discos",
         "institucion": true
       },
-      "texto": "Un afiche con tu nombre, chueco en un poste. Ese mismo día llega el correo de un sello mediano de Santiago (ponen la plata para sacar discos): tres discos, ellos ponen la plata y la prensa y se quedan con una parte de todo.",
+      "texto": "Un afiche con tu nombre, pegado chueco en un poste y ya mojado. Ese mismo día llega el correo de un sello mediano de Santiago (los sellos ponen la plata para sacar discos). Ofrecen tres discos: ellos ponen la plata y la prensa, y se quedan con una parte de todo.",
       "etapaMin": 2,
       "etapaMax": 3,
       "condiciones": [
@@ -2988,7 +2988,7 @@
           "cantidades": {
             "oyentes": 200
           },
-          "consecuencia": "Por primera vez alguien más pone la plata. También opina."
+          "consecuencia": "Por primera vez alguien más pone la plata. También opina, y ahora hay que contestarle los correos."
         },
         {
           "id": "distribucion",

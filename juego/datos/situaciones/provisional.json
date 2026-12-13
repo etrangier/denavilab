@@ -9,7 +9,7 @@
         "nombre": "Paula",
         "rol": "tu jefa"
       },
-      "texto": "Sala de profesores, el sampler en la mochila. Paula se sienta al frente: viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar una mezcla.",
+      "texto": "Sala de profesores, el sampler en la mochila, a tus pies. Paula se sienta al frente con su taza: viene un cierre pesado y quiere todo lo pendiente antes de fin de mes. Justo esta semana ibas a terminar una mezcla. Asientes igual, con el estómago encogido.",
       "peso": 2,
       "repetible": true,
       "opciones": [
@@ -81,7 +81,7 @@
         "rol": "tu socio del dúo Denavi, en Concepción (voz y letras)",
         "id": "amigo_concepcion"
       },
-      "texto": "Volviendo a casa con un audífono: un audio de Schair con una letra nueva, leída despacio. Le gusta, pero lo de siempre: nada de fechas, «cuando salga, sale».",
+      "texto": "Vuelves a casa con un solo audífono puesto. Es un audio de Schair con una letra nueva, leída despacio, casi sin aire. Le gusta cómo quedó, pero es lo de siempre: nada de fechas, «cuando salga, sale».",
       "repetible": true,
       "opciones": [
         {
@@ -158,7 +158,7 @@
         "institucion": true,
         "rol": "correo de una empresa de promoción"
       },
-      "texto": "Antes de cerrar el correo aparece uno nuevo: «Equipo PlaylistBoost» ofrece diez mil oyentes garantizados por ciento veinte dólares. Tiene faltas de ortografía y ninguna dirección.",
+      "texto": "Estás por cerrar el correo cuando aparece uno nuevo. «Equipo PlaylistBoost» ofrece diez mil oyentes garantizados por ciento veinte dólares. Tiene faltas de ortografía y ninguna dirección, y aun así lo lees hasta el final, con vergüenza.",
       "opciones": [
         {
           "id": "pagar",
@@ -172,7 +172,7 @@
           "fracaso": {
             "credibilidad": -2
           },
-          "consecuencia": "Las reproducciones artificiales no traen oyentes reales y pueden hacer que retiren tu música."
+          "consecuencia": "Las reproducciones artificiales no traen oyentes reales, solo un número que sube sin nadie detrás, y pueden hacer que retiren tu música."
         },
         {
           "id": "investigar",
@@ -186,7 +186,7 @@
         },
         {
           "id": "editoriales",
-          "texto": "Lo ignoras y postulas tu tema a playlists editoriales, que son gratis",
+          "texto": "Lo ignoras y postulas tu tema a listas de reproducción editoriales, que son gratis",
           "prob": 35,
           "habilidad": "difusion",
           "exito": {},
@@ -220,7 +220,7 @@
         "rol": "programador de un bar con música en vivo en Punta Arenas",
         "id": "ignacio"
       },
-      "texto": "Terminal del ferry, el viento doblándote la chaqueta. Jonathan, que programa un bar en Punta Arenas, te ofrece abrir un viernes: treinta minutos, sin pago, y el cruce por tu cuenta.",
+      "texto": "Terminal del ferry, el viento doblándote la chaqueta contra las costillas. Jonathan, que programa un bar en Punta Arenas, te ofrece abrir un viernes: treinta minutos, sin pago, y el cruce por tu cuenta. Lo dice como quien hace un favor.",
       "condiciones": [
         {
           "variable": "contactos",
@@ -280,7 +280,7 @@
         },
         {
           "id": "reprogramar",
-          "texto": "Le pides otra fecha, para cuando estés listo",
+          "texto": "Le pides otro viernes, para cuando estés listo",
           "prob": 50,
           "habilidad": null,
           "exito": {
@@ -292,7 +292,7 @@
         },
         {
           "id": "rechazar",
-          "texto": "Rechazas: no es el momento",
+          "texto": "Le dices que no: no es el momento",
           "prob": 90,
           "habilidad": null,
           "exito": {},
@@ -312,7 +312,7 @@
         "rol": "ejecutiva de tu banco",
         "id": "carolina_banco"
       },
-      "texto": "Fin de mes, la billetera con lo justo. Llama Carolina, del banco: juntar todas las deudas en un solo crédito, cuota más baja y más años por delante.",
+      "texto": "Fin de mes, la billetera con lo justo para el pan y la micro. Llama Carolina, del banco, con voz de buenas noticias: juntar todas las deudas en un solo crédito. Cuota más baja y más años por delante.",
       "condiciones": [
         {
           "variable": "caja",
@@ -332,7 +332,7 @@
           "fracaso": {
             "caja": -1
           },
-          "consecuencia": "Pagas más intereses en total."
+          "consecuencia": "Pagas más intereses en total. La cuota pesa menos cada mes y dura más que antes."
         },
         {
           "id": "credito_equipo",
@@ -381,7 +381,7 @@
         "nombre": "Felipe",
         "rol": "médico del CESFAM"
       },
-      "texto": "Dos días en cama, el ukelele apoyado en la pared. Felipe revisa tus exámenes en el consultorio: salieron en el límite. Moverte más, dormir mejor, comer bien. Lo dice sin drama.",
+      "texto": "Dos días en cama, el ukelele apoyado en la pared. En el consultorio, Felipe revisa tus exámenes: salieron en el límite. Moverte más, dormir mejor, comer bien. Lo dice sin drama, y tú te miras las manos, que parecen de otro.",
       "condiciones": [
         {
           "variable": "salud",
@@ -444,7 +444,7 @@
         "nombre": "Javiera",
         "rol": "profesora de piano online"
       },
-      "texto": "Sábado frente al teclado, repitiendo la mano izquierda que no sale. Aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero.",
+      "texto": "Sábado frente al teclado, repitiendo la mano izquierda que no sale. Los dedos van por un lado y la cabeza por otro. Aparece el anuncio de Javiera: clases por videollamada para adultos que parten de cero.",
       "opciones": [
         {
           "id": "pagar_clases",
@@ -500,7 +500,7 @@
         "rol": "amigo de Porvenir",
         "id": "nicolas"
       },
-      "texto": "Sales de clases y Jaime te escribe: asado el viernes con los de siempre. Hace semanas que no los ves, y tenías el fin de semana para cerrar una mezcla.",
+      "texto": "Sales de clases con tiza en las mangas y Jaime te escribe: asado el viernes con los de siempre. Hace semanas que no los ves y no has dado ninguna explicación. Tenías el fin de semana para cerrar una mezcla.",
       "repetible": true,
       "opciones": [
         {
@@ -562,7 +562,7 @@
         "nombre": "Benjamín",
         "rol": "locutor de una radio comunitaria de Punta Arenas"
       },
-      "texto": "Benjamín, de una radio comunitaria de Punta Arenas, te escribe: tiene un programa de música local y busca artistas nuevos. Tu tema sonando en vivo para quien ande con la radio prendida.",
+      "texto": "Te escribe Benjamín, de una radio comunitaria de Punta Arenas. Tiene un programa de música local y busca artistas nuevos. Tu tema sonando en vivo para quien ande con la radio prendida: un camionero, una cocina, alguien que no duerme.",
       "opciones": [
         {
           "id": "mandar_tema",
@@ -638,7 +638,7 @@
         "nombre": "Molly",
         "rol": "profesora de música en Porvenir, organiza un micrófono abierto"
       },
-      "texto": "Centro cultural de Porvenir, una vez al mes: veinte sillas, un micrófono y cinco minutos por persona. Molly te ve mirando desde la puerta y pregunta si esta vez te anotas.",
+      "texto": "Centro cultural de Porvenir, una vez al mes: veinte sillas, un micrófono y cinco minutos por persona. Molly te ve mirando desde la puerta, con la parka todavía cerrada hasta el cuello, y pregunta si esta vez te anotas.",
       "peso": 3,
       "repetible": true,
       "condiciones": [],
@@ -717,7 +717,7 @@
         "nombre": "Eli",
         "rol": "colega del trabajo que escucha mucha música"
       },
-      "texto": "Hora de almuerzo, un audífono cada uno. Eli te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima.",
+      "texto": "Hora de almuerzo, un audífono cada uno, olor a comida recalentada. Eli te pregunta en qué andas los fines de semana. Tienes un tema casi terminado en el teléfono y el dedo encima, y el pulso en la garganta.",
       "repetible": true,
       "condiciones": [],
       "opciones": [
@@ -784,7 +784,7 @@
         "institucion": true,
         "rol": "una carpeta con cinco maquetas"
       },
-      "texto": "Los ojos cerrados sobre la mezcla final por quinta vez. En la carpeta hay cinco maquetas que nadie ha escuchado. Subir una cuesta poco; decidir cuál está terminada, no.",
+      "texto": "Escuchas la mezcla final con los ojos cerrados, por quinta vez. En la carpeta hay cinco maquetas que nadie ha oído, como cartas escritas y nunca enviadas. Subir una cuesta poco. Decidir cuál está terminada, no.",
       "repetible": true,
       "condiciones": [],
       "opciones": [
@@ -797,7 +797,7 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Lo que subes queda ahí; una maqueta floja también habla de ti.",
+          "consecuencia": "Lo que subes queda ahí, a la vista de cualquiera. Una maqueta floja también habla de ti, y habla más tiempo.",
           "hitos": {
             "exito": [
               "primer_tema_publicado"
@@ -865,7 +865,7 @@
         "nombre": "Eli",
         "rol": "colega del trabajo, organiza el aniversario"
       },
-      "texto": "Un cartel del aniversario recién pegado en el pasillo. Eli lo organiza y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",
+      "texto": "Un cartel del aniversario recién pegado en el pasillo, todavía con olor a plumón. Eli lo organiza y te para: buscan a alguien que ponga música o toque algo en el acto, delante de todos. Sin pago.",
       "condiciones": [],
       "opciones": [
         {

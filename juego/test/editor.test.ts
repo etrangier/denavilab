@@ -26,14 +26,19 @@ describe('el editor local (npm run editor)', () => {
     expect(hay('Cómo se juega')).toBe(true);
     expect(hay('Palabras del oficio')).toBe(true);
     expect(hay('Esta semana nada pide decidir: sigue tu plan.')).toBe(true);
-    expect(hay('Un cartel del aniversario recién pegado en el pasillo.')).toBe(true);
+    // Los relatos se reescriben: se busca el que esté hoy en el catálogo, no una frase fija.
+    const relato = (JSON.parse(leer('datos/situaciones/provisional.json')) as { situaciones: { texto: string }[] }).situaciones[0]!.texto;
+    expect(hay(relato.split('. ')[0]!)).toBe(true);
     expect(new Set(t.map((x) => x.grupo)).size).toBeGreaterThanOrEqual(6);
   });
 
   it('pone primero la intro, sin el código que la rodea', () => {
     const intro = textos(raiz).filter((x) => x.grupo === 'Intro, portada y prólogo');
     expect(textos(raiz)[0]!.grupo).toBe('Intro, portada y prólogo');
-    expect(intro.some((x) => x.texto.startsWith('Diez años, semana a semana'))).toBe(true);
+    // La frase de la intro la edita el dueño: se toma la que haya en el pasaje Inicio.
+    const inicio = /^:: Inicio[^\n]*\n([\s\S]*?)\n:: /m.exec(leer('twine/denavi-prototipo/src/juego.twee'))![1]!;
+    const frase = inicio.split('\n').find((l) => l.length > 60 && !/[<>\[]/.test(l))!;
+    expect(intro.some((x) => x.texto === frase.trim())).toBe(true);
     expect(intro.some((x) => x.texto.startsWith('Así pasa el tiempo aquí'))).toBe(true);
     expect(intro.filter((x) => /<|tres meses/.test(x.texto))).toEqual([]);
   });

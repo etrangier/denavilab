@@ -139,12 +139,12 @@ export const zCierre = z.object({
 });
 export type Cierre = z.infer<typeof zCierre>;
 const defCierres: Cierre[] = [
-  { id: 'vivir', nombre: 'Vivir de la música', texto: 'Cerraste la partida después de vivir de la música.', cuando: { meta: true } },
-  { id: 'medio_camino', nombre: 'A medio camino', texto: 'Reduciste tu jornada y la música ya paga una parte de tu vida. No llegaste a vivir de ella; estás más cerca de lo que estabas.', cuando: { etapaMin: 3 } },
-  { id: 'disco', nombre: 'Un disco en la mano', texto: 'No vives de la música, pero existe un disco tuyo. Eso ya no te lo quita nadie.', cuando: { publicadasMin: 5, sano: true } },
-  { id: 'fin_de_semana', nombre: 'Músico de fin de semana', texto: 'Elegiste la música como parte de tu vida, no como tu sustento. No es una derrota.', cuando: { publicadasMin: 1, sano: true } },
-  { id: 'cajon', nombre: 'Lo que quedó en el cajón', texto: 'Aprendiste, tocaste, grabaste. Nada salió al mundo. Lo que hiciste sigue en tu computador, esperando.', cuando: { publicadasMax: 0, sano: true } },
-  { id: 'a_tiempo', nombre: 'Te bajaste a tiempo', texto: 'Te bajaste antes de que el costo fuera mayor.', cuando: {} },
+  { id: 'vivir', nombre: 'Vivir de la música', texto: 'Cerraste la partida después de vivir de la música. Sigues despertando a las siete, por costumbre, y te demoras un momento en recordar que ya no hay campana que te espere.', cuando: { meta: true } },
+  { id: 'medio_camino', nombre: 'A medio camino', texto: 'Reduciste tu jornada y la música ya paga una parte de tu vida: el arriendo unos meses, el pan otros. No llegaste a vivir de ella. Estás más cerca de lo que estabas, y eso se mide en mañanas.', cuando: { etapaMin: 3 } },
+  { id: 'disco', nombre: 'Un disco en la mano', texto: 'No vives de la música, pero existe un disco tuyo, con su peso exacto en la mano. Lo hiciste con sueño atrasado y el cuerpo que tenías. Eso ya no te lo quita nadie.', cuando: { publicadasMin: 5, sano: true } },
+  { id: 'fin_de_semana', nombre: 'Músico de fin de semana', texto: 'Elegiste la música como parte de tu vida, no como tu sustento. El lunes vuelves a clases con las manos todavía tibias del fin de semana. No es una derrota, aunque algunas noches se le parezca.', cuando: { publicadasMin: 1, sano: true } },
+  { id: 'cajon', nombre: 'Lo que quedó en el cajón', texto: 'Aprendiste, tocaste, grabaste. Nada salió al mundo. Lo que hiciste sigue en tu computador, esperando, igual que esperan las cartas que uno escribe y no manda.', cuando: { publicadasMax: 0, sano: true } },
+  { id: 'a_tiempo', nombre: 'Te bajaste a tiempo', texto: 'Te bajaste antes de que el costo fuera mayor. El cuerpo lo supo primero; tú te demoraste un poco más en darle la razón.', cuando: {} },
 ];
 
 const defHitos: Hito[] = [
