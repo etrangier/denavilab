@@ -1,0 +1,88 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { ajustarEscena, cambiarEscena, cambiarPersona, cambiarTexto, deshacer, JUEGO, renombrar, reparto, textos } from '../twine/editor.ts';
+import { esPropio } from '../twine/servir.ts';
+import { marcas, textosDeCodigo } from '../twine/textos.ts';
+
+// Una copia de las fuentes (sin motor/cargar.ts ni reparto.py, para no tocar las del repo).
+let raiz = '';
+const leer = (r: string) => readFileSync(join(raiz, r), 'utf8');
+beforeAll(() => {
+  raiz = mkdtempSync(join(tmpdir(), 'editor-'));
+  for (const r of ['datos', 'config', 'motor', 'consola', 'twine/motor-web', 'twine/denavi-prototipo/src/juego.twee', 'arte/retratos.json', 'arte/reparto.json', 'arte/escenas.json', 'arte/figuras.json']) {
+    cpSync(join(JUEGO, r), join(raiz, r), { recursive: true, filter: (o) => !o.endsWith('.local.json') && !o.endsWith('cargar.ts') });
+  }
+});
+afterAll(() => rmSync(raiz, { recursive: true, force: true }));
+
+describe('el editor local (npm run editor)', () => {
+  it('encuentra los textos del menú, las instrucciones, los mensajes y las situaciones', () => {
+    const t = textos(raiz);
+    const hay = (x: string) => t.some((y) => y.texto.includes(x));
+    expect(hay('Cómo se juega')).toBe(true);
+    expect(hay('Palabras del oficio')).toBe(true);
+    expect(hay('Esta semana nada pide decidir: sigue tu plan.')).toBe(true);
+    expect(hay('Un cartel del aniversario recién pegado en el pasillo.')).toBe(true);
+    expect(new Set(t.map((x) => x.grupo)).size).toBeGreaterThanOrEqual(6);
+  });
+
+  it('no ofrece claves, clases ni comparaciones del código', () => {
+    const t = textosDeCodigo("const x = el('div', 'ronda bajo', 'Tu semana'); if (a === 'Modo raro') o['Clave rara'] = 'Se guardó.';", 'a.js').map((y) => y.texto);
+    expect(t).toEqual(['Tu semana', 'Se guardó.']);
+  });
+
+  it('cambia un texto en su archivo fuente, en todos sus lugares, y se puede deshacer', () => {
+    const antes = leer('datos/situaciones/provisional.json');
+    const t = textos(raiz).find((x) => x.texto.startsWith('Un cartel del aniversario'))!;
+    expect(cambiarTexto(raiz, t.texto, 'Hay un cartel en el pasillo. «Comillas» y "otras".')).toBe(t.veces);
+    expect(JSON.parse(leer('datos/situaciones/provisional.json')).situaciones.some((s: { texto: string }) => s.texto === 'Hay un cartel en el pasillo. «Comillas» y "otras".')).toBe(true);
+    deshacer(raiz);
+    expect(leer('datos/situaciones/provisional.json')).toBe(antes);
+  });
+
+  it('no deja perder los huecos ni las macros de un texto', () => {
+    expect(marcas('Cuesta ${n} y {samplear} <<run 1>>')).toEqual(['${n}', '<<run 1>>', '{samplear}'].sort());
+    const t = textos(raiz).find((x) => /\$\{/.test(x.texto))!;
+    expect(() => cambiarTexto(raiz, t.texto, 'sin huecos')).toThrow(/conservar/);
+  });
+
+  it('renombra a una persona por palabra entera en todo el juego', () => {
+    const elige = () => textos(raiz).filter((x) => /(^|\W)Elige/.test(x.texto)).length;
+    const n = elige();
+    expect(renombrar(raiz, 'Eli', 'Elisa')).toBeGreaterThan(0);
+    const r = reparto(raiz);
+    expect(r.personas.find((p) => p.nombre === 'Elisa')?.cara).toBe('rizada');
+    expect(r.personas.some((p) => p.nombre === 'Eli')).toBe(false);
+    expect(elige()).toBe(n);
+    deshacer(raiz);
+    expect(reparto(raiz).personas.some((p) => p.nombre === 'Eli')).toBe(true);
+  });
+
+  it('cambia el rostro, el sprite, el dibujo de una situación y la figura de una escena', () => {
+    cambiarPersona(raiz, 'Eli', 'morena', 'rubia');
+    expect(reparto(raiz).personas.find((p) => p.nombre === 'Eli')).toMatchObject({ cara: 'morena', sprite: 'rubia', spriteEfectivo: 'rubia' });
+    cambiarEscena(raiz, 'aniversario_instituto', 'escena_55');
+    expect(reparto(raiz).situaciones.find((s) => s.id === 'aniversario_instituto')?.escena).toBe('escena_55');
+    ajustarEscena(raiz, 'escena_55', { x: 40.4, y: 100 });
+    expect(reparto(raiz).escenas.find((e) => e.id === 'escena_55')?.ajuste).toEqual({ x: 40, y: 100 });
+    expect(() => cambiarEscena(raiz, 'aniversario_instituto', 'escena_999')).toThrow();
+    for (let i = 0; i < 3; i++) deshacer(raiz);
+    expect(reparto(raiz).personas.find((p) => p.nombre === 'Eli')).toMatchObject({ cara: 'rizada', sprite: '' });
+  });
+
+  it('el juego pide la escena con el nombre del sprite, no con el del archivo del rostro', () => {
+    const codigo = readFileSync(join(JUEGO, 'twine/denavi-prototipo/src/juego.twee'), 'utf8');
+    const literal = /var m = \/(.+?)\/i\.exec\(l\.ruta\)/.exec(codigo)![1]!;
+    const { retratos } = JSON.parse(readFileSync(join(JUEGO, 'arte/retratos.json'), 'utf8')) as { retratos: { id: string; imagen: string }[] };
+    for (const r of retratos) expect(new RegExp(literal, 'i').exec(r.imagen)?.[1], r.imagen).toBe(r.id);
+  });
+
+  it('solo atiende pedidos de su propia página, en este computador', () => {
+    expect(esPropio('localhost:8765', 'http://localhost:8765', 8765)).toBe(true);
+    expect(esPropio('localhost:8765', undefined, 8765)).toBe(true);
+    expect(esPropio('localhost:8765', 'https://otro.sitio', 8765)).toBe(false);
+    expect(esPropio('192.168.1.5:8765', undefined, 8765)).toBe(false);
+  });
+});

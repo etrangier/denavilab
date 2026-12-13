@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor · Denavi: Life</title>
+<style>
+:root { color-scheme: light dark; --fondo: #f6f3ee; --caja: #fff; --tinta: #221f2b; --suave: #6b6676; --borde: #d9d3c9; --acento: #2e6f63; --mal: #b3372f; }
+@media (prefers-color-scheme: dark) { :root { --fondo: #17151e; --caja: #201e29; --tinta: #ece8f0; --suave: #a09aae; --borde: #37333f; --acento: #63c1ad; --mal: #ef7d74; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--fondo); color: var(--tinta); }
+header { position: sticky; top: 0; z-index: 2; background: var(--caja); border-bottom: 1px solid var(--borde); padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+h1 { font-size: 1rem; margin: 0 .6rem 0 0; }
+button, select, input, textarea { font: inherit; color: inherit; background: var(--caja); border: 1px solid var(--borde); border-radius: 4px; padding: .3rem .6rem; }
+button { cursor: pointer; } button.principal { background: var(--acento); border-color: var(--acento); color: var(--fondo); font-weight: 600; }
+button[aria-selected="true"] { border-color: var(--acento); box-shadow: inset 0 -3px 0 var(--acento); }
+button:disabled { opacity: .45; cursor: default; }
+#aviso { flex-basis: 100%; margin: 0; color: var(--suave); white-space: pre-line; } #aviso.mal { color: var(--mal); }
+main { padding: 1rem; max-width: 1200px; margin: 0 auto; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; align-items: center; }
+.filtros input[type="search"] { flex: 1 1 260px; }
+.caja { background: var(--caja); border: 1px solid var(--borde); border-radius: 6px; padding: .7rem; margin-bottom: .6rem; }
+textarea { width: 100%; resize: vertical; }
+.meta { color: var(--suave); font-size: .8rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .3rem; }
+.fila { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .4rem 0; }
+.fila > b { min-width: 4.5rem; font-weight: 600; }
+.elegir { padding: 2px; line-height: 0; min-width: 40px; min-height: 40px; } .elegir img { image-rendering: pixelated; height: 56px; }
+.elegir[aria-selected="true"] { box-shadow: 0 0 0 3px var(--acento); }
+.dos .lista { min-width: 0; }
+.dos { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 800px) { .dos { grid-template-columns: 1fr; } .dos .lista { max-height: 30vh; } }
+.lista { max-height: 75vh; overflow: auto; } .lista button { display: block; width: 100%; text-align: left; margin-bottom: 3px; }
+.escena { position: relative; max-width: 480px; } .escena img { width: 100%; image-rendering: pixelated; display: block; border-radius: 6px; }
+.escena.apuntar img { cursor: crosshair; outline: 3px dashed var(--acento); }
+.dialogo { display: flex; gap: .7rem; align-items: flex-start; } .dialogo img { width: 96px; height: 96px; image-rendering: pixelated; }
+.catalogo { display: flex; flex-wrap: wrap; gap: .8rem; }
+.catalogo figure { margin: 0; text-align: center; font-size: .8rem; max-width: 130px; } .catalogo img { image-rendering: pixelated; height: 96px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Editor del juego</h1>
+  <span role="tablist" id="pestanas"></span>
+  <span style="flex:1"></span>
+  <button id="deshacer">Deshacer</button>
+  <button id="aplicar" class="principal">Aplicar al juego</button>
+  <a href="/" target="denavi-juego">Abrir el juego</a>
+  <p id="aviso">Todo queda en este computador. «Aplicar al juego» lo compila para probarlo; para publicarlo, avisa en la sesión.</p>
+</header>
+<main id="vista"></main>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...hijos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v === true ? '' : v); }
+  n.append(...hijos.flat().filter((h) => h !== null && h !== undefined));
+  return n;
+}
+const aviso = (t, mal) => { $('aviso').textContent = t; $('aviso').className = mal ? 'mal' : ''; };
+async function api(ruta, cuerpo) {
+  const r = await fetch('/api/' + ruta, cuerpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) } : undefined);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+/** Manda un cambio, avisa cómo salió y vuelve a leer. */
+async function hacer(ruta, cuerpo, listo, espera) {
+  aviso(espera || 'Guardando…');
+  document.body.style.cursor = 'progress';
+  try { const j = await api(ruta, cuerpo); aviso(typeof listo === 'function' ? listo(j) : listo); await cargar(); }
+  catch (e) { aviso(e.message, true); }
+  document.body.style.cursor = '';
+}
+
+const E = { pestana: 'Textos', textos: [], reparto: null, buscar: '', grupo: '', limite: 60, persona: '', escena: '', situacion: '', apuntar: false, sello: Date.now() };
+const img = (ruta, alt) => el('img', { src: '/' + ruta + '?v=' + E.sello, alt: alt || '' });
+const sin = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+async function cargar() {
+  [E.textos, E.reparto] = await Promise.all([api('textos'), api('reparto')]);
+  E.sello = Date.now();
+  pintar();
+}
+
+function pintar() {
+  $('pestanas').replaceChildren(...['Textos', 'Personajes', 'Escenas', 'Catálogo'].map((p) => el('button', { role: 'tab', 'aria-selected': String(E.pestana === p), onclick: () => { E.pestana = p; pintar(); } }, p)));
+  $('vista').replaceChildren(...{ Textos: vistaTextos, Personajes: vistaPersonajes, Escenas: vistaEscenas, 'Catálogo': vistaCatalogo }[E.pestana]());
+}
+
+function vistaTextos() {
+  const grupos = [...new Set(E.textos.map((t) => t.grupo))];
+  const lista = el('div');
+  const cuenta = el('span', { class: 'meta' });
+  function filtrar() {
+    const q = sin(E.buscar);
+    const hay = E.textos.filter((t) => (!E.grupo || t.grupo === E.grupo) && (!q || sin(t.texto).includes(q)));
+    cuenta.textContent = hay.length + ' textos';
+    lista.replaceChildren(...hay.slice(0, E.limite).map(tarjetaTexto));
+    if (hay.length > E.limite) lista.append(el('button', { onclick: () => { E.limite += 100; filtrar(); } }, 'Ver más'));
+  }
+  const buscar = el('input', { type: 'search', placeholder: 'Buscar cualquier texto: menú, instrucciones, situaciones…', value: E.buscar, oninput: (e) => { E.buscar = e.target.value; E.limite = 60; filtrar(); } });
+  const grupo = el('select', { onchange: (e) => { E.grupo = e.target.value; E.limite = 60; filtrar(); } }, el('option', { value: '' }, 'Todo'), grupos.map((g) => el('option', { value: g, selected: g === E.grupo }, g)));
+  filtrar();
+  return [el('div', { class: 'filtros' }, buscar, grupo, cuenta), lista];
+}
+
+function tarjetaTexto(t) {
+  const area = el('textarea', { rows: Math.min(8, Math.max(1, Math.ceil(t.texto.length / 90))) });
+  area.value = t.texto;
+  const guardar = el('button', { disabled: true, onclick: () => hacer('texto', { antes: t.texto, despues: area.value }, (j) => 'Guardado' + (j.veces > 1 ? ' en ' + j.veces + ' lugares.' : '.')) }, 'Guardar');
+  area.addEventListener('input', () => { guardar.disabled = area.value === t.texto; });
+  return el('div', { class: 'caja' }, area, el('div', { class: 'meta' }, guardar, el('span', {}, t.grupo), el('span', {}, t.veces > 1 ? 'aparece ' + t.veces + ' veces: cambian todas' : ''), el('span', {}, t.archivos.join(', '))));
+}
+
+function galeria(items, elegido, alElegir, vacio) {
+  return [el('button', { class: 'elegir', 'aria-selected': String(!elegido), title: vacio, onclick: () => alElegir('') }, '—'),
+    ...items.map((x) => el('button', { class: 'elegir', title: x.id, 'aria-selected': String(x.id === elegido), onclick: () => alElegir(x.id) }, img(x.imagen, x.id)))];
+}
+
+function vistaPersonajes() {
+  const R = E.reparto, lista = el('div');
+  function filtrar() {
+    const q = sin(E.persona);
+    lista.replaceChildren(...R.personas.filter((p) => !q || sin(p.nombre).includes(q)).sort((a, b) => Number(!b.cara) - Number(!a.cara) ? (a.cara ? -1 : 1) : a.nombre.localeCompare(b.nombre, 'es')).map(tarjetaPersona));
+  }
+  function tarjetaPersona(p) {
+    const nombre = el('input', { value: p.nombre, size: 24, 'aria-label': 'Nombre' });
+    return el('div', { class: 'caja' },
+      el('div', { class: 'fila' }, el('b', {}, 'Nombre'), nombre,
+        el('button', { onclick: () => hacer('renombrar', { antes: p.nombre, despues: nombre.value }, (j) => 'Ahora se llama ' + nombre.value + ' (' + j.veces + ' textos cambiados).') }, 'Cambiar en todo el juego'),
+        p.situaciones ? el('button', { onclick: () => { E.pestana = 'Escenas'; E.situacion = ''; E.escena = p.nombre; pintar(); } }, 'Ver sus ' + p.situaciones + ' situaciones') : null),
+      el('div', { class: 'fila' }, el('b', {}, 'Rostro'), galeria(R.caras, p.cara, (cara) => hacer('persona', { nombre: p.nombre, cara }, 'Rostro cambiado.'), 'Sin rostro')),
+      el('div', { class: 'fila' }, el('b', {}, 'Sprite'), galeria(R.sprites, p.sprite, (sprite) => hacer('persona', { nombre: p.nombre, sprite }, 'Sprite cambiado y escenas redibujadas.', 'Redibujando las escenas…'), 'El mismo del rostro'),
+        el('span', { class: 'meta' }, p.sprite ? '' : p.spriteEfectivo ? 'usa el de su rostro' : 'sin figura en las escenas')));
+  }
+  filtrar();
+  return [el('div', { class: 'filtros' }, el('input', { type: 'search', placeholder: 'Buscar persona', value: E.persona, oninput: (e) => { E.persona = e.target.value; filtrar(); } })), lista];
+}
+
+function vistaEscenas() {
+  const R = E.reparto;
+  const q = sin(E.escena);
+  const hay = R.situaciones.filter((s) => !q || sin(s.nombre + ' ' + s.id + ' ' + s.texto).includes(q));
+  const actual = hay.find((s) => s.id === E.situacion) || hay[0];
+  const buscar = el('input', { type: 'search', placeholder: 'Buscar por persona o por texto', value: E.escena, onchange: (e) => { E.escena = e.target.value; pintar(); } });
+  const lista = el('div', { class: 'lista' }, hay.map((s) => el('button', { 'aria-selected': String(actual && s.id === actual.id), onclick: () => { E.situacion = s.id; E.apuntar = false; pintar(); } }, el('b', {}, s.nombre), ' · ' + s.texto.slice(0, 60) + '…')));
+  return [el('div', { class: 'filtros' }, buscar), el('div', { class: 'dos' }, lista, actual ? detalle(actual) : el('p', {}, 'Ninguna situación calza.'))];
+}
+
+function detalle(s) {
+  const R = E.reparto;
+  const p = R.personas.find((x) => x.nombre === s.nombre);
+  const esc = R.escenas.find((e) => e.id === s.escena);
+  const cara = R.caras.find((c) => c.id === p.cara);
+  const sprite = p.spriteEfectivo;
+  const dibujo = esc && el('div', { class: 'escena' + (E.apuntar ? ' apuntar' : '') }, img(esc.variantes[sprite] || esc.imagen, esc.titulo));
+  if (dibujo && E.apuntar) dibujo.addEventListener('click', (ev) => {
+    const r = dibujo.firstChild.getBoundingClientRect();
+    E.apuntar = false;
+    hacer('escena', { id: esc.id, ajuste: { x: (ev.clientX - r.left) / r.width * 160, y: (ev.clientY - r.top) / r.height * 160 } }, 'Puesto ahí.', 'Redibujando la escena…');
+  });
+  const ajuste = (a, listo) => hacer('escena', { id: esc.id, ajuste: a }, listo, 'Redibujando la escena…');
+  let figura = null;
+  if (esc && esc.dibujable) {
+    figura = el('div', { class: 'fila' }, el('b', {}, 'Figura'),
+      !sprite ? el('span', { class: 'meta' }, s.nombre + ' no tiene sprite: elígelo en Personajes.') : [
+        el('button', { 'aria-selected': String(!esc.ajuste), onclick: () => ajuste(null, 'Queda como lo decide el juego.') }, 'Automática'),
+        esc.figuras.map((f) => {
+          const g = R.sprites.find((x) => x.id === f);
+          return el('button', { class: 'elegir', title: 'Que ' + s.nombre + ' tome el lugar de ' + f, 'aria-selected': String(esc.ajuste && esc.ajuste.reemplaza === f), onclick: () => ajuste({ reemplaza: f }, s.nombre + ' toma el lugar de ' + f + '.') }, g ? img(g.imagen, f) : f);
+        }),
+        el('button', { 'aria-selected': String(E.apuntar || !!(esc.ajuste && 'x' in esc.ajuste)), onclick: () => { E.apuntar = !E.apuntar; aviso(E.apuntar ? 'Haz clic en el dibujo, donde van sus pies.' : ''); pintar(); } }, 'Ponerlo con un clic'),
+        el('span', { class: 'meta' }, esc.figuras.length ? 'elige a quién reemplaza' : 'aquí no hay nadie más: ponlo con un clic o cambia de dibujo'),
+      ]);
+  }
+  return el('div', {},
+    el('div', { class: 'caja' }, dibujo || el('p', {}, 'Sin dibujo.'),
+      el('div', { class: 'fila' }, el('b', {}, 'Dibujo'), el('select', { onchange: (e) => hacer('situacion', { id: s.id, escena: e.target.value }, 'Dibujo cambiado.', 'Redibujando las escenas…') }, R.escenas.filter((e) => e.id !== 'pieza').map((e) => el('option', { value: e.id, selected: e.id === s.escena }, e.id.replace('escena_', '') + ' · ' + e.titulo)))),
+      figura),
+    el('div', { class: 'caja dialogo' }, cara ? img(cara.imagen, cara.id) : null, el('div', {}, el('b', {}, s.nombre + ', ' + s.rol), el('p', {}, s.texto),
+      el('div', { class: 'fila' },
+        el('button', { onclick: () => { E.pestana = 'Textos'; E.grupo = ''; E.buscar = s.texto; pintar(); } }, 'Editar este texto'),
+        el('button', { onclick: () => { E.pestana = 'Personajes'; E.persona = s.nombre; pintar(); } }, 'Rostro y sprite de ' + s.nombre)))));
+}
+
+function vistaCatalogo() {
+  const R = E.reparto;
+  const usa = (campo, id) => R.personas.filter((p) => p[campo] === id).map((p) => p.nombre).join(', ');
+  const figuras = (lista, campo) => el('div', { class: 'catalogo' }, lista.map((x) => el('figure', {}, img(x.imagen, x.id), el('figcaption', {}, x.id, el('br'), el('span', { class: 'meta' }, usa(campo, x.id) || 'sin persona')))));
+  return [el('h2', {}, 'Rostros'), figuras(R.caras, 'cara'),
+    el('p', { class: 'meta' }, 'Para agregar uno: un PNG de 48×48 en juego/arte/retratos y una entrada en arte/retratos.json.'),
+    el('h2', {}, 'Sprites'), figuras(R.sprites, 'spriteEfectivo'),
+    el('p', { class: 'meta' }, 'Para agregar uno: dos PNG de 32×32 en juego/arte/bocetos/sprite (nombre-001.png con ojos abiertos y nombre-002.png cerrados).')];
+}
+
+$('deshacer').addEventListener('click', () => hacer('deshacer', {}, (j) => 'Deshecho: ' + j.deshecho + '.'));
+$('aplicar').addEventListener('click', () => hacer('aplicar', {}, (j) => 'Aplicado. Recarga el juego para verlo.\n' + j.registro, 'Aplicando: rostros, escenas, textos y compilado…'));
+window.addEventListener('beforeunload', (e) => { if (document.querySelector('.caja button:not([disabled])') && [...document.querySelectorAll('textarea')].some((a) => a.value !== a.defaultValue && a.defaultValue)) e.preventDefault(); });
+cargar().catch((e) => aviso(e.message, true));
+</script>
+</body>
+</html>

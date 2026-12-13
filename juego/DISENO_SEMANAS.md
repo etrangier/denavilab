@@ -147,3 +147,20 @@ Aprobada con las recomendaciones de §8 («apruebo»). Lo que cambió al impleme
 - **Circuito o más: fuera del criterio de ±5.** Hay seis veces más situaciones que antes y la carrera avanza mucho más rápido. Queda para decidir: subir el oficio o los hitos que pide Circuito, o dejarlo así.
 - **`ambiciosa` y `azar`** pierden mucho más: quien elige siempre lo más caro o al azar, sin pausa, se quema.
 - **Meta:** nadie la alcanza, igual que antes.
+
+### Freno a Circuito (2026-12-13, el dueño: «Sí, frénalo»)
+
+Escena local pide ahora sus **cinco** pasos (eran cuatro). Subir el oficio a 6 o 7 no frenaba nada (90 % o más).
+
+| Política | Game Over antes (trimestres) | ahora | Circuito o más antes | semanal sin freno | ahora |
+|---|---|---|---|---|---|
+| `cuidadosa` | 12,5 % | 11 % | 49,5 % | 87 % | 41 % |
+| `diez_horas` | 13 % | 12 % | 56 % | 92 % | 53 % |
+| `todo_sonido` | 10,5 % | 9 % | 53 % | 96 % | 53 % |
+| `todo_escena` | 10 % | 4 % | 18 % | 86 % | 51 % |
+| `valor_esperado` | 18,5 % | 23 % | 51,5 % | 86 % | 50 % |
+| `ambiciosa` | 64,5 % | 99 % | 66,5 % | 69 % | 48 % |
+| `azar` | 46,5 % | 65 % | 21 % | 59 % | 18 % |
+
+Siguen fuera del criterio `cuidadosa` (−8,5 en Circuito) y `todo_escena` (+33). Una partida importada con cuatro de los
+cinco pasos de Escena local queda ahora en esa etapa.
