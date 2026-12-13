@@ -2,12 +2,21 @@
 
 Pedido del dueño (2026-12-06): poder mejorar a mano todos los dibujos y animaciones del juego y devolverlos al proyecto.
 
+## Desde el editor local (2026-12-13)
+
+Con `npm run editor`, cada dibujo tiene **Abrir en Aseprite**: las escenas en la pestaña Escenas; rostros, sprites,
+protagonista, portada y emotes en Catálogo. El botón deja el archivo en `arte/mejorados/<tipo>/` y lo abre. Al guardar
+en Aseprite (⌘S) el editor lo trae solo en unos segundos; si cambió un sprite, redibuja todas las escenas (medio
+minuto). **Volver al original** quita la mejora. «Aplicar al juego» lo lleva al juego local.
+
+Lo de abajo es lo mismo a mano.
+
 ## Qué hay
 
 | Carpeta | Qué es | Quién la escribe |
 |---|---|---|
 | `arte/aseprite/` | Copia `.aseprite` de todo lo que el juego usa (escenas y variantes, portada, sprites, retratos, emotes), a tamaño real, con cuadros, duraciones, la paleta del juego y una etiqueta «ciclo». | `python3 arte/bocetos/aseprite.py --exportar`. Se regenera entera; no editar aquí. |
-| `arte/mejorados/` | Tus versiones mejoradas, con el mismo nombre de archivo. `.aseprite`, `.gif` o `.png`. | Tú. |
+| `arte/mejorados/` | Tus versiones mejoradas, con el mismo nombre de archivo (sueltas o en una carpeta por tipo: `sprites/`, `retratos/`, `escenas/`, `emotes/`, `portada/`; un sprite y un rostro pueden llamarse igual). `.aseprite`, `.gif` o `.png`. | Tú. |
 | El resto (`vinetas/`, `sprite/`, `retratos/`, `emotes/`) | Lo que el juego carga. | `--importar` y las tandas. |
 
 ## El ciclo

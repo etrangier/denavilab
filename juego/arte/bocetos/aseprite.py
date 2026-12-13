@@ -230,26 +230,30 @@ def exportar():
             f, d = cuadros_de(r); frames += f; dur += d
         if not frames: continue
         if tipo == 'sprites': dur = [400, 250]
+        # Lo que el dueño ya mejoró no se vuelve a copiar: esa copia es el original, para poder volver a él.
+        if _buscar_mejorado(nombre, tipo) and (ASEPRITE / tipo / f'{nombre}.aseprite').exists(): continue
         escribir(ASEPRITE / tipo / f'{nombre}.aseprite', frames, dur, pal); n += 1
     print(f'{n} archivos .aseprite en {ASEPRITE.relative_to(RAIZ)}')
 
 
 # ---------- las mejoras del dueño ----------
 
-def _buscar_mejorado(nombre):
-    """El archivo del dueño para ese nombre: .aseprite, .gif o .png (los sprites como nombre-001.png y nombre-002.png)."""
+def _buscar_mejorado(nombre, tipo=None):
+    """El archivo del dueño para ese nombre: .aseprite, .gif o .png (los sprites como nombre-001.png y nombre-002.png).
+    Se busca en arte/mejorados/<tipo>/ (donde los deja el editor local) y suelto en arte/mejorados/. Un sprite y un
+    rostro pueden llamarse igual («rubia»): por eso cada generador dice su tipo."""
     if not MEJORADOS.exists(): return None
-    for ext in ('.aseprite', '.ase', '.gif', '.png'):
-        for p in MEJORADOS.rglob(f'{nombre}{ext}'):
-            return p
-    for p in MEJORADOS.rglob(f'{nombre}-001.png'):
-        return p
+    carpetas = [MEJORADOS / t for t in ((tipo,) if tipo else ('escenas', 'portada'))] + [MEJORADOS]
+    for carpeta in carpetas:
+        for patron in (f'{nombre}.aseprite', f'{nombre}.ase', f'{nombre}.gif', f'{nombre}.png', f'{nombre}-001.png'):
+            p = carpeta / patron
+            if p.exists(): return p
     return None
 
 
-def mejorado(nombre):
+def mejorado(nombre, tipo=None):
     """(cuadros RGBA a tamaño real, duraciones) de la versión mejorada por el dueño, o None si no hay."""
-    p = _buscar_mejorado(nombre)
+    p = _buscar_mejorado(nombre, tipo)
     if p is None: return None
     if p.suffix in ('.aseprite', '.ase'):
         return leer(p)
@@ -284,7 +288,7 @@ def importar():
     """Escribe en el proyecto los archivos que usa el juego a partir de arte/mejorados/."""
     hechos, errores = [], []
     for (tipo, nombre, rutas, lado, ncuadros) in inventario():
-        m = mejorado(nombre)
+        m = mejorado(nombre, tipo)
         if m is None: continue
         try:
             frames = _ajustar(m[0], lado, ncuadros, nombre)
@@ -312,6 +316,46 @@ def escribir_en_proyecto(tipo, nombre, frames, rutas):
         f = frames[0]; f.resize((f.width * ESCALA, f.height * ESCALA), Image.NEAREST).save(rutas[0])
 
 
+# ---------- el editor local (twine/editor.ts): abrir un dibujo en Aseprite y volver al original ----------
+
+def _item(tipo, nombre):
+    for it in inventario():
+        if it[0] == tipo and it[1] == nombre: return it
+    raise SystemExit(f'No hay un dibujo «{nombre}» en {tipo}')
+
+
+def abrir(tipo, nombre):
+    """Deja en arte/mejorados/<tipo>/ el archivo que el dueño va a editar y devuelve su ruta. La primera vez guarda
+    en arte/aseprite/ la copia del dibujo tal como estaba: es a lo que vuelve `restaurar`."""
+    ya = _buscar_mejorado(nombre, tipo)
+    if ya is not None and ya.suffix in ('.aseprite', '.ase'): return ya
+    _, _, rutas, lado, ncuadros = _item(tipo, nombre)
+    frames, dur = [], []
+    for r in rutas:
+        f, d = cuadros_de(r); frames += f; dur += d
+    if tipo == 'sprites': dur = [400, 250]
+    escribir(ASEPRITE / tipo / f'{nombre}.aseprite', frames, dur, paleta_del_juego())
+    return escribir(MEJORADOS / tipo / f'{nombre}.aseprite', frames, dur, paleta_del_juego())
+
+
+def restaurar(tipo, nombre):
+    """Quita la mejora del dueño y devuelve al juego el dibujo que había antes de abrirlo."""
+    _, _, rutas, lado, ncuadros = _item(tipo, nombre)
+    while True:
+        p = _buscar_mejorado(nombre, tipo)
+        if p is None: break
+        if p.name.endswith('-001.png'): p.with_name(p.name.replace('-001', '-002')).unlink(missing_ok=True)
+        p.unlink()
+    original = ASEPRITE / tipo / f'{nombre}.aseprite'
+    if not original.exists(): raise SystemExit(f'No quedó copia del original de «{nombre}»')
+    escribir_en_proyecto(tipo, nombre, _ajustar(leer(original)[0], lado, ncuadros, nombre), rutas)
+
+
+def estado():
+    """Lo que hay mejorado a mano: [{tipo, nombre}], solo de dibujos que el juego usa."""
+    return [{'tipo': tipo, 'nombre': nombre} for (tipo, nombre, _, _, _) in inventario() if _buscar_mejorado(nombre, tipo) is not None]
+
+
 def probar():
     """Ida y vuelta en memoria: lo escrito se lee igual."""
     import tempfile
@@ -330,4 +374,7 @@ if __name__ == '__main__':
     if '--probar' in args: probar()
     if '--exportar' in args: exportar()
     if '--importar' in args: ok = importar(); sys.exit(0 if ok else 1)
+    if '--abrir' in args: print(abrir(*args[args.index('--abrir') + 1:][:2]))
+    if '--restaurar' in args: restaurar(*args[args.index('--restaurar') + 1:][:2])
+    if '--estado' in args: print(json.dumps({'mejorados': estado(), 'dibujos': [{'tipo': t, 'nombre': n} for (t, n, _, _, _) in inventario()]}))
     if not args: print(__doc__)

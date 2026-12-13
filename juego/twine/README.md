@@ -69,6 +69,7 @@ Compila el juego y abre el servidor: el editor queda en <http://localhost:8765/e
 - **Escenas:** por situación, el dibujo, quién habla y qué figura de la escena es. Se puede reemplazar a una figura o
   poner a la persona con un clic (`arte/reparto.json`, `arte/bocetos/reparto.py`).
 - **Catálogo:** los rostros y sprites disponibles y quién usa cada uno.
+- **Aseprite:** cada dibujo tiene «Abrir en Aseprite»; lo que guardas ahí llega solo al editor (`arte/ASEPRITE.md`).
 
 Cada cambio se comprueba (el juego tiene que seguir cargando) y «Deshacer» revierte el último de la sesión. «Aplicar al
 juego» redibuja y compila. Publicar sigue siendo aparte: se avisa en la sesión y pasa por commit, PR y `twine:sitio`.
