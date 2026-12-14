@@ -18,6 +18,18 @@ describe('momentos: escuchar, crear y descansar', () => {
     for (const s of m.catalogo.situaciones) for (const o of s.opciones) expect((o.consecuencia ?? '').trim().length, `${s.id}.${o.id}`).toBeGreaterThan(5);
   });
 
+  it('toda decisión tiene su desenlace escrito: qué pasa si sale bien y si no sale, y llega a la pantalla «Qué pasó»', () => {
+    for (const s of m.catalogo.situaciones) for (const o of s.opciones) {
+      expect((o.siSale ?? '').trim().length, `${s.id}.${o.id} siSale`).toBeGreaterThan(40);
+      expect((o.siNoSale ?? '').trim().length, `${s.id}.${o.id} siNoSale`).toBeGreaterThan(40);
+      expect(o.siSale, `${s.id}.${o.id}`).not.toBe(o.siNoSale);
+    }
+    const twee = readFileSync(`${RAIZ}twine/denavi-prototipo/src/juego.twee`, 'utf8');
+    expect(twee).toContain('relatoJugado');
+    expect(twee).not.toContain('Nada se rompió');
+    expect(readFileSync(`${RAIZ}twine/motor-web/entrada.ts`, 'utf8')).toContain('siNoSale');
+  });
+
   it('entran al catálogo del motor y al del juego en Twine', () => {
     expect(momentos.length).toBeGreaterThanOrEqual(20);
     expect(m.catalogo.situaciones.filter((s) => momentos.some((x) => x.id === s.id))).toHaveLength(momentos.length);

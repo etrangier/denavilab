@@ -24,7 +24,9 @@
           "exito": {
             "contactos": 1
           },
-          "consecuencia": "Veinte discos, la mitad rayados. Los limpias uno por uno con las manos heladas. En dos hay algo que vas a recortar y usar por años.",
+          "consecuencia": "Veinte discos, la mitad rayados. Los limpias uno por uno con las manos heladas. Todavía no sabes si en alguno hay algo que vayas a recortar y usar por años.",
+          "siSale": "Al fondo aparece un disco de boleros con una cuerda sola en el tercer corte, limpia. Cuando se lo cuentas, Julio te anota el teléfono de un tipo que vende discos por kilo.",
+          "siNoSale": "Los escuchas todos hasta la noche. Valses rayados, un coro de iglesia, nada que dé ganas de recortar. La caja queda bajo la cama y las quince lucas no vuelven.",
           "fracaso": {}
         },
         {
@@ -38,6 +40,8 @@
             "vinculos": 1
           },
           "consecuencia": "Te quedas hasta que cierra, escuchando con él, de pie y con la parka puesta. Te llevas cinco discos y una conversación larga.",
+          "siSale": "Antes de bajar la cortina Julio te habla de un cliente que graba cintas en su casa y te apunta el teléfono en una boleta. Te despide por tu nombre, por primera vez.",
+          "siNoSale": "Los cinco discos, ya en la pieza, suenan menos que en la tienda. Tienes los pies helados y la tarde se fue; de lo conversado te acuerdas de la mitad.",
           "fracaso": {}
         },
         {
@@ -50,6 +54,8 @@
             "vinculos": -1
           },
           "consecuencia": "Si acepta, te la llevas por ocho. Si no, te la llevas igual: la diferencia se la quedas debiendo, y Julio es de los que anotan esas cosas sin lápiz.",
+          "siSale": "Julio mira la caja, te mira a ti y dice «ya, llévatela». Guarda los ocho mil sin contarlos y te ayuda a amarrarla con una pita.",
+          "siNoSale": "«Ocho ahora y me debes siete», dice Julio, sin sonreír. Sales con la caja en los brazos y la cara caliente, sabiendo que la próxima vez te va a atender más lento.",
           "exito": {}
         },
         {
@@ -61,7 +67,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Julio encoge los hombros y devuelve la caja bajo el mesón con el mismo pie. Sales con las quince lucas intactas en el bolsillo y, hasta la esquina, con la duda de qué había adentro."
+          "consecuencia": "Julio encoge los hombros y devuelve la caja bajo el mesón con el mismo pie. Sales con las quince lucas intactas en el bolsillo y, hasta la esquina, con la duda de qué había adentro.",
+          "siSale": "En la esquina la duda ya se fue. Quince lucas son la luz del mes y la caja era de otro; llegas a la casa liviano y pones un disco que ya tenías.",
+          "siNoSale": "El sábado siguiente la caja no está. Julio dice que se la llevó un cabro sin regatear, y lo dice mirando para otro lado, como se le habla a un cliente que solo mira."
         }
       ],
       "escena": "escena_43"
@@ -95,7 +103,9 @@
             "oyentes": 3
           },
           "fracaso": {},
-          "consecuencia": "Escribes tres líneas, las borras y las vuelves a escribir más cortas. Aprietas enviar con el pulgar tieso. Allá donde vive esa persona debe ser otra hora, quizás otra estación."
+          "consecuencia": "Escribes tres líneas, las borras y las vuelves a escribir más cortas. Aprietas enviar con el pulgar tieso. Allá donde vive esa persona debe ser otra hora, quizás otra estación.",
+          "siSale": "Contesta al otro día, largo: nombra el bajo, el segundo treinta, y cuenta que se lo mostró a dos amigos. Lees la respuesta de pie, con el pan en la mano.",
+          "siNoSale": "Pasan los días y no contesta nadie. Revisas la página en los recreos, con el teléfono bajo el libro de clases, hasta que te da vergüenza y dejas de mirar."
         },
         {
           "id": "arreglar",
@@ -112,6 +122,8 @@
             ]
           },
           "consecuencia": "Le mandas la versión nueva antes de acostarte. A la mañana siguiente hay respuesta: un solo signo de exclamación.",
+          "siSale": "Escuchas el final nuevo camino al trabajo y ya no se corta: se apaga solo, donde tenía que apagarse. El signo de exclamación te dura todo el día en el bolsillo.",
+          "siNoSale": "No sabes si el signo es gusto o cortesía. Oyes el final nuevo en la micro y ahora se alarga de más, sin encontrar la salida. Seis horas, y sigue mal.",
           "fracaso": {}
         },
         {
@@ -128,7 +140,9 @@
             ]
           },
           "fracaso": {},
-          "consecuencia": "Mandas la captura al grupo de siempre, sin texto, y dejas el teléfono boca abajo junto al hervidor. Te da algo de pudor: son dos líneas de un desconocido y tú las andas mostrando igual que una nota buena."
+          "consecuencia": "Mandas la captura al grupo de siempre, sin texto, y dejas el teléfono boca abajo junto al hervidor. Te da algo de pudor: son dos líneas de un desconocido y tú las andas mostrando igual que una nota buena.",
+          "siSale": "El teléfono vibra contra la mesa tres veces. Alguien pide el enlace, otro manda un aplauso y una pregunta de verdad: cuándo sale el próximo. El pudor se te pasa con el té.",
+          "siNoSale": "Un pulgar arriba, y después alguien cambia de tema a un asado del sábado. Dejas el teléfono otra vez boca abajo. Las orejas te arden un poco, sin motivo."
         },
         {
           "id": "cerrar",
@@ -137,7 +151,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Cierras la pestaña y la pieza queda igual que antes, con la lámpara y el té. El final del tema se sigue cortando. Ahora, por lo menos, hay alguien lejos que también lo sabe."
+          "consecuencia": "Cierras la pestaña y la pieza queda igual que antes, con la lámpara y el té. El final del tema se sigue cortando. Ahora, por lo menos, hay alguien lejos que también lo sabe.",
+          "siSale": "Duermes bien. El comentario queda guardado en alguna parte de la cabeza, sin apuro, como una dirección anotada en un papel que todavía no necesitas.",
+          "siNoSale": "Apagas la lámpara y la frase del final que se corta te sigue hasta la cama. No es grave. Te das dos vueltas más de lo normal antes de dormirte."
         }
       ],
       "escena": "escena_50",
@@ -169,6 +185,8 @@
             "vinculos": 1
           },
           "consecuencia": "Cumples. Pero mezclar con audífonos engaña en los graves, y lo aprendes a la mala, con las orejas adoloridas a las dos de la mañana.",
+          "siSale": "A la semana don Luis te para de nuevo en la escalera, ahora para ofrecerte unas papas de su huerta. «Se duerme bien», dice, y te sujeta la puerta con el pie.",
+          "siNoSale": "Una noche te duermes con los audífonos puestos, el cable se suelta y el bajo sale por los parlantes a las dos. Al otro día don Luis te saluda corto, sin detenerse.",
           "fracaso": {}
         },
         {
@@ -179,7 +197,9 @@
           "exito": {
             "salud": 1
           },
-          "consecuencia": "Las primeras semanas cuestan: el cuerpo no entiende. Después descubres que a las siete de la mañana, con el agua recién hervida, se te ocurren cosas.",
+          "consecuencia": "Las primeras semanas cuestan: el cuerpo no entiende. A las siete de la mañana, con el agua recién hervida, te sientas igual frente al teclado, a ver si a esa hora se te ocurre algo.",
+          "siSale": "Al mes el cuerpo cede. Te duermes antes de las once sin pelear, y a las siete las manos encuentran un acorde antes que tú. Hace años que no despertabas sin dolor de cabeza.",
+          "siNoSale": "A las siete no se te ocurre nada. Miras el teclado con el té en la mano, y a las once de la noche sigues despierto, con los ojos abiertos en lo oscuro, sin poder tocar.",
           "fracaso": {}
         },
         {
@@ -192,7 +212,9 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "La pieza suena más seca y tus mezclas, más claras. Huele a espuma nueva una semana entera. Don Luis te vuelve a saludar en la escalera.",
+          "consecuencia": "Seis horas pegando paneles y estirando la alfombra. Huele a espuma nueva una semana entera. Falta oír si las mezclas salen más claras, y ver si don Luis te vuelve a saludar en la escalera.",
+          "siSale": "Los graves dejan de rebotar y por fin oyes dónde sobra el bajo. Corriges dos mezclas viejas en una tarde. Don Luis te saluda en la escalera y no dice nada de ruidos.",
+          "siNoSale": "La mezcla suena más seca, no más clara, y el bajo baja igual por las paredes. Don Luis te saluda con la cabeza, apenas. Las sesenta lucas huelen a espuma en la pieza.",
           "fracaso": {}
         },
         {
@@ -205,7 +227,9 @@
             "salud": -1
           },
           "exito": {},
-          "consecuencia": "{frag:sigues_igual}"
+          "consecuencia": "{frag:sigues_igual}",
+          "siSale": "Don Luis no vuelve a decir nada. Se cruzan en la escalera, se saludan, y el bajo sigue sonando a las once. Queda una paz rara, de esas que nadie firmó.",
+          "siNoSale": "Una noche golpean el piso desde abajo, tres veces, con algo duro. Apagas todo con el corazón en la garganta y no duermes. Don Luis ya no te mira cuando se cruzan."
         }
       ],
       "escena": "escena_09"
@@ -248,7 +272,9 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "Anotas cinco ideas en una hoja de cuaderno y las ensayas en voz alta frente a la ventana. Antes de la llamada corres la ropa de la silla y giras la cámara hacia la única pared limpia de la pieza."
+          "consecuencia": "Anotas cinco ideas en una hoja de cuaderno y las ensayas en voz alta frente a la ventana. Antes de la llamada corres la ropa de la silla y giras la cámara hacia la única pared limpia de la pieza.",
+          "siSale": "Dices las cinco ideas sin leerlas y una sexta que no tenías. La nota sale el viernes con tu nombre bien escrito, y Alejandra te pide que le avises cuando publiques algo.",
+          "siNoSale": "En cámara las cinco ideas suenan aprendidas y Alejandra deja de anotar. La nota sale sin ti: nombra a otros cuatro. La lees entera, con la hoja de cuaderno todavía en la mesa."
         },
         {
           "id": "improvisar",
@@ -270,7 +296,9 @@
           "cantidades": {
             "oyentes": 15
           },
-          "consecuencia": "Te conectas con el pelo húmedo y sin un papel al lado. Alejandra pregunta y tú contestas lo primero que llega, con las manos fuera de cuadro, apretadas entre las rodillas. Al cortar no recuerdas bien qué dijiste."
+          "consecuencia": "Te conectas con el pelo húmedo y sin un papel al lado. Alejandra pregunta y tú contestas lo primero que llega, con las manos fuera de cuadro, apretadas entre las rodillas. Al cortar no recuerdas bien qué dijiste.",
+          "siSale": "La nota sale y lo que dijiste, leído, suena a alguien que sabe de lo que habla. Citan una frase tuya en el título. No recuerdas haberla dicho, pero es cierta.",
+          "siNoSale": "En la nota apareces en una línea, con una frase a medias que parece de otro, más torpe. La lees una vez y cierras. La cara te arde igual que cuando un alumno te corrige una fecha."
         },
         {
           "id": "escrita",
@@ -290,7 +318,9 @@
             "oyentes": 10
           },
           "fracaso": {},
-          "consecuencia": "Tres horas para llenar una página. Cada respuesta te sale primero con voz de profesor y la tienes que deshacer frase por frase, hasta que suena a alguien que hace música de noche en una pieza."
+          "consecuencia": "Tres horas para llenar una página. Cada respuesta te sale primero con voz de profesor y la tienes que deshacer frase por frase, hasta que suena a alguien que hace música de noche en una pieza.",
+          "siSale": "Alejandra publica tus respuestas casi enteras, sin tocarles una coma. En la pantalla suenan a ti, al de la noche. Unos pocos desconocidos llegan a escuchar la maqueta.",
+          "siNoSale": "Alejandra agradece y usa dos líneas, las más planas. El resto de la página queda en tu carpeta de enviados. Tres horas, y en la nota igual pareces un profesor que opina."
         },
         {
           "id": "no",
@@ -301,7 +331,9 @@
             "contactos": -1
           },
           "exito": {},
-          "consecuencia": "Le contestas en cuatro líneas corteses y te quedas mirando el correo ya enviado. No es mentira lo que dijiste. Tampoco es toda la verdad, y eso se te queda en el pecho mientras lavas la taza."
+          "consecuencia": "Le contestas en cuatro líneas corteses y te quedas mirando el correo ya enviado. No es mentira lo que dijiste. Tampoco es toda la verdad, y eso se te queda en el pecho mientras lavas la taza.",
+          "siSale": "Alejandra responde breve: que te escribe cuando tengas algo. Secas la taza y lo del pecho afloja; esa noche trabajas dos horas seguidas, sin pensar en cámaras.",
+          "siNoSale": "No contesta. La nota sale a las dos semanas con cinco nombres del sur y ninguno es el tuyo. Entiendes, con el estómago chico, que no te va a escribir de nuevo."
         }
       ],
       "escena": "escena_24"
@@ -343,7 +375,9 @@
           "cantidades": {
             "oyentes": 30
           },
-          "consecuencia": "Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande, y te tiemblan las rodillas detrás de la mesa."
+          "consecuencia": "Cuarenta voces sobre tu base. Nunca habías escuchado algo tuyo tan grande, y te tiemblan las rodillas detrás de la mesa.",
+          "siSale": "El teatro aplaude de pie la canción que todos conocían y que ahora suena a otra cosa. Carolyn te busca con la mirada entre los atriles y levanta el lápiz mordido, apenas.",
+          "siNoSale": "En el concierto la base entra un compás tarde y el coro se pierde hasta el estribillo. Carolyn dirige con la mandíbula apretada. Después no te busca; guardas los cables solo."
         },
         {
           "id": "base",
@@ -359,7 +393,9 @@
             "oyentes": 10
           },
           "fracaso": {},
-          "consecuencia": "Trabajas la base varias noches, con la letra de la canción pegada a la pantalla, y se la mandas a Carolyn un domingo. A los ensayos no vas. Lo que hagan las voces encima de eso ya no pasa por tus manos."
+          "consecuencia": "Trabajas la base varias noches, con la letra de la canción pegada a la pantalla, y se la mandas a Carolyn un domingo. A los ensayos no vas. Lo que hagan las voces encima de eso ya no pasa por tus manos.",
+          "siSale": "Carolyn te manda un audio del ensayo grabado con el teléfono: cuarenta voces encima de lo tuyo, lejos y con eco. «Calza», escribe. Lo escuchas tres veces en la cocina.",
+          "siNoSale": "Carolyn avisa que la base quedó muy rápida para las voces y que van a cantar con piano. Lo dice sin reproche. Ocho horas tuyas quedan en una carpeta que nadie va a abrir."
         },
         {
           "id": "cobrar",
@@ -374,7 +410,9 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "El coro junta la plata entre todos, en un sobre. Carolyn no te lo dice, pero le costó pedirla, y tú lo sabes cuando lo guardas."
+          "consecuencia": "Se lo dices: sí, pero pagado. Carolyn muerde el lápiz y no contesta al tiro. Sabes que le va a costar pedirla, y que la plata, si llega, la junta el coro entre todos, en un sobre.",
+          "siSale": "A la semana te entrega el sobre: ochenta lucas en billetes chicos, juntados entre todos. «Así tiene que ser», dice. Escribes el arreglo sabiendo cuánto pesa cada billete.",
+          "siNoSale": "El coro no junta la plata. Tú ya llevabas doce horas de arreglo, que nadie te paga. Carolyn te lo cuenta sin mirarte y tacha algo en la libreta con el lápiz mordido."
         },
         {
           "id": "no",
@@ -385,7 +423,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Carolyn asiente y anota otro nombre en la libreta. «Gracias por avisar con tiempo», dice, y es verdad que lo agradece. Esas seis semanas quedan para tus temas.",
+          "siNoSale": "Carolyn cierra la libreta más fuerte de lo necesario. El día del concierto ves el afiche en un paradero y cruzas la calle antes, con un peso chico entre las costillas."
         }
       ],
       "escena": "escena_17"
@@ -421,6 +461,8 @@
             "contactos": 1
           },
           "consecuencia": "En sus parlantes el tema suena distinto, como tu propia voz en una grabación. Aprendes dónde estaban tus graves de más.",
+          "siSale": "David te deja mover los controles y solo corrige cuando te pasas. Vuelves en la micro con el tema en los audífonos y una hoja de apuntes. Te dijo que volvieras cuando quieras.",
+          "siNoSale": "David trabaja rápido y explica poco; a la tercera pregunta dejas de preguntar. Llegas a tu pieza con los oídos cansados y no sabes repetir nada de lo que viste.",
           "fracaso": {}
         },
         {
@@ -444,7 +486,9 @@
               "primer_tema_publicado"
             ]
           },
-          "consecuencia": "Diez horas en el estudio de David, con el café que llevaste tú enfriándose junto a los parlantes. Esa misma semana subes el tema, con el dedo sobre el botón más rato del necesario. Ya no hay cómo retocarlo."
+          "consecuencia": "Diez horas en el estudio de David, con el café que llevaste tú enfriándose junto a los parlantes. Esa misma semana subes el tema, con el dedo sobre el botón más rato del necesario. Ya no hay cómo retocarlo.",
+          "siSale": "El tema queda arriba, con tu nombre y una fecha. Lo escuchan quince personas la primera semana y David lo comparte sin que se lo pidas. Es el primero que sueltas.",
+          "siNoSale": "En el teléfono la voz queda enterrada bajo el bajo, y así lo oyeron los primeros. Lo bajas a los dos días, con la cara caliente y sin avisarle a David."
         },
         {
           "id": "pagar",
@@ -456,7 +500,9 @@
           "exito": {
             "credibilidad": 1
           },
-          "consecuencia": "Queda bien. Pero no sabes qué hizo, no podrías repetirlo con tus manos, y la próxima vez vas a tener que pagar de nuevo.",
+          "consecuencia": "Le transfieres las cincuenta lucas y mezcla él. No sabes qué hace, no podrías repetirlo con tus manos y, quede como quede, la próxima vez vas a tener que pagar de nuevo.",
+          "siSale": "Te devuelve el archivo en dos días. Suena ancho, ordenado, con un aire entre las cosas que tú no sabías poner. Lo oyes cuatro veces seguidas, con la luz apagada.",
+          "siNoSale": "La mezcla vuelve limpia y ajena: le bajó justo el ruido que a ti te gustaba. No te atreves a pedirle cambios. Las cincuenta lucas ya salieron de la cuenta.",
           "fracaso": {}
         },
         {
@@ -468,7 +514,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Le escribes que esta semana no puedes y David contesta con un pulgar arriba. Vuelves a enchufar el cable suelto y sigues con lo tuyo, la hora perdida todavía atravesada en la garganta."
+          "consecuencia": "Le escribes que esta semana no puedes y David contesta con un pulgar arriba. Vuelves a enchufar el cable suelto y sigues con lo tuyo, la hora perdida todavía atravesada en la garganta.",
+          "siSale": "Con el cable firme, el tema entero aparece por los dos lados. Avanzas más en una hora que en toda la tarde, y la invitación de David sigue ahí, sin fecha.",
+          "siNoSale": "David no vuelve a ofrecer la tarde. Semanas después ves en una foto a otro sentado frente a sus parlantes, con un café en la mano, y el estómago se te encoge un poco."
         }
       ],
       "escena": "escena_06"
@@ -509,7 +557,9 @@
           "cantidades": {
             "oyentes": 25
           },
-          "consecuencia": "Viento, frío y gente bailando con parka. Los dedos se te entumen sobre los botones y la hora se te pasa en diez minutos."
+          "consecuencia": "Viento, frío y gente con parka y un vaso en la mano. Los dedos se te entumen sobre los botones y la hora se te pasa en diez minutos, sin tiempo de mirar si alguien baila.",
+          "siSale": "Al bajar, Brian te pasa un sobre con sesenta lucas y un vale por cervezas. Es la primera plata que ganas tocando. Una mujer te pregunta dónde se escucha lo tuyo.",
+          "siNoSale": "A los veinte minutos se corta el sonido y nadie se da vuelta. Brian sube, enchufa una lista de cumbias y te dice que después hablan de la plata. No hablan."
         },
         {
           "id": "corto",
@@ -530,7 +580,9 @@
             "oyentes": 15
           },
           "fracaso": {},
-          "consecuencia": "Media hora justa, los temas que podrías tocar dormido. Subes con las manos frías y la parka abierta, y desde arriba ves más vasos que caras. Brian mira el reloj desde un costado del escenario."
+          "consecuencia": "Media hora justa, los temas que podrías tocar dormido. Subes con las manos frías y la parka abierta, y desde arriba ves más vasos que caras. Brian mira el reloj desde un costado del escenario.",
+          "siSale": "Brian te pasa treinta lucas dobladas y un vaso lleno. Tocaste sin un error, y al fondo quince personas dejaron de conversar un rato. Nunca te habían pagado por tocar.",
+          "siNoSale": "Nadie se acerca al escenario y Brian te hace la seña de cortar antes de la media hora. «Para la otra», dice, sin sobre. Guardas la máquina con los dedos duros de frío."
         },
         {
           "id": "dj",
@@ -544,7 +596,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Seis horas armando la lista en la pieza: dos temas tuyos escondidos entre canciones que todos conocen. En la plaza te toca estar de pie detrás de una mesa plegable, con el viento levantándote los cables."
+          "consecuencia": "Seis horas armando la lista en la pieza: dos temas tuyos escondidos entre canciones que todos conocen. En la plaza te toca estar de pie detrás de una mesa plegable, con el viento levantándote los cables.",
+          "siSale": "Cuando suena el segundo tema tuyo nadie deja de bailar. Brian te paga las cuarenta lucas al cierre y un tipo de otra feria te pide el teléfono.",
+          "siNoSale": "El viento bota un cable y la música se corta dos veces; a la tercera Brian pone la radio de un puesto. De las cuarenta lucas no se habla. Enrollas los cables con las manos rojas."
         },
         {
           "id": "no",
@@ -555,7 +609,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Brian baja la mano y se la mete al bolsillo. Compras una sopaipilla y sigues entre los puestos con el grabador en la chaqueta, grabando la feria en vez de tocar en ella."
+          "consecuencia": "Brian baja la mano y se la mete al bolsillo. Compras una sopaipilla y sigues entre los puestos con el grabador en la chaqueta, grabando la feria en vez de tocar en ella.",
+          "siSale": "La grabación de la feria queda buena: el aceite, los gritos de los puestos, una guitarra lejos. La escuchas en la pieza y sabes que de ahí sale algo. Brian te saluda igual.",
+          "siNoSale": "El día de la fiesta pasas por la plaza y arriba toca otro, con una máquina parecida a la tuya. Brian te ve entre la gente y no levanta la mano. Sigues de largo, con el pecho apretado."
         }
       ],
       "escena": "escena_53"
@@ -601,7 +657,9 @@
           "cantidades": {
             "oyentes": 60
           },
-          "consecuencia": "La sala a oscuras, la pantalla arriba y tú abajo, con las manos sudadas sobre la máquina. Cuando prenden la luz, hay gente que se queda sentada."
+          "consecuencia": "La sala a oscuras, la pantalla arriba y tú abajo, con las manos sudadas sobre la máquina. Cuando prenden la luz, hay gente que se queda sentada.",
+          "siSale": "Se quedan sentados porque nadie quiere ser el primero en hablar. Después aplauden largo. Alguien del festival te pide el correo, y Carla te abraza con la polera húmeda otra vez.",
+          "siNoSale": "Se quedan sentados revisando el teléfono. En una escena entraste tarde y la imagen quedó sola, muda. Carla dice «no se notó», demasiado rápido. Vuelves con cuarenta lucas menos."
         },
         {
           "id": "grabado",
@@ -623,7 +681,9 @@
             "oyentes": 30
           },
           "fracaso": {},
-          "consecuencia": "Pagas de tu bolsillo lo que el pasaje no cubre y viajas con una camisa planchada en la mochila. En Valdivia dices unas palabras antes de la función y después te sientas a oscuras a oír tu música salir de parlantes ajenos."
+          "consecuencia": "Pagas de tu bolsillo lo que el pasaje no cubre y viajas con una camisa planchada en la mochila. En Valdivia dices unas palabras antes de la función y después te sientas a oscuras a oír tu música salir de parlantes ajenos.",
+          "siSale": "Al terminar, dos personas preguntan quién hizo la música y Carla te apunta con el dedo. Anotas un correo en el reverso del programa. Nunca habías sonado tan lejos de la casa.",
+          "siNoSale": "Los parlantes de la sala se comen los graves y tu música suena chica, lejana. Nadie pregunta por ella. Vuelves con la camisa arrugada en la mochila y cuarenta lucas menos."
         },
         {
           "id": "video",
@@ -638,7 +698,9 @@
             "oyentes": 15
           },
           "fracaso": {},
-          "consecuencia": "Te grabas en la pieza, seis tomas, con la lámpara del velador de frente para que no se vea el desorden. Dos minutos de ti hablándole a una sala de Valdivia que no conoces, mientras afuera el viento mueve la ventana."
+          "consecuencia": "Te grabas en la pieza, seis tomas, con la lámpara del velador de frente para que no se vea el desorden. Dos minutos de ti hablándole a una sala de Valdivia que no conoces, mientras afuera el viento mueve la ventana.",
+          "siSale": "Carla te manda una foto: tu cara enorme en la pantalla, la sala llena mirándola. Dice que aplaudieron al final del video y que varios preguntaron dónde escucharte.",
+          "siNoSale": "Carla cuenta que el video se oyó bajo y que la gente conversaba encima. En la foto que manda, tu cara sale congelada con la boca abierta. La borras del teléfono."
         },
         {
           "id": "no",
@@ -649,7 +711,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Carla dice que entiende y que te manda la grabación del estreno. Esa semana duermes tus horas, corriges pruebas y no le debes un pasaje a nadie.",
+          "siNoSale": "Carla responde «ya» y nada más. El día del estreno ves las fotos de la sala de Valdivia en el teléfono, sentado en la cama, con un nudo tibio bajo el esternón."
         }
       ],
       "etapaMax": 3,
@@ -683,6 +747,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Te vas con tres cajas que pesan en los brazos y la sensación de haber pagado por algo más que discos.",
+          "siSale": "Julio te mete un disco más en la última caja, uno que tenía apartado hace años. En la pieza, ya en el primero encuentras un piano que te sirve entero. Supiste elegir.",
+          "siNoSale": "En la casa descubres que elegiste con pena y no con oído: la mitad son discos que ya tenías o que nunca vas a poner. Ochenta lucas, apiladas contra la pared.",
           "fracaso": {}
         },
         {
@@ -705,7 +771,9 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "La tienda llena por primera vez en años, los vidrios empañados. Julio vende más esa noche que en todo el mes."
+          "consecuencia": "Corren las cajas contra la pared y pegan un cartel en la puerta. Los vidrios se empañan de a poco, y Julio cuenta desde la caja a los que van entrando.",
+          "siSale": "Entran veinte y nadie se va hasta que Julio apaga la luz. Tus temas pasan entre sus discos sin que se note la costura. Él te da la mano largo, con los ojos húmedos.",
+          "siNoSale": "Entran seis, contando a un primo de Julio. Tu máquina se oye fuerte y fría al lado de sus discos, y él baja el volumen dos veces. Cierran temprano, sin mirarse mucho."
         },
         {
           "id": "ayudar",
@@ -717,7 +785,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Diez horas de cinta de embalar y polvo en la garganta. Julio va marcando las cajas con plumón y de vez en cuando aparta un disco sin decir para quién. Terminas con las yemas partidas por el cartón."
+          "consecuencia": "Diez horas de cinta de embalar y polvo en la garganta. Julio va marcando las cajas con plumón y de vez en cuando aparta un disco sin decir para quién. Terminas con las yemas partidas por el cartón.",
+          "siSale": "Al final Julio te pone en los brazos la pila que fue apartando. «Estos eran para ti desde el principio», dice, y cierra la última caja con la rodilla.",
+          "siNoSale": "Los discos apartados eran para un sobrino. A ti te da las gracias y uno repetido, sin carátula. Te lavas las manos en su baño y el agua fría arde en las yemas."
         },
         {
           "id": "no",
@@ -728,7 +798,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "La semana se te va en otras cosas. El sábado pasas por la vereda del frente y la cortina metálica ya está abajo, con un papel pegado que no cruzas a leer. En la mochila llevas todavía el último disco que le compraste."
+          "consecuencia": "La semana se te va en otras cosas. El sábado pasas por la vereda del frente y la cortina metálica ya está abajo, con un papel pegado que no cruzas a leer. En la mochila llevas todavía el último disco que le compraste.",
+          "siSale": "Días después Julio te escribe: guardó una caja con tu nombre en la bodega, para cuando puedas. El disco de la mochila suena bien, mejor de lo que esperabas.",
+          "siNoSale": "Te enteras por otros de que el último día preguntó por ti. No tienes su teléfono, solo la dirección de un local vacío. El disco de la mochila tardas semanas en escucharlo."
         }
       ],
       "etapaMax": 3,
@@ -759,7 +831,9 @@
             "oyentes": 40
           },
           "fracaso": {},
-          "consecuencia": "Eliges tres temas y ensayas la historia mientras hierve el agua: la sala de clases, la pieza, el sampler. Frente al micrófono de Alejandra la boca se te seca y tomas agua de un vaso que suena en la grabación."
+          "consecuencia": "Eliges tres temas y ensayas la historia mientras hierve el agua: la sala de clases, la pieza, el sampler. Frente al micrófono de Alejandra la boca se te seca y tomas agua de un vaso que suena en la grabación.",
+          "siSale": "El vaso se oye y a nadie le importa. El capítulo lo escuchan cuarenta personas, y una le escribe a Alejandra para preguntar por el tema del medio. Ella te reenvía el mensaje.",
+          "siNoSale": "La historia te sale larga y en orden, igual que una clase. Alejandra corta la mitad y el capítulo dura veinte minutos. Lo escuchas una vez, encogido, y no lo compartes."
         },
         {
           "id": "estrenar",
@@ -778,7 +852,9 @@
             "oyentes": 50,
             "cancionesPublicadas": 1
           },
-          "consecuencia": "Diez horas cerrando un tema que no estaba listo para salir de la pieza. Lo llevas en un pendrive, apretado en el puño dentro del bolsillo. Cuando Alejandra lo echa a andar, te miras los zapatos."
+          "consecuencia": "Diez horas cerrando un tema que no estaba listo para salir de la pieza. Lo llevas en un pendrive, apretado en el puño dentro del bolsillo. Cuando Alejandra lo echa a andar, te miras los zapatos.",
+          "siSale": "Alejandra lo deja sonar entero y al final dice «eso es nuevo», bajito. El tema queda publicado con el capítulo. Levantas la vista de los zapatos y ella todavía sonríe.",
+          "siNoSale": "A los cuarenta segundos el bajo satura y Alejandra baja el volumen con un dedo. «Lo sacamos del capítulo, ¿te parece?» Dices que sí. El pendrive vuelve al bolsillo, caliente."
         },
         {
           "id": "musica",
@@ -798,7 +874,9 @@
             "meses": 12
           },
           "exito": {},
-          "consecuencia": "Se lo propones con la cifra escrita: treinta lucas al mes por la música de entrada y las cortinas. Alejandra, que había partido diciendo que no pagaba, se demora en contestar. Tú igual tarareas ya diez segundos posibles."
+          "consecuencia": "Se lo propones con la cifra escrita: treinta lucas al mes por la música de entrada y las cortinas. Alejandra, que había partido diciendo que no pagaba, se demora en contestar. Tú igual tarareas ya diez segundos posibles.",
+          "siSale": "«Treinta lucas, ya», escribe por fin. «Pero la quiero para el lunes.» Mandas los diez segundos esa noche y queda acordado: plata chica, todos los meses, por un año.",
+          "siNoSale": "Responde que entonces usará música libre de derechos, y que lo de la invitación lo ven más adelante. Tus ocho horas de cortinas quedan en una carpeta. Te pica la cara."
         },
         {
           "id": "no",
@@ -809,7 +887,9 @@
             "contactos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Alejandra dice que te guarda un lugar para más adelante, si cambias de idea. Apagas la radio y sigues grabando, tranquilo de no tener que explicarte ante un micrófono.",
+          "siNoSale": "El primer capítulo sale con otro invitado y lo escucha harta gente. Lo oyes entero lavando la loza. Alejandra no te vuelve a escribir, y tú tampoco sabes qué decirle."
         }
       ],
       "escena": "escena_51"
@@ -848,7 +928,9 @@
           "cantidades": {
             "oyentes": 10
           },
-          "consecuencia": "Quince personas que escuchan de verdad, con la parka en el brazo. Al final alguien pregunta de quién era el tercer tema.",
+          "consecuencia": "Hay lugar para quince, parados, con la parka en el brazo. Pones tu tercer tema entre dos discos de Julio sin avisar que es tuyo, y te quedas mirando la aguja, por si alguien pregunta.",
+          "siSale": "Una mujer se acerca al mesón y pregunta qué disco es ese. Julio te apunta con la barbilla. Dices «es mío» con la voz más baja de lo que querías, y ella pide que lo repitas.",
+          "siNoSale": "Durante tu tema la gente aprovecha de conversar y uno sale a fumar. Nadie pregunta nada. Julio pone el disco siguiente un poco antes de que el tuyo termine.",
           "fracaso": {}
         },
         {
@@ -861,7 +943,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Vas sin máquina, con las manos en los bolsillos de la parka. Julio pone un disco tras otro y entre lado y lado conversan de quién tocaba qué, apoyados en las cajas. Caben quince parados, y tú eres uno de ellos."
+          "consecuencia": "Vas sin máquina, con las manos en los bolsillos de la parka. Julio pone un disco tras otro y entre lado y lado conversan de quién tocaba qué, apoyados en las cajas. Caben quince parados, y tú eres uno de ellos.",
+          "siSale": "Te vas con tres nombres de discos anotados en la mano y la invitación de Julio a pasar cualquier sábado, aunque no compres. Caminas a la casa tarareando un bajo ajeno.",
+          "siNoSale": "La tienda se llena y quedas contra la puerta, lejos del parlante. Conversas poco. Julio anda ocupado con las carátulas y apenas alcanza a despedirse con la mano."
         },
         {
           "id": "grabar",
@@ -876,7 +960,9 @@
             "oyentes": 20
           },
           "fracaso": {},
-          "consecuencia": "Dejas el grabador sobre una pila de discos y aprietas el botón rojo. Después son ocho horas en la pieza cortando toses y el ruido de la puerta, hasta que la tarde entera cabe en un archivo con nombre de programa."
+          "consecuencia": "Dejas el grabador sobre una pila de discos y aprietas el botón rojo. Después son ocho horas en la pieza cortando toses y el ruido de la puerta, hasta que la tarde entera cabe en un archivo con nombre de programa.",
+          "siSale": "El programa dura cincuenta minutos y se oye la tienda: la aguja, las risas, tus temas entre medio. Lo escuchan veinte personas. Julio pide una copia para ponerla en el local.",
+          "siNoSale": "El grabador quedó muy cerca del parlante y todo satura; las voces son un murmullo detrás. Ocho horas cortando no lo arreglan. El archivo se queda en el computador, sin subir."
         },
         {
           "id": "no",
@@ -887,7 +973,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Julio dice que habrá otra. Ese sábado haces lo que tenías que hacer y en la noche, cansado, pones un disco a volumen bajo. No sientes que faltaste a nada.",
+          "siNoSale": "El lunes Julio te cuenta que fueron quince justos y que preguntaron por música de acá. «Les dije que no pudiste.» Lo dice ordenando discos, de espaldas."
         }
       ],
       "escena": "escena_48"
@@ -927,7 +1015,9 @@
           "cantidades": {
             "cancionesTerminadas": 2
           },
-          "consecuencia": "Cinco días sin mirar el teléfono, comiendo pan con queso junto a la mesa de mezcla. Terminan dos temas que llevaban un año a medias."
+          "consecuencia": "Cinco días sin mirar el teléfono, comiendo pan con queso junto a la mesa de mezcla. Trabajan sobre dos temas que llevaban un año a medias, entre cables que David ya empezó a enrollar.",
+          "siSale": "El viernes en la tarde los dos temas están cerrados. David los escucha de pie, con una caja en los brazos, y dice «estos ya no son maquetas». Te los llevas en un disco duro tibio.",
+          "siNoSale": "El viernes ninguno de los dos temas cierra y David tiene que entregar la llave. Discuten por un bombo, cansados. Se despiden con un abrazo corto y todo queda a medias."
         },
         {
           "id": "monitores",
@@ -940,6 +1030,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Los instalas en tu pieza esa misma noche. Por primera vez escuchas tus mezclas como las escuchaba él.",
+          "siSale": "Lo que oyes es duro y es cierto: los medios embarrados, el bajo que tapa. En una semana corriges tres mezclas. Doscientas cincuenta lucas que se oyen cada noche.",
+          "siNoSale": "En tu pieza, sin tratar, los parlantes suenan peor que en el estudio: el grave se junta en una esquina. Doscientas cincuenta lucas, y sigues mezclando con audífonos.",
           "fracaso": {}
         },
         {
@@ -952,6 +1044,8 @@
             "vinculos": 1
           },
           "consecuencia": "Te regala la silla del estudio, que cruje al girar. «Para que te sientes a terminar las cosas.»",
+          "siSale": "David sube al camión y te grita por la ventana que le mandes todo lo que termines. Esa noche pruebas la silla en tu pieza. Cruje, y te quedas trabajando hasta tarde.",
+          "siNoSale": "Al cargar la mesa de mezcla se te resbala una esquina y queda una marca en el canto. David dice que no importa. Subes la silla a tu pieza con la espalda molida, sin ganas de sentarte.",
           "fracaso": {}
         },
         {
@@ -963,7 +1057,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Cuando por fin pasas, la puerta del estudio tiene otro candado y por la ventana se ve el piso limpio, sin cables. Le escribes a David un mensaje largo y lo acortas dos veces antes de mandarlo."
+          "consecuencia": "Cuando por fin pasas, la puerta del estudio tiene otro candado y por la ventana se ve el piso limpio, sin cables. Le escribes a David un mensaje largo y lo acortas dos veces antes de mandarlo.",
+          "siSale": "David responde desde Santiago con una foto de su pieza nueva, llena de cajas. «Cuando vengas, hay sillón.» Guardas el teléfono y el candado ajeno deja de pesar.",
+          "siNoSale": "El mensaje queda leído y sin respuesta. Pasan las semanas. Cada vez que cruzas por esa cuadra caminas más rápido, con la nuca tensa y la vista en la vereda."
         }
       ],
       "etapaMax": 3,
@@ -1005,7 +1101,9 @@
             "cancionesPublicadas": 3,
             "oyentes": 60
           },
-          "consecuencia": "Cuatro temas con dos nombres en la portada. Un día lo escuchas en la radio de un taxi, bajando hacia el estrecho, y no dices nada."
+          "consecuencia": "Tres temas con dos nombres en la portada. Lo publican y cada uno vuelve a lo suyo. Días después, en un taxi que baja hacia el estrecho, te quedas atento a la radio y no dices nada.",
+          "siSale": "La radio lo anuncia con los dos nombres y el taxista sube el volumen sin saber. Esa semana lo escuchan sesenta personas. Carolyn te manda un audio en que solo se ríe.",
+          "siNoSale": "En la radio no suena nada de ustedes. Casi nadie abre el disco; Carolyn dice que tu electrónica le tapó la voz, y lo dice por mensaje. Dejan de llamarse."
         },
         {
           "id": "single",
@@ -1021,7 +1119,9 @@
             "oyentes": 25
           },
           "fracaso": {},
-          "consecuencia": "Un tema, diez horas, la voz de Carolyn grabada en tu pieza con la misma almohada contra la pared. Lo suben con los dos nombres y se quedan un rato al teléfono, sin hablar mucho, cada uno escuchándolo en su casa."
+          "consecuencia": "Un tema, diez horas, la voz de Carolyn grabada en tu pieza con la misma almohada contra la pared. Lo suben con los dos nombres y se quedan un rato al teléfono, sin hablar mucho, cada uno escuchándolo en su casa.",
+          "siSale": "«Suena a que nos conocemos», dice Carolyn antes de cortar. A la semana lo han oído veinticinco personas, y ella ya te manda letras nuevas por mensaje.",
+          "siNoSale": "Oídas de nuevo, la voz y la base suenan a dos temas distintos tocados a la vez. Carolyn lo nota primero. Lo bajan al otro día, de acuerdo y un poco callados."
         },
         {
           "id": "producir",
@@ -1037,7 +1137,9 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "Dieciséis horas detrás de su voz, cuidando que tu electrónica no le pase por encima. Acuerdan ciento veinte lucas y tu nombre atrás, en letra chica, donde casi nadie mira. Te sorprende cuánto te importa esa letra chica."
+          "consecuencia": "Dieciséis horas detrás de su voz, cuidando que tu electrónica no le pase por encima. Acuerdan ciento veinte lucas y tu nombre atrás, en letra chica, donde casi nadie mira. Te sorprende cuánto te importa esa letra chica.",
+          "siSale": "Carolyn te transfiere las ciento veinte lucas el mismo día en que sale el disco. Buscas tu nombre atrás, en la letra chica, y está bien escrito. Lo miras más de lo razonable.",
+          "siNoSale": "A Carolyn no le gusta cómo quedó su voz y se lleva las grabaciones a otra parte. De las ciento veinte lucas no vuelve a hablar. Tu nombre no va a salir, ni chico ni atrás."
         },
         {
           "id": "no",
@@ -1048,7 +1150,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Se lo dices por mensaje de voz, para que al menos oiga el tono. Carolyn tarda en responder. Vuelves a la almohada contra la pared y a tu garganta seca, que en los audífonos suena ahora un poco más sola."
+          "consecuencia": "Se lo dices por mensaje de voz, para que al menos oiga el tono. Carolyn tarda en responder. Vuelves a la almohada contra la pared y a tu garganta seca, que en los audífonos suena ahora un poco más sola.",
+          "siSale": "Carolyn contesta al otro día, también con la voz: que lo entiende, que te espera. Grabas tres tomas esa noche y la garganta, por fin, te responde.",
+          "siNoSale": "Responde con un texto de una línea. Meses después ves su disco con el nombre de otro al lado del suyo. Lo escuchas completo, con la mandíbula apretada, y está bien hecho."
         }
       ],
       "etapaMax": 3,
@@ -1082,7 +1186,9 @@
             "credibilidad": 1,
             "contactos": 1
           },
-          "consecuencia": "Treinta segundos que vas a escuchar todo el año en todas las radios, en la micro, en la fila del banco. Nadie sabe que son tuyos.",
+          "consecuencia": "Doce horas para treinta segundos. Si la marca los aprueba, los vas a escuchar todo el año en las radios, en la micro, en la fila del banco, y nadie va a saber que son tuyos.",
+          "siSale": "Lo aprueban a la primera. Las doscientas cincuenta lucas llegan en una transferencia, y a la semana lo oyes en la micro: el chofer lo silba sin darse cuenta. Brian ya te anota para otro.",
+          "siNoSale": "Piden cambios tres veces y al final se quedan con uno que les hicieron en Santiago. Lo tuyo no lo pagan. Doce horas para treinta segundos que solo vas a oír tú.",
           "fracaso": {}
         },
         {
@@ -1094,7 +1200,9 @@
           "ingreso": 120000,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Eliges un tema que ya estaba hecho y les mandas el archivo con un contrato de una página. Dos horas de trabajo. Lo raro es imaginar ese tema, que salió de una noche mala, debajo de la voz de un locutor."
+          "consecuencia": "Eliges un tema que ya estaba hecho y les mandas el archivo con un contrato de una página. Dos horas de trabajo. Lo raro es imaginar ese tema, que salió de una noche mala, debajo de la voz de un locutor.",
+          "siSale": "Firman la página y transfieren las ciento veinte lucas. Lo oyes un día bajo la voz del locutor, en la fila del banco, y la noche mala parece de otra persona.",
+          "siNoSale": "Responden que el tema es muy oscuro para lo que venden y devuelven el contrato sin firmar. El archivo vuelve a su carpeta, con su noche mala intacta."
         },
         {
           "id": "mas",
@@ -1111,7 +1219,9 @@
             "vinculos": -1,
             "contactos": -1
           },
-          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos, y eso también lo cargas tú."
+          "consecuencia": "Si aceptan, aprendiste a cobrar. Si no, Brian queda mal con ellos, y eso también lo cargas tú.",
+          "siSale": "Tardan un día y aceptan: cuatrocientas cincuenta lucas. Las ves en la cuenta y te ríes solo en la cocina, corto. Brian escribe: «No sabía que eras caro».",
+          "siNoSale": "La marca contesta con dos líneas y contrata a otro. Brian te llama, molesto, y habla él todo el rato. Ya habías trabajado doce horas. Cuelgas con el estómago frío."
         },
         {
           "id": "no",
@@ -1122,7 +1232,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Brian dice «dale, se entiende» y cambia de tema. Dejas de contar compases de treinta segundos y vuelves a un tema que dura lo que tiene que durar.",
+          "siNoSale": "Brian contesta que entonces no te manda más de esas. A fin de mes, sumando cuentas en la mesa de la cocina, te acuerdas de la frase: tenían plata y poco tiempo."
         }
       ],
       "etapaMax": 3,
@@ -1162,7 +1274,9 @@
             "pesosMes": 80000,
             "horasSemana": 4
           },
-          "consecuencia": "Ahora eres tú quien les dice que sí o que no a los que empiezan, y cada no se te queda un rato en el estómago."
+          "consecuencia": "Ahora eres tú quien les dice que sí o que no a los que empiezan, y cada no se te queda un rato en el estómago.",
+          "siSale": "El primer viernes tuyo el bar se llena hasta la vitrina de las bebidas. A fin de mes te pagan ochenta lucas por armarlos, y dos bandas nuevas ya tienen tu teléfono.",
+          "siNoSale": "El primer viernes que armas, la banda no llega y el bar queda en silencio, con las sillas ocupadas. Al segundo te dicen que mejor lo ven ellos. De plata no se habló nunca."
         },
         {
           "id": "ultima",
@@ -1179,7 +1293,9 @@
             "oyentes": 20
           },
           "fracaso": {},
-          "consecuencia": "Lo anuncian con un afiche hecho a mano. Diez horas de ensayo con Jonathan en el bar vacío, corriendo mesas y probando cables. Esa noche tocas sabiendo que es la última vez que él te hace la seña de partir."
+          "consecuencia": "Lo anuncian con un afiche hecho a mano. Diez horas de ensayo con Jonathan en el bar vacío, corriendo mesas y probando cables. Esa noche tocas sabiendo que es la última vez que él te hace la seña de partir.",
+          "siSale": "Veinte personas y el bar cantando el último tema. Jonathan reparte la caja sobre la barra, cincuenta lucas para ti, y te deja su cable bueno. «Úsalo», dice.",
+          "siNoSale": "Llueve de lado y llegan siete. A mitad de la noche se cae la luz del bar, y cuando vuelve ya nadie tiene ganas. No hay caja que repartir. Jonathan apila las sillas callado."
         },
         {
           "id": "despedir",
@@ -1191,7 +1307,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "El aeropuerto temprano, con el viento cruzando la pista. Jonathan lleva una mochila y una caja amarrada con pita. Se abrazan mal, con las parkas puestas, y te quedas hasta que el avión deja de verse."
+          "consecuencia": "El aeropuerto temprano, con el viento cruzando la pista. Jonathan lleva una mochila y una caja amarrada con pita. Se abrazan mal, con las parkas puestas, y te quedas hasta que el avión deja de verse.",
+          "siSale": "Jonathan te escribe al aterrizar, una sola línea: que sigas tocando los martes, aunque sea para las sillas. La lees en la micro de vuelta y te la guardas.",
+          "siNoSale": "No se les ocurre qué decir y hablan del clima. Camino a la micro te acuerdas de todo lo que le querías agradecer. Tienes las manos heladas y la garganta cerrada."
         },
         {
           "id": "no",
@@ -1202,7 +1320,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Le escribes cuando ya debe ir volando. El martes siguiente el bar abre igual, con las mismas sillas y la vitrina de las bebidas, y tú pides lo de siempre con una culpa chica, del tamaño de una moneda."
+          "consecuencia": "Le escribes cuando ya debe ir volando. El martes siguiente el bar abre igual, con las mismas sillas y la vitrina de las bebidas, y tú pides lo de siempre con una culpa chica, del tamaño de una moneda.",
+          "siSale": "Jonathan responde al aterrizar con una foto del desierto y un «tranquilo, nos vemos». La moneda de culpa se gasta sola, antes del segundo vaso.",
+          "siNoSale": "El mensaje queda sin respuesta. Un martes, tocando para las sillas, te das vuelta a buscar la seña de partir y no hay nadie. Empiezas tarde y mal."
         }
       ],
       "etapaMax": 3,
@@ -1246,7 +1366,9 @@
             "horasSemana": 8,
             "meses": 9
           },
-          "consecuencia": "Nueve meses de entregas con fecha y noches de cinco horas. Aprendes a terminar aunque no te guste."
+          "consecuencia": "Nueve meses de entregas con fecha y noches de cinco horas. Aprendes a terminar aunque no te guste.",
+          "siSale": "El primer capítulo queda aprobado sin cambios y el pago llega a fin de mes: trescientas lucas, y así nueve meses. Carla te escribe a las dos de la mañana: «Funciona».",
+          "siNoSale": "Al segundo capítulo vas atrasado y lo entregado suena a apuro. Carla llama con la voz plana: van a poner a otro. No hay pago del mes. Cuelgas y te tiemblan las manos."
         },
         {
           "id": "tema",
@@ -1259,7 +1381,9 @@
             "reputacion": 1
           },
           "fracaso": {},
-          "consecuencia": "Doce horas para un minuto y medio de música que va a abrir seis capítulos. Se lo entregas a Carla con una boleta por doscientas lucas. Las escenas y los silencios de nueve meses los va a llenar otra persona."
+          "consecuencia": "Doce horas para un minuto y medio de música que va a abrir seis capítulos. Se lo entregas a Carla con una boleta por doscientas lucas. Las escenas y los silencios de nueve meses los va a llenar otra persona.",
+          "siSale": "Carla lo pone sobre los créditos y te manda el video: calza al cuadro. Las doscientas lucas llegan esa semana, y tu música va a abrir los seis capítulos.",
+          "siNoSale": "A Carla el tema le parece lento para abrir y se lo encarga al que hará el resto. La boleta queda anulada, sin pagar. Un minuto y medio tuyo sin capítulo que abrir."
         },
         {
           "id": "recomendar",
@@ -1272,7 +1396,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Piensas en alguien de tu red que aguantaría nueve meses de entregas y lo sientas con Carla en un café. Hablan ellos. Tú revuelves la taza y sientes alivio y envidia, en partes que no sabrías medir."
+          "consecuencia": "Piensas en alguien de tu red que aguantaría nueve meses de entregas y lo sientas con Carla en un café. Hablan ellos. Tú revuelves la taza y sientes alivio y envidia, en partes que no sabrías medir.",
+          "siSale": "Se entienden antes de terminar el café. Carla te aprieta el brazo al despedirse y el otro dice que te debe una. La envidia baja de a poco, tibia, hasta quedar en nada.",
+          "siNoSale": "No se entienden: él pregunta por la plata demasiado pronto y Carla mira la hora. Pagas tú los cafés. Camino a la casa no sabes a cuál de los dos pedirle disculpas."
         },
         {
           "id": "no",
@@ -1283,7 +1409,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Carla contesta que prefería oírlo ahora y no en el tercer mes. Levantas la cabeza de entre las manos. Los nueve meses siguen siendo tuyos, con sus noches enteras.",
+          "siNoSale": "Carla escribe «ok» y pasa un mes sin escribir. Cuando sale el primer capítulo oyes la música de otro sobre sus imágenes, y está bien, y eso es lo que más cuesta tragar."
         }
       ],
       "escena": "escena_20"
@@ -1317,6 +1445,8 @@
             "reputacion": 1
           },
           "consecuencia": "Lo que más duele es que tenía razón en dos cosas. Las arreglas sin contárselo a nadie.",
+          "siSale": "Catorce horas después el tema ya no se parece al de hace tres años: el bajo respira, el final es otro. Nadie lo sabe todavía. Tú sí, y duermes con eso.",
+          "siNoSale": "Arreglas las dos cosas y el tema queda correcto y sin vida, como una prueba pasada en limpio. Vuelves a la versión anterior. Los hombros siguen duros.",
           "fracaso": {}
         },
         {
@@ -1332,7 +1462,9 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "Marcas el número antes de pensarlo mucho. Una hora al teléfono, caminando por la pieza en calcetines, con Alejandra al otro lado explicando sin retroceder. Te cuesta no interrumpirla, y la oreja te queda caliente."
+          "consecuencia": "Marcas el número antes de pensarlo mucho. Una hora al teléfono, caminando por la pieza en calcetines, con Alejandra al otro lado explicando sin retroceder. Te cuesta no interrumpirla, y la oreja te queda caliente.",
+          "siSale": "Al final Alejandra dice que escribe así solo de lo que le importa, y te pide oír lo próximo antes que nadie. Cuelgas con dos apuntes hechos en un sobre viejo.",
+          "siNoSale": "A los cuarenta minutos la interrumpes, y después otra vez. Ella termina la llamada con un «bueno, eso pienso». Te quedas parado en calcetines, repitiendo tu peor frase."
         },
         {
           "id": "responder",
@@ -1347,7 +1479,9 @@
             "reputacion": -1,
             "credibilidad": -1
           },
-          "consecuencia": "Tres horas escribiendo y borrando adjetivos. Publicas la respuesta numerada y te quedas frente a la pantalla con los hombros más duros que antes. Ahora hay dos textos dando vueltas, y uno lleva tu firma."
+          "consecuencia": "Tres horas escribiendo y borrando adjetivos. Publicas la respuesta numerada y te quedas frente a la pantalla con los hombros más duros que antes. Ahora hay dos textos dando vueltas, y uno lleva tu firma.",
+          "siSale": "La respuesta se lee serena y alguna gente la comparte también. Alejandra contesta con una línea: que así da gusto discutir. Los hombros te bajan un centímetro.",
+          "siNoSale": "La comparten más que la crítica, con risas encima. Alguien copia tu frase más larga y le pone «el profe se enojó». Apagas la pantalla con la cara ardiendo y no comes."
         },
         {
           "id": "ignorar",
@@ -1358,7 +1492,9 @@
             "reputacion": -1
           },
           "exito": {},
-          "consecuencia": "Lees hasta el segundo párrafo y cierras. Sigues tocando. La frase de los tres años se queda igual en la pieza, parada en un rincón como una visita que nadie invitó, mientras afuera la siguen compartiendo."
+          "consecuencia": "Lees hasta el segundo párrafo y cierras. Sigues tocando. La frase de los tres años se queda igual en la pieza, parada en un rincón como una visita que nadie invitó, mientras afuera la siguen compartiendo.",
+          "siSale": "A la semana la gente comparte otra cosa. La frase se cansa de estar parada y se va sola. Sigues tocando, y un día notas que tienes los hombros sueltos.",
+          "siNoSale": "En la sala de profesores alguien te pregunta si leíste lo que salió. Dices que no, y es peor. Todos saben algo de tu música que tú no terminaste de leer."
         }
       ],
       "escena": "escena_37"
@@ -1392,7 +1528,9 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Alguien más contesta los correos. Cuesta soltar, la mano se te va sola al teléfono, y se nota en lo que entra."
+          "consecuencia": "Desde ahora alguien más contesta los correos. Cuesta soltar, la mano se te va sola al teléfono. Falta ver si se nota en lo que entra.",
+          "siSale": "Al mes llega un correo con tres toques confirmados, uno en Santiago, y una entrevista agendada. No moviste un dedo. La mano igual se te va al teléfono, de puro hábito.",
+          "siNoSale": "Pasan los meses y de la oficina llegan boletines, no toques. Cuando alguien de acá te ofrece uno, tienes que decirle que escriba a Santiago. Lo dices con la cara caliente."
         },
         {
           "id": "prueba",
@@ -1404,7 +1542,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Contestas el correo con una contrapropuesta: un año, solo toques, nada de prensa ni contratos. Lo relees cuatro veces buscando dónde suena a desconfianza. Suena en todas partes, y lo mandas igual."
+          "consecuencia": "Contestas el correo con una contrapropuesta: un año, solo toques, nada de prensa ni contratos. Lo relees cuatro veces buscando dónde suena a desconfianza. Suena en todas partes, y lo mandas igual.",
+          "siSale": "Aceptan el año de prueba sin discutir y te presentan por correo a quien arma las giras, con teléfono directo. La desconfianza, al parecer, no les molestó.",
+          "siNoSale": "Responden que así no trabajan, cordiales, con copia a dos personas que no conoces. Cuatro horas redactando. Cierras el correo y vuelves a tu planilla."
         },
         {
           "id": "consultar",
@@ -1417,7 +1557,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Dos horas de llamadas y un café largo. Les lees el correo en voz alta y cada uno entiende el veinte por ciento de una manera distinta. Vuelves a la casa con la respuesta todavía sin escribir."
+          "consecuencia": "Dos horas de llamadas y un café largo. Les lees el correo en voz alta y cada uno entiende el veinte por ciento de una manera distinta. Vuelves a la casa con la respuesta todavía sin escribir.",
+          "siSale": "Uno de ellos conoce a alguien que firmó con una oficina así y te pasa el número. Escribes la respuesta al día siguiente, corta, sabiendo qué preguntar.",
+          "siNoSale": "Cada uno opina distinto y con la misma seguridad. Te acuestas con tres consejos que se anulan y el correo abierto en la pantalla, brillando en la pieza oscura."
         },
         {
           "id": "solo",
@@ -1426,7 +1568,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Respondes que gracias, que por ahora no. Después abres tu planilla, la de los toques y los correos pendientes, y la ordenas hasta tarde. Es poca cosa y es toda tuya, celda por celda."
+          "consecuencia": "Respondes que gracias, que por ahora no. Después abres tu planilla, la de los toques y los correos pendientes, y la ordenas hasta tarde. Es poca cosa y es toda tuya, celda por celda.",
+          "siSale": "Cierras la planilla pasada la una, con todo en su fila. Sabes qué toque viene, a quién le debes un correo y cuánto entra. Duermes de corrido.",
+          "siNoSale": "Ordenando encuentras dos correos de hace un mes sin contestar. Los respondes pidiendo disculpas, tarde, con los ojos irritados. El veinte por ciento te queda zumbando un rato."
         }
       ],
       "escena": "escena_24"
@@ -1457,6 +1601,8 @@
             "horasSemana": 0
           },
           "consecuencia": "Un fin de semana de planillas, con la espalda hecha un nudo. Desde ahora, cada mes entra algo sin que hagas nada.",
+          "siSale": "El lunes el sistema muestra el catálogo completo, cada tema con su código y tus partes. A fin de mes entran cuarenta lucas. Las miras como se mira una planta que prendió.",
+          "siNoSale": "El sistema rechaza la mitad por un dato de las partes mal puesto. Un fin de semana entero, la espalda hecha un nudo, y hay que empezar de nuevo. Todavía no entra nada.",
           "fracaso": {}
         },
         {
@@ -1473,7 +1619,9 @@
           },
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Tres horas con el formulario y solo los temas recientes. Los viejos quedan donde estaban, sin inscribir. El té termina de enfriarse mientras copias códigos con un dedo, mirando dos veces cada número."
+          "consecuencia": "Tres horas con el formulario y solo los temas recientes. Los viejos quedan donde estaban, sin inscribir. El té termina de enfriarse mientras copias códigos con un dedo, mirando dos veces cada número.",
+          "siSale": "La inscripción queda aceptada a la primera. Veinte lucas al mes, por lo nuevo. Los temas viejos esperan en su carpeta, sin apuro y sin dueño anotado.",
+          "siNoSale": "Copiaste mal un código, uno solo, y el formulario vuelve con observaciones. Tres horas y un té perdido. Lo dejas abierto en la pantalla, para otro día."
         },
         {
           "id": "gestor",
@@ -1490,7 +1638,9 @@
           },
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Sesenta lucas y una hora juntando claves y archivos para dárselos a otra persona. Es extraño entregar la lista completa de lo que has hecho a alguien que la mira como se mira una cuenta de la luz."
+          "consecuencia": "Sesenta lucas y una hora juntando claves y archivos para dárselos a otra persona. Es extraño entregar la lista completa de lo que has hecho a alguien que la mira como se mira una cuenta de la luz.",
+          "siSale": "En diez días te manda un correo de dos líneas: todo inscrito. Desde ahí entran treinta y cinco lucas cada mes, y tú no abriste el formulario ni una vez.",
+          "siNoSale": "Pasan las semanas y no avisa nada. Cuando preguntas, dice que faltan documentos y que hay cola. Las sesenta lucas ya las tiene. Tu lista sigue sin inscribir."
         },
         {
           "id": "despues",
@@ -1501,7 +1651,9 @@
             "credibilidad": -1
           },
           "exito": {},
-          "consecuencia": "Cierras el formulario y lavas la taza. La mitad de tus temas sigue sonando por ahí sin que nadie anote a nombre de quién. Esta noche no pasa nada; es de esas cosas que no pasan hasta que ya pasaron."
+          "consecuencia": "Cierras el formulario y lavas la taza. La mitad de tus temas sigue sonando por ahí sin que nadie anote a nombre de quién. Esta noche no pasa nada; es de esas cosas que no pasan hasta que ya pasaron.",
+          "siSale": "Te acuestas temprano. El formulario seguirá ahí la otra semana, con las mismas casillas, y esta noche el cuerpo pedía cama y no códigos.",
+          "siNoSale": "Un mes después te piden los datos de inscripción de un tema para pasarlo en una radio y no los tienes. Lo explicas por correo, con frases torpes. No lo pasan."
         }
       ],
       "escena": "escena_23"
@@ -1531,7 +1683,9 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Doce personas te muestran sus primeros temas, con la voz baja y mirando el suelo. Te acuerdas del tuyo."
+          "consecuencia": "Doce personas te muestran sus primeros temas, con la voz baja y mirando el suelo. Te acuerdas del tuyo.",
+          "siSale": "La última clase escuchan los doce temas seguidos, con las luces apagadas. El centro cultural te paga las cuatrocientas cincuenta lucas y pregunta por el próximo semestre.",
+          "siNoSale": "Al segundo mes quedan cuatro alumnos y el centro cultural suspende el taller sin pagarte. Borras la pizarra despacio, con el polvo del plumón metido en las uñas."
         },
         {
           "id": "corto",
@@ -1545,7 +1699,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Cuatro sesiones y una pizarra que por una vez no lleva fechas ni batallas. Preparas cada clase la noche anterior, y frente a ellos te descubres hablando más lento que de costumbre, mostrando con las manos."
+          "consecuencia": "Cuatro sesiones y una pizarra que por una vez no lleva fechas ni batallas. Preparas cada clase la noche anterior, y frente a ellos te descubres hablando más lento que de costumbre, mostrando con las manos.",
+          "siSale": "En la cuarta sesión una alumna trae un tema hecho con el ruido de su lavadora, y es bueno. Te pagan las ciento cincuenta lucas y dos alumnos te piden el correo.",
+          "siNoSale": "A la segunda sesión llegan tres personas y el centro cultural cancela las otras dos. El pago se cae con ellas. Ocho horas preparando clases que nadie va a oír."
         },
         {
           "id": "ciclo",
@@ -1564,6 +1720,8 @@
             "horasSemana": 4
           },
           "consecuencia": "Si aceptan, tienes una entrada fija a fin de mes y un grupo que crece contigo.",
+          "siSale": "Aceptan. Ciento cincuenta lucas a fin de mes y una sala con tu horario pegado en la puerta. La primera tarde llegan caras que no conoces, con cuadernos nuevos.",
+          "siNoSale": "Responden que no hay presupuesto para algo permanente, quizás el otro año. Veinticuatro horas armando un programa que queda en un archivo. Lo cierras con los ojos secos.",
           "fracaso": {}
         },
         {
@@ -1575,7 +1733,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Les dices que no y les das el dato de alguien que sí sabe enseñar esto. Te lo agradecen de verdad. Sales del centro cultural con las manos libres y un número nuevo guardado en el teléfono."
+          "consecuencia": "Les dices que no y les das el dato de alguien que sí sabe enseñar esto. Te lo agradecen de verdad. Sales del centro cultural con las manos libres y un número nuevo guardado en el teléfono.",
+          "siSale": "El recomendado te llama esa misma tarde para agradecer y hablan media hora de máquinas. Queda de avisarte cuando sepa de un toque. Enseñar sigue sin ser lo tuyo.",
+          "siNoSale": "Pasando frente al centro cultural ves por la ventana la sala llena y a otro en la pizarra. No te arrepientes del todo. Algo chico, igual, te raspa por dentro."
         }
       ],
       "escena": "escena_65"
@@ -1610,6 +1770,8 @@
             "oyentes": 5
           },
           "consecuencia": "Versión 41, la última. Suena peor de lo que creías y mejor de lo que temías. Apagas la pantalla y el estómago tarda un rato en soltarse.",
+          "siSale": "Al otro día hay cinco reproducciones y un mensaje corto de alguien que lo oyó entero. Nadie nota lo que a ti te quitó ocho meses. El tema ya no es solamente tuyo.",
+          "siNoSale": "La subida se queda pegada en un error de formato y a las dos de la mañana desistes. El tema sigue en tu computador, en su versión 41, y tú con las manos todavía húmedas.",
           "fracaso": {}
         },
         {
@@ -1624,7 +1786,9 @@
           "cantidades": {
             "cancionesTerminadas": 1
           },
-          "consecuencia": "Tres cosas en un papel pegado a la pantalla. Las haces y las tachas. Está terminado porque dijiste que estaba terminado.",
+          "consecuencia": "Tres cosas en un papel pegado a la pantalla. Las haces y las tachas, una por una. La regla es tuya: con la tercera se acaba.",
+          "siSale": "Lo escuchas el domingo con los audífonos, de corrido, sin anotar nada. Dura tres minutos y medio y termina donde tiene que terminar.",
+          "siNoSale": "El lunes lo escuchas camino al trabajo y aparece una cuarta cosa, y detrás una quinta. Despegas el papel de la pantalla y abres la versión 42 con la mandíbula apretada.",
           "fracaso": {}
         },
         {
@@ -1637,6 +1801,8 @@
             "vinculos": 1
           },
           "consecuencia": "Te responde con una sola frase, sin saludo. Era eso, y una parte de ti lo sabía hace meses.",
+          "siSale": "Cambias eso esa misma noche y le escribes para darle las gracias. Te contesta que le mandes lo próximo antes de que pasen otros ocho meses.",
+          "siNoSale": "La frase es cierta, pero no sabes cómo arreglarlo. Respondes un gracias seco y el tema queda igual que antes, ahora con un defecto que tiene nombre.",
           "fracaso": {}
         },
         {
@@ -1648,7 +1814,9 @@
             "credibilidad": -1
           },
           "exito": {},
-          "consecuencia": "Corres el cursor lejos de «borrar todo» y arrastras las cuarenta versiones a una carpeta con fecha. Abres un proyecto en blanco. El silencio del archivo nuevo dura un rato largo, y las manos no saben por dónde entrar."
+          "consecuencia": "Corres el cursor lejos de «borrar todo» y arrastras las cuarenta versiones a una carpeta con fecha. Abres un proyecto en blanco. El silencio del archivo nuevo dura un rato largo, y las manos no saben por dónde entrar.",
+          "siSale": "A la media hora aparece un acorde y después otro. No se parece en nada al tema viejo, y eso te afloja los hombros.",
+          "siNoSale": "Cierras el proyecto en blanco sin haber grabado una nota. En la carpeta con fecha quedan ocho meses que nadie va a oír, y tú sabes perfectamente quién los puso ahí."
         }
       ],
       "escena": "escena_21"
@@ -1680,6 +1848,8 @@
             ]
           },
           "consecuencia": "Tocan mal y fuerte durante tres horas. Te duelen las manos, tienes los dedos tiesos de frío y te ríes sin saber bien de qué.",
+          "siSale": "Al final el de la batería te pide el número y dice que se juntan todas las semanas. Es la primera vez que tocas con gente mirándote las manos, y nadie se fue.",
+          "siNoSale": "Entras tarde en casi todos los cambios y en un momento bajas el volumen del teclado hasta quedar afuera. Nadie lo comenta. Guardas los cables con la cara caliente a pesar del frío.",
           "fracaso": {}
         },
         {
@@ -1692,7 +1862,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "{frag:vas_de_publico}"
+          "consecuencia": "{frag:vas_de_publico}",
+          "siSale": "En un descanso conversas con uno de los guitarristas sobre cuerdas y sobre el frío. Te vas con un número anotado y con olor a parafina en la parka.",
+          "siNoSale": "Te quedas tres horas apoyado en la pared, cerca de la puerta, sin encontrar por dónde entrar a la conversación. Te despides con la mano y nadie se da vuelta del todo."
         },
         {
           "id": "grabar",
@@ -1704,7 +1876,9 @@
             "credibilidad": 1,
             "contactos": 1
           },
-          "consecuencia": "Dos micrófonos mal puestos, uno colgado de un clavo. La grabación suena a garaje y a ellos les parece un disco.",
+          "consecuencia": "Dos micrófonos mal puestos, uno colgado de un clavo. La grabación suena a garaje. Se la pones ahí mismo y ellos escuchan con las manos en los bolsillos.",
+          "siSale": "El de la batería pide oírla otra vez. Te preguntan si puedes volver con los micrófonos, y uno ya anda buscando dónde poner un segundo clavo.",
+          "siNoSale": "La batería tapa todo y las guitarras suenan como desde otra casa. Dicen que está bien, gracias, y vuelven a tocar. Enrollas los cables con los dedos tiesos, sin apuro por terminar.",
           "fracaso": {}
         },
         {
@@ -1716,7 +1890,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Contestas que gracias, que otra vez. Esa noche trabajas en tu pieza con los audífonos puestos y la estufa cerca, y entre una idea y otra piensas en el garaje, en la batería sonando fuerte sin ti."
+          "consecuencia": "Contestas que gracias, que otra vez. Esa noche trabajas en tu pieza con los audífonos puestos y la estufa cerca, y entre una idea y otra piensas en el garaje, en la batería sonando fuerte sin ti.",
+          "siSale": "La idea que buscabas aparece pasada la medianoche y la dejas grabada. Apagas la estufa con el cuerpo cansado de buena manera.",
+          "siNoSale": "No sale nada que valga la pena guardar. A la semana sabes que se volvieron a juntar en el garaje y que esta vez no te avisaron."
         }
       ],
       "escena": "escena_66"
@@ -1744,6 +1920,8 @@
             "credibilidad": 1
           },
           "consecuencia": "En la media hora de probarlo aprendes más que en las dos de mirar. Las manos entienden lo que la pantalla solo explicaba.",
+          "siSale": "El bombo deja de pelear con el bajo. Guardas el proyecto, lo escuchas una vez más con los ojos cerrados y te acuestas sabiendo una sola cosa nueva, pero sabiéndola.",
+          "siNoSale": "Giras la perilla en ambos sentidos y el tema suena distinto, no mejor. A las cinco ya no distingues una versión de otra y los ojos te arden más que antes.",
           "fracaso": {}
         },
         {
@@ -1755,7 +1933,9 @@
             "salud": 1
           },
           "fracaso": {},
-          "consecuencia": "{frag:duermes}"
+          "consecuencia": "{frag:duermes}",
+          "siSale": "Despiertas antes que el despertador, sin arena en los párpados. El ukelele quedó sobre la silla y lo afinas mientras hierve el agua.",
+          "siNoSale": "Das vueltas una hora con una voz explicando compresores dentro de la cabeza. Duermes a medias y en la mañana el té frío sigue ahí, junto a la pantalla apagada."
         },
         {
           "id": "copiar",
@@ -1767,6 +1947,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Al terminar la copia entiendes por qué funciona, como se entiende un reloj después de desarmarlo. No se la muestras a nadie.",
+          "siSale": "Días después, en un tema tuyo, resuelves un puente con algo que salió de esa copia. Nadie más podría reconocerlo. Tú sí, y te quedas un rato mirando la pantalla.",
+          "siNoSale": "Diez horas y la copia suena casi igual, pero cuando vuelves a lo tuyo no sabes qué llevarte. Tienes todas las piezas sobre la mesa y ninguna encaja en otro lado.",
           "fracaso": {}
         },
         {
@@ -1778,7 +1960,9 @@
             "salud": -1
           },
           "exito": {},
-          "consecuencia": "El octavo tutorial, el noveno. Afuera pasa la primera micro y el vidrio se pone gris. Tienes la boca pastosa, el ukelele dormido en la falda y la cabeza llena de perillas que todavía no has girado con tus propias manos."
+          "consecuencia": "El octavo tutorial, el noveno. Afuera pasa la primera micro y el vidrio se pone gris. Tienes la boca pastosa, el ukelele dormido en la falda y la cabeza llena de perillas que todavía no has girado con tus propias manos.",
+          "siSale": "En el décimo alguien explica justo lo que te faltaba y lo anotas en un cuaderno, con letra chueca. Te lavas la cara y sales a hacer clases con eso en el bolsillo.",
+          "siNoSale": "Haces clases con la cabeza llena de algodón y un dolor fijo detrás del ojo derecho. De los nueve tutoriales recuerdas el color de una pantalla y nada más."
         }
       ],
       "escena": "escena_15"
@@ -1804,6 +1988,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Es tu nombre el que aparece, el mismo del libro de clases. Da más miedo y más orgullo.",
+          "siSale": "Aprietas guardar y la página te devuelve tu nombre en letras limpias, sobre tu cara. Nadie llama para reírse. Duermes bien por primera vez en tres días.",
+          "siNoSale": "La foto se ve oscura y el nombre parece el de un formulario de banco. Lo dejas así porque ya es tarde, y cada vez que abres la página miras hacia otro lado.",
           "fracaso": {}
         },
         {
@@ -1816,6 +2002,8 @@
             "oyentes": 3
           },
           "consecuencia": "Un nombre que nadie va a saber pronunciar, sobre una portada hecha con tus manos torpes. Te gusta igual.",
+          "siSale": "La portada se ve mejor en chico que en grande. Tres personas llegan al perfil esa semana, y una pregunta cómo se dice el nombre.",
+          "siNoSale": "A la mañana siguiente el alias te suena a nombre de perro ajeno y la portada se ve borrosa en el teléfono. Cuatro horas, y el campo del nombre vuelve a quedar en blanco.",
           "exito": {},
           "fracaso": {}
         },
@@ -1830,7 +2018,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Le escribes a alguien que dibuja y acuerdan veinte lucas. Le mandas el tema y dos frases torpes sobre lo que quisieras ver. Mientras esperas, el formulario sigue abierto, con el campo del nombre en blanco."
+          "consecuencia": "Le escribes a alguien que dibuja y acuerdan veinte lucas. Le mandas el tema y dos frases torpes sobre lo que quisieras ver. Mientras esperas, el formulario sigue abierto, con el campo del nombre en blanco.",
+          "siSale": "El dibujo llega el domingo: una ventana encendida, casi sin color. Es mejor que tus dos frases. Pagas las veinte lucas y te dice que le avises para el próximo tema.",
+          "siNoSale": "El dibujo llega y no es tu tema: demasiado color, una figura que no eres tú. Pagas las veinte lucas igual, das las gracias y lo guardas en una carpeta que no vas a abrir."
         },
         {
           "id": "postergar",
@@ -1841,7 +2031,9 @@
             "credibilidad": -1
           },
           "exito": {},
-          "consecuencia": "Bajas la tapa del computador por cuarta noche. El tema sigue en su carpeta, terminado y sin nombre, y tú te lavas los dientes mirando el lavamanos para no encontrarte en el espejo."
+          "consecuencia": "Bajas la tapa del computador por cuarta noche. El tema sigue en su carpeta, terminado y sin nombre, y tú te lavas los dientes mirando el lavamanos para no encontrarte en el espejo.",
+          "siSale": "Sin el formulario encima duermes de corrido. El tema no se va a ninguna parte, y a la mañana se te ocurre un nombre mientras esperas la micro.",
+          "siNoSale": "En la semana alguien te pregunta dónde se puede escuchar lo tuyo y contestas que pronto. La palabra te queda en la boca como un chicle viejo."
         }
       ],
       "escena": "escena_23"
@@ -1888,7 +2080,9 @@
           "cantidades": {
             "oyentes": 40
           },
-          "consecuencia": "Treinta minutos frente a gente que vino a ver a otros. Te tiemblan las piernas hasta el segundo tema. Algunos se quedan escuchando."
+          "consecuencia": "Eliges tu mejor grabación de un toque y la mandas. Si te eligen, son treinta minutos frente a gente que vino a ver a otros. Las piernas te tiemblan desde ya, sin escenario todavía.",
+          "siSale": "Te eligen. Tocas treinta minutos y hacia el cuarto tema unas cuarenta personas dejan la barra y se acercan al escenario. Te pagan cuarenta lucas en un sobre.",
+          "siNoSale": "El correo llega un lunes: eligieron a otro de acá. Lo lees dos veces, con el estómago apretado igual que antes, y vuelves a escuchar tu grabación buscando dónde estuvo la falla."
         },
         {
           "id": "adentro",
@@ -1900,6 +2094,8 @@
             "contactos": 1
           },
           "consecuencia": "Cargas cajas hasta que te duele la espalda, miras la prueba de sonido desde un rincón y aprendes cómo se arma un concierto grande.",
+          "siSale": "El sonidista te explica por qué pone cada micrófono donde lo pone y te anota su número en la mano, con plumón. No te lavas esa mano hasta el otro día.",
+          "siNoSale": "Nadie tiene tiempo para preguntas. Te mandan a cuidar una puerta lateral durante todo el concierto y lo oyes a través de una pared, con la espalda molida.",
           "fracaso": {}
         },
         {
@@ -1913,7 +2109,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Pagas las quince lucas de la entrada y miras el concierto desde el medio, fijándote en quién abre y cómo. Después esperas junto a la reja de atrás, con frío en los pies y una frase ensayada que se te va acortando."
+          "consecuencia": "Pagas las quince lucas de la entrada y miras el concierto desde el medio, fijándote en quién abre y cómo. Después esperas junto a la reja de atrás, con frío en los pies y una frase ensayada que se te va acortando.",
+          "siSale": "El que abrió sale a fumar y eres tú quien le habla. Conversan diez minutos junto a la reja y te da su correo. A la banda la ves pasar de lejos, y no importa.",
+          "siNoSale": "La banda sale por otra puerta, directo a una camioneta. Te quedas con la frase entera en la boca y los pies helados, y caminas a la casa con quince lucas menos."
         },
         {
           "id": "no",
@@ -1922,7 +2120,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "La noche del concierto te quedas trabajando un tema hasta tarde. El estómago se suelta de a poco, y no sientes haber perdido nada que fuera tuyo.",
+          "siNoSale": "La noche del concierto ves las fotos en el teléfono. El que abrió tiene más o menos tu edad y un equipo parecido al tuyo. Dejas el teléfono boca abajo."
         }
       ],
       "escena": "escena_58"
@@ -1947,6 +2147,8 @@
           "ingreso": 150000,
           "versatil": true,
           "consecuencia": "A las dos de la mañana la abuela pide la cumbia. La pones y ella baila con los zapatos en la mano. Es un oficio también.",
+          "siSale": "El novio te paga las ciento cincuenta lucas a las cuatro, con la corbata en el bolsillo. Te zumban los oídos y los pies te duelen como después de un día entero de clases.",
+          "siNoSale": "A las tres se corta la luz del salón y tu computador no vuelve a partir. Alguien enchufa un teléfono al parlante. De la plata no se habla, y tú guardas los cables sin mirar a nadie.",
           "exito": {},
           "fracaso": {}
         },
@@ -1966,7 +2168,9 @@
           "cantidades": {
             "oyentes": 10
           },
-          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista de baile se vacía de a poco y tú lo sabes antes que nadie."
+          "consecuencia": "Si funciona, alguien pregunta de quién era. Si no, la pista de baile se vacía de a poco y tú lo sabes antes que nadie.",
+          "siSale": "Un primo de la novia se acerca a preguntar de quién era eso. Le dices que tuyo. Te pagan las ciento cincuenta lucas y diez personas se van con tu nombre en el teléfono.",
+          "siNoSale": "Con tu segundo tema quedan tres personas en la pista. El novio viene a pedirte, por favor, lo de siempre. Al cierre dice que la plata la conversan otro día, y te arde la cara al desenchufar."
         },
         {
           "id": "recomendar",
@@ -1977,7 +2181,9 @@
             "contactos": 1
           },
           "fracaso": {},
-          "consecuencia": "Les das el número de alguien que hace esto todos los fines de semana y anotas el de ellos en tu teléfono, con el vaso de plástico sujeto entre los dientes. Las cinco horas de lo que pida la gente van a ser de otro."
+          "consecuencia": "Les das el número de alguien que hace esto todos los fines de semana y anotas el de ellos en tu teléfono, con el vaso de plástico sujeto entre los dientes. Las cinco horas de lo que pida la gente van a ser de otro.",
+          "siSale": "Un mes después la novia te escribe para agradecer el dato: la fiesta salió bien. Dice que te va a tener presente para algo más parecido a lo tuyo.",
+          "siNoSale": "El que recomendaste no les contesta nunca. La pareja termina resolviendo sola, y tu número queda en sus teléfonos como el del que dio un mal dato."
         },
         {
           "id": "no",
@@ -1988,7 +2194,9 @@
             "contactos": -1
           },
           "exito": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "La pareja lo toma bien y brindan contigo igual. Terminas el vaso de plástico tranquilo, sin cinco horas de cumbias por delante.",
+          "siNoSale": "La pareja sonríe corto y se va a conversar con otro. El que te los presentó te mira un segundo de más, y sientes que algo se cerró ahí, sin ruido."
         }
       ],
       "escena": "escena_38"
@@ -2016,6 +2224,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Un lugar donde sonar fuerte sin pensar en los vecinos. Y gente al lado que escucha lo que haces, que es lo que más asusta.",
+          "siSale": "La primera noche subes el volumen hasta donde nunca pudiste. Alguien de otro proyecto asoma la cabeza, escucha un rato y pregunta cómo hiciste ese bajo.",
+          "siNoSale": "Las noventa lucas salen de tu cuenta y te toca un horario en que casi siempre estás haciendo clases. Vas dos veces en el mes, y la estufa ni alcanza a entibiar.",
           "fracaso": {}
         },
         {
@@ -2031,7 +2241,9 @@
             "oyentes": 5
           },
           "fracaso": {},
-          "consecuencia": "Los viernes dejas la parka sobre un amplificador y tocas cuando llega tu turno, con la estufa a la espalda y unas pocas personas sentadas en el suelo. Después enrollas tus cables y la sala sigue siendo de otros."
+          "consecuencia": "Los viernes dejas la parka sobre un amplificador y tocas cuando llega tu turno, con la estufa a la espalda y unas pocas personas sentadas en el suelo. Después enrollas tus cables y la sala sigue siendo de otros.",
+          "siSale": "El tercer viernes cinco personas se quedan hasta tu último tema. Una te ayuda a enrollar los cables y pregunta si vienes el próximo.",
+          "siNoSale": "Tu turno llega tarde, cuando casi todos se fueron. Tocas para dos que conversan junto a la estufa, y recoges tu parka del amplificador sin que nadie levante la vista."
         },
         {
           "id": "canje",
@@ -2047,7 +2259,9 @@
           "fracaso": {
             "contactos": -1
           },
-          "consecuencia": "Lo propones en la sala misma, de pie, con la alfombra de las paredes tragándose tu voz: clases de producción a cambio del cupo. Los del colectivo se miran entre ellos antes de contestar, y tú cuentas las manchas del piso."
+          "consecuencia": "Lo propones en la sala misma, de pie, con la alfombra de las paredes tragándose tu voz: clases de producción a cambio del cupo. Los del colectivo se miran entre ellos antes de contestar, y tú cuentas las manchas del piso.",
+          "siSale": "Dicen que sí: clases a cambio del cupo. En la primera se sientan seis en el suelo y tú explicas con la voz de la sala de clases, que aquí también sirve.",
+          "siNoSale": "Dicen que las reglas son las reglas y que todos pagan. Uno agrega que acá nadie pidió clases. Sales con las orejas rojas, y la alfombra de las paredes se traga también tu despedida."
         },
         {
           "id": "no",
@@ -2056,7 +2270,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Agradeces el cupo y vuelves a tu pieza, donde nadie pone horario ni reglas. La mesa, la lámpara, los audífonos por los vecinos. Cabe lo que necesitas y nadie más, y esta noche eso te parece suficiente."
+          "consecuencia": "Agradeces el cupo y vuelves a tu pieza, donde nadie pone horario ni reglas. La mesa, la lámpara, los audífonos por los vecinos. Cabe lo que necesitas y nadie más, y esta noche eso te parece suficiente.",
+          "siSale": "Trabajas hasta la una sin mirar el reloj. La lámpara, la mesa, el tema avanzando despacio. No echas de menos ninguna sala.",
+          "siNoSale": "Hacia las once el vecino golpea la pared, dos veces. Bajas el volumen aunque con audífonos nadie más te oye, y te acuerdas de la estufa que no daba abasto."
         }
       ],
       "escena": "escena_36"
@@ -2093,7 +2309,9 @@
           "cantidades": {
             "oyentes": 80
           },
-          "consecuencia": "Una semana de publicar todos los días, con sueño y sin ganas. Es agotador, y se nota en los números."
+          "consecuencia": "Una semana de publicar todos los días, con sueño y sin ganas. Es agotador, y se nota en los números.",
+          "siSale": "El domingo hay ochenta personas nuevas escuchándote y dos mensajes de gente que no conoces. Tienes ojeras y la voz gastada de hablarle a un teléfono.",
+          "siNoSale": "El video del desconocido sigue subiendo y lo tuyo no lo mira nadie. El jueves publicas algo que te da vergüenza a la hora, y lo dejas porque borrarlo se notaría más."
         },
         {
           "id": "publicar",
@@ -2112,7 +2330,9 @@
           },
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Seis horas para cerrar lo que el video apenas mostraba. Subes el tema completo con el celular todavía vibrando sobre la mesa y el cuello tenso, apurado como quien corre al paradero con la plata en la mano."
+          "consecuencia": "Seis horas para cerrar lo que el video apenas mostraba. Lo dejas listo para subir con el celular todavía vibrando sobre la mesa y el cuello tenso, apurado como quien corre al paradero con la plata en la mano.",
+          "siSale": "Queda arriba el viernes, con tu nombre. Cuarenta personas llegan desde el video y lo escuchan hasta el final, que es la parte que el video no mostraba.",
+          "siNoSale": "La plataforma lo deja en revisión y pasan los días. Cuando llega el aviso de rechazo por el formato, el video ya no lo comparte nadie y tú tienes el cuello hecho un nudo."
         },
         {
           "id": "credito",
@@ -2127,7 +2347,9 @@
             "oyentes": 30
           },
           "fracaso": {},
-          "consecuencia": "Le escribes a la cuenta un mensaje corto y amable: que el tema es tuyo, que si puede poner tu nombre. Lo mandas y vuelves a mirar el contador de vistas, que sube sin saber quién eres."
+          "consecuencia": "Le escribes a la cuenta un mensaje corto y amable: que el tema es tuyo, que si puede poner tu nombre. Lo mandas y vuelves a mirar el contador de vistas, que sube sin saber quién eres.",
+          "siSale": "Contesta al rato, con disculpas, y pone tu nombre arriba del video. Treinta personas llegan a tu perfil esa noche, y la cuenta te pide que le avises cuando saques algo.",
+          "siNoSale": "El mensaje queda en visto. El contador sigue subiendo durante tres días y después se detiene, sin que tu nombre haya aparecido en ninguna parte."
         },
         {
           "id": "mirar",
@@ -2139,7 +2361,9 @@
           },
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Dejas el celular vibrando y sigues tocando. De vez en cuando miras el número, más grande cada vez, igual que se mira pasar un barco por el estrecho: de lejos y sin hacerle señas."
+          "consecuencia": "Dejas el celular vibrando y sigues tocando. De vez en cuando miras el número, más grande cada vez, igual que se mira pasar un barco por el estrecho: de lejos y sin hacerle señas.",
+          "siSale": "Unos diez dan contigo por su cuenta, buscando el tema. Terminas lo que estabas tocando y recién entonces tomas el teléfono.",
+          "siNoSale": "Al otro día el celular amanece quieto. Nadie llegó hasta ti. Durante el desayuno revisas el número dos veces, aunque ya sabes que no va a moverse."
         }
       ],
       "escena": "escena_37"
@@ -2179,7 +2403,9 @@
           "cantidades": {
             "oyentes": 20
           },
-          "consecuencia": "Cueca no es. Pero a la tercera canción hay gente moviéndose, con el vaso en alto para no botarlo."
+          "consecuencia": "Cueca no es. Tocas lo tuyo bajo el toldo, con aserrín en los zapatos, atento a si a la tercera canción alguien se mueve.",
+          "siSale": "A la tercera canción dos parejas se paran y encuentran un paso. Terminas con veinte personas frente al toldo y cincuenta lucas en el bolsillo de la camisa.",
+          "siNoSale": "A la tercera canción el dueño de la fonda se acerca y te pide, con la mano en tu hombro, que pares. Ponen cuecas grabadas. Guardas todo con la cara ardiendo y sin plata."
         },
         {
           "id": "repertorio",
@@ -2197,7 +2423,9 @@
               "primer_concierto_pagado"
             ]
           },
-          "consecuencia": "Cumbias, cuecas y un par de clásicos que te sabes desde niño sin haberlos elegido. Te pagan y te piden para el próximo año.",
+          "consecuencia": "Cumbias, cuecas y un par de clásicos que te sabes desde niño sin haberlos elegido. Doce horas armándolos. Si te piden para el próximo año, se sabrá al apagarse la parrilla.",
+          "siSale": "La pista se llena con la segunda cumbia y no se vacía. Al apagarse la parrilla te pasan las ochenta lucas y te piden el número para el próximo año.",
+          "siNoSale": "Te equivocas en la entrada de dos cuecas y los que bailan se detienen a mirarte. Antes de la medianoche ponen música grabada. Doce horas de ensayo, y vuelves sin un peso.",
           "fracaso": {}
         },
         {
@@ -2209,7 +2437,9 @@
           "ingreso": 40000,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Cinco horas detrás de un computador, bajo el toldo, poniendo cumbias y cuecas que eligieron otros. El aserrín se te mete en los zapatos. Al cierre te pasan las cuarenta lucas dobladas, con olor a parrilla."
+          "consecuencia": "Cinco horas detrás de un computador, bajo el toldo, poniendo cumbias y cuecas que eligieron otros. El aserrín se te mete en los zapatos.",
+          "siSale": "Al cierre te pasan las cuarenta lucas dobladas, con olor a parrilla. Nadie te miró en toda la noche, y a las dos estás en tu cama con humo en el pelo.",
+          "siNoSale": "Al cierre el encargado dice que la caja no dio y que te llama en la semana. Vuelves con las manos vacías y aserrín en los calcetines."
         },
         {
           "id": "no",
@@ -2220,7 +2450,9 @@
             "salud": 1
           },
           "fracaso": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Duermes hasta las once, almuerzas una empanada y caminas por la costanera vacía. El lunes vuelves a clases con el cuerpo entero.",
+          "siNoSale": "Los vecinos tienen su propia fonda hasta las cinco de la mañana. Descansas a medias, con la almohada sobre la cabeza y una cueca atravesando la pared."
         }
       ],
       "escena": "escena_67"
@@ -2247,6 +2479,8 @@
             "vinculos": 1
           },
           "consecuencia": "Te dice dos cosas duras, que recibes mirándote las manos, y una que no olvidas: «Esto es tuyo. Lo demás se aprende.»",
+          "siSale": "Cuando se acaba el disco pone agua a calentar y te pasa otra cinta de la caja. Te dice que vuelvas cuando tengas algo nuevo, sin avisar.",
+          "siNoSale": "Asientes a todo, pero de las dos cosas duras no entiendes bien ninguna y no te atreves a preguntar. Te vas con la frase buena y sin saber qué hacer con las otras.",
           "fracaso": {}
         },
         {
@@ -2262,7 +2496,9 @@
             "vinculos": -1,
             "contactos": -1
           },
-          "consecuencia": "A la primera observación levantas la mano, igual que un alumno. Julián detiene el disco cada vez y te deja hablar, con los ojos en la estufa. Tres horas así, tema por tema, y la garganta se te pone áspera de tanto tener argumentos."
+          "consecuencia": "A la primera observación levantas la mano, igual que un alumno. Julián detiene el disco cada vez y te deja hablar, con los ojos en la estufa. Tres horas así, tema por tema, y la garganta se te pone áspera de tanto tener argumentos.",
+          "siSale": "En el sexto tema Julián se ríe por primera vez y dice que en eso tienes razón, que él habría hecho lo mismo. Lo demás lo sostiene, y tú ya no levantas la mano.",
+          "siNoSale": "Al final Julián guarda el disco en su funda y dice que entonces no necesitabas que él lo escuchara. No te ofrece la caja de cintas. La puerta se cierra antes de que llegues a la reja."
         },
         {
           "id": "tocar",
@@ -2285,7 +2521,9 @@
           "cantidades": {
             "oyentes": 15
           },
-          "consecuencia": "Su guitarra entra sobre tu base con cuidado, medio compás tarde. Al final te pregunta si puede grabarlo para él.",
+          "consecuencia": "Se lo propones con el disco todavía sonando. Julián mira hacia su guitarra y no contesta al tiro. Si entra sobre tu base, va a entrar con cuidado, medio compás tarde.",
+          "siSale": "Entra medio compás tarde y se queda. Lo graban con la estufa crujiendo al fondo, y unas quince personas lo escuchan esa semana preguntando quién es el de la guitarra.",
+          "siNoSale": "Julián toca cuatro compases, deja la guitarra contra la pared y dice que eso ya no es para sus dedos. Ocho horas preparando la base, y vuelves con ella intacta.",
           "fracaso": {}
         },
         {
@@ -2297,7 +2535,9 @@
             "vinculos": -1
           },
           "exito": {},
-          "consecuencia": "Le devuelves la caja de cintas con cuidado y dices que hoy no, que otro día. Julián asiente y te acompaña hasta la puerta. Caminas con olor a leña en la ropa y el disco sin escuchar bajo el brazo."
+          "consecuencia": "Le devuelves la caja de cintas con cuidado y dices que hoy no, que otro día. Julián asiente y te acompaña hasta la puerta. Caminas con olor a leña en la ropa y el disco sin escuchar bajo el brazo.",
+          "siSale": "En tu casa lo escuchas solo, con la luz apagada, y anotas tres cosas que él te habría dicho. Julián te saluda igual la semana siguiente.",
+          "siNoSale": "Pasan las semanas y el otro día no llega. Cuando te cruzas con Julián en la calle te saluda con la cabeza, desde la otra vereda, y no menciona el disco."
         }
       ],
       "escena": "escena_49"
@@ -2331,7 +2571,9 @@
           "cantidades": {
             "oyentes": 30
           },
-          "consecuencia": "La caja llega un martes, húmeda de lluvia. Abres una copia y la pones. Eso nadie te lo puede quitar."
+          "consecuencia": "La caja llega un martes, húmeda de lluvia. Abres una copia y la pones. Eso nadie te lo puede quitar.",
+          "siSale": "Toque a toque las copias van saliendo de la caja y juntas trescientas lucas. Treinta personas se llevan tus dos temas bajo el brazo, envueltos en una bolsa por la lluvia.",
+          "siNoSale": "En los toques la gente mira la funda, pregunta el precio y la devuelve a la mesa. La caja queda bajo tu cama, casi llena, y las cuatrocientas cincuenta lucas ya salieron de la cuenta."
         },
         {
           "id": "casete",
@@ -2345,7 +2587,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Cuarenta lucas en cintas vírgenes y ocho horas copiando de a una, escribiendo cada carátula con lápiz pasta hasta que se te acalambra la mano. Treinta casetes en una caja de zapatos, y una lista corta de nombres."
+          "consecuencia": "Cuarenta lucas en cintas vírgenes y ocho horas copiando de a una, escribiendo cada carátula con lápiz pasta hasta que se te acalambra la mano. Treinta casetes en una caja de zapatos, y una lista corta de nombres.",
+          "siSale": "Dos semanas después uno de la lista te escribe: lo escuchó en el auto, ida y vuelta, y quiere saber cuándo tocas. Otro manda una foto de la carátula pegada en su muro.",
+          "siNoSale": "Entregas los treinta y nadie dice nada. Con el tiempo sabes que casi ninguno tiene dónde ponerlo. Cuarenta lucas y ocho horas guardadas en cajones ajenos."
         },
         {
           "id": "preventa",
@@ -2361,7 +2605,9 @@
           "fracaso": {
             "credibilidad": -1
           },
-          "consecuencia": "Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo, y te toca escucharlo."
+          "consecuencia": "Si se junta, la gente que te sigue te lo dijo con plata. Si no, también te dijo algo, y te toca escucharlo.",
+          "siSale": "La cuenta llega a doscientas cincuenta lucas dos días antes del cierre. Lees la lista de nombres despacio, uno por uno, y reconoces menos de la mitad.",
+          "siNoSale": "Al cierre falta más de la mitad. Devuelves la plata a los pocos que pusieron y publicas un aviso corto, con la cara caliente, diciendo que no se prensa."
         },
         {
           "id": "no",
@@ -2370,7 +2616,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Respondes el correo de la planta con un no amable y vuelves a la aguja y al disco ajeno. Tus dos temas siguen donde estaban, sin peso y sin funda, sonando en teléfonos. La plata se queda en la cuenta."
+          "consecuencia": "Respondes el correo de la planta con un no amable y vuelves a la aguja y al disco ajeno. Tus dos temas siguen donde estaban, sin peso y sin funda, sonando en teléfonos. La plata se queda en la cuenta.",
+          "siSale": "Esa noche revisas la cuenta y los números calzan hasta fin de mes. El disco ajeno llega al final de la cara y lo das vuelta sin pensar en fundas.",
+          "siNoSale": "En tu próximo toque alguien pregunta si tienes algo para llevarse. Le dictas un enlace y lo ves anotarlo mal en el teléfono."
         }
       ],
       "escena": "escena_48"
@@ -2418,7 +2666,9 @@
           "cantidades": {
             "oyentes": 150
           },
-          "consecuencia": "Un escenario chico de un festival grande, a las cuatro de la tarde, con el sol en la cara. Hay cien personas y dos te buscan después."
+          "consecuencia": "Mandas la grabación, la ficha y una razón que te costó toda la noche. Te imaginas un escenario chico de un festival grande, a las cuatro de la tarde, con el sol en la cara. Ahora toca esperar.",
+          "siSale": "Quedas. Escenario chico, cuatro de la tarde, ciento cincuenta personas que no saben de dónde vienes hasta que lo dices al micrófono. Te pagan ciento cincuenta lucas.",
+          "siNoSale": "La respuesta llega en un correo igual para todos: este año no. Las sesenta lucas del material ya se gastaron, y no sabes si alguien leyó entera la razón que te costó una noche."
         },
         {
           "id": "duo",
@@ -2443,11 +2693,13 @@
           "cantidades": {
             "oyentes": 80
           },
-          "consecuencia": "Llamas a alguien de tu red y ensayan dieciséis horas para parecer dos que tocan juntos hace años. Juntan las sesenta lucas que cuesta preparar el material y escriben la razón entre ambos, peleando cada frase."
+          "consecuencia": "Llamas a alguien de tu red y ensayan dieciséis horas para parecer dos que tocan juntos hace años. Juntan las sesenta lucas que cuesta preparar el material y escriben la razón entre ambos, peleando cada frase.",
+          "siSale": "Los eligen. Tocan ante ochenta personas, lejos de la casa, y se reparten cien lucas en la vereda. En el viaje de vuelta ya hablan del dúo como de algo que existe.",
+          "siNoSale": "No quedan. Cada uno piensa que la frase del otro arruinó la razón, y se lo dicen por teléfono, mal. Las sesenta lucas se perdieron y pasan semanas sin escribirse."
         },
         {
           "id": "publico",
-          "texto": "Vas de público, con tus tarjetas y tus discos",
+          "texto": "Vas de público, con tus tarjetas y tu música en el teléfono",
           "prob": 75,
           "habilidad": "difusion",
           "horas": 6,
@@ -2456,7 +2708,9 @@
             "contactos": 2
           },
           "fracaso": {},
-          "consecuencia": "Ciento veinte lucas entre pasaje y entrada. Caminas el festival con la mochila llena de discos y las tarjetas en el bolsillo de la camisa, buscando el momento de acercarte a alguien sin que se note a qué viniste."
+          "consecuencia": "Ciento veinte lucas entre pasaje y entrada. Caminas el festival con los audífonos al cuello, tu música en el teléfono y las tarjetas en el bolsillo de la camisa, buscando el momento de acercarte a alguien sin que se note a qué viniste.",
+          "siSale": "Vuelves con dos tarjetas ajenas en el bolsillo de la camisa: alguien que programa una sala y escuchó medio tema con tus audífonos, y un sonidista que pidió el enlace.",
+          "siNoSale": "Todos van apurados hacia algún escenario. Vuelves con todas tus tarjetas, dobladas por el sudor, y ciento veinte lucas menos. Viste buenos conciertos, eso sí, solo."
         },
         {
           "id": "no",
@@ -2465,7 +2719,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "Cierras el formulario sin guardar y el café frío se va por el lavaplatos. La razón que pedían sigue sin aparecer. El festival va a ocurrir igual, lejos, un fin de semana en que tú estarás acá, tocando en la pieza."
+          "consecuencia": "Cierras el formulario sin guardar y el café frío se va por el lavaplatos. La razón que pedían sigue sin aparecer. El festival va a ocurrir igual, lejos, un fin de semana en que tú estarás acá, tocando en la pieza.",
+          "siSale": "Ese fin de semana terminas un tema que tenías trabado. Lavas la taza del café y no piensas en el festival hasta el lunes.",
+          "siNoSale": "Ese fin de semana ves las fotos de los emergentes de regiones. Tocas mal, distraído, y a la medianoche te sorprendes redactando la razón, ya sin formulario donde ponerla."
         }
       ],
       "escena": "escena_23"
@@ -2504,7 +2760,9 @@
           "cantidades": {
             "oyentes": 60
           },
-          "consecuencia": "Contestas con una cifra: doscientas lucas. Luego son doce horas con las partes del tema ajeno, cambiándole el pulso sin romperlo, con la presión nueva de que esta vez hay plata de por medio y un equipo esperando."
+          "consecuencia": "Contestas con una cifra: doscientas lucas. Luego son doce horas con las partes del tema ajeno, cambiándole el pulso sin romperlo, con la presión nueva de que esta vez hay plata de por medio y un equipo esperando.",
+          "siSale": "La aprueban al segundo envío. Las doscientas lucas llegan un viernes y sesenta personas escuchan la versión esa semana, con tu nombre al lado del suyo.",
+          "siNoSale": "Responden que no es lo que buscaban y que van a usar otra versión. Sobre las doscientas lucas, silencio. Te quedan doce horas de trabajo en una carpeta y un nudo bajo las costillas."
         },
         {
           "id": "credito",
@@ -2519,7 +2777,9 @@
           "cantidades": {
             "oyentes": 150
           },
-          "consecuencia": "Tu nombre después del suyo en todas las plataformas, entre paréntesis. Entra gente que no sabía que existías, ni dónde queda tu ciudad.",
+          "consecuencia": "Doce horas sin cobrar. Si la publican, tu nombre va después del suyo en todas las plataformas, entre paréntesis, a la vista de gente que no sabe que existes ni dónde queda tu ciudad.",
+          "siSale": "La publican un jueves. Ciento cincuenta personas la escuchan en pocos días, y alguna pregunta en los comentarios quién es el del paréntesis.",
+          "siNoSale": "La versión no sale. Publican la canción sola y a ti te mandan un correo de dos líneas, con las gracias. Doce horas sin cobrar, y ahora también sin nombre.",
           "fracaso": {}
         },
         {
@@ -2535,7 +2795,9 @@
           "fracaso": {
             "contactos": -1
           },
-          "consecuencia": "En vez de mandar la versión escribes un correo que te toma cuatro horas: un tema nuevo, los dos nombres al mismo tamaño. Lo mandas a Santiago y te quedas con el estómago suelto de quien pidió más de lo que le ofrecían."
+          "consecuencia": "En vez de mandar la versión escribes un correo que te toma cuatro horas: un tema nuevo, los dos nombres al mismo tamaño. Lo mandas a Santiago y te quedas con el estómago suelto de quien pidió más de lo que le ofrecían.",
+          "siSale": "Contesta el artista mismo, no su equipo: que sí, que le gusta la idea, que le mandes una base. Guardas dos números nuevos en el teléfono, los dos de Santiago.",
+          "siNoSale": "Contesta el equipo, en tres líneas: pedían una versión, nada más, y ya se la encargaron a otro. Cierras el correo con las orejas ardiendo."
         },
         {
           "id": "no",
@@ -2546,7 +2808,9 @@
             "credibilidad": 1
           },
           "fracaso": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Cierras las partes del tema ajeno y abres uno tuyo. Te acuestas tarde igual, pero con el cansancio de quien trabajó en su propia casa.",
+          "siNoSale": "El equipo contesta con un pulgar hacia arriba y nada más. Días después oyes la canción en la radio de una micro, con la versión de otro, y te queda sonando hasta el paradero."
         }
       ],
       "escena": "escena_07"
@@ -2581,7 +2845,9 @@
             "vinculos": -1,
             "credibilidad": -1
           },
-          "consecuencia": "Un amigo que te cobra o un socio que te quiere: depende del mes, y de quién de los dos se acuerda primero de la plata."
+          "consecuencia": "Un amigo que te cobra o un socio que te quiere: depende del mes, y de quién de los dos se acuerda primero de la plata.",
+          "siSale": "En un mes Jaime consigue dos toques con gente que tú no conocías y te manda los horarios ordenados en una lista. Los correos de madrugada ya no son tuyos.",
+          "siNoSale": "Jaime contesta un correo importante con una broma que no era para ese lector, y el toque se cae. Lo hablan en la cocina, sin té, y ninguno de los dos mira al otro."
         },
         {
           "id": "prueba",
@@ -2594,7 +2860,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Tres meses, solo los toques; los correos los sigues contestando tú. Lo conversan dos horas en la cocina de Jaime, con más té, y anotan la fecha de término en un papel que queda pegado en su refrigerador."
+          "consecuencia": "Tres meses, solo los toques; los correos los sigues contestando tú. Lo conversan dos horas en la cocina de Jaime, con más té, y anotan la fecha de término en un papel que queda pegado en su refrigerador.",
+          "siSale": "Al segundo mes Jaime te consigue un toque que tú no habrías pedido. Hacen una marca en el papel del refrigerador y toman té, como antes, con algo más entre ambos.",
+          "siNoSale": "Los tres meses pasan sin un solo toque nuevo. Jaime despega el papel del refrigerador y lo bota sin decir nada, y tú haces como que miras la tetera."
         },
         {
           "id": "porcentaje",
@@ -2609,7 +2877,9 @@
           "fracaso": {
             "vinculos": -1
           },
-          "consecuencia": "Vuelves con una hoja impresa y un número. Jaime la lee en la cocina, moviendo los labios. Es raro ver a un amigo leer una cláusula tuya, y más raro pasarle el lápiz por encima de la mesa."
+          "consecuencia": "Vuelves con una hoja impresa y un número. Jaime la lee en la cocina, moviendo los labios. Es raro ver a un amigo leer una cláusula tuya, y más raro pasarle el lápiz por encima de la mesa.",
+          "siSale": "Jaime firma, pide una copia y dice que así es mejor, que con papel no hay que acordarse de nada. Pone la tetera. La hoja queda entre las dos tazas.",
+          "siNoSale": "Jaime deja el lápiz sin usar y pregunta desde cuándo necesitan papeles ustedes dos. Doblas la hoja en cuatro. El té se enfría y esa tarde nadie pone música."
         },
         {
           "id": "no",
@@ -2620,7 +2890,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Se lo dices mirando la tetera. Jaime tarda un segundo, se encoge de hombros y pone el tema de nuevo desde el principio. Un audífono cada uno. Los correos los vas a seguir contestando tú, de madrugada."
+          "consecuencia": "Se lo dices mirando la tetera. Jaime tarda un segundo, se encoge de hombros y pone el tema de nuevo desde el principio. Un audífono cada uno. Los correos los vas a seguir contestando tú, de madrugada.",
+          "siSale": "Al tercer tema Jaime ya está riéndose de nuevo. Te sirve más té y dice que igual le mandes lo que hagas, que por escuchar no cobra.",
+          "siNoSale": "Escuchan el tema entero sin comentarlo. Jaime lava las tazas temprano, y tú te vas con la impresión de haberle devuelto un regalo todavía envuelto."
         }
       ],
       "escena": "escena_34"
@@ -2660,7 +2932,9 @@
             ]
           },
           "fracaso": {},
-          "consecuencia": "Cinco horas para ocho preguntas. Escribes, lees en voz alta, quitas lo que suena a queja de provincia y lo que suena a folleto. Lo mandas la noche antes del viernes, con la espalda tiesa y los ojos secos."
+          "consecuencia": "Cinco horas para ocho preguntas. Escribes, lees en voz alta, quitas lo que suena a queja de provincia y lo que suena a folleto. Lo mandas la noche antes del viernes, con la espalda tiesa y los ojos secos.",
+          "siSale": "La nota sale el martes con dos respuestas tuyas casi enteras y el nombre de tu ciudad bien escrito. Sesenta personas llegan a tu música desde ahí.",
+          "siNoSale": "La nota sale sin ti: usaron a otros músicos de regiones. Buscas tu nombre dos veces en el texto, con el dedo, y cierras la pestaña con los ojos todavía secos."
         },
         {
           "id": "video",
@@ -2683,7 +2957,9 @@
               "nota_en_medio"
             ]
           },
-          "consecuencia": "Pides hablar en vez de escribir. Te sientas frente a la cámara con una camisa limpia y la ventana detrás, y contestas mirando tu propia cara en un recuadro chico, que asiente con un segundo de atraso."
+          "consecuencia": "Pides hablar en vez de escribir. Te sientas frente a la cámara con una camisa limpia y la ventana detrás, y contestas mirando tu propia cara en un recuadro chico, que asiente con un segundo de atraso.",
+          "siSale": "Quien te entrevista se ríe en dos momentos y al final te da su número directo. La nota trae una frase tuya arriba, y cuarenta personas llegan a escucharte.",
+          "siNoSale": "La conexión se corta dos veces y tú hablas encima, largo, sin llegar a nada. En la nota no apareces. Te queda la imagen de tu cara en el recuadro, asintiendo sola."
         },
         {
           "id": "rapido",
@@ -2705,7 +2981,9 @@
               "nota_en_medio"
             ]
           },
-          "consecuencia": "Una hora, ocho respuestas, sin releer. Escribes igual que hablas con los amigos, con el café al lado, y aprietas enviar antes de almuerzo. Recién en la tarde te acuerdas de una frase y se te enfría la nuca."
+          "consecuencia": "Una hora, ocho respuestas, sin releer. Escribes igual que hablas con los amigos, con el café al lado, y aprietas enviar antes de almuerzo. Recién en la tarde te acuerdas de una frase y se te enfría la nuca.",
+          "siSale": "La frase que te enfrió la nuca es justo la que eligen, y suena bien. Treinta personas llegan a tu música esa semana, y una dice que por fin alguien habla sin folleto.",
+          "siNoSale": "Te contestan que con eso no pueden armar nada y que usarán otras voces. Relees tus ocho respuestas en la noche y la frase está ahí, peor de lo que recordabas."
         },
         {
           "id": "no",
@@ -2716,7 +2994,9 @@
             "contactos": -1
           },
           "exito": {},
-          "consecuencia": "Llega el viernes y las ocho preguntas siguen abiertas en otra pestaña, tapadas por las cosas de la semana. Mandas una disculpa corta a última hora y te quedas un rato de pie, igual que cuando leíste el correo."
+          "consecuencia": "Llega el viernes y las ocho preguntas siguen abiertas en otra pestaña, tapadas por las cosas de la semana. Mandas una disculpa corta a última hora y te quedas un rato de pie, igual que cuando leíste el correo.",
+          "siSale": "Contestan amables: que quedas anotado para la próxima. El fin de semana lo pasas sin deudas con nadie, salvo las de siempre.",
+          "siNoSale": "No contestan la disculpa. La nota sale el lunes con otros nombres, y entiendes que desde fuera del sur no suelen preguntar dos veces."
         }
       ],
       "escena": "escena_24"
@@ -2760,7 +3040,9 @@
             "oyentes": 80,
             "cancionesPublicadas": 2
           },
-          "consecuencia": "La explanada de la costanera llena a medias, sonido justo, y la gente cantando una que no sabías que conocían. Se te cierra la garganta en el segundo verso."
+          "consecuencia": "Ciento cincuenta lucas y semanas de sueño. La explanada de la costanera, el sonido justo. Subes sin saber cuánta gente vino ni si alguien conoce las canciones, y se te cierra la garganta en el segundo verso.",
+          "siSale": "Vinieron ochenta, con parka y gorro, y en el último tema algunos cantan. Juntas doscientas lucas en la entrada, y el disco queda arriba esa misma noche.",
+          "siNoSale": "Hay viento y unas quince personas repartidas por la explanada. El sonido se va dos veces. Las ciento cincuenta lucas no vuelven, y el disco se queda sin subir, esperando otro día."
         },
         {
           "id": "chico",
@@ -2779,7 +3061,9 @@
             "cancionesPublicadas": 2
           },
           "fracaso": {},
-          "consecuencia": "Cuarenta lucas en cables y arriendo, doce horas de preparación. Cincuenta sillas plásticas en la sala de ensayo y la estufa prendida desde temprano. Tocas el disco de principio a fin a tres metros de caras que casi todas conoces."
+          "consecuencia": "Cuarenta lucas en cables y arriendo, doce horas de preparación. Cincuenta sillas plásticas en la sala de ensayo y la estufa prendida desde temprano. Tocas el disco de principio a fin a tres metros de caras que casi todas conoces.",
+          "siSale": "Llegan cuarenta y nadie se para antes del final. Juntas ochenta lucas en un tarro junto a la puerta y esa noche subes el disco, con las manos todavía tibias.",
+          "siNoSale": "Se ocupan doce sillas. Tocas igual, de principio a fin, mirando el plástico vacío. No se junta plata, las cuarenta lucas no vuelven y el disco queda sin subir."
         },
         {
           "id": "digital",
@@ -2795,7 +3079,9 @@
             "cancionesPublicadas": 2
           },
           "fracaso": {},
-          "consecuencia": "Diez horas armando el video de un solo tema. El día elegido subes el disco sin testigos, sentado en la pieza, y el único ruido del lanzamiento es el ventilador del computador."
+          "consecuencia": "Diez horas armando el video de un solo tema. El día elegido subes el disco sin testigos, sentado en la pieza, y el único ruido del lanzamiento es el ventilador del computador.",
+          "siSale": "El video lo comparten personas que no conoces. Treinta escuchan el disco entero esa semana, y el ventilador del computador por fin se calla.",
+          "siNoSale": "La subida falla a medianoche por un problema con los archivos y el disco no aparece. El video queda listo en una carpeta, y tú frente a la pantalla con el estómago vacío."
         },
         {
           "id": "postergar",
@@ -2806,7 +3092,9 @@
             "credibilidad": -1
           },
           "exito": {},
-          "consecuencia": "{frag:postergas}"
+          "consecuencia": "{frag:postergas}",
+          "siSale": "En tres meses cambias el orden de dos temas y arreglas una mezcla que te molestaba. El disco espera sin apuro, y tú duermes.",
+          "siNoSale": "Dos personas te preguntan por el disco y a las dos les das un mes distinto. Empiezas a evitar la conversación, y la carpeta con los archivos finales sigue cerrada."
         }
       ],
       "escena": "escena_76"
@@ -2838,6 +3126,8 @@
             "horasSemana": 0
           },
           "consecuencia": "Una semana de planillas y códigos, con la espalda doblada sobre la mesa. Desde ahí cada mes entra un poco más.",
+          "siSale": "El primer pago llega al mes siguiente: veinticinco lucas, que van a repetirse. No es mucho. Es la primera plata que entra mientras duermes.",
+          "siNoSale": "Tres temas quedan duplicados y otros desaparecen por semanas. Entre reclamos y formularios los pagos de la empresa nueva no parten, y tú sigues doblado sobre las planillas.",
           "fracaso": {}
         },
         {
@@ -2849,7 +3139,9 @@
             "caja": -1
           },
           "exito": {},
-          "consecuencia": "Archivas el correo de tres líneas. El catálogo se queda donde está y tú te ahorras mover tema por tema. Cuando llegue el cobro del año lo vas a pagar con la mandíbula apretada, sin poder decir que no sabías."
+          "consecuencia": "Archivas el correo de tres líneas. El catálogo se queda donde está y tú te ahorras mover tema por tema. Cuando llegue el cobro del año lo vas a pagar con la mandíbula apretada, sin poder decir que no sabías.",
+          "siSale": "El cobro llega y resulta menos de lo que temías. Pagas, cierras el correo y usas la semana que te ahorraste en terminar un tema.",
+          "siNoSale": "El cobro del año llega junto con las otras cuentas del mes. Lo pagas, y esa quincena cuentas las monedas para la micro."
         },
         {
           "id": "anticipo",
@@ -2862,6 +3154,8 @@
             "credibilidad": -1
           },
           "consecuencia": "Plata ahora, menos por tres años. Lo sabías al firmar, y firmaste con buena letra.",
+          "siSale": "Las cien lucas llegan el mismo viernes. Pagas lo que más apuraba y guardas el contrato en un cajón, debajo de las cuentas.",
+          "siNoSale": "Revisan tu catálogo y retiran el anticipo: los números no les alcanzan. La firma queda igual, por tres años, y te sudan las manos al releer la letra chica.",
           "exito": {}
         },
         {
@@ -2877,7 +3171,9 @@
           "fracaso": {
             "reputacion": -1
           },
-          "consecuencia": "Doce horas armando una página con botón de compra y bajando temas de las plataformas, uno por uno. Dejas arriba solo lo mínimo. Ahora es tu vitrina, chica, en una calle por la que todavía no sabes cuánta gente pasa."
+          "consecuencia": "Doce horas armando una página con botón de compra y bajando temas de las plataformas, uno por uno. Dejas arriba solo lo mínimo. Ahora es tu vitrina, chica, en una calle por la que todavía no sabes cuánta gente pasa.",
+          "siSale": "La primera semana alguien compra el disco completo y te escribe para contarlo. Un músico de otra región pregunta cómo armaste la página. Por la calle pasa gente.",
+          "siNoSale": "Pasa un mes sin una sola compra. Quien te buscaba en las plataformas ya no te encuentra, y nadie llega a la página. Miras el botón de compra como se mira un teléfono mudo."
         }
       ],
       "escena": "escena_50"
@@ -2919,7 +3215,9 @@
           "cantidades": {
             "oyentes": 60
           },
-          "consecuencia": "Tres ciudades en cinco días, durmiendo en sillones que huelen a otra gente. Vuelves cansado, con la ropa sucia y con tres lugares donde volver."
+          "consecuencia": "Tres ciudades en cinco días, durmiendo en sillones que huelen a otra gente. Vuelves cansado, con la ropa sucia y sin saber todavía a cuántos de esos tres lugares vas a poder volver.",
+          "siSale": "En los tres lugares te piden que vuelvas. Entre las tres noches juntas ciento cincuenta lucas, y sesenta personas de otra región saben ahora cómo suenas.",
+          "siNoSale": "En la segunda ciudad el toque se suspende y en la tercera hay ocho personas. No se junta plata para repartir. Vuelves en el ferry con ciento veinte lucas menos y el estómago revuelto."
         },
         {
           "id": "recibir",
@@ -2932,7 +3230,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Llegan con los instrumentos envueltos en frazadas. Pones colchones en el suelo, cocinas fideos para todos y los llevas a tocar. Diez horas de anfitrión, con la casa oliendo a ropa húmeda y a gente."
+          "consecuencia": "Llegan con los instrumentos envueltos en frazadas. Pones colchones en el suelo, cocinas fideos para todos y los llevas a tocar. Diez horas de anfitrión, con la casa oliendo a ropa húmeda y a gente.",
+          "siSale": "El toque sale bien y al despedirse dejan una botella de vino en tu mesa. Cuando vayas para allá, dicen, la cama está puesta.",
+          "siNoSale": "Viene poca gente y los del colectivo se van temprano al otro día, callados. Lavas las ollas solo. Del viaje tuyo para allá nadie volvió a decir nada."
         },
         {
           "id": "una",
@@ -2954,7 +3254,9 @@
             "oyentes": 25
           },
           "fracaso": {},
-          "consecuencia": "Sesenta lucas de pasaje para un solo toque, el más grande. Duermes en la cama que te ponen ellos, comes lo que hay, y subes al escenario de una ciudad donde tienes que explicar dos veces de dónde vienes."
+          "consecuencia": "Sesenta lucas de pasaje para un solo toque, el más grande. Duermes en la cama que te ponen ellos, comes lo que hay, y subes al escenario de una ciudad donde tienes que explicar dos veces de dónde vienes.",
+          "siSale": "Veinticinco personas se quedan hasta el final y te pagan cincuenta lucas, que casi cubren el pasaje. Alguien del colectivo anota tu nombre para la próxima.",
+          "siNoSale": "El toque más grande resulta chico esa noche: llueve y casi nadie llega. No hay plata que repartir. Las sesenta lucas del pasaje se quedan allá, igual que tu explicación de dónde vienes."
         },
         {
           "id": "no",
@@ -2963,7 +3265,9 @@
           "habilidad": null,
           "exito": {},
           "fracaso": {},
-          "consecuencia": "{frag:declinas}"
+          "consecuencia": "{frag:declinas}",
+          "siSale": "Contestan que la propuesta queda abierta. Terminas el café antes de que el ferry atraque, sin tener que pedirle días a nadie.",
+          "siNoSale": "Contestan con un gracias breve. El ferry sigue cabeceando y durante el resto del cruce piensas en tres ciudades que no conoces, una por una."
         }
       ],
       "escena": "escena_45"
@@ -2989,7 +3293,9 @@
           "exito": {
             "salud": 1
           },
-          "consecuencia": "Dos semanas sin tocar, con las manos quietas sobre las rodillas. Escuchas más. Vuelves con menos dolor y más ideas.",
+          "consecuencia": "Dos semanas sin tocar, con las manos quietas sobre las rodillas. Escuchas más. Recién al volver al teclado vas a saber cuánto dolor se fue.",
+          "siSale": "Vuelves al teclado un lunes y la muñeca no dice nada. Tocas media hora, despacio, esperando un pinchazo que no llega.",
+          "siNoSale": "Vuelves al teclado y al tercer acorde el dolor está donde lo dejaste. Dos semanas quieto, y la muñeca no se enteró del descanso.",
           "fracaso": {}
         },
         {
@@ -3003,7 +3309,9 @@
             "salud": 1
           },
           "fracaso": {},
-          "consecuencia": "Sesenta lucas y una camilla fría. El kinesiólogo te dobla la muñeca hasta donde duele y te entrega una hoja con dibujos. Haces los ejercicios cada noche, con un elástico, contando en voz baja como cuentas compases."
+          "consecuencia": "Sesenta lucas y una camilla fría. El kinesiólogo te dobla la muñeca hasta donde duele y te entrega una hoja con dibujos. Haces los ejercicios cada noche, con un elástico, contando en voz baja como cuentas compases.",
+          "siSale": "A la tercera semana giras una llave sin pensar en la mano. Sigues con el elástico igual, por si acaso, contando hasta diez.",
+          "siNoSale": "Haces los ejercicios todas las noches y el dolor sigue igual, quizás un poco más arriba. Las sesenta lucas ya se fueron, y la hoja con dibujos se arruga en el velador."
         },
         {
           "id": "tecnica",
@@ -3016,6 +3324,8 @@
             "credibilidad": 1
           },
           "consecuencia": "Bajas el teclado cinco centímetros. Aprendes a soltar el hombro, que llevabas años cargando cerca de la oreja.",
+          "siSale": "Al mes tocas una hora seguida sin que la muñeca avise. Las notas rápidas salen más limpias, de paso, y recién ahí notas cuánta fuerza gastabas en sujetarte.",
+          "siNoSale": "Con la postura nueva te equivocas en lo que antes salía solo, y la muñeca duele lo mismo. A la semana el hombro ha vuelto, sin permiso, a su lugar junto a la oreja.",
           "fracaso": {}
         },
         {
@@ -3027,7 +3337,9 @@
             "salud": -2
           },
           "exito": {},
-          "consecuencia": "Te pones una venda bajo la manga y tocas igual. La muñeca avisa en cada cambio rápido, con un pinchazo corto, y tú aprendes a tocar alrededor del dolor. El cuerpo se acuerda, ya lo sabías, y va anotando."
+          "consecuencia": "Te pones una venda bajo la manga y tocas igual. La muñeca avisa en cada cambio rápido, con un pinchazo corto, y tú aprendes a tocar alrededor del dolor. El cuerpo se acuerda, ya lo sabías, y va anotando.",
+          "siSale": "Cumples con todos los toques. La muñeca aguanta, hinchada pero entera, y la noche del último la metes en agua fría sin celebrar nada.",
+          "siNoSale": "En el segundo toque la mano se te suelta a mitad de un tema y terminas con la izquierda. En la mañana no puedes abrocharte la camisa. Esto va a durar semanas."
         }
       ],
       "escena": "escena_42"
@@ -3070,7 +3382,9 @@
           "cantidades": {
             "oyentes": 200
           },
-          "consecuencia": "Por primera vez alguien más pone la plata. También opina, y ahora hay que contestarle los correos."
+          "consecuencia": "Por primera vez alguien más pone la plata. También opina, y ahora hay que contestarle los correos.",
+          "siSale": "El primer disco sale con prensa de verdad y doscientas personas nuevas lo escuchan en un mes. Contestas correos de dos personas del sello que ya te tratan por tu nombre.",
+          "siNoSale": "Firmas, y a los meses el sello cambia de planes: tu disco queda en una lista de espera, sin día. Lees el contrato de nuevo, de pie, con un frío que sube desde el estómago."
         },
         {
           "id": "distribucion",
@@ -3093,7 +3407,9 @@
           "cantidades": {
             "oyentes": 100
           },
-          "consecuencia": "Ocho horas de correos de ida y vuelta con Santiago. Tachas dos de los tres discos y casi todo lo demás: que distribuyan, nada más. Cada respuesta tuya sale más corta, y cada vez tardas más en apretar enviar."
+          "consecuencia": "Ocho horas de correos de ida y vuelta con Santiago. Tachas dos de los tres discos y casi todo lo demás: que distribuyan, nada más. Cada respuesta tuya sale más corta, y cada vez tardas más en apretar enviar.",
+          "siSale": "Aceptan: un disco, solo distribución. Sale con su nombre chico al lado del tuyo y cien personas lo encuentran donde antes no habrías llegado.",
+          "siNoSale": "El último correo de Santiago dice que así no les interesa, y nadie responde al siguiente. Te quedas con el disco sin sacar y una dirección menos a la que escribir."
         },
         {
           "id": "independiente",
@@ -3105,7 +3421,9 @@
             "credibilidad": 1
           },
           "fracaso": {},
-          "consecuencia": "Contestas en una hora, con buena educación, que no. Afuera el afiche con tu nombre sigue pegado chueco en el poste, mojado. Nadie más puso plata en él, y por ahora nadie más opina."
+          "consecuencia": "Contestas en una hora, con buena educación, que no. Afuera el afiche con tu nombre sigue pegado chueco en el poste, mojado. Nadie más puso plata en él, y por ahora nadie más opina.",
+          "siSale": "El sello responde deseándote suerte, sin rencor. Esa noche trabajas con la sensación precisa de que todo lo que hay sobre la mesa es tuyo, también las cuentas.",
+          "siNoSale": "Pasas frente al poste y el afiche ya se despegó de una esquina. Calculas cuánto costaría imprimir otros, y la cifra te acompaña todo el camino a la casa."
         },
         {
           "id": "consejo",
@@ -3118,7 +3436,9 @@
             "vinculos": 1
           },
           "fracaso": {},
-          "consecuencia": "Llamas a alguien que ya firmó con un sello y conversan dos horas. Te cuenta lo que no sale en el correo: los plazos, las cuentas, quién llama cuando un disco no camina. Tomas notas en el reverso de una boleta."
+          "consecuencia": "Llamas a alguien que ya firmó con un sello y conversan dos horas. Te cuenta lo que no sale en el correo: los plazos, las cuentas, quién llama cuando un disco no camina. Tomas notas en el reverso de una boleta.",
+          "siSale": "Antes de cortar se ofrece a leer el contrato contigo, línea por línea, el sábado. Guardas la boleta en la billetera, con las notas hacia adentro.",
+          "siNoSale": "Te quedas con más dudas que antes: lo que le pasó a esa persona puede pasarte o no. Lees las notas de la boleta y casi ninguna termina en una respuesta."
         }
       ],
       "escena": "escena_28"

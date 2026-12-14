@@ -89,6 +89,9 @@ export type OpcionPreparada = {
   exitoGrande?: Efectos;
   habilidad?: AptitudId;
   consecuencia?: string;
+  /** El relato del resultado: si sale bien y si no sale. */
+  siSale?: string;
+  siNoSale?: string;
   hitos?: { alElegir: string[]; exito: string[] };
   cantidades?: Partial<Record<CantidadId, number>>;
   /** Pesos que cuesta (gasto musical), pase lo que pase. */

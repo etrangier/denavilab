@@ -138,7 +138,7 @@ export function vista() {
     eventos: e.registro.eventos.filter((x) => x.ronda === rondaVista && x.tipo !== 'final').map((x) => ({ tipo: x.tipo, id: x.id, texto: x.texto })),
     cambios: e.registro.cambios.filter((c) => c.ronda === rondaVista).map((c) => ({ variable: c.variable, antes: c.antes, despues: c.despues, causa: c.causa })),
     tiradas: e.registro.tiradas.filter((t) => t.ronda === rondaVista).map((t) => {
-      if (t.tipo === 'opcion') return { tipo: 'opcion', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
+      if (t.tipo === 'opcion') return { tipo: 'opcion', opcion: t.etiqueta, dado: t.dado, umbral: t.umbral, resultado: t.resultado };
       if (t.tipo === 'renovacion') return { tipo: 'renovacion', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
       if (t.tipo === 'riesgo') return { tipo: 'riesgo', dado: t.dado, umbral: t.umbral, resultado: t.resultado };
       return null;
@@ -152,7 +152,7 @@ export function vista() {
         costo: fmtEfectos(o.costo), exito: fmtEfectos(o.exito), fracaso: fmtEfectos(o.fracaso),
         pesos: costoEnPesos(e, o, r), pesosTexto: costoEnPesos(e, o, r) ? clp(costoEnPesos(e, o, r)) : '',
         horas: o.horas ?? 0, ingreso: o.ingreso ?? 0, ingresoTexto: o.ingreso ? clp(o.ingreso) : '',
-        habilidad: o.habilidad ?? null, consecuencia: o.consecuencia ?? '',
+        habilidad: o.habilidad ?? null, consecuencia: o.consecuencia ?? '', siSale: o.siSale ?? '', siNoSale: o.siNoSale ?? '',
         diferido: o.diferido ? periodoDeRonda(e.ronda + o.diferido.semanas, r).texto : '',
         semanas: o.semanas ?? 1,
         inversionMax: inversionMaxima(e, o, r),

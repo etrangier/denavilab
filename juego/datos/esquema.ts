@@ -29,6 +29,10 @@ export const zOpcion = z.object({
   // toda opción la declara; null dice "esta opción no pide oficio" a propósito (un test lo exige).
   habilidad: zAptitudId.nullable().optional().transform((x) => x ?? undefined),
   consecuencia: z.string().optional(),
+  // El relato del resultado (pedido del dueño, 2026-12-13): qué pasa si sale bien y si no sale. Se leen en «Qué pasó»,
+  // debajo de la consecuencia. El motor no los usa para nada más.
+  siSale: z.string().optional(),
+  siNoSale: z.string().optional(),
   // Nota del autor (de qué se trata y para qué está): viaja a Twine como /* nota: … */ y vuelve. El motor no la lee.
   nota: z.string().optional(),
   // Pesos (gasto musical) que cuesta, pase lo que pase. Precios de juego hasta tener fuente.
