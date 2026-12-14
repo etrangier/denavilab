@@ -3801,15 +3801,15 @@ Encuentras el volumen donde zumba menos y lo marcas con un pedazo de cinta. Func
 
 :: temporada_de_verano [situacion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 /* nota: La temporada de verano: la recompensa del arco. Solo en diciembre a febrero, con parlante propio y la fuente abierta; es donde el circuito paga de verdad. */
-/* La terraza con turistas, enero y febrero en la costanera · escena: escena_90 */
-Verano. Hay luz hasta las diez. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas para un cuerpo de cuarenta años.
+/* La terraza con turistas, la temporada en la costanera · escena: escena_90 */
+Verano. Hay luz hasta las diez. Dos restoranes más y una terraza llena de turistas te quieren mientras dure la temporada, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas para un cuerpo de cuarenta años.
 
 /* opciones: [[temporada_de_verano/los_tres]] [[temporada_de_verano/uno]] [[temporada_de_verano/ciclo]] [[temporada_de_verano/no]] · [[Situaciones]] */
 
 :: temporada_de_verano/los_tres [opcion restoranes etapa-escena-local etapa-circuito etapa-media-jornada tipo-en-vivo]
 Tomas los tres: un verano de tocar todas las noches
 /* 55% de éxito, 10 h, salud -1, oficio: directo */
-Enero y febrero pasan en micro, entre terrazas. Duermes poco, comes de pie, cobras bien, y el sampler aprende contigo.
+La temporada pasa en micro, entre terrazas. Duermes poco, comes de pie, cobras bien, y el sampler aprende contigo.
 
 /* [[temporada_de_verano]] */
 
