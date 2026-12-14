@@ -497,10 +497,10 @@
    "id": "temporada_de_verano",
    "persona": {
     "nombre": "La terraza con turistas",
-    "rol": "enero y febrero en la costanera",
+    "rol": "la temporada en la costanera",
     "institucion": true
    },
-   "texto": "Verano. Hay luz hasta las diez. Dos restoranes más y una terraza llena de turistas te quieren en enero y febrero, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas para un cuerpo de cuarenta años.",
+   "texto": "Verano. Hay luz hasta las diez. Dos restoranes más y una terraza llena de turistas te quieren mientras dure la temporada, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas para un cuerpo de cuarenta años.",
    "nota": "La temporada de verano: la recompensa del arco. Solo en diciembre a febrero, con parlante propio y la fuente abierta; es donde el circuito paga de verdad.",
    "condiciones": [
     {
@@ -552,7 +552,7 @@
      "cantidades": {
       "oyentes": 15
      },
-     "consecuencia": "Enero y febrero pasan en micro, entre terrazas. Duermes poco, comes de pie, cobras bien, y el sampler aprende contigo.",
+     "consecuencia": "La temporada pasa en micro, entre terrazas. Duermes poco, comes de pie, cobras bien, y el sampler aprende contigo.",
      "toque": "tal_cual"
     },
     {
