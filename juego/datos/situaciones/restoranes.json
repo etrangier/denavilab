@@ -501,7 +501,7 @@
     "institucion": true
    },
    "texto": "Verano. Hay luz hasta las diez. Dos restoranes más y una terraza llena de turistas te quieren mientras dure la temporada, con tu parlante y tu mochila. Es plata de verdad por primera vez, y son muchas noches seguidas para un cuerpo de cuarenta años.",
-   "nota": "La temporada de verano: la recompensa del arco. Solo en diciembre a febrero, con parlante propio y la fuente abierta; es donde el circuito paga de verdad.",
+   "nota": "La temporada de verano: la recompensa del arco. Solo en diciembre y enero (así los tres meses de pago no pasan de marzo), con parlante propio y la fuente abierta; es donde el circuito paga de verdad.",
    "condiciones": [
     {
      "equipo": "parlante_portatil"
@@ -512,8 +512,7 @@
    ],
    "meses": [
     12,
-    1,
-    2
+    1
    ],
    "etapaMin": 1,
    "etapaMax": 3,

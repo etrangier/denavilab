@@ -14,6 +14,10 @@ const momentos = JSON.parse(readFileSync(`${RAIZ}datos/situaciones/momentos.json
 const escenas = JSON.parse(readFileSync(`${RAIZ}arte/escenas.json`, 'utf8')).escenas as { id: string }[];
 
 describe('momentos: escuchar, crear y descansar', () => {
+  it('toda decisión del juego cuenta qué pasa después: ninguna opción sin consecuencia (el dueño, 2026-12-13)', () => {
+    for (const s of m.catalogo.situaciones) for (const o of s.opciones) expect((o.consecuencia ?? '').trim().length, `${s.id}.${o.id}`).toBeGreaterThan(5);
+  });
+
   it('entran al catálogo del motor y al del juego en Twine', () => {
     expect(momentos.length).toBeGreaterThanOrEqual(20);
     expect(m.catalogo.situaciones.filter((s) => momentos.some((x) => x.id === s.id))).toHaveLength(momentos.length);

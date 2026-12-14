@@ -126,7 +126,8 @@
      "exito": {
       "salud": 1
      },
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Guardas los audífonos sin desenrollarlos. Las gotas corren en diagonal por el vidrio y el motor hace de bajo. Durante cuarenta minutos no piensas en nada que tenga nombre, y te bajas con los hombros más sueltos."
     }
    ],
    "escena": "escena_18"
@@ -191,7 +192,8 @@
      "exito": {
       "salud": 1
      },
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Giras la perilla y el locutor se corta a mitad de una palabra. Queda el refrigerador, solo, zumbando. En la cama te preguntas un rato qué habrá sonado después, y te duermes antes de decidir si importa."
     }
    ],
    "escena": "escena_51"
@@ -264,7 +266,8 @@
      },
      "cantidades": {
       "cancionesTerminadas": 1
-     }
+     },
+     "consecuencia": "A la hora en que allá abren las puertas, tú estás en la pieza con los audífonos puestos y un té que se enfría. Trabajas cinco horas sobre el mismo tema, con la espalda dura, pensando a ratos en el club."
     }
    ],
    "escena": "escena_77"
@@ -334,7 +337,8 @@
      "habilidad": null,
      "horas": 3,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Sacas la cuenta en el reverso de una boleta y no da. Lo ves en el notebook, sobre la cama, con la imagen que se congela cada tanto. El bajo sale chico por los audífonos y afuera el viento mueve el techo."
     }
    ],
    "escena": "escena_78"
@@ -402,7 +406,8 @@
      "fracaso": {
       "vinculos": -1
      },
-     "exito": {}
+     "exito": {},
+     "consecuencia": "Julián cierra la caja con las dos manos y dice que bueno, que cuando quieras. Pasan las semanas y no vuelves. Cada vez que cruzas por su cuadra miras para el otro lado, como quien debe plata."
     }
    ],
    "escena": "escena_49"
@@ -468,7 +473,8 @@
      "fracaso": {
       "vinculos": -1
      },
-     "exito": {}
+     "exito": {},
+     "consecuencia": "Le escribes que esta semana no puedes, que después. Responde con un «dale» y nada más. La lista queda guardada en el celular, sin abrir, y la ves de reojo cada vez que buscas otra cosa."
     }
    ],
    "escena": "escena_34"
@@ -529,7 +535,8 @@
      "prob": 90,
      "habilidad": null,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Pasas las carátulas una por una hasta el fondo de la caja y no sacas ninguna. Te limpias los dedos en el pantalón, le haces un gesto al dueño y sales. En la vereda todavía hueles a cartón viejo."
     }
    ],
    "escena": "escena_43"
@@ -604,7 +611,8 @@
      "fracaso": {
       "vinculos": -1
      },
-     "exito": {}
+     "exito": {},
+     "consecuencia": "«Está bueno», dices, y preguntas al tiro por el bote. Pablo recibe el disco y lo guarda sin mirarlo. Tú sientes la frase en la boca un buen rato, tibia y sin sabor, igual que el agua de la llave."
     }
    ],
    "escena": "escena_22"
@@ -656,7 +664,8 @@
      "exito": {
       "salud": 1
      },
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Escribes en la libreta: «tetera, sube y baja, casi una nota». Después apagas el gas y te sirves el té. Te lo tomas sentado, con las dos manos en la taza, mirando cómo el vidrio se desempaña de a poco."
     },
     {
      "id": "olvidar",
@@ -664,7 +673,8 @@
      "prob": 90,
      "habilidad": null,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Alguien te escribe, contestas, te quedas mirando el celular. Cuando vuelves, el vidrio ya está seco y el agua tibia. Tratas de acordarte de cómo era el silbido y te sale otro, uno más pobre."
     }
    ],
    "escena": "escena_79"
@@ -734,7 +744,8 @@
      },
      "cantidades": {
       "cancionesTerminadas": 1
-     }
+     },
+     "consecuencia": "Trabajas hasta las siete, pasas el día en el trabajo con la idea dando vueltas detrás de los ojos y a la vuelta te sientas de nuevo, sin sacarte los zapatos. El pan de ayer sigue en la mesa. No sabes bien qué hora es."
     }
    ],
    "escena": "escena_80"
@@ -790,7 +801,8 @@
      "exito": {
       "motivacion": 1
      },
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Una hora de rodillas sobre la alfombra, probando qué va conectado a qué. Algo suena, algo no. Después enrollas los cables uno por uno y guardas todo en su sitio, con las manos ya secas."
     },
     {
      "id": "tarde",
@@ -801,7 +813,8 @@
      "exito": {},
      "fracaso": {
       "salud": -1
-     }
+     },
+     "consecuencia": "Desenredas, pruebas, etiquetas con cinta de papel, vuelves a enredar. A las cuatro el suelo se ve ordenado y no has tocado una nota. Te acuestas con la espalda torcida y el despertador puesto para las siete."
     }
    ],
    "escena": "escena_82"
@@ -863,7 +876,8 @@
      "prob": 90,
      "habilidad": null,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Apagas el grabador y apilas las ollas de menor a mayor, demasiado rápido. Pamela pone agua a hervir y no pregunta. Las cucharas de palo vuelven al cajón y el ritmo se te queda a medias en las muñecas."
     }
    ],
    "escena": "escena_83"
@@ -928,7 +942,8 @@
      "habilidad": null,
      "horas": 1,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Sin viento, el frío sube igual desde el tronco y se te mete por el pantalón. A la segunda canción ya no sientes las yemas. Guardas el ukelele en la funda y caminas de vuelta con las manos bajo las axilas."
     }
    ],
    "escena": "escena_84"
@@ -1065,7 +1080,8 @@
      "prob": 90,
      "habilidad": null,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "Dejas el acorde a medias y cierras la funda mirando el cierre, no a ellos. Las dos personas siguen su camino. El perro se queda un rato más contra tu zapato, hasta que también se levanta y se va."
     }
    ],
    "escena": "escena_86"
@@ -1132,7 +1148,8 @@
      "fracaso": {
       "vinculos": -1
      },
-     "exito": {}
+     "exito": {},
+     "consecuencia": "Le escribes desde la piedra: «Yo no escribo letras, eso es tuyo». El mensaje sale y el bloc vuelve a la mochila con la hoja en blanco, un poco húmeda. Te quedas mirando la bahía con el celular boca abajo sobre la rodilla."
     }
    ],
    "escena": "escena_73"
@@ -1192,7 +1209,8 @@
      "prob": 90,
      "habilidad": null,
      "exito": {},
-     "fracaso": {}
+     "fracaso": {},
+     "consecuencia": "En la primera esquina el viento te entra por el cuello a pesar del cierre. Das media vuelta. Los audífonos siguen enrollados en el bolsillo; en casa pones la tetera y te sacas la parka recién cuando hierve."
     }
    ],
    "escena": "escena_39"
@@ -1257,7 +1275,8 @@
      "fracaso": {
       "vinculos": -1
      },
-     "exito": {}
+     "exito": {},
+     "consecuencia": "«Tengo que producir», le dices, y es cierto. Pablo contesta que otra vez será. El sábado trabajas con la persiana a medio bajar, y en algún momento de la tarde levantas la vista hacia donde queda la bahía."
     }
    ],
    "escena": "escena_71"
