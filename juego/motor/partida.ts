@@ -278,7 +278,7 @@ function prepararSituacion(b: Estado, extras: OpcionPreparada[], m: Mundo): Esta
   // Los fragmentos ({frag:id}) se pegan antes que el equipo ({secuenciar}), así un fragmento puede nombrar tu equipo (DISENO_FRAGMENTOS.md).
   const frag = buscadorDe(m.fragmentos);
   const conTexto = (t: string) => conTuEquipo(conFragmentos(t, frag), b);
-  const conFrag = <T extends { texto: string; consecuencia?: string }>(o: T): T => ({ ...o, texto: conFragmentos(o.texto, frag), ...(o.consecuencia ? { consecuencia: conTexto(o.consecuencia) } : {}) });
+  const conFrag = <T extends { texto: string; consecuencia?: string; siSale?: string; siNoSale?: string }>(o: T): T => ({ ...o, texto: conFragmentos(o.texto, frag), ...(o.consecuencia ? { consecuencia: conTexto(o.consecuencia) } : {}), ...(o.siSale ? { siSale: conTexto(o.siSale) } : {}), ...(o.siNoSale ? { siNoSale: conTexto(o.siNoSale) } : {}) });
   const opciones: OpcionPreparada[] = s.opciones.map((o) => conPrestado(conFrag({ ...conCompra(o), ...(conQuien ? { persona: conQuien } : {}), origen: 'situacion' as const }), b, r));
   // Primero lo que llegó solo (recuperación, convenio, convocatorias, reclamos, buscar trabajo), en ese orden.
   const orden: Record<string, number> = { recuperacion: 0, convenio: 1, convocatoria: 2, sampledelia: 3 };

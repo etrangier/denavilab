@@ -233,6 +233,11 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
 .resultado .tirada .que { font-size: 1.15em; font-weight: 700; }
 .resultado .tirada .dado { display: block; font-size: .8em; color: var(--suave); font-variant-numeric: tabular-nums; }
 .resultado .ok { color: var(--verde); }
+.resultado .relato-resultado { font-family: var(--relato); font-size: 1.05em; line-height: 1.5; text-align: justify; margin: .2em 0 1em; }
+.resultado .relato-resultado p { margin: .4em 0; }
+.resultado .relato-resultado .desenlace { color: inherit; border-left: 3px solid currentColor; padding-left: .7em; }
+.resultado .relato-resultado .desenlace.ok { border-left-color: var(--verde); }
+.resultado .relato-resultado .desenlace.mal { border-left-color: var(--rojo); }
 .resultado .mal { color: var(--rojo); }
 .cambios { margin: .8em 0; font-size: .9em; color: var(--suave); border-collapse: collapse; width: 100%; }
 .cambios td { padding: .25em .6em .25em 0; vertical-align: top; border-bottom: 1px solid var(--borde); }
@@ -1037,6 +1042,8 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
       $(li).ariaClick(function () {
         var puntos = Math.max(0, Math.min(o.inversionMax || 0, State.temporary.inversion || 0));
         State.variables.escenaJugada = setup.escenaDeSituacion(s); State.variables.varianteJugada = variante; State.variables.pausaJugada = false;
+        // El relato de lo que pasó (pedido del dueño, 2026-12-13): la consecuencia y el desenlace según el dado.
+        State.variables.relatoJugado = { opcion: o.id, consecuencia: setup.textoOpcion(s, o).consecuencia, siSale: conEquipo(o.siSale || ''), siNoSale: conEquipo(o.siNoSale || '') };
         if (setup.jugar(jugadaActual(v, o.id, puntos))) Engine.play('Resultado');
       });
       ul.appendChild(li);
@@ -1046,7 +1053,7 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
     pausa.appendChild(el('div', '', s.pausa.texto));
     pausa.appendChild(el('span', 'prob sin', 'seguro'));
     // Tomarse la semana con calma es salir o quedarse tranquilo (pedido del dueño, 2026-12-06 y 07): la orilla, el bote, el pueblo, las letras, los conciertos, el ukelele, la cocina; catorce escenas que rotan por ronda.
-    $(pausa).ariaClick(function () { State.variables.escenaJugada = CALMA[v.ronda % CALMA.length]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
+    $(pausa).ariaClick(function () { State.variables.escenaJugada = CALMA[v.ronda % CALMA.length]; State.variables.varianteJugada = null; State.variables.pausaJugada = true; State.variables.relatoJugado = null; if (setup.jugar(jugadaActual(v, s.pausa.id, 0))) Engine.play('Resultado'); });
     ul.appendChild(pausa);
     der.appendChild(ul);
     if (v.desafio && State.temporary.respuesta == null) der.appendChild(el('p', 'nota', 'Hay un desafío de la semana sin responder (menú Desafío).'));
@@ -1160,14 +1167,22 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
         p.appendChild(el('span', 'que ' + (bien ? 'ok' : 'mal'), (FRASES[t.resultado] || t.resultado) + '.'));
         p.appendChild(document.createTextNode(' '));
         p.appendChild(dado(t, 'salía bien hasta'));
+        // Debajo, el relato: lo que hiciste (la consecuencia) y cómo terminó según salió o no.
+        var rj = State.variables.relatoJugado;
+        if (rj && rj.opcion === t.opcion) {
+          caja.appendChild(p); p = el('div', 'relato-resultado');
+          if (rj.consecuencia) p.appendChild(wiki('p', '', rj.consecuencia));
+          var fin = bien ? rj.siSale : rj.siNoSale;
+          if (fin) p.appendChild(wiki('p', 'desenlace ' + (bien ? 'ok' : 'mal'), fin));
+        }
       } else if (t.tipo === 'renovacion') {
         p.appendChild(el('span', 'que ' + (bien ? 'ok' : 'mal'), bien ? 'Te renovaron el contrato.' : 'No te renovaron el contrato.'));
         p.appendChild(document.createTextNode(' '));
         p.appendChild(dado(t, 'te renovaban hasta'));
       } else {
-        p.appendChild(el('span', 'que ' + (bien ? '' : 'mal'), bien ? 'Nada se rompió.' : 'Algo se rompió.'));
+        p.appendChild(el('span', 'que ' + (bien ? '' : 'mal'), bien ? 'La semana pasó sin sobresaltos.' : 'Hubo un imprevisto.'));
         p.appendChild(document.createTextNode(' '));
-        p.appendChild(dado(t, 'se rompía hasta'));
+        p.appendChild(dado(t, 'había imprevisto hasta'));
       }
       caja.appendChild(p);
     });
