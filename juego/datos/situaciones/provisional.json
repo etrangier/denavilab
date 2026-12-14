@@ -26,7 +26,8 @@
           },
           "fracaso": {
             "trabajo": -1
-          }
+          },
+          "consecuencia": "Te quedas cuando ya apagaron la calefacción, con la taza fría al lado de las carpetas. El sampler sigue en la mochila, a tus pies, sin salir en todo el mes. Vuelves a casa con los ojos secos y la espalda en forma de silla."
         },
         {
           "id": "repartir",
@@ -42,7 +43,8 @@
           },
           "fracaso": {
             "trabajo": -1
-          }
+          },
+          "consecuencia": "De día llenas planillas hasta donde alcanza y ni una línea más. De noche abres la mezcla con los audífonos puestos y el té al lado. Duermes cuatro horas y en la mañana te tiembla un párpado frente al curso."
         },
         {
           "id": "dias",
@@ -55,7 +57,8 @@
           },
           "fracaso": {
             "trabajo": -1
-          }
+          },
+          "consecuencia": "Llenas el formulario con letra apurada y lo dejas en el escritorio de Paula, que lo mira un segundo de más. Dos días en la pieza, con la mezcla abierta y el teléfono boca abajo. Lo pendiente te espera donde lo dejaste."
         },
         {
           "id": "taller",
@@ -69,7 +72,8 @@
           },
           "fracaso": {
             "trabajo": -1
-          }
+          },
+          "consecuencia": "Se lo dices a Paula antes de que termine su taza: un taller de producción musical para los colegas, con el sampler sobre la mesa. Te oyes hablar más rápido de lo normal. Ella anota algo en su cuaderno y no levanta la vista."
         }
       ],
       "escena": "escena_32"
@@ -96,7 +100,8 @@
           "fracaso": {},
           "cantidades": {
             "cancionesTerminadas": 1
-          }
+          },
+          "consecuencia": "Escuchas el audio tres veces y buscas un ritmo que respire donde respira la letra. Trabajas sin calendario, a la hora que queda después de la once. Le mandas un avance cerca de la medianoche y dejas el teléfono lejos de la cama."
         },
         {
           "id": "plan",
@@ -117,7 +122,8 @@
           },
           "cantidades": {
             "cancionesTerminadas": 1
-          }
+          },
+          "consecuencia": "Le escribes el plan en un solo mensaje, para no arrepentirte a la mitad: una canción cada tres meses, con fecha. Lo lees dos veces antes de enviarlo. Queda marcado como visto y tú te pones a lavar la loza, con las manos frías."
         },
         {
           "id": "otra_voz",
@@ -133,7 +139,8 @@
           },
           "fracaso": {
             "vinculos": -1
-          }
+          },
+          "consecuencia": "Se lo dices por audio, porque escrito sonaba peor: vas a buscar otra voz para tus temas. Tu propia voz te sale más formal que de costumbre, como la de alguien que devuelve unas llaves. Schair demora en contestar."
         },
         {
           "id": "instrumental",
@@ -146,7 +153,8 @@
           "fracaso": {},
           "cantidades": {
             "cancionesTerminadas": 1
-          }
+          },
+          "consecuencia": "Guardas la letra de Schair en una carpeta aparte y trabajas el tema sin nadie encima. Donde iba la voz dejas un teclado delgado, casi un silbido. A las dos de la mañana lo escuchas entero, de pie, con la luz apagada."
         }
       ],
       "escena": "escena_34"
@@ -182,7 +190,8 @@
           "exito": {
             "credibilidad": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Abres otra pestaña y buscas el nombre de la empresa junto a la palabra estafa. Lees reclamos, términos de uso, la letra chica de las plataformas. Se te enfría la comida al lado del teclado y el correo sigue ahí, sin responder."
         },
         {
           "id": "editoriales",
@@ -193,7 +202,8 @@
           "fracaso": {},
           "cantidades": {
             "oyentes": 5
-          }
+          },
+          "consecuencia": "Borras el correo y llenas el formulario gratuito: género, ánimo, una descripción en quinientos caracteres. Describir tu propio tema te cuesta más que hacerlo. Lo envías y no hay ningún aviso, solo la pantalla de antes."
         },
         {
           "id": "preguntar",
@@ -203,7 +213,8 @@
           "exito": {
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Escribes la pregunta en el grupo y la corriges tres veces para no parecer ingenuo: si alguien conoce a esa empresa de los diez mil oyentes. La publicas y dejas el teléfono en la cocina. Cada tanto vas a mirarlo con cualquier pretexto."
         }
       ],
       "escena": "escena_50",
@@ -251,7 +262,8 @@
           "cantidades": {
             "oyentes": 5
           },
-          "pide": "secuenciar"
+          "pide": "secuenciar",
+          "consecuencia": "Pagas el pasaje y cruzas con {secuenciar} envuelto en un chaleco dentro de la mochila. En el bar te dan una mesa chica y un enchufe detrás de un parlante. Treinta minutos apretando botones delante de gente que todavía conversa."
         },
         {
           "id": "en_vivo",
@@ -276,7 +288,8 @@
           },
           "cantidades": {
             "oyentes": 8
-          }
+          },
+          "consecuencia": "Ensayas cada noche hasta que te duelen las muñecas y la mano izquierda sigue llegando tarde. El viernes cruzas con el teclado en su funda, que en la cubierta el viento quiere llevarse. Subes al escenario sin nada grabado que te cubra."
         },
         {
           "id": "reprogramar",
@@ -288,7 +301,8 @@
           },
           "fracaso": {
             "contactos": -1
-          }
+          },
+          "consecuencia": "Le dices que este viernes no, que otro, cuando lo tengas firme. Jonathan mira el ferry y se encoge de hombros dentro de la parka. Te quedas con su número en el teléfono y la sensación de haber pedido fiado."
         },
         {
           "id": "rechazar",
@@ -298,7 +312,8 @@
           "exito": {},
           "fracaso": {
             "contactos": -1
-          }
+          },
+          "consecuencia": "Le dices que no, que todavía no es el momento. Jonathan asiente sin insistir y se va hacia la rampa. Te quedas mirando cómo carga el ferry, con el viento en la cara y los treinta minutos intactos en algún viernes que no va a ser tuyo."
         }
       ],
       "etapaMin": 1,
@@ -347,7 +362,8 @@
           },
           "fracaso": {
             "caja": -1
-          }
+          },
+          "consecuencia": "Carolina te pide que esperes en línea. Mientras suena la música de espera sacas la cuenta en el reverso de una boleta: lo que debes, lo que cuesta el equipo, los años. Firmas esa misma semana, con una lapicera amarrada a un cordel."
         },
         {
           "id": "plan_agresivo",
@@ -360,7 +376,8 @@
           "exito": {
             "caja": 2
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le dices que no, gracias, y cuelgas antes de que insista. En un cuaderno anotas cada deuda de menor a mayor y tachas todo lo demás: cables, programas, cualquier cosa que suene. El sampler queda en su caja y la pieza, más callada."
         },
         {
           "id": "nada",
@@ -370,7 +387,8 @@
           "exito": {},
           "fracaso": {
             "caja": -1
-          }
+          },
+          "consecuencia": "Le dices a Carolina que lo vas a pensar y guardas el teléfono. Compras el pan, subes a la micro y miras el estrecho por la ventana empañada. Las deudas siguen donde estaban, cada una con su fecha, como muebles en una casa cerrada."
         }
       ],
       "escena": "escena_31"
@@ -398,7 +416,8 @@
           "exito": {
             "salud": 2
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Sales después de clases con la gorra hasta las orejas y caminas contra el viento hasta el final de la costanera. A los diez minutos te arden los muslos, a los veinte dejas de pensar. Vuelves con la cara roja y hambre de verdad."
         },
         {
           "id": "gimnasio",
@@ -412,7 +431,8 @@
             "salud": 2,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Pagas los tres meses de una vez, antes de arrepentirte, y te entregan una llave con un número. El primer día no sabes dónde poner las manos en ninguna máquina. Al otro día te duele bajar la escalera y lo cuentas como un avance."
         },
         {
           "id": "postergar",
@@ -422,7 +442,8 @@
           "exito": {},
           "fracaso": {
             "salud": -1
-          }
+          },
+          "consecuencia": "Doblas los exámenes en cuatro y los dejas dentro de un libro. Primero el lanzamiento, después el cuerpo, te dices, y esa noche te quedas otra vez hasta las tres con los audífonos puestos. El papel sigue ahí, entre dos páginas."
         },
         {
           "id": "dormir",
@@ -433,7 +454,8 @@
             "salud": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Apagas todo a las once, aunque la cabeza siga marcando el ritmo un rato en lo oscuro. El despertador suena a las seis y la pieza está helada. Trabajas una hora con el té al lado y la ventana negra, antes de salir a hacer clases."
         }
       ],
       "escena": "escena_40"
@@ -458,7 +480,8 @@
             "credibilidad": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Transfieres la mensualidad y el jueves Javiera aparece en la pantalla, con un piano detrás. Te hace tocar una escala muy lento, más lento de lo que soporta tu orgullo. Te deja tarea para la semana, igual que tú a tus alumnos."
         },
         {
           "id": "youtube",
@@ -468,7 +491,8 @@
           "exito": {
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Lunes, miércoles y viernes, el teléfono apoyado en el atril. Pausas el video, retrocedes, vuelves a pausar. Nadie te corrige la postura ni te dice si vas bien, y la mano izquierda repite lo suyo hasta que pasa la última micro."
         },
         {
           "id": "solo_tus_temas",
@@ -478,7 +502,8 @@
           "exito": {
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Dejas las escalas de lado y pegas con cinta un papel sobre el teclado: los cuatro acordes de tu tema, dibujados con puntos. Los repites hasta que los dedos caen solos. Fuera de esas teclas, el resto sigue siendo territorio ajeno."
         },
         {
           "id": "postergar_clases",
@@ -488,7 +513,8 @@
           "exito": {
             "salud": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Guardas el anuncio de Javiera para más adelante y bajas la tapa del teclado. Te preparas algo caliente y te sientas un rato sin hacer nada, con las manos quietas sobre las rodillas. El sábado termina temprano."
         }
       ],
       "escena": "escena_11"
@@ -513,7 +539,8 @@
           },
           "fracaso": {
             "salud": -1
-          }
+          },
+          "consecuencia": "Llegas con una bolsa de pan y nadie pregunta dónde estuviste, que es casi peor. Comes de pie junto a la parrilla, te ríes de lo de siempre y a las once estás buscando la parka. Jaime te acompaña hasta la reja con un vaso en la mano."
         },
         {
           "id": "quedarse_tema",
@@ -525,7 +552,8 @@
           },
           "fracaso": {
             "vinculos": -1
-          }
+          },
+          "consecuencia": "Le respondes a Jaime que esta vez no puedes y dejas el teléfono boca abajo. Pasas el viernes y el sábado con la mezcla abierta, bajando y subiendo el mismo bombo. De la calle sube olor a carbón de algún otro patio."
         },
         {
           "id": "invitarlo",
@@ -536,7 +564,8 @@
             "vinculos": 1,
             "motivacion": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le escribes que mejor venga él, que tienes algo que mostrarle. Ordenas la pieza, pones dos sillas frente a los parlantes y compras cervezas. Mientras esperas el timbre escuchas el tema una vez más y le encuentras tres defectos nuevos."
         },
         {
           "id": "ir_tarde",
@@ -551,7 +580,8 @@
           },
           "fracaso": {
             "salud": -1
-          }
+          },
+          "consecuencia": "Vas y te quedas. Hay carne, vino en caja y las mismas historias, que esta vez te hacen reír de nuevo. A las cuatro caminas a casa con humo en la ropa y los oídos zumbando. El sábado la mezcla te espera y tú apenas puedes con la luz."
         }
       ],
       "escena": "escena_38"
@@ -580,7 +610,8 @@
           },
           "cantidades": {
             "oyentes": 5
-          }
+          },
+          "consecuencia": "Eliges el tema que menos vergüenza te da y lo escuchas en los audífonos, en el teléfono y en el parlante de la cocina antes de adjuntarlo. Escribes dos líneas para Benjamín y borras una. Envías, y el archivo ya no es solo tuyo."
         },
         {
           "id": "entrevista",
@@ -604,7 +635,8 @@
           },
           "cantidades": {
             "oyentes": 8
-          }
+          },
+          "consecuencia": "Pagas el pasaje y cruzas temprano, con el estómago apretado desde antes del oleaje. En la radio hay una mesa, dos micrófonos y una luz roja. Benjamín te pregunta por qué haces música y tienes tres segundos de aire para ordenar la frase."
         },
         {
           "id": "contactos_radio",
@@ -614,7 +646,8 @@
           "exito": {
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le agradeces y, en vez de un tema, le pides nombres: quién más hace música por acá, quién graba, quién toca. Te sientes un poco como el que llega a una fiesta preguntando por otros. Dejas el mensaje enviado y sigues corrigiendo pruebas."
         },
         {
           "id": "no_responder",
@@ -624,7 +657,8 @@
           "exito": {},
           "fracaso": {
             "contactos": -1
-          }
+          },
+          "consecuencia": "Lees el mensaje de Benjamín de pie en el pasillo y lo marcas como no leído, para después. El después se va corriendo solo, día por día. Una noche oyes el programa bajito desde la cama: suenan otros, y tú apagas antes del final."
         }
       ],
       "condiciones": [],
@@ -665,7 +699,8 @@
           "cantidades": {
             "oyentes": 2
           },
-          "pide": "secuenciar"
+          "pide": "secuenciar",
+          "consecuencia": "Escribes tu nombre en la lista con el lápiz de Molly. Cuando te toca, pones {secuenciar} sobre una silla, porque no hay mesa, y aprietas el primer botón con el dedo húmedo. Cinco minutos. Veinte sillas que crujen cuando alguien se acomoda."
         },
         {
           "id": "tocar_acordes",
@@ -685,7 +720,8 @@
           },
           "cantidades": {
             "oyentes": 2
-          }
+          },
+          "consecuencia": "Te sientas al teclado sin nada que te respalde: tres acordes y tu respiración, que se oye por el micrófono. La mano izquierda sabe dónde ir y la derecha la sigue con medio segundo de susto. Molly escucha desde la puerta, de brazos cruzados."
         },
         {
           "id": "ir_mirar",
@@ -695,7 +731,8 @@
           "exito": {
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Te abres la parka y te sientas en la última fila. Miras las manos de los que tocan, cómo enchufan, cómo piden disculpas antes de empezar. En el café del final te acercas a dos de ellos con un vaso de plumavit que te quema los dedos."
         },
         {
           "id": "no_ir",
@@ -705,7 +742,8 @@
           "exito": {
             "salud": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le dices a Molly que hoy no, que mañana trabajas, y vuelves a casa con las manos en los bolsillos. Cenas algo caliente y te acuestas antes de las once. El viento golpea la ventana un rato y después ni eso."
         }
       ],
       "etapaMax": 1,
@@ -730,7 +768,8 @@
             "motivacion": 1,
             "vinculos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Aprietas el triángulo y le pides que te diga la verdad. Eli escucha mirando la mesa, con el tenedor detenido. Tres minutos duran mucho cuando el tema es tuyo y no puedes subirle ni bajarle nada. Esperas con el arroz frío en la boca."
         },
         {
           "id": "mostrar_y_pedir",
@@ -748,7 +787,8 @@
           },
           "cantidades": {
             "oyentes": 2
-          }
+          },
+          "consecuencia": "Se lo pones entero y, antes de que opine, le pides que se lo mande a quien crea que le pueda interesar. Decirlo en voz alta te deja las orejas calientes. Le envías el archivo ahí mismo, desde la mesa, para no poder echarte atrás."
         },
         {
           "id": "guardarlo",
@@ -756,7 +796,8 @@
           "prob": 85,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le dices que andas en unas cosas de música, que todavía no hay nada listo, y guardas el teléfono en el bolsillo. Eli asiente y cambia de tema. Terminas el almuerzo con el dedo todavía acordándose de la pantalla."
         },
         {
           "id": "foro",
@@ -771,7 +812,8 @@
             "exito": [
               "critica_externa"
             ]
-          }
+          },
+          "consecuencia": "A Eli le cuentas poco. En la noche subes el tema a un foro de productores, con un mensaje breve que pide críticas sin cariño. Gente que no te conoce ni te debe nada. Actualizas la página antes de irte a dormir, y de nuevo al despertar."
         }
       ],
       "etapaMax": 0,
@@ -823,7 +865,8 @@
           "fracaso": {},
           "cantidades": {
             "cancionesTerminadas": 1
-          }
+          },
+          "consecuencia": "Eliges una de las cinco y cierras las otras. Pasas noches enteras en los mismos cuatro compases, subiendo el bajo, bajándolo, comparando con discos que admiras. Se te hinchan los ojos y el oído empieza a mentirte pasada la una."
         },
         {
           "id": "distribuidora",
@@ -845,7 +888,8 @@
           "cantidades": {
             "cancionesPublicadas": 1,
             "oyentes": 5
-          }
+          },
+          "consecuencia": "Pagas con la tarjeta, que ya venía cansada, y llenas los campos: título, autor, género, año. Subes el archivo y una portada hecha a la rápida. La página te da una fecha y un número de trámite, como en una oficina pública."
         },
         {
           "id": "seguir_guardando",
@@ -853,7 +897,8 @@
           "prob": 85,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Cierras el navegador y vuelves a la mezcla. Corriges un platillo que nadie iba a notar y guardas una versión más, con la fecha en el nombre. Las cinco maquetas siguen en su carpeta, a salvo de cualquier oído que no sea el tuyo."
         }
       ],
       "etapaMax": 1,
@@ -891,7 +936,8 @@
           "cantidades": {
             "oyentes": 3
           },
-          "pide": "en_vivo"
+          "pide": "en_vivo",
+          "consecuencia": "Armas una mesa junto al escenario con {secuenciar} y {teclas}, y un alargador que alguien fija con cinta al piso. Mezclas tus temas entre canciones que todos conocen, para que pasen sin aviso. Tres horas de pie, vigilando que nada se corte."
         },
         {
           "id": "un_tema",
@@ -911,7 +957,8 @@
           },
           "cantidades": {
             "oyentes": 3
-          }
+          },
+          "consecuencia": "Eli te presenta por tu nombre, como en una reunión de apoderados. Subes con el sampler bajo el brazo y tocas un solo tema, de tres minutos, delante de colegas y alumnos que te han visto siempre con un plumón en la mano."
         },
         {
           "id": "sonido",
@@ -922,7 +969,8 @@
             "trabajo": 1,
             "contactos": 1
           },
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Llegas una hora antes a probar micrófonos y a enrollar cables. Durante el acto te quedas al fondo, con una mano en la perilla del volumen, atento a cada acople. Nadie mira hacia donde estás, y eso también es una forma de estar."
         },
         {
           "id": "decir_no",
@@ -930,7 +978,8 @@
           "prob": 90,
           "habilidad": null,
           "exito": {},
-          "fracaso": {}
+          "fracaso": {},
+          "consecuencia": "Le dices a Eli que prefieres dejar la música fuera del trabajo, y en su lista aparece otro nombre, sin ofensa. El día del acto aplaudes desde la tercera fila, con las manos limpias. El sampler duerme en casa, en su caja."
         }
       ],
       "etapaMax": 1,

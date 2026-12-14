@@ -219,6 +219,8 @@ describe('el catálogo de los restoranes (§4, §6)', () => {
     const hitos = (id: string) => restoranes.find((s) => s.id === id)!.opciones.flatMap((o) => (o as { hitos?: { exito?: string[] } }).hitos?.exito ?? []);
     expect(hitos('micro_abierto_con_el_sampler')).toContain('primera_vez_en_vivo');
     expect(hitos('temporada_de_verano')).toContain('colaborador');
+    // La oferta sale solo en diciembre y enero: sus tres meses de pago no pasan de marzo.
+    expect((restoranes.find((s) => s.id === 'temporada_de_verano') as unknown as { meses: number[] }).meses).toEqual([12, 1]);
     expect(restoranes.find((s) => s.id === 'el_local_cambia_de_dueno')!.opciones.find((o) => o.id === 'te_vas')!.suelta).toEqual(['restoran']);
   });
 
