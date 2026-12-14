@@ -1183,7 +1183,9 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
         p.appendChild(document.createTextNode(' '));
         p.appendChild(dado(t, 'te renovaban hasta'));
       } else {
-        p.appendChild(el('span', 'que ' + (bien ? '' : 'mal'), bien ? 'La semana pasó sin sobresaltos.' : 'Hubo un imprevisto.'));
+        // Menos a la vista (el dueño, 2026-12-13: «sin tanta info»): la tirada de imprevistos solo se muestra si hubo uno.
+        if (bien) return;
+        p.appendChild(el('span', 'que mal', 'Hubo un imprevisto.'));
         p.appendChild(document.createTextNode(' '));
         p.appendChild(dado(t, 'había imprevisto hasta'));
       }
@@ -1500,13 +1502,13 @@ Bandas sonoras: música para acompañar imágenes, de película o de videojuego.
 
 :: Prólogo
 /* DISENO_ORIENTACION §2: un solo texto en segunda persona, sin cifras ni reglas. Se edita aquí mismo. */
-<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></span></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo, donde el viento empuja las ventanas como alguien que quiere entrar. De lunes a viernes haces clases de Historia, y el sueldo llega justo para el arriendo, la cuota de la deuda y poco más. Nadie diría que eres músico. Tú tampoco lo dices en voz alta, por una vergüenza que no sabrías explicar.
+<<set _esc to setup.escena('escena_01')>><div class="ronda"><div class="izquierda"><div class="escena"><span class="marco"><img @src="setup.ruta(_esc.imagen)" alt="Tu pieza de noche, con los audífonos puestos y el sampler encendido"></span></div></div><div class="derecha"><div class="prologo situacion">Tienes cuarenta años y una pieza arrendada en el fin del mundo. De día haces clases de Historia; el sueldo alcanza para el arriendo, la deuda y poco más.
 
-Pero de noche, cuando la casa se queda quieta y el refrigerador es lo único que suena, te pones los audífonos y le sacas sonidos al sampler, esa cajita que guarda sonidos y los toca con botones. Tienes un teclado chico, un programa gratis y una carpeta con maquetas, versiones caseras y sin terminar, que nadie ha escuchado. Tienes también a Schair, tu socio del dúo, al otro lado del país, que te manda letras por audio y no quiere plazos. Y a un par de personas que todavía te preguntan en qué andas.
+De noche te pones los audífonos y le sacas sonidos al sampler, esa cajita que guarda sonidos y los toca con botones. Tienes una carpeta de maquetas, versiones caseras que nadie ha escuchado, y a Schair, tu socio del dúo, al otro lado del país.
 
-Lo que quieres es simple de decir y difícil de hacer: que en algún momento la música te dé para vivir, sin que se te caiga lo demás en el camino. Diez años parecen mucho. Semana a semana se ve de qué están hechos: de sueño que falta, de plata contada, de un cuerpo que ya no tiene veinte.
+Quieres que algún día la música te dé para vivir, sin que se te caiga lo demás.
 
-Así pasa el tiempo aquí: semana a semana. Cuando pasa algo, eliges qué hacer, y un dado de cien decide, con los números a la vista. A veces sale bien y a veces no, y las dos cosas enseñan. Lo que hagas con tus horas, tu plata, tu salud y tu gente va a pesar más que cualquier tirada.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
+El tiempo pasa semana a semana. Cuando pasa algo, eliges qué hacer y un dado de cien decide, con los números a la vista.</div><p class="botones"><<button "Empezar">><<goto "Ronda">><</button>></p></div></div>
 
 :: Ronda
 <<denavi "ronda">>

@@ -20,8 +20,8 @@ describe('momentos: escuchar, crear y descansar', () => {
 
   it('toda decisión tiene su desenlace escrito: qué pasa si sale bien y si no sale, y llega a la pantalla «Qué pasó»', () => {
     for (const s of m.catalogo.situaciones) for (const o of s.opciones) {
-      expect((o.siSale ?? '').trim().length, `${s.id}.${o.id} siSale`).toBeGreaterThan(40);
-      expect((o.siNoSale ?? '').trim().length, `${s.id}.${o.id} siNoSale`).toBeGreaterThan(40);
+      expect((o.siSale ?? '').trim().length, `${s.id}.${o.id} siSale`).toBeGreaterThan(15);
+      expect((o.siNoSale ?? '').trim().length, `${s.id}.${o.id} siNoSale`).toBeGreaterThan(15);
       expect(o.siSale, `${s.id}.${o.id}`).not.toBe(o.siNoSale);
     }
     const twee = readFileSync(`${RAIZ}twine/denavi-prototipo/src/juego.twee`, 'utf8');

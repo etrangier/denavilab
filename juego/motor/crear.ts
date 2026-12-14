@@ -303,7 +303,7 @@ export function resistencia(b: Estado, horas: number, r: Reglas): number {
     const cumplidas = redondear(horas * (1 - c.pierde));
     rs.ultima = { plan: horas, cumplidas };
     rs.seguidas = 0;
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'resistencia', texto: `Te costó sentarte a trabajar: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, «mañana».` });
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'resistencia', texto: `Te costó sentarte a trabajar: de ${horas} h de producción cumpliste ${cumplidas}.` });
     return cumplidas;
   }
   rs.ultima = { plan: horas, cumplidas: horas };

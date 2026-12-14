@@ -39,7 +39,10 @@ describe('el editor local (npm run editor)', () => {
     const inicio = /^:: Inicio[^\n]*\n([\s\S]*?)\n:: /m.exec(leer('twine/denavi-prototipo/src/juego.twee'))![1]!;
     const frase = inicio.split('\n').find((l) => l.length > 60 && !/[<>\[]/.test(l))!;
     expect(intro.some((x) => x.texto === frase.trim())).toBe(true);
-    expect(intro.some((x) => x.texto.startsWith('Así pasa el tiempo aquí'))).toBe(true);
+    // El prólogo también lo edita el dueño: se toma su último párrafo tal como esté.
+    const prologo = /<div class="prologo situacion">([\s\S]*?)<\/div>/.exec(leer('twine/denavi-prototipo/src/juego.twee'))![1]!;
+    const ultimo = prologo.trim().split('\n\n').at(-1)!.slice(0, 30);
+    expect(intro.some((x) => x.texto.includes(ultimo))).toBe(true);
     expect(intro.filter((x) => /<|tres meses/.test(x.texto))).toEqual([]);
   });
 
@@ -50,7 +53,8 @@ describe('el editor local (npm run editor)', () => {
 
   it('cambia un texto en su archivo fuente, en todos sus lugares, y se puede deshacer', () => {
     const antes = leer('datos/situaciones/provisional.json');
-    const t = textos(raiz).find((x) => x.texto.startsWith('Un cartel del aniversario'))!;
+    const primero = (JSON.parse(antes) as { situaciones: { texto: string }[] }).situaciones[0]!.texto;
+    const t = textos(raiz).find((x) => x.texto === primero)!;
     expect(cambiarTexto(raiz, t.texto, 'Hay un cartel en el pasillo. «Comillas» y "otras".')).toBe(t.veces);
     expect(JSON.parse(leer('datos/situaciones/provisional.json')).situaciones.some((s: { texto: string }) => s.texto === 'Hay un cartel en el pasillo. «Comillas» y "otras".')).toBe(true);
     deshacer(raiz);
