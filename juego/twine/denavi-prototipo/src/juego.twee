@@ -197,6 +197,7 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
+.opciones .leyenda-prob { text-align: right; font-family: var(--relato); font-size: .8em; color: var(--suave); padding: .45em .2em .1em; }
 .situacion.tecleando { cursor: pointer; }
 .prologo { white-space: pre-line; font-family: var(--relato); font-size: 1.18em; }
 .prologo + .botones button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .45em 1.4em; font: inherit; font-family: var(--relato); font-size: 1.1em; cursor: pointer; }
@@ -1032,6 +1033,8 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
     } else der.appendChild(relato);
     var ul = el('ul', 'opciones esperando');
     teclear(relato, function () { ul.classList.remove('esperando'); });
+    // Qué significa el porcentaje de la derecha (pedido del dueño, 2026-12-13).
+    ul.appendChild(el('li', 'leyenda-prob', 'Probabilidad de que salga bien'));
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));

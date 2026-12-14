@@ -298,19 +298,19 @@ export function resistencia(b: Estado, horas: number, r: Reglas): number {
   const abiertas = Math.max(1, b.crear.canciones.length);
   const prob = acotar(c.base + c.porActiva * (abiertas - 1) + (rs.profesional ? c.profesional : 0), 0, 100);
   const t = d100En(b, 'resistencia');
-  b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `la resistencia (${prob}%)`, elegido: String(t) });
+  b.registro.tiradas.push({ ronda: b.ronda, tipo: 'eleccion', etiqueta: `las ganas de postergar (${prob}%)`, elegido: String(t) });
   if (t <= prob) {
     const cumplidas = redondear(horas * (1 - c.pierde));
     rs.ultima = { plan: horas, cumplidas };
     rs.seguidas = 0;
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'resistencia', texto: `La resistencia: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, "mañana".` });
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'resistencia', texto: `Te costó sentarte a trabajar: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, «mañana».` });
     return cumplidas;
   }
   rs.ultima = { plan: horas, cumplidas: horas };
   rs.seguidas += 1;
   if (!rs.profesional && rs.seguidas >= c.semanasProfesional) {
     rs.profesional = true;
-    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'profesional', texto: `${rs.seguidas} semanas seguidas cumpliendo tus horas: te sientas a trabajar aunque no tengas ganas. La resistencia baja.` });
+    b.registro.eventos.push({ ronda: b.ronda, tipo: 'cancion', id: 'profesional', texto: `${rs.seguidas} semanas seguidas cumpliendo tus horas: te sientas a trabajar aunque no tengas ganas. Cada vez te cuesta menos empezar.` });
   }
   return horas;
 }

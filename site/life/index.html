@@ -281,6 +281,7 @@ html.cielo-claro .encabezado { background: var(--cielo); --suave: #3a3630; --tex
 .escena .titulo, .fin h2 { font-family: var(--pixel); }
 .opciones { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde); transition: opacity .5s; }
 .opciones.esperando { opacity: 0; }
+.opciones .leyenda-prob { text-align: right; font-family: var(--relato); font-size: .8em; color: var(--suave); padding: .45em .2em .1em; }
 .situacion.tecleando { cursor: pointer; }
 .prologo { white-space: pre-line; font-family: var(--relato); font-size: 1.18em; }
 .prologo + .botones button { background: transparent; color: var(--enlace); border: 1px solid var(--enlace); border-radius: 2px; padding: .45em 1.4em; font: inherit; font-family: var(--relato); font-size: 1.1em; cursor: pointer; }
@@ -36978,19 +36979,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const abiertas = Math.max(1, b.crear.canciones.length);
     const prob = acotar2(c.base + c.porActiva * (abiertas - 1) + (rs.profesional ? c.profesional : 0), 0, 100);
     const t = d100En(b, "resistencia");
-    b.registro.tiradas.push({ ronda: b.ronda, tipo: "eleccion", etiqueta: `la resistencia (${prob}%)`, elegido: String(t) });
+    b.registro.tiradas.push({ ronda: b.ronda, tipo: "eleccion", etiqueta: `las ganas de postergar (${prob}%)`, elegido: String(t) });
     if (t <= prob) {
       const cumplidas = redondear3(horas * (1 - c.pierde));
       rs.ultima = { plan: horas, cumplidas };
       rs.seguidas = 0;
-      b.registro.eventos.push({ ronda: b.ronda, tipo: "cancion", id: "resistencia", texto: `La resistencia: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, "mañana".` });
+      b.registro.eventos.push({ ronda: b.ronda, tipo: "cancion", id: "resistencia", texto: `Te costó sentarte a trabajar: de ${horas} h de producción cumpliste ${cumplidas}. Ordenaste el estudio, revisaste el teléfono, «mañana».` });
       return cumplidas;
     }
     rs.ultima = { plan: horas, cumplidas: horas };
     rs.seguidas += 1;
     if (!rs.profesional && rs.seguidas >= c.semanasProfesional) {
       rs.profesional = true;
-      b.registro.eventos.push({ ronda: b.ronda, tipo: "cancion", id: "profesional", texto: `${rs.seguidas} semanas seguidas cumpliendo tus horas: te sientas a trabajar aunque no tengas ganas. La resistencia baja.` });
+      b.registro.eventos.push({ ronda: b.ronda, tipo: "cancion", id: "profesional", texto: `${rs.seguidas} semanas seguidas cumpliendo tus horas: te sientas a trabajar aunque no tengas ganas. Cada vez te cuesta menos empezar.` });
     }
     return horas;
   }
@@ -40153,6 +40154,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     } else der.appendChild(relato);
     var ul = el('ul', 'opciones esperando');
     teclear(relato, function () { ul.classList.remove('esperando'); });
+    // Qué significa el porcentaje de la derecha (pedido del dueño, 2026-12-13).
+    ul.appendChild(el('li', 'leyenda-prob', 'Probabilidad de que salga bien'));
     s.opciones.forEach(function (o, i) {
       var li = el('li', 'opcion');
       li.appendChild(el('span', 'n', String(i + 1)));
